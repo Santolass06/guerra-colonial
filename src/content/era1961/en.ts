@@ -874,6 +874,8 @@ export const EN_ROLES: Record<string, string> = {
   'Inspector da PIDE': 'PIDE inspector',
   'Mãe de um universitário convocado': 'Mother of a conscripted student',
   'Oficial do Exército em Angola': 'Army officer in Angola',
+  'Governador-Geral da Guiné': 'Governor-General of Guinea',
+  'Ministro dos Negócios Estrangeiros': 'Minister of Foreign Affairs',
 };
 
 export function roleInLang(role: string, lang: Lang): string {
@@ -1397,6 +1399,167 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
     options: {
       sim: { label: 'Allow parcels and letters without prior censorship' },
       nao: { label: 'Keep censorship at Christmas too' },
+    },
+  },
+  req_guine_defesa: {
+    title: 'Batteries and garrisons for southern Guinea',
+    summary: '80 thousand contos for batteries, garrisons and gunboats in southern Guinea, after the attack on Tite.',
+    letter: [
+      'Mr President, the PAIGC attacked the Tite barracks on 23 January and Guinea now has a war inside its own house. Their bases are in Conakry, only days’ march away; our garrisons in the south are straw posts.',
+      'I ask for 80 thousand contos for batteries, garrisons at Bissau, Bolama and Catió and two gunboats to patrol the rivers and rice paddies. Without this, the province is a narrow, defenceless target.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 80 thousand contos',
+        letterTitle: 'The southern garrisons are standing',
+        letterParagraphs: [
+          'Mr President, the garrisons of Bissau, Bolama and Catió received men, sandbags and batteries. The two gunboats already patrol the river; last week they stopped a night crossing near Catió.',
+          'The village chiefs of the south have begun sending me messages instead of waiting for nightfall. The province is still small and exposed — but it is no longer alone.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 40 thousand',
+        letterTitle: 'Half the garrisons',
+        letterParagraphs: [
+          'Mr President, 40 thousand reinforced Bissau and Bolama and bought one gunboat. Catió still has the same platoon as always, and the southern paddies are open to anyone who knows the paths.',
+          'We did what the escudos allowed. The other half of the province is still waiting.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the Navy and the neighbourhood are enough',
+        letterTitle: 'The south was left to the rivers',
+        letterParagraphs: [
+          'Mr President, without reinforcements the southern posts held as best they could. A platoon at Catió was surprised in a rice paddy; three dead, nine wounded, and the weapons stayed in the mud.',
+          'The guerrillas cross the rivers at night as if they owned them. Perhaps they do.',
+        ],
+      },
+    },
+  },
+  req_mendes_licencas: {
+    title: 'Leave and rotation for the officers of the North',
+    summary: '50 thousand contos for leave, replacements and rest for officers who have been in the bush since 1961.',
+    letter: [
+      'Mr President, I write from northern Angola, where many of us have not seen our families since 1961. Some captains have already lost two winters and two leaves; those who hold on do so out of stubbornness.',
+      'I ask for 50 thousand contos to pay for leave, replacements and rest for regular officers in the North. A tired man gives worse orders than a fresh one.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 50 thousand contos',
+        letterTitle: 'The officers are going on leave',
+        letterParagraphs: [
+          'Mr President, the first group of officers left for Lisbon at the start of the month. Those who stayed look like different men: they know their turn is coming.',
+          'The sector commander told me orders are now obeyed without grumbling. I do not know whether it is the new men or the rested men. Probably both.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 25 thousand',
+        letterTitle: 'Half the leaves',
+        letterParagraphs: [
+          'Mr President, 25 thousand paid for half the leaves. The longest-serving went first; the others stayed counting months on a wallpaper.',
+          'It is something. At this moment, in this war, “something” is what you take home.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the war does not wait for leave',
+        letterTitle: 'Nobody left the bush',
+        letterParagraphs: [
+          'Mr President, nobody left the bush. Two second lieutenants asked for their own passage home and a captain wrote to the Army newspaper; the letter was not published.',
+          'We keep obeying. But the men look at me and I am no longer sure I should ask them to hold out for another winter.',
+        ],
+      },
+    },
+  },
+  req_silvino_aldeamentos: {
+    title: 'Villages and fields in the North',
+    summary: '110 thousand contos for villages beside the garrisons, farmland and access roads in the North.',
+    letter: [
+      'Mr President, in the North we have recaptured villages, but the settlements remain scattered across the bush, far from the garrisons and close to the guerrillas. I ask for 110 thousand contos for villages beside the roads, with farmland and wells.',
+      'Whoever lives within sight of the garrison does not feed the UPA at night. Whoever lives far away feeds whoever gets there first.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 110 thousand contos',
+        letterTitle: 'The villages took people in',
+        letterParagraphs: [
+          'Mr President, four villages opened in the North, with wells, maize fields and a dirt road to the nearest garrison. One hundred and eighty families settled there, families who had lived scattered before.',
+          'There are many complaints: new land, taxes, neighbours they did not choose. But UPA columns no longer find anyone to feed them in secret in that sector.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 55 thousand',
+        letterTitle: 'Villages for half the settlements',
+        letterParagraphs: [
+          'Mr President, 55 thousand opened two villages and improved the road to a third. Half the settlements remain where they were, at the mercy of whoever passes at night.',
+          'The work is slow and expensive; without money, it is merely slow.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — war is fought with rifles, not gardens',
+        letterTitle: 'The villages stayed on paper',
+        letterParagraphs: [
+          'Mr President, the villages stayed on paper. Families remain in scattered settlements; at night the guerrillas are still fed by those with no other choice.',
+          'I obeyed your order. I merely record that the order cost time, and time in the North is paid in lives.',
+        ],
+      },
+    },
+  },
+  req_mbala_professores: {
+    title: 'A teachers’ college in Malanje',
+    summary: '40 thousand contos to train local teachers in Malanje — primary schools for the interior.',
+    letter: [
+      'Mr President, the schools of Malanje have pupils and no teachers: those who come from the metropole do not want to stay, and those from the land have nowhere to learn to teach. I ask for 40 thousand contos to open a primary-teacher course in Malanje.',
+      'Every teacher who leaves here will teach fifty children in their own language and their own land. I do not ask for charity: I ask for people who will stay.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 40 thousand contos',
+        letterTitle: 'The teachers’ course opened in Malanje',
+        letterParagraphs: [
+          'Mr President, the course opened with thirty-two students — twenty-one women, eleven men — in a room lent by the seminary. They have already learned to read, count and write in Portuguese the stories they knew by heart.',
+          'Next year they will be in schools in the interior, teaching other children. I have never seen the Government do anything so quickly that made so much sense.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 20 thousand',
+        letterTitle: 'A course with half the seats',
+        letterParagraphs: [
+          'Mr President, 20 thousand paid for sixteen students and a room with a zinc roof. The other sixteen who applied went home to wait for better luck.',
+          'It is little, and it is ours. Thank you for not forgetting Malanje.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — no funds to train teachers',
+        letterTitle: 'The course door stayed shut',
+        letterParagraphs: [
+          'Mr President, the course did not open. The students who had applied went to the fields or to the Congo; two of them, I am told, are already with the MPLA.',
+          'I keep teaching with the books I have. And I keep writing to you, because I promised to tell you what is happening.',
+        ],
+      },
+    },
+  },
+  req_nogueira_183: {
+    title: 'The reply to Resolution 183',
+    summary: 'Decide whether Portugal answers Resolution 183 with a limited amnesty or by refusing UN competence.',
+    letter: [
+      'Mr President, the Security Council adopted Resolution 183 on 11 December: it reaffirms self-determination, deplores our failure to comply with Resolution 180 and asks for an amnesty as evidence of good faith, with a report by 1 June.',
+      'The delegation in New York awaits instructions. We can grant a limited amnesty — a gesture the UN will read as an opening — or refuse the Council’s competence and keep to the old line.',
+    ],
+    options: {
+      amnistia: { label: 'Grant a limited amnesty and reply by June' },
+      recusar: { label: 'Refuse Resolution 183 and reaffirm sovereignty' },
+      silencio: { label: 'Do not reply officially: let the matter drop' },
+    },
+  },
+  req_aida_nomes: {
+    title: 'The names of those who do not return',
+    summary: 'Publish in the Christmas newspapers the lists of soldiers killed in Africa, with their names and hometowns.',
+    letter: [
+      'Mr President, my Manuel has been in Angola for two years and this year may not come home. At Christmas in Coimbra, mothers ask each other about the neighbours’ sons because the newspapers say nothing.',
+      'I ask you to order the names of the fallen soldiers published in the Christmas newspapers, with each man’s hometown. It is not against the war: it is so that nobody dies twice, in anonymity and silence.',
+    ],
+    options: {
+      sim: { label: 'Order the casualty lists published at Christmas' },
+      nao: { label: 'Keep secrecy: censorship does not publish casualties' },
     },
   },
 };
