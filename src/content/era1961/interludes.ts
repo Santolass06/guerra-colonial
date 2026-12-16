@@ -107,6 +107,41 @@ export const INTERLUDES: Record<string, InterludeDef> = {
     days: 'Na manhã de Natal',
     line: 'Senhor Presidente, é dia de Natal. Há gente à porta do gabinete que veio de longe para o ver — e o País está a olhar.',
   },
+  t6_tite: {
+    who: 'aide',
+    days: 'Alguns dias depois',
+    line: 'Senhor Presidente, o ataque de Tite mudou o mapa da guerra. O Governador da Guiné espera instruções; o Estado-Maior pede meios.',
+  },
+  t7_oua: {
+    who: 'secretary',
+    days: 'Semanas depois',
+    line: 'Senhor Presidente, de Adis Abeba só chegam más notícias. O Ministro Franco Nogueira pede para lhe falar antes da declaração.',
+  },
+  t7_declaracao: {
+    who: 'aide',
+    days: 'Na semana seguinte',
+    line: 'Senhor Presidente, a declaração correu mundo. Em Nova Iorque perguntam o que significa o «acto solene e público»; em Lisboa, os generais também.',
+  },
+  t8_resolucao_183: {
+    who: 'secretary',
+    days: 'Dias depois',
+    line: 'Senhor Presidente, a Resolução 183 está na sua mesa. Franco Nogueira pergunta o que havemos de responder até Junho.',
+  },
+  priv_t6: {
+    who: 'secretary',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, o Dr. Antero deixou um recado: que Vossa Excelência não se esqueça de dormir. E que o bolo de azeite era para ser comido.',
+  },
+  priv_t7: {
+    who: 'aide',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, o Dr. Antero telefonou. Pergunta se Vossa Excelência está com disposição para uma discussão — ou para um café.',
+  },
+  priv_t8: {
+    who: 'secretary',
+    days: 'Na manhã de Natal',
+    line: 'Senhor Presidente, em São Bento há castanhas na mesa e o Dr. Antero ficou a dormir no sofá. A cidade acordou em paz.',
+  },
   priv_t0: {
     who: 'secretary',
     days: 'Na manhã seguinte',

@@ -91,6 +91,13 @@ async function main() {
     priv_t3: 'semana',
     priv_t4: 'despedida',
     priv_t5: 'ceia',
+    t6_tite: 'reforcar',
+    t7_oua: 'contactos',
+    t7_declaracao: 'consulta',
+    t8_resolucao_183: 'amnistia',
+    priv_t6: 'jantar',
+    priv_t7: 'ouvir',
+    priv_t8: 'mesa',
   };
 
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
@@ -183,6 +190,13 @@ async function main() {
       'A carta de D. Helena': picks.priv_t3,
       'O último serviço do Sr. Rebola': picks.priv_t4,
       'A última ceia do ano': picks.priv_t5,
+      Tite: picks.t6_tite,
+      'Os setenta e quatro anos': picks.priv_t6,
+      'A voz da África': picks.t7_oua,
+      'Não está para venda': picks.t7_declaracao,
+      'A discussão na sala': picks.priv_t7,
+      'Onze de Dezembro': picks.t8_resolucao_183,
+      'O Natal de 1963': picks.priv_t8,
     };
     const pick = titleToPick[title] ?? (await page.locator('.choice-btn').first().getAttribute('data-choice'));
     await page.locator(`[data-choice="${pick}"]`).click();
@@ -221,6 +235,12 @@ async function main() {
     req_milicias: 'nao',
     req_pide: 'nao',
     req_estudantes: 'sim',
+    req_guine_defesa: 'sim',
+    req_mendes_licencas: 'sim',
+    req_silvino_aldeamentos: 'sim',
+    req_mbala_professores: 'sim',
+    req_nogueira_183: 'amnistia',
+    req_aida_nomes: 'sim',
   };
   const ordersForTurn = async (turn) => {
     await page.waitForSelector('.warroom-screen');
@@ -246,6 +266,20 @@ async function main() {
     if (turn === 4) {
       const op = page.locator('[data-op="op_fronteira"]');
       if (await op.isEnabled()) await op.click();
+    }
+    if (turn === 6) {
+      const op = page.locator('[data-op="op_guine_patrulhas"]');
+      if (!(await op.isEnabled())) throw new Error('op_guine_patrulhas unavailable in 1963 I');
+      await op.click();
+    }
+    if (turn === 7) {
+      await page.getByRole('button', { name: 'Aumentar Ocupação e controlo' }).click();
+      await page.waitForTimeout(90);
+      await page.getByRole('button', { name: 'Aumentar Ocupação e controlo' }).click();
+      await page.waitForTimeout(90);
+      const op = page.locator('[data-op="op_aldeamentos"]');
+      if (!(await op.isEnabled())) throw new Error('op_aldeamentos unavailable in 1963 II');
+      await op.click();
     }
     await page.waitForTimeout(300);
     await shot(`09-warroom-filled-t${turn}`);
@@ -361,6 +395,38 @@ async function main() {
   await resolveScene('23-scene-natal-de-1962');
   await resolveScene('29-scene-ultima-ceia-do-ano');
   await ordersForTurn(5);
+
+  // Turn 6 (1963 I — Guiné opens at Tite)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('30-briefing-1963-I');
+  if ((await page.locator('[data-testid="guine-card"]').count()) !== 1) throw new Error('missing Guinea situation card in 1963 I');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('31-scene-tite');
+  await resolveScene('32-scene-sao-bento-74');
+  await ordersForTurn(6);
+
+  // Turn 7 (1963 II — OUA, declaração de 12 de Agosto)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('33-briefing-1963-II');
+  const letters7 = await page.locator('.inbox-letter').count();
+  if (letters7 < 2) throw new Error('expected delayed 1963 letters at turn 7, got ' + letters7);
+  log.push(`inbox letters at turn 7: ${letters7}`);
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('34-scene-voz-da-africa');
+  await resolveScene('35-scene-nao-esta-para-venda');
+  await resolveScene('36-scene-discussao-na-sala');
+  await ordersForTurn(7);
+
+  // Turn 8 (1963 III — Resolução 183, Natal de 1963)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('37-briefing-1963-III');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('38-scene-onze-de-dezembro');
+  await resolveScene('39-scene-natal-1963');
+  await ordersForTurn(8);
 
   // Epilogue
   await page.waitForSelector('.epilogue-screen');

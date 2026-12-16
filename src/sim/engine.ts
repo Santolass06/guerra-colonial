@@ -30,7 +30,7 @@ export const CONTINGENTE_STEP = 5;
 export const CONTINGENTE_UNIT_COST = 25;
 export const TROOP_UPKEEP = 12;
 export const BASE_NET = 600;
-export const LAST_TURN = 5;
+export const LAST_TURN = 8;
 export const PERCENT_STEP = 5;
 
 export function emptyOrders(): Orders {
@@ -152,10 +152,9 @@ export function applyEffect(state: GameState, effect?: Effect): GameState {
     }
   }
   const theatres = { ...state.theatres };
-  if (effect.angola) {
-    const cur = theatres.angola;
-    const d = effect.angola;
-    theatres.angola = {
+  const applyTheatre = (id: 'angola' | 'guine', d: Partial<Pick<typeof theatres.angola, 'controlo' | 'guerrilha' | 'apoio' | 'tropas' | 'equipamento' | 'comando'>>) => {
+    const cur = theatres[id];
+    theatres[id] = {
       ...cur,
       controlo: clamp(cur.controlo + (d.controlo ?? 0), 0, 100),
       guerrilha: clamp(cur.guerrilha + (d.guerrilha ?? 0), 0, 100),
@@ -164,7 +163,9 @@ export function applyEffect(state: GameState, effect?: Effect): GameState {
       comando: clamp(cur.comando + (d.comando ?? 0), 0, 100),
       tropas: Math.max(0, Math.round(cur.tropas + (d.tropas ?? 0))),
     };
-  }
+  };
+  if (effect.angola) applyTheatre('angola', effect.angola);
+  if (effect.guine) applyTheatre('guine', effect.guine);
   return { ...state, meters, flags, theatres, reservas: state.reservas + (effect.reservas ?? 0) };
 }
 
@@ -317,6 +318,8 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   const ops: OperationDef[] = orders.operacoes
     .map((id) => OPERATIONS.find((o) => o.id === id))
     .filter((o): o is OperationDef => Boolean(o));
+  const angolaOps = ops.filter((o) => (o.theatre ?? 'angola') === 'angola');
+  const guineOps = ops.filter((o) => o.theatre === 'guine');
 
   const war = resolveAngolaWar({
     tropas: ang.tropas,
@@ -327,7 +330,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     apoio: ang.apoio,
     ramos: orders.ramos,
     doutrina: orders.doutrina,
-    ops,
+    ops: angolaOps,
     turn: state.turn,
     flags,
     r1,
@@ -340,7 +343,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   ang.apoio = clamp(war.apoio, 4, 100);
   ang.equipamento = equipamento;
 
-  for (const op of ops) {
+  for (const op of angolaOps) {
     if (op.id === 'op_fronteira') {
       flags.opFronteiraFeita = true;
       flags.fronteiraInterditada = true;
@@ -361,6 +364,17 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   meters.ordem += 0.2 - (ops.length > 0 ? 0.2 : 0);
   meters.autoridade += war.controloDelta * 0.25;
   meters.opiniao += war.guerrilhaDelta < 0 ? 0.3 : -0.2;
+  if (state.turn >= 6) meters.internacional -= 0.2;
+
+  // Guinea theatre: PAIGC insurgency from Conakry bases; naval/river patrols hold the south.
+  const gu = { ...working.theatres.guine };
+  const guineActive = state.turn >= 6;
+  if (guineActive) {
+    const navio = guineOps.length > 0;
+    gu.guerrilha = clamp(gu.guerrilha + 1.8 - (navio ? 1.4 : 0) + (100 - gu.controlo) * 0.012, 4, 100);
+    gu.controlo = clamp(gu.controlo + (navio ? 2.2 : 0) - (gu.guerrilha > 24 ? 0.9 : 0.4), 8, 98);
+    gu.apoio = clamp(gu.apoio + (navio ? 0.6 : 0) - 0.4, 4, 100);
+  }
 
   const reservasAfter =
     working.reservas +
@@ -385,6 +399,9 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     warnings.push('A doutrina escolhida não corresponde às forças que a executam: parte do esforço perde-se.');
   }
   if (flags.purgas1961 && state.turn <= 2) warnings.push('O Exército continua a ressentir-se das purgas de abril.');
+  if (guineActive && gu.controlo < 70) {
+    warnings.push('Na Guiné, o controlo do território continua a recuar: as bases do PAIGC em Conacri alimentam as infiltrações (controlo ' + Math.round(gu.controlo) + '%).');
+  }
   const priv = privateStats(working);
   if (priv.saude >= 70) {
     meters.autoridade += 0.3;
@@ -406,7 +423,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     phase: 'report',
     meters,
     reservas: reservasAfter,
-    theatres: { ...working.theatres, angola: ang },
+    theatres: { ...working.theatres, angola: ang, guine: gu },
     flags,
     casualties,
     lastOrders: orders,
@@ -602,6 +619,9 @@ function buildReport(
   if (state.turn === 3) narrative.push('Primavera de 1962: os estudantes descobriram a rua, os colonos descobriram o medo das reformas, e o Governo descobriu que já não bastava mandar tropas para Angola.');
   if (state.turn === 4) narrative.push('As universidades em Angola e em Moçambique são talvez a única boa notícia do ano. Em Angola, a FNLA e o MPLA já não são só grupos armados: têm projectos de Estado.');
   if (state.turn === 5) narrative.push('O ano de 1962 chega ao fim com o Governo a olhar para os dois lados do Ultramar: para as províncias, onde a guerra cresce; para Lisboa, onde as reformas dividem mais do que unem.');
+  if (state.turn === 6) narrative.push('A guerra abriu uma segunda frente: a Guiné. Com pouco mais de dois mil homens numa província plana e atravessada por rios, Lisboa descobre que não há mapa onde a guerra caiba inteira.');
+  if (state.turn === 7) narrative.push('Em Adis Abeba nasceu a OUA e, em Nova Iorque, a Resolução 180 pôs a diplomacia portuguesa entre a firmeza e a consulta. A declaração de 12 de Agosto fica na memória de todos — e a frase sobre o «acto solene e público» também.');
+  if (state.turn === 8) narrative.push('Onze de Dezembro: a Resolução 183 pede uma amnistia e marca o fim do ano. A Guiné pegou fogo, a OUA existe, e a guerra já não é só Angola.');
 
   const press: { paper: string; line: string }[] = [];
   press.push({

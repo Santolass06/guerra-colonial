@@ -119,13 +119,13 @@ describe('simulation core', () => {
     expect(s.theatres.mocambique).toBeDefined();
   });
 
-  it('runs a full historical-like playthrough with 6 turns and 25 scenes after the prologue', () => {
+  it('runs a full historical-like playthrough with 9 turns and 32 scenes after the prologue', () => {
     const { state, scenesSeen } = playFull({}, historicalOrders);
     expect(state.phase).toBe('epilogue');
     expect(state.turn).toBe(LAST_TURN);
-    expect(state.reports).toHaveLength(6);
+    expect(state.reports).toHaveLength(9);
     expect(state.endingId).toBeTruthy();
-    expect(scenesSeen).toHaveLength(25);
+    expect(scenesSeen).toHaveLength(32);
     expect(state.casualties.militares).toBeGreaterThan(200);
     expect(state.casualties.civis).toBeGreaterThan(2000);
     expect(state.history).toHaveLength(1 + scenesSeen.length);
@@ -165,6 +165,10 @@ describe('simulation core', () => {
       t4_guerra: 'angolanos',
       t5_conselho: 'autonomia',
       t5_moreira: 'manter',
+      t6_tite: 'reforcar',
+      t7_oua: 'contactos',
+      t7_declaracao: 'consulta',
+      t8_resolucao_183: 'amnistia',
     };
     const { state } = playFull(picks, historicalOrders);
     console.log('reform', state.meters, 'risk', coupRisk(state), 'ending', state.endingId, 'reservas', state.reservas);
@@ -187,6 +191,10 @@ describe('simulation core', () => {
       t4_guerra: 'metropole',
       t5_conselho: 'unitarismo',
       t5_moreira: 'demitir',
+      t6_tite: 'esperar',
+      t7_oua: 'denunciar',
+      t7_declaracao: 'firmeza',
+      t8_resolucao_183: 'recusar',
     };
     const { state } = playFull(picks, historicalOrders);
     console.log('hard', state.meters, 'risk', coupRisk(state), 'ending', state.endingId, 'reservas', state.reservas);
@@ -257,6 +265,33 @@ describe('simulation core', () => {
     expect(s.theatres.angola.equipamento).toBeGreaterThan(25);
   });
 
+  it('opens the Guinea front in 1963 and lets river patrols steady it', () => {
+    const playTo1963 = (): GameState => {
+      let s = startPrologue(createInitialState());
+      s = enterScenes(s, -1);
+      s = runScenes(s, {});
+      for (let t = 0; t < 6; t++) {
+        s = enterScenes(s, t);
+        s = runScenes(s, {});
+        const o = withAnswers(s, historicalOrders(t, s));
+        s = afterReport(resolveTurn(s, o).state);
+      }
+      expect(s.phase).toBe('briefing');
+      expect(s.turn).toBe(6);
+      s = enterScenes(s, 6);
+      s = runScenes(s, { t6_tite: 'reforcar' });
+      expect(s.phase).toBe('warroom');
+      return s;
+    };
+    const base = playTo1963();
+    const before = base.theatres.guine;
+    const noPatrol = resolveTurn(base, withAnswers(base, orders({ contingente: 0, operacoes: [] }))).state;
+    const withPatrol = resolveTurn(base, withAnswers(base, orders({ contingente: 0, operacoes: ['op_guine_patrulhas'] }))).state;
+    expect(withPatrol.theatres.guine.controlo).toBeGreaterThan(noPatrol.theatres.guine.controlo);
+    expect(withPatrol.theatres.guine.guerrilha).toBeLessThan(noPatrol.theatres.guine.guerrilha);
+    expect(noPatrol.theatres.guine.guerrilha).toBeGreaterThan(before.guerrilha);
+  });
+
   it('handles deficit warnings when reserves go negative', () => {
     let s = startPrologue(createInitialState());
     s = enterScenes(s, -1);
@@ -285,6 +320,9 @@ describe('simulation core', () => {
     expect(SCENES.filter((s) => s.turn === 3)).toHaveLength(4);
     expect(SCENES.filter((s) => s.turn === 4)).toHaveLength(5);
     expect(SCENES.filter((s) => s.turn === 5)).toHaveLength(4);
+    expect(SCENES.filter((s) => s.turn === 6)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 7)).toHaveLength(3);
+    expect(SCENES.filter((s) => s.turn === 8)).toHaveLength(2);
     expect(SCENES.filter((s) => s.turn === 1).every((s) => !s.when)).toBe(true);
     // a fresh turn keeps briefing phase
     let s = startPrologue(createInitialState());

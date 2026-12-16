@@ -20,6 +20,9 @@ export const TURN_INFO: { period: string; chapter: string; short: string }[] = [
   { period: 'janeiro — abril de 1962', chapter: 'O Ano da Prova · I', short: 'Jan–Abr 1962' },
   { period: 'maio — agosto de 1962', chapter: 'O Ano da Prova · II', short: 'Mai–Ago 1962' },
   { period: 'setembro — dezembro de 1962', chapter: 'O Ano da Prova · III', short: 'Set–Dez 1962' },
+  { period: 'janeiro — abril de 1963', chapter: 'O Ano da Guiné · I', short: 'Jan–Abr 1963' },
+  { period: 'maio — agosto de 1963', chapter: 'O Ano da Guiné · II', short: 'Mai–Ago 1963' },
+  { period: 'setembro — dezembro de 1963', chapter: 'O Ano da Guiné · III', short: 'Set–Dez 1963' },
 ];
 
 export function getBriefing(state: GameState, turn: number): Briefing {
@@ -194,6 +197,90 @@ export function getBriefing(state: GameState, turn: number): Briefing {
         'O Ministro Adriano Moreira está politicamente isolado. A ala dura do Governo, os colonos e parte do Conselho pedem a sua saída.',
       ],
       agenda: ['O Conselho Ultramarino: unidade, autonomia ou federação', 'O futuro do Ministro Adriano Moreira'],
+    },
+    {
+      masthead: 'Diário da Nação',
+      edition: 'Lisboa · janeiro de 1963 · 10 centavos',
+      lead: 'GUINÉ: GOVERNO REFORÇA DEFESAS DE BISSAU',
+      sub: 'Serviços de informação avisam que o PAIGC prepara ataques a partir de Conacri. Lisboa fala em "manobras de intimidação".',
+      items: [
+        {
+          title: 'Guiné',
+          text: 'A vizinha Guiné-Conacri acolhe bases do PAIGC. O Governador-Geral pede meios navais e guarnições para o sul da província.',
+        },
+        {
+          title: 'Angola',
+          text: 'O novo Governador-Geral, coronel Silvino Silvério Marques, apresenta plano de aldeamentos e campos de cultivo no Norte.',
+        },
+        {
+          title: 'Mundo',
+          text: 'Em Nova Iorque, a Assembleia-Geral prepara nova ofensiva sobre os territórios portugueses. A OUA reúne-se em maio, em Adis Abeba.',
+        },
+      ],
+      memoFrom: 'Ministério do Ultramar',
+      memoRole: 'Reservado',
+      memoSubject: 'Guiné — vulnerabilidade da fronteira sul',
+      memoParagraphs: [
+        'A Guiné é pequena, plana e atravessada por rios e bolanhas. As bases do PAIGC em Conacri ficam a poucos dias de marcha da fronteira.',
+        'O Governador-Geral Vasco Rodrigues pede baterias, guarnições e meios de patrulha fluvial. O Estado-Maior avisa que a província tem hoje pouco mais de dois mil homens.',
+      ],
+      agenda: ['Tite: a guerra chega à Guiné', 'A casa de São Bento'],
+    },
+    {
+      masthead: 'Diário da Nação',
+      edition: 'Lisboa · maio de 1963 · 10 centavos',
+      lead: 'ÁFRICA UNIDA EM ADIS ABEBA',
+      sub: 'Trinta e dois Estados fundam a Organização da Unidade Africana. Comité de Libertação promete armas aos movimentos.',
+      items: [
+        {
+          title: 'Nações Unidas',
+          text: 'Conselho de Segurança discute a situação nos territórios portugueses. Portugal recusa a competência da ONU.',
+        },
+        {
+          title: 'Ultramar',
+          text: 'Lei n.º 2 119 revê a Lei Orgânica: descentralização administrativa e financeira, mas nenhuma autonomia política.',
+        },
+        {
+          title: 'Lisboa',
+          text: 'O Presidente do Conselho prepara uma declaração ao País sobre a política ultramarina. Os aliados aguardam.',
+        },
+      ],
+      memoFrom: 'Ministério dos Negócios Estrangeiros',
+      memoRole: 'Confidencial',
+      memoSubject: 'OUA, Resolução 180 e a resposta política de Agosto',
+      memoParagraphs: [
+        'A OUA, fundada em 25 de Maio em Adis Abeba, criou um Comité de Libertação em Dar es Salaam que financiará e armará os movimentos.',
+        'Em 31 de Julho, o Conselho de Segurança aprovou a Resolução 180, que considera contrária à Carta a tese das províncias ultramarinas. A delegação portuguesa estuda a resposta; o Presidente do Conselho fará uma declaração ao País em Agosto.',
+      ],
+      agenda: ['A voz da África', 'Não está para venda', 'A casa de São Bento'],
+    },
+    {
+      masthead: 'Diário da Nação',
+      edition: 'Lisboa · setembro de 1963 · 10 centavos',
+      lead: 'CONSELHO DE SEGURANÇA APROVA RESOLUÇÃO 183',
+      sub: 'Onze de Dezembro: texto pede amnistia e reafirma a autodeterminação; França abstém-se.',
+      items: [
+        {
+          title: 'Nações Unidas',
+          text: 'Resolução 183 deplora a falta de cumprimento da Resolução 180 e pede relatório até 1 de Junho de 1964.',
+        },
+        {
+          title: 'Ultramar',
+          text: 'Decretos de 22 de Novembro aprovam os estatutos das províncias: mais descentralização, nenhuma autonomia política.',
+        },
+        {
+          title: 'Lisboa',
+          text: 'Aproxima-se o Natal. Nas casas onde há soldados em África, as cartas contam mais do que os jornais.',
+        },
+      ],
+      memoFrom: 'Presidência do Conselho',
+      memoRole: 'Reservado',
+      memoSubject: 'Resolução 183 — amnistia e resposta diplomática',
+      memoParagraphs: [
+        'O Conselho de Segurança aprovou em 11 de Dezembro a Resolução 183, que pede a Portugal uma amnistia como prova de boa-fé e reafirma o direito à autodeterminação.',
+        'Franco Nogueira propõe recusar a competência da ONU. Parte do Governo admite um gesto limitado para ganhar tempo em Nova Iorque.',
+      ],
+      agenda: ['Onze de Dezembro: a Resolução 183', 'O Natal de 1963'],
     },
   ];
   return base[turn] ?? base[0];

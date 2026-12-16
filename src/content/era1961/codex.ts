@@ -417,6 +417,28 @@ export const CODEX: CodexEntry[] = [
     fiction: 'Personagem inteiramente ficcional.',
   },
   {
+    id: 'silvino',
+    category: 'Pessoas',
+    name: 'Silvino Silvério Marques',
+    kicker: 'Governador-Geral de Angola · 1962–1966',
+    paragraphs: [
+      'Coronel (depois general) Silvino Silvério Marques tomou posse como Governador-Geral e Alto-Comissário de Angola em 5 de Novembro de 1962, sucedendo a Deslandes, e ali permaneceu até Outubro de 1966.',
+      'Governou a consolidação militar no Norte e o arranque dos aldeamentos e campos de cultivo. As suas cartas e pedidos neste jogo são ficção histórica construída sobre a situação documentada de 1963.',
+    ],
+    fiction: 'Diálogo e correspondência ficcionados a partir do cargo e do contexto documentado; não há registo documental destas cartas.',
+  },
+  {
+    id: 'vasco',
+    category: 'Pessoas',
+    name: 'Vasco António Martins Rodrigues',
+    kicker: 'Governador-Geral da Guiné · 1962–1964',
+    paragraphs: [
+      'Capitão-de-mar-guerra, Governador-Geral da Guiné de 1962 a Maio de 1964, quando foi substituído juntamente com o comandante-chefe Brigadeiro Fernando Louro de Sousa pelo Brigadeiro Arnaldo Schulz, que reuniu os dois cargos.',
+      'Governou a província quando a luta armada do PAIGC ali começou, com o ataque ao quartel de Tite em 23 de Janeiro de 1963. Os seus pedidos e cartas neste jogo são ficção histórica.',
+    ],
+    fiction: 'Diálogo e correspondência ficcionados; a biografia e as datas de governo são documentadas.',
+  },
+  {
     id: 'emilia',
     category: 'Pessoas',
     name: 'D. Emília Pais',
@@ -448,6 +470,43 @@ export const CODEX: CodexEntry[] = [
       'Em agosto de 1962 pede para passar o volante a outro e voltar à sua terra — «é a idade», diz. Quem fica lhe com o volante fica também com o silêncio da casa.',
     ],
     fiction: 'Personagem inteiramente ficcional. Salazar tinha motoristas ao serviço do Estado; este, a sua história e o seu pedido são ficção.',
+  },
+  {
+    id: 'guine',
+    category: 'Cronologia e lugares',
+    name: 'A Guiné',
+    kicker: 'Província da Guiné · segunda frente, 1963',
+    paragraphs: [
+      'Província pequena e plana, atravessada por rios e bolanhas, com fronteira aberta para a Guiné-Conacri, onde o PAIGC tinha as suas bases. Em Janeiro de 1963, com o ataque ao quartel de Tite, abriu-se ali a segunda frente da guerra.',
+      'Bissau, Bolama e Catió eram os principais centros portugueses. A província tinha pouco mais de dois mil homens em 1963; os rios e as bolanhas tornaram-se a chave da defesa e da infiltração.',
+    ],
+  },
+  {
+    id: 'tite',
+    category: 'Cronologia e lugares',
+    name: 'Tite e o início da guerra na Guiné',
+    kicker: '23 de Janeiro de 1963',
+    paragraphs: [
+      'O ataque do PAIGC ao quartel de Tite, a sul de Bissau, em 23 de Janeiro de 1963, marcou o início da luta armada na Guiné. O ataque não foi uma surpresa completa: a província era pequena, inundável e vulnerável à infiltração a partir da Guiné-Conacri.',
+    ],
+  },
+  {
+    id: 'oua',
+    category: 'Instituições e termos',
+    name: 'Organização da Unidade Africana',
+    kicker: 'Adis Abeba · 25 de Maio de 1963',
+    paragraphs: [
+      'Fundada em Adis Abeba a 25 de Maio de 1963 por 32 Estados africanos independentes. O seu Comité de Libertação, sediado em Dar es Salaam, tornou-se o principal canal africano de reconhecimento, dinheiro e armas para os movimentos de libertação.',
+    ],
+  },
+  {
+    id: 'resolucao-183',
+    category: 'Instituições e termos',
+    name: 'Resoluções 180 e 183 do Conselho de Segurança',
+    kicker: '31 de Julho e 11 de Dezembro de 1963',
+    paragraphs: [
+      'A Resolução 180 (31 de Julho de 1963, 8 votos a favor e 3 abstenções) afirma que a tese das províncias ultramarinas é contrária à Carta e pede aos Estados que se abstenham de prestar assistência, incluindo vendas de armas. A Resolução 183 (11 de Dezembro de 1963, 10–0–1, França abstenha-se) deplora o fracasso dos contactos, reafirma a autodeterminação, apela a uma amnistia e pede relatório até 1 de Junho de 1964.',
+    ],
   },
   {
     id: 'nota',

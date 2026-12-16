@@ -1150,6 +1150,366 @@ export const REQUESTS: RequestDef[] = [
       },
     ],
   },
+  // ---------------------------------------------------------------- TURN 6 (1963 I)
+  {
+    id: 'req_guine_defesa',
+    turn: 6,
+    kind: 'verba',
+    from: 'Capitão-de-mar-guerra Vasco Rodrigues',
+    role: 'Governador-Geral da Guiné',
+    portrait: 'vasco',
+    title: 'Baterias e guarnições para o sul da Guiné',
+    summary: '80 milhares de contos para baterias, guarnições e lanchas no sul da Guiné, depois do ataque a Tite.',
+    letter: [
+      'Senhor Presidente, o PAIGC atacou o quartel de Tite a 23 de Janeiro e a Guiné passou a ter uma guerra dentro de casa. As bases deles estão em Conacri, a poucos dias de marcha; as nossas guarnições do sul são postos de palha.',
+      'Peço 80 milhares de contos para baterias, guarnições em Bissau, Bolama e Catió e duas lanchas para patrulhar os rios e as bolanhas. Sem isto, a província é um alvo estreito e sem defesa.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 80 milhares de contos',
+        cost: 80,
+        consequence: {
+          delay: 1,
+          effects: { guine: { controlo: 3, guerrilha: -1.5, apoio: 1 }, meters: { exercito: 0.4, internacional: 0.2 } },
+          letter: {
+            title: 'As guarnições do sul estão de pé',
+            from: 'Capitão-de-mar-guerra Vasco Rodrigues',
+            role: 'Governador-Geral da Guiné',
+            portrait: 'vasco',
+            paragraphs: [
+              'Senhor Presidente, as guarnições de Bissau, Bolama e Catió receberam homens, sacos de areia e baterias. As duas lanchas já patrulham o rio; na semana passada impediram uma travessia nocturna perto de Catió.',
+              'Os chefes das tabancas do sul começaram a mandar-me recados em vez de esperar pela noite. A província continua pequena e exposta — mas já não está sozinha.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 40 milhares',
+        cost: 40,
+        consequence: {
+          delay: 1,
+          effects: { guine: { controlo: 1.2, guerrilha: -0.5 }, meters: { exercito: 0.2 } },
+          letter: {
+            title: 'Metade das guarnições',
+            from: 'Capitão-de-mar-guerra Vasco Rodrigues',
+            role: 'Governador-Geral da Guiné',
+            portrait: 'vasco',
+            paragraphs: [
+              'Senhor Presidente, 40 milhares deram para reforçar Bissau e Bolama e comprar uma lancha. Catió continua com o mesmo pelotão de sempre, e as bolanhas do sul abertas a quem conhece os trilhos.',
+              'Fizemos o que os escudos permitiram. A outra metade da província continua à espera.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — a Marinha e a vizinhança bastam',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { guine: { controlo: -2.5, guerrilha: 2 }, meters: { exercito: -0.5, internacional: -0.3 } },
+          letter: {
+            title: 'O sul ficou entregue aos rios',
+            from: 'Capitão-de-mar-guerra Vasco Rodrigues',
+            role: 'Governador-Geral da Guiné',
+            portrait: 'vasco',
+            paragraphs: [
+              'Senhor Presidente, sem reforços, os postos do sul aguentaram como puderam. Um pelotão de Catió foi surpreendido numa bolanha; três mortos, nove feridos, e as armas ficaram no lodo.',
+              'Os guerrilheiros atravessam os rios à noite como se fossem donos deles. Talvez o sejam.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+  {
+    id: 'req_mendes_licencas',
+    turn: 6,
+    kind: 'verba',
+    from: 'Capitão Álvaro Mendes',
+    role: 'Oficial do Exército em Angola',
+    portrait: 'mendes',
+    title: 'Licenças e rotação para os oficiais do Norte',
+    summary: '50 milhares de contos para licenças, substituições e descanso dos oficiais que estão no mato desde 1961.',
+    letter: [
+      'Senhor Presidente, escrevo-lhe do Norte de Angola, onde muitos de nós não vemos a família desde 1961. Há Capitães que já perderam dois Invernos e duas licenças; os que aguentam, fazem-no por teimosia.',
+      'Peço 50 milhares de contos para pagar licenças, substituições e o descanso dos oficiais do quadro no Norte. Um homem cansado dá ordens piores do que um homem novo.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 50 milhares de contos',
+        cost: 50,
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: 0.8, apoio: 0.4 }, meters: { exercito: 0.5 } },
+          letter: {
+            title: 'Os oficiais já vão de licença',
+            from: 'Capitão Álvaro Mendes',
+            role: 'Oficial do Exército em Angola',
+            portrait: 'mendes',
+            paragraphs: [
+              'Senhor Presidente, a primeira leva de oficiais seguiu para Lisboa no princípio do mês. Os que ficaram parecem outros: sabem que a vez deles chega.',
+              'O comandante do sector disse-me que as ordens passaram a ser cumpridas sem resmungos. Não sei se é dos homens novos ou dos homens descansados. Provavelmente é das duas coisas.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 25 milhares',
+        cost: 25,
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: 0.3 }, meters: { exercito: 0.2 } },
+          letter: {
+            title: 'Metade das licenças',
+            from: 'Capitão Álvaro Mendes',
+            role: 'Oficial do Exército em Angola',
+            portrait: 'mendes',
+            paragraphs: [
+              'Senhor Presidente, 25 milhares deram para metade das licenças. Os mais antigos foram os primeiros; os outros ficaram a contar os meses num papel de parede.',
+              'Já é alguma coisa. Neste momento, nesta guerra, «alguma coisa» é o que se leva para casa.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — a guerra não espera por licenças',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: -0.4 }, meters: { exercito: -0.6 } },
+          letter: {
+            title: 'Ninguém saiu do mato',
+            from: 'Capitão Álvaro Mendes',
+            role: 'Oficial do Exército em Angola',
+            portrait: 'mendes',
+            paragraphs: [
+              'Senhor Presidente, ninguém saiu do mato. Dois alferes pediram passagem para a metrópole por conta própria e um capitão escreveu ao jornal do Exército; a carta não foi publicada.',
+              'Continuamos a cumprir. Mas os homens olham-me e eu já não tenho a certeza de que lhes deva pedir para aguentar mais um Inverno.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- TURN 7 (1963 II)
+  {
+    id: 'req_silvino_aldeamentos',
+    turn: 7,
+    kind: 'verba',
+    from: 'Coronel Silvino Silvério Marques',
+    role: 'Governador-Geral de Angola',
+    portrait: 'silvino',
+    title: 'Aldeamentos e campos no Norte',
+    summary: '110 milhares de contos para aldeamentos junto às guarnições, campos de cultivo e estradas de acesso no Norte.',
+    letter: [
+      'Senhor Presidente, no Norte reconquistámos povoações, mas as sanzalas continuam espalhadas pelo mato, longe das guarnições e perto da guerrilha. Peço 110 milhares de contos para aldeamentos junto às estradas, com campos de cultivo e poços.',
+      'Quem vive à vista da guarnição não alimenta a UPA de noite. Quem vive longe, alimenta quem lá chegar primeiro.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 110 milhares de contos',
+        cost: 110,
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 2, controlo: 1.2 }, meters: { autoridade: 0.3 } },
+          letter: {
+            title: 'Os aldeamentos receberam gente',
+            from: 'Coronel Silvino Silvério Marques',
+            role: 'Governador-Geral de Angola',
+            portrait: 'silvino',
+            paragraphs: [
+              'Senhor Presidente, quatro aldeamentos abriram no Norte, com poços, campos de milho e uma estrada de terra até à guarnição mais próxima. Instalaram-se cento e oitenta famílias que antes viviam dispersas nas sanzalas.',
+              'As queixas são muitas: terras novas, impostos, vizinhos que não escolheram. Mas as colunas da UPA já não encontram quem lhes dê jantar às escondidas naquele sector.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 55 milhares',
+        cost: 55,
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 0.8, controlo: 0.5 } },
+          letter: {
+            title: 'Aldeamentos para metade das sanzalas',
+            from: 'Coronel Silvino Silvério Marques',
+            role: 'Governador-Geral de Angola',
+            portrait: 'silvino',
+            paragraphs: [
+              'Senhor Presidente, 55 milhares deram para abrir dois aldeamentos e melhorar a estrada de um terceiro. Metade das sanzalas continua onde estava, à mercê de quem passa de noite.',
+              'A obra é lenta e cara; sem dinheiro, é apenas lenta.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — a guerra faz-se com fuzis, não com hortas',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: -0.8 }, meters: { autoridade: -0.3 } },
+          letter: {
+            title: 'Os aldeamentos ficaram no papel',
+            from: 'Coronel Silvino Silvério Marques',
+            role: 'Governador-Geral de Angola',
+            portrait: 'silvino',
+            paragraphs: [
+              'Senhor Presidente, os aldeamentos ficaram no papel. As famílias continuam nas sanzalas dispersas; à noite, os guerrilheiros continuam a ser servidos por quem não tem outro remédio.',
+              'Cumpri a sua ordem. Registo apenas que a ordem custou tempo, e que o tempo no Norte se paga em vidas.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+  {
+    id: 'req_mbala_professores',
+    turn: 7,
+    kind: 'verba',
+    from: 'Dr. Joaquim Mbala',
+    role: 'Professor primário em Malanje',
+    portrait: 'mbala',
+    title: 'Uma escola de professores em Malanje',
+    summary: '40 milhares de contos para formar professores da terra em Malanje — escolas primárias para o interior.',
+    letter: [
+      'Senhor Presidente, as escolas de Malanje têm alunos e não têm professores: os que vêm da metrópole não querem ficar, e os que são da terra não têm onde aprender a ensinar. Peço 40 milhares de contos para abrir um curso de professores primários em Malanje.',
+      'Cada professor que sair daqui ensina cinquenta crianças da sua língua e da sua terra. Não lhe peço caridade: peço-lhe gente que fique.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 40 milhares de contos',
+        cost: 40,
+        effects: { flags: { req_professores_sim: true } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 1.2 }, meters: { economia: 0.4, internacional: 0.2 } },
+          letter: {
+            title: 'O curso de professores abriu em Malanje',
+            from: 'Dr. Joaquim Mbala',
+            role: 'Professor primário em Malanje',
+            portrait: 'mbala',
+            paragraphs: [
+              'Senhor Presidente, o curso abriu com trinta e dois alunos — vinte e uma mulheres, onze homens — numa sala emprestada ao seminário. Aprenderam já a ler, a contar e a escrever em português as histórias que sabiam de cor.',
+              'Para o ano estarão em escolas do interior, a ensinar outras crianças. Nunca vi o Governo fazer uma coisa tão depressa que fizesse tanto sentido.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 20 milhares',
+        cost: 20,
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 0.4 } },
+          letter: {
+            title: 'Um curso com metade das cadeiras',
+            from: 'Dr. Joaquim Mbala',
+            role: 'Professor primário em Malanje',
+            portrait: 'mbala',
+            paragraphs: [
+              'Senhor Presidente, 20 milhares deram para dezasseis alunos e uma sala com telhado de zinco. Os outros dezasseis que se apresentaram voltaram para casa à espera de melhor sorte.',
+              'É pouco, e é nosso. Obrigado por não se ter esquecido de Malanje.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — não há verba para formar professores',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: -0.4 } },
+          letter: {
+            title: 'A porta do curso ficou fechada',
+            from: 'Dr. Joaquim Mbala',
+            role: 'Professor primário em Malanje',
+            portrait: 'mbala',
+            paragraphs: [
+              'Senhor Presidente, o curso não abriu. Os alunos que se tinham apresentado foram para as machambas ou para o Congo; dois deles, dizem-me, já estão com o MPLA.',
+              'Continuo a dar aulas com os livros que tenho. E continuo a escrever-lhe, porque prometi que lhe diria o que se passa.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- TURN 8 (1963 III)
+  {
+    id: 'req_nogueira_183',
+    turn: 8,
+    kind: 'politica',
+    from: 'Alberto Franco Nogueira',
+    role: 'Ministro dos Negócios Estrangeiros',
+    portrait: 'nogueira',
+    title: 'A resposta à Resolução 183',
+    summary: 'Decidir se Portugal responde à Resolução 183 com uma amnistia limitada ou com a recusa da competência da ONU.',
+    letter: [
+      'Senhor Presidente, o Conselho de Segurança aprovou a Resolução 183 a 11 de Dezembro: reafirma a autodeterminação, deplora o nosso incumprimento da Resolução 180 e pede uma amnistia como prova de boa-fé, com relatório até 1 de Junho.',
+      'A delegação em Nova Iorque espera instruções. Podemos conceder uma amnistia limitada — gesto que a ONU lerá como abertura — ou recusar a competência do Conselho e manter a linha de sempre.',
+    ],
+    options: [
+      {
+        id: 'amnistia',
+        label: 'Conceder uma amnistia limitada e responder até junho',
+        cost: 0,
+        effects: { flags: { amnistia1963: true }, meters: { internacional: 1.4, opiniao: 0.5, ordem: -0.5, autoridade: -0.3 } },
+      },
+      {
+        id: 'recusar',
+        label: 'Recusar a Resolução 183 e reafirmar a soberania',
+        cost: 0,
+        effects: { flags: { recusa183: true }, meters: { autoridade: 0.8, ordem: 0.4, internacional: -1 } },
+      },
+      {
+        id: 'silencio',
+        label: 'Não responder oficialmente: deixar o assunto cair',
+        cost: 0,
+        effects: { meters: { internacional: -0.3, autoridade: 0.3 } },
+      },
+    ],
+  },
+  {
+    id: 'req_aida_nomes',
+    turn: 8,
+    kind: 'politica',
+    from: 'D. Aida Ramalho',
+    role: 'Mãe de um universitário convocado',
+    portrait: 'aida',
+    title: 'Os nomes dos que não voltam',
+    summary: 'Publicar nos jornais de Natal as listas dos soldados mortos em África, com os seus nomes e terras.',
+    letter: [
+      'Senhor Presidente, o meu Manuel está em Angola há dois anos e este ano talvez não venha. Em Coimbra, no Natal, as mães perguntam umas às outras pelos filhos dos vizinhos porque os jornais não dizem nada.',
+      'Peço-lhe que mande publicar nos jornais de Natal os nomes dos soldados mortos, com a terra de cada um. Não é contra a guerra: é para que ninguém morra duas vezes, no anonimato e no silêncio.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Mandatar a publicação das listas de baixas no Natal',
+        cost: 0,
+        effects: { flags: { nomesNoNatal: true }, meters: { opiniao: 1.3, autoridade: -0.4, ordem: -0.3 } },
+      },
+      {
+        id: 'nao',
+        label: 'Manter o sigilo: a censura não publica baixas',
+        cost: 0,
+        effects: { meters: { autoridade: 0.4, ordem: 0.2, opiniao: -0.9 } },
+      },
+    ],
+  },
 ];
 
 export function requestsForTurn(turn: number): RequestDef[] {

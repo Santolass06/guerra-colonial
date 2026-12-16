@@ -20,7 +20,7 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
     <main className="start-screen">
       <div className="start-vignette" aria-hidden="true" />
       <div className="start-inner">
-        <p className="start-kicker">Livro I · 1961–1962</p>
+        <p className="start-kicker">Livro I–II · 1961–1963</p>
         <h1 className="start-year" aria-label="1961">
           1961
         </h1>
@@ -60,7 +60,7 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
         )}
 
         <p className="start-note">
-          Prólogo + seis trimestres (janeiro de 1961 — dezembro de 1962) · Obra de ficção histórica baseada em factos
+          Prólogo + nove trimestres (janeiro de 1961 — dezembro de 1963) · Obra de ficção histórica baseada em factos
           documentados · Fatia vertical de demonstração.
         </p>
       </div>
@@ -93,7 +93,7 @@ export function PrologueIntro({ onOpen }: { onOpen: () => void }) {
             Lisboa e no Ultramar.
           </p>
           <p>
-            Este caderno acompanha o seu primeiro ano e meio de governo: de janeiro de 1961 a dezembro de 1962. As
+            Este caderno acompanha os seus dois primeiros anos de governo: de janeiro de 1961 a dezembro de 1963. As
             decisões são suas. As consequências também.
           </p>
         </div>
@@ -121,6 +121,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const b = getBriefing(state, state.turn);
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
+  const gu = state.theatres.guine;
   const risk = coupRisk(state);
   const letters = state.inbox.filter((i) => i.turn === state.turn);
   const priv = privateStats(state);
@@ -204,6 +205,27 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               <strong>Clima nos quartéis:</strong> {climate}
             </p>
           </section>
+
+          {state.turn >= 6 && (
+            <section className="panel situation-card guine-card" aria-label="Situação na Guiné" data-testid="guine-card">
+              <h3 className="panel-title">Situação na Guiné</h3>
+              <div className="situation-grid">
+                <div><span>Controlo</span><strong>{Math.round(gu.controlo)}%</strong></div>
+                <div><span>Guerrilha</span><strong>{Math.round(gu.guerrilha)}</strong></div>
+                <div><span>Apoio</span><strong>{Math.round(gu.apoio)}</strong></div>
+                <div><span>Tropas</span><strong>{gu.tropas} mil</strong></div>
+              </div>
+              <p className="situation-caption">
+                Segunda frente aberta em Tite (23 de janeiro de 1963). As bases do PAIGC em Conacri alimentam a infiltração pelas bolanhas e pelos rios.
+              </p>
+              <p className={`situation-note ${gu.controlo < 70 ? 'is-danger' : ''}`}>
+                <strong>Bissau:</strong>{' '}
+                {gu.controlo < 70
+                  ? 'o controlo do território recua; as guarnições do sul pedem meios e as patrulhas fluviais fazem falta.'
+                  : 'as guarnições do sul aguentam; as bolanhas e os rios continuam a ser a chave da província.'}
+              </p>
+            </section>
+          )}
 
           <section className="panel private-card" aria-label="Vida privada: a casa de São Bento" data-testid="private-card">
             <div className="private-head">
@@ -294,7 +316,7 @@ export function EpilogueScreen({
         </div>
 
         <section className="epilogue-seeds">
-          <h2>O que fica para 1963–1974</h2>
+          <h2>O que fica para 1964–1974</h2>
           <ul>
             {ending.seeds.map((s) => (
               <li key={s}>{s}</li>
@@ -303,7 +325,7 @@ export function EpilogueScreen({
         </section>
 
         <section className="epilogue-state">
-          <h2>Estado do País no fim de 1962</h2>
+          <h2>Estado do País no fim de 1963</h2>
           <div className="epilogue-grid">
             {METER_KEYS.map((k) => (
               <div key={k} className="epilogue-meter">
@@ -355,7 +377,7 @@ export function EpilogueScreen({
           </button>
         </div>
         <p className="epilogue-foot">
-          Fim do Livro I. O Livro II (1963–1965) — a Guiné em chamas, a Moçambique a acender-se — está em preparação.
+          Fim do Livro II · 1963. O Livro III (1964–1965) — Moçambique em chamas, a Guiné em guerra e o desgaste — está em preparação.
         </p>
       </article>
     </main>

@@ -1181,5 +1181,213 @@ export const SCENES: SceneDef[] = [
     ],
   },
 
+  {
+    id: 't6_tite',
+    turn: 6,
+    eyebrow: 'Quartel de Tite · Sul da Guiné',
+    dateLabel: '23 de janeiro de 1963',
+    title: 'Tite',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '23 de Janeiro de 1963. Antes do amanhecer, o PAIGC ataca o quartel de Tite, a sul de Bissau. É o primeiro grande ataque da luta armada na Guiné: a província pequena, plana e atravessada por bolanhas acorda em guerra.',
+      },
+      {
+        kind: 'document',
+        text: 'RELATÓRIO DO COMANDO DA GUINÉ — «O ataque foi feito por grupos vindos da fronteira sul, com armas automáticas e morteiros ligeiros. A guarnição resistiu; há mortos e feridos. As bases de abastecimento estão em Conacri. A província tem hoje cerca de dois mil homens para cobrir rios, bolanhas e uma fronteira aberta de duzentos quilómetros.»',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Capitão-de-mar-guerra Vasco Rodrigues',
+        role: 'Governador-Geral da Guiné',
+        portrait: 'vasco',
+        text: 'Senhor Presidente, a Guiné é pequena demais para uma guerra longa e plana demais para se esconder. Ou lhe mandamos meios agora, ou teremos de explicar em Lisboa por que razão Bissau fica a dois dias de marcha de uma base inimiga.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Em Lisboa, o Conselho divide-se. A Guiné parece longe; a Marinha diz que chega; o Exército lembra que em Angola também se dizia o mesmo em 1961.',
+      },
+    ],
+    daysLater: 'Alguns dias depois',
+    choices: [
+      {
+        id: 'reforcar',
+        label: 'Mandar reforços para a Guiné e abrir guarnições no sul.',
+        effects: { reservas: -40, guine: { controlo: -4, guerrilha: 8, apoio: -1.5 }, meters: { exercito: 0.5 } },
+        outcome:
+          'Chegam a Bissau dois batalhões, uma esquadrilha de lanchas e sacos de areia suficientes para guarnecer Bissau, Bolama e Catió. O Governador escreve que os postos do sul já não estão sós. As bolanhas continuam abertas, mas agora há quem as patrulhe.',
+      },
+      {
+        id: 'esperar',
+        label: 'Confiar na Marinha e deixar a Guiné com os meios que tem.',
+        effects: { guine: { controlo: -7, guerrilha: 10, apoio: -2 }, meters: { autoridade: 0.3, exercito: -0.3 } },
+        outcome:
+          'O Governo decide que a Guiné é assunto da Marinha e da vizinhança. Nas semanas seguintes, os ataques multiplicam-se nas bolanhas do sul e os postos avançados passam a ser abastecidos de noite, por barcos, quando o rio deixa.',
+      },
+      {
+        id: 'negociar',
+        label: 'Enviar emissários discretos a Conacri para abrir negociações com o PAIGC.',
+        effects: { guine: { controlo: -6, guerrilha: 8, apoio: -2 }, meters: { internacional: 0.6, opiniao: 0.3, autoridade: -0.3 }, flags: { contactoPaigc1963: true } },
+        outcome:
+          'Os emissários são recebidos em Conacri e voltam com uma condição do PAIGC: liberdades cívicas e negociações de independência. O Governo não aceita; a tentativa esvazia-se em semanas. Em Lisboa, os jornais oficiais não dizem uma palavra; a oposição, em Paris, diz que houve medo de negociar.',
+      },
+    ],
+  },
+  {
+    id: 't7_oua',
+    turn: 7,
+    eyebrow: 'Adis Abeba · Fundação da OUA',
+    dateLabel: '25 de maio de 1963',
+    title: 'A voz da África',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '25 de Maio de 1963. Trinta e dois Estados independentes assinam em Adis Abeba a Carta da Organização da Unidade Africana. Em Dar es Salaam nasce um Comité de Libertação com dinheiro, armas e promessas para os movimentos que lutam contra o colonialismo.',
+      },
+      {
+        kind: 'narrator',
+        text: 'A 31 de Julho, em Nova Iorque, o Conselho de Segurança aprova a Resolução 180: oito votos a favor, três abstenções. O texto afirma que a tese das províncias ultramarinas é contrária à Carta e pede ao Secretário-Geral que estabeleça contactos com Portugal e com os Estados africanos.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Alberto Franco Nogueira',
+        role: 'Ministro dos Negócios Estrangeiros',
+        portrait: 'nogueira',
+        text: 'Senhor Presidente, a OUA mudou o mapa das nossas amizades. Onde antes havia Estados que nos vendiam armas e nos ouviam, haverá agora um comité que financia quem nos combate. E a Resolução 180 já não é uma condenação moral: é um convite a que nos sentemos com os africanos.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Os aliados de Lisboa — Londres, Washington, Paris — dizem em privado que compreendem a posição portuguesa e em público que ela é incómoda. O Vaticano fala de missões e de povos, não de províncias.',
+      },
+    ],
+    daysLater: 'Semanas depois',
+    choices: [
+      {
+        id: 'contra_ofensiva',
+        label: 'Intensificar a diplomacia bilateral: Londres, Washington, Paris e o Vaticano.',
+        effects: { meters: { internacional: 1, autoridade: 0.2 } },
+        outcome:
+          'Franco Nogueira multiplica-se em viagens e memorandos. Em Londres, Whitehall promete «compreensão»; em Washington, o Departamento de Estado fala de África e de paciência; o Vaticano recebe-o com chá e cautela. Portugal ganha alguns meses e nenhum aliado novo.',
+      },
+      {
+        id: 'denunciar',
+        label: 'Denunciar a OUA como instrumento de Moscovo e recusar qualquer contacto.',
+        effects: { meters: { autoridade: 0.5, ordem: 0.3, internacional: -1 }, flags: { recusaOua: true } },
+        outcome:
+          'A resposta é curta e definitiva: Portugal não se senta com quem financia terroristas. Em Lisboa, os jornais aplaudem. Em Adis Abeba e em Dar es Salaam, a delegação portuguesa passa a ter uma cadeira vazia ao lado das dos movimentos.',
+      },
+      {
+        id: 'contactos',
+        label: 'Aceitar contactos discretos com Estados africanos moderados.',
+        effects: { meters: { internacional: 0.6, autoridade: -0.2 }, flags: { contactosAfrican1963: true } },
+        outcome:
+          'Por intermédio de um embaixador sul-americano, Lisboa envia sinais a dois Estados africanos que não querem Moscovo em África. As conversas não produzem nada de imediato — mas, pela primeira vez, há africanos dispostos a ouvir Lisboa sem que seja pela imprensa.',
+      },
+    ],
+  },
+  {
+    id: 't7_declaracao',
+    turn: 7,
+    eyebrow: 'Emissão nacional · Rádio e imprensa',
+    dateLabel: '12 de agosto de 1963',
+    title: 'Não está para venda',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '12 de Agosto de 1963. Três semanas depois da Resolução 180, o Presidente do Conselho fala ao País pelo rádio e pela imprensa. A declaração foi escrita e reescrita durante dias; o Governo, os embaixadores e as províncias esperam a linha final.',
+      },
+      {
+        kind: 'document',
+        text: 'DECLARAÇÃO SOBRE POLÍTICA ULTRAMARINA (12 de Agosto de 1963) — «Portugal não está para venda.» «Angola é uma criação portuguesa e não existe sem Portugal.» E mais adiante: se for necessário, o povo português «se pronunciará em acto solene e público sobre o que pensa da política ultramarina».',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Nuno de Vasconcelos',
+        role: 'Chefe de Gabinete',
+        portrait: 'aide',
+        text: 'Senhor Presidente, a frase sobre o acto solene e público está no discurso há duas versões e ninguém lhe tocou. Se for levada a sério, muda tudo — e não só em Nova Iorque. A União Nacional e os generais vão perguntar quem vota, sobre o quê e com que garantias.',
+      },
+      {
+        kind: 'narrator',
+        text: 'A Rua grita «Portugal não está para venda» e os jornais da situação falam de firmeza. Em Nova Iorque, os delegados africanos lêem a declaração com atenção e anotam a única frase que abre uma porta: a do acto solene e público.',
+      },
+    ],
+    daysLater: 'Na semana seguinte',
+    choices: [
+      {
+        id: 'firmeza',
+        label: 'Fechar a porta: a declaração é a política e não há consulta nem negociação.',
+        effects: { meters: { autoridade: 0.8, ordem: 0.3, internacional: -0.5 }, flags: { linhaFirme1963: true } },
+        outcome:
+          'A declaração fica como está: firmeza sem consulta. Em Lisboa, os generais respiram aliviados; em Nova Iorque, a delegação portuguesa toma nota de que não há nada para negociar. A palavra «autodeterminação» volta a ser pronunciada à porta fechada — e só em inglês.',
+      },
+      {
+        id: 'consulta',
+        label: 'Levar a sério o «acto solene e público»: prometer consultar o País sobre a política ultramarina.',
+        effects: { meters: { autoridade: -0.4, opiniao: 1, internacional: 0.6 }, flags: { consultaNacional1963: true } },
+        outcome:
+          'O gabinete começa a estudar o que seria uma consulta nacional: quem votaria, com que perguntas e que garantias. O País não sabe ainda se é para levar a sério; a União Nacional também não. Mas em Nova Iorque e em Londres, pela primeira vez, há quem pergunte o que Portugal faria se o povo falasse.',
+      },
+      {
+        id: 'autonomia',
+        label: 'Anunciar um estudo de autonomia progressiva para as províncias.',
+        effects: { meters: { internacional: 0.8, autoridade: -0.6, exercito: -0.3 }, flags: { autonomia1963: true } },
+        outcome:
+          'Ao lado da firmeza, o Governo anuncia que mandou estudar uma autonomia progressiva para as províncias. Os colonos do Norte chamam-lhe traição em voz alta; os generais fazem cara feia; alguns africanos que já não acreditam em Lisboa ficam, por um instante, a olhar para a porta.',
+      },
+    ],
+  },
+  {
+    id: 't8_resolucao_183',
+    turn: 8,
+    eyebrow: 'Conselho de Segurança · Nova Iorque',
+    dateLabel: '11 de dezembro de 1963',
+    title: 'Onze de Dezembro',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '11 de Dezembro de 1963. O Conselho de Segurança aprova a Resolução 183: dez votos a favor, nenhum contra, a França absteve-se. O texto deplora que os contactos entre Portugal e os Estados africanos tenham falhado, reafirma o direito à autodeterminação e pede a Portugal uma amnistia como prova de boa-fé.',
+      },
+      {
+        kind: 'document',
+        text: 'RESOLUÇÃO 183 (1963) — «... deplora que os contactos estabelecidos em cumprimento da resolução 180 não tenham conduzido a acordo... reafirma o direito dos povos à autodeterminação... apela a Portugal para que conceda uma amnistia como prova de boa-fé... pede ao Governo português que informe o Secretário-Geral até 1 de Junho de 1964.»',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Alberto Franco Nogueira',
+        role: 'Ministro dos Negócios Estrangeiros',
+        portrait: 'nogueira',
+        text: 'Senhor Presidente, a resolução não nos obriga a nada que não tenhamos recusado. Mas a palavra amnistia é a única que ainda nos pode comprar tempo em Nova Iorque. Se a recusarmos em bloco, ficamos sitiados até à próxima resolução — e haverá sempre uma próxima.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Em Lisboa, o Natal aproxima-se. Nas casas onde há soldados em África, as cartas contam mais do que os jornais; nas chancelarias, os telegramas contam mais do que tudo.',
+      },
+    ],
+    daysLater: 'Dias depois',
+    choices: [
+      {
+        id: 'amnistia',
+        label: 'Conceder uma amnistia limitada e responder por escrito até junho.',
+        effects: { flags: { amnistia1963: true }, meters: { internacional: 1.4, opiniao: 0.6, ordem: -0.5, autoridade: -0.3 } },
+        outcome:
+          'O Governo prepara uma amnistia limitada — libertação de alguns presos políticos, pena suspensa para outros — e promete responder à ONU até Junho. Em Nova Iorque, os delegados reconhecem o gesto sem se iludirem; em Lisboa, a ala dura fala de fraqueza e a oposição não acredita.',
+      },
+      {
+        id: 'recusar',
+        label: 'Recusar a resolução e reafirmar a soberania.',
+        effects: { flags: { recusa183: true }, meters: { autoridade: 0.6, ordem: 0.4, internacional: -1 } },
+        outcome:
+          'A resposta de Lisboa é uma recusa e uma afirmação de soberania. Os jornais da situação falam de dignidade; em Nova Iorque, a delegação portuguesa começa a preparar o relatório de Junho como quem prepara uma trincheira.',
+      },
+      {
+        id: 'silencio',
+        label: 'Não responder: deixar a resolução cair no esquecimento.',
+        effects: { flags: { silencio183: true }, meters: { internacional: -0.4, autoridade: 0.2 } },
+        outcome:
+          'O Governo não responde oficialmente. A resolução fica sem destinatário; o Secretário-Geral anota o silêncio de Lisboa. Em Lisboa, ninguém fala dela; em Nova Iorque, ninguém a esquece.',
+      },
+    ],
+  },
   ...PRIVATE_SCENES,
 ];

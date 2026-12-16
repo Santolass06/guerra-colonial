@@ -33,6 +33,15 @@ export const PRIVATE_DELTAS: Record<string, PrivateDelta> = {
   'priv_t5:ceia': { saude: 5, casa: 8 },
   'priv_t5:trabalhar': { saude: -6, casa: -4 },
   'priv_t5:brinde': { saude: 2, casa: 5 },
+  'priv_t6:jantar': { saude: 5, casa: 7 },
+  'priv_t6:ministros': { saude: -2, casa: -2 },
+  'priv_t6:trabalhar': { saude: -6, casa: -3 },
+  'priv_t7:ouvir': { saude: 4, casa: 6 },
+  'priv_t7:fechar': { saude: -2, casa: -5 },
+  'priv_t7:carta': { saude: 2, casa: 4 },
+  'priv_t8:mesa': { saude: 5, casa: 8 },
+  'priv_t8:igreja': { saude: 3, casa: 4 },
+  'priv_t8:gabinete': { saude: -6, casa: -4 },
 };
 
 export interface PrivateStats {
@@ -51,7 +60,7 @@ function clampPct(n: number): number {
 export function privateStats(state: GameState): PrivateStats {
   let saude = PRIVATE_BASE.saude;
   let casa = PRIVATE_BASE.casa;
-  for (let t = 0; t <= 5; t++) {
+  for (let t = 0; t <= 8; t++) {
     const choice = state.flags[`priv_t${t}`];
     if (typeof choice !== 'string') continue;
     const d = PRIVATE_DELTAS[`priv_t${t}:${choice}`];
@@ -115,11 +124,28 @@ export function privateEpilogue(state: GameState): string {
     parts.push('O novo motorista é pontual e não fala; o lugar do Sr. Rebola à mesa da cozinha continua vazio.');
   }
   if (state.flags.priv_t5 === 'ceia') {
-    parts.push('A última noite do ano foi passada à mesa da cozinha, com bacalhau, arroz doce e os sinos da cidade ao longe.');
+    parts.push('A última noite de 1962 foi passada à mesa da cozinha, com bacalhau, arroz doce e os sinos da cidade ao longe.');
   } else if (state.flags.priv_t5 === 'brinde') {
-    parts.push('Na última noite do ano, D. Helena e o Dr. Vasconcelos brindaram em São Bento como se fossem gente da casa — e, por uma hora, foram.');
+    parts.push('Na última noite de 1962, D. Helena e o Dr. Vasconcelos brindaram em São Bento como se fossem gente da casa — e, por uma hora, foram.');
   } else if (state.flags.priv_t5 === 'trabalhar') {
-    parts.push('Na última noite do ano, Salazar ficou no gabinete; uma fatia de arroz doce esfriou em cima dos papéis.');
+    parts.push('Na última noite de 1962, Salazar ficou no gabinete; uma fatia de arroz doce esfriou em cima dos papéis.');
+  }
+  if (state.flags.priv_t6 === 'jantar') {
+    parts.push('No setenta e quatro.º aniversário, houve bolo de azeite e vinho do Dão à mesa da cozinha, e ninguém falou de guerra durante uma hora.');
+  } else if (state.flags.priv_t6 === 'ministros' || state.flags.priv_t6 === 'trabalhar') {
+    parts.push('No setenta e quatro.º aniversário, o bolo de azeite ficou na mesa da cozinha e o Presidente do Conselho passou o dia nos despachos.');
+  }
+  if (state.flags.priv_t7 === 'ouvir' || state.flags.priv_t7 === 'carta') {
+    parts.push('O Dr. Antero continuou a dizer-lhe o que pensava, mesmo quando discordava — e Salazar continuou a ouvi-lo.');
+  } else if (state.flags.priv_t7 === 'fechar') {
+    parts.push('Depois da discussão de Agosto, o Dr. Antero passou a telefonar antes de aparecer.');
+  }
+  if (state.flags.priv_t8 === 'mesa') {
+    parts.push('A noite de Natal de 1963 foi passada à mesa da cozinha, com a casa cheia e o Dr. Antero a contar histórias do Fundão.');
+  } else if (state.flags.priv_t8 === 'igreja') {
+    parts.push('Na missa do Galo de 1963, Salazar voltou a pé para São Bento, de colarinho levantado, ao lado do Dr. Antero.');
+  } else if (state.flags.priv_t8 === 'gabinete') {
+    parts.push('Na noite de Natal de 1963, a luz do gabinete ficou acesa até de madrugada; o jantar esfriou na mesa da cozinha.');
   }
   return parts.join(' ');
 }
@@ -438,6 +464,155 @@ export const PRIVATE_SCENES: SceneDef[] = [
         effects: { flags: { priv_t5: 'brinde' } },
         outcome:
           'A secretária e o chefe de gabinete chegam às onze e meia, cheios de cerimónia, e saem à meia-noite e um quarto a rir de uma anedota que D. Emília contou. Salazar despede-se de todos à porta, como fazia o professor depois da aula.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t6',
+    turn: 6,
+    eyebrow: 'Residência de São Bento · Setenta e quatro anos',
+    dateLabel: 'Abril de 1963',
+    title: 'Os setenta e quatro anos',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Abril de 1963. O Presidente do Conselho faz setenta e quatro anos. D. Emília pôs na mesa da cozinha um bolo de azeite com amêndoas e o Dr. Antero apareceu com uma garrafa de vinho do Dão, sem ser convidado.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Antero Guedes',
+        role: 'Médico e amigo de Coimbra',
+        portrait: 'guedes',
+        text: 'Vossa Excelência faz hoje setenta e quatro anos e ainda pensa que o País não anda sem ele. Deixe-me dizer-lhe uma coisa de médico: o País anda, mas o coração é que não perdoa. Coma o bolo e não fale de Angola esta noite.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Emília Pais',
+        role: 'Governanta da residência de São Bento',
+        portrait: 'emilia',
+        text: 'Senhor Presidente, os ministros já mandaram os cartões para cima da mesa do gabinete. Se quiser, sirvo o jantar primeiro e o senhor recebe-os depois. Ou não recebe ninguém: também é um direito.',
+      },
+    ],
+    daysLater: 'Na manhã seguinte',
+    choices: [
+      {
+        id: 'jantar',
+        label: 'Jantar com os dois à mesa da cozinha, sem telefones nem despachos.',
+        effects: { flags: { priv_t6: 'jantar' } },
+        outcome:
+          'Comem sopa de feijão, bolo de azeite e queijo. O Dr. Antero conta histórias de Coimbra que Salazar já ouviu vinte vezes e ouve como se fossem novas. Às dez e meia, D. Emília apaga a luz da cozinha e ninguém fala de Angola.',
+      },
+      {
+        id: 'ministros',
+        label: 'Receber os cumprimentos dos ministros e voltar aos despachos antes do almoço.',
+        effects: { flags: { priv_t6: 'ministros' }, meters: { autoridade: 0.4 } },
+        outcome:
+          'Os ministros passam pelo gabinete em fila, apertam a mão e deixam frases curtas. O bolo de azeite fica na mesa da cozinha entre duas pilhas de despachos. Ao fim da tarde, D. Emília encontra-o intacto e cobre-o com um pano.',
+      },
+      {
+        id: 'trabalhar',
+        label: 'Trabalhar até tarde: o Orçamento não espera por aniversários.',
+        effects: { flags: { priv_t6: 'trabalhar' }, meters: { autoridade: 0.4 } },
+        outcome:
+          'A luz do gabinete fica acesa até à uma da manhã. O Dr. Antero volta para o Fundão sem ter comido o bolo; D. Emília guarda-lhe uma fatia numa caixa de lata, para o ano.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t7',
+    turn: 7,
+    eyebrow: 'Residência de São Bento · A discussão na sala',
+    dateLabel: 'Agosto de 1963',
+    title: 'A discussão na sala',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Agosto de 1963. A declaração do dia 12 ainda está nos jornais quando o Dr. Antero aparece a São Bento com um recorte no bolso do casaco. D. Emília serve o café e fica na porta.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t6 === 'jantar',
+        text: 'Desde o jantar de aniversário, o Dr. Antero deixou de esperar convite para entrar.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Antero Guedes',
+        role: 'Médico e amigo de Coimbra',
+        portrait: 'guedes',
+        text: 'Vossa Excelência disse que o povo se podia pronunciar em acto solene e público. Se falava a sério, óptimo. Se era para inglês ver, pior — porque há gente que acreditou. E os homens que acreditam são os que depois se cansam.',
+      },
+    ],
+    daysLater: 'Na manhã seguinte',
+    choices: [
+      {
+        id: 'ouvir',
+        label: 'Ouvir o Dr. Antero até ao fim, mesmo quando ele discorda.',
+        effects: { flags: { priv_t7: 'ouvir' } },
+        outcome:
+          'Salazar deixa-o falar durante vinte minutos sem o interromper. Quando o médico se cala, diz apenas: «Tem razão em uma coisa: o povo não é um decálogo.» O Dr. Antero guarda o recorte no bolso e serve-se de mais café.',
+      },
+      {
+        id: 'fechar',
+        label: 'Responder que a política não se discute à mesa.',
+        effects: { flags: { priv_t7: 'fechar' }, meters: { autoridade: 0.3 } },
+        outcome:
+          'A resposta é seca e definitiva. O Dr. Antero dobra o recorte, levanta-se e despede-se com uma vénia exagerada. À porta, diz a D. Emília: «Quando ele quiser um médico, já sabe onde estou.»',
+      },
+      {
+        id: 'carta',
+        label: 'Escrever-lhe uma carta à mão no dia seguinte.',
+        effects: { flags: { priv_t7: 'carta' } },
+        outcome:
+          'Na manhã seguinte, D. Emília leva ao correio um envelope com a letra miúda do Presidente do Conselho. O Dr. Antero responde por postal, duas linhas: «Recebida. Venho almoçar no domingo. Levo o vinho.»',
+      },
+    ],
+  },
+  {
+    id: 'priv_t8',
+    turn: 8,
+    eyebrow: 'Residência de São Bento · Noite de Natal de 1963',
+    dateLabel: 'Dezembro de 1963',
+    title: 'O Natal de 1963',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '24 de Dezembro de 1963. Lisboa enfeita-se para o Natal. Em São Bento, D. Emília pôs a toalha boa na mesa da cozinha e o Dr. Antero chegou ao fim da tarde com um saco de castanhas.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t7 === 'fechar',
+        text: 'Desde a discussão de Agosto, o Dr. Antero tinha telefonado antes de aparecer. Esta noite não telefonou — bateu à porta como antigamente.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Emília Pais',
+        role: 'Governanta da residência de São Bento',
+        portrait: 'emilia',
+        text: 'Vossa Excelência faz anos em Abril, mas hoje é a noite mais comprida do ano. Assar as castanhas leva meia hora; a missa do Galo é à meia-noite. Escolha o senhor o que lhe faz bem.',
+      },
+    ],
+    daysLater: 'Na manhã de Natal',
+    choices: [
+      {
+        id: 'mesa',
+        label: 'Sentar-se à mesa da cozinha e deixar que falem eles.',
+        effects: { flags: { priv_t8: 'mesa' } },
+        outcome:
+          'Comem bacalhau, castanhas e arroz doce. O Dr. Antero conta histórias do Fundão e D. Emília ri até lhe doerem as costas. Salazar ouve mais do que fala; quando dá por si, passou da meia-noite e ninguém lhe lembrou os despachos.',
+      },
+      {
+        id: 'igreja',
+        label: 'Ir à missa do Galo com o Dr. Antero e voltar a pé para casa.',
+        effects: { flags: { priv_t8: 'igreja' } },
+        outcome:
+          'Os dois sobem a pé até São Bento, de colarinho levantado contra o frio. Na rua, poucos os reconhecem; os que reconhecem param e fazem continência. Salazar devolve o cumprimento e pergunta ao Dr. Antero se ainda se lembra do latim do primeiro ano.',
+      },
+      {
+        id: 'gabinete',
+        label: 'Cear depressa e fechar-se no gabinete: os telegramas não esperam pelo Natal.',
+        effects: { flags: { priv_t8: 'gabinete' }, meters: { autoridade: 0.5 } },
+        outcome:
+          'A luz do gabinete fica acesa até de madrugada. Sobre a mesa, três telegramas de Bissau e um relatório de Angola. D. Emília deixa-lhe um prato tapado à porta; quando o levanta, às duas da manhã, o bacalhau está frio.',
       },
     ],
   },

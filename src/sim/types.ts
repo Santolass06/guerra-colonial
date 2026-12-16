@@ -97,6 +97,9 @@ export interface Effect {
   angola?: Partial<
     Pick<TheatreState, 'controlo' | 'guerrilha' | 'apoio' | 'tropas' | 'equipamento' | 'comando'>
   >;
+  guine?: Partial<
+    Pick<TheatreState, 'controlo' | 'guerrilha' | 'apoio' | 'tropas' | 'equipamento' | 'comando'>
+  >;
   flags?: Record<string, number | string | boolean>;
   flagAdd?: Record<string, number>;
 }
@@ -137,6 +140,8 @@ export interface SceneDef {
 
 export interface OperationDef {
   id: string;
+  /** Theatre the operation acts on (default Angola). */
+  theatre?: 'angola' | 'guine';
   name: string;
   blurb: string;
   cost: number;

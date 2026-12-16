@@ -9,6 +9,7 @@ import {
   enterScenes,
   resolveTurn,
   startPrologue,
+  LAST_TURN,
 } from '../src/sim/engine';
 import { isValidGameState, safeParseSave } from '../src/sim/persist';
 import { requestsForTurn } from '../src/content/era1961/requests';
@@ -78,7 +79,7 @@ describe('save validation (persist)', () => {
   it('accepts a completed epilogue save and rejects unknown endings', () => {
     let s = createInitialState();
     s = enterScenes(s, -1);
-    for (let t = -1; t <= 5; t++) {
+    for (let t = -1; t <= LAST_TURN; t++) {
       if (t >= 0) s = enterScenes(s, t);
       while (s.phase === 'scene') {
         s = chooseOption(s, currentScene(s)!.choices[0].id);

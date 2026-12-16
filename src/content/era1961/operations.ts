@@ -68,15 +68,54 @@ export const OPERATIONS: OperationDef[] = [
     flag: 'fronteiraInterditada',
     note: 'Disponível em 1962, com pelo menos 20 mil homens; só pode ser lançada uma vez. Reduz a recuperação da guerrilha no trimestre seguinte.',
   },
+  {
+    id: 'op_aldeamentos',
+    name: 'Aldeamentos e campos de cultivo no Norte',
+    blurb:
+      'Programa de reordenamento rural em Angola: aldeamentos junto às guarnições, campos de cultivo e estradas de acesso, para separar as populações da guerrilha.',
+    cost: 150,
+    minTroops: 18,
+    fromTurn: 5,
+    toTurn: 8,
+    effortBonus: 1.8,
+    extraGovDead: 15,
+    extraCivDead: 110,
+    extraGuerDead: 35,
+    flag: 'aldeamentos',
+    note: 'Disponível em 1962–63, com Ocupação ≥ 40% e pelo menos 18 mil homens em Angola.',
+    requires: { axis: { ocupacao: 40 } },
+  },
+  {
+    id: 'op_guine_patrulhas',
+    theatre: 'guine',
+    name: 'Patrulhas navais e fluviais na Guiné',
+    blurb:
+      'Lanchas e destacamentos de fuzileiros patrulham os rios e as bolanhas do sul da Guiné, cortando as rotas de infiltração do PAIGC a partir de Conacri.',
+    cost: 140,
+    minTroops: 0,
+    fromTurn: 6,
+    toTurn: 8,
+    effortBonus: 1,
+    extraGovDead: 0,
+    extraCivDead: 0,
+    extraGuerDead: 0,
+    note: 'Disponível em 1963. Faz recuar a guerrilha na Guiné e segura o controlo das bolanhas e dos rios.',
+  },
 ];
+
+function yearOfTurn(turn: number): number {
+  return 1961 + Math.floor(turn / 3);
+}
 
 export function requirementText(op: OperationDef): string {
   const parts: string[] = [];
+  if (op.theatre === 'guine') parts.push('Guiné');
   if (op.fromTurn >= 0) {
-    const years = ['1961', '1961', '1961', '1961', '1962', '1962', '1962'];
-    parts.push(`${years[op.fromTurn]}–${years[op.toTurn]}`);
+    const from = yearOfTurn(op.fromTurn);
+    const to = yearOfTurn(op.toTurn);
+    parts.push(from === to ? `${from}` : `${from}–${to}`);
   }
-  parts.push(`≥ ${op.minTroops} mil homens`);
+  if (op.minTroops > 0) parts.push(`≥ ${op.minTroops} mil homens`);
   if (op.requires?.axis) {
     for (const [k, v] of Object.entries(op.requires.axis)) {
       const labels: Record<DoctrineAxis, string> = { mobilidade: 'Mobilidade', ocupacao: 'Ocupação', psicossocial: 'Acção psicológica' };
@@ -101,7 +140,9 @@ export function operationBlockedReason(
   orders: Pick<Orders, 'ramos' | 'doutrina'>,
 ): string | null {
   if (turn < op.fromTurn || turn > op.toTurn) return 'Fora do período disponível';
-  if (troopsAfterOrders < op.minTroops) return `Requer ${op.minTroops} mil homens em Angola`;
+  if ((op.theatre ?? 'angola') === 'angola' && troopsAfterOrders < op.minTroops) {
+    return `Requer ${op.minTroops} mil homens em Angola`;
+  }
   if (op.id === 'op_fronteira' && flags.opFronteiraFeita === true) return 'Já foi lançada';
   if (op.requires?.axis) {
     for (const [k, v] of Object.entries(op.requires.axis)) {
