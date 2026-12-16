@@ -133,6 +133,7 @@ export const PORTRAITS: Record<string, PortraitDef> = {
   },
   cavaleiro: { id: 'cavaleiro', name: 'Fernando Cavaleiro', initials: 'FC', tone: '#3a4034' },
   calvao: { id: 'calvao', name: 'Alpoim Calvão', initials: 'AC', tone: '#34404a' },
+  kaulza: { id: 'kaulza', name: 'Kaúlza de Arriaga', initials: 'KA', tone: '#3a3a32' },
 };
 
 /** Speaker name (as written in scene blocks) → portrait id. */
@@ -172,6 +173,7 @@ export const SPEAKER_PORTRAITS: Record<string, string> = {
   'António Ramalho Eanes': 'eanes',  'Tenente-Coronel Fernando Cavaleiro': 'cavaleiro',
   'Tenente Alpoim Calvão': 'calvao',
   'Alpoim Calvão': 'calvao',
+  'General Kaúlza de Arriaga': 'kaulza',
 
 };
 

@@ -57,8 +57,8 @@ function referenceCtx(profile: (typeof THEATRE_PROFILES)[string]): OpContext {
 
 describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
   it('authors complete profiles, maps, phases, scenes and five outcomes for both pilots', () => {
-    expect(Object.keys(THEATRE_PROFILES).sort()).toEqual(['op_mar_verde', 'op_tridente']);
-    for (const opId of ['op_tridente', 'op_mar_verde']) {
+    expect(Object.keys(THEATRE_PROFILES).sort()).toEqual(['op_aguia', 'op_mar_verde', 'op_no_gordio', 'op_tridente']);
+    for (const opId of ['op_tridente', 'op_mar_verde', 'op_aguia', 'op_no_gordio']) {
       const profile = theatreProfileFor(opId)!;
       expect(profile).toBeDefined();
       expect(OPERATIONS.some((o) => o.id === opId)).toBe(true);
@@ -278,6 +278,41 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     const t26 = afterReport(res26.state);
     expect(t26.phase).toBe('theatre');
     expect(nextTheatreCue(t26).phase).toBe('briefing');
+  });
+
+  it('runs Águia and Nó Górdio as public multi-phase operations with historical baselines', () => {
+    const s13 = stateAt(13);
+    const base13 = resolveTurn(s13, ordersFor(s13, null)).state;
+    const o13 = ordersFor(s13, 'op_aguia');
+    expect(validateOrders(s13, o13)).toEqual([]);
+    const r13 = resolveTurn(s13, o13);
+    expect(r13.state.operationProgress.op_aguia.grade).toBe('historico');
+    expect(r13.state.flags.aguiaFeita).toBe(true);
+    expect(r13.state.theatres.mocambique.controlo).toBeGreaterThan(base13.theatres.mocambique.controlo);
+    expect(r13.state.theatreQueue).toEqual([{ opId: 'op_aguia', sceneId: 'aguia_varredura', phaseIndex: 0 }]);
+    const b14 = nextTheatreCue(afterReport(r13.state));
+    expect(b14.phase).toBe('briefing');
+    const s14 = { ...b14, phase: 'warroom' as const };
+    const r14 = resolveTurn(s14, ordersFor(s14, null));
+    expect(r14.state.theatreQueue).toEqual([{ opId: 'op_aguia', sceneId: 'aguia_planalto', phaseIndex: 1 }]);
+    expect(r14.state.operationProgress.op_aguia.status).toBe('concluida');
+
+    const s25 = stateAt(25);
+    const base25 = resolveTurn(s25, ordersFor(s25, null)).state;
+    const o25 = ordersFor(s25, 'op_no_gordio');
+    expect(validateOrders(s25, o25)).toEqual([]);
+    const r25 = resolveTurn(s25, o25);
+    expect(r25.state.operationProgress.op_no_gordio.grade).toBe('historico');
+    expect(r25.state.flags.noGordioFeito).toBe(true);
+    expect(r25.state.theatres.mocambique.controlo).toBeGreaterThan(base25.theatres.mocambique.controlo);
+    expect(r25.report.warnings.some((w) => w.includes('Nó Górdio'))).toBe(true);
+    expect(r25.state.theatreQueue).toEqual([{ opId: 'op_no_gordio', sceneId: 'nogordio_cerco', phaseIndex: 0 }]);
+    const b26 = nextTheatreCue(afterReport(r25.state));
+    expect(b26.phase).toBe('briefing');
+    const s26 = { ...b26, phase: 'warroom' as const };
+    const r26 = resolveTurn(s26, ordersFor(s26, null));
+    expect(r26.state.theatreQueue).toEqual([{ opId: 'op_no_gordio', sceneId: 'nogordio_tete', phaseIndex: 1 }]);
+    expect(r26.state.operationProgress.op_no_gordio.status).toBe('concluida');
   });
 
   it('applies funding trade-offs, alternate-history flags and plan validation', () => {

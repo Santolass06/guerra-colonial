@@ -30,6 +30,32 @@ export const THEATRE_MAPS: Record<string, TheatreMapDef> = {
       { id: 'r_como_cachil', from: 'como', to: 'cachil', kind: 'terra', phase: 1 },
     ],
   },
+  cabo_delgado: {
+    id: 'cabo_delgado',
+    title: 'Moçambique · planalto dos Macondes e Tete (esquema)',
+    viewBox: '0 0 640 400',
+    shapes: [
+      { d: 'M 500 0 C 540 80 510 150 560 220 C 600 280 580 340 620 400', kind: 'costa' },
+      { d: 'M 0 160 C 100 130 170 170 250 150 C 330 130 400 170 520 150', kind: 'rio' },
+      { d: 'M 60 0 C 90 80 70 150 110 230 C 150 310 220 360 300 400', kind: 'fronteira' },
+      { d: 'M 170 90 C 250 60 360 70 430 110 C 480 140 470 210 390 230 C 300 250 200 220 160 170 Z', kind: 'planalto' },
+    ],
+    points: [
+      { id: 'mueda', x: 210, y: 150, label: 'Mueda', kind: 'base' },
+      { id: 'nangololo', x: 285, y: 115, label: 'Nangololo', kind: 'ponto' },
+      { id: 'miteda', x: 350, y: 170, label: 'Miteda', kind: 'ponto' },
+      { id: 'gungunhana', x: 415, y: 125, label: 'Base A · Gungunhana', kind: 'objectivo' },
+      { id: 'base_moz', x: 455, y: 185, label: 'Base B · Moçambique', kind: 'objectivo' },
+      { id: 'nampula', x: 490, y: 270, label: 'Base C · Nampula', kind: 'objectivo' },
+      { id: 'tete', x: 150, y: 330, label: 'Tete', kind: 'ponto' },
+    ],
+    routes: [
+      { id: 'r_mueda_gungunhana', from: 'mueda', to: 'gungunhana', kind: 'terra', phase: 0 },
+      { id: 'r_mueda_moz', from: 'mueda', to: 'base_moz', kind: 'terra', phase: 0 },
+      { id: 'r_mueda_nampula', from: 'mueda', to: 'nampula', kind: 'terra', phase: 0 },
+      { id: 'r_planalto_tete', from: 'mueda', to: 'tete', kind: 'terra', phase: 1 },
+    ],
+  },
   conakry: {
     id: 'conakry',
     title: 'Conacri · noite de 21–22 de novembro de 1970 (esquema)',

@@ -451,6 +451,9 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
     if (scored.grade === 'falha' && profile.secrecy !== 'publica') {
       warnings.push(`${profile.name} falhou: ${outcome.outcome}`);
     }
+    if (opId === 'op_no_gordio' && scored.grade !== 'falha') {
+      warnings.push('Nó Górdio tomou os objectivos, mas as bases da FRELIMO estavam abandonadas: a população saiu e a guerrilha desloca-se para Tete.');
+    }
   }
   return { state: { ...s, theatreQueue: [...s.theatreQueue, ...cues] }, notes, press, warnings };
 }
@@ -566,15 +569,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   if (mozActive) {
     const aguia = mozOps.some((o) => o.id === 'op_aguia');
     const tete = mozOps.some((o) => o.id === 'op_tete');
-    const noGordio = mozOps.some((o) => o.id === 'op_no_gordio');
     const marosca = mozOps.some((o) => o.id === 'op_marosca');
-    if (noGordio) {
-      mo.controlo = clamp(mo.controlo + 2.4, 8, 98);
-      mo.guerrilha = clamp(mo.guerrilha - 0.8, 4, 100);
-      mo.apoio = clamp(mo.apoio - 1.2, 4, 100);
-      flags.noGordioFeito = true;
-      pendingWarnings.push('Nó Górdio tomou os objectivos, mas as bases da FRELIMO estavam abandonadas: a população saiu e a guerrilha desloca-se para Tete.');
-    }
     if (marosca) {
       mo.controlo = clamp(mo.controlo + 0.8, 8, 98);
       mo.apoio = clamp(mo.apoio - 1.5, 4, 100);
@@ -586,12 +581,6 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
       mo.apoio = clamp(mo.apoio + 0.3, 4, 100);
       mo.guerrilha = clamp(mo.guerrilha - 0.2, 4, 100);
       flags.sectorF = true;
-    }
-    if (aguia) {
-      mo.controlo = clamp(mo.controlo + 2.6, 8, 98);
-      mo.guerrilha = clamp(mo.guerrilha - 0.7, 4, 100);
-      mo.apoio = clamp(mo.apoio - 1.0, 4, 100);
-      flags.aguiaFeita = true;
     }
     mo.guerrilha = clamp(mo.guerrilha + 1.9 - (aguia ? 0.5 : 0) + (100 - mo.controlo) * 0.012, 4, 100);
     mo.controlo = clamp(mo.controlo - (mo.guerrilha > 22 ? 0.9 : 0.4) + (aguia ? 0.6 : 0), 8, 98);
