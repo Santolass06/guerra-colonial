@@ -69,7 +69,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
   }, [state.chosenChoiceId]);
 
   useEffect(() => {
-    if (revealed > 1) lastBlockRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (revealed > 1) lastBlockRef.current?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
   }, [revealed]);
 
   if (!scene) return null;

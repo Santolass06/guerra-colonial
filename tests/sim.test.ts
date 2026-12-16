@@ -14,8 +14,8 @@ import {
   validateOrders,
   STATE_VERSION,
   LAST_TURN,
-  EXTRA_POOL,
 } from '../src/sim/engine';
+import { requestsForTurn } from '../src/content/era1961/requests';
 import { METER_KEYS, type DoctrineAxis, type GameState, type Orders } from '../src/sim/types';
 import { computeEndingId, coupRisk } from '../src/content/era1961/endings';
 import { SCENES } from '../src/content/era1961/scenes';
@@ -38,7 +38,19 @@ function orders(partial: LegacyOrderInput = {}): Orders {
     doutrinaMix = doutrina;
   }
   const ops = operacoes ?? (operacao ? [operacao] : []);
-  return { ...base, ...rest, alloc: { ...base.alloc, ...(partial.alloc ?? {}) }, ramos: { ...base.ramos, ...(partial.ramos ?? {}) }, doutrina: doutrinaMix, operacoes: ops };
+  return { ...base, ...rest, answers: { ...(partial.answers ?? {}) }, ramos: { ...base.ramos, ...(partial.ramos ?? {}) }, doutrina: doutrinaMix, operacoes: ops };
+}
+
+/** Answer every pending request of the current quarter with the preferred option (or the last one). */
+function withAnswers(state: GameState, o: Orders, prefer = 'nao'): Orders {
+  const answers = { ...o.answers };
+  for (const req of requestsForTurn(state.turn)) {
+    if (!answers[req.id]) {
+      const opt = req.options.find((x) => x.id === prefer) ?? req.options[req.options.length - 1];
+      answers[req.id] = opt.id;
+    }
+  }
+  return { ...o, answers };
 }
 
 function runScenes(state: GameState, picks: Record<string, string>): GameState {
@@ -74,7 +86,7 @@ function playFull(
       s = runScenes(s, picks);
     }
     expect(s.phase).toBe('warroom');
-    const o = ordersByTurn(t, s);
+    const o = withAnswers(s, ordersByTurn(t, s));
     expect(validateOrders(s, o)).toEqual([]);
     const res = resolveTurn(s, o);
     s = afterReport(res.state);
@@ -82,15 +94,14 @@ function playFull(
   return { state: s, scenesSeen };
 }
 
-const histAlloc = { reforcos: 200, desenvolvimento: 150, educacao: 100, propaganda: 200, diplomacia: 150 };
 const historicalOrders = (turn: number, s: GameState): Orders => {
   const doutrina = turn >= 3 ? 'ocupacao' : 'movel';
-  if (turn === 0) return orders({ alloc: histAlloc, doutrina, contingente: 15 });
-  if (turn === 1) return orders({ alloc: histAlloc, doutrina, contingente: 5, operacao: s.theatres.angola.tropas + 5 >= 12 ? 'op_norte' : null });
-  if (turn === 2) return orders({ alloc: histAlloc, doutrina, contingente: 5 });
-  if (turn === 3) return orders({ alloc: histAlloc, doutrina, contingente: 5 });
-  if (turn === 4) return orders({ alloc: histAlloc, doutrina, contingente: 5, operacao: s.theatres.angola.tropas + 5 >= 20 ? 'op_fronteira' : null });
-  return orders({ alloc: histAlloc, doutrina, contingente: 0 });
+  if (turn === 0) return orders({ doutrina, contingente: 15 });
+  if (turn === 1) return orders({ doutrina, contingente: 5, operacao: s.theatres.angola.tropas + 5 >= 12 ? 'op_norte' : null });
+  if (turn === 2) return orders({ doutrina, contingente: 5 });
+  if (turn === 3) return orders({ doutrina, contingente: 5 });
+  if (turn === 4) return orders({ doutrina, contingente: 5, operacao: s.theatres.angola.tropas + 5 >= 20 ? 'op_fronteira' : null });
+  return orders({ doutrina, contingente: 0 });
 };
 
 describe('simulation core', () => {
@@ -108,13 +119,13 @@ describe('simulation core', () => {
     expect(s.theatres.mocambique).toBeDefined();
   });
 
-  it('runs a full historical-like playthrough with 6 turns and 14 scenes', () => {
+  it('runs a full historical-like playthrough with 6 turns and 15 scenes after the prologue', () => {
     const { state, scenesSeen } = playFull({}, historicalOrders);
     expect(state.phase).toBe('epilogue');
     expect(state.turn).toBe(LAST_TURN);
     expect(state.reports).toHaveLength(6);
     expect(state.endingId).toBeTruthy();
-    expect(scenesSeen).toHaveLength(14);
+    expect(scenesSeen).toHaveLength(15);
     expect(state.casualties.militares).toBeGreaterThan(200);
     expect(state.casualties.civis).toBeGreaterThan(2000);
     expect(state.history).toHaveLength(1 + scenesSeen.length);
@@ -126,7 +137,6 @@ describe('simulation core', () => {
   it('rewards troop commitment and punishes neglect of Angola', () => {
     const neglectOrders = (_turn: number, _s: GameState): Orders =>
       orders({
-        alloc: { reforcos: 0, desenvolvimento: 0, educacao: 200, propaganda: 300, diplomacia: 300 },
         contingente: 0,
         doutrina: 'psicossocial',
         operacao: null,
@@ -194,24 +204,57 @@ describe('simulation core', () => {
     expect(computeEndingId(state)).toBe(state.endingId);
   });
 
-  it('validates orders and accounts reserves', () => {
+  it('validates orders, request answers and accounts reserves', () => {
     let s = startPrologue(createInitialState());
     s = enterScenes(s, -1);
     s = runScenes(s, {});
     s = enterScenes(s, 0);
     s = runScenes(s, {});
     expect(s.phase).toBe('warroom');
-    const tooMuch = orders({ alloc: { reforcos: 500, desenvolvimento: 500, educacao: 0, propaganda: 0, diplomacia: 0 } });
-    expect(validateOrders(s, tooMuch).length).toBeGreaterThan(0);
-    expect(() => resolveTurn(s, tooMuch)).toThrow();
-    const ok = orders({ alloc: { reforcos: 200, desenvolvimento: 200, educacao: 100, propaganda: 100, diplomacia: 100 }, contingente: 10 });
+    // Missing answers are rejected.
+    const unanswered = orders({ contingente: 5 });
+    expect(validateOrders(s, unanswered).length).toBeGreaterThan(0);
+    expect(() => resolveTurn(s, unanswered)).toThrow();
+    // Contingent must be a multiple of 5; doctrine/branch mixes must sum 100.
+    expect(validateOrders(s, withAnswers(s, orders({ contingente: 7 }))).length).toBeGreaterThan(0);
+    expect(validateOrders(s, { ...withAnswers(s, orders()), doutrina: { mobilidade: 100, ocupacao: 0, psicossocial: 10 } }).length).toBeGreaterThan(0);
+    expect(validateOrders(s, { ...withAnswers(s, orders()), ramos: { exercito: 50, forcaAerea: 50, fuzileiros: 10 } }).length).toBeGreaterThan(0);
+    // Valid order: answered requests (one conceded, one refused) and a contingent.
+    const ok: Orders = {
+      ...withAnswers(s, orders({ contingente: 10 })),
+      answers: { ...withAnswers(s, orders()).answers, req_estrada: 'sim', req_piso: 'x' } as Record<string, string>,
+    };
+    delete (ok.answers as Record<string, string>).req_piso;
     expect(validateOrders(s, ok)).toEqual([]);
     const estimate = estimatedReservesAfter(s, ok);
     const res = resolveTurn(s, ok);
     expect(res.state.reservas).toBe(estimate);
     expect(res.state.phase).toBe('report');
-    expect(res.report.before.meters.autoridade).not.toBeNaN();
+    expect(res.state.requests.req_estrada).toBe('sim');
+    expect(res.report.narrative.join(' ')).toContain('Pedidos do trimestre');
     expect(res.report.war.tropas).toBe(s.theatres.angola.tropas + 10);
+  });
+
+  it('delivers delayed request consequences as letters in the inbox', () => {
+    let s = startPrologue(createInitialState());
+    s = enterScenes(s, -1);
+    s = runScenes(s, {});
+    s = enterScenes(s, 0);
+    s = runScenes(s, {});
+    const o = {
+      ...withAnswers(s, orders({ contingente: 15 }), 'nao'),
+      answers: { ...withAnswers(s, orders(), 'nao').answers, req_estrada: 'sim', req_escola: 'sim' },
+    };
+    const res = resolveTurn(s, o);
+    s = afterReport(res.state);
+    // Turn 1 begins: delayed letters with delay 1 (estrada) arrive in the inbox.
+    expect(s.phase).toBe('briefing');
+    expect(s.turn).toBe(1);
+    expect(s.inbox.some((i) => i.requestId === 'req_estrada')).toBe(true);
+    expect(s.inbox.some((i) => i.requestId === 'req_escola')).toBe(false);
+    // Effects of the conceded road applied: equipment and control are higher than a plain run.
+    expect(s.flags.req_escola_sim).toBe(true);
+    expect(s.theatres.angola.equipamento).toBeGreaterThan(25);
   });
 
   it('handles deficit warnings when reserves go negative', () => {
@@ -221,14 +264,7 @@ describe('simulation core', () => {
     s = enterScenes(s, 0);
     s = runScenes(s, {});
     const spent = { ...s, reservas: -50 };
-    const res = resolveTurn(
-      spent,
-      orders({
-        alloc: { reforcos: 400, desenvolvimento: 400, educacao: 0, propaganda: 0, diplomacia: 0 },
-        contingente: 30,
-        operacao: null,
-      }),
-    );
+    const res = resolveTurn(spent, withAnswers(spent, orders({ contingente: 30 })));
     expect(res.report.warnings.some((w) => w.includes('reservas'))).toBe(true);
   });
 
@@ -244,10 +280,9 @@ describe('simulation core', () => {
   it('exposes expected scene ids per turn', () => {
     expect(SCENES.filter((s) => s.turn === -1)).toHaveLength(1);
     expect(SCENES.filter((s) => s.turn === 0)).toHaveLength(3);
-    expect(SCENES.filter((s) => s.turn === 1)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 1)).toHaveLength(3);
     expect(SCENES.filter((s) => s.turn === 2)).toHaveLength(2);
     expect(SCENES.filter((s) => s.turn === 1).every((s) => !s.when)).toBe(true);
-    expect(EXTRA_POOL).toBe(800);
     // a fresh turn keeps briefing phase
     let s = startPrologue(createInitialState());
     s = enterScenes(s, -1);

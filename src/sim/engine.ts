@@ -1,20 +1,20 @@
 import { SCENES } from '../content/era1961/scenes';
 import { OPERATIONS, MAX_OPERATIONS, operationBlockedReason } from '../content/era1961/operations';
 import { TURN_INFO } from '../content/era1961/briefings';
+import { REQUESTS, requestsForTurn } from '../content/era1961/requests';
 import { computeEndingId, coupRisk, type EndingId } from '../content/era1961/endings';
 import { clamp, hashSeed, mulberry32 } from './rng';
 import {
-  ALLOC_KEYS,
   BRANCH_KEYS,
   DOCTRINE_AXES,
   METER_KEYS,
   mixFit,
-  type AllocKey,
   type BranchId,
   type Choice,
   type DoctrineAxis,
   type Effect,
   type GameState,
+  type InboxItem,
   type MeterKey,
   type OperationDef,
   type Orders,
@@ -23,7 +23,7 @@ import {
   type TurnReport,
 } from './types';
 
-export const STATE_VERSION = 1;
+export const STATE_VERSION = 2;
 export const EXTRA_POOL = 800;
 export const CONTINGENTE_STEP = 5;
 export const CONTINGENTE_UNIT_COST = 25;
@@ -34,7 +34,7 @@ export const PERCENT_STEP = 5;
 
 export function emptyOrders(): Orders {
   return {
-    alloc: { reforcos: 0, desenvolvimento: 0, educacao: 0, propaganda: 0, diplomacia: 0 },
+    answers: {},
     contingente: 0,
     ramos: { exercito: 50, forcaAerea: 30, fuzileiros: 20 },
     doutrina: { mobilidade: 50, ocupacao: 30, psicossocial: 20 },
@@ -72,6 +72,8 @@ export function createInitialState(seed = 1961): GameState {
     rngSeed: seed,
     lastOrders: null,
     endingId: null,
+    requests: {},
+    inbox: [],
   };
 }
 
@@ -93,7 +95,31 @@ export function enterScenes(state: GameState, turn: number): GameState {
 }
 
 export function beginTurn(state: GameState, turn: number): GameState {
-  return { ...state, phase: 'briefing', turn, sceneQueue: [], sceneIndex: 0, chosenChoiceId: null };
+  let s = state;
+  const marker = `inbox_due_${turn}`;
+  if (turn >= 0 && s.flags[marker] !== true) {
+    let next: GameState = { ...s, flags: { ...s.flags, [marker]: true } };
+    const items: InboxItem[] = [];
+    for (const req of REQUESTS) {
+      const ans = next.requests[req.id];
+      if (!ans) continue;
+      const opt = req.options.find((o) => o.id === ans);
+      if (!opt?.consequence) continue;
+      if (req.turn + opt.consequence.delay !== turn) continue;
+      next = applyEffect(next, opt.consequence.effects);
+      items.push({
+        turn,
+        requestId: req.id,
+        title: opt.consequence.letter.title,
+        from: opt.consequence.letter.from,
+        role: opt.consequence.letter.role,
+        portrait: opt.consequence.letter.portrait,
+        paragraphs: opt.consequence.letter.paragraphs,
+      });
+    }
+    s = { ...next, inbox: [...next.inbox, ...items] };
+  }
+  return { ...s, phase: 'briefing', turn, sceneQueue: [], sceneIndex: 0, chosenChoiceId: null };
 }
 
 export function currentScene(state: GameState): SceneDef | null {
@@ -164,38 +190,20 @@ export function advanceScene(state: GameState): GameState {
   return { ...state, phase: 'warroom', chosenChoiceId: null };
 }
 
-export function allocationTotal(orders: Orders): number {
-  return ALLOC_KEYS.reduce((sum, k) => sum + orders.alloc[k], 0);
-}
-
 export function percentTotal(rec: Record<string, number>): number {
   return Object.values(rec).reduce((a, b) => a + b, 0);
 }
 
-/** Immediate, deterministic effects of the budget allocation (also used for UI previews). */
-export interface AllocEffects {
-  equipamento: number;
-  controlo: number;
-  apoio: number;
-  economia: number;
-  internacional: number;
-  opiniao: number;
-  autoridade: number;
-  civFactor: number;
-}
-
-export function allocationEffects(orders: Orders): AllocEffects {
-  const a = Object.fromEntries(ALLOC_KEYS.map((k) => [k, orders.alloc[k] / 100])) as Record<AllocKey, number>;
-  return {
-    equipamento: a.reforcos * 6,
-    controlo: a.desenvolvimento * 0.35,
-    apoio: a.desenvolvimento * 0.9 + a.educacao * 0.8,
-    economia: a.educacao * 0.25,
-    internacional: a.diplomacia * 0.9 + a.educacao * 0.15,
-    opiniao: a.propaganda * 0.7,
-    autoridade: a.propaganda * 0.35,
-    civFactor: 1 - Math.min(0.25, 0.05 * a.desenvolvimento),
-  };
+/** Total committed to the quarter's requests (thousands of contos). */
+export function requestCommitment(orders: Pick<Orders, 'answers'>): number {
+  let total = 0;
+  for (const req of REQUESTS) {
+    const ans = orders.answers[req.id];
+    if (!ans) continue;
+    const opt = req.options.find((o) => o.id === ans);
+    if (opt) total += opt.cost;
+  }
+  return total;
 }
 
 function validShares(rec: Record<string, number>, keys: string[]): boolean {
@@ -210,11 +218,17 @@ function validShares(rec: Record<string, number>, keys: string[]): boolean {
 
 export function validateOrders(state: GameState, orders: Orders): string[] {
   const errors: string[] = [];
-  const total = allocationTotal(orders);
-  if (total > EXTRA_POOL) errors.push(`A alocação excede o envelope extraordinário em ${total - EXTRA_POOL} milhares de contos.`);
-  if (total < 0) errors.push('A alocação não pode ser negativa.');
-  if (ALLOC_KEYS.some((k) => orders.alloc[k] < 0 || orders.alloc[k] % 50 !== 0)) {
-    errors.push('Os meios extraordinários são atribuídos em múltiplos de 50 milhares de contos.');
+  const turnRequests = requestsForTurn(state.turn);
+  for (const req of turnRequests) {
+    const ans = orders.answers[req.id];
+    if (!ans) {
+      errors.push(`Falta responder ao pedido «${req.title}».`);
+    } else if (!req.options.some((o) => o.id === ans)) {
+      errors.push(`Resposta inválida ao pedido «${req.title}».`);
+    }
+  }
+  for (const id of Object.keys(orders.answers)) {
+    if (!turnRequests.some((r) => r.id === id)) errors.push('Resposta a pedido desconhecido.');
   }
   if (orders.contingente < 0 || orders.contingente > 30 || orders.contingente % CONTINGENTE_STEP !== 0) {
     errors.push('O contingente deve ser um múltiplo de 5, entre 0 e 30 mil homens.');
@@ -244,8 +258,8 @@ export function estimatedReservesAfter(state: GameState, orders: Orders): number
   const tropasAfter = state.theatres.angola.tropas + orders.contingente;
   return (
     state.reservas +
-    BASE_NET +
-    (EXTRA_POOL - allocationTotal(orders)) -
+    BASE_NET -
+    requestCommitment(orders) -
     orders.contingente * CONTINGENTE_UNIT_COST -
     tropasAfter * TROOP_UPKEEP -
     operationCosts(orders)
@@ -270,26 +284,39 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   if (errors.length > 0) throw new Error(errors.join(' '));
 
   const before = snapshot(state);
-  const rand = mulberry32(hashSeed(state.rngSeed, state.turn, orders.contingente, JSON.stringify(orders.doutrina), JSON.stringify(orders.ramos), orders.operacoes.join(',')));
+  const rand = mulberry32(hashSeed(state.rngSeed, state.turn, orders.contingente, JSON.stringify(orders.doutrina), JSON.stringify(orders.ramos), orders.operacoes.join(','), JSON.stringify(orders.answers)));
   const r1 = 0.85 + rand() * 0.3;
   const r2 = 0.85 + rand() * 0.3;
   const r3 = 0.85 + rand() * 0.3;
 
-  const flags: Record<string, number | string | boolean> = { ...state.flags };
-  const meters: Record<MeterKey, number> = { ...state.meters };
-  const alloc = allocationEffects(orders);
+  // Apply the immediate effects of the request answers to a working copy.
+  let working: GameState = state;
+  const turnRequests = requestsForTurn(state.turn);
+  const committedItems: { title: string; answer: string; cost: number }[] = [];
+  for (const req of turnRequests) {
+    const ans = orders.answers[req.id];
+    const opt = req.options.find((o) => o.id === ans);
+    if (!opt) continue;
+    working = applyEffect(working, opt.effects);
+    committedItems.push({ title: req.title, answer: opt.label, cost: opt.cost });
+  }
+  const committed = requestCommitment(orders);
+
+  const flags: Record<string, number | string | boolean> = { ...working.flags };
+  const meters: Record<MeterKey, number> = { ...working.meters };
+
   if (flags.fronteiraAtivaAte !== undefined && state.turn > Number(flags.fronteiraAtivaAte)) delete flags.fronteiraInterditada;
   if (flags.psicoAtivaAte !== undefined && state.turn > Number(flags.psicoAtivaAte)) delete flags.psicoSanzalas;
 
-  const ang = { ...state.theatres.angola };
+  const ang = { ...working.theatres.angola };
   ang.tropas = ang.tropas + orders.contingente;
-  const equipamento = clamp(ang.equipamento + alloc.equipamento - 1.5, 0, 100);
+  const equipamento = clamp(ang.equipamento - 1.5, 0, 100);
 
   const ops: OperationDef[] = orders.operacoes
     .map((id) => OPERATIONS.find((o) => o.id === id))
     .filter((o): o is OperationDef => Boolean(o));
 
-  const warRaw = resolveAngolaWar({
+  const war = resolveAngolaWar({
     tropas: ang.tropas,
     comando: ang.comando,
     equipamento,
@@ -305,15 +332,10 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     r2,
     r3,
   });
-  const war = { ...warRaw, civisMortos: Math.round(warRaw.civisMortos * alloc.civFactor) };
 
-  // Direct, transparent allocation effects on the theatre (match ALLOC_PER_100).
-  const controloTotal = clamp(war.controlo + alloc.controlo, 8, 98);
-  const apoioTotal = clamp(war.apoio + alloc.apoio, 4, 100);
-
-  ang.controlo = controloTotal;
+  ang.controlo = clamp(war.controlo, 8, 98);
   ang.guerrilha = war.guerrilha;
-  ang.apoio = apoioTotal;
+  ang.apoio = clamp(war.apoio, 4, 100);
   ang.equipamento = equipamento;
 
   for (const op of ops) {
@@ -328,26 +350,20 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     }
   }
 
-  // National effects of orders + allocation + fighting.
-  meters.opiniao += alloc.opiniao - war.militaresMortos * 0.014 - war.civisMortos * 0.00055 - 0.2;
-  meters.autoridade += alloc.autoridade + 0.2;
+  meters.opiniao += -war.militaresMortos * 0.014 - war.civisMortos * 0.00055 - 0.2;
+  meters.autoridade += 0.2;
   meters.exercito += 0.4 - war.militaresMortos * 0.011 + (equipamento > 55 ? 0.3 : 0) - (ang.tropas > 32 ? 0.4 : 0);
-  meters.economia += 0.4 + alloc.economia;
+  meters.economia += 0.4;
   meters.internacional +=
-    -0.9 +
-    alloc.internacional +
-    (flags.alfabetizacao ? 0.3 : 0) +
-    (flags.autonomiaAceite ? 0.3 : 0) -
-    (war.civisMortos > 2400 ? 0.8 : 0);
+    -0.9 + (flags.alfabetizacao ? 0.3 : 0) + (flags.autonomiaAceite ? 0.3 : 0) - (war.civisMortos > 2400 ? 0.8 : 0);
   meters.ordem += 0.2 - (ops.length > 0 ? 0.2 : 0);
-
-  meters.autoridade += (war.controloDelta + alloc.controlo) * 0.25;
+  meters.autoridade += war.controloDelta * 0.25;
   meters.opiniao += war.guerrilhaDelta < 0 ? 0.3 : -0.2;
 
   const reservasAfter =
-    state.reservas +
-    BASE_NET +
-    (EXTRA_POOL - allocationTotal(orders)) -
+    working.reservas +
+    BASE_NET -
+    committed -
     orders.contingente * CONTINGENTE_UNIT_COST -
     ang.tropas * TROOP_UPKEEP -
     operationCosts(orders);
@@ -371,23 +387,24 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   for (const k of METER_KEYS) meters[k] = clamp(meters[k], 0, 100);
 
   const casualties = {
-    militares: state.casualties.militares + war.militaresMortos,
-    civis: state.casualties.civis + war.civisMortos,
-    guerrilha: state.casualties.guerrilha + war.guerrilhaMortos,
+    militares: working.casualties.militares + war.militaresMortos,
+    civis: working.casualties.civis + war.civisMortos,
+    guerrilha: working.casualties.guerrilha + war.guerrilhaMortos,
   };
 
   const nextState: GameState = {
-    ...state,
+    ...working,
     phase: 'report',
     meters,
     reservas: reservasAfter,
-    theatres: { ...state.theatres, angola: ang },
+    theatres: { ...working.theatres, angola: ang },
     flags,
     casualties,
     lastOrders: orders,
+    requests: { ...working.requests, ...orders.answers },
   };
 
-  const report = buildReport(nextState, before, orders, ops, war, warnings);
+  const report = buildReport(nextState, before, orders, ops, war, warnings, committedItems, committed);
   return { state: { ...nextState, reports: [...state.reports, report] }, report };
 }
 
@@ -519,6 +536,8 @@ function buildReport(
   ops: OperationDef[],
   war: WarOutput,
   warnings: string[],
+  committedItems: { title: string; answer: string; cost: number }[],
+  committed: number,
 ): TurnReport {
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
@@ -555,14 +574,10 @@ function buildReport(
   else pieces.push('as populações continuam divididas entre o medo e o cálculo');
   narrative.push(`No terreno, ${pieces.join('; ')}.`);
 
-  const a = Object.fromEntries(ALLOC_KEYS.map((k) => [k, orders.alloc[k] / 100])) as Record<AllocKey, number>;
-  const allocBits: string[] = [];
-  if (a.reforcos > 0) allocBits.push(`equipamento +${Math.round(a.reforcos * 6)}`);
-  if (a.desenvolvimento > 0) allocBits.push(`apoio +${(a.desenvolvimento * 0.9).toFixed(1).replace('.', ',')} e controlo +${(a.desenvolvimento * 0.35).toFixed(1).replace('.', ',')} pelo desenvolvimento`);
-  if (a.educacao > 0) allocBits.push(`apoio +${(a.educacao * 0.8).toFixed(1).replace('.', ',')} e economia +${(a.educacao * 0.25).toFixed(1).replace('.', ',')} pela educação`);
-  if (a.propaganda > 0) allocBits.push(`opinião +${(a.propaganda * 0.7).toFixed(1).replace('.', ',')} e autoridade +${(a.propaganda * 0.35).toFixed(1).replace('.', ',')} pela propaganda`);
-  if (a.diplomacia > 0) allocBits.push(`internacional +${(a.diplomacia * 0.9).toFixed(1).replace('.', ',')} pela diplomacia`);
-  if (allocBits.length > 0) narrative.push(`Os meios extraordinários deste trimestre deram fruto: ${allocBits.join('; ')}.`);
+  if (committedItems.length > 0) {
+    const parts = committedItems.map((it) => `${it.title} — «${it.answer.toLowerCase()}»${it.cost > 0 ? ` (${it.cost} milhares de contos)` : ''}`);
+    narrative.push(`Pedidos do trimestre: ${parts.join('; ')}. Total comprometido: ${committed} milhares de contos. As respostas aos pedidos darão fruto — ou cobrar-se-ão — nos próximos meses.`);
+  }
 
   if (war.civisMortos > 2000) {
     narrative.push(

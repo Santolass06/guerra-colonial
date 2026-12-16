@@ -570,8 +570,8 @@ export default function App() {
       {state.phase === 'scene' && (
         <SceneView state={state} onChoose={onChoose} onContinue={onAdvanceScene} onOpenTerm={(id) => openArchive(id)} />
       )}
-      {state.phase === 'briefing' && <BriefingScreen state={state} onOpenCouncil={onOpenCouncil} />}
-      {state.phase === 'warroom' && <WarRoom state={state} onConfirm={onConfirmOrders} />}
+      {state.phase === 'briefing' && <BriefingScreen state={state} onOpenCouncil={onOpenCouncil} onOpenTerm={(id) => openArchive(id)} />}
+      {state.phase === 'warroom' && <WarRoom state={state} onConfirm={onConfirmOrders} onOpenTerm={(id) => openArchive(id)} />}
       {state.phase === 'report' && lastReport && <ReportView state={state} report={lastReport} onNext={onNextTurn} />}
       {state.phase === 'epilogue' && (
         <EpilogueScreen state={state} onNewGame={requestNewGame} onOpenArchive={() => openArchive(null)} />

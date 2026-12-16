@@ -79,46 +79,6 @@ export function mixFit(ramos: Record<BranchId, number>, doutrina: Record<Doctrin
   return fit * 3;
 }
 
-export type AllocKey =
-  | 'reforcos'
-  | 'desenvolvimento'
-  | 'educacao'
-  | 'propaganda'
-  | 'diplomacia';
-
-export const ALLOC_KEYS: AllocKey[] = [
-  'reforcos',
-  'desenvolvimento',
-  'educacao',
-  'propaganda',
-  'diplomacia',
-];
-
-export const ALLOC_LABELS: Record<AllocKey, string> = {
-  reforcos: 'Reforço militar e equipamento',
-  desenvolvimento: 'Desenvolvimento e infraestruturas no Ultramar',
-  educacao: 'Educação, literacia e serviços',
-  propaganda: 'Informação e propaganda',
-  diplomacia: 'Diplomacia',
-};
-
-export const ALLOC_HINTS: Record<AllocKey, string> = {
-  reforcos: 'Equipamento, aviação de transporte, comunicações e apoio logístico às tropas em Angola.',
-  desenvolvimento: 'Obras, saúde, povoamento e presença administrativa nas províncias.',
-  educacao: 'Escolas, magistério, ensino superior e serviços à população.',
-  propaganda: 'Jornais, rádio e a narrativa oficial do esforço de guerra.',
-  diplomacia: 'Necessidades, aliados, ONU, imprensa estrangeira e compra de armas.',
-};
-
-/** What each 100 thousand contos buys — shown in the war room and applied in the engine. */
-export const ALLOC_PER_100: Record<AllocKey, string> = {
-  reforcos: 'Equipamento +6 (mais eficácia militar e menos baixas próprias)',
-  desenvolvimento: 'Apoio +0,9 · Controlo +0,35 · Baixas civis −5%',
-  educacao: 'Apoio +0,8 · Economia +0,25 · Internacional +0,15',
-  propaganda: 'Opinião +0,7 · Autoridade +0,35',
-  diplomacia: 'Internacional +0,9',
-};
-
 export interface TheatreState {
   id: TheatreId;
   name: string;
@@ -158,6 +118,8 @@ export interface SceneBlock {
   kind?: 'narrator' | 'speech' | 'document' | 'report';
   /** Portrait key (people) or place key shown alongside the block. */
   portrait?: string;
+  /** Optional condition: block only appears when it returns true for the current state. */
+  when?: (s: GameState) => boolean;
 }
 
 export interface SceneDef {
@@ -194,11 +156,22 @@ export interface OperationDef {
 }
 
 export interface Orders {
-  alloc: Record<AllocKey, number>;
+  /** requestId → chosen option id for every request presented this quarter. */
+  answers: Record<string, string>;
   contingente: number;
   ramos: Record<BranchId, number>;
   doutrina: Record<DoctrineAxis, number>;
   operacoes: string[];
+}
+
+export interface InboxItem {
+  turn: number;
+  requestId: string;
+  title: string;
+  from: string;
+  role: string;
+  portrait: string;
+  paragraphs: string[];
 }
 
 export interface CasualtyDelta {
@@ -259,4 +232,8 @@ export interface GameState {
   rngSeed: number;
   lastOrders: Orders | null;
   endingId: string | null;
+  /** Answers given to quarter requests (requestId → optionId), kept for delayed consequences. */
+  requests: Record<string, string>;
+  /** Letters received as delayed consequences of earlier requests. */
+  inbox: InboxItem[];
 }

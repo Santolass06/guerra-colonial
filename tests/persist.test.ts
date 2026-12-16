@@ -11,6 +11,16 @@ import {
   startPrologue,
 } from '../src/sim/engine';
 import { isValidGameState, safeParseSave } from '../src/sim/persist';
+import { requestsForTurn } from '../src/content/era1961/requests';
+import type { GameState, Orders } from '../src/sim/types';
+
+function answered(state: GameState, o: Orders): Orders {
+  const answers = { ...o.answers };
+  for (const req of requestsForTurn(state.turn)) {
+    if (!answers[req.id]) answers[req.id] = req.options[req.options.length - 1].id;
+  }
+  return { ...o, answers };
+}
 function playTo(phase: 'prologue' | 'briefing' | 'scene' | 'warroom' | 'report') {
   let s = startPrologue(createInitialState());
   s = enterScenes(s, -1);
@@ -25,7 +35,7 @@ function playTo(phase: 'prologue' | 'briefing' | 'scene' | 'warroom' | 'report')
     s = advanceScene(s);
   }
   if (phase === 'warroom') return s;
-  const res = resolveTurn(s, emptyOrders());
+  const res = resolveTurn(s, answered(s, emptyOrders()));
   return res.state;
 }
 
@@ -75,7 +85,7 @@ describe('save validation (persist)', () => {
         s = advanceScene(s);
       }
       if (t >= 0) {
-        const res = resolveTurn(s, emptyOrders());
+        const res = resolveTurn(s, answered(s, emptyOrders()));
         s = afterReport(res.state);
       }
     }

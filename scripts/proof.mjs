@@ -69,6 +69,7 @@ async function main() {
     t0_cassanje: 'inspeccao',
     t0_marco: 'forca',
     t0_abrilada: 'assume',
+    t1_gente: 'um_a_um',
     t1_chegada: 'locais',
     t1_onu: 'dialogo',
     t2_goa: 'poupar',
@@ -150,6 +151,7 @@ async function main() {
       'A revolta da Baixa do Cassange': picks.t0_cassanje,
       'O Norte de Angola': picks.t0_marco,
       'A Abrilada': picks.t0_abrilada,
+      'Gente que vem de longe': picks.t1_gente,
       'As primeiras tropas': picks.t1_chegada,
       'Nova Iorque condena': picks.t1_onu,
       'Trinta e seis horas': picks.t2_goa,
@@ -191,18 +193,30 @@ async function main() {
   await shot('05-briefing-1961-I');
   log.push('briefing 1961-I ok');
 
+  const requestPicks = {
+    req_estrada: 'sim',
+    req_helicopteros: 'parcial',
+    req_missoes: 'sim',
+    req_escola: 'sim',
+    req_milicias: 'nao',
+    req_pide: 'nao',
+    req_estudantes: 'sim',
+  };
   const ordersForTurn = async (turn) => {
     await page.waitForSelector('.warroom-screen');
     await page.waitForTimeout(350);
-    if (turn === 0) await shot('08-warroom-empty');
-    const clickPlus = async (label, times) => {
-      for (let i = 0; i < times; i++) await page.getByRole('button', { name: `Aumentar ${label}` }).click();
-    };
-    await clickPlus('Reforço militar e equipamento', 3);
-    await clickPlus('Desenvolvimento e infraestruturas no Ultramar', 3);
-    await clickPlus('Educação, literacia e serviços', 2);
-    await clickPlus('Informação e propaganda', 2);
-    await clickPlus('Diplomacia', 2);
+    if (turn === 0) await shot('08-warroom-requests');
+    // Answer every request of the quarter.
+    const cards = page.locator('[data-request-card]');
+    const n = await cards.count();
+    for (let i = 0; i < n; i++) {
+      const reqId = await cards.nth(i).getAttribute('data-request-card');
+      const pick = requestPicks[reqId] ?? 'parcial';
+      const btn = cards.nth(i).locator(`[data-request="${reqId}"][data-option="${pick}"]`);
+      if ((await btn.count()) > 0) await btn.click();
+      else await cards.nth(i).locator(`[data-request="${reqId}"]`).first().click();
+      await page.waitForTimeout(80);
+    }
     const cont = turn === 0 ? 3 : 1;
     for (let i = 0; i < cont; i++) await page.getByRole('button', { name: 'Aumentar contingente' }).click();
     if (turn === 1) {
@@ -219,7 +233,7 @@ async function main() {
     await page.waitForSelector('.report-screen');
     await page.waitForTimeout(450);
     await shot(`10-report-t${turn}`);
-    log.push(`turn ${turn} resolved`);
+    log.push(`turn ${turn} resolved (requests answered: ${n})`);
     await page.locator('[data-action="next-turn"]').click();
   };
 
@@ -230,10 +244,15 @@ async function main() {
   await resolveScene('07-scene-abrilada'); // Abrilada
   await ordersForTurn(0);
 
-  // Turn 1
+  // Turn 1 (briefing now carries the delayed letters from the first requests)
   await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
   await shot('11-briefing-1961-II');
+  const lettersCount = await page.locator('.inbox-letter').count();
+  if (lettersCount < 4) throw new Error('expected delayed letters in inbox, got ' + lettersCount);
+  log.push(`inbox letters at turn 1: ${lettersCount}`);
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('11b-scene-gente-que-vem-de-longe');
   await resolveScene();
   await resolveScene();
   await ordersForTurn(1);
@@ -352,8 +371,10 @@ async function main() {
   await checkMobile('scene');
   while ((await mpage.locator('[data-action="next-beat"]').count()) > 0) {
     await mpage.locator('[data-action="next-beat"]').first().click();
-    await mpage.waitForTimeout(120);
+    await mpage.waitForTimeout(260);
   }
+  await mpage.waitForSelector('.choice-btn', { state: 'visible' });
+  await mpage.waitForTimeout(400);
   await mpage.locator('.choice-btn').first().click();
   await mpage.waitForSelector('.interlude-card');
   await mpage.locator('[data-action="interlude-continue"]').click();
@@ -365,16 +386,20 @@ async function main() {
   await mpage.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   for (let i = 0; i < 3; i++) {
     await mpage.waitForSelector('.scene-card');
+    await mpage.waitForTimeout(450);
     while ((await mpage.locator('[data-action="next-beat"]').count()) > 0) {
       await mpage.locator('[data-action="next-beat"]').first().click();
-      await mpage.waitForTimeout(120);
+      await mpage.waitForTimeout(260);
     }
+    await mpage.waitForSelector('.choice-btn', { state: 'visible' });
+    await mpage.waitForTimeout(400);
     await mpage.locator('.choice-btn').first().click();
     await mpage.waitForSelector('.interlude-card');
     await mpage.locator('[data-action="interlude-continue"]').click();
     await mpage.waitForSelector('.outcome-panel');
-    await mpage.waitForTimeout(120);
+    await mpage.waitForTimeout(150);
     await mpage.locator('[data-action="continue"]').click();
+    await mpage.waitForTimeout(450);
   }
   await mpage.waitForSelector('.warroom-screen');
   await mpage.waitForTimeout(400);

@@ -1,6 +1,8 @@
 import type { GameState, TurnReport } from '../sim/types';
 import { getBriefing, TURN_INFO } from '../content/era1961/briefings';
 import { getEnding, coupRisk } from '../content/era1961/endings';
+import { Portrait } from './Portrait';
+import { RichText } from './RichText';
 import { METER_KEYS, METER_LABELS } from '../sim/types';
 
 interface StartProps {
@@ -111,13 +113,15 @@ export function PrologueIntro({ onOpen }: { onOpen: () => void }) {
 interface BriefingProps {
   state: GameState;
   onOpenCouncil: () => void;
+  onOpenTerm: (entryId: string) => void;
 }
 
-export function BriefingScreen({ state, onOpenCouncil }: BriefingProps) {
+export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingProps) {
   const b = getBriefing(state, state.turn);
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
   const risk = coupRisk(state);
+  const letters = state.inbox.filter((i) => i.turn === state.turn);
   const climate =
     risk >= 60
       ? 'A oficialidade está à beira da ruptura: fala-se abertamente em derrubar o Governo.'
@@ -136,6 +140,7 @@ export function BriefingScreen({ state, onOpenCouncil }: BriefingProps) {
       </div>
 
       <div className="briefing-grid">
+        <div className="briefing-main">
         <section className="newspaper" aria-label="Primeira página do Diário da Nação">
           <div className="newspaper-top">
             <span>Ano XXXV · N.º 10.412</span>
@@ -157,6 +162,15 @@ export function BriefingScreen({ state, onOpenCouncil }: BriefingProps) {
           </div>
           <p className="newspaper-foot">Certificada pela Censura · Não se responsabiliza o jornal por doutrinas subversivas</p>
         </section>
+          <section className="panel agenda-card">
+            <h3 className="panel-title">Agenda do Conselho</h3>
+            <ol className="agenda-list">
+              {b.agenda.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ol>
+          </section>
+        </div>
 
         <aside className="briefing-side">
           <section className="memo-card" aria-label="Relatório reservado">
@@ -172,14 +186,6 @@ export function BriefingScreen({ state, onOpenCouncil }: BriefingProps) {
             </div>
           </section>
 
-          <section className="panel agenda-card">
-            <h3 className="panel-title">Agenda do Conselho</h3>
-            <ol className="agenda-list">
-              {b.agenda.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ol>
-          </section>
 
           <section className="panel situation-card">
             <h3 className="panel-title">Situação em Angola</h3>
@@ -198,6 +204,34 @@ export function BriefingScreen({ state, onOpenCouncil }: BriefingProps) {
           </section>
         </aside>
       </div>
+
+      {letters.length > 0 && (
+        <section className="inbox-section" aria-label="Correspondência recebida">
+          <p className="section-eyebrow">Chegou ao gabinete · resposta aos pedidos do trimestre anterior</p>
+          <h2 className="inbox-heading">Cartas que chegaram</h2>
+          <div className="inbox-grid">
+            {letters.map((l) => (
+              <article className="inbox-letter" key={l.requestId + l.title}>
+                <div className="inbox-head">
+                  <Portrait id={l.portrait} size="sm" />
+                  <div>
+                    <span className="request-from">{l.from}</span>
+                    <span className="request-role">{l.role}</span>
+                  </div>
+                </div>
+                <h3>{l.title}</h3>
+                <div className="request-letter">
+                  {l.paragraphs.map((p, i) => (
+                    <p key={i}>
+                      <RichText text={p} onTerm={onOpenTerm} />
+                    </p>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="briefing-cta">
         <button type="button" className="btn-primary btn-large" onClick={onOpenCouncil}>

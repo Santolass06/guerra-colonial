@@ -1,4 +1,4 @@
-import { ALLOC_KEYS, BRANCH_KEYS, DOCTRINE_AXES, METER_KEYS, type GameState, type MeterKey, type Orders, type Phase } from './types';
+import { BRANCH_KEYS, DOCTRINE_AXES, METER_KEYS, type GameState, type MeterKey, type Orders, type Phase } from './types';
 import { STATE_VERSION, LAST_TURN, currentScene } from './engine';
 import { SCENES } from '../content/era1961/scenes';
 
@@ -27,16 +27,29 @@ function isMix(v: unknown, keys: readonly string[]): boolean {
 
 function isValidOrders(v: unknown): v is Orders {
   if (!isRecord(v)) return false;
-  if (!isRecord(v.alloc)) return false;
-  for (const k of ALLOC_KEYS) {
-    const val = v.alloc[k];
-    if (!isFiniteNumber(val) || val < 0) return false;
-  }
+  if (!isRecord(v.answers)) return false;
+  if (!Object.values(v.answers).every((x) => typeof x === 'string')) return false;
   if (!isFiniteNumber(v.contingente) || v.contingente < 0) return false;
   if (!isMix(v.ramos, BRANCH_KEYS)) return false;
   if (!isMix(v.doutrina, DOCTRINE_AXES)) return false;
   if (!Array.isArray(v.operacoes) || !v.operacoes.every((x) => typeof x === 'string') || v.operacoes.length > 2) return false;
   return true;
+}
+
+function isValidInbox(v: unknown): boolean {
+  if (!Array.isArray(v)) return false;
+  return v.every(
+    (it) =>
+      isRecord(it) &&
+      isFiniteNumber(it.turn) &&
+      typeof it.requestId === 'string' &&
+      typeof it.title === 'string' &&
+      typeof it.from === 'string' &&
+      typeof it.role === 'string' &&
+      typeof it.portrait === 'string' &&
+      Array.isArray(it.paragraphs) &&
+      it.paragraphs.every((p) => typeof p === 'string'),
+  );
 }
 
 /**
@@ -90,6 +103,8 @@ export function isValidGameState(v: unknown): v is GameState {
   if (!isFiniteNumber(v.rngSeed)) return false;
   if (v.lastOrders !== null && !isValidOrders(v.lastOrders)) return false;
   if (v.endingId !== null && (typeof v.endingId !== 'string' || !ENDINGS.includes(v.endingId))) return false;
+  if (!isRecord(v.requests) || !Object.values(v.requests).every((x) => typeof x === 'string')) return false;
+  if (!isValidInbox(v.inbox)) return false;
 
   // Referential integrity for the interactive phases.
   if (v.phase === 'scene') {

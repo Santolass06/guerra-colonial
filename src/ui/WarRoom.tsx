@@ -1,9 +1,5 @@
 import { useMemo, useState } from 'react';
 import {
-  ALLOC_HINTS,
-  ALLOC_KEYS,
-  ALLOC_LABELS,
-  ALLOC_PER_100,
   BRANCH_BLURBS,
   BRANCH_KEYS,
   BRANCH_LABELS,
@@ -11,7 +7,6 @@ import {
   DOCTRINE_BLURBS,
   DOCTRINE_LABELS,
   mixFit,
-  type AllocKey,
   type BranchId,
   type DoctrineAxis,
   type GameState,
@@ -21,34 +16,31 @@ import {
   BASE_NET,
   CONTINGENTE_STEP,
   CONTINGENTE_UNIT_COST,
-  EXTRA_POOL,
   PERCENT_STEP,
   TROOP_UPKEEP,
-  allocationEffects,
-  allocationTotal,
   emptyOrders,
   estimatedReservesAfter,
   operationCosts,
+  requestCommitment,
   validateOrders,
 } from '../sim/engine';
 import { MAX_OPERATIONS, OPERATIONS, operationBlockedReason, requirementText } from '../content/era1961/operations';
+import { requestsForTurn } from '../content/era1961/requests';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { sfx } from '../audio';
+import { Portrait } from './Portrait';
+import { RichText } from './RichText';
 
 interface WarRoomProps {
   state: GameState;
   onConfirm: (orders: Orders) => void;
+  onOpenTerm: (entryId: string) => void;
 }
 
-const ALLOC_STEP = 50;
 const MAX_CONTINGENTE = 30;
 
 function fmt(n: number): string {
   return Math.round(n).toLocaleString('pt-PT');
-}
-
-function fmt1(n: number): string {
-  return (Math.round(n * 10) / 10).toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
 function adjustMix<K extends string>(rec: Record<K, number>, keys: readonly K[], key: K, delta: number): Record<K, number> {
@@ -73,48 +65,26 @@ function adjustMix<K extends string>(rec: Record<K, number>, keys: readonly K[],
   return out;
 }
 
-function effectLine(key: AllocKey, orders: Orders): string {
-  const eff = allocationEffects(orders);
-  const v = orders.alloc[key];
-  if (v <= 0) return `Por cada 100: ${ALLOC_PER_100[key]}`;
-  switch (key) {
-    case 'reforcos':
-      return `Com ${fmt(v)}: Equipamento +${fmt1(eff.equipamento)} (mais eficácia militar, menos baixas próprias)`;
-    case 'desenvolvimento':
-      return `Com ${fmt(v)}: Apoio +${fmt1(eff.apoio)} · Controlo +${fmt1(eff.controlo)} · Baixas civis −${Math.round((1 - eff.civFactor) * 100)}%`;
-    case 'educacao':
-      return `Com ${fmt(v)}: Apoio +${fmt1(eff.apoio)} · Economia +${fmt1(eff.economia)} · Internacional +${fmt1(eff.internacional)}`;
-    case 'propaganda':
-      return `Com ${fmt(v)}: Opinião +${fmt1(eff.opiniao)} · Autoridade +${fmt1(eff.autoridade)}`;
-    case 'diplomacia':
-      return `Com ${fmt(v)}: Internacional +${fmt1(eff.internacional)}`;
-  }
-}
-
-export function WarRoom({ state, onConfirm }: WarRoomProps) {
+export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
   const [orders, setOrders] = useState<Orders>(() => emptyOrders());
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
-  const total = allocationTotal(orders);
-  const remaining = EXTRA_POOL - total;
+  const turnRequests = useMemo(() => requestsForTurn(state.turn), [state.turn]);
+  const answeredCount = turnRequests.filter((r) => Boolean(orders.answers[r.id])).length;
   const errors = validateOrders(state, orders);
   const reservesAfter = estimatedReservesAfter(state, orders);
   const tropasAfter = ang.tropas + orders.contingente;
   const fit = mixFit(orders.ramos, orders.doutrina);
   const fitLabel = fit >= 1.05 ? 'Excelente' : fit >= 0.9 ? 'Boa' : fit >= 0.75 ? 'Razoável' : 'Fraca — doutrina e forças não combinam';
+  const committed = requestCommitment(orders);
 
   const opsThisTurn = useMemo(
     () => OPERATIONS.filter((o) => state.turn >= o.fromTurn && state.turn <= o.toTurn),
     [state.turn],
   );
 
-  const setAlloc = (key: AllocKey, delta: number) => {
-    setOrders((prev) => {
-      const next = Math.max(0, prev.alloc[key] + delta);
-      const others = allocationTotal(prev) - prev.alloc[key];
-      if (others + next > EXTRA_POOL) return prev;
-      return { ...prev, alloc: { ...prev.alloc, [key]: next } };
-    });
+  const setAnswer = (requestId: string, optionId: string) => {
+    setOrders((prev) => ({ ...prev, answers: { ...prev.answers, [requestId]: optionId } }));
   };
 
   const setContingente = (delta: number) => {
@@ -140,7 +110,6 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
   const opCostSum = operationCosts(orders);
   const contingenteCost = orders.contingente * CONTINGENTE_UNIT_COST;
   const upkeep = tropasAfter * TROOP_UPKEEP;
-  const unallocated = remaining;
 
   return (
     <main className="warroom-screen">
@@ -148,68 +117,71 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
         <p className="section-eyebrow">Mesa do Conselho · {info.chapter}</p>
         <h1 className="section-title">As decisões do trimestre</h1>
         <p className="section-sub">
-          {info.period} · Distribua os meios extraordinários, fixe o contingente, reparta o esforço entre ramos e
-          doutrina e decida as operações a autorizar.
+          {info.period} · Responda aos pedidos que chegaram ao gabinete, fixe o contingente, reparta o esforço entre
+          ramos e doutrina e decida as operações a autorizar.
         </p>
       </div>
 
       <div className="warroom-grid">
         <div className="warroom-col">
-          <section className="panel alloc-panel" aria-label="Meios extraordinários">
+          <section className="panel requests-panel" aria-label="Pedidos do trimestre">
             <header className="panel-head">
-              <h2 className="panel-title">Meios extraordinários</h2>
-              <div className={`pool-counter ${remaining === 0 ? 'is-zero' : ''}`}>
-                <span>Por atribuir</span>
-                <strong data-testid="pool-remaining">{fmt(remaining)}</strong>
-                <span>de {fmt(EXTRA_POOL)} milhares de contos</span>
+              <h2 className="panel-title">Pedidos do trimestre</h2>
+              <div className={`pool-counter ${answeredCount === turnRequests.length ? 'is-zero' : ''}`}>
+                <span>Respondidos</span>
+                <strong data-testid="requests-answered">
+                  {answeredCount}/{turnRequests.length}
+                </strong>
               </div>
             </header>
             <p className="panel-lead">
-              O envelope extraordinário deste trimestre é de {fmt(EXTRA_POOL)} milhares de contos. O que não for
-              atribuído fica nas reservas do Tesouro. Cada verba tem efeito imediato e visível no relatório do trimestre.
+              Cada pedido tem um rosto e um preço. Conceder, conceder em parte ou recusar: o que decidir hoje só se verá
+              — para bem ou para mal — nos próximos meses, nas cartas e nas cenas que chegarem ao gabinete.
             </p>
-            <div className="alloc-list">
-              {ALLOC_KEYS.map((key) => (
-                <div className="alloc-row" key={key}>
-                  <div className="alloc-info">
-                    <span className="alloc-name">{ALLOC_LABELS[key]}</span>
-                    <span className="alloc-hint">{ALLOC_HINTS[key]}</span>
-                    <span className="alloc-effect">{effectLine(key, orders)}</span>
-                    <span className="alloc-bar" aria-hidden="true">
-                      <i style={{ width: `${Math.min(100, (orders.alloc[key] / 400) * 100)}%` }} />
-                    </span>
-                  </div>
-                  <div className="stepper" role="group" aria-label={ALLOC_LABELS[key]}>
-                    <button
-                      type="button"
-                      className="stepper-btn"
-                      onClick={() => {
-                        sfx('tick');
-                        setAlloc(key, -ALLOC_STEP);
-                      }}
-                      disabled={orders.alloc[key] <= 0}
-                      aria-label={`Diminuir ${ALLOC_LABELS[key]}`}
-                    >
-                      −
-                    </button>
-                    <span className="stepper-value" data-alloc={key}>
-                      {fmt(orders.alloc[key])}
-                    </span>
-                    <button
-                      type="button"
-                      className="stepper-btn"
-                      onClick={() => {
-                        sfx('tick');
-                        setAlloc(key, ALLOC_STEP);
-                      }}
-                      disabled={remaining < ALLOC_STEP}
-                      aria-label={`Aumentar ${ALLOC_LABELS[key]}`}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              ))}
+            <div className="requests-list">
+              {turnRequests.map((req) => {
+                const chosen = orders.answers[req.id];
+                return (
+                  <article className={`request-card ${chosen ? 'is-answered' : ''}`} key={req.id} data-request-card={req.id}>
+                    <div className="request-head">
+                      <Portrait id={req.portrait} size="sm" />
+                      <div className="request-who">
+                        <span className="request-from">{req.from}</span>
+                        <span className="request-role">{req.role}</span>
+                      </div>
+                      <span className="request-ask-tag">{req.kind === 'verba' ? 'Pede verba' : 'Pede decisão'}</span>
+                    </div>
+                    <h3 className="request-title">{req.title}</h3>
+                    <p className="request-summary">{req.summary}</p>
+                    <div className="request-letter">
+                      {req.letter.map((p, i) => (
+                        <p key={i}>
+                          <RichText text={p} onTerm={onOpenTerm} />
+                        </p>
+                      ))}
+                    </div>
+                    <div className="request-options" role="group" aria-label={`Resposta ao pedido: ${req.title}`}>
+                      {req.options.map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          className={`request-option ${chosen === opt.id ? 'is-selected' : ''}`}
+                          onClick={() => {
+                            sfx('choose');
+                            setAnswer(req.id, opt.id);
+                          }}
+                          aria-pressed={chosen === opt.id}
+                          data-request={req.id}
+                          data-option={opt.id}
+                        >
+                          <strong>{opt.label}</strong>
+                          <span>{opt.cost > 0 ? `${fmt(opt.cost)} milhares de contos` : 'Sem custo directo'}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </section>
 
@@ -218,7 +190,7 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
             <dl className="budget-list">
               <div><dt>Reservas à entrada do trimestre</dt><dd>{fmt(state.reservas)}</dd></div>
               <div><dt>Saldo corrente do trimestre</dt><dd className="pos">+{fmt(BASE_NET)}</dd></div>
-              <div><dt>Envelope extraordinário não atribuído</dt><dd className="pos">+{fmt(unallocated)}</dd></div>
+              <div><dt>Pedidos respondidos ({answeredCount})</dt><dd className="neg">−{fmt(committed)}</dd></div>
               <div><dt>Novo contingente ({orders.contingente} mil homens × {CONTINGENTE_UNIT_COST})</dt><dd className="neg">−{fmt(contingenteCost)}</dd></div>
               <div><dt>Manutenção das tropas em Angola ({tropasAfter} mil × {TROOP_UPKEEP})</dt><dd className="neg">−{fmt(upkeep)}</dd></div>
               {opCostSum > 0 && <div><dt>Operações autorizadas ({orders.operacoes.length})</dt><dd className="neg">−{fmt(opCostSum)}</dd></div>}
@@ -378,9 +350,8 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
               ))}
             </div>
             <p className={`fit-line ${fit >= 0.75 ? 'is-good' : 'is-bad'}`}>
-              Coerência entre ramos e doutrina: <strong>{fitLabel}</strong> ({(fit * 100).toFixed(0)}%)
-              {' · '}
-              Exército: ocupação; Força Aérea: mobilidade e acção psicológica; Fuzileiros: golpes de mão, não fazem acção psicológica.
+              Coerência entre ramos e doutrina: <strong>{fitLabel}</strong> ({(fit * 100).toFixed(0)}%) · Exército: ocupação;
+              Força Aérea: mobilidade e acção psicológica; Fuzileiros: golpes de mão, não fazem acção psicológica.
             </p>
           </section>
 
@@ -397,7 +368,7 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
                   const blocked = operationBlockedReason(op, state.turn, tropasAfter, state.flags, orders);
                   const selected = orders.operacoes.includes(op.id);
                   const maxed = !selected && orders.operacoes.length >= MAX_OPERATIONS;
-                  const disabled = (!selected && (blocked !== null || maxed));
+                  const disabled = !selected && (blocked !== null || maxed);
                   return (
                     <button
                       key={op.id}
@@ -424,7 +395,7 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
                             ? `Indisponível: ${blocked}.`
                             : maxed
                               ? `Limite de ${MAX_OPERATIONS} operações por trimestre atingido.`
-                              : `Disponível.`}
+                              : 'Disponível.'}
                       </span>
                     </button>
                   );

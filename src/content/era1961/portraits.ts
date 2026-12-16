@@ -87,6 +87,14 @@ export const PORTRAITS: Record<string, PortraitDef> = {
   liborio: { id: 'liborio', name: 'General Monteiro Libório', initials: 'ML', tone: '#3a4034' },
   lopesalves: { id: 'lopesalves', name: 'Vasco Lopes Alves', initials: 'LA', tone: '#2f3c4a' },
   colonos: { id: 'colonos', name: 'Associações de colonos', initials: 'AC', tone: '#5a3a2a' },
+  tavares: { id: 'tavares', name: 'Álvaro da Silva Tavares', initials: 'ST', tone: '#3a4234' },
+  deslandes: { id: 'deslandes', name: 'Venâncio Deslandes', initials: 'VD', tone: '#333f36' },
+  mendes: { id: 'mendes', name: 'Capitão Álvaro Mendes', initials: 'AM', tone: '#3f3a2c', fictional: true },
+  mbala: { id: 'mbala', name: 'Dr. Joaquim Mbala', initials: 'JM', tone: '#3c3a2a', fictional: true },
+  padre: { id: 'padre', name: 'Padre Manuel Torres', initials: 'MT', tone: '#3b3b46', fictional: true },
+  anacleto: { id: 'anacleto', name: 'Anacleto Bento', initials: 'AB', tone: '#4a3b2c', fictional: true },
+  aida: { id: 'aida', name: 'D. Aida Ramalho', initials: 'AR', tone: '#4d3340', fictional: true },
+  lobo: { id: 'lobo', name: 'Dr. Armando Lobo', initials: 'AL', tone: '#2f3742', fictional: true },
   aide: {
     id: 'aide',
     name: 'Dr. Nuno de Vasconcelos',
@@ -114,6 +122,14 @@ export const SPEAKER_PORTRAITS: Record<string, string> = {
   'Associações de colonos': 'colonos',
   'Dr. Nuno de Vasconcelos': 'aide',
   'D. Helena de Sousa': 'secretary',
+  'Álvaro da Silva Tavares': 'tavares',
+  'General Venâncio Deslandes': 'deslandes',
+  'Anacleto Bento': 'anacleto',
+  'Dr. Joaquim Mbala': 'mbala',
+  'Padre Manuel Torres': 'padre',
+  'Capitão Álvaro Mendes': 'mendes',
+  'D. Aida Ramalho': 'aida',
+  'Dr. Armando Lobo': 'lobo',
 };
 
 /** Codex entry id → portrait id (for the Archive). */
@@ -132,4 +148,12 @@ export const CODEX_PORTRAITS: Record<string, string> = {
   neto: 'neto',
   aide: 'aide',
   secretary: 'secretary',
+  tavares: 'tavares',
+  deslandes: 'deslandes',
+  mendes: 'mendes',
+  mbala: 'mbala',
+  padre: 'padre',
+  anacleto: 'anacleto',
+  aida: 'aida',
+  lobo: 'lobo',
 };

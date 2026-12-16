@@ -11,9 +11,9 @@ import {
   startPrologue,
   LAST_TURN,
   validateOrders,
-  EXTRA_POOL,
 } from '../src/sim/engine';
-import { METER_KEYS, ALLOC_KEYS, BRANCH_KEYS, DOCTRINE_AXES, type GameState, type Orders } from '../src/sim/types';
+import { METER_KEYS, BRANCH_KEYS, DOCTRINE_AXES, type GameState, type Orders } from '../src/sim/types';
+import { requestsForTurn } from '../src/content/era1961/requests';
 import { OPERATIONS, MAX_OPERATIONS, operationAvailable } from '../src/content/era1961/operations';
 import { mulberry32 } from '../src/sim/rng';
 
@@ -40,12 +40,8 @@ function randomShares(rng: () => number, keys: readonly string[]): Record<string
 
 function randomOrders(state: GameState, rng: () => number): Orders {
   const o = emptyOrders();
-  let left = EXTRA_POOL;
-  for (const k of ALLOC_KEYS) {
-    const steps = randomInt(rng, Math.floor(left / 50));
-    const v = steps * 50;
-    o.alloc[k] = v;
-    left -= v;
+  for (const req of requestsForTurn(state.turn)) {
+    o.answers[req.id] = req.options[randomInt(rng, req.options.length - 1)].id;
   }
   o.contingente = randomInt(rng, 6) * 5;
   o.ramos = randomShares(rng, BRANCH_KEYS) as Orders['ramos'];

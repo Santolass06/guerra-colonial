@@ -237,6 +237,75 @@ export const SCENES: SceneDef[] = [
   },
 
   {
+    id: 't1_gente',
+    turn: 1,
+    eyebrow: 'Gabinete do Presidente do Conselho · Audiências',
+    dateLabel: 'Maio de 1961',
+    title: 'Gente que vem de longe',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Maio de 1961. Esta semana, o gabinete abriu as portas a gente que não veio tratar de protocolo: trouxeram cartas, queixas e agradecimentos. Alguns fizeram centenas de quilómetros; outros escreveram do outro lado do Atlântico.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Padre Manuel Torres',
+        role: 'Missionário no Norte de Angola',
+        when: (s) => Boolean(s.flags.req_missoes) && s.flags.req_missoes !== 'nao',
+        text: 'Senhor Presidente, vim de Uíge para lhe agradecer em nome de três missões. Os telhados estão novos e as crianças já têm quinino. Não lhe prometo que rezem por si — mas esta semana ninguém passou medo sozinho.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.req_missoes === 'nao',
+        text: 'O Padre Manuel Torres não chegou a ser recebido: a missão de Quibaxe foi queimada poucos dias antes e ele ficou no Norte a enterrar três catequistas. Chegou uma carta sua, escrita a lápis, que o chefe de gabinete leu em voz alta.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Aida Ramalho',
+        role: 'Mãe de um universitário convocado',
+        when: (s) => s.flags.req_estudantes_sim === true,
+        text: 'Senhor Presidente, sou a mãe do Manuel. Vim de Coimbra só para lhe dizer obrigada. Ele fez os exames, passou, e apresentou-se no quartel como prometi. Sei que os oficiais resmungaram; eu também resmungo todos os dias contra a guerra — mas hoje não.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Capitão Álvaro Mendes',
+        role: 'Oficial do Exército em Angola, de licença',
+        when: (s) => s.flags.req_helicopteros === 'nao',
+        text: 'Senhor Presidente, vim de licença e pedi para o ver. O senhor não me conhece: sou o capitão Mendes, do Norte. Não venho pedir nada — os meus feridos já morreram ou sararam. Vim só dizer-lhe que os números que lhe chegam à mesa têm nomes, e que os nomes ficam.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.req_helicopteros === 'sim',
+        text: 'O capitão Mendes não veio: mandou um bilhete do Norte, em papel de carta militar, a agradecer os helicópteros. «Hoje dois feridos chegaram a Luanda em duas horas», escreveu. «Os meus homens já não olham para o céu como se fosse mentira.»',
+      },
+    ],
+    daysLater: 'Na semana seguinte',
+    choices: [
+      {
+        id: 'um_a_um',
+        label: 'Ouvir cada um, um por um, e prometer apenas o que se pode cumprir.',
+        effects: { meters: { opiniao: 1, autoridade: 0.5 } },
+        outcome:
+          'Salazar recebe-os um a um, sem imprensa e sem fotografias. O padre sai com uma promessa escrita; a mãe do Manuel, com um lenço nos olhos; o capitão Mendes, com um silêncio que dura até à porta. Em Lisboa comenta-se que o Presidente do Conselho perdeu uma tarde inteira a ouvir gente que não vota.',
+      },
+      {
+        id: 'todos_juntos',
+        label: 'Recebê-los todos juntos, à porta do gabinete, para a fotografia da imprensa.',
+        effects: { meters: { opiniao: 0.5, autoridade: 1 } },
+        outcome:
+          'A fotografia sai em todos os jornais da situação: o Presidente do Conselho entre um missionário, uma mãe de Coimbra e três heróis anónimos do Norte. O País comove-se. Os que estavam na sala, esses, saem com a sensação estranha de terem servido de cenário.',
+      },
+      {
+        id: 'chefe_gabinete',
+        label: 'Mandá-los ao chefe de gabinete: o Presidente do Conselho não recebe queixas.',
+        effects: { meters: { autoridade: 0.5, opiniao: -1 } },
+        outcome:
+          'O Dr. Vasconcelos recebe-os no gabinete ao lado e toma nota de tudo. À saída, o capitão Mendes pergunta a um contínuo se o senhor Presidente do Conselho recebe cartas de soldados. O contínuo não sabe responder. A história chega a Coimbra antes do fim da semana.',
+      },
+    ],
+  },
+
+  {
     id: 't1_chegada',
     turn: 1,
     eyebrow: 'Comando Militar de Angola · Relatório ao Presidente do Conselho',

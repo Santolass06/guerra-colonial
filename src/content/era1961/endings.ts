@@ -32,14 +32,18 @@ export function computeEndingId(state: GameState): EndingId {
     (f.aberturaUniversitaria ? 2 : 0) +
     (f.autonomiaAceite ? 2 : f.federalismo ? 2 : 0) +
     (f.dialogoOnu ? 1 : 0) +
-    (f.moreiraMantido ? 1 : 0);
+    (f.moreiraMantido ? 1 : 0) +
+    (f.req_escola_sim ? 1 : 0) +
+    (f.req_estudantes_sim ? 1 : 0);
   const hard =
     (f.purgas1961 ? 1 : 0) +
     (f.repressaoEstudantil ? 1 : 0) +
     (f.unitarismo ? 1 : 0) +
     (f.moreiraTravado || f.moreiraDemitido ? 1 : 0) +
     (f.censura1961 ? 1 : 0) +
-    (f.goaResistir ? 1 : 0);
+    (f.goaResistir ? 1 : 0) +
+    (f.req_milicias_sim ? 1 : 0) +
+    (f.req_pide_sim ? 1 : 0);
   if (reform >= 6 && reform >= hard + 2) return 'abertura';
   if (hard >= 4 && hard > reform) return 'punho';
   return 'guerra';

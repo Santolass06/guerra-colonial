@@ -32,6 +32,11 @@ export const INTERLUDES: Record<string, InterludeDef> = {
     days: 'Na tarde seguinte',
     line: 'Senhor Presidente, esta tarde houve movimento em São Bento. Os generais reuniram-se; o País ainda não sabe de nada.',
   },
+  t1_gente: {
+    who: 'secretary',
+    days: 'Dias depois',
+    line: 'Senhor Presidente, os que vieram na semana passada já partiram. Deixaram cartas, promessas e uma fotografia que a imprensa quer publicar.',
+  },
   t1_chegada: {
     who: 'aide',
     days: 'Três semanas depois',

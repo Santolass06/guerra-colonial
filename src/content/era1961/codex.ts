@@ -223,7 +223,7 @@ export const CODEX: CodexEntry[] = [
     category: 'Instituições e termos',
     name: 'Cotonang',
     kicker: 'Companhia Geral dos Algodões de Angola',
-    aliases: ['Cotonang', 'Cotonangue', 'algodão'],
+    aliases: ['Cotonang', 'Cotonangue'],
     paragraphs: [
       'Companhia luso-belga que explorava o algodão na Baixa do Cassange, em Malanje, através do regime de culturas obrigatórias: os cultivadores eram obrigados a semear algodão e a vender a produção a preços fixados pela companhia.',
       'Em janeiro de 1961, os cultivadores recusaram-se a semear e queimaram as sementes; a revolta foi reprimida com violência. O regime das culturas obrigatórias do algodão foi extinto em 1961 (Decreto n.º 43 639, de 2 de maio, e reorganização dos institutos do algodão em agosto).',
@@ -327,6 +327,92 @@ export const CODEX: CodexEntry[] = [
     paragraphs: [
       'Secretária particular do gabinete há mais de dez anos. Conhece os horários do Presidente do Conselho, os telefonemas que não passam e os processos que esperam.',
       'É uma personagem de ficção, sem fotografia: o retrato é uma ilustração sem crédito de fotógrafo, como manda a regra do jogo para o que não é histórico.',
+    ],
+    fiction: 'Personagem inteiramente ficcional.',
+  },
+  {
+    id: 'tavares',
+    category: 'Pessoas',
+    name: 'Álvaro da Silva Tavares',
+    kicker: 'Governador-Geral de Angola · 1960–1961',
+    paragraphs: [
+      'Governador-Geral de Angola desde janeiro de 1960, sucedido em junho de 1961 pelo general Venâncio Deslandes. Governou o início da guerra no Norte, com meios militares escassos e estradas por abrir.',
+    ],
+    fiction: 'As cartas e pedidos atribuídos a Silva Tavares neste jogo são ficção histórica construída sobre a situação documentada de Angola em 1961.',
+  },
+  {
+    id: 'deslandes',
+    category: 'Pessoas',
+    name: 'Venâncio Augusto Deslandes',
+    kicker: 'Governador-Geral e Comandante-Chefe de Angola · 1961–1962',
+    paragraphs: [
+      'General, governador-geral e comandante-chefe de Angola a partir de junho de 1961. Declarou concluídas as operações militares no Norte em outubro de 1961 e foi exonerado em setembro de 1962, depois de conflitos com o Ministro do Ultramar.',
+    ],
+    fiction: 'Os pedidos e as cartas que lhe são atribuídos são ficção histórica.',
+  },
+  {
+    id: 'mendes',
+    category: 'Pessoas',
+    name: 'Capitão Álvaro Mendes',
+    kicker: 'Oficial do Exército em Angola · personagem ficcional',
+    paragraphs: [
+      'Capitão de 31 anos, natural da Guarda, oficial de caçadores no Norte de Angola. Escreve ao Presidente do Conselho quando lhe parece que a guerra que os livros contam não é a que ele vive.',
+      'É a voz dos homens que executam as decisões de Lisboa: pede helicópteros, guias, estradas, e lembra que os números têm nomes.',
+    ],
+    fiction: 'Personagem inteiramente ficcional. Qualquer semelhança com pessoas reais é coincidência.',
+  },
+  {
+    id: 'mbala',
+    category: 'Pessoas',
+    name: 'Dr. Joaquim Mbala',
+    kicker: 'Professor primário em Malanje · personagem ficcional',
+    paragraphs: [
+      'Professor primário em Malanje, 38 anos, formado pela escola do magistério primário. Pede escolas, livros e ordenados para professores; acredita que ensinar a ler é a única coisa que ainda não está do lado de lá.',
+      'É a face angolana da promessa de educação e cidadania que o regime dizia querer cumprir.',
+    ],
+    fiction: 'Personagem inteiramente ficcional.',
+  },
+  {
+    id: 'padre',
+    category: 'Pessoas',
+    name: 'Padre Manuel Torres',
+    kicker: 'Missionário no Norte de Angola · personagem ficcional',
+    paragraphs: [
+      'Missionário católico no Norte, entre Uíge e a fronteira do Congo, responsável por três missões e pelas sanzalas em volta. Pede telhados, medicamentos e protecção para as populações.',
+      'Não faz política: faz contas à fome, ao medo e ao quinino que falta.',
+    ],
+    fiction: 'Personagem inteiramente ficcional.',
+  },
+  {
+    id: 'anacleto',
+    category: 'Pessoas',
+    name: 'Anacleto Bento',
+    kicker: 'Agricultor português no Uíge · personagem ficcional',
+    paragraphs: [
+      'Lavrador português no Uíge, 48 anos, ex-sargento do Exército. Pede armas para as milícias de autodefesa dos colonos depois dos ataques de março de 1961.',
+      'É a voz dos colonos do Norte: quem ficou, quem se armou, quem embarcou para Luanda.',
+    ],
+    fiction: 'Personagem inteiramente ficcional.',
+  },
+  {
+    id: 'aida',
+    category: 'Pessoas',
+    name: 'D. Aida Ramalho',
+    kicker: 'Mãe de um universitário convocado · personagem ficcional',
+    paragraphs: [
+      'Mãe de Manuel Ramalho, 19 anos, estudante de Direito em Coimbra convocado para o contingente de 1961. Escreve ao Presidente do Conselho a pedir que o filho possa acabar o ano.',
+      'Não é política, como ela diz: é mãe. Representa as famílias que pagam a guerra em cartas.',
+    ],
+    fiction: 'Personagem inteiramente ficcional.',
+  },
+  {
+    id: 'lobo',
+    category: 'Pessoas',
+    name: 'Dr. Armando Lobo',
+    kicker: 'Inspector da PIDE · personagem ficcional',
+    paragraphs: [
+      'Inspector da polícia política, 44 anos, responsável pela rede de informadores em Luanda e no Norte. Pede verbas para escutas e informadores: «com ela, podemos prender antes».',
+      'A sua eficácia mede-se em ordens cumpridas e em inocentes detidos.',
     ],
     fiction: 'Personagem inteiramente ficcional.',
   },
