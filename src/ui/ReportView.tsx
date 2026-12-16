@@ -1,6 +1,7 @@
 import type { GameState, TurnReport } from '../sim/types';
 import { METER_KEYS, METER_LABELS } from '../sim/types';
 import { TURN_INFO } from '../content/era1961/briefings';
+import { useI18n } from '../i18n';
 
 interface ReportViewProps {
   state: GameState;
@@ -15,6 +16,7 @@ function signed(n: number): string {
 }
 
 export function ReportView({ state, report, onNext }: ReportViewProps) {
+  const { lang, t } = useI18n();
   const isLast = state.turn >= 5;
   const nextInfo = isLast ? null : TURN_INFO[state.turn + 1];
   const w = report.war;
@@ -23,13 +25,14 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
     <main id="main-content" tabIndex={-1} className="report-screen">
       <div className="briefing-heading">
         <p className="section-eyebrow">{report.title}</p>
-        <h1 className="section-title">Relatório de situação</h1>
+        <h1 className="section-title">{t('rp.title')}</h1>
+        {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('rp.enNote')}</p>}
         <p className="section-sub">{report.periodLabel}</p>
       </div>
 
       <div className="report-grid">
         <article className="report-main panel">
-          <h2 className="panel-title">O que se passou</h2>
+          <h2 className="panel-title">{t('rp.what')}</h2>
           <div className="report-narrative">
             {report.narrative.map((p, i) => (
               <p key={i}>{p}</p>
@@ -45,7 +48,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
           )}
 
           <div className="report-war">
-            <h3 className="subhead">Angola no fim do trimestre</h3>
+            <h3 className="subhead">{t('rp.angolaEnd')}</h3>
             <div className="war-stats">
               <div>
                 <span>Controlo do Estado</span>
@@ -71,7 +74,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
           </div>
 
           <div className="human-cost">
-            <h3 className="subhead">O custo humano do trimestre</h3>
+            <h3 className="subhead">{t('rp.humanCost')}</h3>
             <div className="cost-grid">
               <div>
                 <span>Militares portugueses mortos</span>
@@ -96,7 +99,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
 
         <aside className="report-side">
           <section className="panel indicators-panel">
-            <h2 className="panel-title">Indicadores nacionais</h2>
+            <h2 className="panel-title">{t('rp.meters')}</h2>
             <ul className="indicator-list">
               {METER_KEYS.map((k) => {
                 const delta = report.after.meters[k] - report.before.meters[k];
@@ -121,7 +124,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
           </section>
 
           <section className="panel press-panel">
-            <h2 className="panel-title">Ecos na imprensa</h2>
+            <h2 className="panel-title">{t('rp.press')}</h2>
             <ul className="press-list">
               {report.press.map((p) => (
                 <li key={p.paper}>

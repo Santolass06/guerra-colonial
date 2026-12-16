@@ -1,5 +1,6 @@
-import { METER_KEYS, METER_LABELS, type GameState, type MeterKey } from '../sim/types';
+import { METER_KEYS, type GameState, type MeterKey } from '../sim/types';
 import { TURN_INFO } from '../content/era1961/briefings';
+import { useI18n, type I18nKey } from '../i18n';
 
 interface TopBarProps {
   state: GameState;
@@ -17,6 +18,7 @@ function meterTone(v: number): string {
 }
 
 export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSave, onMenu }: TopBarProps) {
+  const { t } = useI18n();
   const isPrologue = state.turn < 0;
   const info = TURN_INFO[Math.min(Math.max(state.turn, 0), TURN_INFO.length - 1)];
   const chapter = isPrologue ? 'Prólogo · janeiro de 1961' : info.chapter;
@@ -33,9 +35,9 @@ export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSav
           </svg>
         </span>
         <div>
-          <div className="topbar-kicker">Presidência do Conselho</div>
+          <div className="topbar-kicker">{t('tb.kicker')}</div>
           <div className="topbar-chapter">{chapter}</div>
-          <div className="topbar-period">{period} · Chefe do Governo</div>
+          <div className="topbar-period">{period} · {t('tb.chief')}</div>
         </div>
       </div>
 
@@ -56,10 +58,10 @@ export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSav
               key={k}
               className={`chip chip-meter ${meterTone(state.meters[k])}`}
               role="group"
-              aria-label={`${METER_LABELS[k]}: ${Math.round(state.meters[k])} de 100`}
-              title={`${METER_LABELS[k]}: ${Math.round(state.meters[k])}/100`}
+              aria-label={`${t(`m.${k}` as I18nKey)}: ${Math.round(state.meters[k])} / 100`}
+              title={`${t(`m.${k}` as I18nKey)}: ${Math.round(state.meters[k])}/100`}
             >
-              <span className="chip-label" aria-hidden="true">{METER_LABELS[k]}</span>
+              <span className="chip-label" aria-hidden="true">{t(`m.${k}` as I18nKey)}</span>
               <span className="chip-value" aria-hidden="true">{Math.round(state.meters[k])}</span>
               <span className="chip-bar" aria-hidden="true"><i style={{ width: `${state.meters[k]}%` }} /></span>
             </div>
@@ -75,13 +77,13 @@ export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSav
           Menu
         </button>
         <button type="button" className="btn-ghost" onClick={onOpenArchive}>
-          Arquivo
+          {t('tb.archive')}
         </button>
-        <button type="button" className="btn-ghost" onClick={onOpenHelp} title="Como ler os indicadores" aria-label="Ajuda: como ler os indicadores">
-          Ajuda
+        <button type="button" className="btn-ghost" onClick={onOpenHelp} title="Como ler os indicadores" aria-label={t('tb.help')}>
+          {t('tb.archive') === 'Archive' ? 'Help' : 'Ajuda'}
         </button>
-        <button type="button" className="btn-ghost" onClick={onOpenSettings} aria-label="Definições">
-          Definições
+        <button type="button" className="btn-ghost" onClick={onOpenSettings} aria-label={t('tb.settings')}>
+          {t('tb.settings')}
         </button>
       </div>
     </header>

@@ -5,6 +5,7 @@ import { CODEX_PLACES, PLACES } from '../content/era1961/places';
 import { Modal } from './Modal';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
+import { useI18n } from '../i18n';
 
 const CATEGORIES: CodexEntry['category'][] = ['Pessoas', 'Instituições e termos', 'Cronologia e lugares'];
 
@@ -14,6 +15,7 @@ interface ArchiveProps {
 }
 
 export function Archive({ onClose, initialEntryId }: ArchiveProps) {
+  const { lang, t } = useI18n();
   const initial = initialEntryId ? CODEX.find((c) => c.id === initialEntryId) : undefined;
   const [category, setCategory] = useState<CodexEntry['category']>(initial?.category ?? 'Pessoas');
   const [selectedId, setSelectedId] = useState<string>(initial?.id ?? CODEX[0].id);
@@ -56,11 +58,11 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
         <div>
           <p className="section-eyebrow">Arquivo</p>
           <h2 className="archive-title" id="archive-title">
-            Pessoas, instituições e lugares
+            {t('arc.title')}
           </h2>
         </div>
-        <button type="button" className="btn-ghost-dark" onClick={onClose} aria-label="Fechar arquivo">
-          Fechar ✕
+        <button type="button" className="btn-ghost-dark" onClick={onClose} aria-label={t('arc.close')}>
+          {lang === 'en' ? 'Close ✕' : 'Fechar ✕'}
         </button>
       </div>
       <div className="archive-tabs" role="tablist" aria-label="Categorias do arquivo">
@@ -80,12 +82,13 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
             onClick={() => selectCategory(i)}
             onKeyDown={(e) => onTabKey(e, i)}
           >
-            {c}
+            {t((`arc.tab${i}`) as 'arc.tab0' | 'arc.tab1' | 'arc.tab2')}
           </button>
         ))}
       </div>
+      {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('arc.enNote')}</p>}
       <div className="archive-body" id="archive-panel" role="tabpanel" aria-labelledby={`archive-tab-${CATEGORIES.indexOf(category)}`}>
-        <nav className="archive-list" aria-label="Entradas do arquivo">
+        <nav className="archive-list" aria-label={t('arc.list')}>
           {items.map((it) => (
             <button
               key={it.id}

@@ -156,8 +156,32 @@ async function main() {
   await page.waitForTimeout(900);
   await shot('01-start');
 
-  await page.getByRole('button', { name: 'Novo Governo' }).click();
+  // English language switch: interface and prologue translate; html lang follows; then switch back to PT.
+  await page.getByRole('button', { name: 'Definições' }).click();
+  await page.waitForSelector('[data-testid="settings-modal"]');
+  await page.locator('[data-testid="lang-en"]').click();
+  await page.waitForTimeout(150);
+  if ((await page.locator('#settings-title').innerText()) !== 'Settings') throw new Error('settings did not switch to English');
+  await page.waitForSelector('[data-testid="settings-modal"]');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
+  if ((await page.evaluate(() => document.documentElement.lang)) !== 'en') throw new Error('html lang not en after switching language');
+  const newGovEn = page.getByRole('button', { name: 'New Government' });
+  if ((await newGovEn.count()) !== 1) throw new Error('start screen did not switch to English');
+  await shot('01b-start-en');
+  await newGovEn.click();
   await page.waitForSelector('.letter-sheet');
+  const prologueEn = await page.locator('.letter-title').innerText();
+  if (!prologueEn.includes('President of the Council')) throw new Error('prologue did not switch to English: ' + prologueEn);
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.waitForSelector('[data-testid="settings-modal"]');
+  await page.locator('[data-testid="lang-pt"]').click();
+  await page.waitForTimeout(150);
+  if ((await page.locator('#settings-title').innerText()) !== 'Definições') throw new Error('settings did not switch back to Portuguese');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
+  if ((await page.locator('.letter-title').innerText()) !== 'Ao Senhor Presidente do Conselho') throw new Error('prologue did not return to Portuguese');
+  log.push('language switch ok: EN start/settings/prologue, html lang=en -> back to PT');
   await page.waitForTimeout(450);
   await shot('02-prologue');
   log.push('prologue intro ok');

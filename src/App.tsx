@@ -29,6 +29,7 @@ import { SceneView } from './ui/SceneView';
 import { WarRoom } from './ui/WarRoom';
 import { ReportView } from './ui/ReportView';
 import { Modal } from './ui/Modal';
+import { I18nProvider, translate, type I18nKey, type Lang } from './i18n';
 
 const SAVE_KEY = 'guerra-colonial-save-v1';
 const SETTINGS_KEY = 'guerra-colonial-settings-v1';
@@ -37,9 +38,10 @@ interface Settings {
   fontScale: number;
   reduceMotion: boolean;
   audio: AudioSettings;
+  lang: Lang;
 }
 
-const DEFAULT_SETTINGS: Settings = { fontScale: 1, reduceMotion: false, audio: DEFAULT_AUDIO_SETTINGS };
+const DEFAULT_SETTINGS: Settings = { fontScale: 1, reduceMotion: false, audio: DEFAULT_AUDIO_SETTINGS, lang: 'pt' };
 
 function loadSettings(): Settings {
   try {
@@ -51,6 +53,7 @@ function loadSettings(): Settings {
       fontScale,
       reduceMotion: parsed.reduceMotion === true,
       audio: normalizeAudioSettings(parsed.audio),
+      lang: parsed.lang === 'en' ? 'en' : 'pt',
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -81,6 +84,7 @@ export default function App() {
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
   const lastAdvanceRef = useRef(0);
   const lastCouncilRef = useRef(0);
+  const tr = (key: I18nKey) => translate(settings.lang, key);
 
   useEffect(() => {
     if (boot.corrupt) {
@@ -113,6 +117,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.style.setProperty('--font-scale', String(settings.fontScale));
+    document.documentElement.lang = settings.lang === 'en' ? 'en' : 'pt-PT';
     document.body.classList.toggle('reduce-motion', settings.reduceMotion);
     audioDirector.setSettings(settings.audio);
     try {
@@ -336,17 +341,41 @@ export default function App() {
       {settingsOpen && (
         <Modal labelledBy="settings-title" onClose={() => setSettingsOpen(false)} testId="settings-modal">
           <h2 className="archive-title" id="settings-title">
-            Definições
+            {tr('set.title')}
           </h2>
-          <div className="setting-group-title">Leitura</div>
+          <div className="setting-group-title">{tr('set.lang')}</div>
           <div className="setting-row">
-            <span>Tamanho do texto</span>
+            <span>{tr('set.lang')}</span>
+            <div className="setting-controls">
+              <button
+                type="button"
+                className={`toggle ${settings.lang === 'pt' ? 'is-on' : ''}`}
+                aria-pressed={settings.lang === 'pt'}
+                onClick={() => setSettings((s) => ({ ...s, lang: 'pt' }))}
+                data-testid="lang-pt"
+              >
+                Português
+              </button>
+              <button
+                type="button"
+                className={`toggle ${settings.lang === 'en' ? 'is-on' : ''}`}
+                aria-pressed={settings.lang === 'en'}
+                onClick={() => setSettings((s) => ({ ...s, lang: 'en' }))}
+                data-testid="lang-en"
+              >
+                English
+              </button>
+            </div>
+          </div>
+          <div className="setting-group-title">{tr('set.reading')}</div>
+          <div className="setting-row">
+            <span>{tr('set.textSize')}</span>
             <div className="setting-controls">
               <button
                 type="button"
                 className="btn-ghost-dark"
                 onClick={() => setSettings((s) => ({ ...s, fontScale: Math.max(0.9, Math.round((s.fontScale - 0.08) * 100) / 100) }))}
-                aria-label="Diminuir texto"
+                aria-label={tr('set.dec')}
               >
                 A−
               </button>
@@ -357,48 +386,48 @@ export default function App() {
                 type="button"
                 className="btn-ghost-dark"
                 onClick={() => setSettings((s) => ({ ...s, fontScale: Math.min(1.32, Math.round((s.fontScale + 0.08) * 100) / 100) }))}
-                aria-label="Aumentar texto"
+                aria-label={tr('set.inc')}
               >
                 A+
               </button>
             </div>
           </div>
           <div className="setting-row">
-            <span>Reduzir animações</span>
+            <span>{tr('set.reduce')}</span>
             <button
               type="button"
               className={`toggle ${settings.reduceMotion ? 'is-on' : ''}`}
               role="switch"
               aria-checked={settings.reduceMotion}
-              aria-label="Reduzir animações"
+              aria-label={tr('set.reduce')}
               onClick={() => setSettings((s) => ({ ...s, reduceMotion: !s.reduceMotion }))}
             >
-              {settings.reduceMotion ? 'Ligado' : 'Desligado'}
+              {settings.reduceMotion ? tr('set.on') : tr('set.off')}
             </button>
           </div>
 
-          <div className="setting-group-title">Som</div>
+          <div className="setting-group-title">{tr('set.sound')}</div>
           <div className="setting-row">
             <span>
-              Sem som <small>(tecla M)</small>
+              {tr('set.mute')} <small>{tr('set.muteHint')}</small>
             </span>
             <button
               type="button"
               className={`toggle ${settings.audio.mute ? 'is-on' : ''}`}
               role="switch"
               aria-checked={settings.audio.mute}
-              aria-label="Sem som"
+              aria-label={tr('set.mute')}
               onClick={() => {
                 updateAudio({ mute: !settings.audio.mute });
                 if (settings.audio.mute) sfx('modal');
               }}
               data-testid="audio-mute"
             >
-              {settings.audio.mute ? 'Ligado' : 'Desligado'}
+              {settings.audio.mute ? tr('set.on') : tr('set.off')}
             </button>
           </div>
           <label className="setting-row setting-slider">
-            <span>Música</span>
+            <span>{tr('set.music')}</span>
             <span className="setting-controls">
               <input
                 type="range"
@@ -406,13 +435,13 @@ export default function App() {
                 max={100}
                 value={Math.round(settings.audio.music * 100)}
                 onChange={(e) => updateAudio({ music: Number(e.target.value) / 100 })}
-                aria-label="Volume da música"
+                aria-label={tr('set.musicVol')}
               />
               <span className="setting-value">{Math.round(settings.audio.music * 100)}%</span>
             </span>
           </label>
           <label className="setting-row setting-slider">
-            <span>Efeitos</span>
+            <span>{tr('set.effects')}</span>
             <span className="setting-controls">
               <input
                 type="range"
@@ -420,41 +449,38 @@ export default function App() {
                 max={100}
                 value={Math.round(settings.audio.sfx * 100)}
                 onChange={(e) => updateAudio({ sfx: Number(e.target.value) / 100 })}
-                aria-label="Volume dos efeitos"
+                aria-label={tr('set.effectsVol')}
               />
               <span className="setting-value">{Math.round(settings.audio.sfx * 100)}%</span>
             </span>
           </label>
           <div className="setting-row">
             <span>
-              Sons reduzidos <small>(música e papéis mais discretos)</small>
+              {tr('set.reduced')} <small>{tr('set.reducedHint')}</small>
             </span>
             <button
               type="button"
               className={`toggle ${settings.audio.reduced ? 'is-on' : ''}`}
               role="switch"
               aria-checked={settings.audio.reduced}
-              aria-label="Sons reduzidos"
+              aria-label={tr('set.reduced')}
               onClick={() => updateAudio({ reduced: !settings.audio.reduced })}
             >
-              {settings.audio.reduced ? 'Ligado' : 'Desligado'}
+              {settings.audio.reduced ? tr('set.on') : tr('set.off')}
             </button>
           </div>
 
-          <div className="setting-group-title">Partida</div>
+          <div className="setting-group-title">{tr('set.game')}</div>
           <div className="setting-row">
-            <span>Partida em curso</span>
+            <span>{tr('set.current')}</span>
             <button type="button" className="btn-ghost-dark" onClick={requestNewGame}>
-              Recomeçar do prólogo
+              {tr('set.restart')}
             </button>
           </div>
-          <p className="settings-note">
-            O progresso é guardado automaticamente neste navegador. Atalhos: Esc fecha janelas; M liga ou desliga o som. A
-            música é original e gerada em tempo real pelo próprio jogo.
-          </p>
+          <p className="settings-note">{tr('set.note')}</p>
           <div className="settings-actions">
             <button type="button" className="btn-primary" onClick={() => setSettingsOpen(false)}>
-              Fechar
+              {tr('set.close')}
             </button>
           </div>
         </Modal>
@@ -462,51 +488,40 @@ export default function App() {
       {helpOpen && (
         <Modal labelledBy="help-title" onClose={() => setHelpOpen(false)} testId="help-modal">
           <h2 className="archive-title" id="help-title">
-            Como ler o gabinete
+            {tr('help.title')}
           </h2>
           <div className="help-grid">
             <div>
-              <h3>Indicadores nacionais (0–100)</h3>
+              <h3>{tr('help.meters')}</h3>
               <ul>
-                <li><strong>Tesouro</strong> — reservas em milhares de contos. Se ficarem negativas, há crédito e cortes.</li>
-                <li><strong>Economia</strong> — crescimento, investimento e confiança.</li>
-                <li><strong>Autoridade</strong> — capacidade do Governo para impor as suas decisões às elites e ao aparelho do Estado.</li>
-                <li><strong>Exército</strong> — coesão e lealdade das Forças Armadas; cai com purgas, baixas e cansaço.</li>
-                <li><strong>Opinião</strong> — moral do País e cansaço da guerra.</li>
-                <li><strong>Internacional</strong> — prestígio de Portugal na ONU e junto dos aliados.</li>
-                <li><strong>Ordem interna</strong> — controlo da dissidência pela PIDE, censura e polícia.</li>
+                <li><strong>{tr('m.economia') === 'Economy' ? 'Treasury' : 'Tesouro'}</strong> — {tr('help.tesouro').split('— ')[1]}</li>
+                <li><strong>{tr('m.economia')}</strong> — {tr('help.economia').split('— ')[1]}</li>
+                <li><strong>{tr('m.autoridade')}</strong> — {tr('help.autoridade').split('— ')[1]}</li>
+                <li><strong>{tr('m.exercito')}</strong> — {tr('help.exercito').split('— ')[1]}</li>
+                <li><strong>{tr('m.opiniao')}</strong> — {tr('help.opiniao').split('— ')[1]}</li>
+                <li><strong>{tr('m.internacional')}</strong> — {tr('help.internacional').split('— ')[1]}</li>
+                <li><strong>{tr('m.ordem')}</strong> — {tr('help.ordem').split('— ')[1]}</li>
               </ul>
-              <p className="help-note">
-                O clima nos quartéis não tem número: lê-se nos relatórios, nas notícias e nas cenas. Quando o risco de
-                golpe sobe, os avisos aparecem nos relatórios e nas falas dos ministros.
-              </p>
+              <p className="help-note">{tr('help.climate')}</p>
             </div>
             <div>
-              <h3>Angola</h3>
+              <h3>{tr('help.angola')}</h3>
               <ul>
-                <li><strong>Controlo</strong> — presença efectiva do Estado no território (0–100%).</li>
-                <li><strong>Guerrilha</strong> — força da insurgência: homens, armas e redes (0–100).</li>
-                <li><strong>Apoio</strong> — colaboração das populações com a administração (0–100).</li>
-                <li><strong>Equipamento</strong> — material, aviação de transporte, comunicações e logística (0–100).</li>
-                <li><strong>Tropas</strong> — milhares de homens em campanha.</li>
+                <li><strong>{tr('br.controlo')}</strong> — {tr('help.controlo').split('— ')[1]}</li>
+                <li><strong>{tr('br.guerrilha')}</strong> — {tr('help.guerrilha').split('— ')[1]}</li>
+                <li><strong>{tr('br.apoio')}</strong> — {tr('help.apoio').split('— ')[1]}</li>
+                <li><strong>{tr('help.texts') === 'Two kinds of text' ? 'Equipment' : 'Equipamento'}</strong> — {tr('help.equipamento').split('— ')[1]}</li>
+                <li><strong>{tr('br.tropas')}</strong> — {tr('help.tropas').split('— ')[1]}</li>
               </ul>
-              <h3>Dois tipos de texto</h3>
-              <p className="help-note">
-                As caixas em letra de máquina de escrever são <strong>documentos e jornais da época</strong> (relatórios
-                reservados, decretos, telegramas). A prosa normal é <strong>narração e drama</strong>: as cenas e os
-                diálogos são ficção histórica construída sobre factos documentados.
-              </p>
-              <h3>Retratos</h3>
-              <p className="help-note">
-                As fotografias históricas trazem o crédito do fotógrafo por baixo. As ilustrações — personagens
-                ficcionais ou figuras sem fotografia livre — não têm crédito de fotógrafo. Clica nas palavras
-                sublinhadas (Cotonang, UPA, sanzalas…) para abrir o Arquivo.
-              </p>
+              <h3>{tr('help.texts')}</h3>
+              <p className="help-note">{tr('help.textsP')}</p>
+              <h3>{tr('help.portraits')}</h3>
+              <p className="help-note">{tr('help.portraitsP')}</p>
             </div>
           </div>
           <div className="settings-actions">
             <button type="button" className="btn-primary" onClick={() => setHelpOpen(false)}>
-              Entendido
+              {tr('help.ok')}
             </button>
           </div>
         </Modal>
@@ -540,7 +555,7 @@ export default function App() {
 
   if (state.phase === 'start' || atMenu) {
     return (
-      <>
+      <I18nProvider lang={settings.lang}>
         {liveRegion}
         <StartScreen
           hasSave={saved !== null}
@@ -551,11 +566,12 @@ export default function App() {
           onOpenSettings={openSettings}
         />
         {overlays}
-      </>
+      </I18nProvider>
     );
   }
 
   return (
+    <I18nProvider lang={settings.lang}>
     <div className={`app app-${state.phase}`}>
       <a className="skip-link" href="#main-content">
         Saltar para o conteúdo principal
@@ -586,5 +602,6 @@ export default function App() {
         </div>
       )}
     </div>
+    </I18nProvider>
   );
 }

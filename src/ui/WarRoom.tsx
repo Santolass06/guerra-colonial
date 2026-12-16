@@ -30,6 +30,7 @@ import { TURN_INFO } from '../content/era1961/briefings';
 import { sfx } from '../audio';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
+import { useI18n } from '../i18n';
 
 interface WarRoomProps {
   state: GameState;
@@ -66,6 +67,7 @@ function adjustMix<K extends string>(rec: Record<K, number>, keys: readonly K[],
 }
 
 export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
+  const { lang, t } = useI18n();
   const [orders, setOrders] = useState<Orders>(() => emptyOrders());
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
@@ -114,8 +116,9 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
   return (
     <main id="main-content" tabIndex={-1} className="warroom-screen">
       <div className="briefing-heading">
-        <p className="section-eyebrow">Mesa do Conselho · {info.chapter}</p>
-        <h1 className="section-title">As decisões do trimestre</h1>
+        <p className="section-eyebrow">{t('wr.eyebrow')} · {info.chapter}</p>
+        <h1 className="section-title">{t('wr.title')}</h1>
+        {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('wr.enNote')}</p>}
         <p className="section-sub">
           {info.period} · Responda aos pedidos que chegaram ao gabinete, fixe o contingente, reparta o esforço entre
           ramos e doutrina e decida as operações a autorizar.
@@ -126,9 +129,9 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
         <div className="warroom-col">
           <section className="panel requests-panel" aria-label="Pedidos do trimestre">
             <header className="panel-head">
-              <h2 className="panel-title">Pedidos do trimestre</h2>
+              <h2 className="panel-title">{t('wr.requests')}</h2>
               <div className={`pool-counter ${answeredCount === turnRequests.length ? 'is-zero' : ''}`}>
-                <span>Respondidos</span>
+                <span>{t('wr.answered')}</span>
                 <strong data-testid="requests-answered">
                   {answeredCount}/{turnRequests.length}
                 </strong>
@@ -186,16 +189,16 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
           </section>
 
           <section className="panel budget-panel" aria-label="Resumo orçamental">
-            <h2 className="panel-title">Tesouro</h2>
+            <h2 className="panel-title">{t('wr.treasury')}</h2>
             <dl className="budget-list">
-              <div><dt>Reservas à entrada do trimestre</dt><dd>{fmt(state.reservas)}</dd></div>
-              <div><dt>Saldo corrente do trimestre{state.flags.impostoTransaccoes === true ? ' (inclui IT)' : ''}</dt><dd className="pos">+{fmt(baseNet(state))}</dd></div>
+              <div><dt>{t('wr.resStart')}</dt><dd>{fmt(state.reservas)}</dd></div>
+              <div><dt>{t('wr.net')}{state.flags.impostoTransaccoes === true ? t('wr.netIT') : ''}</dt><dd className="pos">+{fmt(baseNet(state))}</dd></div>
               <div><dt>Pedidos respondidos ({answeredCount})</dt><dd className="neg">−{fmt(committed)}</dd></div>
               <div><dt>Novo contingente ({orders.contingente} mil homens × {CONTINGENTE_UNIT_COST})</dt><dd className="neg">−{fmt(contingenteCost)}</dd></div>
               <div><dt>Manutenção das tropas em Angola ({tropasAfter} mil × {TROOP_UPKEEP})</dt><dd className="neg">−{fmt(upkeep)}</dd></div>
               {opCostSum > 0 && <div><dt>Operações autorizadas ({orders.operacoes.length})</dt><dd className="neg">−{fmt(opCostSum)}</dd></div>}
               <div className={`budget-total ${reservesAfter < 0 ? 'is-negative' : ''}`}>
-                <dt>Reservas após as decisões</dt>
+                <dt>{t('wr.resAfter')}</dt>
                 <dd data-testid="reserves-after">{fmt(reservesAfter)}</dd>
               </div>
             </dl>
@@ -208,7 +211,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
         <div className="warroom-col">
           <section className="panel angola-panel" aria-label="Angola">
             <header className="panel-head">
-              <h2 className="panel-title">Angola · dispositivo</h2>
+              <h2 className="panel-title">{t('wr.angola')}</h2>
               <span className="panel-tag">Teatro activo</span>
             </header>
             <div className="theatre-stats">
@@ -356,7 +359,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
           </section>
 
           <section className="panel ops-panel" aria-label="Operações">
-            <h2 className="panel-title">Operações</h2>
+            <h2 className="panel-title">{t('wr.ops')}</h2>
             {opsThisTurn.length === 0 ? (
               <p className="panel-lead">
                 O Estado-Maior não apresenta operações de grande envergadura para este trimestre. A campanha segue a
@@ -417,7 +420,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
               onClick={() => onConfirm(orders)}
               data-action="resolve"
             >
-              Fechar o Conselho e aguardar o relatório →
+              {t('wr.resolve')}
             </button>
           </div>
         </div>

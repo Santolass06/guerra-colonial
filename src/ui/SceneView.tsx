@@ -3,6 +3,7 @@ import type { GameState, SceneBlock } from '../sim/types';
 import { currentChoice, currentScene } from '../sim/engine';
 import { SPEAKER_PORTRAITS } from '../content/era1961/portraits';
 import { AIDES, DEFAULT_INTERLUDE, INTERLUDES } from '../content/era1961/interludes';
+import { useI18n } from '../i18n';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 
@@ -50,6 +51,7 @@ function Block({ block, onOpenTerm }: { block: SceneBlock; onOpenTerm: (id: stri
 }
 
 export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneViewProps) {
+  const { lang, t } = useI18n();
   const scene = currentScene(state);
   const choice = currentChoice(state);
   const [revealed, setRevealed] = useState(1);
@@ -82,6 +84,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
     const days = scene.daysLater ?? inter.days;
     return (
       <main id="main-content" tabIndex={-1} className="scene-screen" ref={topRef}>
+        {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('sc.enNote')}</p>}
         {outcomeStep === 0 ? (
           <article className="interlude-card" key="interlude">
             <p className="interlude-days">{days}</p>
@@ -103,7 +106,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
                     onClick={() => setOutcomeStep(1)}
                     data-action="interlude-continue"
                   >
-                    Continuar →
+                    {t('sc.continue')}
                   </button>
                 </div>
               </div>
@@ -119,7 +122,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
             </p>
             <div className="outcome-actions">
               <button type="button" className="btn-primary btn-large" onClick={onContinue} data-action="continue">
-                Continuar →
+                {t('sc.continue')}
               </button>
             </div>
           </article>
@@ -134,9 +137,10 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
 
   return (
     <main id="main-content" tabIndex={-1} className="scene-screen" ref={topRef}>
+        {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('sc.enNote')}</p>}
       <article className="scene-card" key={scene.id}>
         <header className="scene-head">
-          <p className="scene-eyebrow">{scene.eyebrow ?? 'Conselho de Ministros'}</p>
+          <p className="scene-eyebrow">{scene.eyebrow ?? t('sc.defaultEyebrow')}</p>
           <p className="scene-date">{scene.dateLabel}</p>
           <h1 className="scene-title">{scene.title}</h1>
           <div className="scene-ornament" aria-hidden="true">
@@ -162,15 +166,15 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
               onClick={() => setRevealed((r) => Math.min(scene.blocks.length, r + 1))}
               data-action="next-beat"
             >
-              Continuar ▸
+              {t('sc.next')}
             </button>
-            <span className="beat-hint">Clique para ouvir o resto</span>
+            <span className="beat-hint">{t('sc.hint')}</span>
           </div>
         )}
 
         {!hasMore && (
-          <div className="choices" role="group" aria-label="Decisões">
-            <p className="choices-label">A decisão é sua</p>
+          <div className="choices" role="group" aria-label={t('sc.choices')}>
+            <p className="choices-label">{t('sc.decision')}</p>
             {scene.choices.map((c, i) => (
               <button key={c.id} type="button" className="choice-btn" onClick={() => onChoose(c.id)} data-choice={c.id}>
                 <span className="choice-letter">{LETTERS[i] ?? '•'}</span>

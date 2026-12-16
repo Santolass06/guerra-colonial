@@ -1,7 +1,8 @@
 {
-  "shots": 194,
+  "shots": 195,
   "scenes": 71,
   "log": [
+    "language switch ok: EN start/settings/prologue, html lang=en -> back to PT",
     "prologue intro ok",
     "scene: O paquete desaparecido (1+ beats, Duas semanas depois) -> silencio",
     "briefing 1961-I ok",

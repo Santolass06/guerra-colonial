@@ -6,6 +6,7 @@ import { bondStats } from '../content/era1961/relations';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { METER_KEYS, METER_LABELS } from '../sim/types';
+import { useI18n, type I18nKey } from '../i18n';
 
 interface StartProps {
   hasSave: boolean;
@@ -17,11 +18,12 @@ interface StartProps {
 }
 
 export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArchive, onOpenSettings }: StartProps) {
+  const { t } = useI18n();
   return (
     <main id="main-content" tabIndex={-1} className="start-screen">
       <div className="start-vignette" aria-hidden="true" />
       <div className="start-inner">
-        <p className="start-kicker">Livro I–V · 1961–1974</p>
+        <p className="start-kicker">{t('st.kicker')}</p>
         <h1 className="start-year" aria-label="1961">
           1961
         </h1>
@@ -30,39 +32,38 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
           <i>✦</i>
           <span />
         </div>
-        <h2 className="start-title">O Ano Horrível</h2>
+        <h2 className="start-title">{t('st.title')}</h2>
         <p className="start-tagline">
-          Um jogo de estratégia narrativa sobre a Guerra Colonial Portuguesa.
+          {t('st.tag1')}
           <br />
-          Lisboa, 1961. O Governo é seu — e o Ultramar está em chamas.
+          {t('st.tag2')}
         </p>
 
         <div className="start-actions">
           <button type="button" className="btn-primary btn-large" onClick={onNew}>
-            Novo Governo
+            {t('st.new')}
           </button>
           {hasSave && (
             <button type="button" className="btn-secondary btn-large" onClick={onContinue}>
-              Continuar
+              {t('st.cont')}
             </button>
           )}
           <button type="button" className="btn-quiet btn-large" onClick={onOpenArchive}>
-            Arquivo histórico
+            {t('st.archive')}
           </button>
           <button type="button" className="btn-quiet btn-large" onClick={onOpenSettings}>
-            Definições
+            {t('st.settings')}
           </button>
         </div>
 
         {saveNotice && (
           <p className="start-notice" role="status">
-            A partida guardada estava danificada e foi descartada. Podes começar um novo governo.
+            {t('st.notice')}
           </p>
         )}
 
         <p className="start-note">
-          Prólogo + trinta turnos (1961–1974: 24 trimestres e 6 anos) · Obra de ficção histórica baseada em factos
-          documentados · Fatia vertical de demonstração.
+          {t('st.note')}
         </p>
       </div>
     </main>
@@ -70,41 +71,31 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
 }
 
 export function PrologueIntro({ onOpen }: { onOpen: () => void }) {
+  const { t } = useI18n();
   return (
     <main id="main-content" tabIndex={-1} className="prologue-screen">
       <article className="letter-sheet">
         <header className="letter-head">
-          <span>Presidência do Conselho</span>
-          <span>Secretaria-Geral</span>
+          <span>{t('pr.head1')}</span>
+          <span>{t('pr.head2')}</span>
         </header>
         <div className="letter-meta">
-          <span>Lisboa</span>
-          <span>janeiro de 1961</span>
+          <span>{t('pr.place')}</span>
+          <span>{t('pr.date')}</span>
         </div>
-        <h1 className="letter-title">Ao Senhor Presidente do Conselho</h1>
+        <h1 className="letter-title">{t('pr.title')}</h1>
         <div className="letter-body">
-          <p>
-            O ano começa com o País a mudar debaixo dos pés. Em Angola, a ordem é frágil; em Nova Iorque, a ONU
-            prepara-se para dizer que o Ultramar não é Portugal; em Lisboa, os estudantes cantam, os generais murmuram e
-            as famílias vêem partir os filhos para França à procura de trabalho.
-          </p>
-          <p>
-            O Presidente da República confirma-o na chefia do Estado. O Governo é seu: cada despacho que assinar, cada
-            homem que enviar para África, cada palavra que disser ao País será pesada — por amigos e por inimigos, em
-            Lisboa e no Ultramar.
-          </p>
-          <p>
-            Este caderno acompanha treze anos de governo e de guerra: de janeiro de 1961 até 1974. Até 1968, cada trimestre; depois, cada ano. As
-            decisões são suas. As consequências também.
-          </p>
+          <p>{t('pr.p1')}</p>
+          <p>{t('pr.p2')}</p>
+          <p>{t('pr.p3')}</p>
         </div>
         <div className="letter-sign">
-          <span>O Secretário-Geral</span>
-          <i>— documento de trabalho · reservado —</i>
+          <span>{t('pr.sign')}</span>
+          <i>{t('pr.stamp')}</i>
         </div>
         <div className="letter-actions">
           <button type="button" className="btn-primary btn-large" onClick={onOpen}>
-            Abrir o gabinete
+            {t('pr.open')}
           </button>
         </div>
       </article>
@@ -119,6 +110,7 @@ interface BriefingProps {
 }
 
 export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingProps) {
+  const { lang, t } = useI18n();
   const b = getBriefing(state, state.turn);
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
@@ -131,24 +123,23 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const succFlag = state.flags.sucessor1968;
   const headName = typeof succFlag === 'string' && succFlag in SUCCESSORS ? SUCCESSORS[succFlag as SuccessorId].name : null;
   const climate =
-    risk >= 60
-      ? 'A oficialidade está à beira da ruptura: fala-se abertamente em derrubar o Governo.'
-      : risk >= 50
-        ? 'Há sinais claros de conspiração nos quartéis. Os comandos pedem explicações.'
-        : risk >= 40
-          ? 'A oficialidade observa com desconfiança. Há críticas nas messes.'
-          : 'Os quartéis mantêm-se leais. Por agora.';
+    risk >= 60 ? t('br.climate3') : risk >= 50 ? t('br.climate2') : risk >= 40 ? t('br.climate1') : t('br.climate0');
+  const privLabel = (v: string): string => {
+    const map: Record<string, I18nKey> = { 'Com vigor': 'pv.vigor', Cansado: 'pv.cansado', Debilitado: 'pv.debilitado', Esgotado: 'pv.esgotado', Povoada: 'pv.povoada', Aquecida: 'pv.aquecida', Silenciosa: 'pv.silenciosa', Vazia: 'pv.vazia' };
+    const key = map[v];
+    return key ? t(key) : v;
+  };
 
   return (
     <main id="main-content" tabIndex={-1} className="briefing-screen">
       <div className="briefing-heading">
-        <p className="section-eyebrow">Abertura do trimestre · {info.chapter}</p>
+        <p className="section-eyebrow">{t('br.eyebrow')} · {info.chapter}</p>
         <h1 className="section-title">{info.period}</h1>
-        <p className="section-sub">O que chega ao seu gabinete nesta manhã.</p>
+        <p className="section-sub">{t('br.sub')}</p>
+        {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('br.enNote')}</p>}
         {headName && (
           <p className="briefing-head-of-gov" data-testid="head-of-government">
-            Presidente do Conselho: <strong>{headName}</strong>
-            {state.flags.sucessor1968 && state.flags.sucessor1968 !== 'caetano' ? ' · sucessor de Salazar desde 1968' : ' · sucessor de Salazar desde 1968'}
+            {t('br.head')}: <strong>{headName}</strong> · {t('br.succ')}
           </p>
         )}
       </div>
@@ -177,7 +168,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
           <p className="newspaper-foot">Certificada pela Censura · Não se responsabiliza o jornal por doutrinas subversivas</p>
         </section>
           <section className="panel agenda-card">
-            <h3 className="panel-title">Agenda do Conselho</h3>
+            <h3 className="panel-title">{t('br.agenda')}</h3>
             <ol className="agenda-list">
               {b.agenda.map((a) => (
                 <li key={a}>{a}</li>
@@ -189,7 +180,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
         <aside className="briefing-side">
           <section className="memo-card" aria-label="Relatório reservado">
             <span className="stamp stamp-reservado" aria-hidden="true">
-              Reservado
+              {t('br.reserved')}
             </span>
             <p className="memo-role">{b.memoFrom} · {b.memoRole}</p>
             <h3 className="memo-subject">Assunto: {b.memoSubject}</h3>
@@ -202,29 +193,29 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
 
 
           <section className="panel situation-card">
-            <h3 className="panel-title">Situação em Angola</h3>
+            <h3 className="panel-title">{t('br.angola')}</h3>
             <div className="situation-grid">
-              <div><span>Controlo</span><strong>{Math.round(ang.controlo)}%</strong></div>
-              <div><span>Guerrilha</span><strong>{Math.round(ang.guerrilha)}</strong></div>
-              <div><span>Apoio</span><strong>{Math.round(ang.apoio)}</strong></div>
-              <div><span>Tropas</span><strong>{ang.tropas} mil</strong></div>
+              <div><span>{t('br.controlo')}</span><strong>{Math.round(ang.controlo)}%</strong></div>
+              <div><span>{t('br.guerrilha')}</span><strong>{Math.round(ang.guerrilha)}</strong></div>
+              <div><span>{t('br.apoio')}</span><strong>{Math.round(ang.apoio)}</strong></div>
+              <div><span>{t('br.tropas')}</span><strong>{ang.tropas} mil</strong></div>
             </div>
             <p className="situation-caption">
               Controlo: presença do Estado (0–100%) · Guerrilha: força da insurgência · Apoio: colaboração das populações · Tropas: milhares de homens em Angola.
             </p>
             <p className={`situation-note ${risk >= 50 ? 'is-danger' : ''}`}>
-              <strong>Clima nos quartéis:</strong> {climate}
+              <strong>{t('br.climate')}</strong> {climate}
             </p>
           </section>
 
           {state.turn >= 6 && (
             <section className="panel situation-card guine-card" aria-label="Situação na Guiné" data-testid="guine-card">
-              <h3 className="panel-title">Situação na Guiné</h3>
+              <h3 className="panel-title">{t('br.guine')}</h3>
               <div className="situation-grid">
-                <div><span>Controlo</span><strong>{Math.round(gu.controlo)}%</strong></div>
-                <div><span>Guerrilha</span><strong>{Math.round(gu.guerrilha)}</strong></div>
-                <div><span>Apoio</span><strong>{Math.round(gu.apoio)}</strong></div>
-                <div><span>Tropas</span><strong>{gu.tropas} mil</strong></div>
+                <div><span>{t('br.controlo')}</span><strong>{Math.round(gu.controlo)}%</strong></div>
+                <div><span>{t('br.guerrilha')}</span><strong>{Math.round(gu.guerrilha)}</strong></div>
+                <div><span>{t('br.apoio')}</span><strong>{Math.round(gu.apoio)}</strong></div>
+                <div><span>{t('br.tropas')}</span><strong>{gu.tropas} mil</strong></div>
               </div>
               <p className="situation-caption">
                 Segunda frente aberta em Tite (23 de janeiro de 1963). As bases do PAIGC em Conacri alimentam a infiltração pelas bolanhas e pelos rios.
@@ -240,12 +231,12 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
 
           {state.turn >= 11 && (
             <section className="panel situation-card mocambique-card" aria-label="Situação em Moçambique" data-testid="mocambique-card">
-              <h3 className="panel-title">Situação em Moçambique</h3>
+              <h3 className="panel-title">{t('br.moz')}</h3>
               <div className="situation-grid">
-                <div><span>Controlo</span><strong>{Math.round(mo.controlo)}%</strong></div>
-                <div><span>Guerrilha</span><strong>{Math.round(mo.guerrilha)}</strong></div>
-                <div><span>Apoio</span><strong>{Math.round(mo.apoio)}</strong></div>
-                <div><span>Tropas</span><strong>{mo.tropas} mil</strong></div>
+                <div><span>{t('br.controlo')}</span><strong>{Math.round(mo.controlo)}%</strong></div>
+                <div><span>{t('br.guerrilha')}</span><strong>{Math.round(mo.guerrilha)}</strong></div>
+                <div><span>{t('br.apoio')}</span><strong>{Math.round(mo.apoio)}</strong></div>
+                <div><span>{t('br.tropas')}</span><strong>{mo.tropas} mil</strong></div>
               </div>
               <p className="situation-caption">
                 Terceira frente aberta pela FRELIMO em Chai e Cóbue (25 de setembro de 1964). O planalto dos Macondes, em Cabo Delgado, é o principal teatro.
@@ -263,24 +254,24 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
             <div className="private-head">
               <Portrait id="emilia" size="sm" />
               <div>
-                <h3 className="panel-title">A casa de São Bento</h3>
-                <p className="private-sub">Vida privada · fora dos despachos</p>
+                <h3 className="panel-title">{t('br.casa')}</h3>
+                <p className="private-sub">{t('br.casaSub')}</p>
               </div>
             </div>
             <dl className="private-stats">
               <div>
-                <dt>Saúde</dt>
-                <dd data-testid="private-saude">{priv.saudeLabel}</dd>
+                <dt>{t('br.saude')}</dt>
+                <dd data-testid="private-saude">{privLabel(priv.saudeLabel)}</dd>
               </div>
               <div>
-                <dt>Casa</dt>
-                <dd data-testid="private-casa">{priv.casaLabel}</dd>
+                <dt>{t('br.casaStat')}</dt>
+                <dd data-testid="private-casa">{privLabel(priv.casaLabel)}</dd>
               </div>
             </dl>
             <p className="private-note">{priv.casaNote}</p>
             <p className="private-note">{priv.saudeNote}</p>
             <div className="bonds-block" data-testid="bonds" aria-label="Relações pessoais">
-              <h4 className="bonds-title">Relações</h4>
+              <h4 className="bonds-title">{t('br.relacoes')}</h4>
               <ul className="bonds-list">
                 {bonds.map((b) => (
                   <li key={b.id} className="bond-row" data-bond={b.id}>
@@ -300,8 +291,8 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
 
       {letters.length > 0 && (
         <section className="inbox-section" aria-label="Correspondência recebida">
-          <p className="section-eyebrow">Chegou ao gabinete · resposta aos pedidos do trimestre anterior</p>
-          <h2 className="inbox-heading">Cartas que chegaram</h2>
+          <p className="section-eyebrow">{t('br.inboxEyebrow')}</p>
+          <h2 className="inbox-heading">{t('br.inbox')}</h2>
           <div className="inbox-grid">
             {letters.map((l) => (
               <article className="inbox-letter" key={l.requestId + l.title}>
@@ -328,7 +319,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
 
       <div className="briefing-cta">
         <button type="button" className="btn-primary btn-large" onClick={onOpenCouncil}>
-          Abrir o Conselho de Ministros →
+          {t('br.open')}
         </button>
       </div>
     </main>
@@ -344,12 +335,14 @@ export function EpilogueScreen({
   onNewGame: () => void;
   onOpenArchive: () => void;
 }) {
+  const { lang, t } = useI18n();
   const ending = getEnding((state.endingId ?? 'abril') as EndingId, state);
   const succId = (typeof state.flags.sucessor1968 === 'string' ? state.flags.sucessor1968 : computeSuccessor(state)) as SuccessorId;
   const successor = SUCCESSORS[succId] ?? SUCCESSORS.caetano;
   return (
     <main id="main-content" tabIndex={-1} className="epilogue-screen">
       <article className="epilogue-card">
+        {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('ep.enNote')}</p>}
         <p className="epilogue-kicker">{ending.kicker}</p>
         <h1 className="epilogue-title">{ending.title}</h1>
         <div className="start-rule">
@@ -387,7 +380,7 @@ export function EpilogueScreen({
         </section>
 
         <section className="epilogue-seeds">
-          <h2>O que fica para depois de 1974</h2>
+          <h2>{t('ep.seeds')}</h2>
           <ul>
             {ending.seeds.map((s) => (
               <li key={s}>{s}</li>
@@ -396,7 +389,7 @@ export function EpilogueScreen({
         </section>
 
         <section className="epilogue-state">
-          <h2>Estado do País em 1974</h2>
+          <h2>{t('ep.state')}</h2>
           <div className="epilogue-grid">
             {METER_KEYS.map((k) => (
               <div key={k} className="epilogue-meter">
@@ -428,7 +421,7 @@ export function EpilogueScreen({
         </section>
 
         <section className="epilogue-history">
-          <h2>As suas decisões</h2>
+          <h2>{t('ep.decisions')}</h2>
           <ol>
             {state.history.map((h, i) => (
               <li key={i}>
@@ -441,10 +434,10 @@ export function EpilogueScreen({
 
         <div className="epilogue-actions">
           <button type="button" className="btn-primary btn-large" onClick={onNewGame}>
-            Novo Governo
+            {t('ep.new')}
           </button>
           <button type="button" className="btn-secondary btn-large" onClick={onOpenArchive}>
-            Arquivo histórico
+            {t('ep.archive')}
           </button>
         </div>
         <p className="epilogue-foot">

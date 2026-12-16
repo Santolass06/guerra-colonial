@@ -80,6 +80,23 @@ main:focus,
   outline: none;
 }
 
+.i18n-note {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  background: rgba(176, 138, 68, 0.14);
+  border-left: 3px solid var(--gold);
+  padding: 0.45rem 0.7rem;
+  margin: 0.45rem 0 0.2rem;
+}
+
+.start-screen .i18n-note,
+.epilogue-screen .i18n-note {
+  color: #f0e6cf;
+  background: rgba(14, 12, 10, 0.35);
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
