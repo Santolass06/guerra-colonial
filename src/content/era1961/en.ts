@@ -1931,6 +1931,167 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
       nao: { label: 'Refuse — the war does not stop for Christmas' },
     },
   },
+  req_mendes_unita: {
+    title: 'The East and UNITA',
+    summary: '60 thousand contos for roads, guides and garrisons in eastern Angola before UNITA takes root.',
+    letter: [
+      'Mr President, in the East the name of Savimbi and UNITA is circulating. It is still a small group, but it knows the bush and speaks the language of the villages. I ask for 60 thousand contos for roads, guides and garrisons in Moxico.',
+      'Whoever arrives first with a road and an administration does not have to conquer the village afterwards.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 60 thousand contos',
+        letterTitle: 'The East has roads and guides',
+        letterParagraphs: [
+          'Mr President, the roads reached three villages in Moxico and local guides enlisted. UNITA no longer moves without being seen.',
+          'There is still bush enough for everyone. But the State got to some villages first.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 30 thousand',
+        letterTitle: 'Half the roads of the East',
+        letterParagraphs: [
+          'Mr President, 30 thousand paid for one track and two guides. The other half of the East is still waiting.',
+          'UNITA can count arriving escudos too.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — UNITA is a split among enemies',
+        letterTitle: 'UNITA has settled in the villages',
+        letterParagraphs: [
+          'Mr President, without roads or guides UNITA has settled in three villages in Moxico and opened a school of its own.',
+          'My men ask me why we do not go there. I answer that orders are orders; they shrug.',
+        ],
+      },
+    },
+  },
+  req_mbala_bolsas: {
+    title: 'Scholarships for the teachers’ course students',
+    summary: '35 thousand contos for scholarships and transport for the students of the Malanje course.',
+    letter: [
+      'Mr President, the students of the teachers’ course come from villages ten and twenty kilometres away, and many stop coming because they have nothing to eat and nowhere to sleep. I ask for 35 thousand contos for scholarships and transport.',
+      'A good teacher in a village is worth more than a battalion — and costs less.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 35 thousand contos',
+        letterTitle: 'The students no longer miss classes',
+        letterParagraphs: [
+          'Mr President, with the scholarships and transport all thirty-two students came. Some bring their lunch wrapped in a banana leaf.',
+          'Next year they will be teachers in their own lands.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 18 thousand',
+        letterTitle: 'Half the scholarships',
+        letterParagraphs: [
+          'Mr President, 18 thousand paid scholarships for half the students. The others still walk the road on foot, when they can.',
+          'It is little, and it is ours. Thank you.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — let each study as best they can',
+        letterTitle: 'The students miss classes',
+        letterParagraphs: [
+          'Mr President, without scholarships or transport half the students stayed away. Two gave up to work the fields.',
+          'I keep teaching those who come. And I keep writing to you.',
+        ],
+      },
+    },
+  },
+  req_schulz_tropas: {
+    title: 'Local troops and village militias in Guinea',
+    summary: '85 thousand contos to arm and pay village militias and local soldiers in Guinea.',
+    letter: [
+      'Mr President, the garrisons are too few for so many villages. I ask for 85 thousand contos to arm and pay village militias and recruit local soldiers who know the rice paddies.',
+      'Whoever defends his own land need not wait for Lisbon.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 85 thousand contos',
+        letterTitle: 'The village militias are on their feet',
+        letterParagraphs: [
+          'Mr President, the village militias have received rifles and pay. They know the paths and warn the garrison before the PAIGC arrives.',
+          'In two villages the guerrillas were met with stones. That cannot be bought in Lisbon; it is paid for in trust.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 40 thousand',
+        letterTitle: 'Militias in half the villages',
+        letterParagraphs: [
+          'Mr President, 40 thousand armed half the planned villages. The others remain left to themselves.',
+          'We did what we could. The grid still lacks men.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — no arming civilians in Guinea',
+        letterTitle: 'The villages remain defenceless',
+        letterParagraphs: [
+          'Mr President, without militias or local soldiers the villages remain defenceless. Two have begun paying the PAIGC not to be attacked.',
+          'I obeyed your order. I record what it costs.',
+        ],
+      },
+    },
+  },
+  req_aida_desertores: {
+    title: 'The young men who fail to report',
+    summary: 'Decide whether draft evaders and clandestine emigrants are amnestied or pursued.',
+    letter: [
+      'Mr President, on my street there are three mothers whose sons left for France rather than go into the Army. One has her son in prison in Lisbon; the others have their sons alive and far away. I ask you to think of them.',
+      'I do not ask you to end the war: I ask you not to fill the prisons with boys who were only afraid.',
+    ],
+    options: {
+      amnistia: { label: 'Amnesty draft evaders who report and open legal emigration' },
+      rigor: { label: 'Keep pursuing evaders and refuseniks' },
+    },
+  },
+  req_nogueira_226: {
+    title: 'The reply to Resolution 226',
+    summary: 'Decide how Portugal answers Security Council Resolution 226.',
+    letter: [
+      'Mr President, Resolution 226 has been adopted and the delegation in New York awaits instructions. We can refuse UN competence, make a minimal gesture or continue bilateral diplomacy.',
+      'The allies advise restraint; the hardline wing demands firmness. The word is yours.',
+    ],
+    options: {
+      rejeitar: { label: 'Refuse Resolution 226 and UN competence' },
+      gesto: { label: 'Make a minimal gesture and reply in writing to the Secretary-General' },
+      aliados: { label: 'Continue bilateral diplomacy with London, Washington and Paris' },
+    },
+  },
+  req_rebocho_1966: {
+    title: 'The first days in Luanda',
+    summary: '80 thousand contos for roads, schools and administration in the East and Moxico.',
+    letter: [
+      'Mr President, I have taken office in Luanda and toured the East. There are villages without an administrator, without a school and without a road; UNITA arrives first with promises. I ask for 80 thousand contos for roads, schools and administrative chiefs.',
+      'Angola is not governed from Luanda. It is governed where the people are — and the people of the East are far from everything.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 80 thousand contos',
+        letterTitle: 'The East gained administrators and schools',
+        letterParagraphs: [
+          'Mr President, the East now has administrators, teachers and two new roads. UNITA is beginning to complain that the villages no longer open their doors to it.',
+          'Much remains to be done. But the State is there now.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 40 thousand',
+        letterTitle: 'Half the plan for the East',
+        letterParagraphs: [
+          'Mr President, 40 thousand opened one road and appointed four administrators. The schools were left for next year.',
+          'We did what the escudos allowed.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — Luanda is enough to govern Angola',
+        letterTitle: 'The East remains ungoverned',
+        letterParagraphs: [
+          'Mr President, without funds the East remains ungoverned. UNITA opened a school in two villages where the State never arrived.',
+          'I obeyed your order. I merely record that emptiness governs too.',
+        ],
+      },
+    },
+  },
 };
 
 export function requestInLang(req: RequestDef, lang: Lang): { request: RequestDef; translated: boolean } {

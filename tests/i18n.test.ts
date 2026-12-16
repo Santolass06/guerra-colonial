@@ -185,8 +185,8 @@ describe('English narrative layer — requests and delayed letters (turn 0)', ()
       }
       expect(requestInLang(req, 'en').translated).toBe(true);
     }
-    // Turns 2–14: all requests of 1961–65 translated, including immediate-only ones.
-    for (let turn = 2; turn <= 14; turn++) {
+    // Turns 2–17: all requests of 1961–66 translated, including immediate-only ones.
+    for (let turn = 2; turn <= 17; turn++) {
       for (const req of requestsForTurn(turn)) {
         const en = EN_REQUESTS[req.id];
         expect(en, `missing EN request ${req.id}`).toBeDefined();
@@ -202,7 +202,7 @@ describe('English narrative layer — requests and delayed letters (turn 0)', ()
         expect(requestInLang(req, 'en').translated).toBe(true);
       }
     }
-    const later = requestsForTurn(15)[0];
+    const later = requestsForTurn(18)[0];
     const fallback = requestInLang(later, 'en');
     expect(fallback.translated).toBe(false);
     expect(fallback.request.title).toBe(later.title);
@@ -228,7 +228,7 @@ describe('English narrative layer — requests and delayed letters (turn 0)', ()
     const partial = inboxInLang(item, 'parcial', 'en');
     expect(partial.translated).toBe(true);
     expect(partial.item.title).toBe('The track goes halfway');
-    const fallbackItem: InboxItem = { ...item, requestId: REQUESTS.find((r) => r.turn === 15)!.id };
+    const fallbackItem: InboxItem = { ...item, requestId: REQUESTS.find((r) => r.turn === 18)!.id };
     expect(inboxInLang(fallbackItem, 'sim', 'en').translated).toBe(false);
     expect(inboxInLang(item, 'sim', 'pt').item.title).toBe(item.title);
   });
