@@ -40,7 +40,7 @@ export function computeEndingId(state: GameState): EndingId {
     (f.moreiraTravado || f.moreiraDemitido ? 1 : 0) +
     (f.censura1961 ? 1 : 0) +
     (f.goaResistir ? 1 : 0);
-  if (reform >= 5 && reform > hard) return 'abertura';
+  if (reform >= 6 && reform >= hard + 2) return 'abertura';
   if (hard >= 4 && hard > reform) return 'punho';
   return 'guerra';
 }
@@ -66,7 +66,7 @@ export function getEnding(id: EndingId, state: GameState): EndingDef {
       kicker: 'Fim do Livro I · 1962',
       title: 'A Semente',
       paragraphs: [
-        'O ano fecha com um balanço que ninguém esperava há doze meses: escolas a abrir em Angola e em Moçambique, um Código do Trabalho Rural que a OIT aceita estudar, um Conselho Ultramarino que admitiu escrever a palavra "autonomia", estudantes que descobriram que a rua também é sua.',
+        'O ano fecha com um balanço que ninguém esperava há doze meses: escolas a abrir em Angola e em Moçambique, um Código do Trabalho Rural que entra em vigor em Outubro, um Conselho Ultramarino que admitiu escrever a palavra "autonomia", estudantes que descobriram que a rua também é sua.',
         'Nada disto é uma vitória. A guerra continua, a PIDE continua, a censura continua, os colonos e os generais continuam à espreita. E talvez seja essa a lição deste ano: as reformas dentro do Estado Novo só duram enquanto o chefe do Governo as quiser e conseguir. Mas fica uma semente. E quem a semeou sabe que ela pode crescer para a autonomia ou para a democracia — ou ser esmagada antes de dar fruto.',
       ],
       seeds: [
@@ -111,6 +111,6 @@ export function getEnding(id: EndingId, state: GameState): EndingDef {
   if (f.goaResistir) extra.push('O mito de Goa resistente sobrevive: útil em comícios, inútil em negociações.');
   if (f.moreiraDemitido) extra.push('Adriano Moreira sai do Governo — regressará à cátedra e à memória das reformas que não foram.');
   if (f.moreiraMantido) extra.push('Adriano Moreira fica no Ultramar contra quase todos: é o teu escudo e o teu alvo.');
-  if (f.tropasLocais) extra.push('Os soldados angolanos são agora metade do Exército em campanha: o que farão quando a guerra mudar?');
+  if (f.tropasLocais) extra.push('Os soldados angolanos são já cerca de um quarto do Exército em Angola (cerca de 11 mil em 45 mil no fim de 1962); só no fim da guerra chegarão a metade. O que farão quando a guerra mudar?');
   return { ...def, seeds: [...def.seeds, ...extra] };
 }

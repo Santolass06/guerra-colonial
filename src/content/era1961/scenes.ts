@@ -14,7 +14,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'Nas horas seguintes o quadro completa-se. Na madrugada de 22 de janeiro, um comando de cerca de duas dezenas de portugueses e espanhóis tomou o navio. À frente deles, o capitão Henrique Galvão, antigo oficial do regime, exilado na Venezuela, que fala em nome de um "Directório Revolucionário Ibérico de Libertação". A bordo seguiam cerca de seiscentas pessoas, entre passageiros e tripulação. O terceiro-piloto tentou resistir e foi morto a tiro.',
+        text: 'Nas horas seguintes o quadro completa-se. Na madrugada de 22 de janeiro, um comando de cerca de duas dezenas de portugueses e espanhóis tomou o navio. À frente deles, o capitão Henrique Galvão, antigo oficial do regime, exilado na Venezuela, que fala em nome de um "Directório Revolucionário Ibérico de Libertação". A bordo seguiam cerca de seiscentos passageiros e trezentos e cinquenta tripulantes. O terceiro-piloto tentou resistir e foi morto a tiro.',
       },
       {
         kind: 'narrator',
@@ -56,7 +56,7 @@ export const SCENES: SceneDef[] = [
     id: 't0_cassanje',
     turn: 0,
     eyebrow: 'Ministério do Ultramar · Relatório reservado',
-    dateLabel: 'Fevereiro de 1961',
+    dateLabel: 'Janeiro de 1961',
     title: 'A revolta da Baixa do Cassange',
     blocks: [
       {
@@ -70,7 +70,7 @@ export const SCENES: SceneDef[] = [
       {
         kind: 'speech',
         speaker: 'Adriano Moreira',
-        role: 'Professor de Direito Ultramarino, conselheiro informal',
+        role: 'Subsecretário de Estado da Administração Ultramarina',
         text: 'Senhor Presidente, há duas maneiras de acabar com uma revolta. Uma é calá-la. A outra é ouvi-la antes que ela cresça. A Cotonang não manda em Angola — manda em alguns cadernos de encargos.',
       },
     ],
@@ -121,7 +121,7 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'A 15 de março, ao som de tambores, milhares de homens armados de catanas e espingardas de caça atravessaram a fronteira do Congo e caíram sobre fazendas, povoações e postos no Norte de Angola. A União das Populações de Angola, de Holden Roberto, reclama a acção. As primeiras notícias são um catálogo de horror: famílias de colonos mortas, trabalhadores africanos mortos, casas queimadas, gente em fuga para o mato e para o Congo.',
+        text: 'A 15 de março, ao som de tambores, grupos armados com ligações à UPA e às redes do Congo caíram sobre fazendas, povoações e postos no Norte de Angola. A União das Populações de Angola, de Holden Roberto, reclama a acção. As primeiras notícias são um catálogo de horror: famílias de colonos mortas, trabalhadores africanos mortos, casas queimadas, gente em fuga para o mato e para o Congo.',
       },
       {
         kind: 'narrator',
@@ -187,7 +187,7 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'O telefone volta a tocar, mas desta vez é a PIDE. Desde março que o general Botelho Moniz se encontrou com o embaixador americano, que generais e oficiais da Aeronáutica se reúnem longe dos olhos do Governo, que se fala em "reformas imediatas" e em "substituir o Governo". Esta madrugada, o Ministro da Defesa e um grupo de oficiais tentaram consumar a substituição. Não contavam com a tua velocidade.',
+        text: 'O telefone volta a tocar. Do outro lado está um oficial da Aeronáutica que se manteve leal: o general Botelho Moniz encontrou-se com o embaixador americano, generais e oficiais da Força Aérea reuniram-se longe dos olhos do Governo e falou-se em "reformas imediatas" e em "substituir o Governo". Esta madrugada, o Ministro da Defesa e um grupo de oficiais tentaram consumar a substituição. Não contavam com a tua velocidade.',
       },
       {
         kind: 'narrator',
@@ -196,7 +196,7 @@ export const SCENES: SceneDef[] = [
       {
         kind: 'speech',
         speaker: 'Adriano Moreira',
-        role: 'Catedrático de Direito Ultramarino',
+        role: 'Professor do Instituto Superior de Estudos Ultramarinos',
         text: 'Senhor Presidente, o senhor sabe que eu não sou homem de quartel. Mas se é para fazer reformas no Ultramar, agora é o momento: quem se lhe opunha está de saída. Se o senhor me chamar, eu vou.',
       },
     ],
@@ -210,7 +210,7 @@ export const SCENES: SceneDef[] = [
           flags: { salazarDefesa: true, moreiraUltramar: true, abriladaResolvida: true },
         },
         outcome:
-          'Os decretos saem ainda no dia 13: Botelho Moniz, Almeida Fernandes e Vasco Lopes Alves deixam o Governo. Salazar é Ministro da Defesa; Mário Silva, Ministro do Exército; Adriano Moreira, Ministro do Ultramar. A 4 de maio, Franco Nogueira assume os Negócios Estrangeiros. A ala conspiratória dos quartéis foi decapitada — e guardou o golpe na memória.',
+          'Os decretos saem ainda no dia 13: Botelho Moniz, Almeida Fernandes e Vasco Lopes Alves são exonerados, a seu pedido. Salazar é Ministro da Defesa; Mário Silva, Ministro do Exército; Adriano Moreira, Ministro do Ultramar. A 4 de maio, Franco Nogueira assume os Negócios Estrangeiros. A ala conspiratória dos quartéis foi decapitada — e guardou o golpe na memória.',
       },
       {
         id: 'perdoa',
@@ -253,7 +253,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'speech',
-        speaker: 'General Costa Gomes',
+        speaker: 'Coronel Costa Gomes',
         role: 'Antigo Subsecretário de Estado do Exército',
         text: 'Senhor Presidente, os soldados que vão para o Norte não conhecem aquela terra. Quem a conhece são os angolanos. Sem eles, andamos às cegas e a terra fica por conquistar duas vezes.',
       },
@@ -305,7 +305,7 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'O Conselho de Segurança acaba de aprovar a Resolução 163: Portugal é chamado a reconhecer que Angola é território não autónomo e a prestar contas à ONU. A delegação portuguesa já abandonou os trabalhos da Assembleia-Geral em protesto. Franco Nogueira, o novo Ministro dos Negócios Estrangeiros, pede instruções antes do próximo debate.',
+        text: 'O Conselho de Segurança acaba de aprovar a Resolução 163: Angola é território não autónomo e o Subcomité da ONU fica encarregado de estudar a situação. Portugal recusa prestar informações e contesta a competência da Assembleia-Geral. Franco Nogueira, o novo Ministro dos Negócios Estrangeiros, pede instruções antes do próximo debate.',
       },
       {
         kind: 'speech',
@@ -317,13 +317,13 @@ export const SCENES: SceneDef[] = [
     choices: [
       {
         id: 'rejeitar',
-        label: 'Províncias ultramarinas: Portugal não presta contas. Rejeitar a resolução e retirar-se da sala, se preciso.',
+        label: 'Províncias ultramarinas: Portugal não presta contas. Rejeitar a resolução e contestar a competência da ONU.',
         effects: {
           meters: { autoridade: 2, internacional: -4, opiniao: 1 },
           flags: { teseUnitarista: true },
         },
         outcome:
-          'A delegação portuguesa recusa a competência da ONU e abandona a sala. A tese unitarista fica gravada como doutrina de Estado. O país aplaude a firmeza; em Nova Iorque, a agenda contra Portugal enche-se de novos pontos. A Resolução 163 é a primeira de muitas.',
+          'A delegação portuguesa recusa a competência da ONU e recusa prestar informações. A tese unitarista fica gravada como doutrina de Estado. O país aplaude a firmeza; em Nova Iorque, a agenda contra Portugal enche-se de novos pontos. A Resolução 163 é a primeira de muitas.',
       },
       {
         id: 'dialogo',
@@ -358,11 +358,11 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'Na noite de 17 para 18 de dezembro, o Exército indiano atravessou a fronteira de Goa, Damão e Diu. Quarenta e cinco mil homens, aviões e navios contra alguns milhares de soldados dispersos. O aeroporto de Dabolim foi bombardeado na primeira hora; as comunicações com Lisboa caíram.',
+        text: 'Na noite de 17 para 18 de dezembro, o Exército indiano atravessou a fronteira de Goa, Damão e Diu. Entre trinta e quarenta e cinco mil homens, aviões e navios contra alguns milhares de soldados dispersos. O aeroporto de Dabolim foi bombardeado na primeira hora; as comunicações com Lisboa caíram.',
       },
       {
         kind: 'narrator',
-        text: 'O governador-geral, general Vassalo e Silva, recebeu ordem tua: resistir até ao fim, não esperar tréguas nem prisioneiros portugueses. Do outro lado do telefone, a voz do governador não promete nada. Em Lisboa, os jornais preparam edições que falam de resistência heróica.',
+        text: 'O governador-geral, general Vassalo e Silva, recebeu ordem tua quatro dias antes: resistir até ao fim, não esperar tréguas nem prisioneiros portugueses. Do outro lado do telefone, a voz do governador não promete nada. Em Lisboa, os jornais preparam edições que falam de resistência heróica.',
       },
     ],
     choices: [
@@ -374,7 +374,7 @@ export const SCENES: SceneDef[] = [
           flags: { goaResistir: true },
         },
         outcome:
-          'Goa resiste trinta e seis horas. Ao meio-dia de 19 de dezembro, Vassalo e Silva decide render-se para evitar um massacre inútil e assina a rendição incondicional às 20h30. Cerca de três mil soldados são feitos prisioneiros. Em Lisboa, o Governo fala de traição; o governador será julgado e expulso do Exército. O país chora em silêncio uma derrota que ninguém quer explicar.',
+          'Goa resiste trinta e seis horas. Ao princípio da tarde de 19 de dezembro, Vassalo e Silva decide render-se para evitar um massacre inútil e assina a rendição incondicional às 20h30. Entre três mil e quatro mil e quinhentos soldados são feitos prisioneiros. Em Lisboa, o Governo fala de traição; o governador será julgado e expulso do Exército. O país chora em silêncio uma derrota que ninguém quer explicar.',
       },
       {
         id: 'poupar',
@@ -465,7 +465,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'O reitor da Universidade de Lisboa, Marcelo Caetano, protesta contra a invasão da Universidade e ameaça demitir-se se o Governo mantiver a proibição. Em Coimbra, os estudantes votam o "luto académico" — greve às aulas. A notícia está censurada nos jornais da tarde.',
+        text: 'O reitor da Universidade de Lisboa, Marcelo Caetano, protesta contra a invasão da Universidade. Se o Governo não recuar, diz, não lhe restará outra saída senão demitir-se. Em Coimbra, os estudantes votam o "luto académico" — greve às aulas. A censura impede que os jornais portugueses noticiem o caso; lá fora, a imprensa estrangeira já fala da crise universitária.',
       },
       {
         kind: 'speech',
@@ -483,7 +483,7 @@ export const SCENES: SceneDef[] = [
           flags: { repressaoEstudantil: true },
         },
         outcome:
-          'A proibição mantém-se e a Polícia de Choque ocupa a Cidade Universitária. A 5 de abril, Marcelo Caetano demite-se de reitor, com os directores das faculdades. O luto académico dura até junho; em maio, centenas de estudantes são detidos numa greve de fome na cantina. Os jornais não dão uma linha. Pela primeira vez, uma geração inteira descobre na própria pele o que é o Estado Novo.',
+          'A proibição mantém-se e a Polícia de Choque ocupa a Cidade Universitária. O Governo chega a autorizar as celebrações para 7 e 8 de abril, mas volta atrás a 5 de abril; nesse dia Marcelo Caetano demite-se de reitor. O luto académico dura até junho; em maio, uma greve de fome iniciada por oitenta e um estudantes na cantina termina com centenas de detidos quando a polícia cerca o edifício. Os jornais portugueses não dão uma linha; a imprensa estrangeira noticia. Pela primeira vez, uma geração inteira descobre na própria pele o que é o Estado Novo.',
       },
       {
         id: 'recuar',
@@ -518,7 +518,7 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'Adriano Moreira tem pronto um Código do Trabalho Rural para as províncias de África: contrato escrito, salário mínimo, proibição das culturas obrigatórias, protecção das terras das comunidades. É o que resta da promessa de autonomia progressiva e irreversível dos territórios.',
+        text: 'Adriano Moreira tem pronto um Código do Trabalho Rural para as províncias de África: contrato escrito, salário mínimo, horários e fiscalização do trabalho. A proibição das culturas obrigatórias — o algodão da Cotonang — já tinha sido decidida em 1961; o Código é o complemento que falta. É o que resta da promessa de autonomia progressiva e irreversível dos territórios.',
       },
       {
         kind: 'narrator',
@@ -534,7 +534,7 @@ export const SCENES: SceneDef[] = [
     choices: [
       {
         id: 'apoiar',
-        label: 'Apoiar Moreira: publicar o Código e acabar com as culturas obrigatórias.',
+        label: 'Apoiar Moreira: publicar o Código do Trabalho Rural e garantir o fim das culturas obrigatórias.',
         effects: {
           reservas: -60,
           meters: { autoridade: -2, internacional: 2, economia: -1 },
@@ -542,7 +542,7 @@ export const SCENES: SceneDef[] = [
           flags: { moreiraApoiado: true },
         },
         outcome:
-          'O Código do Trabalho Rural é publicado a 27 de abril. A Organização Internacional do Trabalho, que tantas vezes condenou Portugal, aceita enviar uma missão para verificar a sua aplicação. Nas sanzalas corre a notícia de que o papel agora vale mais do que a palavra do capataz. Nas associações de colonos fala-se em conspiração; em Lisboa, há ministros que já não cumprimentam Moreira.',
+          'O Código do Trabalho Rural (Decreto n.º 44 309) é publicado a 27 de abril e entra em vigor a 1 de outubro. A Organização Internacional do Trabalho, que desde 1961 conduzia um inquérito por queixa do Gana, acompanha agora a aplicação do Código — e não esconde as dúvidas. Nas sanzalas corre a notícia de que o papel agora vale mais do que a palavra do capataz. Nas associações de colonos fala-se em conspiração; em Lisboa, há ministros que já não cumprimentam Moreira.',
       },
       {
         id: 'controlada',
@@ -578,7 +578,7 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'O decreto-lei 44 530 cria os Estudos Gerais Universitários em Angola e em Moçambique, integrados na Universidade Portuguesa. É a primeira vez que se abre ensino superior nas províncias. Ao lado do decreto, Moreira pousa outro papel: um plano de escolas primárias, magistério e alfabetização — feito de números que assustam o Ministério das Finanças.',
+        text: 'O Decreto-Lei n.º 44 530 cria os Estudos Gerais Universitários em Angola e em Moçambique, integrados na Universidade Portuguesa. As aulas só começarão em 1963, mas é a primeira vez que o Governo institui ensino superior nas províncias. Ao lado do decreto, Moreira pousa outro papel: um plano de escolas primárias, magistério e alfabetização — feito de números que assustam o Ministério das Finanças.',
       },
       {
         kind: 'speech',
@@ -635,7 +635,7 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'document',
-        text: 'SITUAÇÃO EM ANGOLA — A UPA fundiu-se com outros grupos e formou a FNLA; em abril constituiu um governo no exílio. Mantém bases no Congo e reaparece onde não há tropa. O MPLA instala-se nos Dembos e em Luanda. As colunas portuguesas reocupam povoações de dia; à noite, o sertão é de quem o conhece. O dispositivo precisa de mais homens, ou de mais asas, ou de melhores olhos.',
+        text: 'SITUAÇÃO EM ANGOLA — A 27 de março de 1962 nasce a FNLA, da fusão da UPA com outros grupos; a 5 de abril é anunciado o GRAE, governo no exílio. Mantém bases no Congo e reaparece onde não há tropa. O MPLA tenta instalar-se nos Dembos e em Cabinda e mantém redes em Luanda. As colunas portuguesas reocupam povoações de dia; à noite, o sertão é de quem o conhece. O dispositivo precisa de mais homens, ou de mais asas, ou de melhores olhos.',
       },
       {
         kind: 'narrator',
@@ -691,7 +691,7 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'O Conselho Ultramarino reúne-se para rever a Lei Orgânica do Ultramar. Sobre a mesa estão três correntes: os unitaristas, que querem o Ultramar como prolongamento da metrópole; os federalistas, que recordam um parecer atribuído a Marcelo Caetano propondo uma solução federal; e os que, com Moreira, falam de autonomia progressiva. Um estudo antigo lembra ainda que se pensou dar a Cabo Verde um estatuto semelhante ao das ilhas adjacentes — Açores e Madeira.',
+        text: 'O Conselho Ultramarino reúne-se para rever a Lei Orgânica do Ultramar. Em fevereiro, um Memorial atribuído a Marcelo Caetano propunha uma solução federal para o Ultramar; Salazar mandou recolhê-lo, mas as suas teses continuam presentes no plenário, ao lado dos unitaristas e dos que, com Moreira, falam de autonomia progressiva. Um estudo antigo lembra ainda que se pensou dar a Cabo Verde um estatuto semelhante ao das ilhas adjacentes — Açores e Madeira.',
       },
       {
         kind: 'speech',
@@ -772,7 +772,7 @@ export const SCENES: SceneDef[] = [
           flags: { moreiraDemitido: true },
         },
         outcome:
-          'A 4 de dezembro, Adriano Moreira deixa o Ministério do Ultramar. A ala dura respira; os colonos brindam em Luanda e em Lourenço Marques. As reformas ficam sem padrinho e sem pressa. O caminho volta a ser o de sempre: a guerra primeiro, tudo o resto depois.',
+          'A 4 de dezembro, numa remodelação mais vasta — que também faz sair Salazar da Defesa e troca as pastas do Exército, da Educação, da Economia e da Saúde —, Adriano Moreira deixa o Ministério do Ultramar. A ala dura respira; os colonos brindam em Luanda e em Lourenço Marques. As reformas ficam sem padrinho e sem pressa. O caminho volta a ser o de sempre: a guerra primeiro, tudo o resto depois.',
       },
       {
         id: 'manter',

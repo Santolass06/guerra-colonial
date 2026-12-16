@@ -14,8 +14,8 @@ export const CODEX: CodexEntry[] = [
     name: 'António de Oliveira Salazar',
     kicker: 'Presidente do Conselho · 1889–1970',
     paragraphs: [
-      'Professor de Finanças na Universidade de Coimbra, ministro das Finanças em 1928 e Presidente do Conselho desde 1932. Governa com mão de ferro o Estado Novo, acumulando pastas e decidindo por despacho. A 13 de abril de 1961 assume também a Defesa Nacional, depois da Abrilada.',
-      'A vida privada é austera: solteiro, sem família constituída, mora numa casa modesta perto de São Bento. A guerra colonial consome-lhe os últimos anos de poder: em setembro de 1968 é atingido por um acidente vascular cerebral e afastado da política.',
+      'Professor de Finanças na Universidade de Coimbra, ministro das Finanças em 1928 e Presidente do Conselho desde 1932. Governa com mão de ferro o Estado Novo, acumulando pastas e decidindo por despacho. A 13 de abril de 1961 assume também a Defesa Nacional, depois da Abrilada, e nela fica até dezembro de 1962.',
+      'A vida privada é austera e solitária: solteiro, sem família constituída. A guerra colonial consome-lhe os últimos anos de poder: em setembro de 1968 é atingido por um acidente vascular cerebral e afastado da política.',
     ],
     fiction: 'Neste jogo podes agir de forma diferente da do Salazar histórico — incluindo na tua vida privada. Essas escolhas são história alternativa e não facto histórico.',
   },
@@ -25,7 +25,7 @@ export const CODEX: CodexEntry[] = [
     name: 'Américo Thomaz',
     kicker: 'Presidente da República · 1894–1987',
     paragraphs: [
-      'Almirante da Marinha, foi eleito Presidente da República em 1958, na eleição que consagrou Humberto Delgado como candidato da oposição. O cargo é sobretudo simbólico e institucional; em 1961–62 apoia sem reservas a política colonial do Governo.',
+      'Contra-almirante da Marinha, foi eleito Presidente da República em 1958, na eleição que consagrou Humberto Delgado como candidato da oposição. A Presidência tem poderes de reserva, sobretudo em crises; em 1961–62 apoia sem reservas a política colonial do Governo.',
     ],
   },
   {
@@ -44,7 +44,7 @@ export const CODEX: CodexEntry[] = [
     name: 'Adriano Moreira',
     kicker: 'Ministro do Ultramar · 1922–2022',
     paragraphs: [
-      'Professor de Direito Ultramarino em Coimbra, próximo do lusotropicalismo, é chamado ao Ministério do Ultramar a 13 de abril de 1961. Defende uma "autonomia progressiva e irreversível" das províncias: revoga o Estatuto dos Indígenas (setembro de 1961), prepara o Código do Trabalho Rural (abril de 1962), proíbe culturas obrigatórias e cria os Estudos Gerais Universitários em Angola e Moçambique (agosto de 1962). É demitido em dezembro de 1962, depois de derrotado nas teses da autonomia e do federalismo no Conselho Ultramarino.',
+      'Professor do Instituto Superior de Estudos Ultramarinos (Lisboa), próximo do lusotropicalismo, era Subsecretário de Estado da Administração Ultramarina quando é chamado ao Ministério do Ultramar a 13 de abril de 1961. Defende uma "autonomia progressiva e irreversível" das províncias: revoga o Estatuto dos Indígenas (setembro de 1961), faz aprovar o Código do Trabalho Rural (abril de 1962, em vigor a 1 de outubro) e cria os Estudos Gerais Universitários em Angola e em Moçambique (agosto de 1962). É demitido a 4 de dezembro de 1962, após o fracasso do plenário do Conselho Ultramarino e a vitória das teses integracionistas; a sua linha de autonomia progressiva fica sem padrinho.',
     ],
   },
   {
@@ -64,7 +64,7 @@ export const CODEX: CodexEntry[] = [
     kicker: 'Reitor da Universidade de Lisboa · 1906–1980',
     paragraphs: [
       'Professor de Direito, antigo comissário nacional da Mocidade Portuguesa e um dos ideólogos do Estado Novo, é reitor da Universidade de Lisboa em 1962. Em março desse ano protesta contra a entrada da Polícia de Choque na Cidade Universitária e demite-se a 5 de abril, quando o Governo mantém a proibição do Dia do Estudante.',
-      'Em outubro de 1962 circula no Conselho Ultramarino um Comentário que lhe é atribuído, propondo uma solução federalista para o Ultramar. Sucederá a Salazar em setembro de 1968.',
+      'Em fevereiro de 1962, um Memorial que lhe é atribuído propõe uma solução federalista para o Ultramar; Salazar manda recolhê-lo. As suas teses estiveram presentes no plenário do Conselho Ultramarino de outubro de 1962, onde a corrente unitarista venceu. Sucederá a Salazar em setembro de 1968.',
     ],
   },
   {
@@ -129,7 +129,7 @@ export const CODEX: CodexEntry[] = [
     kicker: 'A tese unitarista',
     paragraphs: [
       'Depois da revisão constitucional de 1951, as colónias passam a chamar-se "províncias ultramarinas", integradas numa "nação plurirracial e multicontinental" e politicamente una com a metrópole. A tese serve para recusar a jurisdição da ONU sobre Angola, Guiné e Moçambique.',
-      'A Assembleia-Geral das Nações Unidas rejeita-a: em dezembro de 1960, as resoluções 1541, 1542 e 1514 classificam os territórios portugueses como não autónomos e definem a autodeterminação como independência, associação livre ou integração num Estado independente.',
+      'A Assembleia-Geral das Nações Unidas rejeita-a: em dezembro de 1960, a Resolução 1514 (XV) proclama a Declaração sobre a Concessão da Independência; a 1541 (XV) fixa os princípios e as três vias de autogoverno — independência, associação livre ou integração num Estado independente; a 1542 (XV) declara que Portugal deve prestar informações sobre os territórios listados.',
     ],
   },
   {
@@ -138,7 +138,7 @@ export const CODEX: CodexEntry[] = [
     name: 'PIDE',
     kicker: 'Polícia Internacional e de Defesa do Estado',
     paragraphs: [
-      'Polícia política do regime, responsável pela censura, vigilância, prisão e interrogatório de opositores, dentro e fora do país. Opera também nas províncias ultramarinas, com redes de informadores e delegações em Luanda, Bissau e Lourenço Marques.',
+      'Polícia política do regime, responsável pela vigilância, prisão e interrogatório de opositores, dentro e fora do país. Opera também nas províncias ultramarinas, com redes de informadores e delegações em Luanda, Bissau e Lourenço Marques; é reorganizada em abril de 1961 (Decreto-Lei n.º 43 582) para a guerra no Ultramar e, a partir de abril de 1962, tem à frente Fernando da Silva Pais. Não é o único serviço de informações do Estado.',
     ],
   },
   {
@@ -147,7 +147,7 @@ export const CODEX: CodexEntry[] = [
     name: 'O assalto ao Santa Maria',
     kicker: '22 de janeiro a 2 de fevereiro de 1961',
     paragraphs: [
-      'O paquete Santa Maria, da Companhia Colonial de Navegação, é tomado na madrugada de 22 de janeiro de 1961 por cerca de duas dezenas de homens do DRIL, liderados pelo capitão Henrique Galvão. Seguiam a bordo cerca de 600 passageiros e 300 tripulantes; um oficial morre ao resistir. O navio é rebaptizado "Santa Liberdade" e, depois de dias de busca internacional, entra no Recife a 2 de fevereiro. Os assaltantes recebem asilo no Brasil; o navio regressa a Lisboa a 16 de fevereiro.',
+      'O paquete Santa Maria, da Companhia Colonial de Navegação, é tomado na madrugada de 22 de janeiro de 1961 por cerca de duas dezenas de homens do DRIL, liderados pelo capitão Henrique Galvão. Seguiam a bordo cerca de 600 passageiros e 350 tripulantes; um oficial morre ao resistir. O navio é rebaptizado "Santa Liberdade" e, depois de dias de busca internacional, entra no Recife a 2 de fevereiro. Os assaltantes recebem asilo no Brasil; o navio regressa a Lisboa a 16 de fevereiro.',
     ],
   },
   {
@@ -165,7 +165,7 @@ export const CODEX: CodexEntry[] = [
     name: 'O 4 de Fevereiro e o 15 de Março de 1961',
     kicker: 'O início da guerra em Angola',
     paragraphs: [
-      'A 4 de fevereiro de 1961, grupos armados atacam prisões e esquadras em Luanda; o MPLA reivindica o gesto como início da luta armada. A 15 de março, a UPA lança ataques simultâneos a fazendas e povoações no Norte de Angola: cerca de 300 colonos são mortos nas semanas seguintes, e as represálias do Exército e das milícias fazem dezenas de milhares de vítimas entre a população africana. Cerca de 150 mil angolanos refugiam-se no Congo.',
+      'A 4 de fevereiro de 1961, grupos armados atacam prisões e esquadras em Luanda; o MPLA reivindica o gesto como início da luta armada. A 15 de março, a UPA lança ataques simultâneos a fazendas e povoações no Norte de Angola: entre 300 e 800 colonos são mortos nas semanas seguintes (há estimativas superiores), e as represálias do Exército e das milícias fazem entre 4 mil e 50 mil mortos entre a população africana, segundo os autores. Cerca de 150 mil angolanos refugiam-se no Congo.',
     ],
   },
   {
@@ -174,7 +174,7 @@ export const CODEX: CodexEntry[] = [
     name: 'A Abrilada',
     kicker: '13 de abril de 1961',
     paragraphs: [
-      'Tentativa de golpe militar liderada pelo Ministro da Defesa, general Botelho Moniz, com apoio de oficiais superiores e contactos com o embaixador americano. Salazar reage de imediato: os ministros implicados demitem-se e, no mesmo dia, Salazar assume a Defesa, Mário Silva o Exército e Adriano Moreira o Ultramar. A 4 de maio, Franco Nogueira assume os Negócios Estrangeiros.',
+      'Tentativa de golpe militar liderada pelo Ministro da Defesa, general Botelho Moniz, com apoio de oficiais superiores e contactos com o embaixador americano. O plano foi detectado sobretudo por oficiais leais, com destaque para a Aeronáutica de Kaúlza de Arriaga. Salazar reage de imediato: os ministros implicados são exonerados, a seu pedido, e, no mesmo dia, Salazar assume a Defesa, Mário Silva o Exército e Adriano Moreira o Ultramar. A 4 de maio, Franco Nogueira assume os Negócios Estrangeiros.',
     ],
   },
   {
@@ -184,7 +184,7 @@ export const CODEX: CodexEntry[] = [
     kicker: 'Resoluções 1514, 1541, 1542 (1960) e 163 (1961)',
     paragraphs: [
       'A Assembleia-Geral da ONU aprova em dezembro de 1960 a Declaração sobre a Concessão da Independência aos Países e Povos Coloniais (1514), os princípios para determinar territórios não autónomos (1541) e a lista dos territórios sob administração portuguesa (1542). A Resolução 1541 admite três formas de autogoverno: independência, associação livre com um Estado independente ou integração num Estado independente.',
-      'Em 9 de junho de 1961, o Conselho de Segurança aprova a Resolução 163 sobre Angola. Em dezembro é criado o Comité dos Sete para acompanhar a questão colonial portuguesa. Portugal rejeita a competência da ONU e invoca a tese das províncias ultramarinas.',
+      'Em 9 de junho de 1961, o Conselho de Segurança aprova a Resolução 163 sobre Angola. A 19 de dezembro de 1961, a Resolução 1699 (XVI) da Assembleia-Geral cria o Comité dos Sete para acompanhar a questão colonial portuguesa. Portugal rejeita a competência da ONU e invoca a tese das províncias ultramarinas.',
     ],
   },
   {
@@ -202,7 +202,7 @@ export const CODEX: CodexEntry[] = [
     name: 'A crise académica de 1962',
     kicker: '24 de março – junho de 1962',
     paragraphs: [
-      'A 24 de março de 1962, a Polícia de Choque ocupa a Cidade Universitária de Lisboa para impedir as comemorações do Dia do Estudante. Segue-se o "luto académico" — greve às aulas — em Lisboa e Coimbra, que dura até junho, com plenários, manifestações e uma greve de fome em maio. Marcelo Caetano, reitor da Universidade de Lisboa, demite-se a 5 de abril. A censura impede que o país e o mundo saibam o que se passa.',
+      'A 24 de março de 1962, a Polícia de Choque ocupa a Cidade Universitária de Lisboa para impedir as comemorações do Dia do Estudante. Segue-se o "luto académico" — greve às aulas — em Lisboa e Coimbra, que dura até junho. O Governo autoriza as celebrações para 7 e 8 de abril, mas volta atrás a 5 de abril; nesse dia Marcelo Caetano, reitor da Universidade de Lisboa, demite-se. Em maio, uma greve de fome iniciada por 81 estudantes na cantina termina com centenas de detidos (até cerca de 1500, segundo as associações). A censura impede que o país saiba; a imprensa estrangeira noticia.',
     ],
   },
   {
@@ -211,8 +211,8 @@ export const CODEX: CodexEntry[] = [
     name: 'As reformas de Moreira (1961–62)',
     kicker: 'Cidadania, trabalho, terra e ensino',
     paragraphs: [
-      'A 6 de setembro de 1961, o Governo revoga o Estatuto dos Indígenas (Decreto-Lei 43 893) e publica um pacote de diplomas sobre terras, regedorias e tribunais. A 27 de abril de 1962 sai o Código do Trabalho Rural e proíbem-se as culturas obrigatórias. A 21 de agosto de 1962 são criados os Estudos Gerais Universitários em Angola e em Moçambique (Decreto-Lei 44 530).',
-      'A autonomia política das províncias é recusada pela revisão da Lei Orgânica do Ultramar em 1963; Moreira é demitido a 4 de dezembro de 1962. No Conselho Ultramarino de outubro de 1962 discutiram-se a unidade, o federalismo (um Comentário atribuído a Caetano) e a autonomia progressiva — incluindo um estudo para dar a Cabo Verde um estatuto semelhante ao das ilhas adjacentes.',
+      'Três instrumentos distintos, em três datas distintas. (1) O fim das culturas obrigatórias — o algodão — sai da legislação de 1961 (Decreto n.º 43 639, de 2 de maio, e a reorganização dos institutos do algodão em agosto). (2) A 6 de setembro de 1961, o Decreto-Lei n.º 43 893 revoga o Estatuto dos Indígenas e um pacote de diplomas regula terras (Decreto n.º 43 894), regedorias e tribunais. (3) A 27 de abril de 1962 é publicado o Código do Trabalho Rural (Decreto n.º 44 309), que regula contratos, salários e fiscalização do trabalho rural e entra em vigor a 1 de outubro de 1962 — não proíbe culturas obrigatórias.',
+      'A 21 de agosto de 1962 são criados os Estudos Gerais Universitários em Angola e em Moçambique (Decreto-Lei n.º 44 530); as aulas só começam em 1963. A autonomia política das províncias é recusada pela revisão da Lei Orgânica do Ultramar em 1963; Moreira é demitido a 4 de dezembro de 1962. No Conselho Ultramarino de outubro de 1962 discutiram-se a unidade, o federalismo (um Memorial atribuído a Caetano, de fevereiro de 1962, recolhido por ordem de Salazar) e a autonomia progressiva — incluindo um estudo para dar a Cabo Verde um estatuto semelhante ao das ilhas adjacentes.',
     ],
   },
   {

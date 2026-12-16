@@ -27,7 +27,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
   const base: Briefing[] = [
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · Quinta-feira, 9 de Março de 1961 · 10 centavos',
+      edition: 'Lisboa · Inverno de 1961 · 10 centavos',
       lead: 'O SANTA MARIA REGRESSA AO TEJO',
       sub: 'Paquete entrou hoje em Alcântara. Governo reafirma autoridade do Estado.',
       items: [
@@ -53,7 +53,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
         'A situação no Norte agravou-se nas últimas semanas. Há relatos de ataques organizados a fazendas e povoações, com origem em bases no Congo. Os meios militares na província são insuficientes para cobrir a fronteira.',
         'A administração local pede instruções. O Conselho de Ministros reunirá nos próximos dias para fixar a linha política e os meios a empenhar.',
       ],
-      agenda: ['A revolta da Baixa do Cassange', 'A situação no Norte de Angola', 'A tentativa de golpe militar de abril'],
+      agenda: ['A revolta da Baixa do Cassange', 'A situação no Norte de Angola', 'Rumores de conspiração militar'],
     },
     {
       masthead: 'Diário da Nação',
@@ -119,7 +119,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
       items: [
         {
           title: 'Ultramar',
-          text: 'Novo Código do Trabalho Rural provoca protestos de associações de colonos em Angola e Moçambique.',
+          text: 'Anteprojecto do Código do Trabalho Rural provoca protestos de associações de colonos em Angola e Moçambique.',
         },
         {
           title: 'Angola',
@@ -147,7 +147,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
       items: [
         {
           title: 'Angola',
-          text: 'Movimento nacionalista anuncia governo no exílio. Autoridades reforçam controlo da fronteira com o Congo.',
+          text: 'GRAE, o governo nacionalista no exílio anunciado em abril, procura reconhecimento internacional. Autoridades reforçam o controlo da fronteira com o Congo.',
         },
         {
           title: 'Exército',
@@ -175,7 +175,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
       items: [
         {
           title: 'Nações Unidas',
-          text: 'Assembleia-Geral aprova novas resoluções sobre os territórios sob administração portuguesa.',
+          text: 'Assembleia-Geral prepara novas resoluções sobre os territórios sob administração portuguesa. A Quarta Comissão debate a questão colonial.',
         },
         {
           title: 'Ultramar',
