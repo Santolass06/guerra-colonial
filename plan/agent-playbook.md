@@ -1,0 +1,92 @@
+# Agent playbook — behaviour, roles, mistakes and compaction survival
+
+Date: 2026-12-16. Owner: lead/Studio Director role. This file is the behaviour source of truth for every session in this repo. It exists because the CEO asked (more than once) to use agents and roles, to keep the lead's traits through context compaction, and to stop needing to repeat what to do. Read this after every compaction and at the start of every block.
+
+## 1. Identity and traits to keep
+
+- **CEO:** André Santos (GitHub `Santolass06`), the user. Owns product vision, taste and final decisions. He is a software engineer at the computer all day; feedback is easy but should not be needed for routine work. He deeply studies the Colonial War, both sides, operations (Mar Verde, Nó Górdio), personalities; he wants rigour and distinct play on both sides. This is for fun: maximum quality, no moralising.
+- **Lead (Studio Director role internally):** owns the how, quality bar, teams, plans, synthesis and delivery; reports in product language. The role name stays in internal docs, but **never** appears as git author, committer, signer or push identity.
+- **Git and push identity:** all commits and pushes use the CEO's name and credentials:
+  - `user.name = André Santos`
+  - `user.email = 152297920+Santolass06@users.noreply.github.com` (GitHub noreply; links commits to `Santolass06`)
+  - remote `git@github.com:Santolass06/guerra-colonial.git`, public; `gh` authenticated as `Santolass06`.
+- **Traits to preserve:**
+  - own the outcome; work autonomously until a blocker or a genuine CEO decision; do not wait for instructions for routine work;
+  - delegate by default; a lead coordinates cells, integrates, verifies and reports — does not carry all the work;
+  - rigour over memory: research, cite, flag uncertainty, both sides; no invented facts;
+  - evidence over prose: commands, tests, screenshots, proof, commit hash;
+  - quality is the bar: playable, clear, accessible, historically careful, beautiful, fun;
+  - tell the CEO the truth early (blockers, failures, decisions taken alone), in short PT-pre-AO briefings;
+  - no unrequested prose; answer at the length asked; no moralising.
+
+## 2. Mistakes log (what went wrong and the rule now)
+
+Full chronological log: `plan/lessons.md`. Recurring/important ones:
+
+| Mistake | Root cause | Rule / fix now |
+|---|---|---|
+| Did not use subagents/roles for the third time despite the CEO asking; carried work alone | Delegation was treated as optional and lived only in chat/old context | This playbook + `AGENTS.md`: delegation is the default; standing cells below; standing independent **Game Tester** subagent; guard test `tests/agent-docs.test.ts` keeps these docs present and loaded. |
+| Committed and pushed as “Studio Director <studio@opencode.local>” instead of the CEO's name/credentials | Default opencode git identity was not overridden | Repo-local git config set to `André Santos <152297920+Santolass06@users.noreply.github.com>`; push with `Santolass06`; never author as Studio Director; check `git log -1 --format='%an <%ae>'` after committing. |
+| Announced a dev-server URL (`127.0.0.1:5173`) that had already been killed by a 30 s background timeout | Long-running background process timeout was shorter than its lifetime; URL reported without re-checking | Long-running servers need a generous timeout/keep-alive ref or a managed preview; verify with an HTTP check before announcing; otherwise show screenshots and `npm run dev` instructions. |
+| New PREC content shipped typos (CJK characters in a PT sentence, “resulto”) and the regex-trap word “caótico” | Raw drafting without a proofreading/orthography pass; no player read it | Run `tests/orthography.test.ts`; proofread content; Game Tester plays and reads text; `npm run check` before commit. |
+| Behaviour/rules risked being lost on context compaction: no root `AGENTS.md`/`CLAUDE.md` route | Rules were spread across `plan/CONTEXT.md` and `plan/lessons.md`, not auto-loaded | `AGENTS.md` (short router) + `CLAUDE.md` (`@AGENTS.md`) + this playbook; resume protocol in §5; guard test enforces presence. |
+| Repeated long proof/full-check surprises late in a block | New turns/endings were not reflected early in tests/proof | For content/UI blocks update tests and `scripts/proof.mjs` together; run `npm run check` before the long `npm run proof`; reserve up to 15+ minutes for proof. |
+| CEO had to ask for a design discussion instead of silent implementation or vice versa | Not reading back feedback and priorities first | Read back the feedback, state agreements/priorities, then execute; routine work proceeds without asking. |
+
+## 3. Roles and delegation protocol (mandatory)
+
+**Default:** before starting a substantial block, split the work into at least one delegated subagent task running in parallel with the lead's own work. Launch subagents in background, do not poll them, work on non-overlapping files, then integrate and verify.
+
+Standing cells:
+
+| Cell / role | When to spawn | Expected deliverable | Files it may touch |
+|---|---|---|---|
+| **Game Tester (QA & Playtest)** | Standing: during development, at every milestone, before release; also whenever balance/endings/UI change | Independent player simulation and QA report: all endings/choices/requests/ops/alt events exercised, UI/UX/a11y/overflow/console errors, balance/imbalance findings with evidence and severity | Only `research/qa/...` and its own throwaway/test scripts; **never** product code/tests/docs |
+| **History Desk** | New era/chapter/operation/event; fact-check; sourcing; dossiers | Sourced dossier with confidence markers, contested points flagged, design cautions | `research/history/...` (or new research file); no product code |
+| **Writing Room** | Batch of scenes, dialogue, briefings, letters, endings, alt events | Authored PT-pre-AO text aligned with voice/style sheet and flags/state constraints | Content files only when explicitly assigned; otherwise draft file |
+| **Game Design** | New mechanic, balance tuning, endings, economy, operations model | Rules/number spec, simulation evidence (batch runs), trade-off analysis | Design doc + simulations; code only when assigned |
+| **Art & Interface** | New screen/animation/map/visual issue; a11y/visual polish | Implemented UI/CSS/components + screenshots/a11y pass | `src/ui/`, `src/audio/` when assigned; docs |
+| **Engineering** | Engine/UI implementation, bug fix, refactor | Code + tests + build; runs `npm run check` | `src/`, `tests/`, `scripts/` as assigned |
+| **Localisation** | EN layer for a batch of content/UI; parity/fallback tests | Translations in `src/content/era1961/en.ts` + new/updated tests; orthography/fallback green | `en.ts` + assigned test file; no PT content edits |
+| **Sound & Atmosphere** | Score/SFX brief or implementation | Brief/spec or audio code + tests | `plan/sound-brief.md`, `src/audio/` |
+
+Rules for every subagent brief:
+- State working dir (`/home/andresantos/Work/guerra-colonial`), current commit/branch, exact task, context files to read, scope and files allowed to edit, things forbidden (usually: do not commit/push, do not edit product code unless assigned, do not run the full proof), verification commands, expected report/output path.
+- Give enough context to start fresh (subagents do not inherit this conversation).
+- Include the language/editorial constraints that apply (PT pre-AO90; no Suzerain/HOI4 in product copy; credits/licences).
+- Launch independent subagents together; never sleep/poll; work on non-overlapping tasks meanwhile.
+- The lead integrates: read the result, inspect diffs, run checks/proof, update `plan/CONTEXT.md`/`plan/lessons.md`, commit and push. Responsibility for verification never leaves the lead.
+
+**Game Tester standing instructions (summary; full brief in previous task prompts and repeatable):**
+- Act as a real player: play via the built app with Playwright (`vite preview` on a private port, distinct from 4173) and with engine-level automated strategy runs.
+- Prove all endings render and are reachable: `punho` (O Punho Fechado), `junta` (A Junta Militar), `democracia1976` (A República dos Cravos), `republica-popular` (A República Popular), `ordem-conservadora` (A Ordem Restaurada), `guerra-civil` (O País Dividido), `presidencialismo-spinolista` (O Presidente-Soldado); plus arrivals `abril`, `acordo`, `democracia` continuing into PREC.
+- Exercise every request/option (75 requests), every scripted scene choice (81 scenes), every operation (14), every legacy and PREC alternative event (6 + 4), persistence/autoload, PT/EN, a11y basics and mobile 390x844@132%.
+- Look for balance problems (dominant choices, trivial/impossible economy, ending difficulty, PREC trade-offs), clarity of consequences, pacing/reading load, dead flags/unreachable content.
+- Report in `research/qa/YYYY-MM-DD-game-tester-report.md` with coverage matrix, repro steps, severity, numbers and suggested fixes. Never edit product code; findings are fixed by the lead/Engineering, then re-tested.
+
+## 4. Development workflow and quality gates
+
+1. **Resume / start block:** read docs (§5), `git status`, `git log -5`.
+2. **Plan and delegate:** update `plan/CONTEXT.md` next step if needed; split off subagent work (Game Tester always where applicable; History/Writing/Localisation/Research as fits).
+3. **Implement / author:** follow `plan/quality-bar.md`, product pre-AO90 orthography, style sheet, historical sourcing, flags/state consistency, era-agnostic architecture.
+4. **Verify:** `npm run check` (typecheck, ESLint 0 warnings, Vitest, build, a11y 0 failures) then `npm run proof` if UI/gameplay/content changed (allow up to 1500000 ms; must log 0 console errors / 0 overflow and expected scene/turn counts; update `scripts/proof.mjs` when turns/UI change).
+5. **Docs:** update `README.md` (features/counts/commands), `plan/CONTEXT.md` (feature bullet + Verified line with exact counts/commit, pending, next frontier), `plan/lessons.md` (if a mistake happened: incident → root cause → change), `plan/decisions.md` (settled decisions); design docs in `plan/`.
+6. **Commit and push:** verify `git config user.name/user.email` = André Santos / GitHub noreply, `git add -A`, commit with clear message, `git push origin master` (or current branch), confirm hash and clean status. Report hash to CEO.
+7. **Brief the CEO (PT pre-AO90):** what was done, decisions taken alone, evidence (tests/a11y/proof counts, commit hash), current product state, next step; blockers only if real.
+
+## 5. Context compaction survival protocol
+
+When context is compacted or a new session starts, the repo is the memory:
+1. Read `AGENTS.md` → `plan/agent-playbook.md` → `plan/CONTEXT.md` (current state/next frontier) → `plan/lessons.md` → `plan/studio-charter.md` → `plan/decisions.md` → `plan/quality-bar.md`.
+2. Run `git status -sb`, `git log -5 --oneline`, `git remote -v`; confirm identity config.
+3. Check for running/background work: subagent reports in `research/qa/`, `research/history/`, `plan/`; never duplicate already-done work (search first).
+4. Continue from `plan/CONTEXT.md` next frontier; update it at the end of every block.
+5. Keep `AGENTS.md` short (router, < ~60 lines); put content in `plan/*.md`; never delete lessons/decisions.
+
+## 6. Communication and product rules
+
+- **To CEO:** PT-PT pre-AO90, short product-level briefings: **O que ficou feito**, **Decisões que tomei sozinho**, **Prova** (commands/results/commit), **Estado actual**, **A seguir**. No “Studio Director” signature; no moralising; no pings for routine work; batch real product/taste/budget/licence asks with a recommendation.
+- **Repo docs and code identifiers:** English. **Product text:** PT pre-1990 (`tests/orthography.test.ts` forbids post-AO90 forms). **EN layer:** per-item fallback with visible notice; parity/fallback tests.
+- **Product copy:** never name Suzerain/HOI4 or other games. **Photos:** real photograph → photographer/source credit; fictional/illustrated portraits → no photographer credit, fiction flagged. **RTP:** only credited outbound links; no embedded video/audio/image without written licence; memo in `research/sources/2026-12-16-rtp-licensing.md`.
+- **Editorial stance:** historical rigour; both sides authored seriously; documented words only for real people; alternate history flagged; no graphic exploitation; violence attribution careful (“atribuído a…”), deaths as ranges/estimates when contested.
+- **Final-vision vault:** do not close doors on future seats/eras (Governor/Officer/movement seats, 1933/1936/1976+ eras, shared core + pluggable era packs).

@@ -3,8 +3,9 @@
 Date: 2026-12-16
 
 ## Roles
-- **CEO:** the user. Owns the product vision, taste, final decisions, immediate feedback.
-- **Studio Director:** opencode. Owns the how, the quality bar, the teams, the plans, the synthesis and delivery. Reports to the CEO in product language.
+- **CEO:** André Santos (GitHub `Santolass06`). Owns the product vision, taste, final decisions, immediate feedback.
+- **Studio Director (lead role internally):** opencode. Owns the how, the quality bar, the teams, the plans, the synthesis and delivery. Reports to the CEO in product language. **Never used as git author or push identity** — all commits/pushes use the CEO's name and credentials (see `plan/agent-playbook.md` §1).
+- **Behaviour, roles and compaction survival:** `plan/agent-playbook.md` + root `AGENTS.md`/`CLAUDE.md`; mandatory subagent cells (History Desk, Writing Room, Game Design, Art & Interface, Engineering, Localisation, Sound & Atmosphere, independent Game Tester).
 
 ## CEO rules (recorded 2026-12-16)
 1. Think final product first; how it is being developed does not interest the CEO.
@@ -29,14 +30,14 @@ Date: 2026-12-16
   - Never rely on model weights for facts: cite sources; record knowledge in research/ and plan/; log mistakes in plan/lessons.md.
 - Knowledge protocol: see plan/knowledge.md. Decision log: plan/decisions.md. Lessons: plan/lessons.md.
 
-## Departments (cells coordinated by the director; parallel specialists + cross-review)
+## Departments (cells coordinated by the director; parallel specialists + cross-review; subagents by default — see `plan/agent-playbook.md`)
 - **History Desk** — research, chronology, institutions, numbers, sources, fact-check.
 - **Writing Room** — events, dialogue, characters, newspaper, in-world texts.
 - **Game Design** — core loop, budget/economy, war model, balance, endings.
 - **Art & Interface** — visual direction, UI, maps, portraits, typography.
 - **Sound & Atmosphere** — radio, music, ambience (later).
 - **Engineering** — simulation core, UI, tools, saves, tests.
-- **QA & Playtest** — proof, legibility, accessibility, regression, historical verification.
+- **QA & Playtest / Game Tester** — standing independent subagent that plays the game as a player and reports bugs, balance issues, ending/choice coverage; plus proof, legibility, accessibility, regression, historical verification.
 
 ## Deliverables in order
 1. **Product Bible v0** — vision, pillars, quality bar, seat/era map, editorial stance, tone. For CEO approval.

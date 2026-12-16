@@ -1,0 +1,35 @@
+# 1961 · O Ano Horrível — Livros I–VI (1961–1976)
+
+Narrative strategy game about the Portuguese Colonial War (1961–74) and the PREC (1974–76); Lisbon seat (Head of Government), TypeScript/React/Vite + Tauri v2. Public repo: `github.com/Santolass06/guerra-colonial` (local: `/home/andresantos/Work/guerra-colonial`).
+
+## Resume protocol (after any context compaction)
+
+1. Read, in order: `plan/agent-playbook.md` (how to behave, roles, mistakes), `plan/CONTEXT.md` (current state), `plan/lessons.md`, `plan/studio-charter.md`, `plan/decisions.md`.
+2. Check `git status` and `git log -5`; never trust memory over repo docs.
+3. Continue autonomously; stop only for a blocking CEO decision. Update `plan/CONTEXT.md`, `plan/lessons.md`, `README.md` after each block.
+
+## Layout
+
+- `src/sim/`: headless deterministic engine (turns 0–34, feelings/sentiments, persistence, prec resolution).
+- `src/content/era1961/`, `src/content/era1974/`: PT narrative (scenes, requests, briefings, endings, codex, alt events).
+- `src/ui/`, `src/i18n.tsx`, `src/audio/`: React UI (incl. `PrecCouncil.tsx`), PT/EN dictionary, procedural audio.
+- `tests/`: Vitest (12 suites, incl. `prec`, `i18n-prec`, `sentiments`, `agent-docs`); `scripts/proof.mjs`: Playwright proof; `scripts/a11y-audit.mjs`.
+- `plan/`: context, playbook, lessons, decisions, charter, designs; `research/`: history, QA, sources; `proof/`: screenshots + `summary.json`.
+
+## Commands
+
+- `npm run dev` / `npm run build` / `npm test`
+- `npm run check`: typecheck + ESLint 0 warnings + Vitest + build + a11y audit (0 failures).
+- `npm run proof`: Playwright proof (allow up to 1500000 ms); must end 0 console errors / 0 overflow.
+- `npm run desktop:build`: Tauri bundle.
+
+## Non-negotiable rules
+
+1. **Roles and subagents:** delegate by default (`plan/agent-playbook.md`). Use the standing cells — History Desk, Writing Room, Game Design, Art & Interface, Engineering, Localisation, Sound — and keep an independent **Game Tester** subagent playing the game (no product edits; report in `research/qa/`). Parallelise non-overlapping work; never poll; do not do everything alone.
+2. **CEO:** André Santos (GitHub `Santolass06`). Talk to him in European Portuguese pre-AO90; short product briefings with evidence, decisions taken alone, current state and next step. Never sign commits or docs as “Studio Director”.
+3. **Push identity:** commits and pushes use `André Santos <152297920+Santolass06@users.noreply.github.com>` via repo-local git config and `gh` auth `Santolass06`; remote `git@github.com:Santolass06/guerra-colonial.git` (public).
+4. **Language:** repo docs/code in English; product text in PT pre-1990; no post-AO90 spellings anywhere in `src` (`tests/orthography.test.ts`). EN is per-item with fallback and visible notice. Never mention Suzerain/HOI4 in product copy.
+5. **History:** research, never memory; cite sources; both sides seriously; flag fiction/alternate history. Real photos need photographer credit; fictional/illustrated none. RTP: credited outbound links only, no media without a written licence.
+6. **Evidence gate before commit:** `npm run check` + `npm run proof` (if gameplay/UI/content changed), update docs (`README.md`, `plan/CONTEXT.md`, `plan/lessons.md`), commit and push with the CEO identity, report the commit hash and results.
+7. **One home per fact:** state → `plan/CONTEXT.md`; mistakes → `plan/lessons.md`; decisions → `plan/decisions.md`; behaviour/roles → `plan/agent-playbook.md`; designs → `plan/*.md`.
+8. **Quality bar:** `plan/quality-bar.md`; ask the CEO only about blocking product/taste/budget/licence decisions — otherwise decide, record and continue.
