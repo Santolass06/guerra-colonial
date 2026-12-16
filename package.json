@@ -13,7 +13,10 @@
     "proof": "node scripts/proof.mjs",
     "lint": "eslint . --max-warnings 0",
     "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run a11y",
-    "a11y": "node scripts/a11y-audit.mjs"
+    "a11y": "node scripts/a11y-audit.mjs",
+    "desktop:dev": "cargo tauri dev",
+    "desktop:build": "cargo tauri build",
+    "desktop:check": "cargo check --manifest-path src-tauri/Cargo.toml"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.2.8",

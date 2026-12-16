@@ -3,3 +3,7 @@ dist
 .vite
 *.log
 proof/tmp
+
+# Tauri build output
+src-tauri/target
+src-tauri/gen/schemas

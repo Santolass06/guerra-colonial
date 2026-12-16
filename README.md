@@ -40,6 +40,14 @@ The proof script expects a Chromium binary: set `CHROME_PATH` or let it pick the
 
 Working title: **1961 · O Ano Horrível** (the game's final name is an open CEO decision, Q16).
 
+## Desktop build (Tauri v2)
+
+The same web build runs as a native desktop app via **Tauri v2** (`src-tauri/`): Rust entrypoint, strict production CSP, minimal `core:default` capability, icons generated from `public/favicon.svg`, and a Linux `.deb` bundle.
+
+- Requirements: Rust ≥ 1.77, WebKitGTK 4.1 + GTK 3 (Linux), and `cargo-tauri` 2.x (`cargo install tauri-cli` or the preinstalled binary).
+- Commands: `npm run desktop:dev` (Vite dev + native window), `npm run desktop:check` (fast `cargo check`), `npm run desktop:build` (release bundle; use `cargo tauri build --debug --bundles deb` for a quick debug `.deb`).
+- Verified in the build environment: `cargo build` and `cargo tauri build --debug --bundles deb` produced a 48.93 MiB `.deb`; config/icon/CSP guards live in `tests/desktop.test.ts`; notes and limits in `plan/desktop-packaging.md` (no display available for a visible-window smoke test; code signing and Windows/macOS bundles pending native runners).
+
 ## Architecture
 
 ```
@@ -62,6 +70,6 @@ research/     quality research, history dossiers, writing review
 
 ## Status (v0.1 vertical slice)
 
-- Simulation core: done for the slice, 32/32 tests passing across 7 suites (sim, balance, persist, orthography, audio, places/content, private life); balanced across 30 turns so that all five final ending families are reachable in random play, historical-like play leaves a persistent insurgency, strong militarist play still pays heavily, neglect collapses control, and reform/hardline records reach distinct endings.
+- Simulation core: done for the slice, 35/35 tests passing across 8 suites (sim, balance, persist, orthography, audio, places/content, private life, desktop) (sim, balance, persist, orthography, audio, places/content, private life); balanced across 30 turns so that all five final ending families are reachable in random play, historical-like play leaves a persistent insurgency, strong militarist play still pays heavily, neglect collapses control, and reform/hardline records reach distinct endings.
 - UI: complete flow from start to epilogue, archive, settings, autosave; Playwright proof covers all 71 scenes and 30 turns, including the 1968 successor heading on the 1969 briefing, the succession card and the final 1974 ending.
 - Not yet included: recorded music (procedural score v0 is in), portraits/illustrations, English localisation, other seats/eras, deep private-life/relationships layer (specified in `plan/real-people-and-relationships.md`), animated maps, full accessibility audit. See `plan/CONTEXT.md` for the next frontier.
