@@ -112,7 +112,7 @@ interface BriefingProps {
 
 export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingProps) {
   const { lang, t } = useI18n();
-  const { briefing: b, translated: briefTranslated } = briefingInLang(getBriefing(state, state.turn), state.turn, lang);
+  const { briefing: b, translated: briefTranslated } = briefingInLang(getBriefing(state, state.turn), state.turn, lang, state.flags);
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
   const gu = state.theatres.guine;

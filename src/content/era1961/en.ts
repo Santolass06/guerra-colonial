@@ -25,6 +25,184 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     ],
     agenda: ['The Baixa do Cassange revolt', 'The situation in northern Angola', 'Rumours of a military conspiracy'],
   },
+  1: {
+    edition: 'Lisbon · May 1961 · 10 centavos',
+    items: [
+      { title: 'United Nations', text: 'Security Council votes in the coming days on a resolution on Angola. Portuguese delegation studies its response.' },
+      { title: 'Angola', text: 'Settlers ask for weapons and protection. Farms abandoned in the North; roads cut.' },
+      { title: 'Lisbon', text: 'Passengers crowd the Alcântara quays: the first contingents embark.' },
+    ],
+    memoFrom: 'Army General Staff',
+    memoRole: 'Confidential',
+    memoSubject: 'Use of the first contingents in Angola',
+    memoParagraphs: [
+      'The first contingents reach Luanda in the coming weeks. The military command asks for a line of action: reoccupying villages, defending urban centres or acting with local guides.',
+      'It is recalled that the Air Force has few transport aircraft and that communications with the interior depend on tracks and boats.',
+    ],
+    agenda: ['The first troops in Angola', 'Security Council Resolution 163'],
+  },
+  2: {
+    edition: 'Lisbon · September 1961 · 10 centavos',
+    lead: 'GOVERNMENT PREPARES FOR 1962',
+    sub: 'A year marked by war in Angola and international pressure. Budget to be debated in the Council.',
+    items: [
+      { title: 'India', text: 'Tension between Lisbon and New Delhi. Nehru accuses Portugal of refusing any talks over Goa.' },
+      { title: 'Economy', text: 'Public works and emigration sustain economic life. Prices rise in Lisbon markets.' },
+      { title: 'World', text: 'The UN General Assembly again debates the Portuguese colonial question.' },
+    ],
+    memoFrom: 'Ministry of Foreign Affairs',
+    memoRole: 'Confidential',
+    memoSubject: 'State of India and the diplomatic front',
+    memoParagraphs: [
+      'Goa is militarily indefensible: few troops, no capable air or naval support. The Indian Union is moving troops towards the border.',
+      'The Portuguese delegation at the UN faces a new cycle of resolutions. The Council of Ministers must decide its stance for the end of the year.',
+    ],
+    agenda: ['Goa', 'The year’s balance and the message to the country'],
+  },
+  3: {
+    edition: 'Lisbon · February 1962 · 10 centavos',
+    lead: 'UNIVERSITIES: STUDENT DAY BANNED',
+    sub: 'Government keeps the ban. Rector of Lisbon protests and threatens to resign. Campus talks of academic mourning.',
+    items: [
+      { title: 'Overseas', text: 'Draft Rural Labour Code provokes protests from settler associations in Angola and Mozambique.' },
+      { title: 'Angola', text: 'Military operations continue in the North. Government does not disclose casualty figures.' },
+      { title: 'Lisbon', text: 'Students in Lisbon and Coimbra prepare commemorations for 24 March.' },
+    ],
+    memoFrom: 'Ministry of the Interior',
+    memoRole: 'Confidential',
+    memoSubject: 'Student unrest and overseas reforms',
+    memoParagraphs: [
+      'The Inter-Associations Meeting has called Student Day commemorations for 24 March despite the ban. Riot Police are on standby.',
+      'Overseas, settler associations contest the draft Rural Labour Code prepared by Minister Adriano Moreira.',
+    ],
+    agenda: ['The University City', 'The Rural Labour Code and the settlers'],
+  },
+  4: {
+    edition: 'Lisbon · June 1962 · 10 centavos',
+    lead: 'NEW PUSH FOR EDUCATION OVERSEAS',
+    sub: 'Decree creating the General University Studies in Angola and Mozambique ready for publication.',
+    items: [
+      { title: 'Angola', text: 'GRAE, the nationalist government-in-exile announced in April, seeks international recognition. Authorities tighten control of the Congo border.' },
+      { title: 'Army', text: 'Commander in Angola asks for more resources: “more men, or more wings, or better eyes”.' },
+      { title: 'Lisbon', text: 'Student associations keep protesting. Censorship limits news on university unrest.' },
+    ],
+    memoFrom: 'Ministry for Overseas Territories',
+    memoRole: 'Confidential',
+    memoSubject: 'Education overseas and the military deployment in Angola',
+    memoParagraphs: [
+      'The decree-law creating the General University Studies in Angola and Mozambique is ready for publication. The Overseas Minister proposes adding a literacy and primary-school plan.',
+      'The Army General Staff presents alternative proposals for Angola: more Angolan soldiers, more metropolitan troops or more air power and mobility.',
+    ],
+    agenda: ['General University Studies and literacy', 'The guerrillas learn: what force to build?'],
+  },
+  5: {
+    edition: 'Lisbon · October 1962 · 10 centavos',
+    lead: 'OVERSEAS COUNCIL MEETS ON THE ORGANIC LAW',
+    sub: 'Unitarist, federalist and autonomist currents divide the chamber. Decision rests with the President of the Council.',
+    items: [
+      { title: 'United Nations', text: 'General Assembly prepares new resolutions on territories under Portuguese administration. Fourth Committee debates the colonial question.' },
+      { title: 'Overseas', text: 'Minister Adriano Moreira isolated. Settler associations demand his replacement.' },
+      { title: 'World', text: 'Cuban crisis keeps the world on edge. Portugal reaffirms loyalty to NATO.' },
+    ],
+    memoFrom: 'Presidency of the Council',
+    memoRole: 'Confidential',
+    memoSubject: 'Overseas Council and the political position of the Overseas Minister',
+    memoParagraphs: [
+      'The plenary of the Overseas Council debates revision of the Organic Law. On the table: maintaining unity, progressive autonomy (with a study for Cape Verde similar to the adjacent islands statute) and a federal solution.',
+      'Minister Adriano Moreira is politically isolated. The Government’s hardline wing, the settlers and part of the Council demand his departure.',
+    ],
+    agenda: ['The Overseas Council: unity, autonomy or federation', 'The future of Minister Adriano Moreira'],
+  },
+  6: {
+    edition: 'Lisbon · January 1963 · 10 centavos',
+    lead: 'GUINEA: GOVERNMENT REINFORCES BISSAU DEFENCES',
+    sub: 'Intelligence warns the PAIGC is preparing attacks from Conakry. Lisbon speaks of “intimidation manoeuvres”.',
+    items: [
+      { title: 'Guinea', text: 'Neighbouring Guinea-Conakry hosts PAIGC bases. The Governor-General asks for naval means and garrisons in the south.' },
+      { title: 'Angola', text: 'New Governor-General Colonel Silvino Silvério Marques presents a plan for villages and farmland in the North.' },
+      { title: 'World', text: 'In New York, the General Assembly prepares a new offensive on Portuguese territories. The OAU meets in May in Addis Ababa.' },
+    ],
+    memoFrom: 'Ministry for Overseas Territories',
+    memoRole: 'Confidential',
+    memoSubject: 'Guinea — vulnerability of the southern border',
+    memoParagraphs: [
+      'Guinea is small, flat and crossed by rivers and rice paddies. PAIGC bases in Conakry are only a few days’ march from the border.',
+      'Governor-General Vasco Rodrigues asks for batteries, garrisons and river patrol craft. The General Staff warns the province has barely two thousand men.',
+    ],
+    agenda: ['Tite: war reaches Guinea', 'The house of São Bento'],
+  },
+  7: {
+    edition: 'Lisbon · May 1963 · 10 centavos',
+    lead: 'AFRICA UNITED IN ADDIS ABABA',
+    sub: 'Thirty-two states found the Organisation of African Unity. Liberation Committee promises arms to the movements.',
+    items: [
+      { title: 'United Nations', text: 'Security Council debates the situation in Portuguese territories. Portugal refuses UN competence.' },
+      { title: 'Overseas', text: 'Law No. 2,119 revises the Organic Law: administrative and financial decentralisation, but no political autonomy.' },
+      { title: 'Lisbon', text: 'The President of the Council prepares a statement to the country on overseas policy. The allies wait.' },
+    ],
+    memoFrom: 'Ministry of Foreign Affairs',
+    memoRole: 'Confidential',
+    memoSubject: 'OAU, Resolution 180 and the August political reply',
+    memoParagraphs: [
+      'The OAU, founded on 25 May in Addis Ababa, has created a Liberation Committee in Dar es Salaam that will fund and arm the movements.',
+      'On 31 July the Security Council adopted Resolution 180, holding the overseas provinces thesis contrary to the Charter. The Portuguese delegation studies its reply; the President of the Council will address the country in August.',
+    ],
+    agenda: ['The voice of Africa', 'Not for sale', 'The house of São Bento'],
+  },
+  8: {
+    edition: 'Lisbon · September 1963 · 10 centavos',
+    lead: 'SECURITY COUNCIL ADOPTS RESOLUTION 183',
+    sub: '11 December: text calls for amnesty and reaffirms self-determination; France abstains.',
+    items: [
+      { title: 'United Nations', text: 'Resolution 183 deplores failure to comply with Resolution 180 and requests a report by 1 June 1964.' },
+      { title: 'Overseas', text: 'Decrees of 22 November approve the provincial statutes: more decentralisation, no political autonomy.' },
+      { title: 'Lisbon', text: 'Christmas approaches. In homes with soldiers in Africa, letters matter more than newspapers.' },
+    ],
+    memoFrom: 'Presidency of the Council',
+    memoRole: 'Confidential',
+    memoSubject: 'Resolution 183 — amnesty and diplomatic reply',
+    memoParagraphs: [
+      'On 11 December the Security Council adopted Resolution 183, asking Portugal for an amnesty as evidence of good faith and reaffirming the right to self-determination.',
+      'Franco Nogueira proposes refusing UN competence. Part of the Government admits a limited gesture to buy time in New York.',
+    ],
+    agenda: ['11 December: Resolution 183', 'Christmas 1963'],
+  },
+  9: {
+    edition: 'Lisbon · January 1964 · 10 centavos',
+    lead: 'OFFENSIVE PREPARED IN GUINEA',
+    sub: 'Operation Tridente will take more than a thousand men to the Como islands. PAIGC holds congress at Cassacá.',
+    items: [
+      { title: 'Guinea', text: 'BCaç 490, marines, paratroopers and aircraft mass to retake the islands of Caiar, Como and Catungo.' },
+      { title: 'Angola', text: 'Governor Silvino Silvério Marques insists on roads, schools and villages in the East and North.' },
+      { title: 'World', text: 'In New York the colonial question stays on the agenda. The OAU funds the movements from Dar es Salaam.' },
+    ],
+    memoFrom: 'Army General Staff',
+    memoRole: 'Confidential',
+    memoSubject: 'Operation Tridente and the PAIGC congress at Cassacá',
+    memoParagraphs: [
+      'Operation Tridente, commanded by Lieutenant-Colonel Fernando Cavaleiro, was prepared to retake the Como islands in seventy-one days with about eleven hundred men and Navy and Air Force support.',
+      'Intelligence reports the preparation of the PAIGC’s first congress at Cassacá, southern Guinea. The Governor of Guinea asks for resources for the southern population while the operation runs.',
+    ],
+    agenda: ['Tridente: the Como islands', 'The house of São Bento'],
+  },
+  10: {
+    edition: 'Lisbon · May 1964 · 10 centavos',
+    lead: 'BISSAU: NEW GOVERNOR AND COMMANDER-IN-CHIEF',
+    sub: 'Brigadier Arnaldo Schulz unites civil and military powers in Guinea. PAIGC elected Cabral at Cassacá.',
+    items: [
+      { title: 'Guinea', text: 'Schulz took office on 20 May, replacing Governor Vasco Rodrigues and commander-in-chief Louro de Sousa.' },
+      { title: 'Angola', text: 'Silvino Silvério Marques asks for roads and schools in the East; Northern settlers complain of labour shortages.' },
+      { title: 'Africa', text: 'Zambia prepares independence for October. FRELIMO settles in Tanzania and looks to northern Mozambique.' },
+    ],
+    memoFrom: 'Ministry for Overseas Territories',
+    memoRole: 'Confidential',
+    memoSubject: 'Unified command in Bissau and the threat in Mozambique',
+    memoParagraphs: [
+      'Brigadier Arnaldo Schulz has united government and military command in Guinea. The grid system and villages are expected to replace large conventional operations.',
+      'At Cassacá, the PAIGC elected Amílcar Cabral secretary-general and adopted a party-military structure. For Mozambique, reports speak of FRELIMO training camps in Tanzania and imminent infiltration in Cabo Delgado and Niassa.',
+    ],
+    agenda: ['Unified command in Bissau', 'The house of São Bento'],
+  },
 };
 
 export interface EnScene {
@@ -267,9 +445,22 @@ export const EN_SUCCESSORS: Record<SuccessorId, { kicker: string; title: string;
   },
 };
 
-export function briefingInLang(b: Briefing, turn: number, lang: Lang): { briefing: Briefing; translated: boolean } {
-  if (lang === 'en' && EN_BRIEFINGS[turn]) return { briefing: { ...b, ...EN_BRIEFINGS[turn] }, translated: true };
-  return { briefing: b, translated: lang === 'pt' };
+export function briefingInLang(
+  b: Briefing,
+  turn: number,
+  lang: Lang,
+  flags: Record<string, number | string | boolean> = {},
+): { briefing: Briefing; translated: boolean } {
+  const en = lang === 'en' ? EN_BRIEFINGS[turn] : undefined;
+  if (!en) return { briefing: b, translated: lang === 'pt' };
+  const merged: Briefing = { ...b, ...en };
+  if (turn === 1) {
+    merged.lead = flags.rapidamenteEmForca ? 'PORTUGUESE CONTINGENTS ALREADY IN LUANDA' : 'REINFORCEMENTS ON THEIR WAY TO ANGOLA';
+    merged.sub = flags.aberturaAbril1961
+      ? 'Opening government: Botelho Moniz stays at Defence; Moreira at Overseas, Franco Nogueira at the Necessidades.'
+      : 'Government reshuffled: Salazar takes Defence; Moreira at Overseas, Franco Nogueira at the Necessidades.';
+  }
+  return { briefing: merged, translated: true };
 }
 
 export function sceneInLang(scene: SceneDef, lang: Lang): { scene: SceneDef; translated: boolean; interlude?: { days: string; line: string } } {
