@@ -6,6 +6,8 @@ import { bondStats } from '../content/era1961/relations';
 import { ERA1961_SENTIMENTS } from '../content/era1961/sentiments';
 import { ERA1974_SENTIMENTS } from '../content/era1974/sentiments';
 import { SENTIMENT_BANDS, sentimentBand } from '../sim/sentiments';
+import { isExposureBand } from '../sim/theatre';
+import { theatreProfileFor } from '../content/era1961/theatre';
 import { PREC_START_TURN } from '../sim/engine';
 import { briefingInLang, endingInLang, inboxInLang, successorInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
@@ -290,6 +292,45 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               ))}
             </ul>
           </section>
+
+          {!isPrec && Object.keys(state.operationProgress).length > 0 && (
+            <section className="panel sentiments-card theatre-card" aria-label={t('th.briefingTitle')} data-testid="theatre-card">
+              <h3 className="panel-title">{t('th.briefingTitle')}</h3>
+              {Object.values(state.operationProgress)
+                .sort((a, b) => b.startedTurn - a.startedTurn)
+                .map((prog) => {
+                  const profile = theatreProfileFor(prog.opId);
+                  if (!profile) return null;
+                  const phase = profile.phases[Math.max(0, Math.min(prog.phaseIndex - 1, profile.phases.length - 1))];
+                  const line = phase ? phase.progress[prog.grade] : '';
+                  const riskKey = `th.risk.${isExposureBand(prog.exposureRisk)}` as I18nKey;
+                  return (
+                    <div className="theatre-op-row" key={prog.opId} data-theatre-op={prog.opId}>
+                      <div className="theatre-op-head">
+                        <span className="theatre-op-name">{profile.name}</span>
+                        <span className="theatre-op-status">
+                          {prog.status === 'concluida' ? t('th.done') : t('th.active')} ·{' '}
+                          {t(`th.grades.${prog.grade}` as I18nKey)}
+                        </span>
+                      </div>
+                      <p className="theatre-op-meta">
+                        <strong>{t('th.progress')}:</strong> {line}
+                      </p>
+                      {profile.secrecy === 'secreta' && (
+                        <p className="theatre-op-meta">
+                          <strong>{prog.exposed ? t('th.exposed') : t('th.hidden')}</strong> · {t('th.risk')}: {t(riskKey)}
+                        </p>
+                      )}
+                      {prog.alternateHistory && (
+                        <p className="theatre-op-meta">
+                          <span className="alt-badge">{t('th.alt')}</span>
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+            </section>
+          )}
 
           {!isPrec && (
           <section className="panel private-card" aria-label="Vida privada: a casa de São Bento" data-testid="private-card">

@@ -10,6 +10,7 @@ import {
   resolveTurn,
   startPrologue,
   PREC_START_TURN,
+  nextTheatreCue,
 } from './sim/engine';
 import { safeParseSave } from './sim/persist';
 import { TURN_INFO } from './content/era1961/briefings';
@@ -29,6 +30,8 @@ import { BriefingScreen, EpilogueScreen, PrologueIntro, StartScreen } from './ui
 import { SceneView } from './ui/SceneView';
 import { WarRoom } from './ui/WarRoom';
 import { PrecCouncil } from './ui/PrecCouncil';
+import { TheatreView } from './ui/TheatreView';
+import { theatreProfileFor } from './content/era1961/theatre';
 import { ReportView } from './ui/ReportView';
 import { Modal } from './ui/Modal';
 import { I18nProvider, translate, type I18nKey, type Lang } from './i18n';
@@ -133,7 +136,7 @@ export default function App() {
 
   // Music director: one cue per phase, tension layer from state, duck under scenes and overlays.
   useEffect(() => {
-    audioDirector.setCue(cueForState(state), tensionTier(state), state.phase === 'scene' || overlayOpen);
+    audioDirector.setCue(cueForState(state), tensionTier(state), state.phase === 'scene' || state.phase === 'theatre' || overlayOpen);
   }, [state, overlayOpen]);
 
   // Screen-reader live message + document title for every phase/scene.
@@ -153,6 +156,12 @@ export default function App() {
         return `Mesa do Conselho: decisões do trimestre ${TURN_INFO[Math.max(0, state.turn)].short}.`;
       case 'report':
         return `Relatório de situação: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
+      case 'theatre': {
+        const cue = state.theatreQueue[0];
+        const profile = cue ? theatreProfileFor(cue.opId) : undefined;
+        const scene = cue && profile ? profile.scenes[cue.sceneId] : undefined;
+        return scene ? `Teatro de Operações: ${scene.title}.` : 'Teatro de Operações.';
+      }
       case 'epilogue': {
         const e = getEnding((state.endingId ?? 'abril') as EndingId, state);
         return `Epílogo: ${e.title}.`;
@@ -304,6 +313,18 @@ export default function App() {
     setState((prev) => {
       if (prev.phase === 'report' && prev.turn >= 5) sfx('boom');
       const next = afterReport(prev);
+      persist(next);
+      return next;
+    });
+  }, [persist]);
+
+  const onNextTheatre = useCallback(() => {
+    const now = performance.now();
+    if (now - lastAdvanceRef.current < 450) return;
+    lastAdvanceRef.current = now;
+    sfx('page');
+    setState((prev) => {
+      const next = nextTheatreCue(prev);
       persist(next);
       return next;
     });
@@ -599,6 +620,9 @@ export default function App() {
           <WarRoom state={state} onConfirm={onConfirmOrders} onOpenTerm={(id) => openArchive(id)} />
         ))}
       {state.phase === 'report' && lastReport && <ReportView state={state} report={lastReport} onNext={onNextTurn} />}
+      {state.phase === 'theatre' && (
+        <TheatreView state={state} onNext={onNextTheatre} onOpenTerm={(id) => openArchive(id)} />
+      )}
       {state.phase === 'epilogue' && (
         <EpilogueScreen state={state} onNewGame={requestNewGame} onOpenArchive={() => openArchive(null)} />
       )}

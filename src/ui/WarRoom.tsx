@@ -30,8 +30,18 @@ import { TURN_INFO } from '../content/era1961/briefings';
 import { sfx } from '../audio';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
-import { useI18n } from '../i18n';
+import { useI18n, type I18nKey } from '../i18n';
 import { opInLang, requestInLang, requirementTextInLang } from '../content/era1961/en';
+import { theatreProfileFor } from '../content/era1961/theatre';
+import {
+  exposureRiskFor,
+  isExposureBand,
+  opContextFromState,
+  planSecretCost,
+  planTreasuryCost,
+  scoreOperation,
+} from '../sim/theatre';
+import type { FundingSource, IntelLevel, OperationPlan } from '../sim/types';
 
 interface WarRoomProps {
   state: GameState;
@@ -105,9 +115,26 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
 
   const toggleOp = (id: string) => {
     setOrders((prev) => {
-      if (prev.operacoes.includes(id)) return { ...prev, operacoes: prev.operacoes.filter((x) => x !== id) };
+      const currentPlans = prev.opPlans ?? {};
+      if (prev.operacoes.includes(id)) {
+        const opPlans = { ...currentPlans };
+        delete opPlans[id];
+        return { ...prev, operacoes: prev.operacoes.filter((x) => x !== id), opPlans };
+      }
       if (prev.operacoes.length >= MAX_OPERATIONS) return prev;
-      return { ...prev, operacoes: [...prev.operacoes, id] };
+      const profile = theatreProfileFor(id);
+      const opPlans = { ...currentPlans };
+      if (profile) opPlans[id] = profile.historicalPlan;
+      return { ...prev, operacoes: [...prev.operacoes, id], opPlans };
+    });
+  };
+
+  const setPlan = (opId: string, patch: Partial<OperationPlan>) => {
+    setOrders((prev) => {
+      const profile = theatreProfileFor(opId);
+      if (!profile) return prev;
+      const current = prev.opPlans?.[opId] ?? profile.historicalPlan;
+      return { ...prev, opPlans: { ...(prev.opPlans ?? {}), [opId]: { ...current, ...patch } } };
     });
   };
 
@@ -194,6 +221,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
             <h2 className="panel-title">{t('wr.treasury')}</h2>
             <dl className="budget-list">
               <div><dt>{t('wr.resStart')}</dt><dd>{fmt(state.reservas)}</dd></div>
+              <div><dt>{t('th.secretFunds')}</dt><dd>{fmt(state.secretFunds)}</dd></div>
               <div><dt>{t('wr.net')}{state.flags.impostoTransaccoes === true ? t('wr.netIT') : ''}</dt><dd className="pos">+{fmt(baseNet(state))}</dd></div>
               <div><dt>Pedidos respondidos ({answeredCount})</dt><dd className="neg">−{fmt(committed)}</dd></div>
               <div><dt>Novo contingente ({orders.contingente} mil homens × {CONTINGENTE_UNIT_COST})</dt><dd className="neg">−{fmt(contingenteCost)}</dd></div>
@@ -417,6 +445,129 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                 })}
               </div>
             )}
+            {orders.operacoes.map((opId) => {
+              const profile = theatreProfileFor(opId);
+              const op = OPERATIONS.find((o) => o.id === opId);
+              if (!profile || !op) return null;
+              const plan = orders.opPlans?.[opId] ?? profile.historicalPlan;
+              const ctx = opContextFromState(
+                { turn: state.turn, theatres: state.theatres, meters: state.meters, flags: state.flags },
+                orders,
+                profile.theatre,
+              );
+              const scored = scoreOperation(profile, plan, ctx);
+              const forecastKey: I18nKey =
+                scored.score >= 63 ? 'th.forecast.solid' : scored.score >= 40 ? 'th.forecast.uncertain' : 'th.forecast.weak';
+              const risk = exposureRiskFor(profile, plan);
+              const riskKey = `th.risk.${isExposureBand(risk)}` as I18nKey;
+              const treasury = planTreasuryCost(op.cost, profile, plan);
+              const secret = planSecretCost(op.cost, profile, plan);
+              return (
+                <div className="op-plan-panel" data-plan-panel={opId} key={opId}>
+                  <h4 className="op-plan-title">
+                    {t('th.plan')} — {op.name}
+                  </h4>
+                  {profile.secrecy === 'secreta' && (
+                    <p className="op-plan-secrecy">
+                      {lang === 'en'
+                        ? 'Secret operation: no public credit; requires a cover story and carries exposure risk.'
+                        : 'Operação secreta: sem crédito público; exige cobertura e tem risco de exposição.'}
+                    </p>
+                  )}
+                  <div className="plan-group">
+                    <span className="plan-group-label">{t('th.funding')}</span>
+                    <div className="plan-options">
+                      {profile.fundingAllowed.map((f) => (
+                        <button
+                          key={f}
+                          type="button"
+                          className={`plan-option ${plan.funding === f ? 'is-selected' : ''}`}
+                          aria-pressed={plan.funding === f}
+                          data-plan-funding={f}
+                          onClick={() => {
+                            sfx('tick');
+                            setPlan(opId, { funding: f as FundingSource });
+                          }}
+                        >
+                          {t(`th.funding.${f}` as I18nKey)}
+                          <small>{t(`th.fundingNote.${f}` as I18nKey)}</small>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="plan-group">
+                    <span className="plan-group-label">{t('th.commander')}</span>
+                    <div className="plan-options">
+                      {profile.commanders.map((c) => (
+                        <button
+                          key={c.id}
+                          type="button"
+                          className={`plan-option ${plan.commander === c.id ? 'is-selected' : ''}`}
+                          aria-pressed={plan.commander === c.id}
+                          data-plan-commander={c.id}
+                          onClick={() => {
+                            sfx('tick');
+                            setPlan(opId, { commander: c.id });
+                          }}
+                        >
+                          {c.name}
+                          <small>{c.note}</small>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="plan-group">
+                    <span className="plan-group-label">{t('th.intel')}</span>
+                    <div className="plan-options">
+                      {(['minima', 'normal', 'reforcada'] as IntelLevel[]).map((level) => (
+                        <button
+                          key={level}
+                          type="button"
+                          className={`plan-option ${plan.intel === level ? 'is-selected' : ''}`}
+                          aria-pressed={plan.intel === level}
+                          data-plan-intel={level}
+                          onClick={() => {
+                            sfx('tick');
+                            setPlan(opId, { intel: level });
+                          }}
+                        >
+                          {t(`th.intel.${level}` as I18nKey)}
+                          <small>{t(`th.intelNote.${level}` as I18nKey)}</small>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {profile.secrecy === 'secreta' && profile.exposure && (
+                    <div className="plan-group">
+                      <span className="plan-group-label">{t('th.cover')}</span>
+                      <div className="plan-options">
+                        {profile.exposure.coverOptions.map((c) => (
+                          <button
+                            key={c.id}
+                            type="button"
+                            className={`plan-option ${plan.cover === c.id ? 'is-selected' : ''}`}
+                            aria-pressed={plan.cover === c.id}
+                            data-plan-cover={c.id}
+                            onClick={() => {
+                              sfx('tick');
+                              setPlan(opId, { cover: c.id });
+                            }}
+                          >
+                            {c.label}
+                            <small>{c.note}</small>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <p className="plan-summary">
+                    <strong>{t('th.forecast')}:</strong> {t(forecastKey)} · <strong>{t('th.risk')}:</strong> {t(riskKey)} ·{' '}
+                    <strong>{t('th.treasuryCost')}:</strong> {treasury}
+                    {secret > 0 ? ` · ${t('th.secretFunds')}: ${secret}` : ''}
+                  </p>
+                </div>
+              );
+            })}
             <p className="panel-foot">
               Guiné e Moçambique continuam sem luta armada aberta neste período — mas o que aqui se decide pesa lá
               também. Máximo de {MAX_OPERATIONS} operações por trimestre.

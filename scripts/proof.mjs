@@ -478,6 +478,35 @@ async function main() {
     req_prec_constituicao: 'compromisso',
     req_prec_presidencia: 'eleicoes',
   };
+  const resolveTheatre = async (photoName) => {
+    let guard = 0;
+    while ((await page.locator('.theatre-screen').count()) > 0) {
+      await page.waitForSelector('.theatre-screen');
+      await page.waitForTimeout(350);
+      const title = await page.locator('.theatre-screen .section-title').innerText();
+      if (photoName && guard === 0) await shot(photoName);
+      const timeline = await page.locator('[data-testid="theatre-timeline"]').innerText();
+      if (timeline.trim().length < 20) throw new Error('theatre timeline missing for ' + title);
+      let beats = 0;
+      while ((await page.locator('[data-action="theatre-next-beat"]').count()) > 0 && beats < 15) {
+        await page.locator('[data-action="theatre-next-beat"]').first().click();
+        await page.waitForTimeout(130);
+        beats++;
+        if (beats === 1 && photoName && guard === 0) await shot(photoName.replace(/-scene-/, '-theatre-beat-'));
+      }
+      await page.waitForSelector('[data-testid="theatre-verification"]');
+      const verify = await page.locator('[data-testid="theatre-verification"]').innerText();
+      if (!verify.includes('Verificação da fase') || !verify.includes('Progresso verificado')) {
+        throw new Error('theatre verification incomplete: ' + verify.slice(0, 120));
+      }
+      if (photoName && guard === 0) await shot(photoName.replace(/-scene-/, '-theatre-verify-'));
+      log.push(`theatre: ${title} (${beats} beats) -> ${verify.replace(/\s+/g, ' ').slice(0, 170)}`);
+      await page.locator('[data-action="next-theatre"]').click();
+      await page.waitForTimeout(700);
+      if (++guard > 6) throw new Error('theatre loop stuck');
+    }
+  };
+
   const ordersForTurn = async (turn) => {
     await page.waitForSelector('.warroom-screen');
     await page.waitForTimeout(350);
@@ -543,6 +572,19 @@ async function main() {
       const op = page.locator('[data-op="op_tridente"]');
       if (!(await op.isEnabled())) throw new Error('op_tridente unavailable in 1964 I');
       await op.click();
+      await page.waitForSelector('[data-plan-panel="op_tridente"]');
+      const planText = await page.locator('[data-plan-panel="op_tridente"]').innerText();
+      if (!planText.includes('Plano da operação') || !planText.includes('Previsão')) throw new Error('Tridente plan panel incomplete: ' + planText.slice(0, 120));
+      await page.waitForTimeout(200);
+      await shot('08e-plan-tridente');
+      await page.locator('[data-plan-panel="op_tridente"] [data-plan-intel="reforcada"]').click();
+      await page.waitForTimeout(120);
+      const pressed = await page.locator('[data-plan-panel="op_tridente"] [data-plan-intel="reforcada"]').getAttribute('aria-pressed');
+      if (pressed !== 'true') throw new Error('plan intel selection did not update');
+      await shot('08e2-plan-tridente-reforcada');
+      await page.locator('[data-plan-panel="op_tridente"] [data-plan-intel="normal"]').click();
+      await page.waitForTimeout(120);
+      log.push('Tridente plan panel ok: forecast, intel toggle and reset to historical plan');
     }
     if (turn === 13) {
       const op = page.locator('[data-op="op_aguia"]');
@@ -571,6 +613,15 @@ async function main() {
       const m = page.locator('[data-op="op_mar_verde"]');
       if (!(await m.isEnabled())) throw new Error('op_mar_verde unavailable in 1970');
       await m.click();
+      await page.waitForSelector('[data-plan-panel="op_mar_verde"]');
+      const mvPlan = await page.locator('[data-plan-panel="op_mar_verde"]').innerText();
+      if (!mvPlan.includes('Operação secreta') || !mvPlan.includes('Risco de exposição')) throw new Error('Mar Verde secret plan panel incomplete: ' + mvPlan.slice(0, 140));
+      await page.locator('[data-plan-panel="op_mar_verde"] [data-plan-cover="comercial"]').click();
+      await page.waitForTimeout(100);
+      await page.locator('[data-plan-panel="op_mar_verde"] [data-plan-cover="negacao"]').click();
+      await page.waitForTimeout(100);
+      await shot('08f-plan-mar-verde');
+      log.push('Mar Verde secret plan panel ok: cover options, exposure forecast and historical plan restored');
     }
     if (turn === 27) {
       const m = page.locator('[data-op="op_marosca"]');
@@ -754,10 +805,17 @@ async function main() {
   await resolveScene('41-scene-tridente');
   await resolveScene('42-scene-sao-bento-75');
   await ordersForTurn(9);
+  await resolveTheatre('71a-scene-tridente-teatro');
 
   // Turn 10 (1964 II — Comando unido em Bissau)
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
+  if ((await page.locator('[data-testid="theatre-card"]').count()) !== 1) throw new Error('missing theatre card on turn 10 briefing');
+  const theatreCard10 = await page.locator('[data-testid="theatre-card"]').innerText();
+  if (!theatreCard10.includes('Operação Tridente') || !theatreCard10.includes('Progresso verificado')) {
+    throw new Error('theatre card incomplete at turn 10: ' + theatreCard10.replace(/\s+/g, ' ').slice(0, 140));
+  }
+  await shot('71c-briefing-theatre-card');
   const letters10 = await page.locator('.inbox-letter').count();
   if (letters10 < 2) throw new Error('expected delayed 1964 letters at turn 10, got ' + letters10);
   log.push(`inbox letters at turn 10: ${letters10}`);
@@ -791,6 +849,7 @@ async function main() {
   await resolveScene();
   await resolveScene();
   await ordersForTurn(10);
+  await resolveTheatre('71b-scene-tridente-retirada');
 
   // Turn 11 (1964 III — Chai, third front opens)
   await page.waitForSelector('.briefing-screen');
@@ -927,12 +986,19 @@ async function main() {
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene();
   await ordersForTurn(25);
+  await resolveTheatre('72a-scene-mar-verde');
 
   // Turn 26 (1971 — Lei 3/71)
   await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(350);
+  const theatreCard26 = await page.locator('[data-testid="theatre-card"]').innerText();
+  if (!theatreCard26.includes('Operação Mar Verde') || !theatreCard26.includes('Progresso verificado')) {
+    throw new Error('Mar Verde theatre card missing at turn 26: ' + theatreCard26.replace(/\s+/g, ' ').slice(0, 140));
+  }
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene();
   await ordersForTurn(26);
+  await resolveTheatre('72b-scene-mar-verde-eco');
 
   // Turn 27 (1972 — Plano de Senghor)
   await page.waitForSelector('.briefing-screen');
