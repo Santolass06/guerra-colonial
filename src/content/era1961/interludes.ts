@@ -226,6 +226,12 @@ export const INTERLUDES: Record<string, InterludeDef> = {
   priv_t21: { who: 'secretary', days: 'Na manhã seguinte', line: 'Senhor Presidente, o Dr. Antero deixou um recado: que Vossa Excelência não pense que o País é eterno.' },
   priv_t22: { who: 'aide', days: 'Na manhã seguinte', line: 'Senhor Presidente, o Dr. Antero esteve no Estoril. D. Emília pergunta se Vossa Excelência quer ver o médico de Lisboa.' },
   priv_t23: { who: 'secretary', days: 'Na manhã seguinte', line: 'Senhor Presidente, D. Emília perguntou se quer que lhe leia o jornal outra vez.' },
+  t24_primavera: { who: 'aide', days: 'Meses depois', line: 'Senhor Presidente do Conselho, as eleições de Outubro estão marcadas. A Ala Liberal fala de liberdades; os ultras falam de traição.' },
+  t25_grandes_operacoes: { who: 'aide', days: 'Meses depois', line: 'Senhor Presidente do Conselho, Nó Górdio é apresentado como vitória e Mar Verde como lição. O País enterrou Salazar em Vimieiro.' },
+  t26_lei_3_71: { who: 'secretary', days: 'Meses depois', line: 'Senhor Presidente do Conselho, a Lei 3/71 está publicada. A Ala Liberal saiu da Assembleia; a ONU continua a votar resoluções.' },
+  t27_senghor: { who: 'aide', days: 'Meses depois', line: 'Senhor Presidente do Conselho, o plano de Senghor está em cima da mesa. Spínola aguarda uma resposta; o PAIGC espera em Conacri.' },
+  t28_cerco: { who: 'aide', days: 'Meses depois', line: 'Senhor Presidente do Conselho, Cabral morreu, a Guiné declarou-se independente e os capitães reuniram-se em Alcáçovas. O petróleo disparou.' },
+  t29_abril: { who: 'secretary', days: 'Depois de Abril', line: 'Senhor Presidente do Conselho, as colunas do MFA estão na rua. A Junta de Salvação Nacional espera a sua decisão.' },
   priv_t0: {
     who: 'secretary',
     days: 'Na manhã seguinte',

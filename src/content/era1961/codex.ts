@@ -653,6 +653,54 @@ export const CODEX: CodexEntry[] = [
     ],
   },
   {
+    id: 'mar-verde',
+    category: 'Cronologia e lugares',
+    name: 'Operação Mar Verde',
+    kicker: 'Conacri · 21–22 de Novembro de 1970',
+    paragraphs: [
+      'Raid anfíbio português contra Conacri, com fuzileiros e dissidentes guineenses, para derrubar Sékou Touré, neutralizar o PAIGC e libertar 26 prisioneiros portugueses.',
+      'Os prisioneiros foram libertados, mas Touré sobreviveu e Cabral estava fora do País; a OUA e a ONU condenaram Portugal (Resolução 290, 8 de Dezembro de 1970).',
+    ],
+  },
+  {
+    id: 'no-gordio',
+    category: 'Cronologia e lugares',
+    name: 'Operação Nó Górdio',
+    kicker: 'Moçambique · 1 de Julho — 6 de Agosto de 1970',
+    paragraphs: [
+      'A maior operação da guerra, comandada por Kaúlza de Arriaga no planalto dos Macondes: mais de oito mil homens, comandos, pára-quedistas, fuzileiros, artilharia e aviação.',
+      'As três principais bases da FRELIMO foram encontradas abandonadas; a guerrilha recuou para Tete e o planalto ficou sem população. Vitória política e mediática, militarmente inconclusiva.',
+    ],
+  },
+  {
+    id: 'wiriyamu',
+    category: 'Cronologia e lugares',
+    name: 'Wiriyamu',
+    kicker: 'Tete · 16 de Dezembro de 1972',
+    paragraphs: [
+      'Represália das forças portuguesas contra povoações do distrito de Tete (Wiriyamu, Chawola, Joawo e outras), com um número de mortos estimado entre cerca de 150 e 400 segundo os missionários.',
+      'O caso foi ocultado até 10 de Julho de 1973, quando o jornal britânico The Times publicou as denúncias dos missionários; o escândalo internacional marcou o fim do regime.',
+    ],
+  },
+  {
+    id: 'lei-3-71',
+    category: 'Instituições e termos',
+    name: 'Lei n.º 3/71 e a autonomia progressiva',
+    kicker: '16 de Agosto de 1971',
+    paragraphs: [
+      'Revisão constitucional de 1971 que introduziu o princípio da «autonomia progressiva das províncias ultramarinas», rejeitando todas as propostas da Ala Liberal (eleição directa do Presidente, liberdades públicas, reforma da imprensa).',
+    ],
+  },
+  {
+    id: '25-abril',
+    category: 'Cronologia e lugares',
+    name: 'O 25 de Abril de 1974',
+    kicker: 'Lisboa · 25 de Abril de 1974',
+    paragraphs: [
+      'Golpe militar do Movimento das Forças Armadas que derrubou o Estado Novo e entregou o poder à Junta de Salvação Nacional. A Lei 7/74 (27 de Julho) abriu caminho à independência das províncias; Argel (26 de Agosto, com o PAIGC) e Lusaka (7 de Setembro, com a FRELIMO) negociaram a descolonização.',
+    ],
+  },
+  {
     id: 'nota',
     category: 'Instituições e termos',
     name: 'Nota sobre fontes e ficção',

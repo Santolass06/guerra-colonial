@@ -1,5 +1,5 @@
 import type { GameState, Phase } from '../sim/types';
-import { coupRisk, type EndingId } from '../content/era1961/endings';
+import { coupRisk } from '../content/era1961/endings';
 
 export type CueId =
   | 'title'
@@ -79,8 +79,17 @@ export function cueForPhase(phase: Phase, endingId: string | null): CueId {
     case 'report':
       return 'report';
     case 'epilogue': {
-      const id = (endingId ?? 'guerra') as EndingId;
-      return (`epilogue-${id}` as CueId) satisfies CueId;
+      const map: Record<string, CueId> = {
+        abril: 'epilogue-abertura',
+        acordo: 'epilogue-abertura',
+        democracia: 'epilogue-abertura',
+        punho: 'epilogue-punho',
+        junta: 'epilogue-golpe',
+        abertura: 'epilogue-abertura',
+        golpe: 'epilogue-golpe',
+        guerra: 'epilogue-guerra',
+      };
+      return map[endingId ?? 'guerra'] ?? 'epilogue-guerra';
     }
   }
 }

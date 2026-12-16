@@ -19,7 +19,7 @@ import {
 } from '../src/sim/engine';
 import { requestsForTurn } from '../src/content/era1961/requests';
 import { METER_KEYS, type DoctrineAxis, type GameState, type Orders } from '../src/sim/types';
-import { computeEndingId, computeSuccessor, coupRisk } from '../src/content/era1961/endings';
+import { computeEndingId, computeSuccessor, coupRisk, interimOutcome } from '../src/content/era1961/endings';
 import { SCENES } from '../src/content/era1961/scenes';
 
 type LegacyOrderInput = Partial<Omit<Orders, 'doutrina' | 'operacoes'>> & {
@@ -122,13 +122,13 @@ describe('simulation core', () => {
     expect(s.theatres.mocambique).toBeDefined();
   });
 
-  it('runs a full historical-like playthrough with 24 turns and 64 scenes after the prologue', () => {
+  it('runs a full historical-like playthrough with 30 turns and 70 scenes after the prologue', () => {
     const { state, scenesSeen } = playFull({}, historicalOrders);
     expect(state.phase).toBe('epilogue');
     expect(state.turn).toBe(LAST_TURN);
-    expect(state.reports).toHaveLength(24);
+    expect(state.reports).toHaveLength(30);
     expect(state.endingId).toBeTruthy();
-    expect(scenesSeen).toHaveLength(64);
+    expect(scenesSeen).toHaveLength(70);
     expect(state.casualties.militares).toBeGreaterThan(200);
     expect(state.casualties.civis).toBeGreaterThan(2000);
     expect(state.history).toHaveLength(1 + scenesSeen.length);
@@ -189,10 +189,16 @@ describe('simulation core', () => {
       t22_spinola: 'apoiar',
       t22_queda: 'delegar',
       t23_cadeira_vazia: 'caetano',
+      t24_primavera: 'abertura',
+      t25_grandes_operacoes: 'negociar',
+      t26_lei_3_71: 'autonomia_real',
+      t27_senghor: 'negociar',
+      t28_cerco: 'reformar_carreira',
+      t29_abril: 'eleicoes',
     };
     const { state } = playFull(picks, historicalOrders);
     console.log('reform', state.meters, 'risk', coupRisk(state), 'ending', state.endingId, 'reservas', state.reservas);
-    expect(state.endingId).toBe('abertura');
+    expect(state.endingId).toBe('democracia');
   });
 
   it('reaches the iron fist ending with a hardline record', () => {
@@ -232,10 +238,16 @@ describe('simulation core', () => {
       t22_spinola: 'limitar',
       t22_queda: 'trabalhar',
       t23_cadeira_vazia: 'nogueira',
+      t24_primavera: 'fechar',
+      t25_grandes_operacoes: 'autorizar',
+      t26_lei_3_71: 'rejeitar',
+      t27_senghor: 'recusar',
+      t28_cerco: 'reprimir',
+      t29_abril: 'resistir',
     };
     const { state } = playFull(picks, historicalOrders);
     console.log('hard', state.meters, 'risk', coupRisk(state), 'ending', state.endingId, 'reservas', state.reservas);
-    expect(['punho', 'golpe']).toContain(state.endingId);
+    expect(['punho', 'junta']).toContain(state.endingId);
   });
 
   it('makes coups reachable and endings deterministic from state', () => {
@@ -382,28 +394,7 @@ describe('simulation core', () => {
     expect(computeSuccessor({ ...base, flags: { moreiraMantido: true, consultaNacional1963: true } }, 'abertura')).toBe('moreira');
     expect(baseNet(base)).toBe(BASE_NET);
     expect(baseNet({ ...base, flags: { impostoTransaccoes: true } })).toBe(BASE_NET + 120);
-    // Reform path ends in abertura with Moreira as the aligned reformist successor; hardline ends in punho/golpe.
-    const reformPicks: Record<string, string> = {
-      t5_moreira: 'manter',
-      t4_estudos: 'alfabetizar',
-      t5_conselho: 'autonomia',
-      t7_declaracao: 'consulta',
-      t8_resolucao_183: 'amnistia',
-      t10_comando_bissau: 'quadricula',
-      t11_chai: 'dialogo',
-      t12_delgado: 'inquerito',
-      t12_orgulhosamente: 'abertura',
-      t13_aguia: 'aldeamentos',
-      t14_udi: 'aderir',
-      t17_226: 'gesto',
-      t18_emigracao: 'legalizar',
-      t19_igreja: 'dialogo',
-      t20_tete: 'dialogo',
-      t20_cheias: 'brigadas',
-    };
-    const reform = playFull(reformPicks, historicalOrders).state;
-    expect(reform.endingId).toBe('abertura');
-    expect(computeSuccessor(reform, 'abertura')).toBe('moreira');
+    expect(interimOutcome(base)).toBe('guerra');
   });
 
   it('handles deficit warnings when reserves go negative', () => {
@@ -452,6 +443,12 @@ describe('simulation core', () => {
     expect(SCENES.filter((s) => s.turn === 21)).toHaveLength(1);
     expect(SCENES.filter((s) => s.turn === 22)).toHaveLength(3);
     expect(SCENES.filter((s) => s.turn === 23)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 24)).toHaveLength(1);
+    expect(SCENES.filter((s) => s.turn === 25)).toHaveLength(1);
+    expect(SCENES.filter((s) => s.turn === 26)).toHaveLength(1);
+    expect(SCENES.filter((s) => s.turn === 27)).toHaveLength(1);
+    expect(SCENES.filter((s) => s.turn === 28)).toHaveLength(1);
+    expect(SCENES.filter((s) => s.turn === 29)).toHaveLength(1);
     expect(SCENES.filter((s) => s.turn === 1).every((s) => !s.when)).toBe(true);
     // a fresh turn keeps briefing phase
     let s = startPrologue(createInitialState());

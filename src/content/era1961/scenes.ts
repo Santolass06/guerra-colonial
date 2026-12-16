@@ -2197,5 +2197,294 @@ export const SCENES: SceneDef[] = [
       },
     ],
   },
+  {
+    id: 't24_primavera',
+    turn: 24,
+    eyebrow: 'Lisboa · 1969',
+    dateLabel: '1969',
+    title: 'A Primavera',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '1969. O novo Presidente do Conselho promete «continuidade que é movimento». Em Outubro há eleições: a União Nacional abre as listas a candidatos independentes e nasce uma Ala Liberal — Sá Carneiro, Miller Guerra, Balsemão — que fala de liberdades, de imprensa e de uma revisão da Constituição.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.sucessor1968 === 'moreira',
+        text: 'Adriano Moreira governa com o crédito das reformas de 1961–62: a Ala Liberal olha para ele com esperança; os colonos e os generais, com desconfiança.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.sucessor1968 === 'nogueira' || s.flags.sucessor1968 === 'deslandes',
+        text: 'O novo Governo fala de ordem e de continuidade, não de Primavera. As eleições de Outubro são uma formalidade; a PIDE vigia quem fala de liberdades.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Nas três frentes, a guerra continua. Em Lisboa, uma parte do País acredita que desta vez a abertura é a sério; outra parte prepara-se para a fechar.',
+      },
+    ],
+    daysLater: 'Meses depois',
+    choices: [
+      {
+        id: 'abertura',
+        label: 'Dar espaço à Ala Liberal: afrouxar a censura e deixar as eleições serem disputadas.',
+        effects: { flags: { abertura1969: true }, meters: { opiniao: 0.8, autoridade: -0.4, internacional: 0.3 } },
+        outcome:
+          'A censura afrouxa e a Ala Liberal consegue eleger deputados em Outubro. Nas ruas, os estudantes e os jornalistas voltam a falar alto. Os ultras e a PIDE falam de traição; Tomás observa em silêncio.',
+      },
+      {
+        id: 'continuidade',
+        label: 'Controlar a abertura: eleições dentro da União Nacional e reformas pelo Governo.',
+        effects: { meters: { autoridade: 0.3, ordem: 0.2, opiniao: -0.1 } },
+        outcome:
+          'As eleições fazem-se sob controlo e a Ala Liberal entra na Assembleia sem poder mudar nada. O Governo promete reformas para depois; a rua desconfia, os ultras respiram.',
+      },
+      {
+        id: 'fechar',
+        label: 'Fechar a Primavera: prender os agitadores e travar qualquer abertura.',
+        effects: { flags: { fecho1969: true }, meters: { autoridade: 0.5, ordem: 0.4, opiniao: -0.7, internacional: -0.4 } },
+        outcome:
+          'A PIDE recebe ordem para agir e as listas da Ala Liberal são depuradas. A Primavera dura um Verão. Em 1970, o País volta ao silêncio dos jornais alinhados.',
+      },
+    ],
+  },
+  {
+    id: 't25_grandes_operacoes',
+    turn: 25,
+    eyebrow: 'Lisboa · 1970',
+    dateLabel: '1970',
+    title: 'O Ano das Grandes Operações',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '1970. Em Julho, a Operação Nó Górdio leva mais de oito mil homens ao planalto dos Macondes; em Novembro, Mar Verde ataca Conacri. A 27 de Julho morre Salazar em São Bento, sem nunca ter sabido que fora substituído; o funeral em Vimieiro é nacional.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Nó Górdio é apresentado como vitória: as três bases da FRELIMO são encontradas abandonadas e a guerrilha recua para Tete. Mar Verde liberta 26 prisioneiros, mas Sékou Touré sobrevive e Cabral está fora do País; a OUA e a ONU condenam.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Brigadeiro António de Spínola',
+        role: 'Governador-Geral e Comandante-Chefe da Guiné',
+        portrait: 'spinola',
+        text: 'Senhor Presidente, Mar Verde falhou o essencial: Touré governa e Cabral vive. A Guiné não se decide em Conacri, decide-se nas tabancas. Deixe-me negociar antes que a guerra nos coma a todos.',
+      },
+    ],
+    daysLater: 'Meses depois',
+    choices: [
+      {
+        id: 'autorizar',
+        label: 'Autorizar as grandes operações e apresentar Nó Górdio como vitória.',
+        effects: { meters: { exercito: 0.4, autoridade: 0.5, internacional: -0.7, opiniao: 0.2 } },
+        outcome:
+          'Nó Górdio enche os jornais e Mar Verde é segredo até deixar de o ser. O País acredita numa vitória; em Tete e em Conacri, a guerra continua. A imprensa estrangeira fala de isolamento e de aventura.',
+      },
+      {
+        id: 'limitar',
+        label: 'Limitar as operações: nada de Mar Verde e contenção em Moçambique.',
+        effects: { meters: { autoridade: -0.2, internacional: 0.3, exercito: -0.1, economia: 0.2 } },
+        outcome:
+          'O Governo cancela Mar Verde e limita Nó Górdio a acções de presença. A OUA não tem um novo crime para denunciar; os generais falam de fraqueza e a FRELIMO continua a instalar-se em Tete.',
+      },
+      {
+        id: 'negociar',
+        label: 'Manter as operações, mas dar a Spínola sinal verde para negociar com o PAIGC.',
+        effects: { flags: { sinais1970: true }, meters: { internacional: 0.6, autoridade: -0.3 } },
+        outcome:
+          'Spínola recebe autorização discreta para ouvir Conacri. As conversas não param a guerra, mas abrem uma porta que, dois anos mais tarde, Senghor tentará atravessar.',
+      },
+    ],
+  },
+  {
+    id: 't26_lei_3_71',
+    turn: 26,
+    eyebrow: 'Assembleia Nacional · Lisboa',
+    dateLabel: 'Agosto de 1971',
+    title: 'Autonomia progressiva',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '16 de Agosto de 1971. A Lei n.º 3/71 revê a Constituição e escreve pela primeira vez «autonomia progressiva das províncias ultramarinas». Todas as propostas da Ala Liberal — eleição directa do Presidente, liberdades públicas, reforma da imprensa — são rejeitadas. Em Julho, doze deputados liberais abandonaram a Assembleia.',
+      },
+      {
+        kind: 'document',
+        text: 'LEI N.º 3/71 — «A autonomia progressiva das províncias ultramarinas...» No mesmo mês, o Governo fecha sedes sindicais depois de uma manifestação de bancários em Lisboa. A Ala Liberal fala de «revisão mínima»; os ultras falam de cedência.',
+      },
+      {
+        kind: 'narrator',
+        text: 'O Governo pode transformar a autonomia progressiva numa política a sério — estatutos, conselhos eleitos, negociação — ou deixá-la como letra morta para acalmar Nova Iorque e os aliados.',
+      },
+    ],
+    daysLater: 'Meses depois',
+    choices: [
+      {
+        id: 'autonomia_real',
+        label: 'Levar a autonomia progressiva a sério: estatutos, conselhos eleitos e negociação.',
+        effects: { flags: { autonomiaReal1971: true }, meters: { internacional: 0.9, opiniao: 0.4, autoridade: -0.5, exercito: -0.2 } },
+        outcome:
+          'O Governo aprova estatutos com conselhos eleitos e abre negociações com as províncias. Em Nova Iorque, a delegação portuguesa deixa de estar sozinha; em Lisboa, os colonos e os generais falam de entrega.',
+      },
+      {
+        id: 'letra_morta',
+        label: 'Deixar a autonomia como letra morta: uma frase para a ONU e para os aliados.',
+        effects: { meters: { internacional: 0.3, autoridade: 0.2, opiniao: -0.2 } },
+        outcome:
+          'A lei fica nos códigos e a vida continua igual. A ONU registra a palavra «autonomia» e não muda de posição; a Ala Liberal denuncia a farsa e os ultras respiram.',
+      },
+      {
+        id: 'rejeitar',
+        label: 'Travar a autonomia: reforçar a unidade do Estado e a censura.',
+        effects: { flags: { fecho1969: true }, meters: { autoridade: 0.5, ordem: 0.3, internacional: -0.6, opiniao: -0.3 } },
+        outcome:
+          'A autonomia fica esquecida e a PIDE volta às redacções. Portugal responde à Resolução 294 com a mesma linha de sempre; em Lisboa, a Primavera acaba oficialmente.',
+      },
+    ],
+  },
+  {
+    id: 't27_senghor',
+    turn: 27,
+    eyebrow: 'Cap Skiring · Senegal · 1972',
+    dateLabel: '1972',
+    title: 'O Plano de Senghor',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '1972. A 18 de Maio, em Cap Skiring, o Presidente senegalês Léopold Sédar Senghor apresenta a Spínola um plano em três fases para a Guiné: cessar-fogo e negociações; autonomia interna; independência numa comunidade luso-africana. Em Lisboa, o Governo divide-se.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Brigadeiro António de Spínola',
+        role: 'Governador-Geral e Comandante-Chefe da Guiné',
+        portrait: 'spinola',
+        text: 'Senhor Presidente, Senghor oferece-nos uma saída honrosa para a Guiné. Se recusarmos, a guerra continua e a ONU reconhece o PAIGC como governo legítimo. A História não perdoa a quem prefere uma derrota militar a uma negociação.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Em Novembro, a Assembleia-Geral da ONU reconhece o PAIGC como representante legítimo da Guiné e Cabo Verde. Em Dezembro, a polícia desmantela a vigília de paz da Capela do Rato.',
+      },
+    ],
+    daysLater: 'Meses depois',
+    choices: [
+      {
+        id: 'negociar',
+        label: 'Aceitar o plano de Senghor: abrir negociações com o PAIGC sobre autonomia e independência.',
+        effects: { flags: { negociacao1972: true }, meters: { internacional: 1.2, opiniao: 0.5, autoridade: -0.5, exercito: -0.3 } },
+        outcome:
+          'Portugal aceita sentar-se com o PAIGC por interposta pessoa de Senghor. As conversas são lentas e sinuosas; a ala dura fala de traição, os aliados respiram. Pela primeira vez, a guerra pode acabar numa mesa, não numa revolução.',
+      },
+      {
+        id: 'recusar',
+        label: 'Recusar o plano: não se negocia com quem fala em nome de bandidos.',
+        effects: { flags: { recusaSenghor: true }, meters: { autoridade: 0.5, exercito: 0.2, internacional: -0.8 } },
+        outcome:
+          'A resposta é a de sempre: Portugal não negoceia com movimentos armados. Spínola recebe ordem para interromper contactos; em Conacri, o PAIGC prepara novas ofensivas.',
+      },
+      {
+        id: 'congelar',
+        label: 'Congelar: ouvir Senghor sem aceitar nem recusar.',
+        effects: { meters: { internacional: 0.2, autoridade: 0.1 } },
+        outcome:
+          'Lisboa deixa o plano em cima da mesa sem responder. Senghor espera; o PAIGC reforça a diplomacia. A guerra continua com uma porta entreaberta.',
+      },
+    ],
+  },
+  {
+    id: 't28_cerco',
+    turn: 28,
+    eyebrow: 'Lisboa · 1973',
+    dateLabel: '1973',
+    title: 'O Cerco',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '1973. A 20 de Janeiro, Amílcar Cabral é assassinado em Conacri. Em Julho, o jornal britânico The Times publica as denúncias dos missionários sobre Wiriyamu. A 24 de Setembro, a Guiné-Bissau declara unilateralmente a independência. Em Outubro, o choque do petróleo abala a economia.',
+      },
+      {
+        kind: 'narrator',
+        text: 'O decreto 353/73, de 13 de Julho, permite a passagem dos oficiais do quadro permanente à carreira, ameaçando os capitães. Em Setembro, 136 capitães e subalternos reúnem-se em Alcáçovas. Nasceu o Movimento dos Capitães.',
+      },
+      {
+        kind: 'narrator',
+        text: 'O Governo pode corrigir a injustiça da carreira militar, reprimir os capitães ou negar Wiriyamu. Cada caminho muda o que resta do regime.',
+      },
+    ],
+    daysLater: 'Meses depois',
+    choices: [
+      {
+        id: 'reformar_carreira',
+        label: 'Corrigir a carreira dos capitães e abrir inquérito às denúncias de Wiriyamu.',
+        effects: { flags: { carreiraMilitar1973: true }, meters: { exercito: 0.6, internacional: 0.5, autoridade: -0.4 } },
+        outcome:
+          'O decreto é revisto e os capitães respiram; o inquérito a Wiriyamu é anunciado em voz alta. A ala dura fala de traição; em Lisboa, os oficiais começam a acreditar que o Governo ainda os ouve.',
+      },
+      {
+        id: 'reprimir',
+        label: 'Reprimir o Movimento dos Capitães: prisões e transferências.',
+        effects: { flags: { reprimir1973: true }, meters: { autoridade: 0.4, ordem: 0.2, exercito: -0.6, opiniao: -0.2 } },
+        outcome:
+          'A PIDE recebe listas de capitães e alguns são transferidos para as três frentes. Os que ficam em Lisboa fecham-se em silêncio. O regime parece mais forte — e os quartéis, mais perigosos.',
+      },
+      {
+        id: 'negar',
+        label: 'Negar tudo: Wiriyamu é uma campanha estrangeira contra Portugal.',
+        effects: { flags: { negarWiriyamu: true }, meters: { internacional: -0.7, autoridade: 0.3, opiniao: 0.1 } },
+        outcome:
+          'A imprensa da situação fala de calúnia e campanha estrangeira. Em Londres e em Genebra, os missionários são ouvidos; em Lisboa, a palavra Wiriyamu entra nos dossiês da PIDE e nas conversas de rua.',
+      },
+    ],
+  },
+  {
+    id: 't29_abril',
+    turn: 29,
+    eyebrow: 'Lisboa · 1974',
+    dateLabel: '1974',
+    title: 'O 25 de Abril',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '1974. Em Fevereiro, «Portugal e o Futuro», de Spínola, põe em causa a solução militar. Em Março, Costa Gomes e Spínola são exonerados; o Movimento dos Capitães alarga-se. A 25 de Abril, as colunas do MFA saem à rua e o Governo cai em Lisboa sem grande resistência.',
+      },
+      {
+        kind: 'document',
+        text: 'COMUNICADO DO MOVIMENTO DAS FORÇAS ARMADAS — «O Movimento das Forças Armadas, no cumprimento do seu programa, entrega o poder à Junta de Salvação Nacional. A Lei 7/74 abre o caminho à independência das províncias. O Governo cessante fica responsável pelos actos praticados até hoje.»',
+      },
+      {
+        kind: 'narrator',
+        text: 'A 27 de Julho, a Lei 7/74 reconhece o direito das províncias à autodeterminação e independência. Argel (26 de Agosto) e Lusaka (7 de Setembro) negociam com o PAIGC e a FRELIMO. O País entra numa revolução que ninguém sabe onde vai parar.',
+      },
+    ],
+    daysLater: 'Depois de Abril',
+    choices: [
+      {
+        id: 'entrega',
+        label: 'Entregar o poder ao MFA e negociar a descolonização.',
+        effects: { flags: { finalEntrega: true }, meters: { autoridade: -0.4, opiniao: 0.5, internacional: 0.4 } },
+        outcome:
+          'O Governo entrega o poder sem resistir. A Junta de Salvação Nacional abre as negociações com o PAIGC e a FRELIMO; a descolonização faz-se em Argel e em Lusaka. É o 25 de Abril que a História recordará.',
+      },
+      {
+        id: 'acordo',
+        label: 'Assinar um acordo negociado com os movimentos, com cessar-fogo e autodeterminação.',
+        effects: { flags: { finalAcordo: true }, meters: { internacional: 0.6, opiniao: 0.3, autoridade: -0.3 } },
+        outcome:
+          'Se os contactos dos últimos anos deram fruto, o País chega a 1974 com uma mesa de negociações aberta: cessar-fogo, autonomia e independência em etapas. Se não deram, o acordo é letra morta e Abril faz o resto.',
+      },
+      {
+        id: 'eleicoes',
+        label: 'Convocar eleições livres e uma Assembleia Constituinte.',
+        effects: { flags: { finalEleicoes: true }, meters: { opiniao: 0.8, internacional: 0.6, autoridade: -0.4 } },
+        outcome:
+          'O Governo convoca eleições livres e uma Assembleia Constituinte. Se as reformas dos últimos anos criaram raiz, é a democracia que chega em 1974; se não, a rua e os quartéis decidem por ela.',
+      },
+      {
+        id: 'resistir',
+        label: 'Resistir com as forças leais: chamar os generais e defender o Estado.',
+        effects: { flags: { finalResistir: true }, meters: { autoridade: 0.4, ordem: 0.3, exercito: -0.4, opiniao: -0.5 } },
+        outcome:
+          'O Governo chama os generais leais e manda fechar as ruas. Se o Exército ainda obedecer e o regime tiver força, Portugal fica nas mãos de quem sempre o governou; se não, são os militares que tomam o Palácio em nome da ordem.',
+      },
+    ],
+  },
   ...PRIVATE_SCENES,
 ];

@@ -1,6 +1,7 @@
 import type { GameState } from '../../sim/types';
 
-export type EndingId = 'golpe' | 'abertura' | 'punho' | 'guerra';
+export type InterimId = 'golpe' | 'abertura' | 'punho' | 'guerra';
+export type EndingId = 'abril' | 'acordo' | 'democracia' | 'punho' | 'junta';
 
 export interface EndingDef {
   id: EndingId;
@@ -19,14 +20,13 @@ export function coupRisk(state: GameState): number {
   if (f.aberturaAbril1961) risk += 3;
   if (f.salazarDefesa) risk -= 3;
   if (m.internacional < 25) risk += 5;
+  if (f.maroscaExposta) risk += 3;
   return Math.max(0, Math.min(100, Math.round(risk)));
 }
 
-export function computeEndingId(state: GameState): EndingId {
+export function reformScore(state: GameState): number {
   const f = state.flags;
-  const risk = coupRisk(state);
-  if (risk >= 58 || state.meters.autoridade <= 30 || state.meters.exercito <= 28) return 'golpe';
-  const reform =
+  return (
     (f.moreiraApoiado ? 2 : f.reformaControlada ? 1 : 0) +
     (f.alfabetizacao ? 2 : f.estudosGerais ? 1 : 0) +
     (f.aberturaUniversitaria ? 2 : 0) +
@@ -57,8 +57,18 @@ export function computeEndingId(state: GameState): EndingId {
     (f.req_professores_colocados ? 1 : 0) +
     (f.req_escolas_1968 ? 1 : 0) +
     (f.abertura1968 ? 2 : 0) +
-    (f.consulta1968 ? 2 : 0);
-  const hard =
+    (f.consulta1968 ? 2 : 0) +
+    (f.abertura1969 ? 2 : 0) +
+    (f.autonomiaReal1971 ? 2 : 0) +
+    (f.negociacao1972 ? 2 : 0) +
+    (f.carreiraMilitar1973 ? 1 : 0) +
+    (f.finalAcordo ? 1 : 0)
+  );
+}
+
+export function hardScore(state: GameState): number {
+  const f = state.flags;
+  return (
     (f.purgas1961 ? 1 : 0) +
     (f.repressaoEstudantil ? 1 : 0) +
     (f.unitarismo ? 1 : 0) +
@@ -79,10 +89,146 @@ export function computeEndingId(state: GameState): EndingId {
     (f.rigorDesertores ? 1 : 0) +
     (f.vigiarIgreja ? 1 : 0) +
     (f.censuraCheias ? 1 : 0) +
-    (f.linhaDura1968 ? 1 : 0);
+    (f.linhaDura1968 ? 1 : 0) +
+    (f.fecho1969 ? 1 : 0) +
+    (f.recusaSenghor ? 1 : 0) +
+    (f.reprimir1973 ? 1 : 0) +
+    (f.finalResistir ? 1 : 0)
+  );
+}
+
+/** Interim 1961–68 outcome, used only to align the 1968 successor. */
+export function interimOutcome(state: GameState): InterimId {
+  const risk = coupRisk(state);
+  if (risk >= 58 || state.meters.autoridade <= 30 || state.meters.exercito <= 28) return 'golpe';
+  const reform = reformScore(state);
+  const hard = hardScore(state);
   if (reform >= 16 && reform >= hard + 2) return 'abertura';
   if (hard >= 4 && hard > reform) return 'punho';
   return 'guerra';
+}
+
+/** Final 1961–74 ending. */
+export function computeEndingId(state: GameState): EndingId {
+  const f = state.flags;
+  const risk = coupRisk(state);
+  const reform = reformScore(state);
+  const hard = hardScore(state);
+  if (f.finalResistir) {
+    if (risk >= 55 || hard < 6) return 'junta';
+    return 'punho';
+  }
+  if (f.finalEleicoes) {
+    if (risk >= 60) return 'junta';
+    if (reform >= 16) return 'democracia';
+    return 'abril';
+  }
+  if (f.finalAcordo) {
+    const canNegotiate =
+      f.negociacao1972 || f.contactosPaigc1968 || f.abertura1968 || f.dialogoMocambique1964 || f.contactosAfrican1963;
+    if (canNegotiate) return 'acordo';
+    return 'abril';
+  }
+  if (f.finalEntrega) return 'abril';
+  if (risk >= 60) return 'junta';
+  if (reform >= 16) return 'democracia';
+  return 'abril';
+}
+
+export function getEnding(id: EndingId, state: GameState): EndingDef {
+  const f = state.flags;
+  const endings: Record<EndingId, EndingDef> = {
+    abril: {
+      id: 'abril',
+      kicker: 'Fim · 1974',
+      title: 'O 25 de Abril',
+      paragraphs: [
+        '25 de Abril de 1974. O Movimento das Forças Armadas derruba o Estado Novo em Lisboa. O País que sai à rua não é o de 1961: três frentes de guerra, mais de um milhão de emigrantes, uma juventude que já não acredita e um Exército que se cansou de obedecer.',
+        'O poder passa para a Junta de Salvação Nacional. A Lei 7/74 abre caminho à independência das províncias; Argel (26 de Agosto) e Lusaka (7 de Setembro) negociam com o PAIGC e a FRELIMO. A guerra acaba sem vitória — e começa uma revolução que ninguém em São Bento previu.',
+      ],
+      seeds: [
+        'Descolonização e democracia: a Assembleia Constituinte de 1975 e o Portugal que nasce depois de 1974.',
+        'O império de 1961 termina em 1975, com independências em Angola, Moçambique, Guiné, Cabo Verde, São Tomé e Timor.',
+        'As feridas de treze anos de guerra — os mortos, os emigrantes, os retornados — marcam as décadas seguintes.',
+      ],
+    },
+    acordo: {
+      id: 'acordo',
+      kicker: 'Fim · 1974',
+      title: 'A Paz Negociada',
+      paragraphs: [
+        '1974. O Governo que herdou o Estado Novo em 1968 chega ao fim do império por uma mesa de negociações, e não por Argel ou Lusaka. Os contactos de 1972 e a abertura política deram fruto: é assinado um acordo de cessar-fogo e de autodeterminação, com autonomia progressiva e negociações para a independência.',
+        'Não é uma vitória de ninguém. Os movimentos exigem mais do que lhes deram; os colonos e os generais sentem-se traídos; a ONU e a OUA vigiam o processo. Mas em 1974 há uma chance de a guerra acabar com uma assinatura em vez de um banho de sangue.',
+      ],
+      seeds: [
+        'Uma transição negociada: autonomia, referendo ou independência em etapas, com garantias para as populações.',
+        'A paz chega por acordo; a democracia em Lisboa ainda tem de ser conquistada.',
+        'O País que sai de 1974 é mais pequeno — e talvez mais livre.',
+      ],
+    },
+    democracia: {
+      id: 'democracia',
+      kicker: 'Fim · 1974',
+      title: 'A Democracia Conquistada',
+      paragraphs: [
+        '1974. Depois de oito anos de reformas, o País chega a 1974 com eleições livres e uma Assembleia Constituinte marcada. O Estado Novo acaba sem revolução nas ruas: acaba nas urnas, com o que as reformas de 1961–74 tornaram possível.',
+        'A guerra continua a ser resolvida à mesa das negociações, com a autodeterminação das províncias. Não é o caminho mais curto nem o mais seguro; é o que dá à democracia portuguesa uma legitimidade que nenhum golpe lhe poderia dar.',
+      ],
+      seeds: [
+        'Democracia por dentro: eleições livres, liberdade de imprensa, partidos e sindicatos.',
+        'A descolonização negocia-se com quem tem as armas e com quem tem os votos.',
+        'O 25 de Abril será lembrado como uma transição — ou como a revolução que não foi precisa.',
+      ],
+    },
+    punho: {
+      id: 'punho',
+      kicker: 'Fim · 1974',
+      title: 'O Punho Fechado',
+      paragraphs: [
+        '1974. O Estado Novo resiste. As três frentes aguentam-se, a PIDE/DGS prende os capitães antes que conspirem e o País continua fechado sobre si mesmo. O Governo chama-lhe vitória; o País chama-lhe cansaço.',
+        'A guerra entra no décimo quarto ano sem solução militar à vista. O império continua de pé, graças ao isolamento, à censura e à emigração. O punho fecha-se com força — e é quando fecha que o braço começa a cansar-se.',
+      ],
+      seeds: [
+        'Não há 25 de Abril em 1974: o regime continua, cada vez mais só e mais duro.',
+        'A mudança, quando vier, será ruptura — ou não virá.',
+        'Milhões de portugueses continuam a emigrar; as províncias continuam a sangrar.',
+      ],
+    },
+    junta: {
+      id: 'junta',
+      kicker: 'Fim · 1974',
+      title: 'A Junta Militar',
+      paragraphs: [
+        '1974. A crise final não desemboca numa revolução democrática, mas numa junta militar. Os generais tomam o Palácio e governam em nome da ordem, da Pátria e do Ultramar; os partidos são proibidos, a censura fica e os capitães são presos ou dispersos nas três frentes.',
+        'O império militariza-se: negociar é traição, resistir é dever. A guerra continua sem data de fim, e o País fica entregue aos quartéis e a uma economia de guerra que a emigração e o petróleo caro vão esgotar.',
+      ],
+      seeds: [
+        'Uma ditadura militar em Portugal: sem partidos, sem liberdade de imprensa, sem eleições.',
+        'A guerra vira destino: a independência das províncias é adiada para um futuro sem data.',
+        'A queda da junta, quando vier, será tão violenta como a sua chegada.',
+      ],
+    },
+  };
+  const def = endings[id];
+  let paragraphs = [...def.paragraphs];
+  if (id === 'abril' || id === 'acordo' || id === 'democracia') {
+    const wins: string[] = [];
+    if (f.req_escolas_1968 || f.req_professores_colocados) wins.push('escolas e professores que sobreviveram à guerra');
+    if (f.negociacao1972) wins.push('a mesa de negociações aberta em 1972');
+    if (f.autonomiaReal1971) wins.push('a autonomia que a Lei 3/71 prometeu a sério');
+    if (f.quadriculaGuine) wins.push('as populações da Guiné ganhas antes das armas');
+    if (f.sancoesRodesia) wins.push('o lastro de Londres contra o isolamento');
+    if (wins.length > 0) {
+      paragraphs = [def.paragraphs[0].replace('1974. ', `1974. ${listPt(wins)}. `), ...def.paragraphs.slice(1)];
+    }
+  }
+  const extra: string[] = [];
+  if (f.maroscaExposta || f.maroscaFeita) extra.push('Wiriyamu fica na memória do mundo como o nome que Portugal nunca soube ter: a represália de Tete pesa mais do que qualquer vitória.');
+  if (f.planoSenghorAceite && id !== 'acordo') extra.push('O plano de Senghor continua em cima da mesa por cumprir.');
+  if (f.noGordioFeito) extra.push('Nó Górdio foi apresentado como vitória em 1970: as bases estavam vazias e a FRELIMO reapareceu em Tete.');
+  if (f.marVerdeFeito) extra.push('Mar Verde libertou 26 prisioneiros e deixou Touré no poder, com a OUA e a ONU a condenar Portugal.');
+  if (f.sucessor1968) extra.push('O sucessor nomeado por Américo Tomás em 1968 governou até ao fim — e entra na História com o peso que esse tempo lhe der.');
+  return { ...def, paragraphs, seeds: [...def.seeds, ...extra] };
 }
 
 function listPt(items: string[]): string {
@@ -90,170 +236,6 @@ function listPt(items: string[]): string {
   if (items.length === 1) return items[0];
   return `${items.slice(0, -1).join(', ')} e ${items[items.length - 1]}`;
 }
-
-export function getEnding(id: EndingId, state: GameState): EndingDef {
-  const f = state.flags;
-  const endings: Record<EndingId, EndingDef> = {
-    golpe: {
-      id: 'golpe',
-      kicker: 'Fim do Livro IV · 1968',
-      title: 'A Cadeira Treme',
-      paragraphs: [
-        'Setembro de 1968. Salazar cai em Agosto, é operado a 7 de Setembro e sofre um AVC a 16. A 26, Américo Tomás exonera-o; a 27, o sucessor toma posse. Mas o País que herda não é o mesmo que Salazar deixou em 1961: três frentes de guerra, um Exército cansado e uma oficialidade que já não confia em quem manda.',
-        'O novo Governo nasce sem autoridade bastante para se impor aos militares que o toleram. Nas messes, entre copos e cigarros, fala-se em «salvação nacional»; em Lisboa, ninguém sabe quem manda em quem. Não houve ainda um golpe; houve o ensaio geral. Quando a cadeira voltar a tremer, ninguém em São Bento saberá em quem confiar.',
-      ],
-      seeds: [
-        'O novo Presidente do Conselho governa sob tutela militar: cada decisão pesa numa balança com coronéis.',
-        'A guerra entra em 1969 com três frentes e um Exército dividido entre obedecer e conspirar.',
-        'O 25 de Abril pode chegar antes de 1974 — ou tomar outra forma.',
-      ],
-    },
-    abertura: {
-      id: 'abertura',
-      kicker: 'Fim do Livro IV · 1968',
-      title: 'A Semente',
-      paragraphs: [
-        'Setembro de 1968. Salazar cai em Agosto, é operado a 7 de Setembro e sofre um AVC a 16. A 26, Américo Tomás exonera-o; a 27, o sucessor toma posse. O País que herda é ainda o Estado Novo — com três frentes de guerra, censura e PIDE — mas traz consigo oito anos de reformas e promessas que já não se podem apagar sem custo.',
-        'Nada disto é uma vitória. A guerra continua em Angola, na Guiné e em Moçambique, a PIDE continua, a censura continua, os colonos e os generais continuam à espreita. As reformas dentro do Estado Novo duram enquanto o chefe do Governo as quiser e conseguir — e o novo chefe não é o velho. Fica uma semente: pode crescer para a autonomia ou para a democracia, ou ser esmagada antes de dar fruto.',
-      ],
-      seeds: [
-        'Autonomia e democratização ficam mais perto: o caminho das regiões autónomas e de uma abertura política deixa de ser teoria.',
-        'A ala dura e os colonos tornam-se mais perigosos: cada reforma é um inimigo novo.',
-        'O novo Governo tem de escolher entre cumprir as promessas e enfrentar quem sempre as combateu.',
-      ],
-    },
-    punho: {
-      id: 'punho',
-      kicker: 'Fim do Livro IV · 1968',
-      title: 'O Punho Fechado',
-      paragraphs: [
-        'Setembro de 1968. Salazar cai em Agosto, é operado a 7 de Setembro e sofre um AVC a 16. A 26, Américo Tomás exonera-o; a 27, o sucessor toma posse. O País que herda é o que o punho fechado construiu: três frentes em guerra, jornais alinhados, uma ONU desafiada e uma oposição sem voz dentro de portas.',
-        'O Estado Novo parece mais forte do que nunca: ninguém o desafia em público. Mas há um preço escondido nas coisas que não se dizem: a juventude que emigra, os oficiais que recolhem a humilhação em silêncio, as províncias onde a única política que existe é a das armas. O punho fecha-se com força — e é quando fecha que o braço começa a cansar-se.',
-      ],
-      seeds: [
-        'A guerra prolonga-se sem reformas: mais isolamento, mais desgaste, mais radicalização nas províncias.',
-        'A mudança, quando vier, tenderá a ser ruptura e não transição.',
-        'O novo Governo herda o punho fechado — e a factura por manter a mão cerrada durante mais seis anos.',
-      ],
-    },
-    guerra: {
-      id: 'guerra',
-      kicker: 'Fim do Livro IV · 1968',
-      title: 'A Guerra Instalada',
-      paragraphs: [
-        'Setembro de 1968. Salazar cai em Agosto, é operado a 7 de Setembro e sofre um AVC a 16. A 26, Américo Tomás exonera-o; a 27, o sucessor toma posse. O País que herda é o de sempre: três frentes acesas, uma economia que cresce enquanto emigra, uma Igreja dividida e uma oposição que espera.',
-        'As reformas que houve ficaram por consolidar. A FRELIMO instala-se no planalto dos Macondes e desce para Tete, o PAIGC volta às bolanhas depois de cada operação, a UNITA cresce no Leste de Angola, a Rodésia e a África do Sul são os vizinhos que restam. A guerra só acabará em 1974 — com uma revolução que ninguém previu. Ainda é possível mudar esse destino. Mas estes oito anos não foram eles a mudá-lo.',
-      ],
-      seeds: [
-        'A história segue o seu curso: o desgaste, a Primavera Marcelista, o 25 de Abril (1974).',
-        'Ficam abertas as portas que o Governo não quis atravessar: autonomia, democratização, negociação.',
-        'O novo Presidente do Conselho governa com o fantasma de Salazar em São Bento — e com os generais à porta.',
-      ],
-    },
-  };
-  const def = endings[id];
-  let paragraphs = [...def.paragraphs];
-
-  if (id === 'abertura') {
-    const wins: string[] = [];
-    if (f.alfabetizacao) wins.push('escolas primárias e um plano de alfabetização a arrancar em Angola e em Moçambique');
-    else if (f.estudosGerais) wins.push('Estudos Gerais Universitários criados em Luanda e em Lourenço Marques');
-    if (f.moreiraApoiado) wins.push('um Código do Trabalho Rural que entra em vigor em Outubro');
-    else if (f.reformaControlada) wins.push('um Código do Trabalho Rural publicado com desconfiança');
-    if (f.autonomiaAceite) wins.push('um Conselho Ultramarino que admitiu escrever a palavra «autonomia» e estudar um estatuto para Cabo Verde');
-    else if (f.federalismo) wins.push('um estudo de solução federal para o Ultramar, ainda embrulhado em resistências');
-    if (f.aberturaUniversitaria) wins.push('estudantes que descobriram que a rua também é deles');
-    if (f.dialogoOnu) wins.push('uma porta entreaberta em Nova Iorque');
-    if (f.consultaNacional1963) wins.push('a promessa de um «acto solene e público» sobre a política ultramarina');
-    if (f.autonomia1963) wins.push('um estudo de autonomia progressiva para as províncias');
-    if (f.amnistia1963) wins.push('uma amnistia limitada e uma resposta escrita à Resolução 183');
-    if (f.req_professores_sim) wins.push('um curso de professores em Malanje');
-    if (f.quadriculaGuine) wins.push('uma quadrícula que protegeu as populações da Guiné');
-    if (f.dialogoMocambique1964) wins.push('uma porta entreaberta para falar com a FRELIMO');
-    if (f.abertura1965) wins.push('uma abertura política discreta depois de «orgulhosamente sós»');
-    if (f.aldeamentosMocambique) wins.push('postos de saúde e escolas no planalto dos Macondes');
-    if (f.sancoesRodesia) wins.push('a adesão às sanções contra a Rodésia, ao lado de Londres');
-    if (f.req_professores_1964) wins.push('livros e cadernos para o curso de professores de Malanje');
-    if (f.req_escolas_1965) wins.push('uma escola com telhado em Chai');
-    if (f.gesto226) wins.push('um gesto mínimo em resposta à Resolução 226');
-    if (f.emigracaoLegal) wins.push('uma emigração legal negociada com Paris');
-    if (f.dialogoIgreja) wins.push('um canal aberto com a hierarquia e os missionários');
-    if (f.teteDesenvolvimento) wins.push('estradas e escolas ao lado das guarnições em Tete');
-    if (f.brigadas1967) wins.push('brigadas de estudantes apoiadas no socorro às cheias de 1967');
-    if (f.amnistiaDesertores) wins.push('uma amnistia para os rapazes que não se apresentaram');
-    if (f.req_bolsas_1966) wins.push('bolsas para os alunos do curso de professores de Malanje');
-    if (f.req_professora_chai) wins.push('uma segunda professora em Chai');
-    if (f.req_professores_colocados) wins.push('os primeiros professores colocados nas escolas rurais de Malanje');
-    if (f.req_escolas_1968) wins.push('o primeiro liceu de Malanje');
-    if (f.abertura1968) wins.push('uma porta aberta para uma solução política');
-    if (f.consulta1968) wins.push('a promessa de uma consulta nacional sobre o Ultramar');
-    if (wins.length > 0) {
-      paragraphs = [
-        `O ano fecha com um balanço que ninguém esperava há dois anos: ${listPt(wins)}.`,
-        def.paragraphs[1],
-      ];
-    }
-  }
-
-  if (id === 'punho') {
-    const losses: string[] = [];
-    if (f.repressaoEstudantil) losses.push('os estudantes voltaram às aulas com medo das listas de expulsão');
-    if (f.moreiraDemitido || f.moreiraTravado) losses.push('as reformas do Ultramar ficaram sem padrinho');
-    if (f.unitarismo) losses.push('a palavra «autonomia» foi riscada do parecer do Conselho Ultramarino');
-    if (f.censura1961) losses.push('os jornais deixaram de contar o que custa a guerra');
-    if (f.goaResistir) losses.push('Goa ficou como um luto que não se explica');
-    if (f.recusa183) losses.push('a Resolução 183 foi recusada em bloco');
-    if (f.linhaFirme1963) losses.push('a porta do «acto solene e público» ficou fechada');
-    if (f.recusaOua) losses.push('Lisboa recusou sentar-se com a OUA');
-    if (f.ofensivaGuine) losses.push('a Guiné continuou entregue às grandes operações');
-    if (f.delgadoPropaganda) losses.push('a morte de Delgado foi explicada como ajuste de contas da oposição');
-    if (f.orgulhosamente1965) losses.push('o discurso de «orgulhosamente sós» fechou a porta política');
-    if (f.recusaSancoesRodesia) losses.push('Portugal recusou as sanções contra a Rodésia');
-    if (f.aguiaContinuar) losses.push('o planalto dos Macondes ficou sem população e sem paz');
-    if (f.recusa226) losses.push('a Resolução 226 foi recusada em bloco');
-    if (f.rigorDesertores) losses.push('os faltosos e refratários continuaram perseguidos');
-    if (f.vigiarIgreja) losses.push('a PIDE passou a vigiar missionários');
-    if (f.censuraCheias) losses.push('as cheias de 1967 foram cobertas por censura e prisões');
-    if (f.linhaDura1968) losses.push('a linha dura ficou traçada para 1969');
-    if (losses.length > 0) {
-      paragraphs = [
-        `O ano fecha com as ruas caladas e os jornais alinhados: ${listPt(losses)}.`,
-        def.paragraphs[1],
-      ];
-    }
-  }
-
-  const extra: string[] = [];
-  if (id !== 'golpe') {
-    const risk = coupRisk(state);
-    if (risk >= 45) extra.push('O risco de golpe militar mantém-se alto: cada decisão futura pesará na balança.');
-  }
-  if (f.goaRendicao) extra.push('A rendição de Goa deixou uma ferida na ala dura: haverá quem chame fraco ao Presidente do Conselho.');
-  if (f.goaResistir) extra.push('O mito de Goa resistente sobrevive: útil em comícios, inútil em negociações.');
-  if (f.moreiraDemitido) extra.push('Adriano Moreira sai do Governo — regressará à cátedra e à memória das reformas que não foram.');
-  if (f.moreiraMantido) extra.push('Adriano Moreira fica no Ultramar contra quase todos: é o escudo e o alvo do Presidente do Conselho.');
-  if (f.tropasLocais)
-    extra.push(
-      'Os soldados angolanos e as milícias locais passaram a pesar no dispositivo em Angola; no fim da guerra serão cerca de metade do Exército em campanha. O que farão quando a guerra mudar?',
-    );
-  if (f.consultaNacional1963) extra.push('A ideia do «acto solene e público» fica no ar: em 1964, há quem a queira levar a votos e quem a queira enterrar.');
-  if (f.autonomia1963) extra.push('A autonomia progressiva entrou no vocabulário do Governo; os colonos e os generais tomaram nota.');
-  if (f.amnistia1963) extra.push('A amnistia limitada de 1963 abre uma fresta: os presos que saíram contam o que viram.');
-  if (f.recusa183) extra.push('A recusa da Resolução 183 fecha a porta de Nova Iorque por mais um ano.');
-  if (f.sancoesRodesia) extra.push('A adesão às sanções contra a Rodésia isolou Lisboa de Salisbury e de Pretória — e deixou Moçambique mais exposto a oeste.');
-  if (f.recusaSancoesRodesia) extra.push('A recusa das sanções contra a Rodésia manteve o corredor de Moçambique aberto — e Londres mais longe.');
-  if (f.delgadoInquerito) extra.push('O inquérito à morte de Delgado ficou em águas de bacalhau; em Paris, a oposição chama-lhe farsa.');
-  if (f.delgadoSilencio) extra.push('O silêncio sobre a morte de Delgado transformou-o no mártir que nunca foi em vida.');
-  if (f.quadriculaGuine) extra.push('Na Guiné, a quadrícula de Schulz deixou escolas, poços e estradas onde antes só havia guarnições.');
-  if (f.aldeamentosMocambique) extra.push('No planalto dos Macondes, os postos de saúde e as escolas começaram a fazer o que a Águia não fez.');
-  if (f.recrutamentoLocal) extra.push('Angola entra em 1969 com companhias de soldados da terra e as primeiras promoções de cabos e sargentos africanos.');
-  if (f.impostoTransaccoes) extra.push('O Imposto sobre as Transações fica: a guerra passa a ser paga no balcão de todas as lojas.');
-  if (f.africanizacao || f.opAfricanizacao) extra.push('O Exército em Angola é cada vez mais africano — e isso mudará o que se passa depois de 1974.');
-  if (f.spinolaApoiado) extra.push('Spínola governa a Guiné com meios e prestígio próprios; em 1969, o seu nome já pesa em Lisboa.');
-  if (f.canalUnita) extra.push('O canal discreto com Savimbi no Leste fica conhecido por poucos — e será lembrado quando a UNITA crescer.');
-  return { ...def, paragraphs, seeds: [...def.seeds, ...extra] };
-}
-
 
 export type SuccessorId = 'caetano' | 'moreira' | 'nogueira' | 'deslandes';
 
@@ -276,12 +258,12 @@ export const SUCCESSORS: Record<SuccessorId, SuccessorDef> = {
     kicker: 'O sucessor · a continuidade',
     paragraphs: [
       'A 26 de setembro de 1968, Américo Tomás exonera Salazar por razões de saúde e nomeia Marcelo Caetano, professor de Direito, antigo reitor e membro do Conselho de Estado. A 27, Caetano toma posse com a promessa de «continuidade que é movimento» e de um Governo de «homens comuns».',
-      'Caetano herda o Estado Novo inteiro — três frentes de guerra, a PIDE, a censura e o compromisso de defender as províncias ultramarinas. Promete uma «evolução na continuidade» e uma Primavera que os ultras e o Presidente Tomás tratarão de limitar. Salazar fica em São Bento, informado por um jornal falso de que ainda governa.',
+      'Caetano herda o Estado Novo inteiro — três frentes de guerra, a PIDE, a censura e o compromisso de defender as províncias ultramarinas. Promete uma «evolução na continuidade» e uma Primavera que os ultras e o Presidente Tomás tratarão de limitar. Salazar fica em São Bento, informado por um jornal falso de que ainda governa, até morrer a 27 de Julho de 1970.',
     ],
     seeds: [
       'Primavera Marcelista: eleições de 1969, Ala Liberal, revisão constitucional de 1971 com «autonomia progressiva» — e o fecho gradual da abertura.',
-      'A guerra continua em três frentes: Spínola na Guiné (1968–73), Nó Górdio em Moçambique (1970), Mar Verde (1970), o desgaste até 1974.',
-      'Salazar vive até 27 de Julho de 1970 no centro de uma ficção de poder; quando morrer, Caetano fica sem o mito e com os generais.',
+      'A guerra continua em três frentes: Spínola na Guiné, Nó Górdio em Moçambique (1970), Mar Verde (1970), o desgaste até 1974.',
+      'Quando Salazar morre em 1970, Caetano fica sem o mito — e com os generais à porta.',
     ],
   },
   moreira: {
@@ -292,11 +274,11 @@ export const SUCCESSORS: Record<SuccessorId, SuccessorDef> = {
     kicker: 'O sucessor · a reforma com continuidade',
     paragraphs: [
       'Depois de consultar o Conselho de Estado e os chefes militares, Américo Tomás escolhe Adriano Moreira — o ministro do Ultramar que sobreviveu às batalhas de 1961–62 e que o País identifica com as reformas sociais e com a promessa de autonomia progressiva. A 27 de setembro de 1968, Moreira toma posse com um mandato para reformar sem romper.',
-      'O novo Presidente do Conselho herda o Estado Novo e as três frentes de guerra, mas também o crédito das reformas que fez e a memória de não ter cedido às pressões dos colonos e dos generais. A PIDE e Tomás vigiam-no; a oposição pergunta se a autonomia é degrau para a independência ou forma de manter o império.',
+      'O novo Presidente do Conselho herda o Estado Novo e as três frentes de guerra, mas também o crédito das reformas que fez e a memória de não ter cedido às pressões dos colonos e dos generais. A PIDE e Tomás vigiam-no; Salazar fica em São Bento, informado por um jornal falso de que ainda governa, até morrer a 27 de Julho de 1970.',
     ],
     seeds: [
       'Autonomia progressiva a sério: estatutos, conselhos eleitos e negociação possível com a Guiné e Cabo Verde (a semente de Senghor).',
-      'A ala dura e os colonos resistem: cada avanço reforming enfrenta o Exército, a PIDE e os interesses de Angola e Moçambique.',
+      'A ala dura e os colonos resistem: cada avanço reformista enfrenta o Exército, a PIDE e os interesses de Angola e Moçambique.',
       'Em 1974, a questão já não será se haverá independência, mas se Portugal a negociará ou a perderá nas ruas.',
     ],
   },
@@ -308,11 +290,11 @@ export const SUCCESSORS: Record<SuccessorId, SuccessorDef> = {
     kicker: 'O sucessor · o punho fechado',
     paragraphs: [
       'Os generais e a ala dura impõem a Américo Tomás o nome de Alberto Franco Nogueira, ministro dos Negócios Estrangeiros desde 1961, voz de «orgulhosamente sós» e adversário implacável de qualquer entendimento com a ONU ou com os movimentos. A 27 de setembro de 1968, Nogueira toma posse com um programa de resistência total.',
-      'O novo Presidente do Conselho governa com o Exército, a PIDE e a União Nacional, sem uma única abertura política. A guerra continua em três frentes e o País aprofunda o isolamento, encostado à África do Sul e à Rodésia. Salazar fica em São Bento, informado por um jornal falso de que ainda governa.',
+      'O novo Presidente do Conselho governa com o Exército, a PIDE e a União Nacional, sem uma única abertura política. A guerra continua em três frentes e o País aprofunda o isolamento, encostado à África do Sul e à Rodésia. Salazar fica em São Bento, informado por um jornal falso de que ainda governa, até morrer a 27 de Julho de 1970.',
     ],
     seeds: [
       'Guerra sem fim nem negociação: mais isolamento, mais emigração, mais pressão internacional.',
-      'A tentação militar: Deslandes, Kaúlza e os generais sentem-se autorizados a tratar o País como quartel.',
+      'A tentação militar: os generais sentem-se autorizados a tratar o País como quartel.',
       'Quando a guerra se tornar insustentável, a mudança não virá de cima — virá de uma revolução.',
     ],
   },
@@ -324,7 +306,7 @@ export const SUCCESSORS: Record<SuccessorId, SuccessorDef> = {
     kicker: 'O sucessor · a tutela militar',
     paragraphs: [
       'Sem confiança num Governo que perdeu a rua e os quartéis, os chefes militares fecham o caminho a Caetano. Américo Tomás, sem alternativa que se imponha, chama o general Venâncio Deslandes — chefe do Estado-Maior-General das Forças Armadas — para liderar uma «junta de salvação nacional» com o PIDE e os ultras. A 27 de setembro de 1968, Deslandes toma posse.',
-      'O novo Governo promete ordem, austeridade e vitória militar. Governa por despacho militar, com o País em três frentes e uma oficialidade dividida entre obedecer e conspirar. Salazar fica em São Bento, informado por um jornal falso de que ainda governa.',
+      'O novo Governo promete ordem, austeridade e vitória militar. Governa por despacho militar, com o País em três frentes e uma oficialidade dividida entre obedecer e conspirar. Salazar fica em São Bento, informado por um jornal falso de que ainda governa, até morrer a 27 de Julho de 1970.',
     ],
     seeds: [
       'Uma junta militar governa Portugal: mais censura, mais guerra, mais tutela dos quartéis.',
@@ -334,10 +316,11 @@ export const SUCCESSORS: Record<SuccessorId, SuccessorDef> = {
   },
 };
 
-export function computeSuccessor(state: GameState, endingId: EndingId): SuccessorId {
-  if (endingId === 'golpe') return 'deslandes';
-  if (endingId === 'punho') return 'nogueira';
-  if (endingId === 'abertura') {
+export function computeSuccessor(state: GameState, endingId?: InterimId): SuccessorId {
+  const interim = endingId ?? interimOutcome(state);
+  if (interim === 'golpe') return 'deslandes';
+  if (interim === 'punho') return 'nogueira';
+  if (interim === 'abertura') {
     const reformRecord =
       state.flags.moreiraMantido === true ||
       state.flags.moreiraApoiado === true ||
@@ -346,8 +329,7 @@ export function computeSuccessor(state: GameState, endingId: EndingId): Successo
       state.flags.abertura1965 === true ||
       state.flags.consulta1968 === true ||
       state.flags.abertura1968 === true;
-    const moreiraStrong =
-      (state.flags.moreiraMantido === true || state.flags.moreiraApoiado === true) && reformRecord;
+    const moreiraStrong = (state.flags.moreiraMantido === true || state.flags.moreiraApoiado === true) && reformRecord;
     return moreiraStrong ? 'moreira' : 'caetano';
   }
   return 'caetano';

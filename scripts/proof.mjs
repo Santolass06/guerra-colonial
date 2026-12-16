@@ -130,6 +130,12 @@ async function main() {
     priv_t21: 'jantar',
     priv_t22: 'exame',
     priv_t23: 'ficcao',
+    t24_primavera: 'abertura',
+    t25_grandes_operacoes: 'autorizar',
+    t26_lei_3_71: 'autonomia_real',
+    t27_senghor: 'negociar',
+    t28_cerco: 'reformar_carreira',
+    t29_abril: 'acordo',
   };
 
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
@@ -261,6 +267,12 @@ async function main() {
       'O quarto do Estoril': picks.priv_t22,
       'A Cadeira Vazia': picks.t23_cadeira_vazia,
       'O jornal de D. Emília': picks.priv_t23,
+      'A Primavera': picks.t24_primavera,
+      'O Ano das Grandes Operações': picks.t25_grandes_operacoes,
+      'Autonomia progressiva': picks.t26_lei_3_71,
+      'O Plano de Senghor': picks.t27_senghor,
+      'O Cerco': picks.t28_cerco,
+      'O 25 de Abril': picks.t29_abril,
     };
     const pick = titleToPick[title] ?? (await page.locator('.choice-btn').first().getAttribute('data-choice'));
     await page.locator(`[data-choice="${pick}"]`).click();
@@ -335,6 +347,18 @@ async function main() {
     req_rebocho_1968: 'parcial',
     req_nogueira_1968: 'abertura',
     req_mbala_escola_1968: 'parcial',
+    req_mbala_1969: 'parcial',
+    req_mendes_1969: 'parcial',
+    req_spinola_1970: 'parcial',
+    req_rebocho_1970: 'parcial',
+    req_aida_1971: 'servico_civico',
+    req_lobo_1971: 'nao',
+    req_senghor_1972: 'negociar',
+    req_amelia_1972: 'parcial',
+    req_mendes_1973: 'rever',
+    req_mbala_1973: 'parcial',
+    req_mendes_1974: 'parcial',
+    req_mbala_1974: 'parcial',
   };
   const ordersForTurn = async (turn) => {
     await page.waitForSelector('.warroom-screen');
@@ -398,6 +422,20 @@ async function main() {
       const t = page.locator('[data-op="op_tete"]');
       if (!(await t.isEnabled())) throw new Error('op_tete unavailable in 1967 III');
       await t.click();
+    }
+    if (turn === 25) {
+      const n = page.locator('[data-op="op_no_gordio"]');
+      if (!(await n.isEnabled())) throw new Error('op_no_gordio unavailable in 1970');
+      await n.click();
+      await page.waitForTimeout(80);
+      const m = page.locator('[data-op="op_mar_verde"]');
+      if (!(await m.isEnabled())) throw new Error('op_mar_verde unavailable in 1970');
+      await m.click();
+    }
+    if (turn === 27) {
+      const m = page.locator('[data-op="op_marosca"]');
+      if (!(await m.isEnabled())) throw new Error('op_marosca unavailable in 1972');
+      await m.click();
     }
     await page.waitForTimeout(300);
     await shot(`09-warroom-filled-t${turn}`);
@@ -681,6 +719,53 @@ async function main() {
   await resolveScene();
   await ordersForTurn(23);
 
+  // Turn 24 (1969 — the successor governs; A Primavera de Caetano)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('60-briefing-1969');
+  const headGov = await page.locator('[data-testid="head-of-government"]').innerText();
+  if (!headGov.includes('Presidente do Conselho')) throw new Error('missing head of government on 1969 briefing: ' + headGov);
+  log.push('head of government 1969: ' + headGov.replace(/\s+/g, ' ').trim());
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('61-scene-primavera');
+  await ordersForTurn(24);
+
+  // Turn 25 (1970 — Nó Górdio and Mar Verde)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  const letters25 = await page.locator('.inbox-letter').count();
+  if (letters25 < 2) throw new Error('expected delayed 1969 letters at turn 25, got ' + letters25);
+  log.push(`inbox letters at turn 25: ${letters25}`);
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await ordersForTurn(25);
+
+  // Turn 26 (1971 — Lei 3/71)
+  await page.waitForSelector('.briefing-screen');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await ordersForTurn(26);
+
+  // Turn 27 (1972 — Plano de Senghor)
+  await page.waitForSelector('.briefing-screen');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await ordersForTurn(27);
+
+  // Turn 28 (1973 — O Cerco)
+  await page.waitForSelector('.briefing-screen');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await ordersForTurn(28);
+
+  // Turn 29 (1974 — O 25 de Abril)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('63-briefing-1974');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('64-scene-25-de-abril');
+  await ordersForTurn(29);
+
   // Epilogue
   await page.waitForSelector('.epilogue-screen');
   await page.waitForTimeout(600);
@@ -692,6 +777,8 @@ async function main() {
   const successorName = await page.locator('[data-testid="successor-name"]').innerText();
   if (!successorName.trim()) throw new Error('missing 1968 successor block');
   log.push('1968 successor ok: ' + successorName.trim());
+  const endingTitle = await page.locator('.epilogue-title').innerText();
+  log.push('final ending: ' + endingTitle.trim());
   log.push('epilogue ok');
 
   // Settings modal proof (focus trap + accessible switch names)

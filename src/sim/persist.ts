@@ -3,7 +3,7 @@ import { STATE_VERSION, LAST_TURN, currentScene } from './engine';
 import { SCENES } from '../content/era1961/scenes';
 
 const PHASES: Phase[] = ['start', 'prologue', 'scene', 'briefing', 'warroom', 'report', 'epilogue'];
-const ENDINGS = ['golpe', 'abertura', 'punho', 'guerra'];
+const ENDINGS = ['abril', 'acordo', 'democracia', 'punho', 'junta', 'golpe', 'abertura', 'guerra'];
 const THEATRE_IDS = ['angola', 'guine', 'mocambique'] as const;
 
 function isRecord(v: unknown): v is Record<string, unknown> {

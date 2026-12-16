@@ -2,7 +2,7 @@ import { SCENES } from '../content/era1961/scenes';
 import { OPERATIONS, MAX_OPERATIONS, operationBlockedReason } from '../content/era1961/operations';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { REQUESTS, requestsForTurn } from '../content/era1961/requests';
-import { computeEndingId, coupRisk, type EndingId } from '../content/era1961/endings';
+import { computeEndingId, computeSuccessor, coupRisk, interimOutcome, type EndingId } from '../content/era1961/endings';
 import { privateStats } from '../content/era1961/private';
 import { clamp, hashSeed, mulberry32 } from './rng';
 import {
@@ -30,7 +30,7 @@ export const CONTINGENTE_STEP = 5;
 export const CONTINGENTE_UNIT_COST = 25;
 export const TROOP_UPKEEP = 12;
 export const BASE_NET = 600;
-export const LAST_TURN = 23;
+export const LAST_TURN = 29;
 export const PERCENT_STEP = 5;
 
 /** Net quarterly treasury inflow (thousands of contos), including the 1966 transaction tax if enacted. */
@@ -374,6 +374,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   if (state.turn >= 6) meters.internacional -= 0.2;
 
   // Guinea theatre: PAIGC insurgency from Conakry bases; operations and patrols hold the south.
+  const pendingWarnings: string[] = [];
   let tridenteRetirada = false;
   const gu = { ...working.theatres.guine };
   const guineActive = state.turn >= 6;
@@ -381,6 +382,15 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     const navio = guineOps.some((o) => o.id === 'op_guine_patrulhas');
     const tridente = guineOps.some((o) => o.id === 'op_tridente');
     const grifo = guineOps.some((o) => o.id === 'op_grifo');
+    const marVerde = guineOps.some((o) => o.id === 'op_mar_verde');
+    if (marVerde) {
+      gu.controlo = clamp(gu.controlo + 0.8, 8, 98);
+      gu.guerrilha = clamp(gu.guerrilha - 0.3, 4, 100);
+      flags.marVerdeFeito = true;
+      meters.internacional -= 1.2;
+      meters.autoridade += 0.4;
+      pendingWarnings.push('Mar Verde libertou 26 prisioneiros, mas Sékou Touré sobreviveu e Cabral não estava em Conacri: a OUA e a ONU condenam Portugal (Internacional −1,2).');
+    }
     if (grifo) {
       gu.controlo = clamp(gu.controlo + 0.6, 8, 98);
       gu.guerrilha = clamp(gu.guerrilha - 0.9, 4, 100);
@@ -407,6 +417,21 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   if (mozActive) {
     const aguia = mozOps.some((o) => o.id === 'op_aguia');
     const tete = mozOps.some((o) => o.id === 'op_tete');
+    const noGordio = mozOps.some((o) => o.id === 'op_no_gordio');
+    const marosca = mozOps.some((o) => o.id === 'op_marosca');
+    if (noGordio) {
+      mo.controlo = clamp(mo.controlo + 2.4, 8, 98);
+      mo.guerrilha = clamp(mo.guerrilha - 0.8, 4, 100);
+      mo.apoio = clamp(mo.apoio - 1.2, 4, 100);
+      flags.noGordioFeito = true;
+      pendingWarnings.push('Nó Górdio tomou os objectivos, mas as bases da FRELIMO estavam abandonadas: a população saiu e a guerrilha desloca-se para Tete.');
+    }
+    if (marosca) {
+      mo.controlo = clamp(mo.controlo + 0.8, 8, 98);
+      mo.apoio = clamp(mo.apoio - 1.5, 4, 100);
+      flags.maroscaFeita = true;
+      flags.maroscaSegredo = true;
+    }
     if (tete) {
       mo.controlo = clamp(mo.controlo + 0.9, 8, 98);
       mo.apoio = clamp(mo.apoio + 0.3, 4, 100);
@@ -424,6 +449,11 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     mo.apoio = clamp(mo.apoio - 0.5, 4, 100);
   }
 
+  if (flags.maroscaSegredo === true && state.turn >= 28) {
+    flags.maroscaSegredo = false;
+    flags.maroscaExposta = true;
+    meters.internacional -= 1.2;
+  }
   const reservasAfter =
     working.reservas +
     baseNet(working) -
@@ -431,7 +461,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     orders.contingente * CONTINGENTE_UNIT_COST -
     ang.tropas * TROOP_UPKEEP -
     operationCosts(orders);
-  const warnings: string[] = [];
+  const warnings: string[] = [...pendingWarnings];
   if (tridenteRetirada) {
     warnings.push('A retirada da maior parte das forças de Tridente deixou as ilhas de Como outra vez expostas ao regresso do PAIGC.');
   }
@@ -455,6 +485,9 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   }
   if (mozActive && mo.controlo < 74) {
     warnings.push('Em Moçambique, o controlo do Norte recua: a FRELIMO entra pelo Rovuma e pelo Niassa e a população do planalto dos Macondes afasta-se (controlo ' + Math.round(mo.controlo) + '%).');
+  }
+  if (flags.maroscaExposta === true && state.turn === 28) {
+    warnings.push('O que se passou em Tete em Dezembro de 1972 começa a circular em cartas de missionários: a imprensa estrangeira prepara-se para publicar (Internacional −1,2).');
   }
   const priv = privateStats(working);
   if (priv.saude >= 70) {
@@ -691,6 +724,12 @@ function buildReport(
   if (state.turn === 21) narrative.push('1968 começa com três frentes acesas e uma economia que cresce enquanto o País emigra. Em Lisboa, ninguém fala em sucessão — todos pensam nela.');
   if (state.turn === 22) narrative.push('A 2 de Maio, Spínola é nomeado Governador-Geral e Comandante-Chefe da Guiné; toma posse em Lisboa a 20 e chega a Bissau a 24. Em Julho, a FRELIMO reúne o II Congresso em Matchedje. A 3 de Agosto, Salazar cai de uma cadeira no Forte de Santo António, no Estoril.');
   if (state.turn === 23) narrative.push('A 16 de Setembro, Salazar sofre um AVC. A 26, Américo Tomás exonera-o e nomeia o sucessor; a 27, o novo Presidente do Conselho toma posse. A cadeira vazia é preenchida — e o País continua a fingir que ele ainda governa.');
+  if (state.turn === 24) narrative.push('1969 abre com a Primavera Marcelista: eleições em Outubro, listas da União Nacional e uma Ala Liberal que promete liberdades. A guerra continua nas três frentes.');
+  if (state.turn === 25) narrative.push('1970: Nó Górdio no planalto dos Macondes e Mar Verde em Conacri. A 27 de Julho morre Salazar em São Bento, sem nunca ter sabido que fora substituído; o País despede-se dele em Vimieiro.');
+  if (state.turn === 26) narrative.push('1971: a Lei n.º 3/71 escreve «autonomia progressiva» na Constituição e rejeita todas as propostas liberais. Em Julho, doze deputados da Ala Liberal abandonam a Assembleia; no Verão, a polícia quebra uma manifestação sindical.');
+  if (state.turn === 27) narrative.push('1972: em Cap Skiring, Senghor apresenta a Spínola um plano em três fases para a Guiné; Caetano recusa. A ONU reconhece o PAIGC como representante legítimo; em Dezembro, a vigília da Capela do Rato é desmantelada e em Tete uma represália fica em segredo.');
+  if (state.turn === 28) narrative.push('1973: Cabral é assassinado em Conacri, a Guiné-Bissau declara a independência, a imprensa britânica publica Wiriyamu e o decreto 353/73 sobre a carreira dos capitães acende o Movimento dos Capitães. Em Outubro, o choque do petróleo abala a economia.');
+  if (state.turn === 29) narrative.push('1974: «Portugal e o Futuro» e o 25 de Abril põem fim ao Estado Novo. A junta do MFA abre caminho à descolonização: Lei 7/74, acordo de Argel com o PAIGC e acordo de Lusaka com a FRELIMO.');
 
   const press: { paper: string; line: string }[] = [];
   press.push({
@@ -744,6 +783,10 @@ export function afterReport(state: GameState): GameState {
   if (state.phase !== 'report') return state;
   if (state.turn >= LAST_TURN) {
     return { ...state, phase: 'epilogue', endingId: computeEndingId(state) };
+  }
+  if (state.turn === 23 && typeof state.flags.sucessor1968 !== 'string') {
+    const successor = computeSuccessor(state, interimOutcome(state));
+    return beginTurn({ ...state, flags: { ...state.flags, sucessor1968: successor } }, 24);
   }
   return beginTurn(state, state.turn + 1);
 }

@@ -1,6 +1,6 @@
 import type { GameState, TurnReport } from '../sim/types';
 import { getBriefing, TURN_INFO } from '../content/era1961/briefings';
-import { computeSuccessor, getEnding, coupRisk, SUCCESSORS } from '../content/era1961/endings';
+import { computeSuccessor, getEnding, coupRisk, SUCCESSORS, type EndingId, type SuccessorId } from '../content/era1961/endings';
 import { privateEpilogue, privateStats } from '../content/era1961/private';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
@@ -20,7 +20,7 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
     <main className="start-screen">
       <div className="start-vignette" aria-hidden="true" />
       <div className="start-inner">
-        <p className="start-kicker">Livro I–IV · 1961–1968</p>
+        <p className="start-kicker">Livro I–V · 1961–1974</p>
         <h1 className="start-year" aria-label="1961">
           1961
         </h1>
@@ -60,7 +60,7 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
         )}
 
         <p className="start-note">
-          Prólogo + vinte e quatro trimestres (janeiro de 1961 — dezembro de 1968) · Obra de ficção histórica baseada em factos
+          Prólogo + trinta turnos (1961–1974: 24 trimestres e 6 anos) · Obra de ficção histórica baseada em factos
           documentados · Fatia vertical de demonstração.
         </p>
       </div>
@@ -93,7 +93,7 @@ export function PrologueIntro({ onOpen }: { onOpen: () => void }) {
             Lisboa e no Ultramar.
           </p>
           <p>
-            Este caderno acompanha os seus oito primeiros anos de governo: de janeiro de 1961 a dezembro de 1968. As
+            Este caderno acompanha treze anos de governo e de guerra: de janeiro de 1961 até 1974. Até 1968, cada trimestre; depois, cada ano. As
             decisões são suas. As consequências também.
           </p>
         </div>
@@ -126,6 +126,8 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const risk = coupRisk(state);
   const letters = state.inbox.filter((i) => i.turn === state.turn);
   const priv = privateStats(state);
+  const succFlag = state.flags.sucessor1968;
+  const headName = typeof succFlag === 'string' && succFlag in SUCCESSORS ? SUCCESSORS[succFlag as SuccessorId].name : null;
   const climate =
     risk >= 60
       ? 'A oficialidade está à beira da ruptura: fala-se abertamente em derrubar o Governo.'
@@ -141,6 +143,12 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
         <p className="section-eyebrow">Abertura do trimestre · {info.chapter}</p>
         <h1 className="section-title">{info.period}</h1>
         <p className="section-sub">O que chega ao seu gabinete nesta manhã.</p>
+        {headName && (
+          <p className="briefing-head-of-gov" data-testid="head-of-government">
+            Presidente do Conselho: <strong>{headName}</strong>
+            {state.flags.sucessor1968 && state.flags.sucessor1968 !== 'caetano' ? ' · sucessor de Salazar desde 1968' : ' · sucessor de Salazar desde 1968'}
+          </p>
+        )}
       </div>
 
       <div className="briefing-grid">
@@ -319,8 +327,9 @@ export function EpilogueScreen({
   onNewGame: () => void;
   onOpenArchive: () => void;
 }) {
-  const ending = getEnding((state.endingId ?? 'guerra') as 'golpe' | 'abertura' | 'punho' | 'guerra', state);
-  const successor = SUCCESSORS[computeSuccessor(state, ending.id)];
+  const ending = getEnding((state.endingId ?? 'abril') as EndingId, state);
+  const succId = (typeof state.flags.sucessor1968 === 'string' ? state.flags.sucessor1968 : computeSuccessor(state)) as SuccessorId;
+  const successor = SUCCESSORS[succId] ?? SUCCESSORS.caetano;
   return (
     <main className="epilogue-screen">
       <article className="epilogue-card">
@@ -361,7 +370,7 @@ export function EpilogueScreen({
         </section>
 
         <section className="epilogue-seeds">
-          <h2>O que fica para 1969–1974</h2>
+          <h2>O que fica para depois de 1974</h2>
           <ul>
             {ending.seeds.map((s) => (
               <li key={s}>{s}</li>
@@ -370,7 +379,7 @@ export function EpilogueScreen({
         </section>
 
         <section className="epilogue-state">
-          <h2>Estado do País no fim de 1968</h2>
+          <h2>Estado do País em 1974</h2>
           <div className="epilogue-grid">
             {METER_KEYS.map((k) => (
               <div key={k} className="epilogue-meter">
@@ -422,7 +431,7 @@ export function EpilogueScreen({
           </button>
         </div>
         <p className="epilogue-foot">
-          Fim do Livro IV · 1968. O Livro V (1969–1974) — a Primavera Marcelista, a guerra em três frentes e o 25 de Abril — está em preparação.
+          Fim da era 1961–1974. Treze anos de governo, três frentes de guerra e uma revolução que mudou Portugal.
         </p>
       </article>
     </main>

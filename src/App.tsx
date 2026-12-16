@@ -147,7 +147,7 @@ export default function App() {
       case 'report':
         return `Relatório de situação: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
       case 'epilogue': {
-        const e = getEnding((state.endingId ?? 'guerra') as EndingId, state);
+        const e = getEnding((state.endingId ?? 'abril') as EndingId, state);
         return `Epílogo: ${e.title}.`;
       }
     }

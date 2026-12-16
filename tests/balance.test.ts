@@ -87,7 +87,7 @@ function randomPlaythrough(seed: number): { state: GameState; pickLog: Record<st
 
 describe('balance and robustness across random playthroughs', () => {
   it('never crashes, stays in bounds and always reaches an epilogue across 300 random runs', () => {
-    const endings: Record<string, number> = { golpe: 0, abertura: 0, punho: 0, guerra: 0 };
+    const endings: Record<string, number> = {};
     const finalControl: number[] = [];
     const finalGuerrilla: number[] = [];
     for (let seed = 1; seed <= 300; seed++) {
@@ -95,7 +95,7 @@ describe('balance and robustness across random playthroughs', () => {
       expect(state.phase).toBe('epilogue');
       expect(state.endingId).toBeTruthy();
       endings[state.endingId as string] = (endings[state.endingId as string] ?? 0) + 1;
-      expect(state.reports).toHaveLength(24);
+      expect(state.reports).toHaveLength(30);
       for (const k of METER_KEYS) {
         expect(Number.isFinite(state.meters[k])).toBe(true);
         expect(state.meters[k]).toBeGreaterThanOrEqual(0);

@@ -120,7 +120,7 @@ describe('private life layer (A casa de São Bento)', () => {
     s = enterScenes(s, -1);
     s = runScenes(s, {});
     let lastWarnings: string[] = [];
-    for (let t = 0; t <= 23; t++) {
+    for (let t = 0; t <= 29; t++) {
       s = enterScenes(s, t);
       s = runScenes(s, taxing);
       const res = resolveTurn(s, answered(s));
