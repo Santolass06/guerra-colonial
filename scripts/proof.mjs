@@ -207,12 +207,19 @@ async function main() {
       if (++guard > 20) throw new Error('beat loop stuck');
     }
   };
-  const resolveScene = async (photoName) => {
-    await page.waitForSelector('.scene-card');
-    await page.waitForTimeout(300);
-    const title = await page.locator('.scene-title').innerText();
+  // Alternative events (triggered by historical sentiments) are queued before a turn's regular scenes.
+  const altPicks = {
+    'A causa do Rei': 'tolerar',
+    'A greve que parou o Tejo': 'negociar',
+    'A Igreja na rua': 'dialogar',
+    'Os colonos levantados': 'negociar',
+    'A Frente Democrática': 'dialogar',
+    'A Liga da Nação': 'canalizar',
+  };
+  const altTitles = new Set(Object.keys(altPicks));
+  const altFired = [];
+  const finishCurrentScene = async (title, pick, photoName) => {
     if (photoName) await shot(photoName);
-    // First beat is visible before choices; advance through the dialogue beats.
     const beatsBefore = await page.locator('.beat').count();
     await advanceBeats();
     const choicesVisible = await page.locator('.choice-btn').count();
@@ -230,6 +237,46 @@ async function main() {
       await page.keyboard.press('Escape');
       await page.waitForSelector('.archive-modal', { state: 'detached' });
     }
+    await page.locator(`[data-choice="${pick}"]`).click();
+    // Interlude "some days later" with the fictional aide, then the consequence.
+    await page.waitForSelector('.interlude-card');
+    if (photoName) {
+      await page.waitForTimeout(300);
+      await shot(photoName.replace(/^(\d+)-/, '$1a-interlude-'));
+    }
+    const days = await page.locator('.interlude-days').innerText();
+    await page.locator('[data-action="interlude-continue"]').click();
+    await page.waitForSelector('.outcome-panel');
+    if (photoName) {
+      await page.waitForTimeout(300);
+      await shot(photoName.replace(/^(\d+)-/, '$1b-'));
+    }
+    await page.locator('[data-action="continue"]').click();
+    sceneCount++;
+    log.push(`scene: ${title} (${beatsBefore}+ beats, ${days}) -> ${pick}`);
+  };
+  const resolveScene = async (photoName) => {
+    // Resolve any triggered alternative events queued before the expected regular scene.
+    for (let altGuard = 0; altGuard < 6; altGuard++) {
+      await page.waitForSelector('.scene-card');
+      await page.waitForTimeout(300);
+      const altTitle = await page.locator('.scene-title').innerText();
+      if (!altTitles.has(altTitle)) break;
+      altFired.push(altTitle);
+      const slug = altTitle
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      log.push(`alternative event fired: ${altTitle}`);
+      await finishCurrentScene(altTitle, altPicks[altTitle], `73-alt-${altFired.length}-${slug}`);
+      await page.waitForTimeout(300);
+    }
+    await page.waitForSelector('.scene-card');
+    await page.waitForTimeout(300);
+    const title = await page.locator('.scene-title').innerText();
+    if (altTitles.has(title)) throw new Error('alternative event loop stuck: ' + title);
     const titleToPick = {
       'O paquete desaparecido': picks.p_santa_maria,
       'A revolta da Baixa do Cassange': picks.t0_cassanje,
@@ -304,23 +351,7 @@ async function main() {
       'O 25 de Abril': picks.t29_abril,
     };
     const pick = titleToPick[title] ?? (await page.locator('.choice-btn').first().getAttribute('data-choice'));
-    await page.locator(`[data-choice="${pick}"]`).click();
-    // Interlude "some days later" with the fictional aide, then the consequence.
-    await page.waitForSelector('.interlude-card');
-    if (photoName) {
-      await page.waitForTimeout(300);
-      await shot(photoName.replace(/^(\d+)-/, '$1a-interlude-'));
-    }
-    const days = await page.locator('.interlude-days').innerText();
-    await page.locator('[data-action="interlude-continue"]').click();
-    await page.waitForSelector('.outcome-panel');
-    if (photoName) {
-      await page.waitForTimeout(300);
-      await shot(photoName.replace(/^(\d+)-/, '$1b-'));
-    }
-    await page.locator('[data-action="continue"]').click();
-    sceneCount++;
-    log.push(`scene: ${title} (${beatsBefore}+ beats, ${days}) -> ${pick}`);
+    await finishCurrentScene(title, pick, photoName);
     return title;
   };
 
@@ -352,6 +383,19 @@ async function main() {
   if ((await page.locator('.newspaper-lead').innerText()) !== leadPt) throw new Error('briefing did not return to Portuguese');
   log.push('EN narrative ok: turn-0 briefing lead/memo translated -> back to PT');
   log.push('briefing 1961-I ok');
+  // Historical sentiments card: six currents, including the monarchists, with bands.
+  const sentimentRows = await page.locator('[data-testid="sentiments-card"] .sentiment-row').count();
+  if (sentimentRows !== 6) throw new Error('expected 6 historical sentiments on the briefing, got ' + sentimentRows);
+  const sentimentText = await page.locator('[data-testid="sentiments-card"]').innerText();
+  if (!sentimentText.includes('Monárquicos e Causa do Rei')) throw new Error('monarchist sentiment missing from briefing: ' + sentimentText.slice(0, 120));
+  if (!sentimentText.includes('Sentimentos históricos')) throw new Error('sentiments card title missing');
+  const monarBand = await page.locator('[data-sentiment="monarquicos"] .sentiment-band').innerText();
+  if (!/latente/i.test(monarBand)) throw new Error('unexpected monarchist band at start: ' + monarBand);
+  await page.locator('[data-testid="sentiments-card"]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await shot('05c-briefing-sentiments');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  log.push('historical sentiments card ok: 6 currents (monarchists: ' + monarBand.replace(/\s+/g, ' ').trim() + ')');
 
   const requestPicks = {
     req_estrada: 'sim',
@@ -693,6 +737,32 @@ async function main() {
   const letters10 = await page.locator('.inbox-letter').count();
   if (letters10 < 2) throw new Error('expected delayed 1964 letters at turn 10, got ' + letters10);
   log.push(`inbox letters at turn 10: ${letters10}`);
+  // Alternative-event UI proof: start from a copy of this real turn-10 save, lift monarchist sentiment and weaken authority,
+  // reload, continue, open the council and confirm «A causa do Rei» is queued before the regular scenes; then restore the save.
+  const saveKey = 'guerra-colonial-save-v1';
+  const savedBeforeAlt = await page.evaluate((k) => localStorage.getItem(k), saveKey);
+  if (!savedBeforeAlt) throw new Error('no save found for alternative-event proof');
+  const mutated = JSON.parse(savedBeforeAlt);
+  mutated.sentiments.monarquicos = 70;
+  mutated.meters.autoridade = 35;
+  await page.evaluate(({ k, v }) => localStorage.setItem(k, v), { k: saveKey, v: JSON.stringify(mutated) });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('.start-screen');
+  await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+  await page.waitForSelector('.briefing-screen');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.waitForSelector('.scene-card');
+  await page.waitForTimeout(400);
+  const injectedAltTitle = await page.locator('.scene-title').innerText();
+  if (injectedAltTitle !== 'A causa do Rei') throw new Error('expected injected alternative event «A causa do Rei», got: ' + injectedAltTitle);
+  await shot('71-alt-injected-causa-do-rei');
+  log.push('alternative event UI ok: «A causa do Rei» queued before regular scenes on injected save');
+  await page.evaluate(({ k, v }) => localStorage.setItem(k, v), { k: saveKey, v: savedBeforeAlt });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('.start-screen');
+  await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(350);
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene();
   await resolveScene();
@@ -971,10 +1041,12 @@ async function main() {
   }
   writeFileSync(
     `${OUT}/summary.json`,
-    JSON.stringify({ shots: shots.length, scenes: sceneCount, log, consoleErrors, overflow }, null, 2),
+    JSON.stringify({ shots: shots.length, scenes: sceneCount, altEvents: altFired, log, consoleErrors, overflow }, null, 2),
   );
   console.log(log.join('\n'));
-  console.log(`shots: ${shots.length}; scenes: ${sceneCount}; console errors: ${consoleErrors.length}; overflow: ${overflow.length}`);
+  console.log(
+    `shots: ${shots.length}; scenes: ${sceneCount}; alt events: ${altFired.length}; console errors: ${consoleErrors.length}; overflow: ${overflow.length}`,
+  );
   if (overflow.length) console.log('OVERFLOW:', JSON.stringify(overflow));
   if (consoleErrors.length > 0) process.exitCode = 1;
 }

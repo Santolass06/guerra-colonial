@@ -1,10 +1,13 @@
 import { SCENES } from '../content/era1961/scenes';
+import { ALT_SCENES } from '../content/era1961/altEvents';
+import { ERA1961_SENTIMENTS, driftEra1961Sentiments } from '../content/era1961/sentiments';
 import { OPERATIONS, MAX_OPERATIONS, operationBlockedReason } from '../content/era1961/operations';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { REQUESTS, requestsForTurn } from '../content/era1961/requests';
 import { computeEndingId, computeSuccessor, coupRisk, interimOutcome, type EndingId } from '../content/era1961/endings';
 import { privateStats } from '../content/era1961/private';
 import { clamp, hashSeed, mulberry32 } from './rng';
+import { altScenesForTurn, clampSentiments, initialSentiments, sentimentMoves } from './sentiments';
 import {
   BRANCH_KEYS,
   DOCTRINE_AXES,
@@ -24,7 +27,7 @@ import {
   type TurnReport,
 } from './types';
 
-export const STATE_VERSION = 2;
+export const STATE_VERSION = 3;
 export const EXTRA_POOL = 800;
 export const CONTINGENTE_STEP = 5;
 export const CONTINGENTE_UNIT_COST = 25;
@@ -72,6 +75,7 @@ export function createInitialState(seed = 1961): GameState {
       mocambique: { id: 'mocambique', name: 'Moçambique', active: true, controlo: 88, guerrilha: 4, apoio: 58, tropas: 3, equipamento: 15, comando: 52 },
     },
     flags: {},
+    sentiments: initialSentiments(ERA1961_SENTIMENTS),
     casualties: { militares: 0, civis: 0, guerrilha: 0 },
     history: [],
     reports: [],
@@ -88,7 +92,8 @@ export function startPrologue(state: GameState): GameState {
 }
 
 export function scenesForTurn(state: GameState, turn: number): SceneDef[] {
-  return SCENES.filter((s) => s.turn === turn && !state.playedScenes.includes(s.id) && (!s.when || s.when(state)));
+  const fixed = SCENES.filter((s) => s.turn === turn && !state.playedScenes.includes(s.id) && (!s.when || s.when(state)));
+  return [...altScenesForTurn(ALT_SCENES, state, turn), ...fixed];
 }
 
 export function enterScenes(state: GameState, turn: number): GameState {
@@ -128,9 +133,13 @@ export function beginTurn(state: GameState, turn: number): GameState {
   return { ...s, phase: 'briefing', turn, sceneQueue: [], sceneIndex: 0, chosenChoiceId: null };
 }
 
+export function sceneById(id: string): SceneDef | undefined {
+  return SCENES.find((s) => s.id === id) ?? ALT_SCENES.find((s) => s.id === id);
+}
+
 export function currentScene(state: GameState): SceneDef | null {
   if (state.phase !== 'scene' || state.sceneIndex >= state.sceneQueue.length) return null;
-  return SCENES.find((s) => s.id === state.sceneQueue[state.sceneIndex]) ?? null;
+  return sceneById(state.sceneQueue[state.sceneIndex]) ?? null;
 }
 
 export function currentChoice(state: GameState): Choice | null {
@@ -156,6 +165,7 @@ export function applyEffect(state: GameState, effect?: Effect): GameState {
       flags[k] = cur + v;
     }
   }
+  const sentiments = effect.sentiments ? clampSentiments(state.sentiments, effect.sentiments) : state.sentiments;
   const theatres = { ...state.theatres };
   const applyTheatre = (id: 'angola' | 'guine' | 'mocambique', d: Partial<Pick<typeof theatres.angola, 'controlo' | 'guerrilha' | 'apoio' | 'tropas' | 'equipamento' | 'comando'>>) => {
     const cur = theatres[id];
@@ -172,7 +182,7 @@ export function applyEffect(state: GameState, effect?: Effect): GameState {
   if (effect.angola) applyTheatre('angola', effect.angola);
   if (effect.guine) applyTheatre('guine', effect.guine);
   if (effect.mocambique) applyTheatre('mocambique', effect.mocambique);
-  return { ...state, meters, flags, theatres, reservas: state.reservas + (effect.reservas ?? 0) };
+  return { ...state, meters, flags, sentiments, theatres, reservas: state.reservas + (effect.reservas ?? 0) };
 }
 
 export function chooseOption(state: GameState, choiceId: string): GameState {
@@ -504,6 +514,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     civis: working.casualties.civis + war.civisMortos,
     guerrilha: working.casualties.guerrilha + war.guerrilhaMortos,
   };
+  const sentiments = clampSentiments(working.sentiments, driftEra1961Sentiments({ ...working, meters, flags }));
 
   const nextState: GameState = {
     ...working,
@@ -512,12 +523,18 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     reservas: reservasAfter,
     theatres: { ...working.theatres, angola: ang, guine: gu, mocambique: mo },
     flags,
+    sentiments,
     casualties,
     lastOrders: orders,
     requests: { ...working.requests, ...orders.answers },
   };
 
   const report = buildReport(nextState, before, orders, ops, war, warnings, committedItems, committed);
+  const moves = sentimentMoves(ERA1961_SENTIMENTS, state.sentiments, sentiments, 0.5);
+  if (moves.length > 0) {
+    const summary = moves.slice(0, 3).map((m) => `${m.name} ${fmtSigned(m.delta, 1)}`).join(' · ');
+    report.narrative.push(`Sentimentos históricos: ${summary}.`);
+  }
   return { state: { ...nextState, reports: [...state.reports, report] }, report };
 }
 

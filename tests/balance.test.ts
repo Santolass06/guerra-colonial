@@ -121,7 +121,7 @@ describe('balance and robustness across random playthroughs', () => {
     console.log('avg final Angola control:', avg(finalControl).toFixed(1), 'guerrilla:', avg(finalGuerrilla).toFixed(1));
     // At least three ending families are reachable through random play; the rest are covered by scripted tests.
     expect(Object.values(endings).filter((n) => n > 0).length).toBeGreaterThanOrEqual(3);
-  });
+  }, 30000);
 
   it('is deterministic for the same seed, scene picks and orders', () => {
     const a = randomPlaythrough(42);

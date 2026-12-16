@@ -1,12 +1,16 @@
 {
-  "shots": 197,
-  "scenes": 71,
+  "shots": 202,
+  "scenes": 72,
+  "altEvents": [
+    "Os colonos levantados"
+  ],
   "log": [
     "language switch ok: EN start/settings/prologue/scene, html lang=en -> back to PT",
     "prologue intro ok",
     "scene: O paquete desaparecido (1+ beats, Duas semanas depois) -> silencio",
     "EN narrative ok: turn-0 briefing lead/memo translated -> back to PT",
     "briefing 1961-I ok",
+    "historical sentiments card ok: 6 currents (monarchists: LATENTE · 26)",
     "term link ok: \"Cotonang\" -> archive entry \"Cotonang\"",
     "scene: A revolta da Baixa do Cassange (1+ beats, Alguns dias depois) -> inspeccao",
     "scene: O Norte de Angola (1+ beats, Três dias depois) -> forca",
@@ -63,6 +67,7 @@
     "scene: Os setenta e cinco anos (1+ beats, Na manhã seguinte) -> jantar",
     "turn 9 resolved (requests answered: 2)",
     "inbox letters at turn 10: 2",
+    "alternative event UI ok: «A causa do Rei» queued before regular scenes on injected save",
     "scene: Comando unido em Bissau (1+ beats, Semanas depois) -> quadricula",
     "scene: A semana sem D. Emília (1+ beats, Na manhã seguinte) -> visitar",
     "turn 10 resolved (requests answered: 2)",
@@ -119,6 +124,8 @@
     "turn 26 resolved (requests answered: 2)",
     "scene: O Plano de Senghor (1+ beats, Meses depois) -> negociar",
     "turn 27 resolved (requests answered: 2)",
+    "alternative event fired: Os colonos levantados",
+    "scene: Os colonos levantados (1+ beats, Dias depois) -> negociar",
     "scene: O Cerco (1+ beats, Meses depois) -> reformar_carreira",
     "turn 28 resolved (requests answered: 2)",
     "scene: O 25 de Abril (1+ beats, Depois de Abril) -> acordo",

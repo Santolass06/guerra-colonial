@@ -1,6 +1,8 @@
 import { BRANCH_KEYS, DOCTRINE_AXES, METER_KEYS, type GameState, type MeterKey, type Orders, type Phase } from './types';
-import { STATE_VERSION, LAST_TURN, currentScene } from './engine';
+import { STATE_VERSION, LAST_TURN, currentScene, sceneById } from './engine';
 import { SCENES } from '../content/era1961/scenes';
+import { ALT_SCENES } from '../content/era1961/altEvents';
+import { ERA1961_SENTIMENTS } from '../content/era1961/sentiments';
 
 const PHASES: Phase[] = ['start', 'prologue', 'scene', 'briefing', 'warroom', 'report', 'epilogue'];
 const ENDINGS = ['abril', 'acordo', 'democracia', 'punho', 'junta', 'golpe', 'abertura', 'guerra'];
@@ -81,6 +83,14 @@ export function isValidGameState(v: unknown): v is GameState {
     }
     if (typeof t.active !== 'boolean') return false;
   }
+  if (!isRecord(v.sentiments)) return false;
+  for (const def of ERA1961_SENTIMENTS.sentiments) {
+    const sv = (v.sentiments as Record<string, unknown>)[def.id];
+    if (!isFiniteNumber(sv) || sv < 0 || sv > 100) return false;
+  }
+  for (const sv of Object.values(v.sentiments)) {
+    if (!isFiniteNumber(sv) || sv < 0 || sv > 100) return false;
+  }
   if (!isRecord(v.flags)) return false;
   for (const fv of Object.values(v.flags)) {
     if (!['number', 'string', 'boolean'].includes(typeof fv)) return false;
@@ -108,12 +118,12 @@ export function isValidGameState(v: unknown): v is GameState {
 
   // Referential integrity for the interactive phases.
   if (v.phase === 'scene') {
-    const knownIds = new Set(SCENES.map((s) => s.id));
+    const knownIds = new Set([...SCENES.map((s) => s.id), ...ALT_SCENES.map((s) => s.id)]);
     if ((v.sceneQueue as string[]).length === 0) return false;
     if ((v.sceneIndex as number) >= (v.sceneQueue as string[]).length) return false;
     if (!(v.sceneQueue as string[]).every((id) => knownIds.has(id))) return false;
     const nextId = (v.sceneQueue as string[])[v.sceneIndex as number];
-    const scene = SCENES.find((s) => s.id === nextId);
+    const scene = sceneById(nextId);
     if (!scene) return false;
     if (v.chosenChoiceId !== null && !scene.choices.some((c) => c.id === v.chosenChoiceId)) return false;
     void currentScene;

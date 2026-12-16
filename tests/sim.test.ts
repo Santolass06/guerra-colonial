@@ -122,13 +122,14 @@ describe('simulation core', () => {
     expect(s.theatres.mocambique).toBeDefined();
   });
 
-  it('runs a full historical-like playthrough with 30 turns and 70 scenes after the prologue', () => {
+  it('runs a full historical-like playthrough with 30 turns and 70 scripted scenes after the prologue, plus any triggered alternative events', () => {
     const { state, scenesSeen } = playFull({}, historicalOrders);
     expect(state.phase).toBe('epilogue');
     expect(state.turn).toBe(LAST_TURN);
     expect(state.reports).toHaveLength(30);
     expect(state.endingId).toBeTruthy();
-    expect(scenesSeen).toHaveLength(70);
+    expect(scenesSeen.filter((id) => !id.startsWith('alt_'))).toHaveLength(70);
+    expect(scenesSeen.length).toBeGreaterThanOrEqual(70);
     expect(state.casualties.militares).toBeGreaterThan(200);
     expect(state.casualties.civis).toBeGreaterThan(2000);
     expect(state.history).toHaveLength(1 + scenesSeen.length);

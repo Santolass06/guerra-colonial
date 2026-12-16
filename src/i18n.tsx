@@ -113,6 +113,8 @@ const STRINGS: Record<string, Entry> = {
   'br.saude': { pt: 'Saúde', en: 'Health' },
   'br.casaStat': { pt: 'Casa', en: 'Home' },
   'br.relacoes': { pt: 'Relações', en: 'Relationships' },
+  'br.sentiments': { pt: 'Sentimentos históricos', en: 'Historical sentiments' },
+  'br.sentimentsNote': { pt: 'Correntes do País que crescem ou recuam com as suas decisões — e que podem abrir acontecimentos alternativos.', en: 'Currents across the country that rise or fall with your decisions — and can open alternative events.' },
   'br.inboxEyebrow': { pt: 'Chegou ao gabinete · resposta aos pedidos do trimestre anterior', en: 'Arrived at the office · answers to last quarter’s requests' },
   'br.inbox': { pt: 'Cartas que chegaram', en: 'Letters received' },
   'br.open': { pt: 'Abrir o Conselho de Ministros →', en: 'Open the Council of Ministers →' },

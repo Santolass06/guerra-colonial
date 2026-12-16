@@ -105,6 +105,8 @@ export interface Effect {
   >;
   flags?: Record<string, number | string | boolean>;
   flagAdd?: Record<string, number>;
+  /** Shifts in the era's historical sentiments (id → delta, clamped 0–100). */
+  sentiments?: Record<string, number>;
 }
 
 export interface Choice {
@@ -234,6 +236,8 @@ export interface GameState {
   reservas: number;
   theatres: Record<TheatreId, TheatreState>;
   flags: Record<string, number | string | boolean>;
+  /** Historical currents of the era (id → 0–100); drift each turn and open alternative events. */
+  sentiments: Record<string, number>;
   casualties: CasualtyDelta;
   history: HistoryEntry[];
   reports: TurnReport[];

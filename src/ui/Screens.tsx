@@ -3,6 +3,8 @@ import { getBriefing, TURN_INFO } from '../content/era1961/briefings';
 import { computeSuccessor, getEnding, coupRisk, SUCCESSORS, type EndingId, type SuccessorId } from '../content/era1961/endings';
 import { privateEpilogue, privateStats } from '../content/era1961/private';
 import { bondStats } from '../content/era1961/relations';
+import { ERA1961_SENTIMENTS } from '../content/era1961/sentiments';
+import { SENTIMENT_BANDS, sentimentBand } from '../sim/sentiments';
 import { briefingInLang, endingInLang, inboxInLang, successorInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
@@ -121,6 +123,18 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const letters = state.inbox.filter((i) => i.turn === state.turn).map((raw) => ({ raw, ...inboxInLang(raw, state.requests[raw.requestId], lang) }));
   const priv = privateStats(state);
   const bonds = bondStats(state);
+  const sentimentRows = ERA1961_SENTIMENTS.sentiments.map((def) => {
+    const value = Math.round(state.sentiments[def.id] ?? def.start);
+    const band = sentimentBand(value);
+    return {
+      id: def.id,
+      name: lang === 'en' ? def.nameEn : def.name,
+      blurb: lang === 'en' ? def.blurbEn : def.blurb,
+      value,
+      band,
+      bandLabel: lang === 'en' ? SENTIMENT_BANDS[band].en : SENTIMENT_BANDS[band].pt,
+    };
+  });
   const succFlag = state.flags.sucessor1968;
   const headName = typeof succFlag === 'string' && succFlag in SUCCESSORS ? SUCCESSORS[succFlag as SuccessorId].name : null;
   const climate =
@@ -250,6 +264,26 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               </p>
             </section>
           )}
+
+          <section className="panel sentiments-card" aria-label={t('br.sentiments')} data-testid="sentiments-card">
+            <h3 className="panel-title">{t('br.sentiments')}</h3>
+            <p className="situation-caption">{t('br.sentimentsNote')}</p>
+            <ul className="sentiment-list">
+              {sentimentRows.map((r) => (
+                <li key={r.id} className="sentiment-row" data-sentiment={r.id} data-band={r.band} title={r.blurb}>
+                  <div className="sentiment-head">
+                    <span className="sentiment-name">{r.name}</span>
+                    <span className="sentiment-band">
+                      {r.bandLabel} · {r.value}
+                    </span>
+                  </div>
+                  <div className="sentiment-bar" aria-hidden="true">
+                    <span style={{ width: `${r.value}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <section className="panel private-card" aria-label="Vida privada: a casa de São Bento" data-testid="private-card">
             <div className="private-head">

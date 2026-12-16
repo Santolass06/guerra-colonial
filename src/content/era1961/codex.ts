@@ -737,6 +737,61 @@ export const CODEX: CodexEntry[] = [
     ],
   },
   {
+    id: 'monarquia',
+    category: 'Instituições e termos',
+    name: 'Monárquicos e a Causa do Rei',
+    kicker: 'Restauracionismo · 1910–1974',
+    paragraphs: [
+      'A monarquia portuguesa foi derrubada pela revolução republicana de 5 de Outubro de 1910. Nos decénios seguintes, os monárquicos dividiram-se entre integralistas, que sonhavam com um Estado corporativo e católico, e monárquicos liberais, próximos da oposição democrática. O Estado Novo, sendo uma república, tolerou círculos monárquicos e usou parte do seu imaginário.',
+      'Nos anos sessenta, a Causa do Rei continuava minoritária, mas tinha dinheiro, imprensa própria e amigos em alguns quartéis. Quando a autoridade do regime vacilava ou a sucessão de Salazar se abria, voltava a circular a ideia de uma restauração «por cima» dos partidos, como saída para o impasse. No jogo, a corrente dos monárquicos pode abrir um acontecimento alternativo: a Causa do Rei como árbitro da crise.',
+    ],
+    aliases: ['Causa do Rei', 'restauracionistas'],
+  },
+  {
+    id: 'nacionalistas',
+    category: 'Instituições e termos',
+    name: 'Nacionalistas e integralismo',
+    kicker: 'A direita radical · do Integralismo Lusitano à Liga da Nação',
+    paragraphs: [
+      'O Integralismo Lusitano, fundado em 1914, foi o principal movimento monárquico-corporativo português e influenciou sectores do Estado Novo, sobretudo na juventude e na concepção do Ultramar. Depois de 1934, os integralistas dividiram-se entre os que se acomodaram ao regime e os que continuaram a sonhar com uma direita revolucionária.',
+      'Nos anos sessenta e setenta, franjas nacionalistas radicais — oficiais descontentes, antigos integralistas e jovens da União Nacional — reagiram a qualquer abertura política ou negociação no Ultramar com a linguagem da «entrega» e da «traição». Quando o regime parecia ceder, podiam organizar-se em ligas de rua e pressionar o Governo pela direita.',
+    ],
+    aliases: ['integralismo', 'Liga da Nação'],
+  },
+  {
+    id: 'catolicos',
+    category: 'Instituições e termos',
+    name: 'Católicos: hierarquia e consciência',
+    kicker: 'Igreja, missões e a guerra colonial',
+    paragraphs: [
+      'A Igreja Católica foi um dos pilares do Estado Novo: a Concordata de 1940, o ensino religioso e as missões no Ultramar ligaram hierarquia e regime. Mas a guerra colonial dividiu os católicos. Bispos e missionários denunciaram massacres e abusos; católicos progressistas, estudantes e operários exigiram liberdade e paz; parte do clero do Norte manteve-se ao lado do Governo.',
+      'Quando a repressão atingia estudantes, padres ou jornais católicos, crescia uma corrente católica autónoma que já não se deixava ler apenas pela hierarquia. Procissões, abaixo-assinados e homilias podiam tornar-se a voz pública de quem pedia o fim da guerra — e obrigar o Governo a escolher entre dialogar ou proibir.',
+    ],
+    aliases: ['católicos progressistas'],
+  },
+  {
+    id: 'africanistas',
+    category: 'Instituições e termos',
+    name: 'Colonos e africanistas',
+    kicker: 'Os portugueses do Ultramar · interesses e medos',
+    paragraphs: [
+      'Chamava-se africanistas aos colonos brancos de Angola e Moçambique, aos comerciantes e industriais ligados ao Ultramar e aos funcionários que faziam carreira nas províncias. Para muitos, o Ultramar não era uma questão de doutrina: era a terra onde tinham nascido os filhos, onde tinham casas, fazendas e negócios.',
+      'A partir dos anos sessenta, as associações de colonos e a imprensa provincial reagiram com desconfiança a reformas, autonomia e negociações. Quando Lisboa parecia disposta a ceder, os colonos falavam de traição e prometiam resistir; quando o Governo cedia à pressão, a sua autoridade e a palavra dada ficavam em causa.',
+    ],
+    aliases: ['africanistas'],
+  },
+  {
+    id: 'oposicao-democratica',
+    category: 'Instituições e termos',
+    name: 'Republicanos, democratas e socialistas',
+    kicker: 'A oposição ao Estado Novo · 1961–1974',
+    paragraphs: [
+      'A oposição ao Estado Novo era um mosaico: republicanos liberais e monárquicos democratas, católicos progressistas, estudantes, socialistas e o PCP clandestino, além dos movimentos de libertação nas províncias. A censura, a PIDE e as eleições sem liberdade mantinham-nos divididos, mas a guerra, a emigração e o cansaço aproximavam-nos.',
+      'Em momentos de crise, a oposição tentava falar com uma só voz — programas comuns, frentes democráticas, listas únicas — e era então que o Governo tinha de escolher entre tolerar, dialogar ou reprimir. Cada uma dessas escolhas mudava o equilíbrio entre reforma e revolução.',
+    ],
+    aliases: ['Frente Democrática'],
+  },
+  {
     id: 'nota',
     category: 'Instituições e termos',
     name: 'Nota sobre fontes e ficção',
