@@ -107,6 +107,36 @@ export const INTERLUDES: Record<string, InterludeDef> = {
     days: 'Na manhã de Natal',
     line: 'Senhor Presidente, é dia de Natal. Há gente à porta do gabinete que veio de longe para o ver — e o País está a olhar.',
   },
+  priv_t0: {
+    who: 'secretary',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, a residência ficou em silêncio às tantas. O Dr. Vasconcelos pergunta se pode entrar às nove com o primeiro maço.',
+  },
+  priv_t1: {
+    who: 'aide',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, o Dr. Antero deixou escrito que a tensão está cinquenta por cento acima do que devia. Diz que não é uma opinião médica: é uma ameaça.',
+  },
+  priv_t2: {
+    who: 'secretary',
+    days: 'Dias depois',
+    line: 'Senhor Presidente, o discurso de Goa ficou em cima da mesa. D. Emília mandou dizer que a flor da jarra foi trocada.',
+  },
+  priv_t3: {
+    who: 'aide',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, o arquivo está em ordem, com D. Helena ou sem ela. O Dr. Antero ligou a perguntar se Vossa Excelência tem dormido.',
+  },
+  priv_t4: {
+    who: 'secretary',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, o carro está lavado e à porta. O Sr. Rebola pergunta se o mapa ainda está na gaveta.',
+  },
+  priv_t5: {
+    who: 'secretary',
+    days: 'Na manhã de Ano Novo',
+    line: 'Senhor Presidente, o primeiro dia do ano está em paz. Em São Bento há uma travessa de arroz doce na mesa e o Dr. Antero pergunta se Vossa Excelência quer jogar às cartas.',
+  },
   t5_moreira: {
     who: 'secretary',
     days: 'Alguns dias depois',

@@ -95,6 +95,9 @@ export const PORTRAITS: Record<string, PortraitDef> = {
   anacleto: { id: 'anacleto', name: 'Anacleto Bento', initials: 'AB', tone: '#4a3b2c', fictional: true },
   aida: { id: 'aida', name: 'D. Aida Ramalho', initials: 'AR', tone: '#4d3340', fictional: true },
   lobo: { id: 'lobo', name: 'Dr. Armando Lobo', initials: 'AL', tone: '#2f3742', fictional: true },
+  emilia: { id: 'emilia', name: 'D. Emília Pais', initials: 'EP', tone: '#4a3a34', fictional: true },
+  guedes: { id: 'guedes', name: 'Dr. Antero Guedes', initials: 'AG', tone: '#37404a', fictional: true },
+  rebola: { id: 'rebola', name: 'Sr. Joaquim Rebola', initials: 'JR', tone: '#3c3c33', fictional: true },
   aide: {
     id: 'aide',
     name: 'Dr. Nuno de Vasconcelos',
@@ -130,6 +133,9 @@ export const SPEAKER_PORTRAITS: Record<string, string> = {
   'Capitão Álvaro Mendes': 'mendes',
   'D. Aida Ramalho': 'aida',
   'Dr. Armando Lobo': 'lobo',
+  'D. Emília Pais': 'emilia',
+  'Dr. Antero Guedes': 'guedes',
+  'Sr. Joaquim Rebola': 'rebola',
 };
 
 /** Codex entry id → portrait id (for the Archive). */
@@ -156,4 +162,7 @@ export const CODEX_PORTRAITS: Record<string, string> = {
   anacleto: 'anacleto',
   aida: 'aida',
   lobo: 'lobo',
+  emilia: 'emilia',
+  guedes: 'guedes',
+  rebola: 'rebola',
 };

@@ -1,0 +1,444 @@
+import type { GameState, SceneDef } from '../../sim/types';
+
+/**
+ * Private-life layer: the house of São Bento, the small household and old friendships.
+ * All private-life characters are fictional; Salazar's documented austerity is the foundation,
+ * and any intimacy beyond friendship is counterfactual fiction (codex flags).
+ */
+
+interface PrivateDelta {
+  saude: number;
+  casa: number;
+}
+
+export const PRIVATE_BASE = { saude: 58, casa: 42 };
+
+/** Deltas keyed by `${sceneId}:${choiceId}`; stats are derived from the stored choice flags. */
+export const PRIVATE_DELTAS: Record<string, PrivateDelta> = {
+  'priv_t0:cozinha': { saude: 5, casa: 8 },
+  'priv_t0:gabinete': { saude: -7, casa: -3 },
+  'priv_t0:convidar': { saude: 3, casa: 3 },
+  'priv_t1:caminhada': { saude: 8, casa: 3 },
+  'priv_t1:trabalho': { saude: -6, casa: -2 },
+  'priv_t1:volta_carro': { saude: 4, casa: 2 },
+  'priv_t2:falar_goa': { saude: 4, casa: 7 },
+  'priv_t2:escrever': { saude: -7, casa: -2 },
+  'priv_t2:passeio_noite': { saude: 5, casa: 1 },
+  'priv_t3:semana': { saude: 2, casa: 7 },
+  'priv_t3:dias': { saude: 1, casa: 3 },
+  'priv_t3:recusar': { saude: -2, casa: -6 },
+  'priv_t4:despedida': { saude: 3, casa: 8 },
+  'priv_t4:substituir': { saude: 0, casa: -4 },
+  'priv_t4:poucos_anos': { saude: -1, casa: 3 },
+  'priv_t5:ceia': { saude: 5, casa: 8 },
+  'priv_t5:trabalhar': { saude: -6, casa: -4 },
+  'priv_t5:brinde': { saude: 2, casa: 5 },
+};
+
+export interface PrivateStats {
+  saude: number;
+  casa: number;
+  saudeLabel: string;
+  casaLabel: string;
+  saudeNote: string;
+  casaNote: string;
+}
+
+function clampPct(n: number): number {
+  return Math.max(0, Math.min(100, n));
+}
+
+export function privateStats(state: GameState): PrivateStats {
+  let saude = PRIVATE_BASE.saude;
+  let casa = PRIVATE_BASE.casa;
+  for (let t = 0; t <= 5; t++) {
+    const choice = state.flags[`priv_t${t}`];
+    if (typeof choice !== 'string') continue;
+    const d = PRIVATE_DELTAS[`priv_t${t}:${choice}`];
+    if (d) {
+      saude += d.saude;
+      casa += d.casa;
+    }
+  }
+  saude = clampPct(saude);
+  casa = clampPct(casa);
+  const saudeLabel = saude >= 70 ? 'Com vigor' : saude >= 50 ? 'Cansado' : saude >= 35 ? 'Debilitado' : 'Esgotado';
+  const saudeNote =
+    saude >= 70
+      ? 'Dorme cinco horas e acorda inteiro. D. Emília diz que há anos não o via assim.'
+      : saude >= 50
+        ? 'O passo é o de sempre; o cansaço aparece nas mãos, ao fim da tarde.'
+        : saude >= 35
+          ? 'O Dr. Antero insiste em consultas semanais. Salazar ouve-o e não promete nada.'
+          : 'O esgotamento já se nota nos despachos e na paciência. A casa inteira fala baixo.';
+  const casaLabel = casa >= 68 ? 'Povoada' : casa >= 48 ? 'Aquecida' : casa >= 30 ? 'Silenciosa' : 'Vazia';
+  const casaNote =
+    casa >= 68
+      ? 'Há vozes à mesa da cozinha e uma flor na jarra. A casa de São Bento parece menos um posto de trabalho e mais uma casa.'
+      : casa >= 48
+        ? 'D. Emília põe a mesa para mais do que um prato, por precaução. Às vezes acerta.'
+        : casa >= 30
+          ? 'D. Emília serve o jantar e retira-se sem ruído. A casa tem o tamanho exacto de um homem só.'
+          : 'A casa está vazia mesmo quando há alguém. Só a luz do gabinete fica acesa até tarde.';
+  return { saude, casa, saudeLabel, casaLabel, saudeNote, casaNote };
+}
+
+export function privateEpilogue(state: GameState): string {
+  const p = privateStats(state);
+  const parts: string[] = [];
+  if (p.casa >= 68) {
+    parts.push('Em São Bento, a casa aprendeu a ser povoada: D. Emília põe a mesa para mais do que um lugar e o Dr. Antero já não precisa de se anunciar.');
+  } else if (p.casa >= 48) {
+    parts.push('Em São Bento, a casa é aquecida sem ser ruidosa: há sopa à mesa, uma flor na jarra e alguém que pergunta como correu o dia.');
+  } else if (p.casa >= 30) {
+    parts.push('Em São Bento, a casa é silenciosa: D. Emília serve, arruma e sai; o Dr. Antero telefona, e Salazar agradece e não marca encontro.');
+  } else {
+    parts.push('Em São Bento, a casa é vazia: a luz do gabinete fica acesa até de madrugada e o jantar esfria na mesa da cozinha.');
+  }
+  if (p.saude >= 70) {
+    parts.push('Salazar chega ao fim do ano com uma resistência que surpreende quem o julgava acabado.');
+  } else if (p.saude >= 50) {
+    parts.push('Chega ao fim do ano cansado, mas de pé.');
+  } else if (p.saude >= 35) {
+    parts.push('O cansaço pesa-lhe nos ombros e nos despachos; o Dr. Antero já não finge que é apenas a idade.');
+  } else {
+    parts.push('O esgotamento é visível: os despachos atrasam-se, as audiências encurtam-se e há dias em que o Presidente do Conselho fica em casa.');
+  }
+  if (state.flags.priv_t3 === 'semana') {
+    parts.push('D. Helena voltou de Coimbra com a mãe salva e uma lealdade que não se aprende em regulamentos.');
+  } else if (state.flags.priv_t3 === 'recusar') {
+    parts.push('D. Helena continua a escrever-lhe as cartas impecavelmente — e sem uma palavra a mais.');
+  }
+  if (state.flags.priv_t4 === 'despedida') {
+    parts.push('Na gaveta de cima guarda-se um mapa das ruas de Lisboa, dobrado em quatro, que o Sr. Rebola deixou na noite da despedida.');
+  } else if (state.flags.priv_t4 === 'substituir') {
+    parts.push('O novo motorista é pontual e não fala; o lugar do Sr. Rebola à mesa da cozinha continua vazio.');
+  }
+  if (state.flags.priv_t5 === 'ceia') {
+    parts.push('A última noite do ano foi passada à mesa da cozinha, com bacalhau, arroz doce e os sinos da cidade ao longe.');
+  } else if (state.flags.priv_t5 === 'brinde') {
+    parts.push('Na última noite do ano, D. Helena e o Dr. Vasconcelos brindaram em São Bento como se fossem gente da casa — e, por uma hora, foram.');
+  } else if (state.flags.priv_t5 === 'trabalhar') {
+    parts.push('Na última noite do ano, Salazar ficou no gabinete; uma fatia de arroz doce esfriou em cima dos papéis.');
+  }
+  return parts.join(' ');
+}
+
+export const PRIVATE_SCENES: SceneDef[] = [
+  {
+    id: 'priv_t0',
+    turn: 0,
+    eyebrow: 'Residência de São Bento · Depois da meia-noite',
+    dateLabel: 'Abril de 1961',
+    title: 'A casa de São Bento',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Abril de 1961. Passa da meia-noite quando o Presidente do Conselho recolhe à residência de São Bento. A casa é pequena para o cargo: poucas luzes acesas, o cheiro a cera e a sopa que ficou à espera.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Emília Pais',
+        role: 'Governanta da residência de São Bento',
+        portrait: 'emilia',
+        text: 'Vossa Excelência não jantou. Guardei a sopa no fogareiro e pus a toalha na mesa da cozinha, que é mais quente do que a sala. Se quiser, chamo o Dr. Antero — ele ligou duas vezes esta noite.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Sobre a mesa do escritório esperam três maços de despachos. Ao lado, uma cadeira vazia e o retrato da mãe, que ele nunca mandou tirar da parede.',
+      },
+    ],
+    daysLater: 'Na manhã seguinte',
+    choices: [
+      {
+        id: 'cozinha',
+        label: 'Jantar a sopa na cozinha, ouvindo D. Emília contar as novidades da rua.',
+        effects: { flags: { priv_t0: 'cozinha' } },
+        outcome:
+          'D. Emília senta-se à frente, de mãos no colo, e fala das vizinhas, do padeiro, do neto que foi chamado para a tropa. Salazar ouve-a até ao fim sem interromper. Quando se levanta, leva consigo uma coisa rara: uma hora em que ninguém lhe pediu nada.',
+      },
+      {
+        id: 'gabinete',
+        label: 'Recolher-se ao gabinete e despachar os três maços até de madrugada.',
+        effects: { flags: { priv_t0: 'gabinete' }, meters: { autoridade: 0.4 } },
+        outcome:
+          'A luz do gabinete fica acesa até às três da manhã. Os despachos saem assinados e sem uma dobra; às sete, o Presidente do Conselho já está de pé. D. Emília encontra a tigela da sopa intacta e não diz nada.',
+      },
+      {
+        id: 'convidar',
+        label: 'Mandar D. Emília chamar o Dr. Antero e jantar os dois à mesa da sala.',
+        effects: { flags: { priv_t0: 'convidar' } },
+        outcome:
+          'O Dr. Antero chega de gabardina, com o estojo dos instrumentos que não usa desde os tempos de Coimbra. Comem sopa e queijo, falam de professores mortos e de alunos que enriqueceram. Durante uma hora ninguém menciona Angola.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t1',
+    turn: 1,
+    eyebrow: 'Residência de São Bento · Visita do médico',
+    dateLabel: 'Maio de 1961',
+    title: 'O café do Dr. Antero',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Maio de 1961. O Dr. Antero Guedes, médico e antigo companheiro de Coimbra, aparece a São Bento sem ser chamado, com o estojo de couro debaixo do braço. D. Emília deixa-o entrar antes de pedir licença.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Antero Guedes',
+        role: 'Médico e amigo de Coimbra',
+        portrait: 'guedes',
+        text: 'Vossa Excelência pode mandar-me embora, mas primeiro deixe-me ouvir esse coração. Tem sessenta e dois anos, não tem trinta. E não me venha dizer que a Pátria não pode esperar dez minutos.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t0 === 'cozinha',
+        text: 'A mesa da cozinha tem agora duas xícaras, não uma. D. Emília guardou o hábito de pôr a toalha de linho às quintas-feiras.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t0 === 'gabinete',
+        text: 'D. Emília conta ao médico, em voz baixa, que a luz do gabinete esteve acesa até às três. O Dr. Antero não faz comentários; abre o estojo.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t0 === 'convidar',
+        text: 'O Dr. Antero repara que a cadeira da sala ficou desviada desde o jantar da semana anterior. Não comenta; pousa o chapéu em cima dela.',
+      },
+    ],
+    daysLater: 'Na manhã seguinte',
+    choices: [
+      {
+        id: 'caminhada',
+        label: 'Aceitar o conselho: dar um passeio a pé com ele, ao amanhecer, pela Baixa.',
+        effects: { flags: { priv_t1: 'caminhada' } },
+        outcome:
+          'Saem os dois às seis da manhã, de chapéu e casaco, como dois professores reformados. O Dr. Antero fala do mercado, das obras da igreja, do preço das laranjas. Salazar respira fundo ao chegar ao Terreiro do Paço. Um guarda reconhece-o e faz continência; ele devolve o cumprimento como se fosse a coisa mais natural do mundo.',
+      },
+      {
+        id: 'trabalho',
+        label: 'Voltar ao gabinete depois da consulta: há um despacho à espera.',
+        effects: { flags: { priv_t1: 'trabalho' }, meters: { autoridade: 0.4 } },
+        outcome:
+          'A consulta dura seis minutos. O Dr. Antero guarda o estetoscópio devagar, como quem guarda uma objecção. À porta, diz a D. Emília: «Faça-lhe sopa, que é o único remédio que ele aceita.»',
+      },
+      {
+        id: 'volta_carro',
+        label: 'Pedir ao Sr. Rebola que o leve, ao domingo, a uma volta até à periferia de Lisboa.',
+        effects: { flags: { priv_t1: 'volta_carro' } },
+        outcome:
+          'No domingo seguinte, o automóvel sai de São Bento sem escolta. Nas hortas da periferia, homens e mulheres param o trabalho para ver passar o Presidente do Conselho. Salazar manda parar duas vezes: pergunta o preço dos couves e o nome de um rapaz que vai a Angola no próximo contingente.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t2',
+    turn: 2,
+    eyebrow: 'Residência de São Bento · O silêncio depois de Goa',
+    dateLabel: 'Dezembro de 1961',
+    title: 'A cadeira à mesa',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Dezembro de 1961. Depois de Goa, o Presidente do Conselho recolhe a casa mais cedo do que é seu costume. À mesa da sala há três pratos, mas D. Emília sabe que só um vai ser usado.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t1 === 'caminhada',
+        text: 'Desde o passeio ao amanhecer, D. Emília passou a pôr uma jarra com uma flor do mercado na mesa. Ninguém o mandou; ninguém o proibiu.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Emília Pais',
+        role: 'Governanta da residência de São Bento',
+        portrait: 'emilia',
+        text: 'Vossa Excelência não tem de dizer nada esta noite. O Dr. Antero está na cozinha a beber o café dele; se quiser, entra. Se não quiser, eu digo-lhe que o senhor já dorme.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Goa perdeu-se em trinta e seis horas. Em Lisboa fala-se de traição, de vergonha, de um Governo velho. Em São Bento, a casa tem o tamanho exacto do silêncio de um homem.',
+      },
+    ],
+    daysLater: 'Dias depois',
+    choices: [
+      {
+        id: 'falar_goa',
+        label: 'Mandar entrar o Dr. Antero e dizer, em voz alta, o que pensa da queda de Goa.',
+        effects: { flags: { priv_t2: 'falar_goa' } },
+        outcome:
+          'O Dr. Antero ouve durante vinte minutos sem interromper. Quando Salazar se cala, diz apenas: «Ditadura nenhuma dura para sempre, António, mas esta noite a sua dor é verdadeira.» É a primeira vez em anos que alguém o trata pelo nome.',
+      },
+      {
+        id: 'escrever',
+        label: 'Ficar sozinho e escrever, até de manhã, o discurso em que explica Goa ao País.',
+        effects: { flags: { priv_t2: 'escrever' }, meters: { autoridade: 0.5 } },
+        outcome:
+          'Enche quatro páginas de letra miúda e recta. Às cinco da manhã, D. Emília encontra-o com a pena na mão e os olhos vermelhos; leva-lhe uma malga de café quente e não faz perguntas.',
+      },
+      {
+        id: 'passeio_noite',
+        label: 'Chamar o Sr. Rebola e pedir-lhe que conduza sem destino, pela cidade adormecida.',
+        effects: { flags: { priv_t2: 'passeio_noite' } },
+        outcome:
+          'O automóvel sobe o Areeiro, contorna a Rotunda, desce até ao rio. Lisboa está escura e molhada. O Sr. Rebola não pergunta para onde vai; aos vinte minutos, diz apenas: «Se quiser, senhor Presidente, ainda vamos a tempo de ver o nascer do sol.»',
+      },
+    ],
+  },
+  {
+    id: 'priv_t3',
+    turn: 3,
+    eyebrow: 'Antecâmara do gabinete · Fim da tarde',
+    dateLabel: 'Fevereiro de 1962',
+    title: 'A carta de D. Helena',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Fevereiro de 1962. Ao fim da tarde, D. Helena de Sousa, secretária do Presidente do Conselho, pede licença para lhe falar. Traz uma carta na mão, já aberta, e os olhos com sinais de noites mal dormidas.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Helena de Sousa',
+        role: 'Secretária do Presidente do Conselho',
+        portrait: 'secretary',
+        text: 'Senhor Presidente, a minha mãe adoeceu em Coimbra e o médico diz que é coisa séria. Pedia-lhe uma semana — talvez duas. Deixei tudo em ordem no arquivo e D. Emília ofereceu-se para me substituir ao telefone.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t0 === 'cozinha' || s.flags.priv_t0 === 'convidar',
+        text: 'D. Helena sabe que a resposta pode não depender apenas das leis do Serviço. Já o viu à mesa da cozinha e sabe que há um homem por baixo do Presidente.',
+      },
+    ],
+    daysLater: 'Na manhã seguinte',
+    choices: [
+      {
+        id: 'semana',
+        label: 'Conceder-lhe as duas semanas e mandar o automóvel levá-la à estação.',
+        effects: { flags: { priv_t3: 'semana' } },
+        outcome:
+          'D. Helena parte para Coimbra na carruagem da noite, com uma cesta de fruta que D. Emília preparou sem lhe pedir. Escreve três dias depois: a mãe passou a crise. Na carta, acrescenta uma frase fora do protocolo: «O senhor Presidente foi muito humano comigo.»',
+      },
+      {
+        id: 'dias',
+        label: 'Conceder-lhe três dias e pedir-lhe que volte com a mãe tratada.',
+        effects: { flags: { priv_t3: 'dias' } },
+        outcome:
+          'D. Helena volta ao quinto dia, pálida mas serena, e retoma os dossiers sem uma queixa. A mãe ficou a convalescer em casa de uma tia. D. Emília comenta, ao servir o chá, que nem todos os patrões sabem contar até três.',
+      },
+      {
+        id: 'recusar',
+        label: 'Recusar: há assuntos urgentes e a secretária é insubstituível.',
+        effects: { flags: { priv_t3: 'recusar' }, meters: { autoridade: 0.3 } },
+        outcome:
+          'D. Helena agradece, fecha a carta e volta ao seu lugar. Trabalha até tarde, como sempre. Durante semanas, as cartas que lhe entrega vêm impecavelmente escritas — e sem uma única palavra a mais.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t4',
+    turn: 4,
+    eyebrow: 'Pátio de São Bento · O automóvel parado',
+    dateLabel: 'Agosto de 1962',
+    title: 'O último serviço do Sr. Rebola',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Agosto de 1962. O Sr. Joaquim Rebola, motorista do Presidente do Conselho há quase trinta anos, estaciona o automóvel à porta de São Bento e, contra o seu costume, não sai logo para abrir a porta.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Sr. Joaquim Rebola',
+        role: 'Motorista do Presidente do Conselho',
+        portrait: 'rebola',
+        text: 'Senhor Presidente, fiz as contas esta semana. Tenho cinquenta e oito anos e as mãos já não são as de antigamente. Pedia-lhe para passar o volante a outro e ir para a minha terra, em Vila Franca. Não é doença, nem queixa: é a idade.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t2 === 'passeio_noite',
+        text: 'Desde a noite em que conduziram sem destino depois de Goa, o Sr. Rebola guarda o mapa das ruas de Lisboa debaixo do tapete do carro. Mostra-o agora, dobrado em quatro, como quem devolve uma coisa emprestada.',
+      },
+    ],
+    daysLater: 'Na manhã seguinte',
+    choices: [
+      {
+        id: 'despedida',
+        label: 'Aceitar o pedido e oferecer-lhe um jantar de despedida com D. Emília e o Dr. Antero.',
+        effects: { flags: { priv_t4: 'despedida' } },
+        outcome:
+          'Na noite da despedida, a mesa da cozinha tem quatro lugares. O Sr. Rebola conta histórias de viagens que nunca contara e o Dr. Antero ri até tossir. Ao partir, o motorista deixa em cima da mesa um mapa das ruas de Lisboa, dobrado em quatro. Salazar guarda-o na gaveta de cima.',
+      },
+      {
+        id: 'substituir',
+        label: 'Agradecer-lhe os serviços e mandar chamar o substituto ainda esta semana.',
+        effects: { flags: { priv_t4: 'substituir' } },
+        outcome:
+          'O Sr. Rebola entrega as chaves na segunda-feira e parte para Vila Franca sem cerimónia. O substituto é pontual, discreto e não fala. D. Emília diz que a casa está mais silenciosa desde que o Sr. Rebola se foi embora.',
+      },
+      {
+        id: 'poucos_anos',
+        label: 'Pedir-lhe que fique mais dois anos e escolha ele próprio o aprendiz.',
+        effects: { flags: { priv_t4: 'poucos_anos' } },
+        outcome:
+          'O Sr. Rebola aceita, com a condição de escolher o rapaz que lhe limpa o carro aos domingos. Durante semanas, os dois andam por Lisboa de ponta a ponta, o velho a ensinar as ruas novas ao moço.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t5',
+    turn: 5,
+    eyebrow: 'Residência de São Bento · Última noite do ano',
+    dateLabel: 'Dezembro de 1962',
+    title: 'A última ceia do ano',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Dezembro de 1962. Chegou o último dia do ano. Na cidade há sinos e fogo de artifício; em São Bento, D. Emília pôs a mesa da cozinha com a toalha boa e perguntou se era para quatro ou para um.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t4 === 'despedida',
+        text: 'O lugar do Sr. Rebola está ocupado pelo Dr. Antero, que veio de propósito do Fundão e trouxe uma garrafa de vinho do Dão.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t4 === 'substituir',
+        text: 'O lugar do Sr. Rebola ficou vazio. D. Emília pôs nele uma vela acesa, «para o ano que vem», disse, e não explicou mais.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Emília Pais',
+        role: 'Governanta da residência de São Bento',
+        portrait: 'emilia',
+        text: 'Vossa Excelência faz anos em abril, mas hoje é o ano que acaba. Se quiser, sirvo a ceia; se não quiser, guardo tudo e aqueço amanhã.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Lá fora, o País prepara outro ano de guerra. Aqui dentro, a casa tem o tamanho de uma mesa e três pessoas.',
+      },
+    ],
+    daysLater: 'Na manhã de Ano Novo',
+    choices: [
+      {
+        id: 'ceia',
+        label: 'Cear com a casa toda e ficar à mesa depois da meia-noite.',
+        effects: { flags: { priv_t5: 'ceia' } },
+        outcome:
+          'Comem bacalhau, arroz doce e queijo da serra. À meia-noite, D. Emília abre a janela para ouvir os sinos; o Dr. Antero propõe um brinde em voz baixa — «ao ano que acaba, António» — e ninguém se atreve a estragá-lo com política.',
+      },
+      {
+        id: 'trabalhar',
+        label: 'Cear depressa e voltar ao gabinete: o novo ano começa com o Orçamento.',
+        effects: { flags: { priv_t5: 'trabalhar' }, meters: { autoridade: 0.5 } },
+        outcome:
+          'Salazar come uma tigela de sopa e fecha-se no gabinete. Às onze e meia, D. Emília bate à porta com uma fatia de arroz doce num prato, deixa-a em cima dos papéis e sai sem dizer palavra.',
+      },
+      {
+        id: 'brinde',
+        label: 'Convidar também D. Helena e o Dr. Vasconcelos para um brinde rápido de Ano Novo.',
+        effects: { flags: { priv_t5: 'brinde' } },
+        outcome:
+          'A secretária e o chefe de gabinete chegam às onze e meia, cheios de cerimónia, e saem à meia-noite e um quarto a rir de uma anedota que D. Emília contou. Salazar despede-se de todos à porta, como fazia o professor depois da aula.',
+      },
+    ],
+  },
+];

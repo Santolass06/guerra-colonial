@@ -85,6 +85,12 @@ async function main() {
     t5_conselho: 'autonomia',
     t5_moreira: 'manter',
     t5_natal: 'quartel',
+    priv_t0: 'cozinha',
+    priv_t1: 'caminhada',
+    priv_t2: 'falar_goa',
+    priv_t3: 'semana',
+    priv_t4: 'despedida',
+    priv_t5: 'ceia',
   };
 
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
@@ -171,6 +177,12 @@ async function main() {
       'O Conselho Ultramarino': picks.t5_conselho,
       'O ministro incómodo': picks.t5_moreira,
       'O Natal de 1962': picks.t5_natal,
+      'A casa de São Bento': picks.priv_t0,
+      'O café do Dr. Antero': picks.priv_t1,
+      'A cadeira à mesa': picks.priv_t2,
+      'A carta de D. Helena': picks.priv_t3,
+      'O último serviço do Sr. Rebola': picks.priv_t4,
+      'A última ceia do ano': picks.priv_t5,
     };
     const pick = titleToPick[title] ?? (await page.locator('.choice-btn').first().getAttribute('data-choice'));
     await page.locator(`[data-choice="${pick}"]`).click();
@@ -250,6 +262,7 @@ async function main() {
   await resolveScene(); // Cassanje
   await resolveScene('06-scene-norte-angola'); // Norte
   await resolveScene('07-scene-abrilada'); // Abrilada
+  await resolveScene('24-scene-casa-sao-bento'); // private life: the house of São Bento
   await ordersForTurn(0);
 
   // Turn 1 (briefing now carries the delayed letters from the first requests)
@@ -259,10 +272,16 @@ async function main() {
   const lettersCount = await page.locator('.inbox-letter').count();
   if (lettersCount < 4) throw new Error('expected delayed letters in inbox, got ' + lettersCount);
   log.push(`inbox letters at turn 1: ${lettersCount}`);
+  // Private-life card reflects the previous quarter's choice at São Bento.
+  const privSaude = await page.locator('[data-testid="private-saude"]').innerText();
+  const privCasa = await page.locator('[data-testid="private-casa"]').innerText();
+  if (privCasa !== 'Aquecida') throw new Error('expected private casa Aquecida after t0 cozinha, got ' + privCasa);
+  log.push(`private card at turn 1: saúde=${privSaude}, casa=${privCasa}`);
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene('11b-scene-gente-que-vem-de-longe');
   await resolveScene();
   await resolveScene();
+  await resolveScene('25-scene-cafe-dr-antero');
   await ordersForTurn(1);
 
   // Turn 2 (also help, save, menu and archive proofs at briefing)
@@ -312,6 +331,7 @@ async function main() {
   await resolveScene('13-scene-goa');
   await resolveScene('20-scene-o-que-se-semeou');
   await resolveScene();
+  await resolveScene('26-scene-cadeira-a-mesa');
   await ordersForTurn(2);
 
   // Turn 3 (three scenes: estudantes, o que o Norte pede, reformas)
@@ -320,6 +340,7 @@ async function main() {
   await resolveScene('14-scene-crise-academica');
   await resolveScene('21-scene-o-que-o-norte-pede');
   await resolveScene();
+  await resolveScene('27-scene-carta-d-helena');
   await ordersForTurn(3);
 
   // Turn 4 (four scenes: guerra, recepção no Palácio Foz, Notícias do Leste, Estudos Gerais)
@@ -329,6 +350,7 @@ async function main() {
   await resolveScene('14c-scene-recepcao');
   await resolveScene('22-scene-noticias-do-leste');
   await resolveScene();
+  await resolveScene('28-scene-ultimo-servico-rebola');
   await ordersForTurn(4);
 
   // Turn 5 (three scenes: Conselho Ultramarino, Moreira, Natal de 1962)
@@ -337,6 +359,7 @@ async function main() {
   await resolveScene();
   await resolveScene();
   await resolveScene('23-scene-natal-de-1962');
+  await resolveScene('29-scene-ultima-ceia-do-ano');
   await ordersForTurn(5);
 
   // Epilogue
@@ -344,6 +367,9 @@ async function main() {
   await page.waitForTimeout(600);
   await shot('15-epilogue');
   await shot('15b-epilogue-full', { fullPage: true });
+  const privEpi = await page.locator('[data-testid="epilogue-private"]').innerText();
+  if (!privEpi.includes('povoada')) throw new Error('expected best-path private epilogue, got: ' + privEpi);
+  log.push('private epilogue ok: ' + privEpi.slice(0, 80).replace(/\s+/g, ' '));
   log.push('epilogue ok');
 
   // Settings modal proof (focus trap + accessible switch names)
@@ -405,11 +431,11 @@ async function main() {
   await mpage.locator('[data-action="interlude-continue"]').click();
   await mpage.waitForSelector('.outcome-panel');
   await mpage.locator('[data-action="continue"]').click();
-  // turn 0 briefing -> 3 scenes -> war room
+  // turn 0 briefing -> 4 scenes (incl. private life) -> war room
   await mpage.waitForSelector('.briefing-screen');
   await checkMobile('briefing');
   await mpage.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     await mpage.waitForSelector('.scene-card');
     await mpage.waitForTimeout(450);
     while ((await mpage.locator('[data-action="next-beat"]').count()) > 0) {

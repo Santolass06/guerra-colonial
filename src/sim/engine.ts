@@ -3,6 +3,7 @@ import { OPERATIONS, MAX_OPERATIONS, operationBlockedReason } from '../content/e
 import { TURN_INFO } from '../content/era1961/briefings';
 import { REQUESTS, requestsForTurn } from '../content/era1961/requests';
 import { computeEndingId, coupRisk, type EndingId } from '../content/era1961/endings';
+import { privateStats } from '../content/era1961/private';
 import { clamp, hashSeed, mulberry32 } from './rng';
 import {
   BRANCH_KEYS,
@@ -384,6 +385,13 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     warnings.push('A doutrina escolhida não corresponde às forças que a executam: parte do esforço perde-se.');
   }
   if (flags.purgas1961 && state.turn <= 2) warnings.push('O Exército continua a ressentir-se das purgas de abril.');
+  const priv = privateStats(working);
+  if (priv.saude >= 70) {
+    meters.autoridade += 0.3;
+  } else if (priv.saude < 35) {
+    meters.autoridade -= 0.5;
+    warnings.push('O esgotamento do Presidente do Conselho começa a notar-se: os despachos arrastam-se e a autoridade ressente-se (Autoridade −0,5).');
+  }
 
   for (const k of METER_KEYS) meters[k] = clamp(meters[k], 0, 100);
 

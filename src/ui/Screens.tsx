@@ -1,6 +1,7 @@
 import type { GameState, TurnReport } from '../sim/types';
 import { getBriefing, TURN_INFO } from '../content/era1961/briefings';
 import { getEnding, coupRisk } from '../content/era1961/endings';
+import { privateEpilogue, privateStats } from '../content/era1961/private';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { METER_KEYS, METER_LABELS } from '../sim/types';
@@ -122,6 +123,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const ang = state.theatres.angola;
   const risk = coupRisk(state);
   const letters = state.inbox.filter((i) => i.turn === state.turn);
+  const priv = privateStats(state);
   const climate =
     risk >= 60
       ? 'A oficialidade está à beira da ruptura: fala-se abertamente em derrubar o Governo.'
@@ -202,6 +204,28 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               <strong>Clima nos quartéis:</strong> {climate}
             </p>
           </section>
+
+          <section className="panel private-card" aria-label="Vida privada: a casa de São Bento" data-testid="private-card">
+            <div className="private-head">
+              <Portrait id="emilia" size="sm" />
+              <div>
+                <h3 className="panel-title">A casa de São Bento</h3>
+                <p className="private-sub">Vida privada · fora dos despachos</p>
+              </div>
+            </div>
+            <dl className="private-stats">
+              <div>
+                <dt>Saúde</dt>
+                <dd data-testid="private-saude">{priv.saudeLabel}</dd>
+              </div>
+              <div>
+                <dt>Casa</dt>
+                <dd data-testid="private-casa">{priv.casaLabel}</dd>
+              </div>
+            </dl>
+            <p className="private-note">{priv.casaNote}</p>
+            <p className="private-note">{priv.saudeNote}</p>
+          </section>
         </aside>
       </div>
 
@@ -266,6 +290,7 @@ export function EpilogueScreen({
           {ending.paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
+          <p className="epilogue-private" data-testid="epilogue-private">{privateEpilogue(state)}</p>
         </div>
 
         <section className="epilogue-seeds">

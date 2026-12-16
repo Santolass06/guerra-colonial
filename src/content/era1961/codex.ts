@@ -417,6 +417,39 @@ export const CODEX: CodexEntry[] = [
     fiction: 'Personagem inteiramente ficcional.',
   },
   {
+    id: 'emilia',
+    category: 'Pessoas',
+    name: 'D. Emília Pais',
+    kicker: 'Governanta da residência de São Bento · personagem ficcional',
+    paragraphs: [
+      'Governanta da casa de São Bento, 61 anos, natural do Ribatejo. Mantém a casa pequena do Presidente do Conselho, cozinha, conhece-lhe os horários e é a primeira a notar quando ele não janta.',
+      'É a voz da vida doméstica de Salazar: a sopa que esfria, a luz acesa até de madrugada, a mesa posta para mais do que um lugar.',
+    ],
+    fiction: 'Personagem inteiramente ficcional. A austeridade e a vida solitária de Salazar são documentadas; a governanta, não.',
+  },
+  {
+    id: 'guedes',
+    category: 'Pessoas',
+    name: 'Dr. Antero Guedes',
+    kicker: 'Médico e antigo colega de Coimbra · personagem ficcional',
+    paragraphs: [
+      'Médico do Fundão, 70 anos, antigo companheiro de Coimbra. Trata de Salazar desde os tempos de estudante e é dos poucos que lhe falam sem cerimónia — e que o tratam pelo nome.',
+      'Insiste em consultas, passeios ao amanhecer e menos horas de gabinete. Salazar ouve-o com a paciência que dá aos amigos antigos e não lhe promete nada.',
+    ],
+    fiction: 'Personagem inteiramente ficcional. Qualquer semelhança com pessoas reais é coincidência.',
+  },
+  {
+    id: 'rebola',
+    category: 'Pessoas',
+    name: 'Sr. Joaquim Rebola',
+    kicker: 'Motorista do Presidente do Conselho · personagem ficcional',
+    paragraphs: [
+      'Motorista de São Bento há quase trinta anos, 58 anos, natural de Vila Franca de Xira. Discreto, pontual, conhece Lisboa rua por rua e nunca comenta o que ouve dentro do automóvel.',
+      'Em agosto de 1962 pede para passar o volante a outro e voltar à sua terra — «é a idade», diz. Quem fica lhe com o volante fica também com o silêncio da casa.',
+    ],
+    fiction: 'Personagem inteiramente ficcional. Salazar tinha motoristas ao serviço do Estado; este, a sua história e o seu pedido são ficção.',
+  },
+  {
     id: 'nota',
     category: 'Instituições e termos',
     name: 'Nota sobre fontes e ficção',

@@ -1,0 +1,117 @@
+import { describe, expect, it } from 'vitest';
+import {
+  advanceScene,
+  afterReport,
+  chooseOption,
+  createInitialState,
+  currentScene,
+  emptyOrders,
+  enterScenes,
+  resolveTurn,
+  startPrologue,
+} from '../src/sim/engine';
+import {
+  PRIVATE_BASE,
+  PRIVATE_DELTAS,
+  PRIVATE_SCENES,
+  privateEpilogue,
+  privateStats,
+} from '../src/content/era1961/private';
+import { SCENES } from '../src/content/era1961/scenes';
+import { INTERLUDES } from '../src/content/era1961/interludes';
+import { requestsForTurn } from '../src/content/era1961/requests';
+import type { GameState, Orders } from '../src/sim/types';
+
+function answered(state: GameState): Orders {
+  const o = emptyOrders();
+  for (const req of requestsForTurn(state.turn)) o.answers[req.id] = req.options[req.options.length - 1].id;
+  return o;
+}
+
+function runScenes(state: GameState, picks: Record<string, string>): GameState {
+  let s = state;
+  let guard = 0;
+  while (s.phase === 'scene') {
+    const scene = currentScene(s);
+    if (!scene) throw new Error('no scene');
+    const choice = picks[scene.id] ?? scene.choices[0].id;
+    s = chooseOption(s, choice);
+    s = advanceScene(s);
+    if (++guard > 60) throw new Error('scene loop stuck');
+  }
+  return s;
+}
+
+describe('private life layer (A casa de São Bento)', () => {
+  it('authors one private scene per turn, each with deltas for every choice, interlude and codex-worthy cast', () => {
+    expect(PRIVATE_SCENES).toHaveLength(6);
+    expect(new Set(PRIVATE_SCENES.map((s) => s.turn))).toEqual(new Set([0, 1, 2, 3, 4, 5]));
+    for (const sc of PRIVATE_SCENES) {
+      expect(INTERLUDES[sc.id], `missing interlude ${sc.id}`).toBeDefined();
+      expect(SCENES.some((s) => s.id === sc.id)).toBe(true);
+      expect(sc.choices.length).toBeGreaterThanOrEqual(3);
+      for (const c of sc.choices) {
+        expect(PRIVATE_DELTAS[`${sc.id}:${c.id}`], `missing delta ${sc.id}:${c.id}`).toBeDefined();
+        expect(c.effects?.flags?.[`priv_t${sc.turn}`]).toBe(c.id);
+      }
+    }
+  });
+
+  it('derives qualitative health and household states from the choices', () => {
+    const fresh = createInitialState();
+    const base = privateStats(fresh);
+    expect(base.saude).toBe(PRIVATE_BASE.saude);
+    expect(base.casa).toBe(PRIVATE_BASE.casa);
+    expect(base.saudeLabel).toBe('Cansado');
+    expect(base.casaLabel).toBe('Silenciosa');
+
+    const best: GameState = {
+      ...fresh,
+      flags: { priv_t0: 'cozinha', priv_t1: 'caminhada', priv_t2: 'falar_goa', priv_t3: 'semana', priv_t4: 'despedida', priv_t5: 'ceia' },
+    };
+    const b = privateStats(best);
+    expect(b.saude).toBeGreaterThanOrEqual(70);
+    expect(b.casa).toBeGreaterThanOrEqual(68);
+    expect(b.saudeLabel).toBe('Com vigor');
+    expect(b.casaLabel).toBe('Povoada');
+    expect(privateEpilogue(best)).toContain('povoada');
+    expect(privateEpilogue(best)).toContain('mapa das ruas de Lisboa');
+
+    const worst: GameState = {
+      ...fresh,
+      flags: { priv_t0: 'gabinete', priv_t1: 'trabalho', priv_t2: 'escrever', priv_t3: 'recusar', priv_t4: 'poucos_anos', priv_t5: 'trabalhar' },
+    };
+    const w = privateStats(worst);
+    expect(w.saude).toBeLessThan(35);
+    expect(w.casa).toBeLessThan(30);
+    expect(w.saudeLabel).toBe('Esgotado');
+    expect(w.casaLabel).toBe('Vazia');
+    expect(privateEpilogue(worst)).toContain('vazia');
+  });
+
+  it('warns and costs authority when the President is exhausted by the final quarter', () => {
+    const taxing: Record<string, string> = {
+      priv_t0: 'gabinete',
+      priv_t1: 'trabalho',
+      priv_t2: 'escrever',
+      priv_t3: 'recusar',
+      priv_t4: 'poucos_anos',
+      priv_t5: 'trabalhar',
+    };
+    let s = startPrologue(createInitialState());
+    s = enterScenes(s, -1);
+    s = runScenes(s, {});
+    let lastWarnings: string[] = [];
+    for (let t = 0; t <= 5; t++) {
+      s = enterScenes(s, t);
+      s = runScenes(s, taxing);
+      const res = resolveTurn(s, answered(s));
+      lastWarnings = res.report.warnings;
+      s = afterReport(res.state);
+    }
+    expect(s.phase).toBe('epilogue');
+    expect(privateStats(s).saude).toBeLessThan(35);
+    expect(lastWarnings.some((w) => w.includes('esgotamento'))).toBe(true);
+    expect(privateEpilogue(s)).toContain('esgotamento');
+  });
+});

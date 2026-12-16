@@ -50,7 +50,7 @@ describe('content integrity', () => {
       expect(INTERLUDES[scene.id], `missing interlude for ${scene.id}`).toBeDefined();
       expect(scene.choices.length).toBeGreaterThanOrEqual(2);
     }
-    expect(SCENES).toHaveLength(20);
+    expect(SCENES).toHaveLength(26);
     expect(OPERATIONS.length).toBeGreaterThanOrEqual(4);
   });
 });
