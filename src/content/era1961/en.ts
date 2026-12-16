@@ -878,6 +878,7 @@ export const EN_ROLES: Record<string, string> = {
   'Ministro dos Negócios Estrangeiros': 'Minister of Foreign Affairs',
   'Governador-Geral e Comandante-Chefe da Guiné': 'Governor-General and Commander-in-Chief of Guinea',
   'Governador-Geral de Moçambique': 'Governor-General of Mozambique',
+  'Professora primária em Cabo Delgado': 'Primary-school teacher in Cabo Delgado',
 };
 
 export function roleInLang(role: string, lang: Lang): string {
@@ -1766,6 +1767,168 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
           'I do not write to accuse you. I write because I offered to help and promised to tell you what was happening.',
         ],
       },
+    },
+  },
+  req_lobo_delgado: {
+    title: 'Informers on the opposition abroad',
+    summary: '60 thousand contos for a network of informers in Paris, Madrid and Rio de Janeiro after Delgado’s death.',
+    letter: [
+      'Mr President, after Olivença the opposition will redouble its propaganda abroad and every eye will be on us. I ask for 60 thousand contos to pay informers in Paris, Madrid and Rio de Janeiro and to listen in on exiles’ meetings.',
+      'I do not ask you to arrest anyone: I ask you to know first what they are going to say.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 60 thousand contos',
+        letterTitle: 'The informer network is in place',
+        letterParagraphs: [
+          'Mr President, the network is in place in three cities. In the first month it told us of two opposition meetings before they ended and of a newspaper preparing an article on Olivença.',
+          'In Paris, no conversation between exiles reaches London without first reaching Lisbon. As for what foreign newspapers say about us, that cannot be bought with escudos.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 30 thousand',
+        letterTitle: 'Informers for half of Europe',
+        letterParagraphs: [
+          'Mr President, 30 thousand paid for informers in Paris and Madrid; in Rio de Janeiro, only an occasional correspondent.',
+          'We do what we can. The opposition keeps talking; we keep hearing part of it.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — PIDE needs no more money',
+        letterTitle: 'The opposition talks unheard',
+        letterParagraphs: [
+          'Mr President, without funds the network stayed as it was. In Paris and Rio the opposition met and published manifestos that reached Lisbon through foreign newspapers.',
+          'We took note. If you prefer PIDE to spend less, we will spend less — and know less.',
+        ],
+      },
+    },
+  },
+  req_padre_escolas_1965: {
+    title: 'Schools and missions threatened in the North',
+    summary: '55 thousand contos for schools, medicines and roofs at three missions in Uíge.',
+    letter: [
+      'Mr President, three missions in the North have received threats and two attached schools have been closed. Families still send their children, but roofs, quinine and books are lacking. I ask for 55 thousand contos.',
+      'I do not ask for armed protection: I ask for open schools and medicines. An open school is harder to burn than a flag.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 55 thousand contos',
+        letterTitle: 'The schools of Uíge have reopened',
+        letterParagraphs: [
+          'Mr President, the three schools have reopened with new roofs and books; the missions received quinine, serum and a midwife. Families are sending their children again in the morning.',
+          'There is still fear in the North. But a school is the one thing nobody can explain to a child any other way.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 25 thousand',
+        letterTitle: 'Two schools have reopened',
+        letterParagraphs: [
+          'Mr President, 25 thousand reopened two schools and bought medicines for one mission. The third remains shut.',
+          'I am grateful for what came. I will not hide what was missing.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the missions must fend for themselves',
+        letterTitle: 'Two schools remain closed',
+        letterParagraphs: [
+          'Mr President, without funds the schools remain closed. The children spend the day in the village; some will not come back when the school reopens.',
+          'I write because I promised to tell you what is happening. What is happening is this.',
+        ],
+      },
+    },
+  },
+  req_almeida_planalto: {
+    title: 'Health and food for the Maconde plateau',
+    summary: '70 thousand contos for food, health posts and administrators on the Maconde plateau.',
+    letter: [
+      'Mr President, after Águia the Maconde plateau has been left without people: the villages fled into the bush and to Tanzania. I ask for 70 thousand contos for food, health posts and administrators to bring the State in behind the troops.',
+      'Without people, the plateau is only bush. And in the bush, whoever is there rules.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 70 thousand contos',
+        letterTitle: 'The plateau has people and bread again',
+        letterParagraphs: [
+          'Mr President, the food and health posts brought some families back to the villages of the plateau. Three now have an administrator, a teacher and a nurse.',
+          'FRELIMO remains in the forests, but it is beginning to lack people to feed it. The Maconde chiefs came to Mueda asking for more schools.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 35 thousand',
+        letterTitle: 'Food for half the plateau',
+        letterParagraphs: [
+          'Mr President, 35 thousand kept the health posts running and distributed food to half the villages. The other half remains in the bush.',
+          'The plateau is closer to the State than three months ago; it is still far from being a quiet province.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — there is no money for the plateau',
+        letterTitle: 'The plateau was left empty',
+        letterParagraphs: [
+          'Mr President, without food or health posts the families did not return. The villages of the plateau remain empty and FRELIMO moves freely through them.',
+          'I obeyed your order. I record that a plateau without people is a victory that cannot be kept.',
+        ],
+      },
+    },
+  },
+  req_amelia_escola: {
+    title: 'A school in Chai',
+    summary: '35 thousand contos to reopen the school in Chai with a roof, books and a second teacher.',
+    letter: [
+      'Mr President, I am a teacher in Chai, where the war began. The school lost its roof and half its children; those who stayed sit on the ground in the shade of a mango tree. I ask for 35 thousand contos for a roof, books, desks and to pay a second teacher.',
+      'I do not ask for weapons or speeches. I ask for one room with a roof for fifty children who still want to learn to read.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 35 thousand contos',
+        letterTitle: 'The school in Chai has a new roof',
+        letterParagraphs: [
+          'Mr President, the school has a zinc roof, desks and new books, and there are two of us teaching. Fifty-three children came back, some from the bush with their mothers.',
+          'The mothers say that with the school open they no longer have to choose between sending their children to Tanzania and watching them grow up unable to read. Thank you, in the name of Chai.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 18 thousand',
+        letterTitle: 'The school in Chai reopened with half the desks',
+        letterParagraphs: [
+          'Mr President, 18 thousand roofed half the school and bought twenty desks. The other children still sit on the ground.',
+          'It no longer rains inside the classroom. It is little, and it is ours. Thank you for remembering Chai.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — no funds for schools in a war zone',
+        letterTitle: 'The school in Chai still has no roof',
+        letterParagraphs: [
+          'Mr President, without the funds the school still has no roof and the children still sit in the shade of the mango tree. Some did not come back after the holidays.',
+          'I keep teaching those who come. And I keep writing to you, because I promised to tell you what is happening in Chai.',
+        ],
+      },
+    },
+  },
+  req_nogueira_udi: {
+    title: 'The reply to Rhodesia’s UDI',
+    summary: 'Decide whether Portugal joins sanctions against Salisbury or keeps the Mozambique corridor open.',
+    letter: [
+      'Mr President, with Rhodesia’s unilateral independence, London asks us to join sanctions and the Beira patrol. The Beira corridor and Mozambique’s border are at stake.',
+      'The delegation in New York awaits instructions before Resolution 218. Either we follow London, or we refuse and move closer to Salisbury and Pretoria.',
+    ],
+    options: {
+      recusar: { label: 'Refuse sanctions against Rhodesia and keep the Mozambique corridor open' },
+      sancoes: { label: 'Join sanctions and the Beira patrol, alongside London' },
+      mediar: { label: 'Offer discreet mediation between London and Salisbury, without sanctions or rupture' },
+    },
+  },
+  req_mendes_natal_1965: {
+    title: 'Christmas for the officers in the East',
+    summary: '45 thousand contos for Christmas rotations and leave for officers in eastern Angola.',
+    letter: [
+      'Mr President, in the East officers who have had no leave in 1965 ask to spend Christmas at home. I ask for 45 thousand contos for rotations, fares and rations for those who stay.',
+      'It is not much: it is one Christmas. But for a man who has been in the bush for two years, a Christmas at home is worth a promotion.',
+    ],
+    options: {
+      sim: { label: 'Grant the 45 thousand contos' },
+      parcial: { label: 'Grant in part — 25 thousand' },
+      nao: { label: 'Refuse — the war does not stop for Christmas' },
     },
   },
 };
