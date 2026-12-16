@@ -90,6 +90,9 @@ export function createInitialState(seed = 1961): GameState {
     endingId: null,
     requests: {},
     inbox: [],
+    operationProgress: {},
+    secretFunds: 180,
+    theatreQueue: [],
   };
 }
 

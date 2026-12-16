@@ -165,6 +165,39 @@ export interface OperationDef {
   };
 }
 
+export type OpGrade = 'falha' | 'parcial' | 'historico' | 'sucesso' | 'excepcional';
+export type OpSecrecy = 'publica' | 'discreta' | 'secreta';
+export type FundingSource = 'orcamento' | 'reservados' | 'colonos' | 'estrangeiro' | 'requisicao';
+export type IntelLevel = 'minima' | 'normal' | 'reforcada';
+
+export interface OperationPlan {
+  funding: FundingSource;
+  commander: string;
+  intel: IntelLevel;
+  cover?: string;
+}
+
+export interface OperationProgress {
+  opId: string;
+  plan: OperationPlan;
+  startedTurn: number;
+  resolvedTurn: number;
+  score: number;
+  grade: OpGrade;
+  alternateHistory: boolean;
+  phaseIndex: number;
+  status: 'emCurso' | 'concluida';
+  exposed: boolean;
+  exposureRisk: number;
+  coverStory?: string;
+}
+
+export interface TheatreCue {
+  opId: string;
+  sceneId: string;
+  phaseIndex: number;
+}
+
 export interface Orders {
   /** requestId → chosen option id for every request presented this quarter. */
   answers: Record<string, string>;
@@ -172,6 +205,8 @@ export interface Orders {
   ramos: Record<BranchId, number>;
   doutrina: Record<DoctrineAxis, number>;
   operacoes: string[];
+  /** Optional operation plans for operations that have a theatre profile; omitted = historical plan. */
+  opPlans?: Record<string, OperationPlan>;
 }
 
 export interface InboxItem {
@@ -222,7 +257,7 @@ export interface HistoryEntry {
   choiceLabel: string;
 }
 
-export type Phase = 'start' | 'prologue' | 'scene' | 'briefing' | 'warroom' | 'report' | 'epilogue';
+export type Phase = 'start' | 'prologue' | 'scene' | 'briefing' | 'warroom' | 'report' | 'theatre' | 'epilogue';
 
 export interface GameState {
   version: number;
@@ -248,4 +283,10 @@ export interface GameState {
   requests: Record<string, string>;
   /** Letters received as delayed consequences of earlier requests. */
   inbox: InboxItem[];
+  /** Theatre operations with a pilot profile (Tridente, Mar Verde): progress and grades. */
+  operationProgress: Record<string, OperationProgress>;
+  /** Off-budget reserve for secret operations (0–400 thousand contos). */
+  secretFunds: number;
+  /** Pending theatre scenes to show after the report, in order. */
+  theatreQueue: TheatreCue[];
 }

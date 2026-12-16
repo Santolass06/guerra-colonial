@@ -7,7 +7,8 @@ import { SCENES } from '../src/content/era1961/scenes';
 import { OPERATIONS, requirementText } from '../src/content/era1961/operations';
 import { getEnding, SUCCESSORS } from '../src/content/era1961/endings';
 import { getBriefing } from '../src/content/era1961/briefings';
-import { REQUESTS, requestsForTurn } from '../src/content/era1961/requests';
+import { requestsForTurn } from '../src/content/era1961/requests';
+import type { RequestDef } from '../src/content/era1961/requests';
 import type { InboxItem } from '../src/sim/types';
 import { createInitialState } from '../src/sim/engine';
 
@@ -185,8 +186,8 @@ describe('English narrative layer — requests and delayed letters (turn 0)', ()
       }
       expect(requestInLang(req, 'en').translated).toBe(true);
     }
-    // Turns 2–23: all requests of 1961–68 translated, including immediate-only ones.
-    for (let turn = 2; turn <= 23; turn++) {
+    // Turns 2–29: all requests of 1961–74 translated, including immediate-only ones.
+    for (let turn = 2; turn <= 29; turn++) {
       for (const req of requestsForTurn(turn)) {
         const en = EN_REQUESTS[req.id];
         expect(en, `missing EN request ${req.id}`).toBeDefined();
@@ -202,10 +203,23 @@ describe('English narrative layer — requests and delayed letters (turn 0)', ()
         expect(requestInLang(req, 'en').translated).toBe(true);
       }
     }
-    const later = requestsForTurn(24)[0];
-    const fallback = requestInLang(later, 'en');
+    const untranslated: RequestDef = {
+      id: 'req_synthetic_untranslated',
+      turn: 24,
+      kind: 'politica',
+      from: 'Synthetic Author',
+      role: 'Governador-Geral de Angola',
+      portrait: 'tavares',
+      title: 'Pergunta sintética sem tradução',
+      summary: 'Resumo sintético sem tradução.',
+      letter: ['Carta sintética sem tradução.'],
+      options: [{ id: 'sim', label: 'Sim', cost: 0 }],
+    };
+    const fallback = requestInLang(untranslated, 'en');
     expect(fallback.translated).toBe(false);
-    expect(fallback.request.title).toBe(later.title);
+    expect(fallback.request.title).toBe(untranslated.title);
+    expect(fallback.request.letter).toEqual(untranslated.letter);
+    expect(requestInLang(untranslated, 'pt').translated).toBe(true);
     expect(requestInLang(estrada, 'pt').request.title).toBe(estrada.title);
   });
 
@@ -228,8 +242,10 @@ describe('English narrative layer — requests and delayed letters (turn 0)', ()
     const partial = inboxInLang(item, 'parcial', 'en');
     expect(partial.translated).toBe(true);
     expect(partial.item.title).toBe('The track goes halfway');
-    const fallbackItem: InboxItem = { ...item, requestId: REQUESTS.find((r) => r.turn === 24)!.id };
+    const fallbackItem: InboxItem = { ...item, requestId: 'req_synthetic_untranslated' };
     expect(inboxInLang(fallbackItem, 'sim', 'en').translated).toBe(false);
+    expect(inboxInLang(fallbackItem, 'sim', 'en').item.paragraphs).toEqual(item.paragraphs);
     expect(inboxInLang(item, 'sim', 'pt').item.title).toBe(item.title);
+    expect(inboxInLang(item, 'sim', 'pt').translated).toBe(true);
   });
 });

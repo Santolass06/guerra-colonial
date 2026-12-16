@@ -78,6 +78,8 @@ export function cueForPhase(phase: Phase, endingId: string | null): CueId {
       return 'warroom';
     case 'report':
       return 'report';
+    case 'theatre':
+      return 'scene';
     case 'epilogue': {
       const map: Record<string, CueId> = {
         abril: 'epilogue-abertura',
