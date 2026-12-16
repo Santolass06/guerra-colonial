@@ -545,26 +545,65 @@ export const REQUESTS: RequestDef[] = [
     summary: '60 milhares de contos para recrutar guias e soldados angolanos para as colunas do Norte.',
     letter: [
       'Senhor Presidente, os soldados da metrópole não conhecem estas picadas nem estas línguas. Peço 60 milhares de contos para recrutar guias e soldados angolanos: homens que sabem onde estão as sanzalas e por onde se atravessam os rios.',
-      'Com eles, as colunas andam depressa e erram menos. Sem eles, andamos às cegas.',
+      'Com eles, as colunas andam depressa e erram menos. Sem eles, andamos às cegas — e pagamos com vidas.',
     ],
     options: [
       {
         id: 'sim',
         label: 'Conceder os 60 milhares de contos',
         cost: 60,
-        effects: { angola: { tropas: 3, apoio: 1, controlo: 1 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: 2, equipamento: 1 }, meters: { exercito: 0.5 } },
+          letter: {
+            title: 'Os guias abriram as picadas',
+            from: 'General Monteiro Libório',
+            role: 'Comandante das forças em Angola',
+            portrait: 'liborio',
+            paragraphs: [
+              'Senhor Presidente, os guias e soldados angolanos seguiram com as colunas. Em duas semanas, três picadas foram atravessadas sem uma baixa e duas sanzalas receberam socorro a tempo.',
+              'O capitão Mendes escreveu-me de próprio punho: «agora chegamos antes da UPA». Os colonos do Uíge, esses, ainda olham de lado para os nossos novos soldados.',
+            ],
+          },
+        },
       },
       {
         id: 'parcial',
         label: 'Conceder em parte — 30 milhares',
         cost: 30,
-        effects: { angola: { tropas: 1.5, apoio: 0.5 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: 0.8, equipamento: 0.4 } },
+          letter: {
+            title: 'Guias para metade das colunas',
+            from: 'General Monteiro Libório',
+            role: 'Comandante das forças em Angola',
+            portrait: 'liborio',
+            paragraphs: [
+              'Senhor Presidente, com 30 milhares alistei guias para metade das colunas. Essas andam depressa; as outras continuam a andar às cegas, e uma delas perdeu um dia inteiro num cruzamento de picadas.',
+              'Fizemos o que os escudos deram. A outra metade do Norte continua à espera de olhos.',
+            ],
+          },
+        },
       },
       {
         id: 'nao',
         label: 'Recusar — a tropa da metrópole basta',
         cost: 0,
-        effects: { angola: { controlo: -0.5 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: -1 }, meters: { exercito: -0.5 } },
+          letter: {
+            title: 'As colunas continuam às cegas',
+            from: 'Capitão Álvaro Mendes',
+            role: 'Oficial do Exército em Angola',
+            portrait: 'mendes',
+            paragraphs: [
+              'Senhor Presidente, sem guias, a minha coluna perdeu-se dois dias no mato e caiu numa emboscada junto a uma sanzala que os mapas não tinham. Dois mortos, cinco feridos.',
+              'Os meus homens perguntam-me por que razão havemos de descobrir sozinhos um país que os da terra conhecem. Não lhes soube responder.',
+            ],
+          },
+        },
       },
     ],
   },
@@ -578,7 +617,7 @@ export const REQUESTS: RequestDef[] = [
     title: 'Mantimentos para os refugiados do Norte',
     summary: '80 milhares de contos para mantimentos, cobertores e medicamentos a famílias fugidas das sanzalas.',
     letter: [
-      'Senhor Presidente, há milhares de pessoas fugidas das sanzalas do Norte, acampadas à volta de Luanda e de Uíge, sem telhado nem comida. Peço 80 milhares de contos para mantimentos, cobertores e medicamentos.',
+      'Senhor Presidente, há milhares de pessoas fugidas das sanzalas do Norte, acampadas à volta de Luanda e de Uíge, sem telhado nem comida. As chuvas começam dentro de semanas. Peço 80 milhares de contos para mantimentos, cobertores e medicamentos.',
       'Não lhe peço para salvar a guerra. Peço-lhe para salvar esta estação das chuvas.',
     ],
     options: [
@@ -586,19 +625,58 @@ export const REQUESTS: RequestDef[] = [
         id: 'sim',
         label: 'Conceder os 80 milhares de contos',
         cost: 80,
-        effects: { angola: { apoio: 1.5 }, meters: { internacional: 0.5, opiniao: 0.5 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 1.5 }, meters: { internacional: 0.5, opiniao: 0.5 } },
+          letter: {
+            title: 'Os acampamentos têm telhado',
+            from: 'Padre Manuel Torres',
+            role: 'Missionário no Norte de Angola',
+            portrait: 'padre',
+            paragraphs: [
+              'Senhor Presidente, os cobertores e o milho chegaram antes das chuvas. Nos acampamentos de Uíge e de Luanda há agora telhado de lona, latrinas e uma panela de sopa por família.',
+              'Ainda morrem crianças de febre, mas já não morrem de frio e de fome. Esta semana, ninguém me chamou para enterrar ninguém.',
+            ],
+          },
+        },
       },
       {
         id: 'parcial',
         label: 'Conceder em parte — 40 milhares',
         cost: 40,
-        effects: { angola: { apoio: 0.6 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 0.6 }, meters: { opiniao: 0.2 } },
+          letter: {
+            title: 'Metade dos cobertores',
+            from: 'Padre Manuel Torres',
+            role: 'Missionário no Norte de Angola',
+            portrait: 'padre',
+            paragraphs: [
+              'Senhor Presidente, 40 milhares deram para telhar dois acampamentos e comprar metade dos cobertores. Nas filas à porta, ficaram as mulheres com filhos pequenos e os velhos sem família.',
+              'Fico grato pelo que veio. Não lhe escondo o que faltou.',
+            ],
+          },
+        },
       },
       {
         id: 'nao',
         label: 'Recusar — cada um que trate dos seus',
         cost: 0,
-        effects: { angola: { apoio: -1 }, meters: { internacional: -0.5 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: -1 }, meters: { opiniao: -0.5, internacional: -0.3 } },
+          letter: {
+            title: 'As chuvas levaram três crianças',
+            from: 'Padre Manuel Torres',
+            role: 'Missionário no Norte de Angola',
+            portrait: 'padre',
+            paragraphs: [
+              'Senhor Presidente, as chuvas chegaram e os acampamentos não tinham telhado. Na semana passada enterrei três crianças de uma só família, mortas de frio e de febre.',
+              'Não lhe escrevo para o acusar. Escrevo porque prometi que lhe diria o que se passa, e o que se passa é isto.',
+            ],
+          },
+        },
       },
     ],
   },
@@ -612,7 +690,7 @@ export const REQUESTS: RequestDef[] = [
     role: 'Governador-Geral e Comandante-Chefe de Angola',
     portrait: 'deslandes',
     title: 'Postos médicos e escolas no Norte',
-    summary: '100 milhares de contos para postos médicos e escolas rurais nas zonas reconquistadas do Norte.',
+    summary: '100 milhares de contos para quatro postos médicos e escolas rurais nas zonas reconquistadas do Norte.',
     letter: [
       'Senhor Presidente, reconquistámos povoações, mas o Estado ainda não entrou nelas: não há médico, não há escola, não há quem registe um nascimento. Peço 100 milhares de contos para quatro postos médicos e escolas rurais no Norte.',
       'Uma povoação com médico e escola é uma povoação que não volta a chamar a UPA.',
@@ -622,19 +700,58 @@ export const REQUESTS: RequestDef[] = [
         id: 'sim',
         label: 'Conceder os 100 milhares de contos',
         cost: 100,
-        effects: { angola: { apoio: 2, controlo: 1 }, meters: { internacional: 0.5 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 2, controlo: 1 }, meters: { internacional: 0.5 } },
+          letter: {
+            title: 'O posto médico de Uíge abriu',
+            from: 'General Venâncio Deslandes',
+            role: 'Governador-Geral e Comandante-Chefe de Angola',
+            portrait: 'deslandes',
+            paragraphs: [
+              'Senhor Presidente, o posto médico de Uíge abriu com um enfermeiro, uma parteira e duzentas consultas no primeiro mês. Duas escolas rurais começaram as aulas debaixo de telha nova.',
+              'Os sobas das sanzalas vizinhas vieram trazer-me galinhas e milho. Não é votos: é a primeira vez que eles vêem o Estado a fazer alguma coisa por eles.',
+            ],
+          },
+        },
       },
       {
         id: 'parcial',
         label: 'Conceder em parte — 50 milhares',
         cost: 50,
-        effects: { angola: { apoio: 1, controlo: 0.4 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 0.9, controlo: 0.4 } },
+          letter: {
+            title: 'Um posto médico, nenhuma escola',
+            from: 'General Venâncio Deslandes',
+            role: 'Governador-Geral e Comandante-Chefe de Angola',
+            portrait: 'deslandes',
+            paragraphs: [
+              'Senhor Presidente, com 50 milhares abri um posto médico em Uíge e deixei as escolas para melhor ocasião. As consultas enchem-se; as crianças continuam sem aula.',
+              'Foi metade do que pedi. Também é metade do que o Norte precisa.',
+            ],
+          },
+        },
       },
       {
         id: 'nao',
         label: 'Recusar — primeiro as armas',
         cost: 0,
-        effects: { angola: { apoio: -1 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: -1 } },
+          letter: {
+            title: 'O Norte continua sem médico',
+            from: 'General Venâncio Deslandes',
+            role: 'Governador-Geral e Comandante-Chefe de Angola',
+            portrait: 'deslandes',
+            paragraphs: [
+              'Senhor Presidente, o posto médico não abriu. Os doentes de Uíge continuam a ser levados de carroça a Malanje, quando há carroça e quando há estrada.',
+              'Os chefes das sanzalas deixaram de vir pedir-me coisas. Receio que já tenham percebido a quem devem pedir.',
+            ],
+          },
+        },
       },
     ],
   },
@@ -656,19 +773,58 @@ export const REQUESTS: RequestDef[] = [
         id: 'sim',
         label: 'Conceder os 35 milhares de contos',
         cost: 35,
-        effects: { angola: { apoio: 1 }, meters: { economia: 0.3 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 1 }, meters: { economia: 0.3 } },
+          letter: {
+            title: 'Livros e lanternas em Malanje',
+            from: 'Dr. Joaquim Mbala',
+            role: 'Professor primário em Malanje',
+            portrait: 'mbala',
+            paragraphs: [
+              'Senhor Presidente, os livros e as lanternas chegaram. À noite, Malanje tem agora trinta candeias acesas sobre trinta cadernos — e uma segunda sala com mais vinte e cinco alunos.',
+              'Os pais pagam-me em milho e em galinhas o que o Estado não paga. Se me perguntar se vale a pena, olhe para as luzes.',
+            ],
+          },
+        },
       },
       {
         id: 'parcial',
         label: 'Conceder em parte — 20 milhares',
         cost: 20,
-        effects: { angola: { apoio: 0.4 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 0.4 } },
+          letter: {
+            title: 'Um livro para cada três alunos',
+            from: 'Dr. Joaquim Mbala',
+            role: 'Professor primário em Malanje',
+            portrait: 'mbala',
+            paragraphs: [
+              'Senhor Presidente, 20 milhares deram para comprar doze livros e seis lanternas. Um livro para cada três alunos; à noite, estuda-se por turnos.',
+              'É pouco, e é nosso. Obrigado por não se ter esquecido de Malanje.',
+            ],
+          },
+        },
       },
       {
         id: 'nao',
         label: 'Recusar — não há verba',
         cost: 0,
-        effects: { angola: { apoio: -0.5 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: -0.5 } },
+          letter: {
+            title: 'As lanternas não chegaram',
+            from: 'Dr. Joaquim Mbala',
+            role: 'Professor primário em Malanje',
+            portrait: 'mbala',
+            paragraphs: [
+              'Senhor Presidente, as lanternas não chegaram. À noite, a escola de Malanje fecha às cinco e as crianças estudam de memória, à luz do candeeiro da cozinha.',
+              'Continuo a dar aulas. Continuo a escrever-lhe, também.',
+            ],
+          },
+        },
       },
     ],
   },
@@ -692,19 +848,58 @@ export const REQUESTS: RequestDef[] = [
         id: 'sim',
         label: 'Conceder os 90 milhares de contos',
         cost: 90,
-        effects: { angola: { controlo: 1, apoio: 0.5 }, meters: { economia: 0.8, autoridade: 0.5 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: 1.5 }, meters: { economia: 0.8, autoridade: 0.5 } },
+          letter: {
+            title: 'As pontes do Uíge estão compostas',
+            from: 'Anacleto Bento',
+            role: 'Agricultor português no Uíge',
+            portrait: 'anacleto',
+            paragraphs: [
+              'Senhor Presidente, as pontes estão compostas e os camiões voltaram a passar. O café do Uíge seguiu para o porto e onze famílias que iam embarcar para o Brasil ficaram nas suas terras.',
+              'Os colonos dizem agora que o Governo, quando quer, governa. Que Deus lhe dê saúde para continuar a querer.',
+            ],
+          },
+        },
       },
       {
         id: 'parcial',
         label: 'Conceder em parte — 45 milhares',
         cost: 45,
-        effects: { angola: { controlo: 0.4 }, meters: { economia: 0.3 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: 0.5 }, meters: { economia: 0.3 } },
+          letter: {
+            title: 'Uma ponte, duas semanas de espera',
+            from: 'Anacleto Bento',
+            role: 'Agricultor português no Uíge',
+            portrait: 'anacleto',
+            paragraphs: [
+              'Senhor Presidente, 45 milhares deram para compor uma ponte e meia estrada. O café chega ao porto com duas semanas de atraso e metade fica por escoar.',
+              'Melhor do que nada, dizem os colonos. Mas ainda há famílias a fazer as malas.',
+            ],
+          },
+        },
       },
       {
         id: 'nao',
         label: 'Recusar — os colonos que esperem',
         cost: 0,
-        effects: { meters: { autoridade: -1 } },
+        consequence: {
+          delay: 1,
+          effects: { meters: { autoridade: -1 } },
+          letter: {
+            title: 'As fazendas do Uíge estão a fechar',
+            from: 'Anacleto Bento',
+            role: 'Agricultor português no Uíge',
+            portrait: 'anacleto',
+            paragraphs: [
+              'Senhor Presidente, sem estradas, o café apodrece nos armazéns e os colonos vão-se. Vinte e duas famílias embarcaram este mês para Luanda; outras tantas escrevem para o Brasil.',
+              'Já não lhe peço nada. Só lhe digo que o Norte que o senhor quer defender está a ser abandonado por quem o defendia.',
+            ],
+          },
+        },
       },
     ],
   },
@@ -726,13 +921,39 @@ export const REQUESTS: RequestDef[] = [
         id: 'sim',
         label: 'Falar ao País sobre as famílias e os soldados',
         cost: 0,
-        effects: { meters: { opiniao: 1.5, autoridade: -0.5 } },
+        consequence: {
+          delay: 1,
+          effects: { meters: { opiniao: 1.5, autoridade: -0.3 } },
+          letter: {
+            title: 'As mães ouviram o seu discurso',
+            from: 'D. Aida Ramalho',
+            role: 'Mãe de um universitário convocado',
+            portrait: 'aida',
+            paragraphs: [
+              'Senhor Presidente, ouvi o seu discurso na rádio, sentada com outras mães de Coimbra. Quando o senhor disse que os soldados de África não são números, uma delas chorou e outra disse: «finalmente».',
+              'O meu Manuel leu-o em voz alta no quartel, diz ele. Os oficiais não gostaram. As mães, essas, ouviram.',
+            ],
+          },
+        },
       },
       {
         id: 'nao',
         label: 'Não fazer promessas sobre a guerra',
         cost: 0,
-        effects: { meters: { autoridade: 0.5, opiniao: -0.8 } },
+        consequence: {
+          delay: 1,
+          effects: { meters: { autoridade: 0.4, opiniao: -0.8 } },
+          letter: {
+            title: 'As mães de Coimbra leram os jornais',
+            from: 'D. Aida Ramalho',
+            role: 'Mãe de um universitário convocado',
+            portrait: 'aida',
+            paragraphs: [
+              'Senhor Presidente, o seu discurso falou da Nação, do Ultramar e da história. Não falou dos nossos filhos.',
+              'As mães de Coimbra leram os jornais e guardaram-nos. O meu Manuel continua a escrever-me; eu continuo a ler-lhe as cartas em voz alta para as outras.',
+            ],
+          },
+        },
       },
     ],
   },
@@ -756,19 +977,58 @@ export const REQUESTS: RequestDef[] = [
         id: 'sim',
         label: 'Conceder os 110 milhares de contos',
         cost: 110,
-        effects: { angola: { controlo: 2, equipamento: 2 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: 2, equipamento: 2 } },
+          letter: {
+            title: 'Os camiões chegaram ao Leste',
+            from: 'General Venâncio Deslandes',
+            role: 'Governador-Geral e Comandante-Chefe de Angola',
+            portrait: 'deslandes',
+            paragraphs: [
+              'Senhor Presidente, os camiões e as picadas novas puseram o Leste ao alcance das colunas. Duas bases da guerrilha foram encontradas antes de serem ocupadas.',
+              'O comandante do Leste pediu-me para lhe dizer que, pela primeira vez, a iniciativa é nossa.',
+            ],
+          },
+        },
       },
       {
         id: 'parcial',
         label: 'Conceder em parte — 55 milhares',
         cost: 55,
-        effects: { angola: { controlo: 0.8, equipamento: 0.8 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: 0.8, equipamento: 0.8 } },
+          letter: {
+            title: 'Meio caminho para o Leste',
+            from: 'General Venâncio Deslandes',
+            role: 'Governador-Geral e Comandante-Chefe de Angola',
+            portrait: 'deslandes',
+            paragraphs: [
+              'Senhor Presidente, 55 milhares compraram quatro camiões e abriram metade do caminho para o Leste. A outra metade continua por abrir, e a guerrilha já lá chegou primeiro.',
+              'Ficámos com a iniciativa em metade do terreno.',
+            ],
+          },
+        },
       },
       {
         id: 'nao',
         label: 'Recusar — o Leste que espere',
         cost: 0,
-        effects: { angola: { controlo: -1 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: -1 } },
+          letter: {
+            title: 'O Leste ficou à espera',
+            from: 'General Venâncio Deslandes',
+            role: 'Governador-Geral e Comandante-Chefe de Angola',
+            portrait: 'deslandes',
+            paragraphs: [
+              'Senhor Presidente, sem camiões nem estradas, o Leste ficou entregue a si próprio. A guerrilha instalou-se em duas povoações antes de os nossos homens lá chegarem.',
+              'Cumpri a sua ordem. Registo apenas que a ordem custou território.',
+            ],
+          },
+        },
       },
     ],
   },
@@ -783,20 +1043,46 @@ export const REQUESTS: RequestDef[] = [
     summary: '60 milhares de contos para uma enfermaria e uma escola de enfermeiras em Uíge.',
     letter: [
       'Senhor Presidente, as missões do Norte enchem-se de doentes que não têm onde ser tratados. Peço 60 milhares de contos para uma enfermaria em Uíge e para ensinar raparigas da terra a tratar dos seus.',
-      'Não lhe peço médicos: pede-lhe gente da terra, que fique quando nós nos formos.',
+      'Não lhe peço médicos: peço-lhe gente da terra, que fique quando nós nos formos.',
     ],
     options: [
       {
         id: 'sim',
         label: 'Conceder os 60 milhares de contos',
         cost: 60,
-        effects: { angola: { apoio: 1.5 }, meters: { internacional: 0.4 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 1.5 }, meters: { internacional: 0.4 } },
+          letter: {
+            title: 'A enfermaria de Uíge abriu',
+            from: 'Padre Manuel Torres',
+            role: 'Missionário no Norte de Angola',
+            portrait: 'padre',
+            paragraphs: [
+              'Senhor Presidente, a enfermaria de Uíge abriu com doze camas e nove raparigas a aprender a tratar dos doentes. Duas delas já sabem pôr uma sutura e dar injeções.',
+              'No primeiro mês, atenderam cento e sessenta pessoas. Destas, cento e cinquenta nunca tinham visto um enfermeiro.',
+            ],
+          },
+        },
       },
       {
         id: 'nao',
         label: 'Recusar — não há verba para enfermarias',
         cost: 0,
-        effects: { angola: { apoio: -0.6 } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: -0.6 } },
+          letter: {
+            title: 'A enfermaria não abriu',
+            from: 'Padre Manuel Torres',
+            role: 'Missionário no Norte de Angola',
+            portrait: 'padre',
+            paragraphs: [
+              'Senhor Presidente, a enfermaria não abriu. Continuamos a tratar os doentes no chão da sacristia, com os poucos remédios que mandam as senhoras de Braga.',
+              'Uma das raparigas que eu queria mandar estudar foi para o Congo. Não lhe digo para onde foi; digo-lhe só que tinha jeito para curar.',
+            ],
+          },
+        },
       },
     ],
   },

@@ -119,13 +119,13 @@ describe('simulation core', () => {
     expect(s.theatres.mocambique).toBeDefined();
   });
 
-  it('runs a full historical-like playthrough with 6 turns and 15 scenes after the prologue', () => {
+  it('runs a full historical-like playthrough with 6 turns and 19 scenes after the prologue', () => {
     const { state, scenesSeen } = playFull({}, historicalOrders);
     expect(state.phase).toBe('epilogue');
     expect(state.turn).toBe(LAST_TURN);
     expect(state.reports).toHaveLength(6);
     expect(state.endingId).toBeTruthy();
-    expect(scenesSeen).toHaveLength(15);
+    expect(scenesSeen).toHaveLength(19);
     expect(state.casualties.militares).toBeGreaterThan(200);
     expect(state.casualties.civis).toBeGreaterThan(2000);
     expect(state.history).toHaveLength(1 + scenesSeen.length);
@@ -281,7 +281,8 @@ describe('simulation core', () => {
     expect(SCENES.filter((s) => s.turn === -1)).toHaveLength(1);
     expect(SCENES.filter((s) => s.turn === 0)).toHaveLength(3);
     expect(SCENES.filter((s) => s.turn === 1)).toHaveLength(3);
-    expect(SCENES.filter((s) => s.turn === 2)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 5)).toHaveLength(3);
+    expect(SCENES.filter((s) => s.turn === 2)).toHaveLength(3);
     expect(SCENES.filter((s) => s.turn === 1).every((s) => !s.when)).toBe(true);
     // a fresh turn keeps briefing phase
     let s = startPrologue(createInitialState());

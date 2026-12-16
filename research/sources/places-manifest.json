@@ -1,0 +1,20 @@
+{
+  "lisboa": {
+    "id": "lisboa",
+    "person": "Praça do Comércio (Lisboa)",
+    "file": "/places/lisboa.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Pra%C3%A7a_do_Com%C3%A9rcio_and_Baixa_Pombalina_(cropped_and_retouched).jpg",
+    "sourceFile": "Aerial_view_of_Praça_do_Comércio_and_Baixa_Pombalina_(cropped_and_retouched).jpg",
+    "license": "CC BY 2.0",
+    "author": "Deensel"
+  },
+  "luanda": {
+    "id": "luanda",
+    "place": "Luanda bay skyline",
+    "file": "/places/luanda.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Luanda_Skyline_-_Angola_2015.jpg",
+    "sourceFile": "File:Luanda Skyline - Angola 2015.jpg",
+    "license": "CC BY 2.0",
+    "author": "David Stanley from Nanaimo, Canada"
+  }
+}

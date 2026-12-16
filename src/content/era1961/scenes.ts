@@ -476,6 +476,75 @@ export const SCENES: SceneDef[] = [
   },
 
   {
+    id: 't2_rostos',
+    turn: 2,
+    eyebrow: 'Gabinete do Presidente do Conselho · Audiências de Novembro',
+    dateLabel: 'Novembro de 1961',
+    title: 'O que se semeou',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Novembro de 1961. O gabinete recebe esta semana gente que veio trazer notícias do que se decidiu nos meses anteriores. Não há protocolo nem fotógrafos: há cartas, mãos e rostos.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Padre Manuel Torres',
+        role: 'Missionário no Norte de Angola',
+        when: (s) => s.flags.ans_req_refugiados === 'sim',
+        text: 'Senhor Presidente, venho de Uíge. Os acampamentos têm telhado, há sopa todas as noites e as crianças voltaram a dormir sem frio. Esta semana ninguém me chamou para enterrar ninguém.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.ans_req_refugiados === 'nao',
+        text: 'O Padre Manuel Torres não veio. Mandou uma carta de duas linhas: «As chuvas levaram três crianças de uma só família. Enterrei-as eu. Rezo pelo senhor Presidente.»',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Joaquim Mbala',
+        role: 'Professor primário em Malanje',
+        when: (s) => s.flags.ans_req_escola === 'sim' || s.flags.ans_req_escola === 'parcial',
+        text: 'Senhor Presidente, a escola de Malanje abriu. Quarenta e cinco crianças têm banco e livro; as mães mandam-me perguntar se para o ano há segunda sala. Vim de propósito a Lisboa para lhe dizer isto.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.ans_req_escola === 'nao',
+        text: 'O Dr. Joaquim Mbala escreveu uma carta curta: «A escola continua fechada. Quarenta e cinco crianças continuam à porta. Não as esqueci, nem me esqueci do senhor.»',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Capitão Álvaro Mendes',
+        role: 'Oficial do Exército em Angola',
+        when: (s) => s.flags.ans_req_guias === 'sim',
+        text: 'Senhor Presidente, sou o capitão Mendes. Vim de licença e pedi para lhe agradecer: os guias abriram-nos as picadas e chegámos antes da UPA. Os meus homens já não dizem que estão sozinhos.',
+      },
+    ],
+    daysLater: 'Na semana seguinte',
+    choices: [
+      {
+        id: 'prometer_mais',
+        label: 'Prometer mais meios às obras que estão a resultar.',
+        effects: { reservas: -30, angola: { apoio: 1 } },
+        outcome:
+          'Salazar autoriza um reforço discreto para as escolas e os acampamentos que já funcionam. O dinheiro sai das reservas sem passar pelo Conselho. O Padre Torres escreve a agradecer; o Dr. Mbala manda dizer que a segunda sala já tem planta.',
+      },
+      {
+        id: 'rumo',
+        label: 'Manter o rumo: o que foi decidido, decidido fica.',
+        effects: { meters: { autoridade: 0.5 } },
+        outcome:
+          'Sem novas promessas nem novos gastos, o gabinete fecha a semana como a abriu. Quem saiu satisfeito voltará a pedir; quem saiu de mãos vazias escreverá outra vez. O Presidente do Conselho não deve favores a ninguém.',
+      },
+      {
+        id: 'imprensa',
+        label: 'Chamar a imprensa para mostrar as obras que se fizeram.',
+        effects: { meters: { opiniao: 0.8, autoridade: -0.3 } },
+        outcome:
+          'A fotografia das crianças de Malanje com livros novos sai em três jornais. O País comove-se; os adversários do Ministro Moreira perguntam por que razão as obras só aparecem quando há fotógrafos. O Dr. Mbala sorri sem jeito para a câmara.',
+      },
+    ],
+  },
+
+  {
     id: 't2_balanco',
     turn: 2,
     eyebrow: 'Conselho de Ministros · Fim de ano',
@@ -580,6 +649,75 @@ export const SCENES: SceneDef[] = [
         },
         outcome:
           'A Cidade Universitária é evacuada sem cargas, e uma comissão mista estuda o regimento das associações. Caetano não se demite, mas também não ganha. Os estudantes voltam às aulas com a sensação de que ganharam meias vitórias. Em Lisboa e em Coimbra, o movimento continua vivo, à espera de outra ocasião.',
+      },
+    ],
+  },
+
+  {
+    id: 't3_o_que_o_norte_pede',
+    turn: 3,
+    eyebrow: 'Gabinete do Presidente do Conselho · Março de 1962',
+    dateLabel: 'Março de 1962',
+    title: 'O que o Norte pede',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Março de 1962. Chegam do Ultramar as notícias do que os postos médicos, as escolas e os livros compraram — ou não compraram.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'General Venâncio Deslandes',
+        role: 'Governador-Geral e Comandante-Chefe de Angola',
+        when: (s) => s.flags.ans_req_deslandes_saude === 'sim',
+        text: 'Senhor Presidente, o posto médico de Uíge atendeu duzentas pessoas no primeiro mês. Os sobas das sanzalas vizinhas já não vão pedir justiça à UPA: vêm bater à porta do administrador.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.ans_req_deslandes_saude === 'nao',
+        text: 'O posto médico não abriu. Em Uíge, os doentes continuam a ser levados de carroça a Malanje, quando há carroça. O administrador escreve que os chefes das sanzalas deixaram de aparecer.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Joaquim Mbala',
+        role: 'Professor primário em Malanje',
+        when: (s) => s.flags.ans_req_mbala_2 === 'sim',
+        text: 'Senhor Presidente, as lanternas estão acesas até às nove da noite em Malanje. Trinta crianças estudam depois do jantar; os pais pagam-me em milho e em galinhas o que o Estado não paga.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Aida Ramalho',
+        role: 'Mãe de um universitário convocado',
+        when: (s) => s.flags.ans_req_aida_2 === 'sim',
+        text: 'Senhor Presidente, as mães de Coimbra ouviram o seu discurso. O meu Manuel leu-o em voz alta no quartel e os oficiais fizeram cara feia — mas as mães, essas, ouviram.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.ans_req_aida_2 === 'nao',
+        text: 'As mães de Coimbra leram os jornais e não encontraram lá os nomes dos filhos. D. Aida Ramalho voltou a escrever, em papel de carta escolar: «O senhor falou da Nação. Nós somos a Nação que tem filhos em Angola».',
+      },
+    ],
+    daysLater: 'Dias depois',
+    choices: [
+      {
+        id: 'discurso',
+        label: 'Citar estas obras no discurso de Páscoa, sem prometer mais nada.',
+        effects: { meters: { opiniao: 0.8, autoridade: 0.3 } },
+        outcome:
+          'O discurso de Páscoa enumera escolas, postos médicos e estradas com números exactos. É seco, quase contabilístico, e por isso mesmo ninguém o pode acusar de demagogia. Em Malanje, o Dr. Mbala manda afixar o recorte na parede da escola.',
+      },
+      {
+        id: 'dobro',
+        label: 'Prometer o dobro para o ano.',
+        effects: { meters: { opiniao: 0.5, autoridade: -0.5 } },
+        outcome:
+          'O gabinete anuncia que as obras vão duplicar em 1963. O Padre Torres agradece; o Ministro das Finanças pede para falar consigo antes do próximo orçamento. As promessas de hoje são as contas de amanhã.',
+      },
+      {
+        id: 'feito',
+        label: 'Dizer que o Governo já fez o que podia.',
+        effects: { meters: { autoridade: 0.6, opiniao: -0.8 } },
+        outcome:
+          'A frase sai curta e definitiva: «O Governo fez o que estava ao seu alcance». Em Lisboa, os jornais da situação aplaudem a firmeza. No Norte, quem esperava mais encolhe os ombros e volta para casa.',
       },
     ],
   },
@@ -758,6 +896,54 @@ export const SCENES: SceneDef[] = [
   },
 
   {
+    id: 't4_leste',
+    turn: 4,
+    eyebrow: 'Correspondência militar · Leste de Angola',
+    dateLabel: 'Agosto de 1962',
+    title: 'Notícias do Leste',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Agosto de 1962. Sobre a mesa do gabinete está uma carta escrita à máquina, em papel de carta militar, com o carimbo do Leste de Angola. O chefe de gabinete leu-a antes de a entregar.',
+      },
+      {
+        kind: 'document',
+        text: 'QUARTEL DO LESTE, AGOSTO DE 1962 — Senhor Presidente do Conselho. Escrevo-lhe do Leste, onde fui colocado com a minha companhia. Aqui não há estradas, há picadas; não há fazendas, há mato. A FNLA e o MPLA já aparecem em povoações onde ainda ontem só havia bandeira portuguesa. Os meus homens são bons; faltam-lhes camiões, guias e pão. Se me perguntar por que escrevo a Vossa Excelência e não ao meu comandante, respondo: porque o meu comandante escreve números, e eu escrevo nomes. Capitão Álvaro Mendes.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Nuno de Vasconcelos',
+        role: 'Chefe de Gabinete',
+        text: 'Senhor Presidente, o capitão Mendes não pede nada para si: pede camiões, guias e pão para os homens. Se lhe respondermos, saberemos amanhã se o Leste está perdido. Se não respondermos, saberemos de qualquer maneira.',
+      },
+    ],
+    daysLater: 'Duas semanas depois',
+    choices: [
+      {
+        id: 'reforcar',
+        label: 'Responder-lhe e mandar abrir caminho para o Leste.',
+        effects: { reservas: -40, angola: { controlo: 0.8, equipamento: 1 }, meters: { exercito: 0.6 } },
+        outcome:
+          'Partem de Luanda quatro camiões, dois bulldozers e um destacamento de guias. O capitão Mendes responde por telegrama, três palavras: «Chegámos. Obrigado. Mendes.» As reservas descem 40 milhares de contos; o dispositivo no Leste respira.',
+      },
+      {
+        id: 'arquivar',
+        label: 'Guardar a carta no arquivo reservado.',
+        effects: { meters: { autoridade: 0.4, opiniao: -0.4 } },
+        outcome:
+          'A carta é arquivada numa pasta com o carimbo «Pessoal e reservado». Ninguém em Lisboa volta a falar do Leste esta semana. No fim do mês, o capitão Mendes escreve outra vez — e desta vez não escreve a Vossa Excelência.',
+      },
+      {
+        id: 'chamar',
+        label: 'Chamá-lo a Lisboa para depor no Conselho.',
+        effects: { reservas: -10, angola: { controlo: -0.3 }, meters: { exercito: 0.8, opiniao: 0.4 } },
+        outcome:
+          'O capitão Mendes viaja de Luanda a Lisboa, farda lavada, e fala durante uma hora ao Conselho de Ministros. Ninguém o interrompe. Dois generais saem da sala em silêncio; o País lê no dia seguinte que «um oficial do Leste esteve com o Presidente do Conselho».',
+      },
+    ],
+  },
+
+  {
     id: 't4_estudos',
     turn: 4,
     eyebrow: 'Ministério do Ultramar · Decreto-Lei',
@@ -930,4 +1116,68 @@ export const SCENES: SceneDef[] = [
       },
     ],
   },
+  {
+    id: 't5_natal',
+    turn: 5,
+    eyebrow: 'Palácio de São Bento · Véspera de Natal de 1962',
+    dateLabel: 'Dezembro de 1962',
+    title: 'O Natal de 1962',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Dezembro de 1962. Lisboa enfeita-se para o Natal. No gabinete, o chefe de gabinete pousa sobre a mesa um embrulho pequeno e três cartas que chegaram do Norte e de Coimbra.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Aida Ramalho',
+        role: 'Mãe de um universitário convocado',
+        when: (s) => s.flags.ans_req_estudantes === 'sim',
+        text: 'Senhor Presidente, o meu Manuel está de licença e veio passar o Natal a casa. Trouxe uma fotografia do quartel e uma carta para o senhor. Não lhe digo que a guerra acabou; digo-lhe que, este ano, a cadeira dele está à mesa.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Aida Ramalho',
+        role: 'Mãe de um universitário convocado',
+        when: (s) => s.flags.ans_req_estudantes === 'nao',
+        text: 'Senhor Presidente, o meu Manuel não vem passar o Natal. Ficou em Angola, de serviço. Mandei-lhe uma encomenda com doce e meias; não sei se chega. Sei que a cadeira dele continua vazia à mesa.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Padre Manuel Torres',
+        role: 'Missionário no Norte de Angola',
+        when: (s) => s.flags.ans_req_padre_2 === 'sim',
+        text: 'Senhor Presidente, a enfermaria de Uíge tem hoje nove raparigas a tratar dos doentes e doze camas ocupadas. Este ano, pela primeira vez, celebrei a missa do Galo sem enterrar ninguém na véspera.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.ans_req_padre_2 === 'nao',
+        text: 'A enfermaria de Uíge não abriu. O Padre Torres não escreveu este Natal; mandou apenas uma imagem do Menino Jesus com uma nota de duas palavras: «Rezamos por Vossa Excelência».',
+      },
+    ],
+    daysLater: 'Na manhã de Natal',
+    choices: [
+      {
+        id: 'quartel',
+        label: 'Passar a consoada com as famílias dos soldados no Quartel-General.',
+        effects: { meters: { opiniao: 1, exercito: 0.5 } },
+        outcome:
+          'Salazar aparece de surpresa na messe do Quartel-General, onde estão as famílias dos soldados de licença. Não faz discurso: aperta mãos, pergunta nomes, promete lembrar-se. As fotografias correm o País no dia 26. Os soldados falam disso durante meses.',
+      },
+      {
+        id: 'gabinete',
+        label: 'Ficar no gabinete a despachar.',
+        effects: { meters: { autoridade: 0.5, opiniao: -0.5 } },
+        outcome:
+          'A luz do gabinete de São Bento fica acesa até tarde na noite de Natal. Os jornais escrevem que o Presidente do Conselho trabalha enquanto o País ceia. Em Coimbra, uma mãe lê a notícia e diz às outras: «Também eu trabalho, e não me fazem elogios».',
+      },
+      {
+        id: 'mesa',
+        label: 'Convidar D. Aida e o Padre Torres para a mesa presidencial.',
+        effects: { meters: { opiniao: 1.2, autoridade: -0.3 } },
+        outcome:
+          'A mesa do Presidente do Conselho tem este ano dois convidados que não estão nos anuários: uma mãe de Coimbra e um missionário do Norte. O País comenta; a ala dura estranha. D. Aida leva para casa uma recordação que nunca contará a ninguém.',
+      },
+    ],
+  },
+
 ];

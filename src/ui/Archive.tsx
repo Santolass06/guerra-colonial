@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { CODEX, type CodexEntry } from '../content/era1961/codex';
 import { CODEX_PORTRAITS } from '../content/era1961/portraits';
+import { CODEX_PLACES, PLACES } from '../content/era1961/places';
 import { Modal } from './Modal';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
@@ -21,6 +22,7 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
   const items = CODEX.filter((c) => c.category === category);
   const selected = CODEX.find((c) => c.id === selectedId) ?? items[0];
   const portraitKey = selected ? CODEX_PORTRAITS[selected.id] : undefined;
+  const place = selected ? PLACES[CODEX_PLACES[selected.id] ?? ''] : undefined;
 
   const selectCategory = (index: number) => {
     const c = CATEGORIES[index];
@@ -111,6 +113,14 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
                 <RichText text={p} onTerm={goToEntry} allowWikiLinks />
               </p>
             ))}
+            {place && (
+              <figure className="place-photo">
+                <img src={place.src} alt={place.name} loading="lazy" />
+                <figcaption>
+                  {place.name} · <span>{place.credit}</span>
+                </figcaption>
+              </figure>
+            )}
             {selected.fiction && (
               <p className="archive-fiction">
                 <strong>Ficção / história alternativa:</strong> {selected.fiction}

@@ -298,6 +298,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     const opt = req.options.find((o) => o.id === ans);
     if (!opt) continue;
     working = applyEffect(working, opt.effects);
+    working = applyEffect(working, { flags: { [`ans_${req.id}`]: opt.id } });
     committedItems.push({ title: req.title, answer: opt.label, cost: opt.cost });
   }
   const committed = requestCommitment(orders);

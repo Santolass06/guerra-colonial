@@ -52,6 +52,11 @@ export const INTERLUDES: Record<string, InterludeDef> = {
     days: 'Dois dias depois',
     line: 'Senhor Presidente, as comunicações com Goa cortaram-se ao princípio da tarde. Há notícias de barcos e aviões indianos.',
   },
+  t2_rostos: {
+    who: 'aide',
+    days: 'Dias depois',
+    line: 'Senhor Presidente, quem veio esta semana já partiu. O Dr. Mbala deixou uma lista de alunos; o padre deixou uma bênção; os outros deixaram contas.',
+  },
   t2_balanco: {
     who: 'secretary',
     days: 'Na véspera do Ano Novo',
@@ -61,6 +66,11 @@ export const INTERLUDES: Record<string, InterludeDef> = {
     who: 'aide',
     days: 'Dois dias depois',
     line: 'Senhor Presidente, a Cidade Universitária está ocupada pela Polícia de Choque. Há estudantes detidos e o reitor quer falar consigo.',
+  },
+  t3_o_que_o_norte_pede: {
+    who: 'secretary',
+    days: 'Alguns dias depois',
+    line: 'Senhor Presidente, as notícias do Norte e de Coimbra estão em cima da mesa. O que se prometeu no discurso já voltou em cartas.',
   },
   t3_reformas: {
     who: 'secretary',
@@ -72,6 +82,16 @@ export const INTERLUDES: Record<string, InterludeDef> = {
     days: 'Uma semana depois',
     line: 'Senhor Presidente, chegaram os relatórios de Angola. O comandante quer mais homens — ou mais asas.',
   },
+  t4_recepcao: {
+    who: 'secretary',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, o Palácio Foz ficou às escuras. Já vieram dois cartões de agradecimento e um pedido de explicações.',
+  },
+  t4_leste: {
+    who: 'aide',
+    days: 'Duas semanas depois',
+    line: 'Senhor Presidente, a carta do capitão Mendes foi respondida. O Leste deu sinal de vida — ou ficou à espera, conforme a sua ordem.',
+  },
   t4_estudos: {
     who: 'secretary',
     days: 'Alguns dias depois',
@@ -81,6 +101,11 @@ export const INTERLUDES: Record<string, InterludeDef> = {
     who: 'aide',
     days: 'Três dias depois',
     line: 'Senhor Presidente, o Conselho Ultramarino acabou de votar. O parecer segue para o seu gabinete.',
+  },
+  t5_natal: {
+    who: 'secretary',
+    days: 'Na manhã de Natal',
+    line: 'Senhor Presidente, é dia de Natal. Há gente à porta do gabinete que veio de longe para o ver — e o País está a olhar.',
   },
   t5_moreira: {
     who: 'secretary',

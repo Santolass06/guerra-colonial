@@ -73,14 +73,18 @@ async function main() {
     t1_chegada: 'locais',
     t1_onu: 'dialogo',
     t2_goa: 'poupar',
+    t2_rostos: 'prometer_mais',
     t2_balanco: 'franqueza',
     t3_estudantes: 'recuar',
+    t3_o_que_o_norte_pede: 'discurso',
     t3_reformas: 'apoiar',
+    t4_leste: 'reforcar',
     t4_estudos: 'alfabetizar',
     t4_guerra: 'angolanos',
     t4_recepcao: 'reformas',
     t5_conselho: 'autonomia',
     t5_moreira: 'manter',
+    t5_natal: 'quartel',
   };
 
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
@@ -155,14 +159,18 @@ async function main() {
       'As primeiras tropas': picks.t1_chegada,
       'Nova Iorque condena': picks.t1_onu,
       'Trinta e seis horas': picks.t2_goa,
+      'O que se semeou': picks.t2_rostos,
       'O balanço do ano': picks.t2_balanco,
       'A Cidade Universitária': picks.t3_estudantes,
+      'O que o Norte pede': picks.t3_o_que_o_norte_pede,
       'O Código e os colonos': picks.t3_reformas,
       'Estudos Gerais': picks.t4_estudos,
       'A guerrilha aprende': picks.t4_guerra,
       'Um brinde no Palácio Foz': picks.t4_recepcao,
+      'Notícias do Leste': picks.t4_leste,
       'O Conselho Ultramarino': picks.t5_conselho,
       'O ministro incómodo': picks.t5_moreira,
+      'O Natal de 1962': picks.t5_natal,
     };
     const pick = titleToPick[title] ?? (await page.locator('.choice-btn').first().getAttribute('data-choice'));
     await page.locator(`[data-choice="${pick}"]`).click();
@@ -286,32 +294,49 @@ async function main() {
   await page.locator('.archive-tab').nth(2).click();
   await page.waitForTimeout(250);
   await shot('12b-archive-timeline');
+  // A codex entry in «Cronologia e lugares» carries a credited place photograph.
+  await page.locator('.archive-item', { hasText: 'Abrilada' }).click();
+  const place = page.locator('.place-photo img');
+  await place.waitFor({ state: 'visible' });
+  await page.waitForFunction(() => {
+    const img = document.querySelector('.place-photo img');
+    return img && img.complete && img.naturalWidth > 0;
+  });
+  const placeCaption = await page.locator('.place-photo figcaption').innerText();
+  if (!placeCaption.includes('Fotografia:')) throw new Error('place photo missing credit: ' + placeCaption);
+  await page.waitForTimeout(250);
+  await shot('12c-archive-place-photo');
+  log.push('place photo ok: ' + placeCaption.replace(/\s+/g, ' ').trim());
   await page.getByRole('button', { name: 'Fechar arquivo' }).click();
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene('13-scene-goa');
+  await resolveScene('20-scene-o-que-se-semeou');
   await resolveScene();
   await ordersForTurn(2);
 
-  // Turn 3
+  // Turn 3 (three scenes: estudantes, o que o Norte pede, reformas)
   await page.waitForSelector('.briefing-screen');
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene('14-scene-crise-academica');
+  await resolveScene('21-scene-o-que-o-norte-pede');
   await resolveScene();
   await ordersForTurn(3);
 
-  // Turn 4 (three scenes this quarter: guerra, recepção no Palácio Foz, Estudos Gerais)
+  // Turn 4 (four scenes: guerra, recepção no Palácio Foz, Notícias do Leste, Estudos Gerais)
   await page.waitForSelector('.briefing-screen');
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene();
   await resolveScene('14c-scene-recepcao');
+  await resolveScene('22-scene-noticias-do-leste');
   await resolveScene();
   await ordersForTurn(4);
 
-  // Turn 5
+  // Turn 5 (three scenes: Conselho Ultramarino, Moreira, Natal de 1962)
   await page.waitForSelector('.briefing-screen');
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene();
   await resolveScene();
+  await resolveScene('23-scene-natal-de-1962');
   await ordersForTurn(5);
 
   // Epilogue
