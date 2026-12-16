@@ -2,6 +2,7 @@ import type { GameState, TurnReport } from '../sim/types';
 import { getBriefing, TURN_INFO } from '../content/era1961/briefings';
 import { computeSuccessor, getEnding, coupRisk, SUCCESSORS, type EndingId, type SuccessorId } from '../content/era1961/endings';
 import { privateEpilogue, privateStats } from '../content/era1961/private';
+import { bondStats } from '../content/era1961/relations';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { METER_KEYS, METER_LABELS } from '../sim/types';
@@ -126,6 +127,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const risk = coupRisk(state);
   const letters = state.inbox.filter((i) => i.turn === state.turn);
   const priv = privateStats(state);
+  const bonds = bondStats(state);
   const succFlag = state.flags.sucessor1968;
   const headName = typeof succFlag === 'string' && succFlag in SUCCESSORS ? SUCCESSORS[succFlag as SuccessorId].name : null;
   const climate =
@@ -277,6 +279,21 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
             </dl>
             <p className="private-note">{priv.casaNote}</p>
             <p className="private-note">{priv.saudeNote}</p>
+            <div className="bonds-block" data-testid="bonds" aria-label="Relações pessoais">
+              <h4 className="bonds-title">Relações</h4>
+              <ul className="bonds-list">
+                {bonds.map((b) => (
+                  <li key={b.id} className="bond-row" data-bond={b.id}>
+                    <div className="bond-head">
+                      <span className="bond-name">{b.name}</span>
+                      <span className="bond-level">{b.level}</span>
+                    </div>
+                    <span className="bond-role">{b.role}</span>
+                    <p className="bond-note">{b.note}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         </aside>
       </div>

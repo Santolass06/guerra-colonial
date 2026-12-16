@@ -18,6 +18,7 @@ import {
   privateStats,
 } from '../src/content/era1961/private';
 import { SCENES } from '../src/content/era1961/scenes';
+import { bondStats } from '../src/content/era1961/relations';
 import { INTERLUDES } from '../src/content/era1961/interludes';
 import { requestsForTurn } from '../src/content/era1961/requests';
 import type { GameState, Orders } from '../src/sim/types';
@@ -43,6 +44,42 @@ function runScenes(state: GameState, picks: Record<string, string>): GameState {
 }
 
 describe('private life layer (A casa de São Bento)', () => {
+  it('tracks qualitative relationship bonds with household and Captain Mendes', () => {
+    const fresh = createInitialState();
+    const base = bondStats(fresh);
+    expect(base.map((b) => b.id)).toEqual(['emilia', 'guedes', 'helena', 'mendes']);
+    expect(base.find((b) => b.id === 'emilia')?.level).toBe('Cordial');
+    expect(base.find((b) => b.id === 'guedes')?.level).toBe('Amigo');
+    expect(base.find((b) => b.id === 'mendes')?.level).toBe('Cordial');
+
+    const best: GameState = {
+      ...fresh,
+      flags: {
+        priv_t0: 'cozinha', priv_t1: 'caminhada', priv_t3: 'semana', priv_t5: 'ceia', priv_t7: 'ouvir',
+        priv_t10: 'visitar', priv_t12: 'tratamento', priv_t13: 'fundao', priv_t19: 'descanso', priv_t23: 'verdade',
+        ans_req_mendes_licencas: 'sim', ans_req_mendes_enfermaria: 'sim', ans_req_mendes_1973: 'rever', ans_req_mendes_1974: 'sim',
+      },
+    };
+    const top = bondStats(best);
+    expect(top.find((b) => b.id === 'emilia')?.level).toBe('Íntima');
+    expect(top.find((b) => b.id === 'guedes')?.level).toBe('Amigo de sempre');
+    expect(top.find((b) => b.id === 'helena')?.level).toBe('Lealdade incondicional');
+    expect(top.find((b) => b.id === 'mendes')?.level).toBe('Confiança');
+
+    const worst: GameState = {
+      ...fresh,
+      flags: {
+        priv_t1: 'trabalho', priv_t3: 'recusar', priv_t7: 'fechar', priv_t10: 'adiar', priv_t12: 'telefonar',
+        priv_t13: 'rotina', priv_t19: 'rotina', ans_req_mendes_licencas: 'nao', ans_req_mendes_enfermaria: 'nao',
+      },
+    };
+    const low = bondStats(worst);
+    expect(low.find((b) => b.id === 'emilia')?.level).toBe('Distante');
+    expect(low.find((b) => b.id === 'guedes')?.level).toBe('Afastado');
+    expect(low.find((b) => b.id === 'helena')?.level).toBe('Distante');
+    expect(low.find((b) => b.id === 'mendes')?.level).toBe('Decepcionado');
+  });
+
   it('authors one private scene per turn, each with deltas for every choice, interlude and codex-worthy cast', () => {
     expect(PRIVATE_SCENES).toHaveLength(24);
     expect(new Set(PRIVATE_SCENES.map((s) => s.turn))).toEqual(new Set(Array.from({ length: 24 }, (_, i) => i)));

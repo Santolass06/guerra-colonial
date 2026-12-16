@@ -2703,6 +2703,74 @@ html {
   color: var(--ink-soft);
 }
 
+.bonds-block {
+  border-top: 1px solid rgba(31, 27, 22, 0.18);
+  margin-top: 0.35rem;
+  padding-top: 0.55rem;
+}
+
+.bonds-title {
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 0.45rem;
+}
+
+.bonds-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.bond-row {
+  border-left: 2px solid rgba(31, 27, 22, 0.2);
+  padding-left: 0.55rem;
+}
+
+.bond-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.bond-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.bond-level {
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--oxblood-dark);
+  white-space: nowrap;
+}
+
+.bond-role {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+
+.bond-note {
+  margin: 0.15rem 0 0;
+  font-family: var(--serif);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
 .epilogue-private {
   border-left: 3px solid var(--oxblood);
   padding-left: 0.9rem;

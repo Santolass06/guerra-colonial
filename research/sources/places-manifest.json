@@ -16,5 +16,32 @@
     "sourceFile": "File:Luanda Skyline - Angola 2015.jpg",
     "license": "CC BY 2.0",
     "author": "David Stanley from Nanaimo, Canada"
+  },
+  "goa": {
+    "id": "goa",
+    "place": "Panaji (Goa) — vista da cidade",
+    "file": "/places/goa.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Goa,_India._A_view_of_Panjim.jpg",
+    "sourceFile": "File:Goa, India. A view of Panjim.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Fredericknoronha"
+  },
+  "bissau": {
+    "id": "bissau",
+    "place": "Bissau — cidade",
+    "file": "/places/bissau.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cidade_de_Bissau,_por_altura_das_Elei%C3%A7%C3%B5es_Gerais_de_13_de_Abril_de_2014.jpg",
+    "sourceFile": "File:Cidade de Bissau, por altura das Eleições Gerais de 13 de Abril de 2014.jpg",
+    "license": "Public domain",
+    "author": "VOA Português"
+  },
+  "maputo": {
+    "id": "maputo",
+    "place": "Maputo (Lourenço Marques) — baía e cidade",
+    "file": "/places/maputo.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Maputo_skyline_from_cruiseship_East_Africa_-_Flickr_-_moron_noodle.jpg",
+    "sourceFile": "File:Maputo skyline from cruiseship East Africa - Flickr - moron noodle.jpg",
+    "license": "CC BY 2.0",
+    "author": "Andrew Moir from Cape Town, South Africa"
   }
 }

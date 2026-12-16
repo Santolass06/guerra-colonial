@@ -467,6 +467,9 @@ async function main() {
   const privCasa = await page.locator('[data-testid="private-casa"]').innerText();
   if (privCasa !== 'Aquecida') throw new Error('expected private casa Aquecida after t0 cozinha, got ' + privCasa);
   log.push(`private card at turn 1: saúde=${privSaude}, casa=${privCasa}`);
+  const bondRows = await page.locator('.bond-row').count();
+  if (bondRows !== 4) throw new Error('expected 4 relationship bonds in briefing, got ' + bondRows);
+  log.push('bonds at turn 1: ' + (await page.locator('.bond-row .bond-level').allInnerTexts()).join(', '));
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene('11b-scene-gente-que-vem-de-longe');
   await resolveScene();
@@ -516,6 +519,15 @@ async function main() {
   await page.waitForTimeout(250);
   await shot('12c-archive-place-photo');
   log.push('place photo ok: ' + placeCaption.replace(/\s+/g, ' ').trim());
+  // Second place photo: Moçambique entry carries the Maputo photo with credit.
+  await page.locator('.archive-item').filter({ has: page.locator('strong', { hasText: 'Moçambique' }) }).first().click();
+  await page.waitForFunction(() => {
+    const cap = document.querySelector('.place-photo figcaption');
+    return cap && cap.textContent && cap.textContent.includes('Maputo');
+  });
+  const maputoCaption = await page.locator('.place-photo figcaption').innerText();
+  if (!maputoCaption.includes('Fotografia:')) throw new Error('Maputo photo missing credit: ' + maputoCaption);
+  log.push('place photo ok: ' + maputoCaption.replace(/\s+/g, ' ').trim());
   await page.getByRole('button', { name: 'Fechar arquivo' }).click();
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene('13-scene-goa');

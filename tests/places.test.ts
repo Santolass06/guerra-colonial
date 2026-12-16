@@ -11,7 +11,7 @@ import { OPERATIONS } from '../src/content/era1961/operations';
 describe('content integrity', () => {
   it('ships every credited place photograph and links it to existing codex entries', () => {
     const entries = Object.values(PLACES);
-    expect(entries.length).toBeGreaterThanOrEqual(2);
+    expect(entries.length).toBeGreaterThanOrEqual(5);
     for (const p of entries) {
       expect(p.credit.trim().length).toBeGreaterThan(0);
       expect(existsSync(resolve(process.cwd(), 'public', p.src.replace(/^\//, '')))).toBe(true);
