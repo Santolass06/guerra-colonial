@@ -876,6 +876,8 @@ export const EN_ROLES: Record<string, string> = {
   'Oficial do Exército em Angola': 'Army officer in Angola',
   'Governador-Geral da Guiné': 'Governor-General of Guinea',
   'Ministro dos Negócios Estrangeiros': 'Minister of Foreign Affairs',
+  'Governador-Geral e Comandante-Chefe da Guiné': 'Governor-General and Commander-in-Chief of Guinea',
+  'Governador-Geral de Moçambique': 'Governor-General of Mozambique',
 };
 
 export function roleInLang(role: string, lang: Lang): string {
@@ -1560,6 +1562,210 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
     options: {
       sim: { label: 'Order the casualty lists published at Christmas' },
       nao: { label: 'Keep secrecy: censorship does not publish casualties' },
+    },
+  },
+  req_mendes_enfermaria: {
+    title: 'A field infirmary in the East',
+    summary: '55 thousand contos for a surgical team and rapid evacuations in eastern Angola.',
+    letter: [
+      'Mr President, in the East a wounded man takes two days to reach a doctor — when he reaches one at all. I ask for 55 thousand contos for a field infirmary with a surgeon, sutures and an evacuation aircraft.',
+      'I do not ask you to end the war. I ask you not to let men who could live die on a stretcher.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 55 thousand contos',
+        letterTitle: 'The Eastern infirmary has opened',
+        letterParagraphs: [
+          'Mr President, the infirmary opened in a canvas tent with a surgeon from Luanda and twenty beds. In its first month it operated on thirty-two men and evacuated nine to the metropole.',
+          'One of them, a twenty-year-old second lieutenant, asked me to write to you: he wants to return to his company. I told him to learn to walk first.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 25 thousand',
+        letterTitle: 'An infirmary without a surgeon',
+        letterParagraphs: [
+          'Mr President, 25 thousand bought beds, bandages and a male nurse. The surgeon stayed in Luanda waiting for transport.',
+          'We do what we can with what we have. Right now that means dressing wounds and praying the evacuation arrives in time.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the wounded go to Luanda',
+        letterTitle: 'The wounded still travel to Luanda',
+        letterParagraphs: [
+          'Mr President, without an infirmary the wounded still take the road to Luanda. A sergeant died twenty kilometres from the hospital; his stretcher was changed hands three times.',
+          'The men do not complain about me. They complain about the Government, and I no longer correct them.',
+        ],
+      },
+    },
+  },
+  req_mbala_livros: {
+    title: 'Books and exercise books for the teachers’ course',
+    summary: '30 thousand contos for books, exercise books and supplies for the teachers’ course in Malanje.',
+    letter: [
+      'Mr President, the teachers’ course in Malanje is still running, but the students share three textbooks and write in used exercise books. I ask for 30 thousand contos for books, exercise books and chalk.',
+      'I do not ask for buildings: I ask for what goes into the hands of those who want to learn to teach.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 30 thousand contos',
+        letterTitle: 'The students now have books',
+        letterParagraphs: [
+          'Mr President, every student on the course received a textbook and a ream of paper. Classes are now full, and the women who teach in the villages came to ask for books for their schools.',
+          'One of the students, Mr Domingos, wrote on the first page: “to teach other people’s children”. That is far finer than any speech.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 15 thousand',
+        letterTitle: 'One book for every two students',
+        letterParagraphs: [
+          'Mr President, 15 thousand bought one book for every two students and chalk until the end of the year. They still study aloud, in pairs.',
+          'I do not dwell on what is missing; I only tell you that my students still write on folded paper.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — no funds for books',
+        letterTitle: 'The exercise books are still shared',
+        letterParagraphs: [
+          'Mr President, without books or exercise books the students keep sharing what they have. Two of the best dropped out this term.',
+          'I keep teaching. And I keep writing to you, because a teacher is also bound to report what happens in his classroom.',
+        ],
+      },
+    },
+  },
+  req_schulz_quadricula: {
+    title: 'Rice, roads and garrisons for the grid',
+    summary: '90 thousand contos for garrisons, roads, rice and wells in the villages of southern Guinea.',
+    letter: [
+      'Mr President, the grid demands presence and presence demands bread: without roads, rice and wells, the garrisons are left stranded and the populations leave. I ask for 90 thousand contos to open roads, garrison villages and buy seeds and rice.',
+      'Every village that stays on our side is a village the PAIGC cannot use at night.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 90 thousand contos',
+        letterTitle: 'The southern villages have roads and rice',
+        letterParagraphs: [
+          'Mr President, roads reached four villages, the wells are open and the garrisons have rice to cook. The chiefs of the south have begun sending their children to the post school.',
+          'The PAIGC still crosses the rivers at night, but it finds no dinner and no silence. The grid advances slowly — that is how it advances.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 45 thousand',
+        letterTitle: 'The grid reached half the villages',
+        letterParagraphs: [
+          'Mr President, 45 thousand opened one road and reinforced three garrisons. The central villages are still waiting.',
+          'I did what the escudos allowed. You will never hear me say it is enough.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — Guinea already costs too much',
+        letterTitle: 'The garrisons remain stranded',
+        letterParagraphs: [
+          'Mr President, without roads or rice the southern garrisons remain stranded and the villages count their options. Two have already sent word that they do not want a garrison beside them.',
+          'I obeyed your order. I only record that a grid without money is a map with points marked in pencil.',
+        ],
+      },
+    },
+  },
+  req_silvino_leste: {
+    title: 'Roads and schools in eastern Angola',
+    summary: '100 thousand contos to open roads and schools in the East before the guerrillas get there first.',
+    letter: [
+      'Mr President, in eastern Angola there are sand roads that end halfway and schools that have not yet begun. The FNLA and the MPLA are already there; if we do not arrive with roads and schools, they will arrive with flags. I ask for 100 thousand contos.',
+      'Whoever opens a road before the guerrillas does not have to conquer it afterwards.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 100 thousand contos',
+        letterTitle: 'The East has roads and two new schools',
+        letterParagraphs: [
+          'Mr President, the sand road reached two villages in the East and two schools opened with local teachers. Traders have begun sending lorries again.',
+          'The FNLA still crosses the border, but there is now an administrator, a school and a road where before there was only bush. The East is beginning to exist for the State.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 50 thousand',
+        letterTitle: 'One road and one school in the East',
+        letterParagraphs: [
+          'Mr President, 50 thousand extended the road and opened one school. The other village is still waiting for a roof.',
+          'It is half a road. In the East half a road is better than none — but you can still see the bush on both sides.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the East can wait',
+        letterTitle: 'The East is still waiting',
+        letterParagraphs: [
+          'Mr President, the East still has no road or school. In villages where there is no administrator yet, FNLA leaflets arrive before the schoolbooks.',
+          'I obeyed your order. I record that the East is large and that the patience of its people is smaller than it is.',
+        ],
+      },
+    },
+  },
+  req_almeida_norte: {
+    title: 'Garrisons and roads in northern Mozambique',
+    summary: '90 thousand contos for garrisons, roads and roofs in Cabo Delgado and Niassa.',
+    letter: [
+      'Mr President, FRELIMO has opened the third front and the North is exposed: posts with ten men, roads that end in the bush, villages without roofs. I ask for 90 thousand contos to garrison Cabo Delgado and Niassa and open roads to the plateau.',
+      'If the road arrives before FRELIMO, the plateau stays ours. If it arrives afterwards, it stays theirs.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 90 thousand contos',
+        letterTitle: 'The garrisons and roads of the North',
+        letterParagraphs: [
+          'Mr President, the garrisons of Cabo Delgado and Niassa received men and roofs, and the road reached the Maconde plateau. FRELIMO attacks continue, but they now meet garrisoned posts.',
+          'The Maconde chiefs came to shake my hand in Mueda. It is not peace; it is a front that can hold through the winter.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 45 thousand',
+        letterTitle: 'Half the garrisons of the North',
+        letterParagraphs: [
+          'Mr President, 45 thousand reinforced half the garrisons and extended the road to the first plateau. Niassa stayed as it was.',
+          'We did what we could. FRELIMO can count the escudos that arrive too.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — Mozambique has governed itself',
+        letterTitle: 'The North is exposed',
+        letterParagraphs: [
+          'Mr President, without reinforcements or roads the posts of the North remain exposed. FRELIMO attacked two villages in Cabo Delgado and settled on the Maconde plateau.',
+          'The province holds. But every month that passes costs more than the 90 thousand I asked for.',
+        ],
+      },
+    },
+  },
+  req_aida_feridos: {
+    title: 'The wounded men’s train',
+    summary: '40 thousand contos to bring wounded soldiers from Africa home to their parents for Christmas.',
+    letter: [
+      'Mr President, I have heard that there are wounded men from Guinea and Mozambique spending Christmas in the hospitals of Bissau and Lourenço Marques, far from their mothers. I ask for 40 thousand contos to bring those who can travel home by ship and train.',
+      'My Manuel is well, as well as one can be in Angola. Other mothers are not so lucky; at least let them have their sons at the table.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 40 thousand contos',
+        letterTitle: 'The wounded reached home for Christmas',
+        letterParagraphs: [
+          'Mr President, I do not know how to thank you: one hundred and twenty wounded men reached home before Christmas, some on crutches, some by ship and train, each with his mother at the door.',
+          'In Coimbra the mothers who received them say the Government, when it wants to, remembers people. I promised to write and tell you it was not only the newspapers that noticed.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 20 thousand',
+        letterTitle: 'Half the wounded reached home',
+        letterParagraphs: [
+          'Mr President, 20 thousand brought sixty wounded men home, while those from the islands stayed watching the mainland from afar.',
+          'It is a great deal for those who came. Little for those who stayed.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the wounded stay in military hospitals',
+        letterTitle: 'The military hospitals stayed full',
+        letterParagraphs: [
+          'Mr President, the wounded stayed in the hospitals of Bissau and Lourenço Marques. In Coimbra the mothers spent Christmas with a photograph on the table.',
+          'I do not write to accuse you. I write because I offered to help and promised to tell you what was happening.',
+        ],
+      },
     },
   },
 };
