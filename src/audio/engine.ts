@@ -107,16 +107,20 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
   },
   warroom: {
     bpm: 64,
-    chords: [DmAdd9, DmAdd9, BbMaj7, A7Sus4],
+    chords: [DmAdd9, DmAdd9, BbMaj7, A7Sus4, DmAdd9, GOverD, BbMaj7, A7Sus4],
     melody: [
       [null, null, null],
       [null, null, null],
+      [null, 69, null],
       [null, null, null],
+      [null, null, null],
+      [null, null, null],
+      [null, 67, null],
       [null, null, null],
     ],
-    padGain: 0.85,
-    feltGain: 0,
-    pluckGain: 0.22,
+    padGain: 0.72,
+    feltGain: 0.35,
+    pluckGain: 0.2,
     pulse: true,
     drone: 38,
   },
@@ -142,11 +146,19 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
       [55, 59, 62, 66],
       [47, 50, 54, 57],
       [45, 50, 52, 57],
+      [50, 54, 57, 62],
+      [55, 59, 62, 66],
+      [47, 50, 54, 57],
+      [45, 50, 52, 57],
     ],
     melody: [
       [69, null, null],
       [74, null, 76],
       [74, null, 73],
+      [74, null, null],
+      [null, null, null],
+      [69, null, 71],
+      [73, null, null],
       [74, null, null],
     ],
     padGain: 1,
@@ -427,7 +439,7 @@ class AudioDirector {
     if (!ctx) return;
     const barDur = beat * 3;
     const chord = spec.chords[barIndex % spec.chords.length];
-    this.pad(ctx, out, chord, time, barDur, spec.padGain);
+    this.pad(ctx, out, chord, time, barDur, spec.padGain * 0.9);
     if (spec.drone != null) {
       this.pad(ctx, out, [spec.drone], time, barDur, spec.padGain * 0.55, 480);
     }
@@ -435,18 +447,21 @@ class AudioDirector {
       const tenseNotes = this.tension === 2 ? [chord[0] + 1, chord[0] + 6] : [chord[0] + 7];
       this.pad(ctx, out, tenseNotes, time, barDur, spec.padGain * 0.25, 620);
     }
+    const cycle = Math.floor(barIndex / spec.melody.length);
     const row = spec.melody[barIndex % spec.melody.length];
     for (let b = 0; b < 3; b++) {
-      const note = row[b];
-      const t = time + b * beat;
+      let note = row[b];
+      const t = time + b * beat + (cycle % 2 === 1 ? 0.018 : 0);
       if (note != null) {
-        this.felt(ctx, out, note, t, 1.7 + beat, spec.feltGain * (b === 0 ? 1 : 0.85));
+        // Subtle variation on repeated cycles: move the echo an octave, never on the strong beat.
+        if (cycle % 2 === 1 && b !== 0) note = note >= 72 ? note - 12 : note + 12;
+        this.felt(ctx, out, note, t, 1.7 + beat, spec.feltGain * (b === 0 ? 1 : 0.82));
       }
       if (spec.pluckGain > 0 && (b === 0 || (b === 2 && barIndex % 2 === 1))) {
         const pn = b === 0 ? chord[chord.length - 1] : chord[1];
         this.pluck(ctx, out, pn, t + (b === 2 ? 0.02 : 0), spec.pluckGain);
       }
-      if (spec.pulse) this.pulse(ctx, out, t, beat * 0.45);
+      if (spec.pulse && barIndex % 2 === 0) this.pulse(ctx, out, t, beat * 0.45);
     }
   }
 

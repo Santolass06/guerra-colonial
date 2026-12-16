@@ -1,0 +1,91 @@
+/** Fictional aides of the private office who carry each consequence back to the President of the Council. */
+export const AIDES = {
+  aide: { name: 'Dr. Nuno de Vasconcelos', role: 'Chefe de Gabinete' },
+  secretary: { name: 'D. Helena de Sousa', role: 'Secretária particular' },
+} as const;
+
+export interface InterludeDef {
+  who: 'aide' | 'secretary';
+  days: string;
+  line: string;
+}
+
+/** One interlude per scene: shown "some days later", before the consequence is read. */
+export const INTERLUDES: Record<string, InterludeDef> = {
+  p_santa_maria: {
+    who: 'aide',
+    days: 'Duas semanas depois',
+    line: 'Senhor Presidente, o Santa Maria chegou ao Recife. Meio mundo fala do caso; as chancelarias esperam a nossa nota.',
+  },
+  t0_cassanje: {
+    who: 'secretary',
+    days: 'Alguns dias depois',
+    line: 'Senhor Presidente, os relatórios da Baixa do Cassange chegaram esta manhã. A Cotonang já mandou gente a Lisboa.',
+  },
+  t0_marco: {
+    who: 'aide',
+    days: 'Três dias depois',
+    line: 'Senhor Presidente, o Norte de Angola está em fogo. O Estado-Maior pede uma palavra sua antes do Conselho.',
+  },
+  t0_abrilada: {
+    who: 'secretary',
+    days: 'Na tarde seguinte',
+    line: 'Senhor Presidente, esta tarde houve movimento em São Bento. Os generais reuniram-se; o País ainda não sabe de nada.',
+  },
+  t1_chegada: {
+    who: 'aide',
+    days: 'Três semanas depois',
+    line: 'Senhor Presidente, os primeiros contingentes desembarcaram em Luanda. O comandante pede instruções por telegrama.',
+  },
+  t1_onu: {
+    who: 'secretary',
+    days: 'Uma semana depois',
+    line: 'Senhor Presidente, Nova Iorque votou. A Resolução 163 está em cima da sua mesa.',
+  },
+  t2_goa: {
+    who: 'aide',
+    days: 'Dois dias depois',
+    line: 'Senhor Presidente, as comunicações com Goa cortaram-se ao princípio da tarde. Há notícias de barcos e aviões indianos.',
+  },
+  t2_balanco: {
+    who: 'secretary',
+    days: 'Na véspera do Ano Novo',
+    line: 'Senhor Presidente, o ano está a acabar. O País pergunta o que lhe vamos dizer no fim do ano.',
+  },
+  t3_estudantes: {
+    who: 'aide',
+    days: 'Dois dias depois',
+    line: 'Senhor Presidente, a Cidade Universitária está ocupada pela Polícia de Choque. Há estudantes detidos e o reitor quer falar consigo.',
+  },
+  t3_reformas: {
+    who: 'secretary',
+    days: 'Alguns dias depois',
+    line: 'Senhor Presidente, o Código do Trabalho Rural está em cima da mesa. As associações de colonos pedem audiência.',
+  },
+  t4_guerra: {
+    who: 'aide',
+    days: 'Uma semana depois',
+    line: 'Senhor Presidente, chegaram os relatórios de Angola. O comandante quer mais homens — ou mais asas.',
+  },
+  t4_estudos: {
+    who: 'secretary',
+    days: 'Alguns dias depois',
+    line: 'Senhor Presidente, o decreto dos Estudos Gerais está pronto. O Ministro Moreira pede para lhe falar antes do Conselho.',
+  },
+  t5_conselho: {
+    who: 'aide',
+    days: 'Três dias depois',
+    line: 'Senhor Presidente, o Conselho Ultramarino acabou de votar. O parecer segue para o seu gabinete.',
+  },
+  t5_moreira: {
+    who: 'secretary',
+    days: 'Alguns dias depois',
+    line: 'Senhor Presidente, o Ministro Moreira espera lá fora. Metade do Governo pede a sua cabeça.',
+  },
+};
+
+export const DEFAULT_INTERLUDE: InterludeDef = {
+  who: 'aide',
+  days: 'Alguns dias depois',
+  line: 'Senhor Presidente, os despachos já seguiram. O que se passou nestes dias está no relatório que lhe deixo em cima da mesa.',
+};

@@ -14,7 +14,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'Nas horas seguintes o quadro completa-se. Na madrugada de 22 de janeiro, um comando de cerca de duas dezenas de portugueses e espanhóis tomou o navio. À frente deles, o capitão Henrique Galvão, antigo oficial do regime, exilado na Venezuela, que fala em nome de um "Diretório Revolucionário Ibérico de Libertação". A bordo seguiam cerca de seiscentos passageiros e trezentos e cinquenta tripulantes. O terceiro-piloto tentou resistir e foi morto a tiro.',
+        text: 'Nas horas seguintes o quadro completa-se. Na madrugada de 22 de janeiro, um comando de cerca de duas dezenas de portugueses e espanhóis tomou o navio. À frente deles, o capitão Henrique Galvão, antigo oficial do regime, exilado na Venezuela, que fala em nome de um "Directório Revolucionário Ibérico de Libertação". A bordo seguiam cerca de seiscentos passageiros e trezentos e cinquenta tripulantes. O terceiro-piloto tentou resistir e foi morto a tiro.',
       },
       {
         kind: 'narrator',
@@ -33,7 +33,7 @@ export const SCENES: SceneDef[] = [
         label: 'Pirataria é pirataria. Que se exija o navio e que Galvão seja tratado como criminoso comum.',
         effects: { meters: { autoridade: 2, internacional: -2, opiniao: 1 }, flags: { santaMariaDura: true } },
         outcome:
-          'A nota oficial não pronuncia a palavra política: fala de pirataria, de bandidos ao serviço de interesses estrangeiros. A imprensa da situação repete-a. Lá fora, porém, o nome de Galvão enche páginas de jornais e noticiários, e o Santa Maria — rebatizado Santa Liberdade — entra no Recife a 2 de fevereiro. Os passageiros desembarcam; os assaltantes recebem asilo no Brasil; o navio regressa ao Tejo a 16, embandeirado, como se nada fosse. O mundo viu o regime humilhado.',
+          'A nota oficial não pronuncia a palavra política: fala de pirataria, de bandidos ao serviço de interesses estrangeiros. A imprensa da situação repete-a. Lá fora, porém, o nome de Galvão enche páginas de jornais e noticiários, e o Santa Maria — rebaptizado Santa Liberdade — entra no Recife a 2 de fevereiro. Os passageiros desembarcam; os assaltantes recebem asilo no Brasil; o navio regressa ao Tejo a 16, embandeirado, como se nada fosse. O mundo viu o regime humilhado.',
       },
       {
         id: 'silencio',
@@ -150,7 +150,7 @@ export const SCENES: SceneDef[] = [
           flags: { rapidamenteEmForca: true },
         },
         outcome:
-          'A ordem sai nos dias seguintes, e a 13 de abril, à noite, Salazar anuncia ao país pelo rádio e pela televisão: «A explicação é Angola, e andar rapidamente e em força é o objetivo que vai pôr à prova a capacidade de decisão da Nação.» Nos dias seguintes, navios e aviões começam a despejar em Luanda os primeiros contingentes. O país percebe que há uma guerra; os que partem, também.',
+          'A ordem sai nos dias seguintes, e a 13 de abril, à noite, Salazar anuncia ao país pelo rádio e pela televisão: «A explicação é Angola, e andar rapidamente e em força é o objectivo que vai pôr à prova a capacidade de decisão da Nação.» Nos dias seguintes, navios e aviões começam a despejar em Luanda os primeiros contingentes. O país percebe que há uma guerra; os que partem, também.',
       },
       {
         id: 'limitado',
@@ -633,6 +633,57 @@ export const SCENES: SceneDef[] = [
         },
         outcome:
           'Chegam helicópteros e aviões de transporte; abrem-se pistas no interior. As colunas deixam de andar semanas a pé. O Governo ganha mobilidade sem chamar mais gente. Os pilotos e os pára-quedistas tornam-se a ponta de lança da guerra — e os oficiais da Força Aérea, os mais cansados de todos.',
+      },
+    ],
+  },
+
+  {
+    id: 't4_recepcao',
+    turn: 4,
+    eyebrow: 'Palácio Foz · Recepção da União Nacional',
+    dateLabel: 'Julho de 1962',
+    title: 'Um brinde no Palácio Foz',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'A União Nacional dá uma recepção no Palácio Foz. Salazar raramente comparece a festas; esta noite, aconselhado pelo chefe de gabinete, aparece. Copos de vinho do Porto, generais de gala, deputados e a imprensa da situação à porta. Lá dentro, três jornalistas estrangeiros conseguiram convite.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Nuno de Vasconcelos',
+        role: 'Chefe de Gabinete',
+        portrait: 'aide',
+        text: 'Senhor Presidente, o senhor ministro Moreira trouxe dois professores de Luanda. Se lhes falar esta noite, amanhã sabe-se em Nova Iorque; se não falar, sabe-se em Lisboa.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Adriano Moreira',
+        role: 'Ministro do Ultramar',
+        text: 'Senhor Presidente, basta uma palavra sua. Diga que o Ultramar não é uma fazenda e que a reforma continua — ou diga que está tudo como dantes, e eu saberei o que fazer amanhã.',
+      },
+    ],
+    daysLater: 'Na manhã seguinte',
+    choices: [
+      {
+        id: 'reformas',
+        label: 'Falar aos convidados: defender as reformas e prometer que continuam.',
+        effects: { meters: { internacional: 1, autoridade: -1, opiniao: 1 }, flags: { recepcaoReformista: true } },
+        outcome:
+          'O discurso é breve e frio, como sempre. Mas os jornalistas estrangeiros citam-no à letra e os professores de Luanda saem da sala com o passo mais firme. Nas mesas dos generais, alguém comenta que o Presidente do Conselho promete reformas a quem nunca as pediu. A ala dura toma nota mais uma vez.',
+      },
+      {
+        id: 'unidade',
+        label: 'Brindar à unidade do Estado Novo e não prometer nada de novo.',
+        effects: { meters: { autoridade: 2, opiniao: -1 }, flags: { recepcaoUnidade: true } },
+        outcome:
+          'O brinde é aplaudido de pé. Os generais e os deputados saem reconfortados: tudo continua como dantes. Os jornalistas estrangeiros escrevem que Lisboa preferiu não dizer nada; os professores de Luanda saem calados, sem saber o que os espera amanhã.',
+      },
+      {
+        id: 'sair',
+        label: 'Sair cedo, sem discurso: o gabinete espera.',
+        effects: { meters: { autoridade: 1, opiniao: -1, internacional: -1 }, flags: { recepcaoAusente: true } },
+        outcome:
+          'Salazar cumprimenta meia sala e retira-se antes do brinde. A recepção continua sem ele; a imprensa da situação fala de «trabalho que não espera». Lá fora, os jornais estrangeiros registam apenas uma ausência e perguntam o que ela significa.',
       },
     ],
   },

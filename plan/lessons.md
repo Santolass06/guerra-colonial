@@ -11,6 +11,9 @@
 
 | 2026-12-16 | Save loader trusted JSON shape: a corrupt save crashed the whole app to a blank page; modals lacked focus traps; new game wiped saves without confirmation. | Persistence and overlays built for the happy path only. | Shape validator + ErrorBoundary + corrupt notice; shared Modal with focus trap; confirm dialog; new game persisted immediately; QA checklist in research/qa. |
 
+| 2026-12-16 | First playable was too dry: no dialogue, no faces, automatic consequences, opaque budget effects, visible coup number, AO90/post-AO mixture, modal scroll chaining. | Playable slice validated systems and history but not the experience layer; no CEO playtest before. | CEO feedback adopted: beat-by-beat dialogue + portraits + days-later interludes; transparent allocation; % doctrine/branches; hidden coup score; pre-AO test; help legend; save/menu buttons; archive fixed and cross-linked. |
+| 2026-12-16 | Replied to CEO feedback by silently starting a large refactor instead of discussing it first. | Treated conversation as backlog. | Rule: read back the feedback, state agreements/disagreements/priorities, then execute; give small briefings with evidence. |
+
 ## Open watch-items
 - Never present remembered facts (history, tools, studios) as verified; go to sources.
 - Keep docs in English per the interview rule; talk to the CEO in Portuguese.

@@ -1,22 +1,39 @@
 import { useRef, useState } from 'react';
 import { CODEX, type CodexEntry } from '../content/era1961/codex';
+import { CODEX_PORTRAITS } from '../content/era1961/portraits';
 import { Modal } from './Modal';
+import { Portrait } from './Portrait';
+import { RichText } from './RichText';
 
 const CATEGORIES: CodexEntry['category'][] = ['Pessoas', 'Instituições e termos', 'Cronologia e lugares'];
 
-export function Archive({ onClose }: { onClose: () => void }) {
-  const [category, setCategory] = useState<CodexEntry['category']>('Pessoas');
-  const [selectedId, setSelectedId] = useState<string>(CODEX[0].id);
+interface ArchiveProps {
+  onClose: () => void;
+  initialEntryId?: string | null;
+}
+
+export function Archive({ onClose, initialEntryId }: ArchiveProps) {
+  const initial = initialEntryId ? CODEX.find((c) => c.id === initialEntryId) : undefined;
+  const [category, setCategory] = useState<CodexEntry['category']>(initial?.category ?? 'Pessoas');
+  const [selectedId, setSelectedId] = useState<string>(initial?.id ?? CODEX[0].id);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const items = CODEX.filter((c) => c.category === category);
   const selected = CODEX.find((c) => c.id === selectedId) ?? items[0];
+  const portraitKey = selected ? CODEX_PORTRAITS[selected.id] : undefined;
 
   const selectCategory = (index: number) => {
     const c = CATEGORIES[index];
     setCategory(c);
     const first = CODEX.find((x) => x.category === c);
     if (first) setSelectedId(first.id);
+  };
+
+  const goToEntry = (id: string) => {
+    const entry = CODEX.find((c) => c.id === id);
+    if (!entry) return;
+    setCategory(entry.category);
+    setSelectedId(entry.id);
   };
 
   const onTabKey = (e: React.KeyboardEvent, index: number) => {
@@ -81,11 +98,18 @@ export function Archive({ onClose }: { onClose: () => void }) {
           ))}
         </nav>
         {selected && (
-          <article className="archive-entry" aria-live="polite">
-            <p className="archive-kicker">{selected.kicker}</p>
-            <h3>{selected.name}</h3>
+          <article className="archive-entry" aria-live="polite" key={selected.id}>
+            <div className="archive-entry-head">
+              {portraitKey && <Portrait id={portraitKey} size="lg" showName={false} />}
+              <div>
+                <p className="archive-kicker">{selected.kicker}</p>
+                <h3>{selected.name}</h3>
+              </div>
+            </div>
             {selected.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
+              <p key={i}>
+                <RichText text={p} onTerm={goToEntry} allowWikiLinks />
+              </p>
             ))}
             {selected.fiction && (
               <p className="archive-fiction">

@@ -1,11 +1,13 @@
 import { METER_KEYS, METER_LABELS, type GameState, type MeterKey } from '../sim/types';
 import { TURN_INFO } from '../content/era1961/briefings';
-import { coupRisk } from '../content/era1961/endings';
 
 interface TopBarProps {
   state: GameState;
   onOpenArchive: () => void;
   onOpenSettings: () => void;
+  onOpenHelp: () => void;
+  onSave: () => void;
+  onMenu: () => void;
 }
 
 function meterTone(v: number): string {
@@ -14,12 +16,11 @@ function meterTone(v: number): string {
   return 'is-mid';
 }
 
-export function TopBar({ state, onOpenArchive, onOpenSettings }: TopBarProps) {
+export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSave, onMenu }: TopBarProps) {
   const isPrologue = state.turn < 0;
   const info = TURN_INFO[Math.min(Math.max(state.turn, 0), TURN_INFO.length - 1)];
   const chapter = isPrologue ? 'Prólogo · janeiro de 1961' : info.chapter;
   const period = isPrologue ? 'Lisboa' : info.period;
-  const risk = coupRisk(state);
 
   return (
     <header className="topbar" role="banner">
@@ -63,22 +64,21 @@ export function TopBar({ state, onOpenArchive, onOpenSettings }: TopBarProps) {
               <span className="chip-bar" aria-hidden="true"><i style={{ width: `${state.meters[k]}%` }} /></span>
             </div>
           ))}
-          <div
-            className={`chip chip-risk ${risk >= 50 ? 'is-danger' : ''}`}
-            role="group"
-            aria-label={`Risco de golpe militar: ${risk} de 100`}
-            title="Risco de golpe militar (0–100)"
-          >
-            <span className="chip-label" aria-hidden="true">Golpe</span>
-            <span className="chip-value" aria-hidden="true">{risk}</span>
-            <span className="chip-bar" aria-hidden="true"><i style={{ width: `${risk}%` }} /></span>
-          </div>
         </div>
       )}
 
       <div className="topbar-actions">
+        <button type="button" className="btn-ghost" onClick={onSave} title="Guardar progresso">
+          Guardar
+        </button>
+        <button type="button" className="btn-ghost" onClick={onMenu} title="Voltar ao menu principal">
+          Menu
+        </button>
         <button type="button" className="btn-ghost" onClick={onOpenArchive}>
           Arquivo
+        </button>
+        <button type="button" className="btn-ghost" onClick={onOpenHelp} title="Como ler os indicadores" aria-label="Ajuda: como ler os indicadores">
+          Ajuda
         </button>
         <button type="button" className="btn-ghost" onClick={onOpenSettings} aria-label="Definições">
           Definições

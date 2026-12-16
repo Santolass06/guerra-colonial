@@ -23,8 +23,10 @@ export function Modal({ labelledBy, onClose, children, className, testId }: Moda
   useEffect(() => {
     const dialog = dialogRef.current;
     const previous = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     dialog?.focus({ preventScroll: true });
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -59,7 +61,8 @@ export function Modal({ labelledBy, onClose, children, className, testId }: Moda
     document.addEventListener('keydown', onKeyDown, true);
     return () => {
       document.removeEventListener('keydown', onKeyDown, true);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       previous?.focus?.({ preventScroll: true });
     };
   }, []);

@@ -16,12 +16,29 @@ import {
   LAST_TURN,
   EXTRA_POOL,
 } from '../src/sim/engine';
-import { METER_KEYS, type GameState, type Orders } from '../src/sim/types';
+import { METER_KEYS, type DoctrineAxis, type GameState, type Orders } from '../src/sim/types';
 import { computeEndingId, coupRisk } from '../src/content/era1961/endings';
 import { SCENES } from '../src/content/era1961/scenes';
 
-function orders(partial: Partial<Orders> = {}): Orders {
-  return { ...emptyOrders(), ...partial, alloc: { ...emptyOrders().alloc, ...(partial.alloc ?? {}) } };
+type LegacyOrderInput = Partial<Omit<Orders, 'doutrina' | 'operacoes'>> & {
+  doutrina?: string | Record<DoctrineAxis, number>;
+  operacoes?: string[];
+  operacao?: string | null;
+};
+
+function orders(partial: LegacyOrderInput = {}): Orders {
+  const base = emptyOrders();
+  const { doutrina, operacao, operacoes, ...rest } = partial;
+  let doutrinaMix = base.doutrina;
+  if (typeof doutrina === 'string') {
+    doutrinaMix = { mobilidade: 0, ocupacao: 0, psicossocial: 0 };
+    const map: Record<string, DoctrineAxis> = { movel: 'mobilidade', ocupacao: 'ocupacao', psicossocial: 'psicossocial' };
+    doutrinaMix[map[doutrina] ?? 'mobilidade'] = 100;
+  } else if (doutrina) {
+    doutrinaMix = doutrina;
+  }
+  const ops = operacoes ?? (operacao ? [operacao] : []);
+  return { ...base, ...rest, alloc: { ...base.alloc, ...(partial.alloc ?? {}) }, ramos: { ...base.ramos, ...(partial.ramos ?? {}) }, doutrina: doutrinaMix, operacoes: ops };
 }
 
 function runScenes(state: GameState, picks: Record<string, string>): GameState {
@@ -65,17 +82,15 @@ function playFull(
   return { state: s, scenesSeen };
 }
 
+const histAlloc = { reforcos: 200, desenvolvimento: 150, educacao: 100, propaganda: 200, diplomacia: 150 };
 const historicalOrders = (turn: number, s: GameState): Orders => {
-  const base = orders({
-    alloc: { reforcos: 200, desenvolvimento: 150, educacao: 100, propaganda: 200, diplomacia: 150 },
-    doutrina: 'movel',
-  });
-  if (turn === 0) return { ...base, contingente: 15, operacao: null };
-  if (turn === 1) return { ...base, contingente: 5, operacao: s.theatres.angola.tropas + 5 >= 12 ? 'op_norte' : null };
-  if (turn === 2) return { ...base, contingente: 5, operacao: null };
-  if (turn === 3) return { ...base, contingente: 5, doutrina: 'ocupacao', operacao: null };
-  if (turn === 4) return { ...base, contingente: 5, operacao: s.theatres.angola.tropas + 5 >= 20 ? 'op_fronteira' : null };
-  return { ...base, contingente: 0, operacao: null };
+  const doutrina = turn >= 3 ? 'ocupacao' : 'movel';
+  if (turn === 0) return orders({ alloc: histAlloc, doutrina, contingente: 15 });
+  if (turn === 1) return orders({ alloc: histAlloc, doutrina, contingente: 5, operacao: s.theatres.angola.tropas + 5 >= 12 ? 'op_norte' : null });
+  if (turn === 2) return orders({ alloc: histAlloc, doutrina, contingente: 5 });
+  if (turn === 3) return orders({ alloc: histAlloc, doutrina, contingente: 5 });
+  if (turn === 4) return orders({ alloc: histAlloc, doutrina, contingente: 5, operacao: s.theatres.angola.tropas + 5 >= 20 ? 'op_fronteira' : null });
+  return orders({ alloc: histAlloc, doutrina, contingente: 0 });
 };
 
 describe('simulation core', () => {
@@ -93,13 +108,13 @@ describe('simulation core', () => {
     expect(s.theatres.mocambique).toBeDefined();
   });
 
-  it('runs a full historical-like playthrough with 6 turns and 13 scenes', () => {
+  it('runs a full historical-like playthrough with 6 turns and 14 scenes', () => {
     const { state, scenesSeen } = playFull({}, historicalOrders);
     expect(state.phase).toBe('epilogue');
     expect(state.turn).toBe(LAST_TURN);
     expect(state.reports).toHaveLength(6);
     expect(state.endingId).toBeTruthy();
-    expect(scenesSeen).toHaveLength(13);
+    expect(scenesSeen).toHaveLength(14);
     expect(state.casualties.militares).toBeGreaterThan(200);
     expect(state.casualties.civis).toBeGreaterThan(2000);
     expect(state.history).toHaveLength(1 + scenesSeen.length);

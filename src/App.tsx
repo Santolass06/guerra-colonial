@@ -73,6 +73,11 @@ export default function App() {
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [confirmNewOpen, setConfirmNewOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [archiveTarget, setArchiveTarget] = useState<string | null>(null);
+  const [atMenu, setAtMenu] = useState(false);
+  const [saveToast, setSaveToast] = useState<string | null>(null);
+  const toastTimer = useRef<number | null>(null);
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
   const lastAdvanceRef = useRef(0);
   const lastCouncilRef = useRef(0);
@@ -117,7 +122,7 @@ export default function App() {
     }
   }, [settings]);
 
-  const overlayOpen = archiveOpen || settingsOpen || confirmNewOpen;
+  const overlayOpen = archiveOpen || settingsOpen || confirmNewOpen || helpOpen;
 
   // Music director: one cue per phase, tension layer from state, duck under scenes and overlays.
   useEffect(() => {
@@ -188,9 +193,11 @@ export default function App() {
     }
     const fresh = startPrologue(createInitialState(1961));
     setSaved(null);
+    setAtMenu(false);
     setArchiveOpen(false);
     setSettingsOpen(false);
     setConfirmNewOpen(false);
+    setHelpOpen(false);
     setSaveNotice(false);
     setState(fresh);
     persist(fresh);
@@ -198,19 +205,44 @@ export default function App() {
 
   const requestNewGame = useCallback(() => {
     audioDirector.unlock();
-    if (saved) {
+    if (saved || state.phase !== 'start') {
       sfx('modal');
       setConfirmNewOpen(true);
     } else {
       doNewGame();
     }
-  }, [saved, doNewGame]);
+  }, [saved, state.phase, doNewGame]);
 
   const continueGame = useCallback(() => {
     audioDirector.unlock();
     sfx('click');
+    setAtMenu(false);
     if (saved) setState(saved);
   }, [saved]);
+
+  const showToast = useCallback((msg: string) => {
+    setSaveToast(msg);
+    if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setSaveToast(null), 2600);
+  }, []);
+
+  const saveNow = useCallback(() => {
+    audioDirector.unlock();
+    sfx('paper');
+    persist(state);
+    showToast('Progresso guardado');
+  }, [persist, state, showToast]);
+
+  const goMenu = useCallback(() => {
+    audioDirector.unlock();
+    sfx('modal');
+    persist(state);
+    setArchiveOpen(false);
+    setSettingsOpen(false);
+    setHelpOpen(false);
+    setConfirmNewOpen(false);
+    setAtMenu(true);
+  }, [persist, state]);
 
   const onChoose = useCallback(
     (choiceId: string) => {
@@ -270,9 +302,10 @@ export default function App() {
     });
   }, [persist]);
 
-  const openArchive = useCallback(() => {
+  const openArchive = useCallback((entryId?: string | null) => {
     audioDirector.unlock();
     sfx('modal');
+    setArchiveTarget(typeof entryId === 'string' ? entryId : null);
     setArchiveOpen(true);
   }, []);
 
@@ -280,6 +313,12 @@ export default function App() {
     audioDirector.unlock();
     sfx('modal');
     setSettingsOpen(true);
+  }, []);
+
+  const openHelp = useCallback(() => {
+    audioDirector.unlock();
+    sfx('modal');
+    setHelpOpen(true);
   }, []);
 
   const lastReport = useMemo(
@@ -293,7 +332,7 @@ export default function App() {
 
   const overlays = (
     <>
-      {archiveOpen && <Archive onClose={() => setArchiveOpen(false)} />}
+      {archiveOpen && <Archive onClose={() => setArchiveOpen(false)} initialEntryId={archiveTarget} />}
       {settingsOpen && (
         <Modal labelledBy="settings-title" onClose={() => setSettingsOpen(false)} testId="settings-modal">
           <h2 className="archive-title" id="settings-title">
@@ -420,6 +459,58 @@ export default function App() {
           </div>
         </Modal>
       )}
+      {helpOpen && (
+        <Modal labelledBy="help-title" onClose={() => setHelpOpen(false)} testId="help-modal">
+          <h2 className="archive-title" id="help-title">
+            Como ler o gabinete
+          </h2>
+          <div className="help-grid">
+            <div>
+              <h3>Indicadores nacionais (0–100)</h3>
+              <ul>
+                <li><strong>Tesouro</strong> — reservas em milhares de contos. Se ficarem negativas, há crédito e cortes.</li>
+                <li><strong>Economia</strong> — crescimento, investimento e confiança.</li>
+                <li><strong>Autoridade</strong> — capacidade do Governo para impor as suas decisões às elites e ao aparelho do Estado.</li>
+                <li><strong>Exército</strong> — coesão e lealdade das Forças Armadas; cai com purgas, baixas e cansaço.</li>
+                <li><strong>Opinião</strong> — moral do País e cansaço da guerra.</li>
+                <li><strong>Internacional</strong> — prestígio de Portugal na ONU e junto dos aliados.</li>
+                <li><strong>Ordem interna</strong> — controlo da dissidência pela PIDE, censura e polícia.</li>
+              </ul>
+              <p className="help-note">
+                O clima nos quartéis não tem número: lê-se nos relatórios, nas notícias e nas cenas. Quando o risco de
+                golpe sobe, os avisos aparecem nos relatórios e nas falas dos ministros.
+              </p>
+            </div>
+            <div>
+              <h3>Angola</h3>
+              <ul>
+                <li><strong>Controlo</strong> — presença efectiva do Estado no território (0–100%).</li>
+                <li><strong>Guerrilha</strong> — força da insurgência: homens, armas e redes (0–100).</li>
+                <li><strong>Apoio</strong> — colaboração das populações com a administração (0–100).</li>
+                <li><strong>Equipamento</strong> — material, aviação de transporte, comunicações e logística (0–100).</li>
+                <li><strong>Tropas</strong> — milhares de homens em campanha.</li>
+              </ul>
+              <h3>Dois tipos de texto</h3>
+              <p className="help-note">
+                As caixas em letra de máquina de escrever são <strong>documentos e jornais da época</strong> (relatórios
+                reservados, decretos, telegramas). A prosa normal é <strong>narração e drama</strong>: as cenas e os
+                diálogos são ficção histórica construída sobre factos documentados.
+              </p>
+              <h3>Retratos</h3>
+              <p className="help-note">
+                As fotografias históricas trazem o crédito do fotógrafo por baixo. As ilustrações — personagens
+                ficcionais ou figuras sem fotografia livre — não têm crédito de fotógrafo. Clica nas palavras
+                sublinhadas (Cotonang, UPA, sanzalas…) para abrir o Arquivo.
+              </p>
+            </div>
+          </div>
+          <div className="settings-actions">
+            <button type="button" className="btn-primary" onClick={() => setHelpOpen(false)}>
+              Entendido
+            </button>
+          </div>
+        </Modal>
+      )}
       {confirmNewOpen && (
         <Modal labelledBy="confirm-title" onClose={() => setConfirmNewOpen(false)} testId="confirm-modal">
           <h2 className="archive-title" id="confirm-title">
@@ -447,7 +538,7 @@ export default function App() {
     </div>
   );
 
-  if (state.phase === 'start') {
+  if (state.phase === 'start' || atMenu) {
     return (
       <>
         {liveRegion}
@@ -456,7 +547,7 @@ export default function App() {
           saveNotice={saveNotice}
           onNew={requestNewGame}
           onContinue={continueGame}
-          onOpenArchive={openArchive}
+          onOpenArchive={() => openArchive(null)}
           onOpenSettings={openSettings}
         />
         {overlays}
@@ -467,16 +558,30 @@ export default function App() {
   return (
     <div className={`app app-${state.phase}`}>
       {liveRegion}
-      <TopBar state={state} onOpenArchive={openArchive} onOpenSettings={openSettings} />
+      <TopBar
+        state={state}
+        onOpenArchive={() => openArchive(null)}
+        onOpenSettings={openSettings}
+        onOpenHelp={openHelp}
+        onSave={saveNow}
+        onMenu={goMenu}
+      />
       {state.phase === 'prologue' && <PrologueIntro onOpen={() => update(enterScenes(state, -1))} />}
-      {state.phase === 'scene' && <SceneView state={state} onChoose={onChoose} onContinue={onAdvanceScene} />}
+      {state.phase === 'scene' && (
+        <SceneView state={state} onChoose={onChoose} onContinue={onAdvanceScene} onOpenTerm={(id) => openArchive(id)} />
+      )}
       {state.phase === 'briefing' && <BriefingScreen state={state} onOpenCouncil={onOpenCouncil} />}
       {state.phase === 'warroom' && <WarRoom state={state} onConfirm={onConfirmOrders} />}
       {state.phase === 'report' && lastReport && <ReportView state={state} report={lastReport} onNext={onNextTurn} />}
       {state.phase === 'epilogue' && (
-        <EpilogueScreen state={state} onNewGame={requestNewGame} onOpenArchive={openArchive} />
+        <EpilogueScreen state={state} onNewGame={requestNewGame} onOpenArchive={() => openArchive(null)} />
       )}
       {overlays}
+      {saveToast && (
+        <div className="toast" role="status" aria-live="polite">
+          {saveToast}
+        </div>
+      )}
     </div>
   );
 }

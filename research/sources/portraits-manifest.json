@@ -1,0 +1,74 @@
+{
+  "salazar": {
+    "id": "salazar",
+    "person": "António de Oliveira Salazar",
+    "file": "/portraits/salazar.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Salazar_from_General_Directorate_of_Security_HQ_(no_watermark).jpg",
+    "sourceFile": "Official_portrait_of_Salazar_from_General_Directorate_of_Security_HQ_(no_watermark).jpg",
+    "license": "Public domain",
+    "author": "Manuel Alves de San Payo"
+  },
+  "tomas": {
+    "id": "tomas",
+    "person": "Américo Tomás",
+    "file": "/portraits/tomas.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Fotografia_oficial_do_Presidente_da_Rep%C3%BAblica_Am%C3%A9rico_Tom%C3%A1s.jpg",
+    "sourceFile": "Fotografia_oficial_do_Presidente_da_República_Américo_Tomás.jpg",
+    "license": "Public domain",
+    "author": "Manuel Alves de San Payo"
+  },
+  "moreira": {
+    "id": "moreira",
+    "person": "Adriano Moreira",
+    "file": "/portraits/moreira.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Adriano_Moreira_(Instituto_de_Estudos_Avan%C3%A7ados_em_Catolicismo_e_Globaliza%C3%A7%C3%A3o).jpg",
+    "sourceFile": "Adriano_Moreira_(Instituto_de_Estudos_Avançados_em_Catolicismo_e_Globalização).jpg",
+    "license": "CC BY 2.0",
+    "author": "Instituto de Estudos Avançados em Catolicismo e Globalização"
+  },
+  "galvao": {
+    "id": "galvao",
+    "person": "Henrique Galvão",
+    "file": "/portraits/galvao.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Henrique_Galv%C3%A3o_1934.jpg",
+    "sourceFile": "Henrique_Galvão_1934.jpg",
+    "license": "Public domain",
+    "author": "Vida Gallega, 10-8-1934, p. 17"
+  },
+  "delgado": {
+    "id": "delgado",
+    "person": "Humberto Delgado",
+    "file": "/portraits/delgado.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:General_Humberto_Delgado.jpg",
+    "sourceFile": "General_Humberto_Delgado.jpg",
+    "license": "Public domain",
+    "author": "UnknownUnknown"
+  },
+  "cabral": {
+    "id": "cabral",
+    "person": "Amílcar Cabral",
+    "file": "/portraits/cabral.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cabral_2.png",
+    "sourceFile": "Cabral_2.png",
+    "license": "Public domain",
+    "author": "AnonymousUnknown author"
+  },
+  "neto": {
+    "id": "neto",
+    "person": "Agostinho Neto",
+    "file": "/portraits/neto.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:President_MPLA,_heer_Neto_door_Den_Uyl_ontvangen_premier_Den_Uyl_en_A_Neto_(r),_Bestanddeelnr_927-8518_(cropped).jpg",
+    "sourceFile": "President_MPLA,_heer_Neto_door_Den_Uyl_ontvangen_premier_Den_Uyl_en_A_Neto_(r),_Bestanddeelnr_927-8518_(cropped).jpg",
+    "license": "CC0",
+    "author": "Rob Mieremet / Anefo"
+  },
+  "roberto": {
+    "id": "roberto",
+    "person": "Holden Roberto",
+    "file": "/portraits/roberto.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Holden_Roberto_(cropped).jpg",
+    "sourceFile": "Holden_Roberto_(cropped).jpg",
+    "license": "CC BY-SA 3.0 nl",
+    "author": "Mieremet, Rob / Anefo"
+  }
+}

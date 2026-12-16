@@ -5,6 +5,8 @@ export interface CodexEntry {
   kicker: string;
   paragraphs: string[];
   fiction?: string;
+  /** Terms auto-linked in scene/briefing text to this entry. Keep the list curated to avoid noise. */
+  aliases?: string[];
 }
 
 export const CODEX: CodexEntry[] = [
@@ -53,7 +55,7 @@ export const CODEX: CodexEntry[] = [
     name: 'Alberto Franco Nogueira',
     kicker: 'Ministro dos Negócios Estrangeiros · 1961–1969',
     paragraphs: [
-      'Diplomata de carreira, diretor-geral dos Negócios Políticos desde 1959, sucede a Marcello Mathias nas Necessidades a 4 de maio de 1961. Defende na ONU a tese unitarista — Portugal uno e indivisível, as províncias ultramarinas não são territórios não autónomos — com uma habilidade que lhe vale respeito até entre adversários.',
+      'Diplomata de carreira, director-geral dos Negócios Políticos desde 1959, sucede a Marcello Mathias nas Necessidades a 4 de maio de 1961. Defende na ONU a tese unitarista — Portugal uno e indivisível, as províncias ultramarinas não são territórios não autónomos — com uma habilidade que lhe vale respeito até entre adversários.',
     ],
     fiction: 'Diálogos ficcionados a partir das posições documentadas.',
   },
@@ -73,7 +75,7 @@ export const CODEX: CodexEntry[] = [
     name: 'Henrique Galvão',
     kicker: 'Opositor · 1895–1970',
     paragraphs: [
-      'Antigo oficial do Exército e administrador colonial, rompe com o Estado Novo nos anos 40 e é preso. Exilado na Venezuela, lidera em janeiro de 1961 o assalto ao paquete Santa Maria à frente de um comando do Diretório Revolucionário Ibérico de Libertação (DRIL). A operação — "Dulcineia" — termina no Recife, com asilo político no Brasil.',
+      'Antigo oficial do Exército e administrador colonial, rompe com o Estado Novo nos anos 40 e é preso. Exilado na Venezuela, lidera em janeiro de 1961 o assalto ao paquete Santa Maria à frente de um comando do Directório Revolucionário Ibérico de Libertação (DRIL). A operação — "Dulcineia" — termina no Recife, com asilo político no Brasil.',
     ],
   },
   {
@@ -119,7 +121,7 @@ export const CODEX: CodexEntry[] = [
     kicker: 'Ditadura corporativa · 1933–1974',
     paragraphs: [
       'Regime autoritário fundado pela Constituição de 1933, sob a chefia de Salazar. Poder executivo concentrado no Presidente do Conselho, partido único (União Nacional), Assembleia Nacional sem oposição legal, sindicatos corporativos, censura prévia e polícia política (PIDE).',
-      'A oposição é tolerada em eleições encenadas e reprimida fora delas: prisões, deportações, vigilância. Em 1958 a eleição presidencial direta dá 23 a 25% oficiais a Humberto Delgado; em 1959 o Governo acaba com o sufrágio direto para o cargo.',
+      'A oposição é tolerada em eleições encenadas e reprimida fora delas: prisões, deportações, vigilância. Em 1958 a eleição presidencial directa dá 23 a 25% oficiais a Humberto Delgado; em 1959 o Governo acaba com o sufrágio directo para o cargo.',
     ],
   },
   {
@@ -137,6 +139,7 @@ export const CODEX: CodexEntry[] = [
     category: 'Instituições e termos',
     name: 'PIDE',
     kicker: 'Polícia Internacional e de Defesa do Estado',
+    aliases: ['PIDE'],
     paragraphs: [
       'Polícia política do regime, responsável pela vigilância, prisão e interrogatório de opositores, dentro e fora do país. Opera também nas províncias ultramarinas, com redes de informadores e delegações em Luanda, Bissau e Lourenço Marques; é reorganizada em abril de 1961 (Decreto-Lei n.º 43 582) para a guerra no Ultramar e, a partir de abril de 1962, tem à frente Fernando da Silva Pais. Não é o único serviço de informações do Estado.',
     ],
@@ -147,7 +150,7 @@ export const CODEX: CodexEntry[] = [
     name: 'O assalto ao Santa Maria',
     kicker: '22 de janeiro a 2 de fevereiro de 1961',
     paragraphs: [
-      'O paquete Santa Maria, da Companhia Colonial de Navegação, é tomado na madrugada de 22 de janeiro de 1961 por cerca de duas dezenas de homens do DRIL, liderados pelo capitão Henrique Galvão. Seguiam a bordo cerca de 600 passageiros e 350 tripulantes; um oficial morre ao resistir. O navio é rebatizado "Santa Liberdade" e, depois de dias de busca internacional, entra no Recife a 2 de fevereiro. Os assaltantes recebem asilo no Brasil; o navio regressa a Lisboa a 16 de fevereiro.',
+      'O paquete Santa Maria, da Companhia Colonial de Navegação, é tomado na madrugada de 22 de janeiro de 1961 por cerca de duas dezenas de homens do DRIL, liderados pelo capitão Henrique Galvão. Seguiam a bordo cerca de 600 passageiros e 350 tripulantes; um oficial morre ao resistir. O navio é rebaptizado "Santa Liberdade" e, depois de dias de busca internacional, entra no Recife a 2 de fevereiro. Os assaltantes recebem asilo no Brasil; o navio regressa a Lisboa a 16 de fevereiro.',
     ],
   },
   {
@@ -216,12 +219,124 @@ export const CODEX: CodexEntry[] = [
     ],
   },
   {
+    id: 'cotonang',
+    category: 'Instituições e termos',
+    name: 'Cotonang',
+    kicker: 'Companhia Geral dos Algodões de Angola',
+    aliases: ['Cotonang', 'Cotonangue', 'algodão'],
+    paragraphs: [
+      'Companhia luso-belga que explorava o algodão na Baixa do Cassange, em Malanje, através do regime de culturas obrigatórias: os cultivadores eram obrigados a semear algodão e a vender a produção a preços fixados pela companhia.',
+      'Em janeiro de 1961, os cultivadores recusaram-se a semear e queimaram as sementes; a revolta foi reprimida com violência. O regime das culturas obrigatórias do algodão foi extinto em 1961 (Decreto n.º 43 639, de 2 de maio, e reorganização dos institutos do algodão em agosto).',
+      'Ver também [[cassanje|Baixa do Cassange]] e [[reformas62|as reformas de Moreira]].',
+    ],
+  },
+  {
+    id: 'upa',
+    category: 'Instituições e termos',
+    name: 'UPA, FNLA e GRAE',
+    kicker: 'Movimentos nacionalistas de Angola',
+    aliases: ['UPA', 'FNLA', 'GRAE', 'União das Populações de Angola'],
+    paragraphs: [
+      'A União das Populações de Angola (UPA), de [[roberto|Holden Roberto]], foi fundada nos anos 50 entre os exilados no Congo e tinha bases no Congo-Léopoldville. A 15 de março de 1961 lançou ataques coordenados a fazendas e povoações do Norte de Angola.',
+      'A 27 de março de 1962, a UPA fundiu-se com outros grupos e deu origem à Frente Nacional de Libertação de Angola (FNLA); a 5 de abril de 1962 foi anunciado o Governo Revolucionário de Angola no Exílio (GRAE), com Holden Roberto como primeiro-ministro.',
+      'A FNLA rivalizava com o [[mpla|MPLA]] pelo reconhecimento internacional e pela liderança da luta armada.',
+    ],
+  },
+  {
+    id: 'mpla',
+    category: 'Instituições e termos',
+    name: 'MPLA',
+    kicker: 'Movimento Popular de Libertação de Angola',
+    aliases: ['MPLA'],
+    paragraphs: [
+      'Fundado em 1956, com [[neto|Agostinho Neto]] entre as suas principais figuras, reivindica os ataques de 4 de fevereiro de 1961 em Luanda como o início da luta armada.',
+      'Em 1962 estava dividido e a reconstruir-se; tentava instalar-se nos Dembos e em Cabinda e mantinha redes em Luanda. A sua principal base externa era o Congo-Léopoldville.',
+    ],
+  },
+  {
+    id: 'paigc',
+    category: 'Instituições e termos',
+    name: 'PAIGC',
+    kicker: 'Partido Africano para a Independência da Guiné e Cabo Verde',
+    aliases: ['PAIGC'],
+    paragraphs: [
+      'Fundado em 1956 por [[cabral|Amílcar Cabral]] e outros nacionalistas guineenses e cabo-verdianos, com o lema «Unidade e Luta» e o objectivo de libertar a Guiné e Cabo Verde.',
+      'A luta armada na Guiné começa em janeiro de 1963, com bases na Guiné-Conacri, e organiza zonas libertadas com escolas, tribunais e assembleias populares.',
+    ],
+  },
+  {
+    id: 'oit',
+    category: 'Instituições e termos',
+    name: 'OIT — Organização Internacional do Trabalho',
+    aliases: ['OIT', 'Organização Internacional do Trabalho'],
+    kicker: 'Genebra · trabalho forçado nas colónias',
+    paragraphs: [
+      'Em 1961, por queixa do Gana, a OIT constituiu uma Comissão de Inquérito que visitou Angola e Moçambique e apresentou relatório em fevereiro de 1962, concluindo pela existência de trabalho forçado.',
+      'O Código do Trabalho Rural de 1962 foi acompanhado com atenção pela OIT, mas não foi ele que motivou o inquérito.',
+    ],
+  },
+  {
+    id: 'colunas',
+    category: 'Instituições e termos',
+    name: 'Colunas e picadas',
+    kicker: 'A guerra no mato',
+    aliases: ['colunas', 'picadas', 'coluna', 'picada'],
+    paragraphs: [
+      '«Coluna» é o nome dado às forças que avançam pelo interior em conjunto — infantaria, carros, artilharia e, por vezes, cavalaria — ao longo de estradas e caminhos abertos no mato.',
+      '«Picada» é o caminho aberto no mato, muitas vezes por bulldozers ou à catana, que liga povoações e postos. Sem picadas e sem guias locais, as colunas perdem-se e as emboscadas da guerrilha tornam-se mais fáceis.',
+    ],
+  },
+  {
+    id: 'sanzalas',
+    category: 'Instituições e termos',
+    name: 'Sanzalas e aldeamentos',
+    kicker: 'Povoações rurais de Angola',
+    aliases: ['sanzalas', 'sanzala', 'aldeamentos'],
+    paragraphs: [
+      '«Sanzala» é o nome dado às povoações rurais africanas em Angola — casas de adobe ou palha, organizadas em torno da família alargada e da autoridade tradicional do soba.',
+      'Durante a guerra, o Exército procurou concentrar populações em «aldeamentos» vigiados, para as separar da guerrilha. A medida protegia algumas povoações e arrancava outras às suas terras e culturas.',
+    ],
+  },
+  {
+    id: 'fuzileiros',
+    category: 'Instituições e termos',
+    name: 'Fuzileiros e Comandos',
+    kicker: 'Forças especiais da Armada e do Exército',
+    aliases: ['Fuzileiros', 'Comandos'],
+    paragraphs: [
+      'Os Fuzileiros (infantaria da Armada) e os Comandos do Exército eram tropas especiais, treinadas para golpes de mão, desembarques e operações sensíveis e de curta duração.',
+      'Não estavam vocacionados para a acção psicológica junto das populações — essa era mais próxima do trabalho do Exército e da Força Aérea (transporte, ligação e apoio às povoações).',
+    ],
+  },
+  {
+    id: 'aide',
+    category: 'Pessoas',
+    name: 'Dr. Nuno de Vasconcelos',
+    kicker: 'Chefe de Gabinete · personagem ficcional',
+    paragraphs: [
+      'Jovem jurista de Coimbra, chefe de gabinete do Presidente do Conselho neste jogo. Organiza as audiências, leva os processos ao despacho e traz as notícias do dia.',
+      'Não existe na documentação histórica: é uma personagem de ficção criada para dar rosto ao trabalho quotidiano do gabinete.',
+    ],
+    fiction: 'Personagem inteiramente ficcional. Qualquer semelhança com pessoas reais é coincidência.',
+  },
+  {
+    id: 'secretary',
+    category: 'Pessoas',
+    name: 'D. Helena de Sousa',
+    kicker: 'Secretária particular · personagem ficcional',
+    paragraphs: [
+      'Secretária particular do gabinete há mais de dez anos. Conhece os horários do Presidente do Conselho, os telefonemas que não passam e os processos que esperam.',
+      'É uma personagem de ficção, sem fotografia: o retrato é uma ilustração sem crédito de fotógrafo, como manda a regra do jogo para o que não é histórico.',
+    ],
+    fiction: 'Personagem inteiramente ficcional.',
+  },
+  {
     id: 'nota',
     category: 'Instituições e termos',
     name: 'Nota sobre fontes e ficção',
     kicker: 'Como este livro foi escrito',
     paragraphs: [
-      'Este livro dramatiza factos documentados: datas, decretos, eleições, resoluções da ONU e posições públicas baseiam-se em fontes históricas (Diário do Governo, arquivos, imprensa da época, estudos académicos e cronologias). Os números do orçamento, dos efetivos e das baixas são um modelo de jogo simplificado, não uma reconstituição estatística exata.',
+      'Este livro dramatiza factos documentados: datas, decretos, eleições, resoluções da ONU e posições públicas baseiam-se em fontes históricas (Diário do Governo, arquivos, imprensa da época, estudos académicos e cronologias). Os números do orçamento, dos efectivos e das baixas são um modelo de jogo simplificado, não uma reconstituição estatística exacta.',
       'Os diálogos, as cenas do Conselho de Ministros e as decisões alternativas são ficção histórica. Onde o jogador diverge da história real, o jogo mostra uma possibilidade plausível — não um facto.',
     ],
   },

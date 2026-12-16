@@ -77,6 +77,7 @@ async function main() {
     t3_reformas: 'apoiar',
     t4_estudos: 'alfabetizar',
     t4_guerra: 'angolanos',
+    t4_recepcao: 'reformas',
     t5_conselho: 'autonomia',
     t5_moreira: 'manter',
   };
@@ -110,35 +111,40 @@ async function main() {
   await page.waitForTimeout(450);
   await shot('03-scene-santa-maria');
 
-  // Generic helper to resolve current scene
+  // Generic helper to resolve current scene: advance beats, optional term-link check, choose, interlude, outcome.
   let sceneCount = 0;
+  let termLinkTested = false;
+  const advanceBeats = async () => {
+    let guard = 0;
+    while ((await page.locator('[data-action="next-beat"]').count()) > 0) {
+      await page.locator('[data-action="next-beat"]').first().click();
+      await page.waitForTimeout(140);
+      if (++guard > 20) throw new Error('beat loop stuck');
+    }
+  };
   const resolveScene = async (photoName) => {
     await page.waitForSelector('.scene-card');
-    const sceneKey = await page.evaluate(() => {
-      const btn = document.querySelector('.choice-btn');
-      return btn ? btn.getAttribute('data-choice') : null;
-    });
-    // Determine scene title for logging
+    await page.waitForTimeout(300);
     const title = await page.locator('.scene-title').innerText();
-    // Find a desired pick if present in current choices
-    const desired = Object.entries(picks).find(([k]) => k === currentSceneId)?.[1];
-    void desired;
-    if (photoName) {
-      await page.waitForTimeout(350);
-      await shot(photoName);
+    if (photoName) await shot(photoName);
+    // First beat is visible before choices; advance through the dialogue beats.
+    const beatsBefore = await page.locator('.beat').count();
+    await advanceBeats();
+    const choicesVisible = await page.locator('.choice-btn').count();
+    if (choicesVisible === 0) throw new Error('choices not visible after beats in ' + title);
+    // Term-linking proof: click a terminology link inside the scene and check the Archive opens on that entry.
+    if (!termLinkTested && (await page.locator('.scene-card .term-link').count()) > 0) {
+      termLinkTested = true;
+      const term = await page.locator('.scene-card .term-link').first().innerText();
+      await page.locator('.scene-card .term-link').first().click();
+      await page.waitForSelector('.archive-modal');
+      const openedTitle = await page.locator('.archive-entry h3').innerText();
+      log.push(`term link ok: "${term}" -> archive entry "${openedTitle}"`);
+      await page.waitForTimeout(250);
+      await shot('03c-term-link-archive');
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('.archive-modal', { state: 'detached' });
     }
-    const buttons = page.locator('.choice-btn');
-    const count = await buttons.count();
-    let chosen = null;
-    for (let i = 0; i < count; i++) {
-      const dc = await buttons.nth(i).getAttribute('data-choice');
-      if (dc && Object.values(picks).includes(dc)) {
-        chosen = dc;
-        // prefer the pick that belongs to the scene whose title matches? we only have choices; pick first matching known list in order of scene keys
-        break;
-      }
-    }
-    // We use an ordered list of scene picks by title instead (more reliable)
     const titleToPick = {
       'O paquete desaparecido': picks.p_santa_maria,
       'A revolta da Baixa do Cassange': picks.t0_cassanje,
@@ -152,23 +158,31 @@ async function main() {
       'O Código e os colonos': picks.t3_reformas,
       'Estudos Gerais': picks.t4_estudos,
       'A guerrilha aprende': picks.t4_guerra,
+      'Um brinde no Palácio Foz': picks.t4_recepcao,
       'O Conselho Ultramarino': picks.t5_conselho,
       'O ministro incómodo': picks.t5_moreira,
     };
-    const pick = titleToPick[title] ?? chosen ?? (await buttons.first().getAttribute('data-choice'));
+    const pick = titleToPick[title] ?? (await page.locator('.choice-btn').first().getAttribute('data-choice'));
     await page.locator(`[data-choice="${pick}"]`).click();
+    // Interlude "some days later" with the fictional aide, then the consequence.
+    await page.waitForSelector('.interlude-card');
+    if (photoName) {
+      await page.waitForTimeout(300);
+      await shot(photoName.replace(/^(\d+)-/, '$1a-interlude-'));
+    }
+    const days = await page.locator('.interlude-days').innerText();
+    await page.locator('[data-action="interlude-continue"]').click();
     await page.waitForSelector('.outcome-panel');
     if (photoName) {
-      await page.waitForTimeout(350);
+      await page.waitForTimeout(300);
       await shot(photoName.replace(/^(\d+)-/, '$1b-'));
     }
     await page.locator('[data-action="continue"]').click();
     sceneCount++;
-    log.push(`scene: ${title} -> ${pick}`);
+    log.push(`scene: ${title} (${beatsBefore}+ beats, ${days}) -> ${pick}`);
     return title;
   };
 
-  let currentSceneId = 'p_santa_maria';
   await resolveScene('04-scene-santa-maria');
 
   // Now turn 0 briefing
@@ -224,9 +238,28 @@ async function main() {
   await resolveScene();
   await ordersForTurn(1);
 
-  // Turn 2 (also archive proof at briefing)
+  // Turn 2 (also help, save, menu and archive proofs at briefing)
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
+  // Ajuda (legend of indicators)
+  await page.getByRole('button', { name: 'Ajuda: como ler os indicadores' }).click();
+  await page.waitForSelector('.help-modal'.replace('.help-modal', '[data-testid="help-modal"]'));
+  await page.waitForTimeout(250);
+  await shot('12a-help');
+  await page.getByRole('button', { name: 'Entendido' }).click();
+  // Guardar toast
+  await page.getByRole('button', { name: 'Guardar', exact: true }).click();
+  await page.waitForSelector('.toast');
+  log.push('save toast ok: ' + (await page.locator('.toast').innerText()));
+  // Menu -> title -> Continuar resumes the same briefing
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page.waitForSelector('.start-screen');
+  await page.waitForTimeout(300);
+  await shot('12m-menu');
+  await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+  await page.waitForSelector('.briefing-screen');
+  log.push('menu -> continuar resumes briefing ok');
+  // Archive (fixed size, tabs, cross-links)
   await page.getByRole('button', { name: 'Arquivo' }).first().click();
   await page.waitForSelector('.archive-modal');
   await page.waitForTimeout(350);
@@ -247,10 +280,11 @@ async function main() {
   await resolveScene();
   await ordersForTurn(3);
 
-  // Turn 4
+  // Turn 4 (three scenes this quarter: guerra, recepção no Palácio Foz, Estudos Gerais)
   await page.waitForSelector('.briefing-screen');
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene();
+  await resolveScene('14c-scene-recepcao');
   await resolveScene();
   await ordersForTurn(4);
 
@@ -316,7 +350,13 @@ async function main() {
   await mpage.waitForTimeout(400);
   await mpage.screenshot({ path: `${OUT}/18-mobile-scene.png`, fullPage: false });
   await checkMobile('scene');
+  while ((await mpage.locator('[data-action="next-beat"]').count()) > 0) {
+    await mpage.locator('[data-action="next-beat"]').first().click();
+    await mpage.waitForTimeout(120);
+  }
   await mpage.locator('.choice-btn').first().click();
+  await mpage.waitForSelector('.interlude-card');
+  await mpage.locator('[data-action="interlude-continue"]').click();
   await mpage.waitForSelector('.outcome-panel');
   await mpage.locator('[data-action="continue"]').click();
   // turn 0 briefing -> 3 scenes -> war room
@@ -325,7 +365,13 @@ async function main() {
   await mpage.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   for (let i = 0; i < 3; i++) {
     await mpage.waitForSelector('.scene-card');
+    while ((await mpage.locator('[data-action="next-beat"]').count()) > 0) {
+      await mpage.locator('[data-action="next-beat"]').first().click();
+      await mpage.waitForTimeout(120);
+    }
     await mpage.locator('.choice-btn').first().click();
+    await mpage.waitForSelector('.interlude-card');
+    await mpage.locator('[data-action="interlude-continue"]').click();
     await mpage.waitForSelector('.outcome-panel');
     await mpage.waitForTimeout(120);
     await mpage.locator('[data-action="continue"]').click();

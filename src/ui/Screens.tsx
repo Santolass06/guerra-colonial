@@ -30,7 +30,7 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
         <p className="start-tagline">
           Um jogo de estratégia narrativa sobre a Guerra Colonial Portuguesa.
           <br />
-          Suzerain encontra Hearts of Iron — e o lugar de onde se decide é Lisboa.
+          Lisboa, 1961. O Governo é seu — e o Ultramar está em chamas.
         </p>
 
         <div className="start-actions">
@@ -86,8 +86,8 @@ export function PrologueIntro({ onOpen }: { onOpen: () => void }) {
           </p>
           <p>
             O Presidente da República confirma-o na chefia do Estado. O Governo é seu: cada despacho que assinar, cada
-            escudo que gastar, cada homem que enviar para África, cada palavra que disser ao País, tudo será pesado — por
-            amigos e por inimigos, em Lisboa e no Ultramar.
+            homem que enviar para África, cada palavra que disser ao País será pesada — por amigos e por inimigos, em
+            Lisboa e no Ultramar.
           </p>
           <p>
             Este caderno acompanha o seu primeiro ano e meio de governo: de janeiro de 1961 a dezembro de 1962. As
@@ -118,6 +118,14 @@ export function BriefingScreen({ state, onOpenCouncil }: BriefingProps) {
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
   const risk = coupRisk(state);
+  const climate =
+    risk >= 60
+      ? 'A oficialidade está à beira da ruptura: fala-se abertamente em derrubar o Governo.'
+      : risk >= 50
+        ? 'Há sinais claros de conspiração nos quartéis. Os comandos pedem explicações.'
+        : risk >= 40
+          ? 'A oficialidade observa com desconfiança. Há críticas nas messes.'
+          : 'Os quartéis mantêm-se leais. Por agora.';
 
   return (
     <main className="briefing-screen">
@@ -181,9 +189,11 @@ export function BriefingScreen({ state, onOpenCouncil }: BriefingProps) {
               <div><span>Apoio</span><strong>{Math.round(ang.apoio)}</strong></div>
               <div><span>Tropas</span><strong>{ang.tropas} mil</strong></div>
             </div>
+            <p className="situation-caption">
+              Controlo: presença do Estado (0–100%) · Guerrilha: força da insurgência · Apoio: colaboração das populações · Tropas: milhares de homens em Angola.
+            </p>
             <p className={`situation-note ${risk >= 50 ? 'is-danger' : ''}`}>
-              Risco de golpe militar: <strong>{risk}/100</strong>
-              {risk >= 50 ? ' — a oficialidade está inquieta.' : ' — a oficialidade observa.'}
+              <strong>Clima nos quartéis:</strong> {climate}
             </p>
           </section>
         </aside>

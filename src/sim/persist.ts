@@ -1,4 +1,4 @@
-import { ALLOC_KEYS, METER_KEYS, type GameState, type MeterKey, type Orders, type Phase } from './types';
+import { ALLOC_KEYS, BRANCH_KEYS, DOCTRINE_AXES, METER_KEYS, type GameState, type MeterKey, type Orders, type Phase } from './types';
 import { STATE_VERSION, LAST_TURN, currentScene } from './engine';
 import { SCENES } from '../content/era1961/scenes';
 
@@ -14,6 +14,17 @@ function isFiniteNumber(v: unknown): v is number {
   return typeof v === 'number' && Number.isFinite(v);
 }
 
+function isMix(v: unknown, keys: readonly string[]): boolean {
+  if (!isRecord(v)) return false;
+  let total = 0;
+  for (const k of keys) {
+    const n = v[k];
+    if (!isFiniteNumber(n) || n < 0 || n > 100) return false;
+    total += n;
+  }
+  return total === 100;
+}
+
 function isValidOrders(v: unknown): v is Orders {
   if (!isRecord(v)) return false;
   if (!isRecord(v.alloc)) return false;
@@ -22,8 +33,9 @@ function isValidOrders(v: unknown): v is Orders {
     if (!isFiniteNumber(val) || val < 0) return false;
   }
   if (!isFiniteNumber(v.contingente) || v.contingente < 0) return false;
-  if (typeof v.doutrina !== 'string' || !['movel', 'ocupacao', 'psicossocial'].includes(v.doutrina)) return false;
-  if (v.operacao !== null && typeof v.operacao !== 'string') return false;
+  if (!isMix(v.ramos, BRANCH_KEYS)) return false;
+  if (!isMix(v.doutrina, DOCTRINE_AXES)) return false;
+  if (!Array.isArray(v.operacoes) || !v.operacoes.every((x) => typeof x === 'string') || v.operacoes.length > 2) return false;
   return true;
 }
 

@@ -33,9 +33,9 @@ export interface AudioSettings {
 }
 
 export const DEFAULT_AUDIO_SETTINGS: AudioSettings = {
-  master: 0.75,
-  music: 0.6,
-  sfx: 0.7,
+  master: 0.7,
+  music: 0.42,
+  sfx: 0.65,
   mute: false,
   reduced: false,
 };
@@ -97,16 +97,16 @@ export interface MixParams {
 
 export function mixForCue(cue: CueId, ducked: boolean, tension: TensionTier): MixParams {
   const base: Record<CueId, number> = {
-    title: 0.85,
-    prologue: 0.8,
-    briefing: 0.65,
-    scene: 0.42,
-    warroom: 0.6,
-    report: 0.55,
-    'epilogue-abertura': 0.8,
-    'epilogue-guerra': 0.7,
-    'epilogue-punho': 0.65,
-    'epilogue-golpe': 0.55,
+    title: 0.72,
+    prologue: 0.62,
+    briefing: 0.5,
+    scene: 0.3,
+    warroom: 0.46,
+    report: 0.45,
+    'epilogue-abertura': 0.66,
+    'epilogue-guerra': 0.6,
+    'epilogue-punho': 0.56,
+    'epilogue-golpe': 0.5,
   };
   const g = base[cue];
   const duckFactor = ducked ? 0.55 : 1;

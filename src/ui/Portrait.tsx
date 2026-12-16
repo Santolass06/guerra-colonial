@@ -1,0 +1,54 @@
+import { PORTRAITS } from '../content/era1961/portraits';
+
+interface PortraitProps {
+  id: string;
+  size?: 'sm' | 'md' | 'lg';
+  showName?: boolean;
+  className?: string;
+}
+
+/**
+ * Portrait card: real photographs (freely licensed) carry their credit underneath;
+ * illustrations (fictional characters or real people without a free photo) never do.
+ */
+export function Portrait({ id, size = 'md', showName = false, className }: PortraitProps) {
+  const p = PORTRAITS[id];
+  if (!p) return null;
+  return (
+    <figure className={`portrait portrait-${size} ${className ?? ''}`} data-portrait={id}>
+      {p.src ? (
+        <img src={p.src} alt={`Retrato de ${p.name}`} loading="lazy" />
+      ) : (
+        <span
+          className="portrait-illustration"
+          style={{ ['--tone' as string]: p.tone }}
+          role="img"
+          aria-label={`Ilustração de ${p.name}`}
+        >
+          <svg viewBox="0 0 120 140" aria-hidden="true">
+            <defs>
+              <pattern id={`hatch-${p.id}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(0,0,0,0.14)" strokeWidth="1.2" />
+              </pattern>
+            </defs>
+            <rect width="120" height="140" fill="var(--tone)" />
+            <rect width="120" height="140" fill={`url(#hatch-${p.id})`} />
+            <circle cx="60" cy="52" r="30" fill="rgba(247,240,224,0.16)" stroke="rgba(217,192,138,0.7)" strokeWidth="1.5" />
+            <path d="M28 140 C30 102 44 90 60 90 C76 90 90 102 92 140 Z" fill="rgba(20,16,12,0.35)" />
+            <text x="60" y="60" textAnchor="middle" fontFamily="Playfair Display, Georgia, serif" fontWeight="700" fontSize="24" fill="#f3e8d0">
+              {p.initials}
+            </text>
+          </svg>
+        </span>
+      )}
+      <figcaption>
+        {showName && <span className="portrait-name">{p.name}</span>}
+        {p.src && p.credit ? (
+          <span className="portrait-credit">{p.credit}</span>
+        ) : (
+          <span className="portrait-credit portrait-illustration-label">{p.fictional ? 'Personagem ficcional · ilustração' : 'Ilustração'}</span>
+        )}
+      </figcaption>
+    </figure>
+  );
+}

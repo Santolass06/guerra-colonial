@@ -1,6 +1,6 @@
 /* ============================================================
    1961 · O Ano Horrível — stylesheet
-   Paper, ink, oxblood, bottle-green; Suzerain-grade calm.
+   Paper, ink, oxblood, bottle-green; calm, readable, period.
    ============================================================ */
 
 :root {
@@ -335,7 +335,21 @@ html {
 
 .topbar-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.4rem;
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  .topbar-actions {
+    justify-content: flex-start;
+  }
+
+  .topbar-actions .btn-ghost {
+    padding: 0.42rem 0.6rem 0.38rem;
+    font-size: 0.72rem;
+  }
 }
 
 /* ---------- start screen ---------- */
@@ -669,10 +683,13 @@ html {
   display: grid;
   grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
   gap: 1.4rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .newspaper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: #f7f0e1;
   color: var(--ink);
   border: 1px solid rgba(31, 27, 22, 0.28);
@@ -775,8 +792,12 @@ html {
   color: var(--ink-soft);
 }
 
+.newspaper-cols {
+  flex: 1;
+}
+
 .newspaper-foot {
-  margin: 0.9rem 0 0;
+  margin: auto 0 0;
   padding-top: 0.45rem;
   border-top: 1px solid var(--line);
   text-align: center;
@@ -1971,12 +1992,15 @@ html {
   place-items: center;
   padding: 1.2rem;
   animation: fadeIn 0.2s ease both;
+  overscroll-behavior: contain;
 }
 
 .archive-modal {
   outline: none;
   width: min(960px, 100%);
-  max-height: 86vh;
+  height: min(720px, 88vh);
+  max-height: 88vh;
+  overscroll-behavior: contain;
   background: var(--paper-light);
   border: 1px solid rgba(217, 192, 138, 0.5);
   box-shadow: 0 30px 80px -30px #000;
@@ -2085,6 +2109,46 @@ html {
 .archive-entry {
   padding: 1.15rem 1.6rem 1.4rem;
   overflow-y: auto;
+  min-height: 0;
+}
+
+.archive-entry-head {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  margin-bottom: 0.6rem;
+}
+
+.archive-entry-head h3 {
+  margin-bottom: 0.2rem;
+}
+
+.archive-entry-head .archive-kicker {
+  margin-bottom: 0.15rem;
+}
+
+.term-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--oxblood-dark);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.term-link:hover {
+  background: rgba(124, 45, 35, 0.1);
+  text-decoration-style: solid;
+}
+
+.archive-entry .term-link {
+  color: var(--oxblood-dark);
+  font-weight: 600;
 }
 
 .archive-kicker {
@@ -2121,9 +2185,10 @@ html {
 
 .settings-modal {
   outline: none;
-  width: min(540px, 100%);
+  width: min(560px, 100%);
   max-height: 88vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--paper-light);
   border: 1px solid rgba(217, 192, 138, 0.5);
   box-shadow: 0 30px 80px -30px #000;
@@ -2249,6 +2314,307 @@ html {
 
   .stepper-btn {
     min-width: 44px;
+  }
+}
+
+/* ---------- portraits ---------- */
+.portrait {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 0 0 auto;
+}
+
+.portrait img,
+.portrait-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 7;
+  object-fit: cover;
+  border: 1px solid rgba(31, 27, 22, 0.35);
+  box-shadow: 0 10px 20px -14px rgba(22, 15, 9, 0.6);
+  background: #d9cdb4;
+  filter: sepia(0.28) contrast(0.98) saturate(0.85);
+}
+
+.portrait-illustration {
+  filter: none;
+}
+
+.portrait-sm { width: 72px; }
+.portrait-md { width: 112px; }
+.portrait-lg { width: 148px; }
+
+.portrait figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  line-height: 1.25;
+}
+
+.portrait-name {
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.portrait-credit {
+  font-family: var(--serif);
+  font-size: 0.66rem;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+.portrait-illustration-label {
+  opacity: 0.85;
+}
+
+/* ---------- scene beats, speech row, interlude ---------- */
+.beat {
+  animation: fadeUp 0.35s ease both;
+}
+
+.speech-row {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  margin: 1.35rem 0;
+}
+
+.speech-row .portrait {
+  width: 104px;
+}
+
+.speech-row .speech-block {
+  flex: 1;
+  margin: 0;
+}
+
+.beat-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.4rem;
+}
+
+.beat-hint {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+}
+
+.interlude-card {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--oxblood);
+  box-shadow: var(--shadow);
+  padding: 2.4rem clamp(1.25rem, 4.4vw, 3rem) 2.5rem;
+  animation: fadeUp 0.5s ease both;
+}
+
+.interlude-days {
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(1.5rem, 3.6vw, 2rem);
+  margin: 0;
+  color: var(--ink);
+}
+
+.interlude-body {
+  display: flex;
+  gap: 1.8rem;
+  align-items: flex-start;
+  margin-top: 1.6rem;
+}
+
+.interlude-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.interlude-line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.32rem;
+  line-height: 1.6;
+  margin: 0.5rem 0 0;
+}
+
+.interlude-actions {
+  margin-top: 1.4rem;
+}
+
+.outcome-dramatic {
+  margin-top: 0;
+  padding: 1.7rem 1.8rem 1.5rem;
+}
+
+/* ---------- war room additions ---------- */
+.alloc-effect {
+  font-family: var(--serif);
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: var(--oxblood-dark);
+  margin-top: 0.1rem;
+}
+
+.mix-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.4rem;
+}
+
+.mix-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.mix-row:last-child {
+  border-bottom: none;
+}
+
+.mix-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.mix-name {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.mix-hint {
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--ink-faint);
+  line-height: 1.35;
+}
+
+.fit-line {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 0.5rem 0 0.2rem;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--green);
+  background: rgba(33, 58, 49, 0.07);
+}
+
+.fit-line.is-bad {
+  border-left-color: var(--oxblood);
+  background: rgba(124, 45, 35, 0.08);
+  color: var(--oxblood-dark);
+}
+
+.op-req {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin: 0.25rem 0 0.15rem;
+}
+
+.panel-lead.small {
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.situation-caption {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--ink-faint);
+  margin: 0.65rem 0 0.35rem;
+  font-style: italic;
+}
+
+/* ---------- help / toast ---------- */
+.help-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.3rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.help-grid h3 {
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+  margin: 0.6rem 0 0.35rem;
+}
+
+.help-grid ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.help-grid li {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin: 0.25rem 0;
+}
+
+.help-note {
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0.5rem 0 0;
+}
+
+.toast {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 90;
+  background: var(--green-deep);
+  color: #f3e8d0;
+  border: 1px solid var(--gold-soft);
+  padding: 0.7rem 1.1rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.7);
+  animation: fadeUp 0.25s ease both;
+}
+
+@media (max-width: 760px) {
+  .help-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .speech-row,
+  .interlude-body {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .speech-row .portrait {
+    width: 88px;
+  }
+
+  .interlude-body .portrait {
+    width: 120px;
   }
 }
 

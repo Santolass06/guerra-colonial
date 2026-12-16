@@ -13,12 +13,29 @@ import {
   validateOrders,
   EXTRA_POOL,
 } from '../src/sim/engine';
-import { METER_KEYS, ALLOC_KEYS, type GameState, type Orders } from '../src/sim/types';
-import { OPERATIONS, operationAvailable } from '../src/content/era1961/operations';
+import { METER_KEYS, ALLOC_KEYS, BRANCH_KEYS, DOCTRINE_AXES, type GameState, type Orders } from '../src/sim/types';
+import { OPERATIONS, MAX_OPERATIONS, operationAvailable } from '../src/content/era1961/operations';
 import { mulberry32 } from '../src/sim/rng';
 
 function randomInt(rng: () => number, maxInclusive: number): number {
   return Math.floor(rng() * (maxInclusive + 1));
+}
+
+function randomShares(rng: () => number, keys: readonly string[]): Record<string, number> {
+  // random split in steps of 5 summing to 100
+  const cuts: number[] = [];
+  for (let i = 0; i < keys.length - 1; i++) cuts.push(randomInt(rng, 20));
+  cuts.sort((a, b) => a - b);
+  const parts: number[] = [];
+  let prev = 0;
+  for (const c of cuts) {
+    parts.push((c - prev) * 5);
+    prev = c;
+  }
+  parts.push((20 - prev) * 5);
+  const rec: Record<string, number> = {};
+  keys.forEach((k, i) => (rec[k] = parts[i]));
+  return rec;
 }
 
 function randomOrders(state: GameState, rng: () => number): Orders {
@@ -31,12 +48,15 @@ function randomOrders(state: GameState, rng: () => number): Orders {
     left -= v;
   }
   o.contingente = randomInt(rng, 6) * 5;
-  o.doutrina = (['movel', 'ocupacao', 'psicossocial'] as const)[randomInt(rng, 2)];
+  o.ramos = randomShares(rng, BRANCH_KEYS) as Orders['ramos'];
+  o.doutrina = randomShares(rng, DOCTRINE_AXES) as Orders['doutrina'];
   const tropas = state.theatres.angola.tropas + o.contingente;
-  const avail = OPERATIONS.filter((op) => operationAvailable(op, state.turn, tropas, state.flags));
-  if (avail.length > 0 && rng() < 0.6) {
-    o.operacao = avail[randomInt(rng, avail.length - 1)].id;
-  }
+  const avail = OPERATIONS.filter((op) => operationAvailable(op, state.turn, tropas, state.flags, o));
+  const picks: string[] = [];
+  const max = Math.min(MAX_OPERATIONS, avail.length);
+  const want = max > 0 ? randomInt(rng, max) : 0;
+  for (let i = 0; i < want; i++) picks.push(avail[i].id);
+  o.operacoes = picks;
   return o;
 }
 

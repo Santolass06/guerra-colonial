@@ -26,7 +26,58 @@ export const METER_LABELS: Record<MeterKey, string> = {
 
 export type TheatreId = 'angola' | 'guine' | 'mocambique';
 
-export type DoctrineId = 'movel' | 'ocupacao' | 'psicossocial';
+/** Military branches the government can weight its effort towards (shares in %). */
+export type BranchId = 'exercito' | 'forcaAerea' | 'fuzileiros';
+
+export const BRANCH_KEYS: BranchId[] = ['exercito', 'forcaAerea', 'fuzileiros'];
+
+export const BRANCH_LABELS: Record<BranchId, string> = {
+  exercito: 'Exército',
+  forcaAerea: 'Força Aérea',
+  fuzileiros: 'Fuzileiros e Comandos',
+};
+
+export const BRANCH_BLURBS: Record<BranchId, string> = {
+  exercito: 'Ocupa terreno, guarnece povoações e sustenta o esforço de longa duração.',
+  forcaAerea: 'Transporte, helicópteros e apoio próximo; forte em mobilidade e acção psicológica.',
+  fuzileiros: 'Golpes de mão e operações sensíveis; fracos em acção psicológica.',
+};
+
+/** Doctrine axes (shares in %). All three are always present; the mix defines the emphasis. */
+export type DoctrineAxis = 'mobilidade' | 'ocupacao' | 'psicossocial';
+
+export const DOCTRINE_AXES: DoctrineAxis[] = ['mobilidade', 'ocupacao', 'psicossocial'];
+
+export const DOCTRINE_LABELS: Record<DoctrineAxis, string> = {
+  mobilidade: 'Mobilidade e golpe rápido',
+  ocupacao: 'Ocupação e controlo',
+  psicossocial: 'Acção psicológica',
+};
+
+export const DOCTRINE_BLURBS: Record<DoctrineAxis, string> = {
+  mobilidade: 'Colunas ligeiras, helicópteros, acções de surpresa. Rende em combate; mais baixas civis.',
+  ocupacao: 'Guarnições, aldeamentos, presença permanente. Consolida controlo; dispersa meios.',
+  psicossocial: 'Escolas, serviços, informação junto das populações. Ganha apoio; exige tempo e meios.',
+};
+
+/** 0..1 affinity of each branch for each doctrine axis. */
+export const BRANCH_AFFINITY: Record<BranchId, Record<DoctrineAxis, number>> = {
+  exercito: { mobilidade: 0.35, ocupacao: 0.55, psicossocial: 0.2 },
+  forcaAerea: { mobilidade: 0.5, ocupacao: 0.1, psicossocial: 0.4 },
+  fuzileiros: { mobilidade: 0.55, ocupacao: 0.15, psicossocial: 0.05 },
+};
+
+/** Hanzei-style affinity score for a given order mix: 1.0 = coherent, >1 excellent, <1 mismatched. */
+export function mixFit(ramos: Record<BranchId, number>, doutrina: Record<DoctrineAxis, number>): number {
+  let fit = 0;
+  for (const b of BRANCH_KEYS) {
+    const bs = ramos[b] / 100;
+    for (const d of DOCTRINE_AXES) {
+      fit += bs * (doutrina[d] / 100) * BRANCH_AFFINITY[b][d];
+    }
+  }
+  return fit * 3;
+}
 
 export type AllocKey =
   | 'reforcos'
@@ -52,11 +103,20 @@ export const ALLOC_LABELS: Record<AllocKey, string> = {
 };
 
 export const ALLOC_HINTS: Record<AllocKey, string> = {
-  reforcos: 'Equipamento, aviação de transporte e apoio logístico aos teatros.',
+  reforcos: 'Equipamento, aviação de transporte, comunicações e apoio logístico às tropas em Angola.',
   desenvolvimento: 'Obras, saúde, povoamento e presença administrativa nas províncias.',
-  educacao: 'Escolas, magistério primário, ensino superior e serviços à população.',
-  propaganda: 'Jornais, rádio, exposições e a narrativa oficial do esforço de guerra.',
+  educacao: 'Escolas, magistério, ensino superior e serviços à população.',
+  propaganda: 'Jornais, rádio e a narrativa oficial do esforço de guerra.',
   diplomacia: 'Necessidades, aliados, ONU, imprensa estrangeira e compra de armas.',
+};
+
+/** What each 100 thousand contos buys — shown in the war room and applied in the engine. */
+export const ALLOC_PER_100: Record<AllocKey, string> = {
+  reforcos: 'Equipamento +6 (mais eficácia militar e menos baixas próprias)',
+  desenvolvimento: 'Apoio +0,9 · Controlo +0,35 · Baixas civis −5%',
+  educacao: 'Apoio +0,8 · Economia +0,25 · Internacional +0,15',
+  propaganda: 'Opinião +0,7 · Autoridade +0,35',
+  diplomacia: 'Internacional +0,9',
 };
 
 export interface TheatreState {
@@ -87,6 +147,8 @@ export interface Choice {
   detail?: string;
   effects?: Effect;
   outcome: string;
+  /** Optional custom dialogue line from the fictional aide shown "some days later". */
+  aideLine?: string;
 }
 
 export interface SceneBlock {
@@ -94,6 +156,8 @@ export interface SceneBlock {
   role?: string;
   text: string;
   kind?: 'narrator' | 'speech' | 'document' | 'report';
+  /** Portrait key (people) or place key shown alongside the block. */
+  portrait?: string;
 }
 
 export interface SceneDef {
@@ -105,6 +169,8 @@ export interface SceneDef {
   title: string;
   blocks: SceneBlock[];
   choices: Choice[];
+  /** Time label for the consequence interlude, e.g. "Três dias depois". */
+  daysLater?: string;
 }
 
 export interface OperationDef {
@@ -121,13 +187,18 @@ export interface OperationDef {
   extraGuerDead: number;
   flag?: string;
   note: string;
+  requires?: {
+    axis?: Partial<Record<DoctrineAxis, number>>;
+    branch?: Partial<Record<BranchId, number>>;
+  };
 }
 
 export interface Orders {
   alloc: Record<AllocKey, number>;
   contingente: number;
-  doutrina: DoctrineId;
-  operacao: string | null;
+  ramos: Record<BranchId, number>;
+  doutrina: Record<DoctrineAxis, number>;
+  operacoes: string[];
 }
 
 export interface CasualtyDelta {
@@ -188,10 +259,4 @@ export interface GameState {
   rngSeed: number;
   lastOrders: Orders | null;
   endingId: string | null;
-}
-
-export interface ReviewLine {
-  label: string;
-  value: string;
-  delta?: string;
 }

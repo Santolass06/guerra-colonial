@@ -1,24 +1,27 @@
 import { SCENES } from '../content/era1961/scenes';
-import { OPERATIONS, DOCTRINES, operationAvailable } from '../content/era1961/operations';
+import { OPERATIONS, MAX_OPERATIONS, operationBlockedReason } from '../content/era1961/operations';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { computeEndingId, coupRisk, type EndingId } from '../content/era1961/endings';
 import { clamp, hashSeed, mulberry32 } from './rng';
 import {
   ALLOC_KEYS,
+  BRANCH_KEYS,
+  DOCTRINE_AXES,
   METER_KEYS,
+  mixFit,
   type AllocKey,
+  type BranchId,
   type Choice,
-  type DoctrineId,
+  type DoctrineAxis,
   type Effect,
   type GameState,
   type MeterKey,
+  type OperationDef,
   type Orders,
   type SceneDef,
   type Snapshot,
   type TurnReport,
 } from './types';
-
-// The content pack is the single era loaded by this slice; seat/era packs plug in here.
 
 export const STATE_VERSION = 1;
 export const EXTRA_POOL = 800;
@@ -27,13 +30,15 @@ export const CONTINGENTE_UNIT_COST = 25;
 export const TROOP_UPKEEP = 12;
 export const BASE_NET = 600;
 export const LAST_TURN = 5;
+export const PERCENT_STEP = 5;
 
 export function emptyOrders(): Orders {
   return {
     alloc: { reforcos: 0, desenvolvimento: 0, educacao: 0, propaganda: 0, diplomacia: 0 },
     contingente: 0,
-    doutrina: 'movel',
-    operacao: null,
+    ramos: { exercito: 50, forcaAerea: 30, fuzileiros: 20 },
+    doutrina: { mobilidade: 50, ocupacao: 30, psicossocial: 20 },
+    operacoes: [],
   };
 }
 
@@ -56,39 +61,9 @@ export function createInitialState(seed = 1961): GameState {
     },
     reservas: 2600,
     theatres: {
-      angola: {
-        id: 'angola',
-        name: 'Angola',
-        active: true,
-        controlo: 80,
-        guerrilha: 10,
-        apoio: 52,
-        tropas: 5,
-        equipamento: 26,
-        comando: 55,
-      },
-      guine: {
-        id: 'guine',
-        name: 'Guiné',
-        active: true,
-        controlo: 86,
-        guerrilha: 6,
-        apoio: 55,
-        tropas: 2,
-        equipamento: 15,
-        comando: 52,
-      },
-      mocambique: {
-        id: 'mocambique',
-        name: 'Moçambique',
-        active: true,
-        controlo: 88,
-        guerrilha: 4,
-        apoio: 58,
-        tropas: 3,
-        equipamento: 15,
-        comando: 52,
-      },
+      angola: { id: 'angola', name: 'Angola', active: true, controlo: 80, guerrilha: 10, apoio: 52, tropas: 5, equipamento: 26, comando: 55 },
+      guine: { id: 'guine', name: 'Guiné', active: true, controlo: 86, guerrilha: 6, apoio: 55, tropas: 2, equipamento: 15, comando: 52 },
+      mocambique: { id: 'mocambique', name: 'Moçambique', active: true, controlo: 88, guerrilha: 4, apoio: 58, tropas: 3, equipamento: 15, comando: 52 },
     },
     flags: {},
     casualties: { militares: 0, civis: 0, guerrilha: 0 },
@@ -105,12 +80,7 @@ export function startPrologue(state: GameState): GameState {
 }
 
 export function scenesForTurn(state: GameState, turn: number): SceneDef[] {
-  return SCENES.filter(
-    (s) =>
-      s.turn === turn &&
-      !state.playedScenes.includes(s.id) &&
-      (!s.when || s.when(state)),
-  );
+  return SCENES.filter((s) => s.turn === turn && !state.playedScenes.includes(s.id) && (!s.when || s.when(state)));
 }
 
 export function enterScenes(state: GameState, turn: number): GameState {
@@ -119,25 +89,11 @@ export function enterScenes(state: GameState, turn: number): GameState {
     if (turn === -1) return beginTurn(state, 0);
     return { ...state, phase: 'warroom' };
   }
-  return {
-    ...state,
-    phase: 'scene',
-    turn,
-    sceneQueue: queue,
-    sceneIndex: 0,
-    chosenChoiceId: null,
-  };
+  return { ...state, phase: 'scene', turn, sceneQueue: queue, sceneIndex: 0, chosenChoiceId: null };
 }
 
 export function beginTurn(state: GameState, turn: number): GameState {
-  return {
-    ...state,
-    phase: 'briefing',
-    turn,
-    sceneQueue: [],
-    sceneIndex: 0,
-    chosenChoiceId: null,
-  };
+  return { ...state, phase: 'briefing', turn, sceneQueue: [], sceneIndex: 0, chosenChoiceId: null };
 }
 
 export function currentScene(state: GameState): SceneDef | null {
@@ -171,25 +127,18 @@ export function applyEffect(state: GameState, effect?: Effect): GameState {
   const theatres = { ...state.theatres };
   if (effect.angola) {
     const cur = theatres.angola;
-    const delta = effect.angola;
-    const a = {
+    const d = effect.angola;
+    theatres.angola = {
       ...cur,
-      controlo: clamp(cur.controlo + (delta.controlo ?? 0), 0, 100),
-      guerrilha: clamp(cur.guerrilha + (delta.guerrilha ?? 0), 0, 100),
-      apoio: clamp(cur.apoio + (delta.apoio ?? 0), 0, 100),
-      equipamento: clamp(cur.equipamento + (delta.equipamento ?? 0), 0, 100),
-      comando: clamp(cur.comando + (delta.comando ?? 0), 0, 100),
-      tropas: Math.max(0, Math.round(cur.tropas + (delta.tropas ?? 0))),
+      controlo: clamp(cur.controlo + (d.controlo ?? 0), 0, 100),
+      guerrilha: clamp(cur.guerrilha + (d.guerrilha ?? 0), 0, 100),
+      apoio: clamp(cur.apoio + (d.apoio ?? 0), 0, 100),
+      equipamento: clamp(cur.equipamento + (d.equipamento ?? 0), 0, 100),
+      comando: clamp(cur.comando + (d.comando ?? 0), 0, 100),
+      tropas: Math.max(0, Math.round(cur.tropas + (d.tropas ?? 0))),
     };
-    theatres.angola = a;
   }
-  return {
-    ...state,
-    meters,
-    flags,
-    theatres,
-    reservas: state.reservas + (effect.reservas ?? 0),
-  };
+  return { ...state, meters, flags, theatres, reservas: state.reservas + (effect.reservas ?? 0) };
 }
 
 export function chooseOption(state: GameState, choiceId: string): GameState {
@@ -202,10 +151,7 @@ export function chooseOption(state: GameState, choiceId: string): GameState {
     ...withEffect,
     chosenChoiceId: choiceId,
     playedScenes: [...withEffect.playedScenes, scene.id],
-    history: [
-      ...withEffect.history,
-      { turn: state.turn, title: scene.title, choiceLabel: choice.label },
-    ],
+    history: [...withEffect.history, { turn: state.turn, title: scene.title, choiceLabel: choice.label }],
   };
 }
 
@@ -222,28 +168,79 @@ export function allocationTotal(orders: Orders): number {
   return ALLOC_KEYS.reduce((sum, k) => sum + orders.alloc[k], 0);
 }
 
+export function percentTotal(rec: Record<string, number>): number {
+  return Object.values(rec).reduce((a, b) => a + b, 0);
+}
+
+/** Immediate, deterministic effects of the budget allocation (also used for UI previews). */
+export interface AllocEffects {
+  equipamento: number;
+  controlo: number;
+  apoio: number;
+  economia: number;
+  internacional: number;
+  opiniao: number;
+  autoridade: number;
+  civFactor: number;
+}
+
+export function allocationEffects(orders: Orders): AllocEffects {
+  const a = Object.fromEntries(ALLOC_KEYS.map((k) => [k, orders.alloc[k] / 100])) as Record<AllocKey, number>;
+  return {
+    equipamento: a.reforcos * 6,
+    controlo: a.desenvolvimento * 0.35,
+    apoio: a.desenvolvimento * 0.9 + a.educacao * 0.8,
+    economia: a.educacao * 0.25,
+    internacional: a.diplomacia * 0.9 + a.educacao * 0.15,
+    opiniao: a.propaganda * 0.7,
+    autoridade: a.propaganda * 0.35,
+    civFactor: 1 - Math.min(0.25, 0.05 * a.desenvolvimento),
+  };
+}
+
+function validShares(rec: Record<string, number>, keys: string[]): boolean {
+  let total = 0;
+  for (const k of keys) {
+    const v = rec[k];
+    if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v % PERCENT_STEP !== 0) return false;
+    total += v;
+  }
+  return total === 100;
+}
+
 export function validateOrders(state: GameState, orders: Orders): string[] {
   const errors: string[] = [];
   const total = allocationTotal(orders);
   if (total > EXTRA_POOL) errors.push(`A alocação excede o envelope extraordinário em ${total - EXTRA_POOL} milhares de contos.`);
   if (total < 0) errors.push('A alocação não pode ser negativa.');
+  if (ALLOC_KEYS.some((k) => orders.alloc[k] < 0 || orders.alloc[k] % 50 !== 0)) {
+    errors.push('Os meios extraordinários são atribuídos em múltiplos de 50 milhares de contos.');
+  }
   if (orders.contingente < 0 || orders.contingente > 30 || orders.contingente % CONTINGENTE_STEP !== 0) {
     errors.push('O contingente deve ser um múltiplo de 5, entre 0 e 30 mil homens.');
   }
-  const op = orders.operacao ? OPERATIONS.find((o) => o.id === orders.operacao) : null;
-  if (orders.operacao && !op) errors.push('Operação desconhecida.');
-  if (op) {
-    const tropas = state.theatres.angola.tropas + orders.contingente;
-    if (!operationAvailable(op, state.turn, tropas, state.flags)) {
-      errors.push('Essa operação não está disponível neste trimestre.');
+  if (!validShares(orders.ramos, BRANCH_KEYS)) errors.push('Os ramos das Forças Armadas têm de somar 100%.');
+  if (!validShares(orders.doutrina, DOCTRINE_AXES)) errors.push('A doutrina de emprego tem de somar 100%.');
+  if (new Set(orders.operacoes).size !== orders.operacoes.length) errors.push('Operação repetida.');
+  if (orders.operacoes.length > MAX_OPERATIONS) errors.push(`No máximo ${MAX_OPERATIONS} operações por trimestre.`);
+  const tropas = state.theatres.angola.tropas + orders.contingente;
+  for (const id of orders.operacoes) {
+    const op = OPERATIONS.find((o) => o.id === id);
+    if (!op) {
+      errors.push('Operação desconhecida.');
+      continue;
     }
+    const reason = operationBlockedReason(op, state.turn, tropas, state.flags, orders);
+    if (reason) errors.push(`${op.name}: ${reason}.`);
   }
-  if (!(orders.doutrina in DOCTRINES)) errors.push('Doutrina desconhecida.');
   return errors;
 }
 
+export function operationCosts(orders: Orders): number {
+  return orders.operacoes.reduce((sum, id) => sum + (OPERATIONS.find((o) => o.id === id)?.cost ?? 0), 0);
+}
+
 export function estimatedReservesAfter(state: GameState, orders: Orders): number {
-  const op = orders.operacao ? OPERATIONS.find((o) => o.id === orders.operacao) : null;
   const tropasAfter = state.theatres.angola.tropas + orders.contingente;
   return (
     state.reservas +
@@ -251,7 +248,7 @@ export function estimatedReservesAfter(state: GameState, orders: Orders): number
     (EXTRA_POOL - allocationTotal(orders)) -
     orders.contingente * CONTINGENTE_UNIT_COST -
     tropasAfter * TROOP_UPKEEP -
-    (op?.cost ?? 0)
+    operationCosts(orders)
   );
 }
 
@@ -268,107 +265,108 @@ function snapshot(s: GameState): Snapshot {
   };
 }
 
-export function resolveTurn(
-  state: GameState,
-  orders: Orders,
-): { state: GameState; report: TurnReport } {
+export function resolveTurn(state: GameState, orders: Orders): { state: GameState; report: TurnReport } {
   const errors = validateOrders(state, orders);
   if (errors.length > 0) throw new Error(errors.join(' '));
 
   const before = snapshot(state);
-  const rand = mulberry32(
-    hashSeed(state.rngSeed, state.turn, orders.contingente, orders.doutrina, orders.operacao ?? 'nenhuma'),
-  );
+  const rand = mulberry32(hashSeed(state.rngSeed, state.turn, orders.contingente, JSON.stringify(orders.doutrina), JSON.stringify(orders.ramos), orders.operacoes.join(',')));
   const r1 = 0.85 + rand() * 0.3;
   const r2 = 0.85 + rand() * 0.3;
   const r3 = 0.85 + rand() * 0.3;
 
   const flags: Record<string, number | string | boolean> = { ...state.flags };
   const meters: Record<MeterKey, number> = { ...state.meters };
-  const a = Object.fromEntries(ALLOC_KEYS.map((k) => [k, orders.alloc[k] / 100])) as Record<AllocKey, number>;
+  const alloc = allocationEffects(orders);
+  if (flags.fronteiraAtivaAte !== undefined && state.turn > Number(flags.fronteiraAtivaAte)) delete flags.fronteiraInterditada;
+  if (flags.psicoAtivaAte !== undefined && state.turn > Number(flags.psicoAtivaAte)) delete flags.psicoSanzalas;
 
-  const d = orders.doutrina;
   const ang = { ...state.theatres.angola };
-  const op = orders.operacao ? OPERATIONS.find((o) => o.id === orders.operacao) ?? null : null;
-
-  if (flags.fronteiraAtivaAte !== undefined && state.turn > Number(flags.fronteiraAtivaAte)) {
-    delete flags.fronteiraInterditada;
-  }
-
   ang.tropas = ang.tropas + orders.contingente;
-  const equipWithAlloc = clamp(ang.equipamento + a.reforcos * 4, 0, 100);
-  const equipamento = clamp(equipWithAlloc - 1.5, 0, 100);
+  const equipamento = clamp(ang.equipamento + alloc.equipamento - 1.5, 0, 100);
 
-  const war = resolveAngolaWar({
+  const ops: OperationDef[] = orders.operacoes
+    .map((id) => OPERATIONS.find((o) => o.id === id))
+    .filter((o): o is OperationDef => Boolean(o));
+
+  const warRaw = resolveAngolaWar({
     tropas: ang.tropas,
     comando: ang.comando,
     equipamento,
     controlo: ang.controlo,
     guerrilha: ang.guerrilha,
     apoio: ang.apoio,
-    doutrina: d,
-    desenv: a.desenvolvimento,
-    educ: a.educacao,
-    op,
+    ramos: orders.ramos,
+    doutrina: orders.doutrina,
+    ops,
     turn: state.turn,
     flags,
     r1,
     r2,
     r3,
   });
+  const war = { ...warRaw, civisMortos: Math.round(warRaw.civisMortos * alloc.civFactor) };
 
-  ang.controlo = war.controlo;
+  // Direct, transparent allocation effects on the theatre (match ALLOC_PER_100).
+  const controloTotal = clamp(war.controlo + alloc.controlo, 8, 98);
+  const apoioTotal = clamp(war.apoio + alloc.apoio, 4, 100);
+
+  ang.controlo = controloTotal;
   ang.guerrilha = war.guerrilha;
-  ang.apoio = war.apoio;
+  ang.apoio = apoioTotal;
   ang.equipamento = equipamento;
 
-  if (op?.id === 'op_fronteira') {
-    flags.opFronteiraFeita = true;
-    flags.fronteiraInterditada = true;
-    flags.fronteiraAtivaAte = state.turn + 1;
+  for (const op of ops) {
+    if (op.id === 'op_fronteira') {
+      flags.opFronteiraFeita = true;
+      flags.fronteiraInterditada = true;
+      flags.fronteiraAtivaAte = state.turn + 1;
+    }
+    if (op.id === 'op_sanzalas') {
+      flags.psicoSanzalas = true;
+      flags.psicoAtivaAte = state.turn + 1;
+    }
   }
 
-  // National effects of orders
-  meters.opiniao += a.propaganda * 0.6 - war.militaresMortos * 0.014 - war.civisMortos * 0.00055 - 0.2;
-  meters.autoridade += a.propaganda * 0.3 + 0.2;
+  // National effects of orders + allocation + fighting.
+  meters.opiniao += alloc.opiniao - war.militaresMortos * 0.014 - war.civisMortos * 0.00055 - 0.2;
+  meters.autoridade += alloc.autoridade + 0.2;
   meters.exercito += 0.4 - war.militaresMortos * 0.011 + (equipamento > 55 ? 0.3 : 0) - (ang.tropas > 32 ? 0.4 : 0);
-  meters.economia += 0.4 + a.educacao * 0.3 + a.desenvolvimento * 0.15;
+  meters.economia += 0.4 + alloc.economia;
   meters.internacional +=
     -0.9 +
-    a.diplomacia * 0.8 +
+    alloc.internacional +
     (flags.alfabetizacao ? 0.3 : 0) +
     (flags.autonomiaAceite ? 0.3 : 0) -
     (war.civisMortos > 2400 ? 0.8 : 0);
-  meters.ordem += 0.2 - (op ? 0.2 : 0);
-  if (d === 'psicossocial') meters.opiniao += 0.2;
+  meters.ordem += 0.2 - (ops.length > 0 ? 0.2 : 0);
 
-  // National effects of the fighting
-  meters.autoridade += war.controloDelta * 0.25;
+  meters.autoridade += (war.controloDelta + alloc.controlo) * 0.25;
   meters.opiniao += war.guerrilhaDelta < 0 ? 0.3 : -0.2;
 
-  const opCost = op?.cost ?? 0;
-  const mkReservas =
+  const reservasAfter =
     state.reservas +
     BASE_NET +
     (EXTRA_POOL - allocationTotal(orders)) -
     orders.contingente * CONTINGENTE_UNIT_COST -
     ang.tropas * TROOP_UPKEEP -
-    opCost;
+    operationCosts(orders);
   const warnings: string[] = [];
-  if (mkReservas < 0) {
+  if (reservasAfter < 0) {
     meters.economia -= 6;
     meters.autoridade -= 2;
     warnings.push('As reservas do Tesouro ficaram negativas: o Governo teve de recorrer a crédito e a cortes.');
   }
   if (war.civisMortos > 2400) {
-    warnings.push('Os relatórios de baixas civis são pesados: a imagem externa de Portugal e a relação com as populações ressentem-se.');
+    warnings.push('Os relatórios de baixas civis são pesados: a imagem externa de Portugal ressente-se (Internacional −0,8).');
   }
-  if (d === 'psicossocial' && ang.tropas < 14) {
-    warnings.push('Sem meios suficientes, a Acção Psicológica pouco trava a guerrilha no terreno.');
+  if (orders.doutrina.psicossocial >= 35 && ang.tropas < 14) {
+    warnings.push('Com tanto peso na Acção Psicológica e poucas tropas, a guerrilha quase não é travada no terreno.');
   }
-  if (flags.purgas1961 && state.turn <= 2) {
-    warnings.push('O Exército continua a ressentir-se das purgas de abril.');
+  if (mixFit(orders.ramos, orders.doutrina) < 0.75) {
+    warnings.push('A doutrina escolhida não corresponde às forças que a executam: parte do esforço perde-se.');
   }
+  if (flags.purgas1961 && state.turn <= 2) warnings.push('O Exército continua a ressentir-se das purgas de abril.');
 
   for (const k of METER_KEYS) meters[k] = clamp(meters[k], 0, 100);
 
@@ -382,18 +380,15 @@ export function resolveTurn(
     ...state,
     phase: 'report',
     meters,
-    reservas: mkReservas,
+    reservas: reservasAfter,
     theatres: { ...state.theatres, angola: ang },
     flags,
     casualties,
     lastOrders: orders,
   };
 
-  const report = buildReport(nextState, before, orders, war, warnings, op?.name ?? null);
-  return {
-    state: { ...nextState, reports: [...state.reports, report] },
-    report,
-  };
+  const report = buildReport(nextState, before, orders, ops, war, warnings);
+  return { state: { ...nextState, reports: [...state.reports, report] }, report };
 }
 
 interface WarInput {
@@ -403,10 +398,9 @@ interface WarInput {
   controlo: number;
   guerrilha: number;
   apoio: number;
-  doutrina: DoctrineId;
-  desenv: number;
-  educ: number;
-  op: (typeof OPERATIONS)[number] | null;
+  ramos: Record<BranchId, number>;
+  doutrina: Record<DoctrineAxis, number>;
+  ops: OperationDef[];
   turn: number;
   flags: Record<string, number | string | boolean>;
   r1: number;
@@ -425,24 +419,35 @@ interface WarOutput {
   civisMortos: number;
   guerrilhaMortos: number;
   effort: number;
+  fit: number;
 }
 
-const DOCTRINE = {
-  movel: { mil: 1.25, control: 0.9, apoio: -0.4, civ: 1.25, govCas: 1.1, eqW: 1.3 },
-  ocupacao: { mil: 1.0, control: 1.2, apoio: 0.3, civ: 1.42, govCas: 0.9, eqW: 1.0 },
-  psicossocial: { mil: 0.75, control: 0.8, apoio: 1.2, civ: 0.82, govCas: 0.85, eqW: 0.8 },
-} as const;
-
 export function resolveAngolaWar(inp: WarInput): WarOutput {
-  const doc = DOCTRINE[inp.doutrina];
+  const movel = inp.doutrina.mobilidade / 100;
+  const ocup = inp.doutrina.ocupacao / 100;
+  const psico = inp.doutrina.psicossocial / 100;
+  const fit = mixFit(inp.ramos, inp.doutrina);
+  const fitFactor = 0.6 + 0.4 * fit;
+
+  const mil = movel * 1.25 + ocup * 0.95 + psico * 0.75;
+  const control = movel * 0.9 + ocup * 1.2 + psico * 0.85;
+  const apoioDoc = movel * -0.4 + ocup * 0.3 + psico * 1.2;
+  const civ = movel * 1.25 + ocup * 1.42 + psico * 0.82;
+  const govCas = movel * 1.1 + ocup * 0.9 + psico * 0.85;
+  const eqW = movel * 1.3 + ocup * 1.0 + psico * 0.8;
+
   const effortBase =
     Math.pow(Math.max(inp.tropas, 1), 0.85) *
     1.35 *
     (0.72 + inp.comando / 230) *
-    (0.78 + (inp.equipamento / 260) * doc.eqW) *
-    doc.mil *
-    (0.82 + inp.apoio / 280);
-  const effort = effortBase + (inp.op?.effortBonus ?? 0);
+    (0.78 + (inp.equipamento / 260) * eqW) *
+    mil *
+    (0.85 + inp.apoio / 300) *
+    fitFactor;
+  const opsBonusRaw = inp.ops.reduce((s, o) => s + o.effortBonus, 0);
+  const opsFactor = inp.ramos.fuzileiros >= 40 ? 1.15 : 1;
+  const opsBonus = opsBonusRaw * (0.75 + 0.5 * fit) * opsFactor;
+  const effort = effortBase + opsBonus;
 
   const exterBase = [0, 0.25, 0.6, 0.8, 1.2, 1.5][Math.min(Math.max(inp.turn, 0), 5)] ?? 0;
   const interditada =
@@ -450,52 +455,42 @@ export function resolveAngolaWar(inp: WarInput): WarOutput {
     typeof inp.flags.fronteiraAtivaAte === 'number' &&
     inp.turn <= (inp.flags.fronteiraAtivaAte as number);
   const exter = Math.max(0, exterBase - (interditada ? 0.5 : 0));
+  const psicoActiva =
+    inp.flags.psicoSanzalas === true &&
+    typeof inp.flags.psicoAtivaAte === 'number' &&
+    inp.turn <= (inp.flags.psicoAtivaAte as number);
 
   const growth =
-    (2.3 +
-      (100 - inp.controlo) * 0.05 +
-      (100 - inp.apoio) * 0.035 +
-      (inp.guerrilha < 55 ? 1.0 : 0)) *
-    (1 + exter * 0.5);
+    (2.3 + (100 - inp.controlo) * 0.05 + (100 - inp.apoio) * 0.035 + (inp.guerrilha < 55 ? 1.0 : 0)) *
+      (1 + exter * 0.5) -
+    (psicoActiva ? 0.8 : 0);
   const attrition = effort * 0.2;
-  const gDeltaRaw = growth - attrition;
-  const gDelta = clamp(gDeltaRaw, -10, 10);
+  const gDelta = clamp(growth - attrition, -10, 10);
   const guerrilha = clamp(inp.guerrilha + gDelta, 4, 100);
 
-  const cDeltaRaw =
-    effort * 0.21 * doc.control * (0.5 + (0.5 * (100 - inp.controlo)) / 100) -
-    guerrilha * 0.075 -
-    (100 - inp.apoio) * 0.028 +
-    inp.desenv * 0.5 +
-    0.1 +
-    (inp.op ? 0.5 : 0);
-  const cDelta = clamp(cDeltaRaw, -7, 7);
+  const cDelta = clamp(
+    effort * 0.21 * control * (0.5 + (0.5 * (100 - inp.controlo)) / 100) - guerrilha * 0.075 - (100 - inp.apoio) * 0.028 + 0.1 + (inp.ops.length > 0 ? 0.3 : 0),
+    -7,
+    7,
+  );
   const controlo = clamp(inp.controlo + cDelta, 8, 98);
 
+  const opCiv = inp.ops.reduce((s, o) => s + o.extraCivDead, 0);
   const aDeltaRaw =
-    doc.apoio * 0.9 +
-    inp.desenv * 1.4 +
-    inp.educ * 0.9 +
-    (inp.doutrina === 'psicossocial' ? 0.5 : 0) +
-    (inp.flags.reformaAlgodao ? 0.15 : 0) -
+    apoioDoc +
+    (inp.doutrina.psicossocial >= 30 ? 0.3 : 0) +
+    (psicoActiva ? 0.8 : 0) -
     guerrilha * 0.035 -
-    (inp.op ? 1.2 : 0) -
-    (inp.doutrina === 'movel' && inp.tropas > 25 ? 0.3 : 0);
+    (opCiv > 300 ? 1.0 : 0) -
+    (movel > 0.55 && inp.tropas > 25 ? 0.3 : 0);
   const aDelta = clamp(aDeltaRaw, -8, 8);
   const apoio = clamp(inp.apoio + aDelta, 4, 100);
 
-  const militaresMortos = Math.round(
-    (40 + guerrilha * 1.4 + (inp.op?.extraGovDead ?? 0)) *
-      doc.govCas *
-      (0.8 + (100 - inp.equipamento) / 250) *
-      inp.r1,
-  );
-  const civisMortos = Math.round(
-    (300 + guerrilha * 38 * doc.civ + (inp.op?.extraCivDead ?? 0) + (inp.doutrina === 'ocupacao' ? 250 : 0)) *
-      (inp.desenv > 1.5 ? 0.92 : 1) *
-      inp.r2,
-  );
-  const guerrilhaMortos = Math.round((effort * 3.2 + 30 + (inp.op?.extraGuerDead ?? 0)) * inp.r3);
+  const opGov = inp.ops.reduce((s, o) => s + o.extraGovDead, 0);
+  const opGuer = inp.ops.reduce((s, o) => s + o.extraGuerDead, 0);
+  const militaresMortos = Math.round((40 + guerrilha * 1.4 + opGov) * govCas * (0.8 + (100 - inp.equipamento) / 250) * inp.r1);
+  const civisMortos = Math.round((300 + guerrilha * 38 * civ + opCiv + (ocup > 0.5 ? 150 : 0)) * inp.r2);
+  const guerrilhaMortos = Math.round((effort * 3.2 + 30 + opGuer) * inp.r3);
 
   return {
     controlo,
@@ -508,6 +503,7 @@ export function resolveAngolaWar(inp: WarInput): WarOutput {
     civisMortos,
     guerrilhaMortos,
     effort,
+    fit,
   };
 }
 
@@ -516,41 +512,40 @@ function fmtSigned(n: number, digits = 1): string {
   return `${v >= 0 ? '+' : '−'}${Math.abs(v).toLocaleString('pt-PT', { maximumFractionDigits: digits })}`;
 }
 
-export function allocationSummary(orders: Orders): string {
-  const parts: string[] = [];
-  const labels: Record<AllocKey, string> = {
-    reforcos: 'Reforço militar',
-    desenvolvimento: 'Desenvolvimento',
-    educacao: 'Educação',
-    propaganda: 'Propaganda',
-    diplomacia: 'Diplomacia',
-  };
-  for (const k of ALLOC_KEYS) if (orders.alloc[k] > 0) parts.push(`${labels[k]} ${orders.alloc[k]}`);
-  return parts.length ? parts.join(' · ') : 'Sem meios extraordinários atribuídos';
-}
-
 function buildReport(
   state: GameState,
   before: Snapshot,
   orders: Orders,
-  war: WarOutput & { effort?: number },
+  ops: OperationDef[],
+  war: WarOutput,
   warnings: string[],
-  opName: string | null,
 ): TurnReport {
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
   const narrative: string[] = [];
-  const doc = DOCTRINES[orders.doutrina];
-
+  const topBranch = [...BRANCH_KEYS].sort((a, b) => orders.ramos[b] - orders.ramos[a])[0];
+  const topAxis = [...DOCTRINE_AXES].sort((a, b) => orders.doutrina[b] - orders.doutrina[a])[0];
+  const branchNames: Record<BranchId, string> = { exercito: 'Exército', forcaAerea: 'Força Aérea', fuzileiros: 'Fuzileiros e Comandos' };
+  const axisNames: Record<DoctrineAxis, string> = { mobilidade: 'mobilidade', ocupacao: 'ocupação', psicossocial: 'acção psicológica' };
   narrative.push(
-    `Em Angola, o Exército passa a ${ang.tropas} mil homens e adopta a doutrina «${doc.name}». ${
-      opName ? `É autorizada a ${opName}.` : 'Não se autoriza nenhuma operação de grande envergadura neste trimestre.'
+    `Em Angola, o Exército passa a ${ang.tropas} mil homens, com ${orders.ramos[topBranch]}% do esforço entregue ao ${branchNames[topBranch]} e ${orders.doutrina[topAxis]}% da doutrina virada para ${axisNames[topAxis]}. ${
+      ops.length ? `São lançadas: ${ops.map((o) => o.name).join('; ')}.` : 'Não se autoriza nenhuma operação de grande envergadura neste trimestre.'
     }`,
   );
+  if (ops.length > 0) {
+    narrative.push(
+      war.fit >= 1.05
+        ? 'As forças empregadas correspondem à doutrina escolhida: as operações correm com a rapidez e a coordenação que o Estado-Maior esperava.'
+        : war.fit >= 0.8
+          ? 'As operações cumprem-se, ainda que com atritos entre o que se pede às forças e aquilo para que estão preparadas.'
+          : 'A doutrina escolhida não é a destas forças: as operações atrasam-se, gastam-se meios a dobrar e os comandantes queixam-se por escrito.',
+    );
+  }
 
   const pieces: string[] = [];
-  if (war.controloDelta > 1.5) pieces.push('o controlo do território avança de forma sensível');
-  else if (war.controloDelta < -1.5) pieces.push('o controlo do território recua');
+  const totalControlDelta = ang.controlo - before.angola.controlo;
+  if (totalControlDelta > 1.5) pieces.push('o controlo do território avança de forma sensível');
+  else if (totalControlDelta < -1.5) pieces.push('o controlo do território recua');
   else pieces.push('o controlo do território quase não se altera');
   if (war.guerrilhaDelta < -1.5) pieces.push('a capacidade da guerrilha diminui');
   else if (war.guerrilhaDelta > 1.5) pieces.push('a guerrilha continua a crescer e a refazer-se');
@@ -560,6 +555,15 @@ function buildReport(
   else pieces.push('as populações continuam divididas entre o medo e o cálculo');
   narrative.push(`No terreno, ${pieces.join('; ')}.`);
 
+  const a = Object.fromEntries(ALLOC_KEYS.map((k) => [k, orders.alloc[k] / 100])) as Record<AllocKey, number>;
+  const allocBits: string[] = [];
+  if (a.reforcos > 0) allocBits.push(`equipamento +${Math.round(a.reforcos * 6)}`);
+  if (a.desenvolvimento > 0) allocBits.push(`apoio +${(a.desenvolvimento * 0.9).toFixed(1).replace('.', ',')} e controlo +${(a.desenvolvimento * 0.35).toFixed(1).replace('.', ',')} pelo desenvolvimento`);
+  if (a.educacao > 0) allocBits.push(`apoio +${(a.educacao * 0.8).toFixed(1).replace('.', ',')} e economia +${(a.educacao * 0.25).toFixed(1).replace('.', ',')} pela educação`);
+  if (a.propaganda > 0) allocBits.push(`opinião +${(a.propaganda * 0.7).toFixed(1).replace('.', ',')} e autoridade +${(a.propaganda * 0.35).toFixed(1).replace('.', ',')} pela propaganda`);
+  if (a.diplomacia > 0) allocBits.push(`internacional +${(a.diplomacia * 0.9).toFixed(1).replace('.', ',')} pela diplomacia`);
+  if (allocBits.length > 0) narrative.push(`Os meios extraordinários deste trimestre deram fruto: ${allocBits.join('; ')}.`);
+
   if (war.civisMortos > 2000) {
     narrative.push(
       `Os relatórios falam de ${war.civisMortos.toLocaleString('pt-PT')} mortos civis no trimestre. As missões e as administrações locais registam o número em letra pequena; os jornais não registam nada.`,
@@ -568,32 +572,17 @@ function buildReport(
     narrative.push(`As baixas civis somam cerca de ${war.civisMortos.toLocaleString('pt-PT')} no trimestre — sobretudo nas zonas onde a guerrilha e o Exército se cruzam.`);
   }
 
-  if (state.turn === 0) {
-    narrative.push('O ano começou com o Santa Maria e com o Cassange; em março, o Norte de Angola pegou fogo. A partir de agora já ninguém em Lisboa fala de "incidentes". Fala-se de guerra.');
-  }
-  if (state.turn === 1) {
-    narrative.push('A Resolução 163 do Conselho de Segurança fica na memória diplomática de todos. Portugal aprendeu que, a partir de agora, cada trimestre terá uma conta em Nova Iorque.');
-  }
-  if (state.turn === 2) {
-    narrative.push('Goa caiu em 36 horas. O ano fecha com o Império mais pequeno e com o Governo a jurar que não é o fim.');
-  }
-  if (state.turn === 3) {
-    narrative.push('Primavera de 1962: os estudantes descobriram a rua, os colonos descobriram o medo das reformas, e o Governo descobriu que já não bastava mandar tropas para Angola.');
-  }
-  if (state.turn === 4) {
-    narrative.push('As universidades em Angola e em Moçambique são talvez a única boa notícia do ano. Em Angola, a FNLA e o MPLA já não são só grupos armados: têm projectos de Estado.');
-  }
-  if (state.turn === 5) {
-    narrative.push('O ano de 1962 chega ao fim com o Governo a olhar para os dois lados do Ultramar: para as províncias, onde a guerra cresce; para Lisboa, onde as reformas dividem mais do que unem.');
-  }
+  if (state.turn === 0) narrative.push('O ano começou com o Santa Maria e com o Cassange; em março, o Norte de Angola pegou fogo. A partir de agora já ninguém em Lisboa fala de "incidentes". Fala-se de guerra.');
+  if (state.turn === 1) narrative.push('A Resolução 163 do Conselho de Segurança fica na memória diplomática de todos. Portugal aprendeu que, a partir de agora, cada trimestre terá uma conta em Nova Iorque.');
+  if (state.turn === 2) narrative.push('Goa caiu em 36 horas. O ano fecha com o Império mais pequeno e com o Governo a jurar que não é o fim.');
+  if (state.turn === 3) narrative.push('Primavera de 1962: os estudantes descobriram a rua, os colonos descobriram o medo das reformas, e o Governo descobriu que já não bastava mandar tropas para Angola.');
+  if (state.turn === 4) narrative.push('As universidades em Angola e em Moçambique são talvez a única boa notícia do ano. Em Angola, a FNLA e o MPLA já não são só grupos armados: têm projectos de Estado.');
+  if (state.turn === 5) narrative.push('O ano de 1962 chega ao fim com o Governo a olhar para os dois lados do Ultramar: para as províncias, onde a guerra cresce; para Lisboa, onde as reformas dividem mais do que unem.');
 
   const press: { paper: string; line: string }[] = [];
   press.push({
     paper: 'Diário da Nação',
-    line:
-      war.controloDelta >= 0
-        ? 'ESFORÇO DE GUERRA: "A ordem avança em Angola"'
-        : 'GOVERNO REAFIRMA DETERMINAÇÃO: "Portugal não recua em Angola"',
+    line: totalControlDelta >= 0 ? 'ESFORÇO DE GUERRA: "A ordem avança em Angola"' : 'GOVERNO REAFIRMA DETERMINAÇÃO: "Portugal não recua em Angola"',
   });
   press.push({
     paper: 'A Hora',
@@ -604,9 +593,10 @@ function buildReport(
   });
   press.push({
     paper: 'A Tribuna (circular clandestina)',
-    line: state.flags.alfabetizacao || state.flags.autonomiaAceite
-      ? '«Há reformas que a rua aplaude e o Governo não explica. Amanhã saberemos se são manobra ou promessa.»'
-      : '«Continuam as prisões, os despedimentos, as culturas obrigatórias. O Ultramar é uma fazenda e Lisboa, a casa do feitor.»',
+    line:
+      state.flags.alfabetizacao || state.flags.autonomiaAceite
+        ? '«Há reformas que a rua aplaude e o Governo não explica. Amanhã saberemos se são manobra ou promessa.»'
+        : '«Continuam as prisões, os despedimentos, as culturas obrigatórias. O Ultramar é uma fazenda e Lisboa, a casa do feitor.»',
   });
   press.push({
     paper: 'Correspondência de Londres',
@@ -615,7 +605,6 @@ function buildReport(
         ? '«Lisboa está cada vez mais isolada nas Nações Unidas. Os aliados limitam-se a compassar as condenações.»'
         : '«Em Nova Iorque, a delegação portuguesa começa a ser ouvida com mais atenção. Não por simpatia — por curiosidade.»',
   });
-
 
   return {
     turn: state.turn,
@@ -626,9 +615,9 @@ function buildReport(
       militaresMortos: war.militaresMortos,
       civisMortos: war.civisMortos,
       guerrilhaMortos: war.guerrilhaMortos,
-      controloDelta: war.controloDelta,
-      guerrilhaDelta: war.guerrilhaDelta,
-      apoioDelta: war.apoioDelta,
+      controloDelta: ang.controlo - before.angola.controlo,
+      guerrilhaDelta: ang.guerrilha - before.angola.guerrilha,
+      apoioDelta: ang.apoio - before.angola.apoio,
       tropas: ang.tropas,
     },
     before,
@@ -641,11 +630,7 @@ function buildReport(
 export function afterReport(state: GameState): GameState {
   if (state.phase !== 'report') return state;
   if (state.turn >= LAST_TURN) {
-    return {
-      ...state,
-      phase: 'epilogue',
-      endingId: computeEndingId(state),
-    };
+    return { ...state, phase: 'epilogue', endingId: computeEndingId(state) };
   }
   return beginTurn(state, state.turn + 1);
 }
@@ -654,22 +639,4 @@ export function endingFor(state: GameState): EndingId {
   return (state.endingId as EndingId | null) ?? computeEndingId(state);
 }
 
-export { coupRisk };
-
-export function deltaText(before: Snapshot, after: Snapshot): { key: MeterKey; delta: number }[] {
-  return METER_KEYS.map((key) => ({ key, delta: after.meters[key] - before.meters[key] }));
-}
-
-export function meterLabel(key: MeterKey): string {
-  const labels: Record<MeterKey, string> = {
-    economia: 'Economia',
-    autoridade: 'Autoridade',
-    exercito: 'Exército',
-    opiniao: 'Opinião',
-    internacional: 'Internacional',
-    ordem: 'Ordem interna',
-  };
-  return labels[key];
-}
-
-export { fmtSigned };
+export { coupRisk, fmtSigned };
