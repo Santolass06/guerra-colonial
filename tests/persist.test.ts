@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import {
+  advanceScene,
+  afterReport,
+  chooseOption,
+  createInitialState,
+  currentScene,
+  emptyOrders,
+  enterScenes,
+  resolveTurn,
+  startPrologue,
+} from '../src/sim/engine';
+import { isValidGameState, safeParseSave } from '../src/sim/persist';
+function playTo(phase: 'prologue' | 'briefing' | 'scene' | 'warroom' | 'report') {
+  let s = startPrologue(createInitialState());
+  s = enterScenes(s, -1);
+  if (phase === 'prologue') return s;
+  s = chooseOption(s, currentScene(s)!.choices[0].id);
+  s = advanceScene(s);
+  if (phase === 'briefing') return s;
+  s = enterScenes(s, 0);
+  if (phase === 'scene') return s;
+  while (s.phase === 'scene') {
+    s = chooseOption(s, currentScene(s)!.choices[0].id);
+    s = advanceScene(s);
+  }
+  if (phase === 'warroom') return s;
+  const res = resolveTurn(s, emptyOrders());
+  return res.state;
+}
+
+describe('save validation (persist)', () => {
+  it('accepts every legitimate phase of a fresh playthrough', () => {
+    for (const phase of ['prologue', 'briefing', 'scene', 'warroom', 'report'] as const) {
+      const s = playTo(phase);
+      expect(isValidGameState(s)).toBe(true);
+      const round = safeParseSave(JSON.stringify(s));
+      expect(round.corrupt).toBe(false);
+      expect(round.state).toEqual(s);
+    }
+  });
+
+  it('rejects the corrupt/legacy saves reported by QA without throwing', () => {
+    const bad: unknown[] = [
+      null,
+      {},
+      { version: 0, phase: 'prologue' },
+      { version: 1, phase: 'report', reports: [], turn: 0 },
+      { version: 1, phase: 'prologue', turn: 'x' },
+      { version: 1, phase: 'scene', turn: 0, sceneQueue: [], sceneIndex: 0 },
+      { ...playTo('scene'), sceneQueue: ['nao-existe'], sceneIndex: 0 },
+      { ...playTo('scene'), sceneIndex: 99 },
+      { ...playTo('briefing'), phase: 'epilogue', endingId: null },
+      { ...playTo('briefing'), phase: 'unknown' },
+      { ...playTo('briefing'), theatres: null },
+      { ...playTo('briefing'), meters: { ...playTo('briefing').meters, economia: Number.NaN } },
+      { ...playTo('briefing'), turn: 99 },
+      { ...playTo('report'), reports: [] },
+    ];
+    for (const b of bad) {
+      expect(isValidGameState(b)).toBe(false);
+    }
+    expect(safeParseSave('{not json').corrupt).toBe(true);
+    expect(safeParseSave('{"version":1,"phase":"report","reports":[],"turn":0}')).toEqual({ state: null, corrupt: true });
+    expect(safeParseSave(null)).toEqual({ state: null, corrupt: false });
+  });
+
+  it('accepts a completed epilogue save and rejects unknown endings', () => {
+    let s = createInitialState();
+    s = enterScenes(s, -1);
+    for (let t = -1; t <= 5; t++) {
+      if (t >= 0) s = enterScenes(s, t);
+      while (s.phase === 'scene') {
+        s = chooseOption(s, currentScene(s)!.choices[0].id);
+        s = advanceScene(s);
+      }
+      if (t >= 0) {
+        const res = resolveTurn(s, emptyOrders());
+        s = afterReport(res.state);
+      }
+    }
+    expect(s.phase).toBe('epilogue');
+    expect(isValidGameState(s)).toBe(true);
+    expect(isValidGameState({ ...s, endingId: 'inventado' })).toBe(false);
+    expect(isValidGameState({ ...s, endingId: null })).toBe(false);
+  });
+});

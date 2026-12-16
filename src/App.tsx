@@ -1,15 +1,18 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { GameState, Orders } from './sim/types';
 import {
   advanceScene,
   afterReport,
   chooseOption,
   createInitialState,
+  currentScene,
   enterScenes,
   resolveTurn,
   startPrologue,
-  STATE_VERSION,
 } from './sim/engine';
+import { safeParseSave } from './sim/persist';
+import { TURN_INFO } from './content/era1961/briefings';
+import { getEnding, type EndingId } from './content/era1961/endings';
 import {
   audioDirector,
   cueForState,
@@ -25,6 +28,7 @@ import { BriefingScreen, EpilogueScreen, PrologueIntro, StartScreen } from './ui
 import { SceneView } from './ui/SceneView';
 import { WarRoom } from './ui/WarRoom';
 import { ReportView } from './ui/ReportView';
+import { Modal } from './ui/Modal';
 
 const SAVE_KEY = 'guerra-colonial-save-v1';
 const SETTINGS_KEY = 'guerra-colonial-settings-v1';
@@ -36,18 +40,6 @@ interface Settings {
 }
 
 const DEFAULT_SETTINGS: Settings = { fontScale: 1, reduceMotion: false, audio: DEFAULT_AUDIO_SETTINGS };
-
-function loadSave(): GameState | null {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as GameState;
-    if (!parsed || parsed.version !== STATE_VERSION || parsed.phase === 'start') return null;
-    return parsed;
-  } catch {
-    return null;
-  }
-}
 
 function loadSettings(): Settings {
   try {
@@ -65,12 +57,35 @@ function loadSettings(): Settings {
   }
 }
 
+function bootSave(): { state: GameState | null; corrupt: boolean } {
+  try {
+    return safeParseSave(localStorage.getItem(SAVE_KEY));
+  } catch {
+    return { state: null, corrupt: false };
+  }
+}
+
 export default function App() {
+  const [boot] = useState(() => bootSave());
   const [state, setState] = useState<GameState>(() => createInitialState(1961));
-  const [saved, setSaved] = useState<GameState | null>(() => loadSave());
+  const [saved, setSaved] = useState<GameState | null>(boot.state);
+  const [saveNotice, setSaveNotice] = useState<boolean>(boot.corrupt);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [confirmNewOpen, setConfirmNewOpen] = useState(false);
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
+  const lastAdvanceRef = useRef(0);
+  const lastCouncilRef = useRef(0);
+
+  useEffect(() => {
+    if (boot.corrupt) {
+      try {
+        localStorage.removeItem(SAVE_KEY);
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [boot.corrupt]);
 
   const persist = useCallback((next: GameState) => {
     try {
@@ -102,25 +117,57 @@ export default function App() {
     }
   }, [settings]);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [state.phase, state.turn]);
+  const overlayOpen = archiveOpen || settingsOpen || confirmNewOpen;
 
   // Music director: one cue per phase, tension layer from state, duck under scenes and overlays.
   useEffect(() => {
-    audioDirector.setCue(
-      cueForState(state),
-      tensionTier(state),
-      state.phase === 'scene' || archiveOpen || settingsOpen,
-    );
-  }, [state, archiveOpen, settingsOpen]);
+    audioDirector.setCue(cueForState(state), tensionTier(state), state.phase === 'scene' || overlayOpen);
+  }, [state, overlayOpen]);
+
+  // Screen-reader live message + document title for every phase/scene.
+  const liveMessage = useMemo(() => {
+    switch (state.phase) {
+      case 'start':
+        return 'Ecrã de título: 1961, O Ano Horrível.';
+      case 'prologue':
+        return 'Prólogo. Carta de abertura do gabinete.';
+      case 'scene': {
+        const sc = currentScene(state);
+        return sc ? `Cena: ${sc.title}. ${sc.dateLabel}.` : 'Cena em curso.';
+      }
+      case 'briefing':
+        return `Abertura do trimestre: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
+      case 'warroom':
+        return `Mesa do Conselho: decisões do trimestre ${TURN_INFO[Math.max(0, state.turn)].short}.`;
+      case 'report':
+        return `Relatório de situação: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
+      case 'epilogue': {
+        const e = getEnding((state.endingId ?? 'guerra') as EndingId, state);
+        return `Epílogo: ${e.title}.`;
+      }
+    }
+  }, [state]);
+
+  useEffect(() => {
+    document.title = `1961 · O Ano Horrível — ${liveMessage}`;
+  }, [liveMessage]);
+
+  // Move scroll and keyboard focus to the new main heading on every major transition.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (overlayOpen) return;
+    const id = window.setTimeout(() => {
+      const h = document.querySelector<HTMLElement>('main h1');
+      if (h) {
+        h.setAttribute('tabindex', '-1');
+        h.focus({ preventScroll: true });
+      }
+    }, 40);
+    return () => window.clearTimeout(id);
+  }, [state.phase, state.turn, state.sceneIndex, overlayOpen]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setArchiveOpen(false);
-        setSettingsOpen(false);
-      }
       const target = e.target as HTMLElement | null;
       const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
       if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'm') {
@@ -131,7 +178,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const startNewGame = useCallback(() => {
+  const doNewGame = useCallback(() => {
     audioDirector.unlock();
     sfx('click');
     try {
@@ -139,11 +186,25 @@ export default function App() {
     } catch {
       /* ignore */
     }
+    const fresh = startPrologue(createInitialState(1961));
     setSaved(null);
     setArchiveOpen(false);
     setSettingsOpen(false);
-    setState(startPrologue(createInitialState(1961)));
-  }, []);
+    setConfirmNewOpen(false);
+    setSaveNotice(false);
+    setState(fresh);
+    persist(fresh);
+  }, [persist]);
+
+  const requestNewGame = useCallback(() => {
+    audioDirector.unlock();
+    if (saved) {
+      sfx('modal');
+      setConfirmNewOpen(true);
+    } else {
+      doNewGame();
+    }
+  }, [saved, doNewGame]);
 
   const continueGame = useCallback(() => {
     audioDirector.unlock();
@@ -173,6 +234,9 @@ export default function App() {
   }, [persist]);
 
   const onOpenCouncil = useCallback(() => {
+    const now = performance.now();
+    if (now - lastCouncilRef.current < 400) return;
+    lastCouncilRef.current = now;
     sfx('paper');
     setState((prev) => {
       const next = enterScenes(prev, prev.turn);
@@ -194,6 +258,9 @@ export default function App() {
   );
 
   const onNextTurn = useCallback(() => {
+    const now = performance.now();
+    if (now - lastAdvanceRef.current < 450) return;
+    lastAdvanceRef.current = now;
     sfx('page');
     setState((prev) => {
       if (prev.phase === 'report' && prev.turn >= 5) sfx('boom');
@@ -210,6 +277,7 @@ export default function App() {
   }, []);
 
   const openSettings = useCallback(() => {
+    audioDirector.unlock();
     sfx('modal');
     setSettingsOpen(true);
   }, []);
@@ -227,133 +295,169 @@ export default function App() {
     <>
       {archiveOpen && <Archive onClose={() => setArchiveOpen(false)} />}
       {settingsOpen && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Definições" onClick={() => setSettingsOpen(false)}>
-          <div className="settings-modal" onClick={(e) => e.stopPropagation()}>
-            <h2 className="archive-title">Definições</h2>
-            <div className="setting-group-title">Leitura</div>
-            <div className="setting-row">
-              <span>Tamanho do texto</span>
-              <div className="setting-controls">
-                <button
-                  type="button"
-                  className="btn-ghost-dark"
-                  onClick={() => setSettings((s) => ({ ...s, fontScale: Math.max(0.9, Math.round((s.fontScale - 0.08) * 100) / 100) }))}
-                  aria-label="Diminuir texto"
-                >
-                  A−
-                </button>
-                <span className="setting-value">{Math.round(settings.fontScale * 100)}%</span>
-                <button
-                  type="button"
-                  className="btn-ghost-dark"
-                  onClick={() => setSettings((s) => ({ ...s, fontScale: Math.min(1.32, Math.round((s.fontScale + 0.08) * 100) / 100) }))}
-                  aria-label="Aumentar texto"
-                >
-                  A+
-                </button>
-              </div>
-            </div>
-            <div className="setting-row">
-              <span>Reduzir animações</span>
+        <Modal labelledBy="settings-title" onClose={() => setSettingsOpen(false)} testId="settings-modal">
+          <h2 className="archive-title" id="settings-title">
+            Definições
+          </h2>
+          <div className="setting-group-title">Leitura</div>
+          <div className="setting-row">
+            <span>Tamanho do texto</span>
+            <div className="setting-controls">
               <button
                 type="button"
-                className={`toggle ${settings.reduceMotion ? 'is-on' : ''}`}
-                role="switch"
-                aria-checked={settings.reduceMotion}
-                onClick={() => setSettings((s) => ({ ...s, reduceMotion: !s.reduceMotion }))}
+                className="btn-ghost-dark"
+                onClick={() => setSettings((s) => ({ ...s, fontScale: Math.max(0.9, Math.round((s.fontScale - 0.08) * 100) / 100) }))}
+                aria-label="Diminuir texto"
               >
-                {settings.reduceMotion ? 'Ligado' : 'Desligado'}
+                A−
               </button>
-            </div>
-
-            <div className="setting-group-title">Som</div>
-            <div className="setting-row">
-              <span>Sem som <small>(tecla M)</small></span>
-              <button
-                type="button"
-                className={`toggle ${settings.audio.mute ? 'is-on' : ''}`}
-                role="switch"
-                aria-checked={settings.audio.mute}
-                onClick={() => {
-                  updateAudio({ mute: !settings.audio.mute });
-                  if (settings.audio.mute) sfx('modal');
-                }}
-                data-testid="audio-mute"
-              >
-                {settings.audio.mute ? 'Ligado' : 'Desligado'}
-              </button>
-            </div>
-            <label className="setting-row setting-slider">
-              <span>Música</span>
-              <span className="setting-controls">
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={Math.round(settings.audio.music * 100)}
-                  onChange={(e) => updateAudio({ music: Number(e.target.value) / 100 })}
-                  aria-label="Volume da música"
-                />
-                <span className="setting-value">{Math.round(settings.audio.music * 100)}%</span>
+              <span className="setting-value" aria-live="polite">
+                {Math.round(settings.fontScale * 100)}%
               </span>
-            </label>
-            <label className="setting-row setting-slider">
-              <span>Efeitos</span>
-              <span className="setting-controls">
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={Math.round(settings.audio.sfx * 100)}
-                  onChange={(e) => updateAudio({ sfx: Number(e.target.value) / 100 })}
-                  aria-label="Volume dos efeitos"
-                />
-                <span className="setting-value">{Math.round(settings.audio.sfx * 100)}%</span>
-              </span>
-            </label>
-            <div className="setting-row">
-              <span>Sons reduzidos <small>(música e papeis mais discretos)</small></span>
               <button
                 type="button"
-                className={`toggle ${settings.audio.reduced ? 'is-on' : ''}`}
-                role="switch"
-                aria-checked={settings.audio.reduced}
-                onClick={() => updateAudio({ reduced: !settings.audio.reduced })}
+                className="btn-ghost-dark"
+                onClick={() => setSettings((s) => ({ ...s, fontScale: Math.min(1.32, Math.round((s.fontScale + 0.08) * 100) / 100) }))}
+                aria-label="Aumentar texto"
               >
-                {settings.audio.reduced ? 'Ligado' : 'Desligado'}
-              </button>
-            </div>
-
-            <div className="setting-group-title">Partida</div>
-            <div className="setting-row">
-              <span>Partida em curso</span>
-              <button type="button" className="btn-ghost-dark" onClick={startNewGame}>
-                Recomeçar do prólogo
-              </button>
-            </div>
-            <p className="settings-note">
-              O progresso é guardado automaticamente neste navegador. Atalhos: Esc fecha janelas; M liga ou desliga o som. A
-              música é original e gerada em tempo real pelo próprio jogo.
-            </p>
-            <div className="settings-actions">
-              <button type="button" className="btn-primary" onClick={() => setSettingsOpen(false)}>
-                Fechar
+                A+
               </button>
             </div>
           </div>
-        </div>
+          <div className="setting-row">
+            <span>Reduzir animações</span>
+            <button
+              type="button"
+              className={`toggle ${settings.reduceMotion ? 'is-on' : ''}`}
+              role="switch"
+              aria-checked={settings.reduceMotion}
+              aria-label="Reduzir animações"
+              onClick={() => setSettings((s) => ({ ...s, reduceMotion: !s.reduceMotion }))}
+            >
+              {settings.reduceMotion ? 'Ligado' : 'Desligado'}
+            </button>
+          </div>
+
+          <div className="setting-group-title">Som</div>
+          <div className="setting-row">
+            <span>
+              Sem som <small>(tecla M)</small>
+            </span>
+            <button
+              type="button"
+              className={`toggle ${settings.audio.mute ? 'is-on' : ''}`}
+              role="switch"
+              aria-checked={settings.audio.mute}
+              aria-label="Sem som"
+              onClick={() => {
+                updateAudio({ mute: !settings.audio.mute });
+                if (settings.audio.mute) sfx('modal');
+              }}
+              data-testid="audio-mute"
+            >
+              {settings.audio.mute ? 'Ligado' : 'Desligado'}
+            </button>
+          </div>
+          <label className="setting-row setting-slider">
+            <span>Música</span>
+            <span className="setting-controls">
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={Math.round(settings.audio.music * 100)}
+                onChange={(e) => updateAudio({ music: Number(e.target.value) / 100 })}
+                aria-label="Volume da música"
+              />
+              <span className="setting-value">{Math.round(settings.audio.music * 100)}%</span>
+            </span>
+          </label>
+          <label className="setting-row setting-slider">
+            <span>Efeitos</span>
+            <span className="setting-controls">
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={Math.round(settings.audio.sfx * 100)}
+                onChange={(e) => updateAudio({ sfx: Number(e.target.value) / 100 })}
+                aria-label="Volume dos efeitos"
+              />
+              <span className="setting-value">{Math.round(settings.audio.sfx * 100)}%</span>
+            </span>
+          </label>
+          <div className="setting-row">
+            <span>
+              Sons reduzidos <small>(música e papéis mais discretos)</small>
+            </span>
+            <button
+              type="button"
+              className={`toggle ${settings.audio.reduced ? 'is-on' : ''}`}
+              role="switch"
+              aria-checked={settings.audio.reduced}
+              aria-label="Sons reduzidos"
+              onClick={() => updateAudio({ reduced: !settings.audio.reduced })}
+            >
+              {settings.audio.reduced ? 'Ligado' : 'Desligado'}
+            </button>
+          </div>
+
+          <div className="setting-group-title">Partida</div>
+          <div className="setting-row">
+            <span>Partida em curso</span>
+            <button type="button" className="btn-ghost-dark" onClick={requestNewGame}>
+              Recomeçar do prólogo
+            </button>
+          </div>
+          <p className="settings-note">
+            O progresso é guardado automaticamente neste navegador. Atalhos: Esc fecha janelas; M liga ou desliga o som. A
+            música é original e gerada em tempo real pelo próprio jogo.
+          </p>
+          <div className="settings-actions">
+            <button type="button" className="btn-primary" onClick={() => setSettingsOpen(false)}>
+              Fechar
+            </button>
+          </div>
+        </Modal>
+      )}
+      {confirmNewOpen && (
+        <Modal labelledBy="confirm-title" onClose={() => setConfirmNewOpen(false)} testId="confirm-modal">
+          <h2 className="archive-title" id="confirm-title">
+            Começar um novo governo?
+          </h2>
+          <p className="settings-note">
+            O progresso guardado será perdido: o novo prólogo substitui a partida em curso. As definições mantêm-se.
+          </p>
+          <div className="confirm-actions">
+            <button type="button" className="btn-secondary" onClick={() => setConfirmNewOpen(false)}>
+              Cancelar
+            </button>
+            <button type="button" className="btn-primary" onClick={doNewGame} data-testid="confirm-new-game">
+              Começar de novo
+            </button>
+          </div>
+        </Modal>
       )}
     </>
+  );
+
+  const liveRegion = (
+    <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+      {liveMessage}
+    </div>
   );
 
   if (state.phase === 'start') {
     return (
       <>
+        {liveRegion}
         <StartScreen
           hasSave={saved !== null}
-          onNew={startNewGame}
+          saveNotice={saveNotice}
+          onNew={requestNewGame}
           onContinue={continueGame}
           onOpenArchive={openArchive}
+          onOpenSettings={openSettings}
         />
         {overlays}
       </>
@@ -362,6 +466,7 @@ export default function App() {
 
   return (
     <div className={`app app-${state.phase}`}>
+      {liveRegion}
       <TopBar state={state} onOpenArchive={openArchive} onOpenSettings={openSettings} />
       {state.phase === 'prologue' && <PrologueIntro onOpen={() => update(enterScenes(state, -1))} />}
       {state.phase === 'scene' && <SceneView state={state} onChoose={onChoose} onContinue={onAdvanceScene} />}
@@ -369,7 +474,7 @@ export default function App() {
       {state.phase === 'warroom' && <WarRoom state={state} onConfirm={onConfirmOrders} />}
       {state.phase === 'report' && lastReport && <ReportView state={state} report={lastReport} onNext={onNextTurn} />}
       {state.phase === 'epilogue' && (
-        <EpilogueScreen state={state} onNewGame={startNewGame} onOpenArchive={openArchive} />
+        <EpilogueScreen state={state} onNewGame={requestNewGame} onOpenArchive={openArchive} />
       )}
       {overlays}
     </div>

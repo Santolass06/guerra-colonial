@@ -1,5 +1,5 @@
 {
-  "shots": 36,
+  "shots": 38,
   "scenes": 14,
   "log": [
     "prologue intro ok",
@@ -18,14 +18,16 @@
     "scene: A Cidade Universitária -> recuar",
     "scene: O Código e os colonos -> apoiar",
     "turn 3 resolved",
-    "scene: Estudos Gerais -> alfabetizar",
     "scene: A guerrilha aprende -> angolanos",
+    "scene: Estudos Gerais -> alfabetizar",
     "turn 4 resolved",
     "scene: O Conselho Ultramarino -> autonomia",
     "scene: O ministro incómodo -> manter",
     "turn 5 resolved",
     "epilogue ok",
-    "autosave reload -> continuar -> epilogue ok"
+    "settings focus trap + escape ok; focus restored to: Definições",
+    "autosave reload -> continuar -> epilogue ok",
+    "mobile 390x844 @132% overflow events: []"
   ],
   "consoleErrors": [],
   "overflow": []

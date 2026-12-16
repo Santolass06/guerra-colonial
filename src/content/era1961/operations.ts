@@ -8,21 +8,21 @@ export const DOCTRINES: Record<
     name: 'Golpe rápido e mobilidade',
     blurb: 'Colunas ligeiras, helicópteros e acções de surpresa.',
     detail:
-      'Mais eficácia militar e menos baixas próprias, à custa de mais mortes civis e de menor apoio entre as populações.',
+      'É a doutrina que mais rende em combate e melhor usa a aviação, à custa de mais baixas civis e de menos apoio entre as populações.',
     accent: '#7a2e25',
   },
   ocupacao: {
     name: 'Ocupação e controlo das populações',
     blurb: 'Guarnições, aldeamentos e presença permanente no terreno.',
     detail:
-      'Consolida o controlo do território e protege as povoações quando há meios, mas prende efetivos e pesa sobre a vida das populações.',
+      'Consolida o controlo do território e, com investimento, ganha apoio; dispersa o esforço militar e faz mais baixas civis.',
     accent: '#2f4a3a',
   },
   psicossocial: {
     name: 'Acção psicológica e reformas',
-    blurb: 'Convencer antes de vencer: escolas, serviços e propaganda.',
+    blurb: 'Convencer antes de vencer: escolas, serviços e informação.',
     detail:
-      'Ganha apoio e credibilidade internacional quando acompanhada de investimento, mas sem tropas suficientes quase não trava a guerrilha.',
+      'Ganha apoio entre as populações e poupa vidas, sobretudo com investimento em desenvolvimento e educação; sem tropas suficientes, quase não trava a guerrilha.',
     accent: '#8a6a2f',
   },
 };

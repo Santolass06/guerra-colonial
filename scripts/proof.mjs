@@ -82,6 +82,17 @@ async function main() {
   };
 
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+  // QA proof: a corrupt/legacy save must not crash the app; it is discarded with a notice.
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem('guerra-colonial-save-v1', JSON.stringify({ version: 1, phase: 'report', reports: [], turn: 0 }));
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('.start-screen');
+  const notice = await page.locator('.start-notice').count();
+  if (notice !== 1) throw new Error('corrupt save notice not shown');
+  await page.waitForTimeout(500);
+  await shot('00-corrupt-save-recovered');
   await page.evaluate(() => localStorage.clear());
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('.start-screen');
@@ -257,12 +268,21 @@ async function main() {
   await shot('15b-epilogue-full', { fullPage: true });
   log.push('epilogue ok');
 
-  // Settings modal proof
+  // Settings modal proof (focus trap + accessible switch names)
   await page.getByRole('button', { name: 'Definições' }).click();
   await page.waitForSelector('.settings-modal');
   await page.waitForTimeout(250);
+  const switchesNamed = await page.locator('[role="switch"][aria-label]').count();
+  if (switchesNamed < 3) throw new Error('settings switches missing accessible names: ' + switchesNamed);
+  // Tab from the last focusable inside the dialog must wrap inside the dialog.
+  for (let i = 0; i < 14; i++) await page.keyboard.press('Tab');
+  const focusInside = await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'));
+  if (!focusInside) throw new Error('focus escaped the settings dialog');
   await shot('16-settings');
-  await page.getByRole('button', { name: 'Fechar', exact: true }).click();
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.settings-modal', { state: 'detached' });
+  const focusRestored = await page.evaluate(() => (document.activeElement?.textContent ?? '').trim());
+  log.push('settings focus trap + escape ok; focus restored to: ' + focusRestored.slice(0, 40));
 
   // Persistence proof: reload -> start screen with Continue -> resume into epilogue
   await page.reload({ waitUntil: 'networkidle' });
@@ -272,21 +292,51 @@ async function main() {
   await page.waitForSelector('.epilogue-screen');
   log.push('autosave reload -> continuar -> epilogue ok');
 
-  // Mobile proof using localStorage clear -> start screen + one scene
+  // Mobile proof at 390x844 with 132% text scale: start -> scene -> war room, checking overflow at each step.
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'pt-PT', deviceScaleFactor: 2 });
   const mpage = await mobile.newPage();
+  const mobileOverflow = [];
+  const checkMobile = async (label) => {
+    const m = await mpage.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
+    if (m.sw > m.iw) mobileOverflow.push({ label, ...m });
+  };
   await mpage.goto(BASE_URL, { waitUntil: 'networkidle' });
-  await mpage.evaluate(() => localStorage.clear());
+  await mpage.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem('guerra-colonial-settings-v1', JSON.stringify({ fontScale: 1.32, reduceMotion: false }));
+  });
   await mpage.reload({ waitUntil: 'networkidle' });
   await mpage.waitForSelector('.start-screen');
   await mpage.waitForTimeout(700);
   await mpage.screenshot({ path: `${OUT}/17-mobile-start.png` });
+  await checkMobile('start');
   await mpage.getByRole('button', { name: 'Novo Governo' }).click();
   await mpage.getByRole('button', { name: 'Abrir o gabinete' }).click();
   await mpage.waitForSelector('.scene-card');
-  await mpage.waitForTimeout(500);
+  await mpage.waitForTimeout(400);
   await mpage.screenshot({ path: `${OUT}/18-mobile-scene.png`, fullPage: false });
-  shots.push(`${OUT}/17-mobile-start.png`, `${OUT}/18-mobile-scene.png`);
+  await checkMobile('scene');
+  await mpage.locator('.choice-btn').first().click();
+  await mpage.waitForSelector('.outcome-panel');
+  await mpage.locator('[data-action="continue"]').click();
+  // turn 0 briefing -> 3 scenes -> war room
+  await mpage.waitForSelector('.briefing-screen');
+  await checkMobile('briefing');
+  await mpage.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  for (let i = 0; i < 3; i++) {
+    await mpage.waitForSelector('.scene-card');
+    await mpage.locator('.choice-btn').first().click();
+    await mpage.waitForSelector('.outcome-panel');
+    await mpage.waitForTimeout(120);
+    await mpage.locator('[data-action="continue"]').click();
+  }
+  await mpage.waitForSelector('.warroom-screen');
+  await mpage.waitForTimeout(400);
+  await mpage.screenshot({ path: `${OUT}/19-mobile-warroom-132.png`, fullPage: false });
+  await checkMobile('warroom@132%');
+  shots.push(`${OUT}/17-mobile-start.png`, `${OUT}/18-mobile-scene.png`, `${OUT}/19-mobile-warroom-132.png`);
+  log.push('mobile 390x844 @132% overflow events: ' + JSON.stringify(mobileOverflow));
+  if (mobileOverflow.length) overflow.push(...mobileOverflow);
   await mobile.close();
 
   await browser.close();

@@ -5,12 +5,14 @@ import { METER_KEYS, METER_LABELS } from '../sim/types';
 
 interface StartProps {
   hasSave: boolean;
+  saveNotice?: boolean;
   onNew: () => void;
   onContinue: () => void;
   onOpenArchive: () => void;
+  onOpenSettings: () => void;
 }
 
-export function StartScreen({ hasSave, onNew, onContinue, onOpenArchive }: StartProps) {
+export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArchive, onOpenSettings }: StartProps) {
   return (
     <main className="start-screen">
       <div className="start-vignette" aria-hidden="true" />
@@ -43,7 +45,16 @@ export function StartScreen({ hasSave, onNew, onContinue, onOpenArchive }: Start
           <button type="button" className="btn-quiet btn-large" onClick={onOpenArchive}>
             Arquivo histórico
           </button>
+          <button type="button" className="btn-quiet btn-large" onClick={onOpenSettings}>
+            Definições
+          </button>
         </div>
+
+        {saveNotice && (
+          <p className="start-notice" role="status">
+            A partida guardada estava danificada e foi descartada. Podes começar um novo governo.
+          </p>
+        )}
 
         <p className="start-note">
           Prólogo + seis trimestres (janeiro de 1961 — dezembro de 1962) · Obra de ficção histórica baseada em factos

@@ -63,7 +63,7 @@ export function getEnding(id: EndingId, state: GameState): EndingDef {
         'O Governo ganhou a guerra dos discursos e perdeu a confiança dos que têm as armas. A oficialidade que devia obedecer começa a perguntar em voz alta quem manda em quem. Não houve ainda um golpe; houve o ensaio geral. Quando a cadeira voltar a tremer, ninguém em São Bento saberá em quem confiar.',
       ],
       seeds: [
-        'A conspiração militar cresce mais cedo e mais fundo: o 25 de abril pode chegar antes de 1974 — ou tomar outra forma.',
+        'A conspiração militar cresce mais cedo e mais fundo: o 25 de Abril pode chegar antes de 1974 — ou tomar outra forma.',
         'A sucessão de 1968 torna-se imprevisível: os coronéis querem escolher o próximo Presidente do Conselho.',
       ],
     },
@@ -102,7 +102,7 @@ export function getEnding(id: EndingId, state: GameState): EndingDef {
         'As reformas que houve ficaram por consolidar. A ONU prepara novas resoluções. Em 1963, o fogo há-de chegar à Guiné; em 1964, a Moçambique. E em Lisboa, ninguém sabe ainda que esta guerra só acabará em 1974 — com uma revolução que ninguém previu. Ainda é possível mudar esse destino. Mas este ano não foi ele a mudá-lo.',
       ],
       seeds: [
-        'A história segue o seu curso: Guiné (1963), Moçambique (1964), o desgaste, o 25 de abril (1974).',
+        'A história segue o seu curso: Guiné (1963), Moçambique (1964), o desgaste, o 25 de Abril (1974).',
         'Ficam abertas as portas que o Governo não quis atravessar: autonomia, democratização, negociação.',
       ],
     },
@@ -154,7 +154,7 @@ export function getEnding(id: EndingId, state: GameState): EndingDef {
   if (f.moreiraMantido) extra.push('Adriano Moreira fica no Ultramar contra quase todos: é o escudo e o alvo do Presidente do Conselho.');
   if (f.tropasLocais)
     extra.push(
-      'Os soldados angolanos são já cerca de um quarto do Exército em Angola (cerca de 11 mil em 45 mil no fim de 1962); só no fim da guerra chegarão a metade. O que farão quando a guerra mudar?',
+      'Os soldados angolanos e as milícias locais passaram a pesar no dispositivo em Angola; no fim da guerra serão cerca de metade do Exército em campanha. O que farão quando a guerra mudar?',
     );
   return { ...def, paragraphs, seeds: [...def.seeds, ...extra] };
 }

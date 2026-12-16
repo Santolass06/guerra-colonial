@@ -40,22 +40,38 @@ export function TopBar({ state, onOpenArchive, onOpenSettings }: TopBarProps) {
 
       {!isPrologue && (
         <div className="topbar-meters" aria-label="Indicadores nacionais">
-          <div className="chip chip-treasury" title="Reservas do Tesouro (milhares de contos)">
-            <span className="chip-label">Tesouro</span>
-            <span className="chip-value">{Math.round(state.reservas).toLocaleString('pt-PT')}</span>
-            <span className="chip-sub">milhares de contos</span>
+          <div
+            className="chip chip-treasury"
+            role="group"
+            aria-label={`Tesouro: ${Math.round(state.reservas).toLocaleString('pt-PT')} milhares de contos`}
+            title="Reservas do Tesouro (milhares de contos)"
+          >
+            <span className="chip-label" aria-hidden="true">Tesouro</span>
+            <span className="chip-value" aria-hidden="true">{Math.round(state.reservas).toLocaleString('pt-PT')}</span>
+            <span className="chip-sub" aria-hidden="true">milhares de contos</span>
           </div>
           {METER_KEYS.map((k: MeterKey) => (
-            <div key={k} className={`chip chip-meter ${meterTone(state.meters[k])}`} title={`${METER_LABELS[k]}: ${Math.round(state.meters[k])}/100`}>
-              <span className="chip-label">{METER_LABELS[k]}</span>
-              <span className="chip-value">{Math.round(state.meters[k])}</span>
-              <span className="chip-bar"><i style={{ width: `${state.meters[k]}%` }} /></span>
+            <div
+              key={k}
+              className={`chip chip-meter ${meterTone(state.meters[k])}`}
+              role="group"
+              aria-label={`${METER_LABELS[k]}: ${Math.round(state.meters[k])} de 100`}
+              title={`${METER_LABELS[k]}: ${Math.round(state.meters[k])}/100`}
+            >
+              <span className="chip-label" aria-hidden="true">{METER_LABELS[k]}</span>
+              <span className="chip-value" aria-hidden="true">{Math.round(state.meters[k])}</span>
+              <span className="chip-bar" aria-hidden="true"><i style={{ width: `${state.meters[k]}%` }} /></span>
             </div>
           ))}
-          <div className={`chip chip-risk ${risk >= 50 ? 'is-danger' : ''}`} title="Risco de golpe militar (0–100)">
-            <span className="chip-label">Golpe</span>
-            <span className="chip-value">{risk}</span>
-            <span className="chip-bar"><i style={{ width: `${risk}%` }} /></span>
+          <div
+            className={`chip chip-risk ${risk >= 50 ? 'is-danger' : ''}`}
+            role="group"
+            aria-label={`Risco de golpe militar: ${risk} de 100`}
+            title="Risco de golpe militar (0–100)"
+          >
+            <span className="chip-label" aria-hidden="true">Golpe</span>
+            <span className="chip-value" aria-hidden="true">{risk}</span>
+            <span className="chip-bar" aria-hidden="true"><i style={{ width: `${risk}%` }} /></span>
           </div>
         </div>
       )}

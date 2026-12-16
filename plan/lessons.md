@@ -9,6 +9,8 @@
 | 2026-12-16 | Narrator and outcomes slid into informal "tu" while the game frame addresses the player formally; dialogue used "o senhor" to the President of the Council. | No written voice rule while drafting fast. | Narration is formal third person (never "tu"); ministers address the President of the Council as "Vossa Excelência"; style sheet lives in research/writing/2026-12-16-dramaturgy-review.md. |
 | 2026-12-16 | Endings asserted outcomes (schools, Code, students) that contradicted flags from other paths. | Paragraphs written once, not composed from state. | Endings compose their key paragraph from flags; any sentence naming a choice-outcome must check the flag. |
 
+| 2026-12-16 | Save loader trusted JSON shape: a corrupt save crashed the whole app to a blank page; modals lacked focus traps; new game wiped saves without confirmation. | Persistence and overlays built for the happy path only. | Shape validator + ErrorBoundary + corrupt notice; shared Modal with focus trap; confirm dialog; new game persisted immediately; QA checklist in research/qa. |
+
 ## Open watch-items
 - Never present remembered facts (history, tools, studios) as verified; go to sources.
 - Keep docs in English per the interview rule; talk to the CEO in Portuguese.

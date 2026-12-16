@@ -26,7 +26,7 @@ The proof script expects a Chromium binary: set `CHROME_PATH` or let it pick the
 - **War room:** allocate an 800-thousand-contos extraordinary envelope across five areas; set the contingent for Angola; choose one of three doctrines; authorise historically grounded operations. A statistical three-theatre model (Angola active in this slice) resolves each quarter.
 - **National meters:** Treasury reserves, Economy, Authority, Army, Opinion, International standing, Internal order, and a derived coup-risk gauge.
 - **Consequences:** quarterly report, human cost, press echoes, warnings, 4 epilogue families (A Semente / A Guerra Instalada / O Punho Fechado / A Cadeira Treme), decision history.
-- **Archive:** 25 sourced entries on people, institutions, terms and events; fiction flagged where relevant.
+- **Archive:** 23 sourced entries on people, institutions, terms and events; fiction flagged where relevant.
 - **UX/accessibility:** PT-PT, autosave in localStorage, keyboard-operable buttons, adjustable text scale, reduce-motion setting, colour-independent meters, responsive down to mobile.
 - **Audio (v0, procedural):** original generative score and UI sound synthesised live with Web Audio (no audio files, no dependencies): main motif («A Cifra do Governo»), per-phase cues (title, prologue, briefing, scene, war room, report, four epilogue variants), tension layer driven by coup risk, ducking under scenes/overlays, and paper/stamp/tick/boom effects. Settings: mute (M), music and effects volumes, reduced sound. Production brief for recorded cues: `plan/sound-brief.md`.
 

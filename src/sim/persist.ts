@@ -1,0 +1,115 @@
+import { ALLOC_KEYS, METER_KEYS, type GameState, type MeterKey, type Orders, type Phase } from './types';
+import { STATE_VERSION, LAST_TURN, currentScene } from './engine';
+import { SCENES } from '../content/era1961/scenes';
+
+const PHASES: Phase[] = ['start', 'prologue', 'scene', 'briefing', 'warroom', 'report', 'epilogue'];
+const ENDINGS = ['golpe', 'abertura', 'punho', 'guerra'];
+const THEATRE_IDS = ['angola', 'guine', 'mocambique'] as const;
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function isFiniteNumber(v: unknown): v is number {
+  return typeof v === 'number' && Number.isFinite(v);
+}
+
+function isValidOrders(v: unknown): v is Orders {
+  if (!isRecord(v)) return false;
+  if (!isRecord(v.alloc)) return false;
+  for (const k of ALLOC_KEYS) {
+    const val = v.alloc[k];
+    if (!isFiniteNumber(val) || val < 0) return false;
+  }
+  if (!isFiniteNumber(v.contingente) || v.contingente < 0) return false;
+  if (typeof v.doutrina !== 'string' || !['movel', 'ocupacao', 'psicossocial'].includes(v.doutrina)) return false;
+  if (v.operacao !== null && typeof v.operacao !== 'string') return false;
+  return true;
+}
+
+/**
+ * Structural + referential validation of a saved GameState.
+ * Rejects legacy, corrupt or tampered saves before they can crash a render.
+ */
+export function isValidGameState(v: unknown): v is GameState {
+  if (!isRecord(v)) return false;
+  if (v.version !== STATE_VERSION) return false;
+  if (typeof v.phase !== 'string' || !PHASES.includes(v.phase as Phase)) return false;
+  if (v.phase === 'start') return false;
+  if (!Number.isInteger(v.turn) || (v.turn as number) < -1 || (v.turn as number) > LAST_TURN) return false;
+  if (!Number.isInteger(v.sceneIndex) || (v.sceneIndex as number) < 0) return false;
+  if (v.chosenChoiceId !== null && typeof v.chosenChoiceId !== 'string') return false;
+  if (!Array.isArray(v.sceneQueue) || !v.sceneQueue.every((x) => typeof x === 'string')) return false;
+  if (!Array.isArray(v.playedScenes) || !v.playedScenes.every((x) => typeof x === 'string')) return false;
+  if (!isRecord(v.meters)) return false;
+  for (const k of METER_KEYS) {
+    const m = (v.meters as Record<string, unknown>)[k as MeterKey];
+    if (!isFiniteNumber(m) || m < 0 || m > 100) return false;
+  }
+  if (!isFiniteNumber(v.reservas)) return false;
+  if (!isRecord(v.theatres)) return false;
+  for (const id of THEATRE_IDS) {
+    const t = (v.theatres as Record<string, unknown>)[id];
+    if (!isRecord(t)) return false;
+    for (const field of ['controlo', 'guerrilha', 'apoio', 'tropas', 'equipamento', 'comando']) {
+      if (!isFiniteNumber(t[field])) return false;
+    }
+    if (typeof t.active !== 'boolean') return false;
+  }
+  if (!isRecord(v.flags)) return false;
+  for (const fv of Object.values(v.flags)) {
+    if (!['number', 'string', 'boolean'].includes(typeof fv)) return false;
+    if (typeof fv === 'number' && !Number.isFinite(fv)) return false;
+  }
+  if (!isRecord(v.casualties)) return false;
+  if (!isFiniteNumber(v.casualties.militares) || !isFiniteNumber(v.casualties.civis) || !isFiniteNumber(v.casualties.guerrilha)) return false;
+  if (!Array.isArray(v.history)) return false;
+  for (const h of v.history) {
+    if (!isRecord(h) || typeof h.title !== 'string' || typeof h.choiceLabel !== 'string' || !isFiniteNumber(h.turn)) return false;
+  }
+  if (!Array.isArray(v.reports)) return false;
+  for (const r of v.reports) {
+    if (!isRecord(r)) return false;
+    if (!Array.isArray(r.narrative) || !r.narrative.every((x) => typeof x === 'string')) return false;
+    if (!isFiniteNumber(r.turn) || !isRecord(r.after) || !isRecord(r.before) || !isRecord(r.war)) return false;
+    if (!isRecord(r.after.angola) || !isFiniteNumber(r.after.angola.controlo)) return false;
+    if (!Array.isArray(r.press) || !Array.isArray(r.warnings)) return false;
+  }
+  if (!isFiniteNumber(v.rngSeed)) return false;
+  if (v.lastOrders !== null && !isValidOrders(v.lastOrders)) return false;
+  if (v.endingId !== null && (typeof v.endingId !== 'string' || !ENDINGS.includes(v.endingId))) return false;
+
+  // Referential integrity for the interactive phases.
+  if (v.phase === 'scene') {
+    const knownIds = new Set(SCENES.map((s) => s.id));
+    if ((v.sceneQueue as string[]).length === 0) return false;
+    if ((v.sceneIndex as number) >= (v.sceneQueue as string[]).length) return false;
+    if (!(v.sceneQueue as string[]).every((id) => knownIds.has(id))) return false;
+    const nextId = (v.sceneQueue as string[])[v.sceneIndex as number];
+    const scene = SCENES.find((s) => s.id === nextId);
+    if (!scene) return false;
+    if (v.chosenChoiceId !== null && !scene.choices.some((c) => c.id === v.chosenChoiceId)) return false;
+    void currentScene;
+  }
+  if (v.phase === 'report' || v.phase === 'epilogue') {
+    if ((v.reports as unknown[]).length === 0) return false;
+    const last = (v.reports as { turn: number }[])[(v.reports as unknown[]).length - 1];
+    if (last.turn !== v.turn) return false;
+  }
+  if (v.phase === 'epilogue' && (typeof v.endingId !== 'string' || !ENDINGS.includes(v.endingId))) return false;
+  if (v.phase === 'briefing' || v.phase === 'warroom' || v.phase === 'report' || v.phase === 'epilogue') {
+    if ((v.turn as number) < 0) return false;
+  }
+  return true;
+}
+
+export function safeParseSave(raw: string | null): { state: GameState | null; corrupt: boolean } {
+  if (!raw) return { state: null, corrupt: false };
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (isValidGameState(parsed)) return { state: parsed, corrupt: false };
+    return { state: null, corrupt: true };
+  } catch {
+    return { state: null, corrupt: true };
+  }
+}

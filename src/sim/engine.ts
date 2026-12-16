@@ -225,7 +225,7 @@ export function allocationTotal(orders: Orders): number {
 export function validateOrders(state: GameState, orders: Orders): string[] {
   const errors: string[] = [];
   const total = allocationTotal(orders);
-  if (total > EXTRA_POOL) errors.push(`A alocação excede o envelope extraordinário em ${total - EXTRA_POOL} milhões de contos.`);
+  if (total > EXTRA_POOL) errors.push(`A alocação excede o envelope extraordinário em ${total - EXTRA_POOL} milhares de contos.`);
   if (total < 0) errors.push('A alocação não pode ser negativa.');
   if (orders.contingente < 0 || orders.contingente > 30 || orders.contingente % CONTINGENTE_STEP !== 0) {
     errors.push('O contingente deve ser um múltiplo de 5, entre 0 e 30 mil homens.');
@@ -338,7 +338,7 @@ export function resolveTurn(
     a.diplomacia * 0.8 +
     (flags.alfabetizacao ? 0.3 : 0) +
     (flags.autonomiaAceite ? 0.3 : 0) -
-    (war.civisMortos > 2500 ? 0.8 : 0);
+    (war.civisMortos > 2400 ? 0.8 : 0);
   meters.ordem += 0.2 - (op ? 0.2 : 0);
   if (d === 'psicossocial') meters.opiniao += 0.2;
 

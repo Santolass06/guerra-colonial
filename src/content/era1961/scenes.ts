@@ -220,7 +220,7 @@ export const SCENES: SceneDef[] = [
           flags: { aberturaAbril1961: true, moreiraUltramar: true, abriladaResolvida: true },
         },
         outcome:
-          'Botelho Moniz fica na Defesa e sai reforçado; o País e a América respiram. Adriano Moreira entra no Ultramar e Franco Nogueira nas Necessidades. Mas a ala dura do regime — e os generais que se julgavam traídos por um chefe que perdoa — não perdoam a clemência. O golpe falhou; a divisão fica dentro de casa. À noite, Salazar explica ao país que assumiu a Defesa porque a explicação é Angola.',
+          'Botelho Moniz fica na Defesa e sai reforçado; o País e a América respiram. Adriano Moreira entra no Ultramar e Franco Nogueira nas Necessidades. Mas a ala dura do regime — e os generais que se julgavam traídos por um chefe que perdoa — não perdoam a clemência. O golpe falhou; a divisão fica dentro de casa.',
       },
       {
         id: 'purga',
@@ -477,7 +477,7 @@ export const SCENES: SceneDef[] = [
         kind: 'speech',
         speaker: 'Marcelo Caetano',
         role: 'Reitor da Universidade de Lisboa',
-        text: 'Senhor Presidente, eu servi o Estado Novo desde o seu início e não é agora que lhe vou faltar. Mas a Universidade não é um quartel, e os estudantes não são inimigos. Se a polícia voltar a entrar, não poderei continuar à frente da reitoria.',
+        text: 'Senhor Presidente, eu servi o Estado Novo desde o seu início e não é agora que lhe vou faltar. Mas a Universidade não é um quartel, e os estudantes não são inimigos. Se a proibição se mantiver e a polícia continuar dentro da Universidade, não poderei continuar à frente da reitoria.',
       },
     ],
     choices: [
@@ -499,7 +499,7 @@ export const SCENES: SceneDef[] = [
           flags: { aberturaUniversitaria: true, caetanoAliado: true },
         },
         outcome:
-          'A autorização sai a tempo das celebrações. Caetano fica na reitoria e sai dela com mais prestígio do que entrou: agradece a Salazar em privado e não promete nada sobre a liberdade de associação. A Universidade fica protegida, não mais livre. Os estudantes cantam e discursam sem polícia à porta. Nas fileiras da ala dura do regime fala-se de fraqueza e de um reitor que se julga chefe do Governo. O Presidente do Conselho comprou tempo — e talvez um aliado para o dia em que a cadeira apertar.',
+          'O Governo autoriza as celebrações para 7 e 8 de abril e a polícia deixa a Cidade Universitária. Caetano fica na reitoria e sai dela com mais prestígio do que entrou: agradece a Salazar em privado e não promete nada sobre a liberdade de associação. A Universidade fica protegida, não mais livre. Os estudantes cantam e discursam sem polícia à porta. Nas fileiras da ala dura do regime fala-se de fraqueza e de um reitor que se julga chefe do Governo. O Presidente do Conselho comprou tempo — e talvez um aliado para o dia em que a cadeira apertar.',
       },
       {
         id: 'negociar',
@@ -546,7 +546,7 @@ export const SCENES: SceneDef[] = [
     choices: [
       {
         id: 'apoiar',
-        label: 'Apoiar Moreira: publicar o Código do Trabalho Rural e garantir o fim das culturas obrigatórias.',
+        label: 'Apoiar Moreira: publicar o Código do Trabalho Rural e alargar a protecção das terras.',
         effects: {
           reservas: -60,
           meters: { autoridade: -2, internacional: 2, economia: -1 },
@@ -576,64 +576,7 @@ export const SCENES: SceneDef[] = [
           flags: { moreiraTravado: true },
         },
         outcome:
-          'O Código fica na gaveta. As culturas obrigatórias continuam. Moreira sai do gabinete sem dizer palavra. A Cotonang e os colonos rejubilam em silêncio; nas associações comerciais de Luanda fala-se de vitória. Em Nova Iorque, o representante da Libéria lê em voz alta os números da mortalidade infantil em Angola; ninguém em Lisboa lhe responde.',
-      },
-    ],
-  },
-
-  {
-    id: 't4_estudos',
-    turn: 4,
-    eyebrow: 'Ministério do Ultramar · Decreto-Lei',
-    dateLabel: '21 de agosto de 1962',
-    title: 'Estudos Gerais',
-    blocks: [
-      {
-        kind: 'narrator',
-        text: 'O Decreto-Lei n.º 44 530 cria os Estudos Gerais Universitários em Angola e em Moçambique, integrados na Universidade Portuguesa. As aulas só começarão em 1963, mas é a primeira vez que o Governo institui ensino superior nas províncias. Ao lado do decreto, Moreira pousa outro papel: um plano de escolas primárias, magistério e alfabetização — feito de números que assustam o Ministério das Finanças.',
-      },
-      {
-        kind: 'speech',
-        speaker: 'Adriano Moreira',
-        role: 'Ministro do Ultramar',
-        text: 'Senhor Presidente, uma universidade em Luanda para formar médicos, engenheiros e professores é barata. O que é caro é governar, durante trinta anos, gente que não sabe ler. O analfabetismo é o melhor recrutador que os nossos inimigos têm.',
-      },
-    ],
-    choices: [
-      {
-        id: 'alfabetizar',
-        label: 'Criar os Estudos Gerais e lançar um plano de alfabetização e escolas primárias.',
-        effects: {
-          reservas: -120,
-          meters: { economia: 1, internacional: 1 },
-          angola: { apoio: 4 },
-          flags: { estudosGerais: true, alfabetizacao: true },
-        },
-        outcome:
-          'Os Estudos Gerais nascem em Luanda e em Lourenço Marques, e com eles um plano de escolas primárias e de formação de professores. As missões católicas e as administrações locais recebem ordem para abrir salas onde houver alunos. Os resultados não se verão em meses, mas em anos — se o país aguentar até lá. No orçamento, a linha da educação no Ultramar triplica.',
-      },
-      {
-        id: 'elites',
-        label: 'Criar os Estudos Gerais, e mais nada por agora: as elites primeiro.',
-        effects: {
-          reservas: -40,
-          meters: { internacional: 1 },
-          angola: { apoio: 1 },
-          flags: { estudosGerais: true },
-        },
-        outcome:
-          'Os Estudos Gerais abrem com poucos cursos e poucos alunos. É um sinal para o mundo e para as elites das províncias. A escola primária continua a ser, para a esmagadora maioria, um privilégio de poucos. Em 1962, quase ninguém em Angola ou Moçambique sabe ler uma carta do Governo que o governa.',
-      },
-      {
-        id: 'adiar',
-        label: 'Adiar: os escudos vão para a guerra.',
-        effects: {
-          meters: { autoridade: 1, internacional: -1, economia: -1 },
-          angola: { apoio: -2 },
-          flags: { estudosAdiados: true },
-        },
-        outcome:
-          'O decreto dos Estudos Gerais fica por assinar; o plano de alfabetização morre na gaveta. Os milhões que sobram engordam a linha da Defesa. Os adversários de Portugal na ONU citam os números do analfabetismo em Angola — 97 por cento — como prova de que a tese das "províncias ultramarinas" é uma farsa.',
+          'O Código fica na gaveta. As culturas obrigatórias acabaram por decreto em 1961, mas o trabalho nas roças continua o mesmo. Moreira sai do gabinete sem dizer palavra. A Cotonang e os colonos rejubilam em silêncio; nas associações comerciais de Luanda fala-se de vitória. Em Nova Iorque, o representante da Libéria lê em voz alta os números da mortalidade infantil em Angola; ninguém em Lisboa lhe responde.',
       },
     ],
   },
@@ -690,6 +633,63 @@ export const SCENES: SceneDef[] = [
         },
         outcome:
           'Chegam helicópteros e aviões de transporte; abrem-se pistas no interior. As colunas deixam de andar semanas a pé. O Governo ganha mobilidade sem chamar mais gente. Os pilotos e os pára-quedistas tornam-se a ponta de lança da guerra — e os oficiais da Força Aérea, os mais cansados de todos.',
+      },
+    ],
+  },
+
+  {
+    id: 't4_estudos',
+    turn: 4,
+    eyebrow: 'Ministério do Ultramar · Decreto-Lei',
+    dateLabel: '21 de agosto de 1962',
+    title: 'Estudos Gerais',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Sobre a mesa do Conselho, pronto a assinar, está o Decreto-Lei n.º 44 530, que cria os Estudos Gerais Universitários em Angola e em Moçambique, integrados na Universidade Portuguesa. As aulas só começarão em 1963, mas é a primeira vez que o Governo institui ensino superior nas províncias. Ao lado do decreto, Moreira pousa outro papel: um plano de escolas primárias, magistério e alfabetização — feito de números que assustam o Ministério das Finanças.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Adriano Moreira',
+        role: 'Ministro do Ultramar',
+        text: 'Senhor Presidente, uma universidade em Luanda para formar médicos, engenheiros e professores é barata. O que é caro é governar, durante trinta anos, gente que não sabe ler. O analfabetismo é o melhor recrutador que os nossos inimigos têm.',
+      },
+    ],
+    choices: [
+      {
+        id: 'alfabetizar',
+        label: 'Criar os Estudos Gerais e lançar um plano de alfabetização e escolas primárias.',
+        effects: {
+          reservas: -120,
+          meters: { economia: 1, internacional: 1 },
+          angola: { apoio: 4 },
+          flags: { estudosGerais: true, alfabetizacao: true },
+        },
+        outcome:
+          'Assinado o decreto, os Estudos Gerais nascem em Luanda e em Lourenço Marques, e com eles um plano de escolas primárias e de formação de professores. As missões católicas e as administrações locais recebem ordem para abrir salas onde houver alunos. Os resultados não se verão em meses, mas em anos — se o país aguentar até lá. No orçamento, a linha da educação no Ultramar triplica.',
+      },
+      {
+        id: 'elites',
+        label: 'Criar os Estudos Gerais, e mais nada por agora: as elites primeiro.',
+        effects: {
+          reservas: -40,
+          meters: { internacional: 1 },
+          angola: { apoio: 1 },
+          flags: { estudosGerais: true },
+        },
+        outcome:
+          'Assinado o decreto, os Estudos Gerais nascem com poucos cursos e poucos alunos. É um sinal para o mundo e para as elites das províncias. A escola primária continua a ser, para a esmagadora maioria, um privilégio de poucos. Em 1962, quase ninguém em Angola ou Moçambique sabe ler uma carta do Governo que o governa.',
+      },
+      {
+        id: 'adiar',
+        label: 'Adiar: os escudos vão para a guerra.',
+        effects: {
+          meters: { autoridade: 1, internacional: -1, economia: -1 },
+          angola: { apoio: -2 },
+          flags: { estudosAdiados: true },
+        },
+        outcome:
+          'O decreto dos Estudos Gerais fica por assinar; o plano de alfabetização morre na gaveta. Os milhões que sobram engordam a linha da Defesa. Os adversários de Portugal na ONU citam os números do analfabetismo em Angola — 97 por cento — como prova de que a tese das "províncias ultramarinas" é uma farsa.',
       },
     ],
   },
