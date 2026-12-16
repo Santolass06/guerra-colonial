@@ -164,7 +164,8 @@ describe('private life layer (A casa de São Bento)', () => {
       lastWarnings = res.report.warnings;
       s = afterReport(res.state);
     }
-    expect(s.phase).toBe('epilogue');
+    expect(s.phase).toBe('briefing');
+    expect(s.turn).toBe(30);
     expect(privateStats(s).saude).toBeLessThan(35);
     expect(lastWarnings.some((w) => w.includes('esgotamento'))).toBe(true);
     expect(privateEpilogue(s)).toContain('esgotamento');

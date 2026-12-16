@@ -1,6 +1,6 @@
 # Historical sentiments and alternative events — cross-era design
 
-Status: implemented for the 1961–74 Lisbon seat; PREC (1974–76) config and blueprints ready for Livro VI; reusable schema for every future era and seat.
+Status: implemented for the 1961–74 Lisbon seat and for Livro VI — PREC (1974–76), now playable; reusable schema for every future era and seat.
 Decision (CEO, 2026-12-16): "não só esses acontecimentos, como seguindo a mesma linha, pegar nos sentimentos históricos (até monárquicos) e dar espaço aos eventos alternativos" and "fazer isto para todas as épocas que incluirmos, para o jogo ser dinâmico".
 
 ## 1. Model
@@ -43,7 +43,7 @@ Design rules:
 
 ## 4. PREC 1974–76 (Livro VI) — the same machinery on new currents
 
-Dossier: `research/history/2026-12-16-dossier-prec-1974-1976.md`. Config and blueprints: `src/content/era1974/sentiments.ts`.
+Dossier: `research/history/2026-12-16-dossier-prec-1974-1976.md`. Implementation: `src/content/era1974/` (`sentiments.ts` with six currents + drift, `briefings.ts`, `requests.ts` 10 decisions, `scenes.ts` 10 scenes, `altEvents.ts` 4 alternative events, `endings.ts` five endings + `computePrecEndingId`, `reports.ts`). Entry: at the end of turn 29, `abril`/`acordo`/`democracia` continue into turn 30 and convert the 1961–74 currents into the PREC ones, while `punho`/`junta` keep their 1974 dark epilogues. Periods: 30 (Abr–Set 1974), 31 (Out 1974–Mar 1975), 32 (Abr–Jul 1975), 33 (Jul–Nov 1975), 34 (Dez 1975–Abr 1976). Decision room at `src/ui/PrecCouncil.tsx`; briefing shows the PREC sentiments card; report is political (no war model).
 
 | Current | Start | Opens (blueprint) | Post-PREC ending family |
 |---|---:|---|---|
@@ -58,7 +58,7 @@ How Books I–V feed Livro VI:
 - Arrival at 25 April 1974 stays graded by the five current ending families (`abril`, `acordo`, `democracia`, `punho`, `junta`); `punho`/`junta` still carry their own dark epilogues, while `abril`/`acordo`/`democracia` become the entry door into Livro VI (interim outcomes, like the 1968 succession).
 - The record crosses the hinge as starting state for the PREC currents: repression, literacy/autonomy, negotiated contacts, the 1968 successor, war exhaustion and the monarchist/Catholic/socialist/republican currents all colour the first PREC turn. Pluralism is not guaranteed by arriving at April.
 - PREC turns (5, per dossier): April–September 1974 («A Junta e a maioria silenciosa»), October 1974–March 1975 («O 11 de Março»), April–July 1975 («O 25 de Abril de 1975»), July–November 1975 («O Verão Quente»), December 1975–April 1976 («A Constituição»).
-- Alternative events for the PREC are the five blueprints above plus event cards drawn at the dossier's verified hinge dates: 28 September 1974, 11 March 1975, 25 April 1975 (Constituent Assembly, 91.7% turnout), the Hot Summer attacks (attributed to ELP/MDLP/Maria da Fonte networks; counts presented as estimates, authorship contested), 25 November 1975, the 1976 Constitution and the 25 April 1976 elections. The monarchy enters as a genuine current through `prec_restauracao` (Crown as an authority «above the parties» in a deadlock), never as a scripted certainty.
+- Implemented PREC alternative events (one-time scenes, `PREC_ALT_SCENES`): `prec_restauracao` «A Coroa como saída» (monarchists + conservatives in a legitimacy crisis: restoration, strong presidency or republican rebuttal), `prec_ordem_conservadora` «A Marcha da Maioria Silenciosa» (Catholic North + conservatives + retornados), `prec_republica_popular` «Todo o Poder aos Trabalhadores» (communists + a radical institutional flag), `prec_guerra_civil` «O País Dividido» (both poles mobilised + order under 52 / emergency flags). `prec_democracia_1976` is the default pluralist road when no rupture flag dominates. The historical hinge events — 28 September 1974, 11 March 1975, 25 April 1975 (Constituent Assembly, 91.7% turnout), the Hot Summer attacks (attributed to ELP/MDLP/Maria da Fonte networks; counts presented as estimates, authorship contested), 25 November 1975, the 1976 Constitution and the 25 April 1976 elections — are authored fixed scenes. The monarchy enters as a genuine current through `prec_restauracao` (Crown as an authority «above the parties» in a deadlock), never as a scripted certainty.
 - Content rules from the dossier still apply: no graphic depiction; "atribuídos a…", "grupos clandestinos", no single real living person as terrorist; both fears — anti-communist violence, far-left coercion and citizens' exhaustion.
 
 ## 5. Every era and seat

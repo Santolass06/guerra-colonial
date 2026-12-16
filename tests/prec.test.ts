@@ -1,0 +1,464 @@
+import { describe, expect, it } from 'vitest';
+import {
+  afterReport,
+  advanceScene,
+  chooseOption,
+  createInitialState,
+  currentScene,
+  emptyOrders,
+  enterScenes,
+  resolveTurn,
+  scenesForTurn,
+  sceneById,
+  validateOrders,
+  LAST_TURN,
+  LEGACY_LAST_TURN,
+  PREC_START_TURN,
+} from '../src/sim/engine';
+import { ALT_SCENE_TURN, altScenesForTurn } from '../src/sim/sentiments';
+import { TURN_INFO, getBriefing } from '../src/content/era1961/briefings';
+import { PREC_BRIEFINGS, PREC_TURN_INFO } from '../src/content/era1974/briefings';
+import { requestsForTurn, REQUESTS } from '../src/content/era1961/requests';
+import { PREC_REQUESTS } from '../src/content/era1974/requests';
+import { SCENES } from '../src/content/era1961/scenes';
+import { PREC_SCENES } from '../src/content/era1974/scenes';
+import { INTERLUDES } from '../src/content/era1961/interludes';
+import { PREC_ALT_SCENES } from '../src/content/era1974/altEvents';
+import { ERA1974_SENTIMENTS, PREC_ALT_EVENTS, driftEra1974Sentiments } from '../src/content/era1974/sentiments';
+import {
+  PREC_ENDING_IDS,
+  PREC_ENDINGS,
+  computePrecEndingId,
+  getPrecEnding,
+  type PrecEndingId,
+} from '../src/content/era1974/endings';
+import { getEnding } from '../src/content/era1961/endings';
+import { endingInLang } from '../src/content/era1961/en';
+import { CODEX } from '../src/content/era1961/codex';
+import { isValidGameState } from '../src/sim/persist';
+import type { GameState, Orders } from '../src/sim/types';
+
+function answerAll(state: GameState, pick?: (reqId: string, optionIds: string[]) => string): Orders {
+  const o = emptyOrders();
+  for (const req of requestsForTurn(state.turn)) {
+    const ids = req.options.map((x) => x.id);
+    o.answers[req.id] = pick ? pick(req.id, ids) : ids[0];
+  }
+  return o;
+}
+
+function legacyReportState(overrides: Partial<GameState> = {}): GameState {
+  const base = createInitialState();
+  return {
+    ...base,
+    phase: 'report',
+    turn: LEGACY_LAST_TURN,
+    meters: { economia: 62, autoridade: 65, exercito: 65, opiniao: 60, internacional: 52, ordem: 65 },
+    sentiments: { ...base.sentiments },
+    flags: {},
+    ...overrides,
+  };
+}
+
+function precState(turn: number, overrides: Partial<GameState> = {}): GameState {
+  const base = createInitialState();
+  return {
+    ...base,
+    phase: 'briefing',
+    turn,
+    flags: { precAtivo: true, precChegada: 'abril' },
+    sentiments: {
+      monarquicos: 18,
+      catolicos: 55,
+      republicanos: 46,
+      comunistas: 44,
+      conservadores: 38,
+      retornados: 42,
+    },
+    playedScenes: ['p_santa_maria'],
+    ...overrides,
+  };
+}
+
+const PREC_PICKS: Record<string, string> = {
+  p30_junta: 'governo_moderado',
+  p30_majoria_silencio: 'compromisso_belém',
+  p31_onze_marco: 'moderar_11_marco',
+  p31_pacto_eleicoes: 'pacto_eleicoes',
+  p32_constituinte: 'respeitar_urnas',
+  p32_descolonizacao: 'integrar',
+  p33_verao_quente: 'defender_legalidade',
+  p33_25_novembro: 'nove_vitoria',
+  p34_constituicao: 'constituicao_compromisso',
+  p34_eleicoes_1976: 'eleicoes_1976',
+  prec_restauracao: 'republica_legal',
+  prec_ordem_conservadora: 'pacto_norte_alt',
+  prec_republica_popular: 'conter_radicais',
+  prec_guerra_civil: 'unidade_nacional',
+};
+
+const PREC_ANSWERS: Record<string, string> = {
+  req_prec_pcp: 'tolerar',
+  req_prec_descolonizacao: 'negociar',
+  req_prec_seguranca: 'limitar',
+  req_prec_economia: 'moderar',
+  req_prec_resultados: 'governar_ps',
+  req_prec_retornados: 'acolher',
+  req_prec_verao: 'legalidade',
+  req_prec_norte: 'pacto_norte',
+  req_prec_constituicao: 'compromisso',
+  req_prec_presidencia: 'eleicoes',
+};
+
+function playPrec(state30: GameState): GameState {
+  let s = state30;
+  for (let t = PREC_START_TURN; t <= LAST_TURN; t++) {
+    expect(s.phase).toBe('briefing');
+    expect(s.turn).toBe(t);
+    s = enterScenes(s, t);
+    let guard = 0;
+    while (s.phase === 'scene') {
+      const scene = currentScene(s);
+      if (!scene) throw new Error('scene phase without scene');
+      const pick = PREC_PICKS[scene.id] ?? scene.choices[0].id;
+      expect(scene.choices.some((c) => c.id === pick), `unknown pick ${scene.id}:${pick}`).toBe(true);
+      s = chooseOption(s, pick);
+      s = advanceScene(s);
+      if (++guard > 20) throw new Error('stuck in PREC scenes');
+    }
+    expect(s.phase).toBe('warroom');
+    const o = emptyOrders();
+    for (const req of requestsForTurn(t)) {
+      const pick = PREC_ANSWERS[req.id] ?? req.options[0].id;
+      expect(req.options.some((x) => x.id === pick), `unknown answer ${req.id}:${pick}`).toBe(true);
+      o.answers[req.id] = pick;
+    }
+    expect(validateOrders(s, o)).toEqual([]);
+    const res = resolveTurn(s, o);
+    expect(res.report.turn).toBe(t);
+    expect(res.report.war.militaresMortos).toBe(0);
+    expect(res.report.narrative.length).toBeGreaterThan(0);
+    expect(isValidGameState(res.state)).toBe(true);
+    s = afterReport(res.state);
+  }
+  return s;
+}
+
+describe('Livro VI — PREC (1974–76) integration', () => {
+  it('adds five PREC periods, briefings, ten decisions, ten scenes, interludes and archive entries', () => {
+    expect(LEGACY_LAST_TURN).toBe(29);
+    expect(PREC_START_TURN).toBe(30);
+    expect(LAST_TURN).toBe(34);
+    expect(TURN_INFO).toHaveLength(35);
+    expect(TURN_INFO.slice(30)).toEqual(PREC_TURN_INFO);
+    expect(PREC_BRIEFINGS).toHaveLength(5);
+    for (let t = 30; t <= 34; t++) {
+      const b = getBriefing(createInitialState(), t);
+      expect(b).toBe(PREC_BRIEFINGS[t - 30]);
+      expect(b.items).toHaveLength(3);
+      expect(b.memoParagraphs).toHaveLength(2);
+      expect(b.agenda.length).toBeGreaterThanOrEqual(1);
+      expect(b.lead.length).toBeGreaterThan(10);
+      expect(requestsForTurn(t)).toHaveLength(2);
+      expect(SCENES.filter((s) => s.turn === t)).toHaveLength(2);
+    }
+    expect(REQUESTS).toHaveLength(65 + 10);
+    expect(PREC_REQUESTS).toHaveLength(10);
+    expect(new Set(PREC_REQUESTS.map((r) => r.id)).size).toBe(10);
+    for (const req of PREC_REQUESTS) {
+      expect(req.kind).toBe('politica');
+      expect(req.letter.length).toBeGreaterThanOrEqual(2);
+      expect(req.options).toHaveLength(3);
+      expect(new Set(req.options.map((o) => o.id)).size).toBe(3);
+      for (const opt of req.options) {
+        expect(opt.cost).toBe(0);
+        expect(opt.label.length).toBeGreaterThan(8);
+        expect(opt.effects).toBeDefined();
+        if (opt.consequence) expect(opt.consequence.delay).toBe(1);
+      }
+    }
+    expect(PREC_REQUESTS.some((r) => r.options.some((o) => o.consequence))).toBe(true);
+    expect(PREC_SCENES).toHaveLength(10);
+    expect(new Set(PREC_SCENES.map((s) => s.id)).size).toBe(10);
+    for (const sc of PREC_SCENES) {
+      expect(sceneById(sc.id)).toBe(sc);
+      expect(INTERLUDES[sc.id], `missing interlude ${sc.id}`).toBeDefined();
+      expect(sc.blocks.length).toBeGreaterThanOrEqual(3);
+      expect(sc.choices.length).toBeGreaterThanOrEqual(2);
+      for (const c of sc.choices) {
+        expect(c.label.length).toBeGreaterThan(10);
+        expect(c.outcome.length).toBeGreaterThan(60);
+        expect(c.effects).toBeDefined();
+        expect(Object.keys(c.effects?.sentiments ?? {}).length).toBeGreaterThan(0);
+      }
+    }
+    for (const id of ['prec', 'onze-marco', 'constituinte-1975', 'verao-quente', '25-novembro', 'constituicao-1976']) {
+      expect(CODEX.some((c) => c.id === id), `missing codex ${id}`).toBe(true);
+    }
+    for (const blueprint of PREC_ALT_EVENTS) {
+      if (blueprint.id === 'prec_democracia_1976') continue;
+      expect(PREC_ALT_SCENES.some((s) => s.id === blueprint.id), `missing PREC alt scene ${blueprint.id}`).toBe(true);
+    }
+  });
+
+  it('carries the 1961–74 record into the PREC crisis at turn 30, while punho/junta keep their dark epilogues', () => {
+    const abril = afterReport(legacyReportState({ flags: {} }));
+    expect(abril.phase).toBe('briefing');
+    expect(abril.turn).toBe(30);
+    expect(abril.flags.precChegada).toBe('abril');
+    expect(abril.flags.precAtivo).toBe(true);
+    expect(Object.keys(abril.sentiments).sort()).toEqual([...ERA1974_SENTIMENTS.sentiments.map((s) => s.id)].sort());
+    expect(abril.sentiments.monarquicos).toBe(18);
+    expect(abril.sentiments.catolicos).toBe(55);
+    expect(abril.sentiments.republicanos).toBe(46);
+    expect(abril.sentiments.comunistas).toBe(44);
+    expect(abril.sentiments.conservadores).toBe(38);
+    expect(abril.sentiments.retornados).toBe(42);
+    expect(isValidGameState(abril)).toBe(true);
+
+    const democracia = afterReport(
+      legacyReportState({
+        flags: {
+          finalEleicoes: true,
+          moreiraApoiado: true,
+          alfabetizacao: true,
+          aberturaUniversitaria: true,
+          autonomiaAceite: true,
+          dialogoOnu: true,
+          moreiraMantido: true,
+          req_escola_sim: true,
+          req_estudantes_sim: true,
+          consultaNacional1963: true,
+          autonomia1963: true,
+          amnistia1963: true,
+          req_professores_sim: true,
+          quadriculaGuine: true,
+          dialogoMocambique1964: true,
+          abertura1965: true,
+          aldeamentosMocambique: true,
+        },
+      }),
+    );
+    expect(democracia.flags.precChegada).toBe('democracia');
+    expect(democracia.sentiments.republicanos).toBe(52);
+    expect(democracia.sentiments.conservadores).toBe(38);
+
+    const punho = afterReport(
+      legacyReportState({
+        flags: {
+          finalResistir: true,
+          linhaFirme1963: true,
+          recusaOua: true,
+          recusa183: true,
+          ofensivaGuine: true,
+          delgadoPropaganda: true,
+          orgulhosamente1965: true,
+          recusaSancoesRodesia: true,
+        },
+      }),
+    );
+    expect(punho.phase).toBe('epilogue');
+    expect(punho.endingId).toBe('punho');
+    expect(punho.turn).toBe(29);
+
+    const junta = afterReport(legacyReportState({ flags: { finalResistir: true } }));
+    expect(junta.phase).toBe('epilogue');
+    expect(junta.endingId).toBe('junta');
+  });
+
+  it('resolves PREC periods politically: requests, currents, reports, delayed letters and validation', () => {
+    const start = afterReport(legacyReportState());
+    expect(start.phase).toBe('briefing');
+    let s = enterScenes(start, 30);
+    expect(s.phase).toBe('scene');
+    expect(s.sceneQueue).toEqual(['p30_junta', 'p30_majoria_silencio']);
+    expect(currentScene(s)?.id).toBe('p30_junta');
+    s = chooseOption(s, 'governo_moderado');
+    expect(s.flags.prec30governo).toBe('moderado');
+    s = advanceScene(s);
+    s = chooseOption(s, 'compromisso_belém');
+    expect(s.phase).toBe('scene');
+    s = advanceScene(s);
+    expect(s.phase).toBe('warroom');
+    expect(validateOrders(s, emptyOrders()).length).toBeGreaterThan(0);
+    const bad = { ...answerAll(s), contingente: 7 };
+    expect(validateOrders(s, bad)).toEqual([]);
+    const before = { ...s.sentiments };
+    const o = answerAll(s, (id) => (id === 'req_prec_pcp' ? 'incluir' : PREC_ANSWERS[id]));
+    expect(validateOrders(s, o)).toEqual([]);
+    const res = resolveTurn(s, o);
+    expect(res.report.title).toContain('Relatório do período');
+    expect(res.report.narrative.join(' ')).toContain('Decisões do período');
+    expect(res.report.narrative.join(' ')).toContain('Sentimentos históricos:');
+    expect(res.state.sentiments.republicanos).toBeGreaterThan(before.republicanos - 1);
+    expect(res.state.flags.ans_req_prec_pcp).toBe('incluir');
+    expect(res.report.press.length).toBeGreaterThanOrEqual(3);
+    expect(driftEra1974Sentiments({ meters: res.state.meters, flags: { precNoveVitoria: true } }).republicanos).toBeGreaterThan(0);
+    expect(driftEra1974Sentiments({ meters: res.state.meters, flags: { precPoderPopular: true } }).comunistas).toBeGreaterThan(0);
+    expect(res.state.meters.economia).toBeGreaterThanOrEqual(0);
+    expect(res.state.meters.economia).toBeLessThanOrEqual(100);
+    expect(isValidGameState(res.state)).toBe(true);
+    const next = afterReport(res.state);
+    expect(next.phase).toBe('briefing');
+    expect(next.turn).toBe(31);
+    expect(next.inbox.some((i) => i.requestId === 'req_prec_pcp' && i.title === 'O Governo incluiu o PCP')).toBe(true);
+    expect(next.inbox.some((i) => i.requestId === 'req_prec_descolonizacao' && i.title.includes('Argel'))).toBe(true);
+    expect(isValidGameState(next)).toBe(true);
+  });
+
+  it('authors four complete PREC alternative events that trigger by currents and fire once', () => {
+    expect(PREC_ALT_SCENES).toHaveLength(4);
+    const ids = new Set(ERA1974_SENTIMENTS.sentiments.map((s) => s.id));
+    for (const sc of PREC_ALT_SCENES) {
+      expect(sc.turn).toBe(ALT_SCENE_TURN);
+      expect(sceneById(sc.id)).toBe(sc);
+      expect(sc.blocks.length).toBeGreaterThanOrEqual(4);
+      expect(sc.choices).toHaveLength(3);
+      expect(sc.fromTurn).toBeGreaterThanOrEqual(31);
+      expect(sc.toTurn).toBeLessThanOrEqual(34);
+      expect(sc.eyebrow).toContain('Acontecimento alternativo');
+      for (const c of sc.choices) {
+        expect(c.outcome.length).toBeGreaterThan(60);
+        for (const key of Object.keys(c.effects?.sentiments ?? {})) expect(ids.has(key)).toBe(true);
+        expect(Object.keys(c.effects?.flags ?? {}).some((f) => f.startsWith('prec'))).toBe(true);
+      }
+    }
+    const cases: { id: string; turn: number; setup: (s: GameState) => void }[] = [
+      {
+        id: 'prec_restauracao',
+        turn: 32,
+        setup: (s) => {
+          s.sentiments.monarquicos = 40;
+          s.sentiments.conservadores = 50;
+          s.meters.autoridade = 40;
+        },
+      },
+      {
+        id: 'prec_ordem_conservadora',
+        turn: 32,
+        setup: (s) => {
+          s.sentiments.catolicos = 62;
+          s.sentiments.conservadores = 50;
+          s.sentiments.retornados = 46;
+        },
+      },
+      {
+        id: 'prec_republica_popular',
+        turn: 32,
+        setup: (s) => {
+          s.sentiments.comunistas = 60;
+          s.flags.precReformaAgraria = true;
+        },
+      },
+      {
+        id: 'prec_guerra_civil',
+        turn: 33,
+        setup: (s) => {
+          s.sentiments.comunistas = 56;
+          s.sentiments.conservadores = 54;
+          s.meters.ordem = 45;
+        },
+      },
+    ];
+    expect(cases.map((c) => c.id).sort()).toEqual(PREC_ALT_SCENES.map((s) => s.id).sort());
+    for (const c of cases) {
+      const s = precState(c.turn);
+      c.setup(s);
+      expect(altScenesForTurn(PREC_ALT_SCENES, s, c.turn).map((sc) => sc.id), `not reachable: ${c.id}`).toContain(c.id);
+      const beforeWindow = precState(30);
+      c.setup(beforeWindow);
+      expect(altScenesForTurn(PREC_ALT_SCENES, beforeWindow, 30)).toHaveLength(0);
+      s.playedScenes = [...s.playedScenes, c.id];
+      expect(altScenesForTurn(PREC_ALT_SCENES, s, c.turn)).toHaveLength(0);
+    }
+    const s = precState(33);
+    s.sentiments.comunistas = 56;
+    s.sentiments.conservadores = 54;
+    s.meters.ordem = 45;
+    const queue = scenesForTurn(s, 33);
+    expect(queue[0].id).toBe('prec_guerra_civil');
+    const entered = enterScenes(s, 33);
+    expect(entered.sceneQueue[0]).toBe('prec_guerra_civil');
+    expect(isValidGameState(entered)).toBe(true);
+    const chosen = chooseOption(entered, 'unidade_nacional');
+    expect(chosen.flags.precUnidadeNacional).toBe(true);
+    expect(isValidGameState(entered)).toBe(true);
+  });
+
+  it('makes all five post-PREC ending families computable, translated and selectable', () => {
+    const base = precState(34);
+    const cases: { id: PrecEndingId; flags: Record<string, boolean>; sentiments?: Record<string, number> }[] = [
+      { id: 'democracia1976', flags: { precNoveVitoria: true, precConstituicaoCompromisso: true, precEleicoes1976: true } },
+      { id: 'republica-popular', flags: { precPoderPopular: true } },
+      { id: 'republica-popular', flags: { precRadicaisVitoria: true } },
+      { id: 'ordem-conservadora', flags: { precOrdemRestaurada: true } },
+      { id: 'ordem-conservadora', flags: { precConstituicaoConservadora: true } },
+      { id: 'guerra-civil', flags: { precLeiMarcial: true } },
+      { id: 'guerra-civil', flags: { precMobilizacaoEsquerda: true, precApoioNorte: true } },
+      { id: 'presidencialismo-spinolista', flags: { precCoroaAceita: true } },
+      { id: 'presidencialismo-spinolista', flags: { precPresidenteForte: true } },
+    ];
+    for (const c of cases) {
+      const s: GameState = {
+        ...base,
+        flags: { ...base.flags, ...c.flags },
+        sentiments: { ...base.sentiments, ...(c.sentiments ?? {}) },
+      };
+      expect(computePrecEndingId(s), JSON.stringify(c.flags)).toBe(c.id);
+    }
+    expect(computePrecEndingId(base)).toBe('democracia1976');
+    expect(new Set(PREC_ENDING_IDS)).toEqual(
+      new Set(['democracia1976', 'republica-popular', 'ordem-conservadora', 'guerra-civil', 'presidencialismo-spinolista']),
+    );
+    for (const id of PREC_ENDING_IDS) {
+      const def = PREC_ENDINGS[id];
+      expect(def.title.length).toBeGreaterThan(5);
+      expect(def.paragraphs.length).toBeGreaterThanOrEqual(2);
+      expect(def.seeds.length).toBeGreaterThanOrEqual(3);
+      const viaGet = getEnding(id, { ...base, flags: { ...base.flags, precCoroaAceita: true } });
+      expect(viaGet.title.length).toBeGreaterThan(5);
+      expect(getPrecEnding(id, base).paragraphs.length).toBeGreaterThanOrEqual(2);
+      const en = endingInLang(getEnding(id, base), id, 'en');
+      expect(en.translated, `missing EN ending ${id}`).toBe(true);
+      expect(en.ending.title.length).toBeGreaterThan(5);
+    }
+  });
+
+  it('plays all five PREC periods to a pluralist democracy ending with consistent moderate choices', () => {
+    const start = afterReport(legacyReportState());
+    const end = playPrec(start);
+    expect(end.phase).toBe('epilogue');
+    expect(end.turn).toBe(34);
+    expect(end.endingId).toBe('democracia1976');
+    expect(end.reports).toHaveLength(5);
+    expect(end.flags.precChegada).toBe('abril');
+    expect(end.flags.precNoveVitoria).toBe(true);
+    expect(end.flags.precConstituicaoCompromisso).toBe(true);
+    expect(end.flags.precEleicoes1976).toBe(true);
+    expect(isValidGameState(end)).toBe(true);
+    const def = getEnding('democracia1976', end);
+    expect(def.title).toBe('A República dos Cravos');
+    expect(def.paragraphs.join(' ')).toContain('1976');
+    for (const id of PREC_ENDING_IDS) {
+      expect(isValidGameState({ ...end, endingId: id })).toBe(true);
+    }
+    expect(isValidGameState({ ...end, endingId: 'inventado' })).toBe(false);
+    expect(isValidGameState({ ...end, endingId: null })).toBe(false);
+  });
+
+  it('validates era-specific sentiments and PREC endings in saves', () => {
+    const s = precState(31);
+    expect(isValidGameState(s)).toBe(true);
+    const missing: GameState = { ...s, sentiments: { ...s.sentiments } };
+    delete missing.sentiments.comunistas;
+    expect(isValidGameState(missing)).toBe(false);
+    const legacyKeys: GameState = {
+      ...s,
+      sentiments: { nacionalistas: 58, catolicos: 52, africanistas: 48, republicanos: 30, socialistas: 24, monarquicos: 26 },
+    };
+    expect(isValidGameState(legacyKeys)).toBe(false);
+    expect(isValidGameState({ ...s, sentiments: { ...s.sentiments, comunistas: 101 } })).toBe(false);
+    expect(isValidGameState({ ...s, turn: 35 })).toBe(false);
+    expect(SCENES.some((x) => x.id === 'p_santa_maria' && x.turn === -1)).toBe(true);
+  });
+});

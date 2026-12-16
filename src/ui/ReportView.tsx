@@ -1,6 +1,8 @@
 import type { GameState, TurnReport } from '../sim/types';
 import { METER_KEYS, METER_LABELS } from '../sim/types';
 import { TURN_INFO } from '../content/era1961/briefings';
+import { computeEndingId } from '../content/era1961/endings';
+import { LAST_TURN, LEGACY_LAST_TURN, PREC_START_TURN } from '../sim/engine';
 import { useI18n } from '../i18n';
 
 interface ReportViewProps {
@@ -17,15 +19,27 @@ function signed(n: number): string {
 
 export function ReportView({ state, report, onNext }: ReportViewProps) {
   const { lang, t } = useI18n();
-  const isLast = state.turn >= 5;
-  const nextInfo = isLast ? null : TURN_INFO[state.turn + 1];
+  const isPrec = state.turn >= PREC_START_TURN;
+  const arrival = state.turn === LEGACY_LAST_TURN ? computeEndingId(state) : null;
+  const endsNow = state.turn >= LAST_TURN || (isPrec === false && state.turn === LEGACY_LAST_TURN && (arrival === 'punho' || arrival === 'junta'));
+  const nextInfo = endsNow ? null : TURN_INFO[state.turn + 1];
+  const nextShort = nextInfo?.short ?? '';
+  const nextLabel = endsNow
+    ? isPrec
+      ? t('rp.closeBookVI')
+      : lang === 'en'
+        ? 'Close Book V →'
+        : 'Fechar o Livro V →'
+    : lang === 'en'
+      ? `Advance to ${nextShort} →`
+      : `Avançar para ${nextShort} →`;
   const w = report.war;
 
   return (
     <main id="main-content" tabIndex={-1} className="report-screen">
       <div className="briefing-heading">
         <p className="section-eyebrow">{report.title}</p>
-        <h1 className="section-title">{t('rp.title')}</h1>
+        <h1 className="section-title">{isPrec ? t('rp.titlePrec') : t('rp.title')}</h1>
         {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('rp.enNote')}</p>}
         <p className="section-sub">{report.periodLabel}</p>
       </div>
@@ -47,6 +61,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
             </div>
           )}
 
+          {!isPrec && (
           <div className="report-war">
             <h3 className="subhead">{t('rp.angolaEnd')}</h3>
             <div className="war-stats">
@@ -72,7 +87,9 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
               </div>
             </div>
           </div>
+          )}
 
+          {!isPrec && (
           <div className="human-cost">
             <h3 className="subhead">{t('rp.humanCost')}</h3>
             <div className="cost-grid">
@@ -95,6 +112,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
               (estimativa do modelo de jogo).
             </p>
           </div>
+          )}
         </article>
 
         <aside className="report-side">
@@ -139,7 +157,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
 
       <div className="briefing-cta">
         <button type="button" className="btn-primary btn-large" onClick={onNext} data-action="next-turn">
-          {isLast ? 'Fechar o Livro I →' : `Avançar para ${nextInfo?.short} →`}
+          {nextLabel}
         </button>
       </div>
     </main>

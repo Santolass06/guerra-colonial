@@ -134,3 +134,96 @@ export const PREC_ALT_EVENTS: PrecAltEventBlueprint[] = [
       'After 25 November, moderates guarantee the 1976 Constitution and free elections; republican and moderate Catholic currents sustain the compromise. It is the historical path, but in the game it too must be won.',
   },
 ];
+
+/**
+ * Drift of the PREC currents, read after each period's decisions. The currents respond to the
+ * institutions and camps built in Livro VI; no dice are involved.
+ */
+export function driftEra1974Sentiments(state: {
+  meters: { economia: number; autoridade: number; exercito: number; opiniao: number; internacional: number; ordem: number };
+  flags: Record<string, number | string | boolean>;
+}): Record<string, number> {
+  const f = state.flags;
+  const m = state.meters;
+  const d: Record<string, number> = {
+    monarquicos: 0.05,
+    catolicos: 0.05,
+    republicanos: 0.1,
+    comunistas: 0.1,
+    conservadores: 0.05,
+    retornados: 0.05,
+  };
+
+  // Comunistas e esquerda revolucionária
+  if (f.precNacionalizacao === true) d.comunistas += 0.5;
+  if (f.precReformaAgraria === true) d.comunistas += 0.5;
+  if (f.precCopconForte === true || f.precCopconApoiado === true) d.comunistas += 0.4;
+  if (f.precPoderPopular === true) d.comunistas += 0.6;
+  if (f.precRadicaisVitoria === true) d.comunistas += 0.5;
+  if (f.precMobilizacaoEsquerda === true) d.comunistas += 0.5;
+  if (f.precAutogestao === true) d.comunistas += 0.4;
+  if (
+    f.precNoveVitoria === true ||
+    f.precCopconLimitado === true ||
+    f.precCopconDissolvido === true ||
+    f.precReformaTravada === true ||
+    f.precConstituicaoConservadora === true
+  ) {
+    d.comunistas -= 0.45;
+  }
+  if (m.economia < 42) d.comunistas += 0.35;
+
+  // Conservadores e spinolistas
+  if (f.precOrdemRestaurada === true) d.conservadores += 0.8;
+  if (f.precPresidenteForte === true) d.conservadores += 0.5;
+  if (f.precApoioNorte === true) d.conservadores += 0.4;
+  if (f.precLeiMarcial === true) d.conservadores += 0.6;
+  if (f.precSpinolaForte === true && f.precSpinolaCaiu !== true) d.conservadores += 0.5;
+  if (f.precConstituicaoConservadora === true) d.conservadores += 0.6;
+  if (f.precRetornadosAbandonados === true) d.conservadores += 0.25;
+  if (f.precNoveVitoria === true) d.conservadores -= 0.35;
+  if (f.precMobilizacaoEsquerda === true || f.precPoderPopular === true) d.conservadores += 0.4;
+  if (m.ordem < 48) d.conservadores += 0.35;
+  if (m.economia < 42) d.conservadores += 0.2;
+
+  // Católicos
+  if (f.precApoioNorte === true) d.catolicos += 0.5;
+  if (f.precProtecaoIgreja === true) d.catolicos += 0.4;
+  if (f.precPactoNorte === true) d.catolicos += 0.25;
+  if (f.precIntegracaoRetornados === true || f.precAcolhimentoRetornados === true) d.catolicos += 0.2;
+  if (f.precMobilizacaoEsquerda === true || f.precPoderPopular === true) d.catolicos += 0.35;
+  if (f.precNacionalizacao === true || f.precReformaAgraria === true) d.catolicos -= 0.15;
+
+  // Republicanos e moderados
+  if (f.precNoveVitoria === true) d.republicanos += 0.7;
+  if (f.precRespeitarEleicoes === true) d.republicanos += 0.5;
+  if (f.precConstituicaoCompromisso === true) d.republicanos += 0.5;
+  if (f.precEleicoes1976 === true) d.republicanos += 0.5;
+  if (f.precFirmezaDemocratica === true) d.republicanos += 0.4;
+  if (f.precUnidadeNacional === true) d.republicanos += 0.4;
+  if (f.precLegalidadeNorte === true) d.republicanos += 0.3;
+  if (f.precGovernoPS === true) d.republicanos += 0.4;
+  if (f.precPoderPartilhado === true || f.precPartilhaPoder === true) d.republicanos -= 0.35;
+  if (f.precEleicoesAdiadas === true || f.precPoderPopular === true || f.precRadicaisVitoria === true) d.republicanos -= 0.5;
+  if (m.opiniao >= 55) d.republicanos += 0.25;
+
+  // Monárquicos e direita tradicional
+  if (m.autoridade < 45) d.monarquicos += 0.7;
+  if (m.autoridade < 30) d.monarquicos += 0.4;
+  if (m.ordem < 42) d.monarquicos += 0.3;
+  if (f.precSpinolaForte === true && f.precSpinolaCaiu !== true) d.monarquicos += 0.6;
+  if (f.precPresidenteForte === true) d.monarquicos += 0.5;
+  if (f.precCoroaAceita === true) d.monarquicos += 0.6;
+  if (f.precCoroaRecusada === true) d.monarquicos -= 0.5;
+  if (f.precNoveVitoria === true) d.monarquicos -= 0.2;
+  if (m.autoridade > 55) d.monarquicos -= 0.2;
+
+  // Retornados e colonos
+  if (f.precIntegracaoRetornados === true || f.precAcolhimentoRetornados === true) d.retornados += 0.35;
+  if (f.precCamposRetornados === true) d.retornados -= 0.3;
+  if (f.precRetornadosAbandonados === true) d.retornados -= 0.5;
+  if (f.precOrdemRestaurada === true) d.retornados += 0.3;
+  if (f.precReformaAgraria === true) d.retornados += 0.25;
+
+  return d;
+}

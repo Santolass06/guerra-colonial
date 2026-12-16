@@ -3,9 +3,25 @@ import { STATE_VERSION, LAST_TURN, currentScene, sceneById } from './engine';
 import { SCENES } from '../content/era1961/scenes';
 import { ALT_SCENES } from '../content/era1961/altEvents';
 import { ERA1961_SENTIMENTS } from '../content/era1961/sentiments';
+import { PREC_ALT_SCENES } from '../content/era1974/altEvents';
+import { ERA1974_SENTIMENTS } from '../content/era1974/sentiments';
 
 const PHASES: Phase[] = ['start', 'prologue', 'scene', 'briefing', 'warroom', 'report', 'epilogue'];
-const ENDINGS = ['abril', 'acordo', 'democracia', 'punho', 'junta', 'golpe', 'abertura', 'guerra'];
+const ENDINGS = [
+  'abril',
+  'acordo',
+  'democracia',
+  'punho',
+  'junta',
+  'democracia1976',
+  'republica-popular',
+  'ordem-conservadora',
+  'guerra-civil',
+  'presidencialismo-spinolista',
+  'golpe',
+  'abertura',
+  'guerra',
+];
 const THEATRE_IDS = ['angola', 'guine', 'mocambique'] as const;
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -84,7 +100,8 @@ export function isValidGameState(v: unknown): v is GameState {
     if (typeof t.active !== 'boolean') return false;
   }
   if (!isRecord(v.sentiments)) return false;
-  for (const def of ERA1961_SENTIMENTS.sentiments) {
+  const sentimentConfig = (v.turn as number) >= 30 ? ERA1974_SENTIMENTS : ERA1961_SENTIMENTS;
+  for (const def of sentimentConfig.sentiments) {
     const sv = (v.sentiments as Record<string, unknown>)[def.id];
     if (!isFiniteNumber(sv) || sv < 0 || sv > 100) return false;
   }
@@ -118,7 +135,11 @@ export function isValidGameState(v: unknown): v is GameState {
 
   // Referential integrity for the interactive phases.
   if (v.phase === 'scene') {
-    const knownIds = new Set([...SCENES.map((s) => s.id), ...ALT_SCENES.map((s) => s.id)]);
+    const knownIds = new Set([
+      ...SCENES.map((s) => s.id),
+      ...ALT_SCENES.map((s) => s.id),
+      ...PREC_ALT_SCENES.map((s) => s.id),
+    ]);
     if ((v.sceneQueue as string[]).length === 0) return false;
     if ((v.sceneIndex as number) >= (v.sceneQueue as string[]).length) return false;
     if (!(v.sceneQueue as string[]).every((id) => knownIds.has(id))) return false;

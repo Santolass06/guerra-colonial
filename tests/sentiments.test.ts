@@ -67,7 +67,7 @@ function randomPlay(seed: number): { state: GameState; altSeen: string[] } {
   for (let t = 0; t <= LAST_TURN; t++) {
     s = enterScenes(s, t);
     if (s.phase === 'scene') {
-      for (const id of s.sceneQueue) if (id.startsWith('alt_')) altSeen.push(id);
+      for (const id of s.sceneQueue) if (id.startsWith('alt_') || id.startsWith('prec_')) altSeen.push(id);
       s = runScenesRandom(s, rng, picks);
     }
     const o = emptyOrders();
@@ -376,7 +376,8 @@ describe('alternative events (1961–74 and cross-era engine)', () => {
       expect(isValidGameState(state)).toBe(true);
       if (altSeen.length > 0) runsWithAlt++;
       for (const id of altSeen) fired[id] = (fired[id] ?? 0) + 1;
-      for (const def of ERA1961_SENTIMENTS.sentiments) {
+      const cfg = state.turn >= 30 ? ERA1974_SENTIMENTS : ERA1961_SENTIMENTS;
+      for (const def of cfg.sentiments) {
         expect(state.sentiments[def.id]).toBeGreaterThanOrEqual(0);
         expect(state.sentiments[def.id]).toBeLessThanOrEqual(100);
       }

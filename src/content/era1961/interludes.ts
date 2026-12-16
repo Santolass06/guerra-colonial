@@ -267,6 +267,56 @@ export const INTERLUDES: Record<string, InterludeDef> = {
     days: 'Alguns dias depois',
     line: 'Senhor Presidente, o Ministro Moreira espera lá fora. Metade do Governo pede a sua cabeça.',
   },
+  p30_junta: {
+    who: 'aide',
+    days: 'Dias depois',
+    line: 'Senhor Presidente, o Governo provisório está formado. Os partidos e os quartéis já estão a contar os lugares que lhes couberam.',
+  },
+  p30_majoria_silencio: {
+    who: 'secretary',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, Belém amanheceu cercado de barricadas e de manifestantes. O Presidente Spínola quer falar consigo antes do meio-dia.',
+  },
+  p31_onze_marco: {
+    who: 'aide',
+    days: 'Dois dias depois',
+    line: 'Senhor Presidente, o RAL 1 resistiu e Spínola fugiu para Espanha. O País pergunta até onde vamos com as nacionalizações.',
+  },
+  p31_pacto_eleicoes: {
+    who: 'secretary',
+    days: 'Alguns dias depois',
+    line: 'Senhor Presidente, os cartazes já estão nas ruas. Mário Soares quer saber se as eleições se realizam mesmo a 25 de Abril.',
+  },
+  p32_constituinte: {
+    who: 'aide',
+    days: 'Dias depois',
+    line: 'Senhor Presidente, 91,7% dos portugueses votaram. Agora ninguém sabe o que fazer com um resultado que não dá maioria a ninguém.',
+  },
+  p32_descolonizacao: {
+    who: 'secretary',
+    days: 'Na semana seguinte',
+    line: 'Senhor Presidente, os aviões de Luanda continuam a chegar. Há famílias no aeroporto à espera de um lugar para dormir.',
+  },
+  p33_verao_quente: {
+    who: 'aide',
+    days: 'Dias depois',
+    line: 'Senhor Presidente, há sedes de partidos a arder no Norte e o Governo de Vasco Gonçalves está por um fio. Os Nove já fizeram circular o seu documento.',
+  },
+  p33_25_novembro: {
+    who: 'aide',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, os pára-quedistas renderam-se. O COPCON está a ser dissolvido e os oficiais dos Nove controlam Lisboa.',
+  },
+  p34_constituicao: {
+    who: 'secretary',
+    days: 'Dias depois',
+    line: 'Senhor Presidente, o texto da Constituição está fechado. Falta apenas decidir como o vamos aplicar — e quem vai governar em Abril.',
+  },
+  p34_eleicoes_1976: {
+    who: 'aide',
+    days: 'Semanas depois',
+    line: 'Senhor Presidente, o País votou em liberdade. O PS venceu e Ramalho Eanes prepara-se para assumir a Presidência.',
+  },
 };
 
 export const DEFAULT_INTERLUDE: InterludeDef = {

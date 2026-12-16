@@ -41,10 +41,10 @@ describe('desktop packaging (Tauri v2)', () => {
     expect(pkg.scripts['desktop:build']).toBe('cargo tauri build');
   });
 
-  it('keeps the document metadata aligned with the full 1961–1974 arc', () => {
+  it('keeps the document metadata aligned with the full 1961–1976 arc', () => {
     const html = read('index.html');
     expect(html).toContain('lang="pt-PT"');
-    expect(html).toContain('1961–1974');
+    expect(html).toContain('1961–1976');
     expect(html).toContain('theme-color');
     expect(read('.gitignore')).toContain('src-tauri/target');
   });

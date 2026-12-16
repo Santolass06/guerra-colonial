@@ -215,6 +215,10 @@ async function main() {
     'Os colonos levantados': 'negociar',
     'A Frente Democrática': 'dialogar',
     'A Liga da Nação': 'canalizar',
+    'A Coroa como saída': 'republica_legal',
+    'A Marcha da Maioria Silenciosa': 'pacto_norte_alt',
+    'Todo o Poder aos Trabalhadores': 'conter_radicais',
+    'O País Dividido': 'unidade_nacional',
   };
   const altTitles = new Set(Object.keys(altPicks));
   const altFired = [];
@@ -349,6 +353,16 @@ async function main() {
       'O Plano de Senghor': picks.t27_senghor,
       'O Cerco': picks.t28_cerco,
       'O 25 de Abril': picks.t29_abril,
+      'A Junta de Salvação Nacional': 'governo_moderado',
+      'A maioria silenciosa': 'compromisso_belém',
+      'Onze de Março': 'moderar_11_marco',
+      'O Pacto e as eleições': 'pacto_eleicoes',
+      'A Assembleia Constituinte': 'respeitar_urnas',
+      'O regresso': 'integrar',
+      'O Verão Quente': 'defender_legalidade',
+      '25 de Novembro': 'nove_vitoria',
+      'A Constituição': 'constituicao_compromisso',
+      '25 de Abril de 1976': 'eleicoes_1976',
     };
     const pick = titleToPick[title] ?? (await page.locator('.choice-btn').first().getAttribute('data-choice'));
     await finishCurrentScene(title, pick, photoName);
@@ -453,6 +467,16 @@ async function main() {
     req_mbala_1973: 'parcial',
     req_mendes_1974: 'parcial',
     req_mbala_1974: 'parcial',
+    req_prec_pcp: 'incluir',
+    req_prec_descolonizacao: 'negociar',
+    req_prec_seguranca: 'limitar',
+    req_prec_economia: 'moderar',
+    req_prec_resultados: 'governar_ps',
+    req_prec_retornados: 'acolher',
+    req_prec_verao: 'legalidade',
+    req_prec_norte: 'pacto_norte',
+    req_prec_constituicao: 'compromisso',
+    req_prec_presidencia: 'eleicoes',
   };
   const ordersForTurn = async (turn) => {
     await page.waitForSelector('.warroom-screen');
@@ -930,6 +954,98 @@ async function main() {
   await resolveScene('64-scene-25-de-abril');
   await ordersForTurn(29);
 
+  // ---------------- Livro VI · PREC (1974–1976, turns 30–34) ----------------
+  // Turn 30 (Apr–Sep 1974 — A Junta e a maioria silenciosa)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(500);
+  const chapter30 = await page.locator('.topbar-chapter').innerText();
+  if (!chapter30.includes('Livro VI')) throw new Error('expected Livro VI chapter on 1974 briefing, got: ' + chapter30);
+  const precSentiments = await page.locator('[data-testid="sentiments-card"]').innerText();
+  if (!precSentiments.includes('Comunistas e esquerda revolucionária') || !precSentiments.includes('Retornados e colonos')) {
+    throw new Error('PREC currents missing from briefing: ' + precSentiments.replace(/\s+/g, ' ').slice(0, 160));
+  }
+  if ((await page.locator('[data-testid="mocambique-card"]').count()) !== 0) throw new Error('war theatre card should be hidden in PREC briefing');
+  if ((await page.locator('[data-testid="private-card"]').count()) !== 0) throw new Error('private card should be hidden in PREC briefing');
+  await shot('80-briefing-prec-1974');
+  log.push('PREC briefing ok: ' + chapter30.replace(/\s+/g, ' ').trim() + ' · currents: ' + (await page.locator('[data-testid="sentiments-card"] .sentiment-row').count()));
+  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await resolveScene('81-scene-junta');
+  await resolveScene();
+  await ordersForTurn(30);
+
+  // Turn 31 (Oct 1974–Mar 1975 — O 11 de Março)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(450);
+  const precLetters31 = await page.locator('.inbox-letter').count();
+  if (precLetters31 < 2) throw new Error('expected delayed PREC letters at turn 31, got ' + precLetters31);
+  log.push(`PREC inbox letters at turn 31: ${precLetters31}`);
+  await shot('82-briefing-prec-1975-marco');
+  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await resolveScene('83-scene-onze-marco');
+  await resolveScene();
+  await ordersForTurn(31);
+
+  // Turn 32 (Apr–Jul 1975 — O 25 de Abril de 1975)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(450);
+  // PREC alternative-event UI proof: lift the communist current and a radical flag on a copy of this save;
+  // «Todo o Poder aos Trabalhadores» must be queued before the regular scenes; then restore the untouched save.
+  const saveKeyPrec = 'guerra-colonial-save-v1';
+  const savedBeforePrecAlt = await page.evaluate((k) => localStorage.getItem(k), saveKeyPrec);
+  if (!savedBeforePrecAlt) throw new Error('no save found for PREC alternative-event proof');
+  const mutatedPrec = JSON.parse(savedBeforePrecAlt);
+  mutatedPrec.sentiments.comunistas = 70;
+  mutatedPrec.sentiments.monarquicos = 15;
+  mutatedPrec.sentiments.conservadores = 30;
+  mutatedPrec.sentiments.catolicos = 50;
+  mutatedPrec.sentiments.retornados = 40;
+  mutatedPrec.meters.autoridade = 60;
+  mutatedPrec.meters.ordem = 60;
+  mutatedPrec.flags.precReformaAgraria = true;
+  await page.evaluate(({ k, v }) => localStorage.setItem(k, v), { k: saveKeyPrec, v: JSON.stringify(mutatedPrec) });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('.start-screen');
+  await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+  await page.waitForSelector('.briefing-screen');
+  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await page.waitForSelector('.scene-card');
+  await page.waitForTimeout(400);
+  const injectedPrecAltTitle = await page.locator('.scene-title').innerText();
+  if (injectedPrecAltTitle !== 'Todo o Poder aos Trabalhadores') {
+    throw new Error('expected injected PREC alternative event «Todo o Poder aos Trabalhadores», got: ' + injectedPrecAltTitle);
+  }
+  await shot('84-alt-injected-prec-popular');
+  log.push('PREC alternative event UI ok: «Todo o Poder aos Trabalhadores» queued before regular scenes on injected save');
+  await page.evaluate(({ k, v }) => localStorage.setItem(k, v), { k: saveKeyPrec, v: savedBeforePrecAlt });
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('.start-screen');
+  await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('85-briefing-prec-1975-abril');
+  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await resolveScene('86-scene-constituinte');
+  await resolveScene();
+  await ordersForTurn(32);
+
+  // Turn 33 (Jul–Nov 1975 — O Verão Quente)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(450);
+  await shot('87-briefing-prec-verao-quente');
+  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await resolveScene('88-scene-verao-quente');
+  await resolveScene();
+  await ordersForTurn(33);
+
+  // Turn 34 (Dec 1975–Apr 1976 — A Constituição)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(450);
+  await shot('89-briefing-prec-1976');
+  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await resolveScene('90-scene-constituicao');
+  await resolveScene();
+  await ordersForTurn(34);
+
   // Epilogue
   await page.waitForSelector('.epilogue-screen');
   await page.waitForTimeout(600);
@@ -942,6 +1058,7 @@ async function main() {
   if (!successorName.trim()) throw new Error('missing 1968 successor block');
   log.push('1968 successor ok: ' + successorName.trim());
   const endingTitle = await page.locator('.epilogue-title').innerText();
+  if (endingTitle.trim() !== 'A República dos Cravos') throw new Error('expected PREC ending «A República dos Cravos», got: ' + endingTitle);
   log.push('final ending: ' + endingTitle.trim());
   log.push('epilogue ok');
 

@@ -6,6 +6,7 @@ type Entry = { pt: string; en: string };
 
 const STRINGS: Record<string, Entry> = {
   'tb.kicker': { pt: 'Presidência do Conselho', en: 'Presidency of the Council' },
+  'tb.prec': { pt: 'Governo Provisório', en: 'Provisional Government' },
   'tb.chief': { pt: 'Chefe do Governo', en: 'Head of Government' },
   'tb.save': { pt: 'Guardar', en: 'Save' },
   'tb.menu': { pt: 'Menu', en: 'Menu' },
@@ -19,7 +20,7 @@ const STRINGS: Record<string, Entry> = {
   'm.internacional': { pt: 'Internacional', en: 'International' },
   'm.ordem': { pt: 'Ordem interna', en: 'Internal order' },
 
-  'st.kicker': { pt: 'Livro I–V · 1961–1974', en: 'Books I–V · 1961–1974' },
+  'st.kicker': { pt: 'Livro I–VI · 1961–1976', en: 'Books I–VI · 1961–1976' },
   'st.title': { pt: 'O Ano Horrível', en: 'The Dreadful Year' },
   'st.tag1': { pt: 'Um jogo de estratégia narrativa sobre a Guerra Colonial Portuguesa.', en: 'A narrative strategy game about the Portuguese Colonial War.' },
   'st.tag2': { pt: 'Lisboa, 1961. O Governo é seu — e o Ultramar está em chamas.', en: 'Lisbon, 1961. The Government is yours — and the Overseas territories are on fire.' },
@@ -28,7 +29,7 @@ const STRINGS: Record<string, Entry> = {
   'st.archive': { pt: 'Arquivo histórico', en: 'Historical archive' },
   'st.settings': { pt: 'Definições', en: 'Settings' },
   'st.notice': { pt: 'A partida guardada estava danificada e foi descartada. Podes começar um novo governo.', en: 'The saved game was damaged and discarded. You can start a new government.' },
-  'st.note': { pt: 'Prólogo + trinta turnos (1961–1974: 24 trimestres e 6 anos) · Obra de ficção histórica baseada em factos documentados · Fatia vertical de demonstração.', en: 'Prologue + thirty turns (1961–1974: 24 quarters and 6 years) · Historical fiction based on documented facts · Vertical slice build.' },
+  'st.note': { pt: 'Prólogo + trinta e cinco turnos (1961–1974 e PREC 1974–1976: 24 trimestres, 6 anos e 5 períodos) · Obra de ficção histórica baseada em factos documentados · Fatia vertical de demonstração.', en: 'Prologue + thirty-five turns (1961–1974 and PREC 1974–1976: 24 quarters, 6 years and 5 periods) · Historical fiction based on documented facts · Vertical slice build.' },
 
   'pr.head1': { pt: 'Presidência do Conselho', en: 'Presidency of the Council' },
   'pr.head2': { pt: 'Secretaria-Geral', en: 'Secretariat-General' },
@@ -37,7 +38,7 @@ const STRINGS: Record<string, Entry> = {
   'pr.title': { pt: 'Ao Senhor Presidente do Conselho', en: 'To the President of the Council' },
   'pr.p1': { pt: 'O ano começa com o País a mudar debaixo dos pés. Em Angola, a ordem é frágil; em Nova Iorque, a ONU prepara-se para dizer que o Ultramar não é Portugal; em Lisboa, os estudantes cantam, os generais murmuram e as famílias vêem partir os filhos para França à procura de trabalho.', en: 'The year begins with the country shifting underfoot. In Angola, order is fragile; in New York, the UN is preparing to say that the Overseas territories are not Portugal; in Lisbon, students sing, generals murmur and families watch their sons leave for France in search of work.' },
   'pr.p2': { pt: 'O Presidente da República confirma-o na chefia do Estado. O Governo é seu: cada despacho que assinar, cada homem que enviar para África, cada palavra que disser ao País será pesada — por amigos e por inimigos, em Lisboa e no Ultramar.', en: 'The President of the Republic confirms you as head of government. The Government is yours: every dispatch you sign, every man you send to Africa, every word you say to the country will be weighed — by friends and by enemies, in Lisbon and overseas.' },
-  'pr.p3': { pt: 'Este caderno acompanha treze anos de governo e de guerra: de janeiro de 1961 até 1974. Até 1968, cada trimestre; depois, cada ano. As decisões são suas. As consequências também.', en: 'This notebook follows thirteen years of government and war: from January 1961 to 1974. Until 1968, quarter by quarter; after that, year by year. The decisions are yours. So are the consequences.' },
+  'pr.p3': { pt: 'Este caderno acompanha quinze anos de governo, de guerra e de revolução: de janeiro de 1961 até 1976. Até 1968, cada trimestre; depois, cada ano; depois do 25 de Abril de 1974, o PREC em cinco períodos. As decisões são suas. As consequências também.', en: 'This notebook follows fifteen years of government, war and revolution: from January 1961 to 1976. Until 1968, quarter by quarter; after that, year by year; after 25 April 1974, the PREC in five periods. The decisions are yours. So are the consequences.' },
   'pr.sign': { pt: 'O Secretário-Geral', en: 'The Secretary-General' },
   'pr.stamp': { pt: '— documento de trabalho · reservado —', en: '— working document · confidential —' },
   'pr.open': { pt: 'Abrir o gabinete', en: 'Open the office' },
@@ -118,6 +119,8 @@ const STRINGS: Record<string, Entry> = {
   'br.inboxEyebrow': { pt: 'Chegou ao gabinete · resposta aos pedidos do trimestre anterior', en: 'Arrived at the office · answers to last quarter’s requests' },
   'br.inbox': { pt: 'Cartas que chegaram', en: 'Letters received' },
   'br.open': { pt: 'Abrir o Conselho de Ministros →', en: 'Open the Council of Ministers →' },
+  'br.openPrec': { pt: 'Abrir o período revolucionário →', en: 'Open the revolutionary period →' },
+  'br.precEyebrow': { pt: 'Abertura do período', en: 'Period opening' },
   'br.enNote': { pt: 'O texto narrativo (jornal, cartas, cenas, arquivo) mantém-se em português nesta versão.', en: 'Story text (newspaper, letters, scenes, archive) remains in Portuguese in this build. Interface: English.' },
 
   'sc.next': { pt: 'Continuar ▸', en: 'Continue ▸' },
@@ -141,6 +144,12 @@ const STRINGS: Record<string, Entry> = {
   'wr.ops': { pt: 'Operações', en: 'Operations' },
   'wr.resolve': { pt: 'Fechar o Conselho e aguardar o relatório →', en: 'Close the Council and await the report →' },
   'wr.enNote': { pt: 'Os textos ainda não traduzidos aparecem em português nesta versão.', en: 'Any narrative text not yet translated appears in Portuguese in this build. Interface: English.' },
+  'wr.precEyebrow': { pt: 'Conselho da Revolução', en: 'Council of the Revolution' },
+  'wr.precTitle': { pt: 'As decisões do período', en: 'The period’s decisions' },
+  'wr.precRequests': { pt: 'Decisões do período', en: 'Decisions of the period' },
+  'wr.precLead': { pt: 'Cada decisão pesa nas correntes do País e no rumo da revolução. Responda a todas para fechar o período.', en: 'Each decision weighs on the country’s currents and on the course of the revolution. Answer all to close the period.' },
+  'wr.precResolve': { pt: 'Fechar o período e aguardar o relatório →', en: 'Close the period and await the report →' },
+  'wr.political': { pt: 'Decisão política', en: 'Political decision' },
 
   'rp.title': { pt: 'Relatório de situação', en: 'Situation report' },
   'rp.what': { pt: 'O que se passou', en: 'What happened' },
@@ -150,6 +159,9 @@ const STRINGS: Record<string, Entry> = {
   'rp.press': { pt: 'Ecos na imprensa', en: 'Echoes in the press' },
   'rp.next': { pt: 'Avançar para o trimestre seguinte →', en: 'Advance to the next quarter →' },
   'rp.enNote': { pt: 'A narrativa do relatório mantém-se em português nesta versão.', en: 'Report narrative remains in Portuguese in this build. Interface: English.' },
+  'rp.titlePrec': { pt: 'Relatório do período', en: 'Report of the period' },
+  'rp.precNext': { pt: 'Avançar para o período seguinte →', en: 'Advance to the next period →' },
+  'rp.closeBookVI': { pt: 'Fechar o Livro VI →', en: 'Close Book VI →' },
 
   'ep.seeds': { pt: 'O que fica para depois de 1974', en: 'What remains after 1974' },
   'ep.state': { pt: 'Estado do País em 1974', en: 'State of the country in 1974' },

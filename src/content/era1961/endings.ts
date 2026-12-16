@@ -1,7 +1,9 @@
 import type { GameState } from '../../sim/types';
+import { PREC_ENDING_IDS, getPrecEnding, type PrecEndingId } from '../era1974/endings';
 
 export type InterimId = 'golpe' | 'abertura' | 'punho' | 'guerra';
-export type EndingId = 'abril' | 'acordo' | 'democracia' | 'punho' | 'junta';
+export type LegacyEndingId = 'abril' | 'acordo' | 'democracia' | 'punho' | 'junta';
+export type EndingId = LegacyEndingId | PrecEndingId;
 
 export interface EndingDef {
   id: EndingId;
@@ -109,7 +111,7 @@ export function interimOutcome(state: GameState): InterimId {
 }
 
 /** Final 1961–74 ending. */
-export function computeEndingId(state: GameState): EndingId {
+export function computeEndingId(state: GameState): LegacyEndingId {
   const f = state.flags;
   const risk = coupRisk(state);
   const reform = reformScore(state);
@@ -136,8 +138,9 @@ export function computeEndingId(state: GameState): EndingId {
 }
 
 export function getEnding(id: EndingId, state: GameState): EndingDef {
+  if ((PREC_ENDING_IDS as string[]).includes(id)) return getPrecEnding(id as PrecEndingId, state);
   const f = state.flags;
-  const endings: Record<EndingId, EndingDef> = {
+  const endings: Record<LegacyEndingId, EndingDef> = {
     abril: {
       id: 'abril',
       kicker: 'Fim · 1974',
@@ -209,9 +212,10 @@ export function getEnding(id: EndingId, state: GameState): EndingDef {
       ],
     },
   };
-  const def = endings[id];
+  const legacyId = id as LegacyEndingId;
+  const def = endings[legacyId];
   let paragraphs = [...def.paragraphs];
-  if (id === 'abril' || id === 'acordo' || id === 'democracia') {
+  if (legacyId === 'abril' || legacyId === 'acordo' || legacyId === 'democracia') {
     const wins: string[] = [];
     if (f.req_escolas_1968 || f.req_professores_colocados) wins.push('escolas e professores que sobreviveram à guerra');
     if (f.negociacao1972) wins.push('a mesa de negociações aberta em 1972');
@@ -224,7 +228,7 @@ export function getEnding(id: EndingId, state: GameState): EndingDef {
   }
   const extra: string[] = [];
   if (f.maroscaExposta || f.maroscaFeita) extra.push('Wiriyamu fica na memória do mundo como o nome que Portugal nunca soube ter: a represália de Tete pesa mais do que qualquer vitória.');
-  if (f.planoSenghorAceite && id !== 'acordo') extra.push('O plano de Senghor continua em cima da mesa por cumprir.');
+  if (f.planoSenghorAceite && legacyId !== 'acordo') extra.push('O plano de Senghor continua em cima da mesa por cumprir.');
   if (f.noGordioFeito) extra.push('Nó Górdio foi apresentado como vitória em 1970: as bases estavam vazias e a FRELIMO reapareceu em Tete.');
   if (f.marVerdeFeito) extra.push('Mar Verde libertou 26 prisioneiros e deixou Touré no poder, com a OUA e a ONU a condenar Portugal.');
   if (f.sucessor1968) extra.push('O sucessor nomeado por Américo Tomás em 1968 governou até ao fim — e entra na História com o peso que esse tempo lhe der.');

@@ -80,6 +80,7 @@ describe('save validation (persist)', () => {
     let s = createInitialState();
     s = enterScenes(s, -1);
     for (let t = -1; t <= LAST_TURN; t++) {
+      if (s.phase === 'epilogue') break;
       if (t >= 0) s = enterScenes(s, t);
       while (s.phase === 'scene') {
         s = chooseOption(s, currentScene(s)!.choices[0].id);

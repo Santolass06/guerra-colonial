@@ -9,6 +9,7 @@ import {
   enterScenes,
   resolveTurn,
   startPrologue,
+  PREC_START_TURN,
 } from './sim/engine';
 import { safeParseSave } from './sim/persist';
 import { TURN_INFO } from './content/era1961/briefings';
@@ -27,6 +28,7 @@ import { Archive } from './ui/Archive';
 import { BriefingScreen, EpilogueScreen, PrologueIntro, StartScreen } from './ui/Screens';
 import { SceneView } from './ui/SceneView';
 import { WarRoom } from './ui/WarRoom';
+import { PrecCouncil } from './ui/PrecCouncil';
 import { ReportView } from './ui/ReportView';
 import { Modal } from './ui/Modal';
 import { I18nProvider, translate, type I18nKey, type Lang } from './i18n';
@@ -590,7 +592,12 @@ export default function App() {
         <SceneView state={state} onChoose={onChoose} onContinue={onAdvanceScene} onOpenTerm={(id) => openArchive(id)} />
       )}
       {state.phase === 'briefing' && <BriefingScreen state={state} onOpenCouncil={onOpenCouncil} onOpenTerm={(id) => openArchive(id)} />}
-      {state.phase === 'warroom' && <WarRoom state={state} onConfirm={onConfirmOrders} onOpenTerm={(id) => openArchive(id)} />}
+      {state.phase === 'warroom' &&
+        (state.turn >= PREC_START_TURN ? (
+          <PrecCouncil state={state} onConfirm={onConfirmOrders} onOpenTerm={(id) => openArchive(id)} />
+        ) : (
+          <WarRoom state={state} onConfirm={onConfirmOrders} onOpenTerm={(id) => openArchive(id)} />
+        ))}
       {state.phase === 'report' && lastReport && <ReportView state={state} report={lastReport} onNext={onNextTurn} />}
       {state.phase === 'epilogue' && (
         <EpilogueScreen state={state} onNewGame={requestNewGame} onOpenArchive={() => openArchive(null)} />

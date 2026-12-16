@@ -1,6 +1,10 @@
 import { SCENES } from '../content/era1961/scenes';
 import { ALT_SCENES } from '../content/era1961/altEvents';
 import { ERA1961_SENTIMENTS, driftEra1961Sentiments } from '../content/era1961/sentiments';
+import { PREC_ALT_SCENES } from '../content/era1974/altEvents';
+import { ERA1974_SENTIMENTS, driftEra1974Sentiments } from '../content/era1974/sentiments';
+import { computePrecEndingId } from '../content/era1974/endings';
+import { precReportNarrative, precReportPress, precReportWarnings } from '../content/era1974/reports';
 import { OPERATIONS, MAX_OPERATIONS, operationBlockedReason } from '../content/era1961/operations';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { REQUESTS, requestsForTurn } from '../content/era1961/requests';
@@ -33,7 +37,9 @@ export const CONTINGENTE_STEP = 5;
 export const CONTINGENTE_UNIT_COST = 25;
 export const TROOP_UPKEEP = 12;
 export const BASE_NET = 600;
-export const LAST_TURN = 29;
+export const LEGACY_LAST_TURN = 29;
+export const PREC_START_TURN = 30;
+export const LAST_TURN = 34;
 export const PERCENT_STEP = 5;
 
 /** Net quarterly treasury inflow (thousands of contos), including the 1966 transaction tax if enacted. */
@@ -93,7 +99,8 @@ export function startPrologue(state: GameState): GameState {
 
 export function scenesForTurn(state: GameState, turn: number): SceneDef[] {
   const fixed = SCENES.filter((s) => s.turn === turn && !state.playedScenes.includes(s.id) && (!s.when || s.when(state)));
-  return [...altScenesForTurn(ALT_SCENES, state, turn), ...fixed];
+  const alts = turn >= PREC_START_TURN ? PREC_ALT_SCENES : ALT_SCENES;
+  return [...altScenesForTurn(alts, state, turn), ...fixed];
 }
 
 export function enterScenes(state: GameState, turn: number): GameState {
@@ -134,7 +141,7 @@ export function beginTurn(state: GameState, turn: number): GameState {
 }
 
 export function sceneById(id: string): SceneDef | undefined {
-  return SCENES.find((s) => s.id === id) ?? ALT_SCENES.find((s) => s.id === id);
+  return SCENES.find((s) => s.id === id) ?? ALT_SCENES.find((s) => s.id === id) ?? PREC_ALT_SCENES.find((s) => s.id === id);
 }
 
 export function currentScene(state: GameState): SceneDef | null {
@@ -248,6 +255,7 @@ export function validateOrders(state: GameState, orders: Orders): string[] {
   for (const id of Object.keys(orders.answers)) {
     if (!turnRequests.some((r) => r.id === id)) errors.push('Resposta a pedido desconhecido.');
   }
+  if (state.turn >= PREC_START_TURN) return errors;
   if (orders.contingente < 0 || orders.contingente > 30 || orders.contingente % CONTINGENTE_STEP !== 0) {
     errors.push('O contingente deve ser um múltiplo de 5, entre 0 e 30 mil homens.');
   }
@@ -300,6 +308,7 @@ function snapshot(s: GameState): Snapshot {
 export function resolveTurn(state: GameState, orders: Orders): { state: GameState; report: TurnReport } {
   const errors = validateOrders(state, orders);
   if (errors.length > 0) throw new Error(errors.join(' '));
+  if (state.turn >= PREC_START_TURN) return resolvePrecTurn(state, orders);
 
   const before = snapshot(state);
   const rand = mulberry32(hashSeed(state.rngSeed, state.turn, orders.contingente, JSON.stringify(orders.doutrina), JSON.stringify(orders.ramos), orders.operacoes.join(','), JSON.stringify(orders.answers)));
@@ -535,6 +544,116 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     const summary = moves.slice(0, 3).map((m) => `${m.name} ${fmtSigned(m.delta, 1)}`).join(' · ');
     report.narrative.push(`Sentimentos históricos: ${summary}.`);
   }
+  return { state: { ...nextState, reports: [...state.reports, report] }, report };
+}
+
+function clampPct(v: number): number {
+  return Math.max(0, Math.min(100, Math.round(v * 10) / 10));
+}
+
+/** Carry the 1961–74 currents into the PREC's own six currents when Livro VI opens. */
+export function convertToPrec(state: GameState): GameState {
+  const old = state.sentiments;
+  const arrival = typeof state.flags.precChegada === 'string' ? state.flags.precChegada : 'abril';
+  const sentiments: Record<string, number> = {
+    monarquicos: clampPct(18 + ((old.monarquicos ?? 26) - 26) * 0.7),
+    catolicos: clampPct(55 + ((old.catolicos ?? 52) - 52) * 0.7),
+    republicanos: clampPct(
+      46 + ((old.republicanos ?? 30) - 30) * 0.6 + (arrival === 'democracia' ? 6 : arrival === 'acordo' ? 3 : 0),
+    ),
+    comunistas: clampPct(44 + ((old.socialistas ?? 24) - 24) * 0.6),
+    conservadores: clampPct(
+      38 + Math.max(0, (old.nacionalistas ?? 58) - 58) * 0.5 + Math.max(0, (old.africanistas ?? 48) - 48) * 0.3,
+    ),
+    retornados: clampPct(42 + Math.max(0, (old.africanistas ?? 48) - 48) * 0.5),
+  };
+  return {
+    ...state,
+    flags: { ...state.flags, precAtivo: true },
+    sentiments,
+    theatres: {
+      angola: { ...state.theatres.angola, active: false },
+      guine: { ...state.theatres.guine, active: false },
+      mocambique: { ...state.theatres.mocambique, active: false },
+    },
+  };
+}
+
+/** Livro VI (PREC): political resolution — requests, currents, meters; no war model. */
+function resolvePrecTurn(state: GameState, orders: Orders): { state: GameState; report: TurnReport } {
+  const before = snapshot(state);
+  let working: GameState = state;
+  const turnRequests = requestsForTurn(state.turn);
+  const committedItems: { title: string; answer: string; cost: number }[] = [];
+  for (const req of turnRequests) {
+    const ans = orders.answers[req.id];
+    const opt = req.options.find((o) => o.id === ans);
+    if (!opt) continue;
+    working = applyEffect(working, opt.effects);
+    working = applyEffect(working, { flags: { [`ans_${req.id}`]: opt.id } });
+    committedItems.push({ title: req.title, answer: opt.label, cost: opt.cost });
+  }
+  const committed = requestCommitment(orders);
+  const meters: Record<MeterKey, number> = { ...working.meters };
+  const s = working.sentiments;
+  const comunistas = s.comunistas ?? 44;
+  const conservadores = s.conservadores ?? 38;
+  const republicanos = s.republicanos ?? 46;
+  if (comunistas >= 58 && conservadores >= 52) {
+    meters.ordem -= 1.2;
+    meters.autoridade -= 0.6;
+  }
+  if (republicanos >= 58) {
+    meters.autoridade += 0.4;
+    meters.internacional += 0.3;
+  }
+  if (meters.economia < 35) meters.opiniao -= 0.5;
+  meters.economia += 0.2;
+  meters.internacional += 0.2;
+  meters.opiniao += 0.1;
+  meters.ordem += 0.1;
+  for (const k of METER_KEYS) meters[k] = clamp(meters[k], 0, 100);
+  const sentiments = clampSentiments(working.sentiments, driftEra1974Sentiments({ ...working, meters }));
+  const reservasAfter = working.reservas - committed;
+  const nextState: GameState = {
+    ...working,
+    phase: 'report',
+    meters,
+    reservas: reservasAfter,
+    sentiments,
+    lastOrders: orders,
+    requests: { ...working.requests, ...orders.answers },
+  };
+  const info = TURN_INFO[state.turn];
+  const narrative = precReportNarrative(nextState, committedItems);
+  const moves = sentimentMoves(ERA1974_SENTIMENTS, state.sentiments, sentiments, 0.5);
+  if (moves.length > 0) {
+    const summary = moves
+      .slice(0, 3)
+      .map((m) => `${m.name} ${fmtSigned(m.delta, 1)}`)
+      .join(' · ');
+    narrative.push(`Sentimentos históricos: ${summary}.`);
+  }
+  const warnings = precReportWarnings(nextState);
+  const report: TurnReport = {
+    turn: state.turn,
+    periodLabel: info.period,
+    title: `${info.chapter} — Relatório do período`,
+    narrative,
+    war: {
+      militaresMortos: 0,
+      civisMortos: 0,
+      guerrilhaMortos: 0,
+      controloDelta: 0,
+      guerrilhaDelta: 0,
+      apoioDelta: 0,
+      tropas: state.theatres.angola.tropas,
+    },
+    before,
+    after: snapshot(nextState),
+    press: precReportPress(nextState),
+    warnings,
+  };
   return { state: { ...nextState, reports: [...state.reports, report] }, report };
 }
 
@@ -798,8 +917,16 @@ function buildReport(
 
 export function afterReport(state: GameState): GameState {
   if (state.phase !== 'report') return state;
+  if (state.turn === LEGACY_LAST_TURN) {
+    const arrival = computeEndingId(state);
+    if (arrival === 'punho' || arrival === 'junta') {
+      return { ...state, phase: 'epilogue', endingId: arrival };
+    }
+    const flags = { ...state.flags, precChegada: arrival, precAtivo: true };
+    return beginTurn(convertToPrec({ ...state, flags }), PREC_START_TURN);
+  }
   if (state.turn >= LAST_TURN) {
-    return { ...state, phase: 'epilogue', endingId: computeEndingId(state) };
+    return { ...state, phase: 'epilogue', endingId: computePrecEndingId(state) };
   }
   if (state.turn === 23 && typeof state.flags.sucessor1968 !== 'string') {
     const successor = computeSuccessor(state, interimOutcome(state));
@@ -809,7 +936,8 @@ export function afterReport(state: GameState): GameState {
 }
 
 export function endingFor(state: GameState): EndingId {
-  return (state.endingId as EndingId | null) ?? computeEndingId(state);
+  if (state.endingId) return state.endingId as EndingId;
+  return state.turn >= PREC_START_TURN ? computePrecEndingId(state) : computeEndingId(state);
 }
 
 export { coupRisk, fmtSigned };

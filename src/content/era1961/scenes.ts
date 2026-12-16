@@ -1,4 +1,5 @@
 import { PRIVATE_SCENES } from './private';
+import { PREC_SCENES } from '../era1974/scenes';
 import type { SceneDef } from '../../sim/types';
 
 export const SCENES: SceneDef[] = [
@@ -2486,5 +2487,6 @@ export const SCENES: SceneDef[] = [
       },
     ],
   },
+  ...PREC_SCENES,
   ...PRIVATE_SCENES,
 ];

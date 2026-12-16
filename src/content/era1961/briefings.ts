@@ -1,4 +1,5 @@
 import type { GameState } from '../../sim/types';
+import { PREC_BRIEFINGS, PREC_TURN_INFO } from '../era1974/briefings';
 
 export interface Briefing {
   masthead: string;
@@ -13,7 +14,7 @@ export interface Briefing {
   agenda: string[];
 }
 
-export const TURN_INFO: { period: string; chapter: string; short: string }[] = [
+const LEGACY_TURN_INFO: { period: string; chapter: string; short: string }[] = [
   { period: 'janeiro — abril de 1961', chapter: 'O Ano Horrível · I', short: 'Jan–Abr 1961' },
   { period: 'maio — agosto de 1961', chapter: 'O Ano Horrível · II', short: 'Mai–Ago 1961' },
   { period: 'setembro — dezembro de 1961', chapter: 'O Ano Horrível · III', short: 'Set–Dez 1961' },
@@ -45,6 +46,9 @@ export const TURN_INFO: { period: string; chapter: string; short: string }[] = [
   { period: '1973', chapter: 'O Cerco', short: '1973' },
   { period: '1974', chapter: 'O 25 de Abril', short: '1974' },
 ];
+
+export const TURN_INFO: { period: string; chapter: string; short: string }[] = [...LEGACY_TURN_INFO, ...PREC_TURN_INFO];
+
 
 export function getBriefing(state: GameState, turn: number): Briefing {
   const f = state.flags;
@@ -757,5 +761,5 @@ export function getBriefing(state: GameState, turn: number): Briefing {
       agenda: ['O 25 de Abril'],
     },
   ];
-  return base[turn] ?? base[0];
+  return [...base, ...PREC_BRIEFINGS][turn] ?? base[0];
 }

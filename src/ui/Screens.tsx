@@ -4,7 +4,9 @@ import { computeSuccessor, getEnding, coupRisk, SUCCESSORS, type EndingId, type 
 import { privateEpilogue, privateStats } from '../content/era1961/private';
 import { bondStats } from '../content/era1961/relations';
 import { ERA1961_SENTIMENTS } from '../content/era1961/sentiments';
+import { ERA1974_SENTIMENTS } from '../content/era1974/sentiments';
 import { SENTIMENT_BANDS, sentimentBand } from '../sim/sentiments';
+import { PREC_START_TURN } from '../sim/engine';
 import { briefingInLang, endingInLang, inboxInLang, successorInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
@@ -121,9 +123,11 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const mo = state.theatres.mocambique;
   const risk = coupRisk(state);
   const letters = state.inbox.filter((i) => i.turn === state.turn).map((raw) => ({ raw, ...inboxInLang(raw, state.requests[raw.requestId], lang) }));
+  const isPrec = state.turn >= PREC_START_TURN;
   const priv = privateStats(state);
   const bonds = bondStats(state);
-  const sentimentRows = ERA1961_SENTIMENTS.sentiments.map((def) => {
+  const sentimentConfig = isPrec ? ERA1974_SENTIMENTS : ERA1961_SENTIMENTS;
+  const sentimentRows = sentimentConfig.sentiments.map((def) => {
     const value = Math.round(state.sentiments[def.id] ?? def.start);
     const band = sentimentBand(value);
     return {
@@ -148,11 +152,11 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   return (
     <main id="main-content" tabIndex={-1} className="briefing-screen">
       <div className="briefing-heading">
-        <p className="section-eyebrow">{t('br.eyebrow')} · {info.chapter}</p>
+        <p className="section-eyebrow">{isPrec ? t('br.precEyebrow') : t('br.eyebrow')} · {info.chapter}</p>
         <h1 className="section-title">{info.period}</h1>
         <p className="section-sub">{t('br.sub')}</p>
         {lang === 'en' && !briefTranslated && <p className="i18n-note" data-testid="en-note">{t('br.enNote')}</p>}
-        {headName && (
+        {!isPrec && headName && (
           <p className="briefing-head-of-gov" data-testid="head-of-government">
             {t('br.head')}: <strong>{headName}</strong> · {t('br.succ')}
           </p>
@@ -207,6 +211,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
           </section>
 
 
+          {!isPrec && (
           <section className="panel situation-card">
             <h3 className="panel-title">{t('br.angola')}</h3>
             <div className="situation-grid">
@@ -222,8 +227,9 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               <strong>{t('br.climate')}</strong> {climate}
             </p>
           </section>
+          )}
 
-          {state.turn >= 6 && (
+          {!isPrec && state.turn >= 6 && (
             <section className="panel situation-card guine-card" aria-label="Situação na Guiné" data-testid="guine-card">
               <h3 className="panel-title">{t('br.guine')}</h3>
               <div className="situation-grid">
@@ -244,7 +250,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
             </section>
           )}
 
-          {state.turn >= 11 && (
+          {!isPrec && state.turn >= 11 && (
             <section className="panel situation-card mocambique-card" aria-label="Situação em Moçambique" data-testid="mocambique-card">
               <h3 className="panel-title">{t('br.moz')}</h3>
               <div className="situation-grid">
@@ -285,6 +291,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
             </ul>
           </section>
 
+          {!isPrec && (
           <section className="panel private-card" aria-label="Vida privada: a casa de São Bento" data-testid="private-card">
             <div className="private-head">
               <Portrait id="emilia" size="sm" />
@@ -321,6 +328,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               </ul>
             </div>
           </section>
+          )}
         </aside>
       </div>
 
@@ -359,7 +367,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
 
       <div className="briefing-cta">
         <button type="button" className="btn-primary btn-large" onClick={onOpenCouncil}>
-          {t('br.open')}
+          {isPrec ? t('br.openPrec') : t('br.open')}
         </button>
       </div>
     </main>

@@ -119,6 +119,18 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     tone: '#5a2f2a',
     fictional: true,
   },
+  costagomes: { id: 'costagomes', name: 'Francisco da Costa Gomes', initials: 'CG', tone: '#32413b' },
+  soares: { id: 'soares', name: 'Mário Soares', initials: 'MS', tone: '#3b3a46' },
+  goncalves: { id: 'goncalves', name: 'Vasco Gonçalves', initials: 'VG', tone: '#3a4234' },
+  otelo: { id: 'otelo', name: 'Otelo Saraiva de Carvalho', initials: 'OS', tone: '#423a32' },
+  eanes: { id: 'eanes', name: 'António Ramalho Eanes', initials: 'RE', tone: '#333f36' },
+  retornados: {
+    id: 'retornados',
+    name: 'Comissão Nacional dos Retornados',
+    initials: 'CR',
+    tone: '#4a3a30',
+    fictional: true,
+  },
 };
 
 /** Speaker name (as written in scene blocks) → portrait id. */
@@ -151,6 +163,11 @@ export const SPEAKER_PORTRAITS: Record<string, string> = {
   'Brigadeiro António de Spínola': 'spinola',
   'Camilo Rebocho Vaz': 'rebocho',
   'Américo Tomás': 'tomas',
+  'Francisco da Costa Gomes': 'costagomes',
+  'António de Spínola': 'spinola',
+  'Otelo Saraiva de Carvalho': 'otelo',
+  'Mário Soares': 'soares',
+  'António Ramalho Eanes': 'eanes',
 };
 
 /** Codex entry id → portrait id (for the Archive). */

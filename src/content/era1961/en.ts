@@ -547,6 +547,101 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     ],
     agenda: ['The 25th of April'],
   },
+  30: {
+    masthead: 'A Hora Nova',
+    edition: 'Lisbon · May 1974 · 1$50',
+    lead: 'THE COUNTRY CHANGES IN APRIL',
+    sub: 'National Salvation Junta promises democratisation; Spínola becomes President in May. Provisional Government debates the Overseas territories.',
+    items: [
+      { title: 'Lisbon', text: 'On 25 April the Armed Forces Movement brought down the Government. The National Salvation Junta freed political prisoners and lifted censorship; 1 May filled the streets.' },
+      { title: 'Overseas', text: 'Law 7/74 of 27 July recognises the provinces’ right to self-determination and independence. Contacts with the PAIGC and FRELIMO begin in Algiers and Lusaka.' },
+      { title: 'Government', text: 'The First Provisional Government, led by Palma Carlos, is divided over the pace of reforms and the place of the PCP. Spínola insists on a strong presidency.' },
+    ],
+    memoFrom: 'Presidency of the Council',
+    memoRole: 'Confidential',
+    memoSubject: 'The provisional Government, the PCP and decolonisation',
+    memoParagraphs: [
+      'The revolution opens two wounds at once: parties and trade unions demand freedom and the PCP claims a place in the Government; in Lisbon, Spínola and the moderate military speak of “saving the Nation from chaos”. On 28 September, the President appeals to the “silent majority” and attempts a show of force — the barricades of the left and MFA officers stop him.',
+      'The Overseas territories will not wait: Law 7/74 has already promised independence. Negotiating quickly with the PAIGC and FRELIMO opens the door to a peaceful decolonisation; delaying or retreating feeds the war and the settlers.',
+    ],
+    agenda: ['The provisional Government and the PCP', 'Law 7/74 and decolonisation', 'The crisis of 28 September'],
+  },
+  31: {
+    masthead: 'A Hora Nova',
+    edition: 'Lisbon · March 1975 · 2$00',
+    lead: 'SPÍNOLA’S COUP FAILS ON 11 MARCH',
+    sub: 'Soldiers linked to Spínola try to seize power; Spínola flees to Spain. Government responds with the nationalisation of the banks and a Council of the Revolution.',
+    items: [
+      { title: 'Lisbon', text: 'On 11 March, paratroopers attacked RAL 1 and attempted a coup d’état. The attempt failed; Spínola took refuge in Spain. On the 14th, the Government nationalised the banks and created the Council of the Revolution.' },
+      { title: 'Economy', text: 'Banks and large companies pass to the State; workers’ commissions multiply; agrarian reform advances in the Alentejo. Employers speak of chaos; the left speaks of victory.' },
+      { title: 'Constituent Assembly', text: 'The MFA–Parties Pact promises free elections to the Constituent Assembly on 25 April. The PCP, the PS, the PPD and the CDS prepare; the radical right denounces usurpation.' },
+    ],
+    memoFrom: 'Council of the Revolution',
+    memoRole: 'Confidential',
+    memoSubject: '11 March, the nationalisations and the April elections',
+    memoParagraphs: [
+      'The attempted coup of 11 March accelerated the revolution: the banks were nationalised on the 14th, the Council of the Revolution concentrated powers and the MFA saw its radical wing grow. The left demands going all the way; moderates warn that a revolution without elections loses its authority.',
+      'The election to the Constituent Assembly sets the course: respecting the vote can give the revolution legitimacy; postponing it or sharing power without elections opens the way to a people’s republic — or to armed reaction.',
+    ],
+    agenda: ['11 March and the nationalisations', 'COPCON and order in the streets', 'The elections of 25 April'],
+  },
+  32: {
+    masthead: 'A Hora Nova',
+    edition: 'Lisbon · July 1975 · 2$50',
+    lead: 'CONSTITUENT ASSEMBLY: PS WINS WITH 37.9%',
+    sub: 'Turnout of 91.7% in the first free elections in 50 years. PS ahead of PPD, PCP and CDS. Decolonisation accelerates; retornados arrive in their hundreds of thousands.',
+    items: [
+      { title: 'Elections', text: 'On 25 April 1975, 91.7% of voters went to the polls: PS 37.9%, PPD 26.4%, PCP 12.5%, CDS 7.6%. Mário Soares’s PS claims the right to govern according to the result.' },
+      { title: 'Decolonisation', text: 'Mozambique becomes independent on 25 June, Cape Verde on 5 July and São Tomé and Príncipe on 12 July. Angola prepares for November; Timor is torn between parties.' },
+      { title: 'North', text: 'In July, the PS and the PPD leave the Government after new anti-communist demonstrations in Lisbon (Fonte Luminosa) and Braga. Violence against left-wing offices begins to spread in the North and Centre.' },
+    ],
+    memoFrom: 'Presidency of the Council',
+    memoRole: 'Confidential',
+    memoSubject: 'The mandate of the ballot box, the retornados and tension in the North',
+    memoParagraphs: [
+      'The people voted mainly for the moderate left and the centre-right. Respecting the result gives the Constituent Assembly authority to write the Constitution; sharing power with the MFA and the radical left may save the revolution, but drives away voters and widens the fracture.',
+      'The independence of the provinces throws hundreds of thousands of retornados into Portugal. Welcoming them with a national plan costs money and creates friction; leaving them to their fate poisons the North and the whole country.',
+    ],
+    agenda: ['The result at the ballot box', 'Decolonisation and the retornados', 'The Government and violence in the North'],
+  },
+  33: {
+    masthead: 'A Hora Nova',
+    edition: 'Lisbon · September 1975 · 3$00',
+    lead: 'HOT SUMMER: ATTACKS AND MARCHES DIVIDE THE COUNTRY',
+    sub: 'Left-wing party and newspaper offices attacked in the North and Centre; responsibility attributed to clandestine anti-communist groups. Braga, Fonte Luminosa, the Document of the Nine and the fall of Vasco Gonçalves.',
+    items: [
+      { title: 'Violence', text: 'Between July and August, attacks on PCP and left-wing offices multiply in the North and Centre; there are deaths in Aveiro, Guimarães, Famalicão and Fafe. Responsibility is attributed to clandestine anti-communist groups, with no proven single command.' },
+      { title: 'Army', text: 'The Document of the Nine (8 August), from moderate officers, proposes a pluralist way out. Vasco Gonçalves falls at the end of August; in September the Sixth Provisional Government, under Pinheiro de Azevedo, takes office.' },
+      { title: '25 November', text: 'On 25 November, about a thousand paratroopers from Tancos occupy the Monsanto Air Region and air bases. Costa Gomes declares a state of siege in the Lisbon region; officers of the Group of Nine regain control.' },
+    ],
+    memoFrom: 'Council of the Revolution',
+    memoRole: 'Confidential',
+    memoSubject: 'The Hot Summer, the Church of the North and 25 November',
+    memoParagraphs: [
+      'The country lives between fear and anger: Catholic families in the North fear an anti-clerical revolution; left-wing militants fear a right-wing reaction; the Army is divided between COPCON, the Gonçalvistas and the Nine. Attacks such as those in Famalicão and Fafe are attributed to clandestine anti-communist networks — with no single command, but with support from parts of the Church and from abroad.',
+      'On 25 November, a military attempt by the radical left is defeated by the moderate faction. How the Government responds — legality, state of siege or mobilisation of the streets — decides whether Portugal will have the 1976 Constitution or a civil war.',
+    ],
+    agenda: ['The Hot Summer', 'The Church of the North', '25 November'],
+  },
+  34: {
+    masthead: 'A Hora Nova',
+    edition: 'Lisbon · April 1976 · 3$50',
+    lead: 'CONSTITUTION APPROVED; ELECTIONS ON 25 APRIL',
+    sub: 'Constituent Assembly approves on 2 April the text that enters into force on 25 April 1976. First free legislative elections mark the end of the PREC.',
+    items: [
+      { title: 'Constitution', text: 'On 2 April 1976, the Constituent Assembly approves the Constitution: pluralist democracy, universal suffrage, fundamental rights — and nationalisations, agrarian reform and workers’ rights as the conquests of April.' },
+      { title: 'Elections', text: 'On 25 April 1976, the country votes in the first free legislative elections in 50 years; the PS wins and Mário Soares prepares to lead the Government. On 27 June, Ramalho Eanes is elected President.' },
+      { title: 'World', text: 'Angola becomes independent on 11 November 1975; East Timor proclaims independence on 28 November and is invaded by Indonesia on 7 December. The retornados keep arriving.' },
+    ],
+    memoFrom: 'Presidency of the Republic',
+    memoRole: 'Confidential',
+    memoSubject: 'The Constitution, the elections and the consolidation of the Republic',
+    memoParagraphs: [
+      'The Constitution was written as a fragile compromise between the parties, the MFA and social movements. Applying it with free elections and transfer of power consolidates democracy; changing it to halt the conquests of April restores the conservative order; subordinating it to revolutionary power or military tutelage opens a people’s republic or a new authoritarianism.',
+      'On 25 April 1976, the country can close the cycle opened in 1961 with genuine elections. How it governs until then decides the regime that emerges from the PREC.',
+    ],
+    agenda: ['The 1976 Constitution', 'The elections of 25 April', 'The consolidation of the Republic'],
+  },
 };
 
 export interface EnScene {
@@ -732,6 +827,71 @@ export const EN_ENDINGS: Record<EndingId, { kicker: string; title: string; parag
       'When the junta falls, it will fall as violently as it arrived.',
     ],
   },
+  democracia1976: {
+    kicker: 'End · Book VI · 1976',
+    title: 'The Republic of Carnations',
+    paragraphs: [
+      '1976. On 2 April the Constituent Assembly approves the Constitution of the Portuguese Republic; on 25 April, two years after 25 April 1974, it enters into force and the country votes in the first free legislative elections in fifty years. The PS wins; in June, Ramalho Eanes is elected President. The cycle opened in 1961 closes in a pluralist democracy, with the conquests of April — nationalisations, agrarian reform, workers’ rights — written into law.',
+      'It was not a clean transition: there was violence in the Hot Summer, houses and offices destroyed, deaths, a 25 November on the edge of civil war, hundreds of thousands of retornados arriving from the independent provinces. Portuguese democracy is born with these wounds — and with the stubbornness of those who, in 1975, chose legality over the victory of a faction.',
+    ],
+    seeds: [
+      'The 1976 Constitution enshrines a compromise between pluralist democracy and the conquests of April; its revision will shape the following decades.',
+      'Decolonisation is completed: Angola independent on 11 November 1975, East Timor proclaimed on 28 November and invaded by Indonesia on 7 December.',
+      'The retornados, the wounds of war and the years of economic adjustment will test the young democracy.',
+    ],
+  },
+  'republica-popular': {
+    kicker: 'End · Book VI · 1976',
+    title: 'The People’s Republic',
+    paragraphs: [
+      '1976. The revolution does not stop in April: workers’ commissions, COPCON and the revolutionary left take the lead. Elections are subordinated to popular power or postponed; banking, industry and land pass to the State and to the commissions; the Constitution is born as a programme of transition to socialism, not as a compromise between parties.',
+      'The country enters an experience of rupture that no Western power recognises gladly. There is bread, literacy and pride in the occupied factories; there are also prisons, assemblies dominated by activists and an exodus of managers and owners. The People’s Republic of Portugal is young, isolated and surrounded from within — and does not yet know whether it will survive itself.',
+    ],
+    seeds: [
+      'A people’s republic of socialist inspiration: single party or left front, planned economy, alliance with the Soviet bloc and Cuba.',
+      'Western embargo and the flight of capital and skilled workers test the economy; NATO and post-Franco Spain watch with hostility.',
+      'Freedom of the press and opposition is formal or non-existent: the revolution devours its own moderates.',
+    ],
+  },
+  'ordem-conservadora': {
+    kicker: 'End · Book VI · 1976',
+    title: 'The Restored Order',
+    paragraphs: [
+      '1976. The mobilisation of the Catholic North, the retornados and conservative networks has won the street and the barracks. After a period of strong governments and repeatedly postponed or limited elections, order is restored in the name of the Nation and social peace: nationalisations are revised, agrarian reform halted, left-wing parties watched and the press disciplined.',
+      'Democracy does not arrive in 1976 — or arrives only in part, with a weak Parliament and a Government ruling by decree. The country finds order and some prosperity again, at the cost of a freedom promised for later. Those who lived through the Hot Summer know that the border between order and authoritarianism is a very thin line.',
+    ],
+    seeds: [
+      'A low-intensity democracy or a new nationalism-tinged, Catholic authoritarianism, with elections postponed.',
+      'The economy stabilises with foreign help; the retornados are integrated by force of labour and propaganda.',
+      'The left goes underground; the memory of April divides the country for generations.',
+    ],
+  },
+  'guerra-civil': {
+    kicker: 'End · Book VI · 1976',
+    title: 'The Divided Country',
+    paragraphs: [
+      '1976. The Hot Summer does not end with autumn: attacks on one side and occupations and militias on the other feed each other, the State loses its monopoly of force and the country splits into zones of influence. 25 November does not close the crisis — it opens it: military units and armed groups fight around Lisbon and in the northern district capitals.',
+      'It is not yet a declared civil war, but nobody believes a decree alone can prevent one. Foreign embassies evacuate families; the United Nations calls for mediation; the retornados and peasants flee the confrontation zones. The Portugal that emerges from April is a country cut in two — and neither side alone can reunite it.',
+    ],
+    seeds: [
+      'Prolonged armed political violence, with faction-controlled zones and possible foreign intervention.',
+      'The economy falls apart; exodus and hunger return to the order of the day.',
+      'The democracy of 1976 is postponed indefinitely — or never arrives in the form in which it was dreamed.',
+    ],
+  },
+  'presidencialismo-spinolista': {
+    kicker: 'End · Book VI · 1976',
+    title: 'The Soldier-President',
+    paragraphs: [
+      '1976. Instead of a strong Parliament, the country chooses an authority above the parties: a soldier-President with exceptional powers, or a monarchical restoration that returns to the Crown the role of national arbiter. The Constitution is granted or approved under tutelage; parties exist but govern under watch; nationalisations are corrected and order guaranteed by a militarised executive.',
+      'It is the “solution from above” that monarchists and conservatives dreamed of in moments of deadlock: it avoids civil war and the revolutionary leap, but pays the price with a façade democracy. Portugal finds a leader again — and loses, for many years, the chance to govern itself without a tutor.',
+    ],
+    seeds: [
+      'A strong military-style presidency or a monarchical restoration: elections exist, but power sits above them.',
+      'Decolonisation is completed by agreement; the retornados are integrated under a discourse of national unity.',
+      'The democratic opposition waits for its hour; the memory of 25 April becomes the banner of those fighting for genuine elections.',
+    ],
+  },
 };
 
 export const EN_SUCCESSORS: Record<SuccessorId, { kicker: string; title: string; paragraphs: string[]; seeds: string[] }> = {
@@ -879,6 +1039,13 @@ export const EN_ROLES: Record<string, string> = {
   'Governador-Geral e Comandante-Chefe da Guiné': 'Governor-General and Commander-in-Chief of Guinea',
   'Governador-Geral de Moçambique': 'Governor-General of Mozambique',
   'Professora primária em Cabo Delgado': 'Primary-school teacher in Cabo Delgado',
+  'Presidente da República': 'President of the Republic',
+  'Comandante do COPCON': 'COPCON Commander',
+  'Primeiro-Ministro': 'Prime Minister',
+  'Secretário-Geral do PS': 'Secretary-General of the PS',
+  'Associação de retornados das províncias': 'Association of retornados from the provinces',
+  'Pároco no Norte · porta-voz do clero': 'Parish priest in the North · spokesman for the clergy',
+  'Chefe do Estado-Maior do Exército': 'Chief of the Army General Staff',
 };
 
 export function roleInLang(role: string, lang: Lang): string {
@@ -2456,6 +2623,185 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
       sim: { label: 'Grant the 45 thousand contos' },
       parcial: { label: 'Grant in part — 25 thousand' },
       nao: { label: 'Refuse — no funds for a secondary school' },
+    },
+  },
+  req_prec_pcp: {
+    title: 'The PCP in the provisional Government?',
+    summary: 'Decide whether the first provisional Government includes Communist ministers.',
+    letter: [
+      'Mr President, the revolution has to govern. The Communist Party demands a place in the Government; part of the MFA and the streets support it, but moderate officers and the Church see in this the open door to subversion.',
+      'Including the PCP gives the revolution a working-class base and prevents the Communists from remaining a permanent opposition. Excluding it reassures the centre and the right, but throws into the street those with the country’s largest organisation.',
+    ],
+    options: {
+      incluir: {
+        label: 'Include the PCP in the provisional Government',
+        letterTitle: 'The Government included the PCP',
+        letterParagraphs: [
+          'Mr President, the Government took office with Communist ministers. The left took to the streets to applaud; moderate barracks and the Catholic press speak of alarm.',
+          'The revolution is stronger on the left and more distrustful on the right. That is the price of governing with those who are organised in the factories.',
+        ],
+      },
+      excluir: { label: 'Form a Government without the PCP' },
+      tolerar: { label: 'Accept the PCP outside the Government, with guarantees' },
+    },
+  },
+  req_prec_descolonizacao: {
+    title: 'Algiers and Lusaka: negotiate now?',
+    summary: 'Recognise the right to independence and negotiate immediately with the PAIGC and FRELIMO.',
+    letter: [
+      'Mr President, Law 7/74 recognises the provinces’ right to self-determination and independence. The PAIGC and FRELIMO want to negotiate; waiting only gives the settlers and the generals time to organise resistance.',
+      'Negotiating quickly gives Portugal a peaceful decolonisation and a leading moral role in the new Africa. Postponing in the name of a referendum or guarantees for the Portuguese prolongs the war and poisons the relationship with the new States.',
+    ],
+    options: {
+      negociar: {
+        label: 'Negotiate immediately with the PAIGC and FRELIMO',
+        letterTitle: 'Algiers and Lusaka: the signature',
+        letterParagraphs: [
+          'Mr President, the agreements with the PAIGC and FRELIMO have been signed. The colonial war ended at a negotiating table, not by a military victory.',
+          'Independence has set dates. From now on, what is decided in Lisbon is no longer the Overseas territories: it is the country that emerges from April.',
+        ],
+      },
+      referendo: { label: 'Consult the populations before negotiating' },
+      reter: { label: 'Retain the provinces until there are guarantees for the Portuguese' },
+    },
+  },
+  req_prec_seguranca: {
+    title: 'COPCON and order in the streets',
+    summary: 'Define the role of Otelo’s popular military force in the security of the revolution.',
+    letter: [
+      'Mr President, COPCON is the force that the people recognise in the streets. Without it, armed right-wing groups and provocateurs take over the cities; with it, the revolution’s order is the workers’ order.',
+      'The Council of the Revolution and moderate officers ask that COPCON be placed under a single command. Decide: give it resources and initiative, submit it to the Council or dissolve the irregular forces.',
+    ],
+    options: {
+      apoiar: { label: 'Give COPCON resources and initiative' },
+      limitar: { label: 'Submit COPCON to the Council of the Revolution' },
+      dissolver: { label: 'Dissolve COPCON’s irregular forces' },
+    },
+  },
+  req_prec_economia: {
+    title: 'Nationalise banking and industry?',
+    summary: 'Deepen the nationalisations and the agrarian reform or halt the economic transformation.',
+    letter: [
+      'Mr President, after 11 March banking is in the hands of the State and the workers’ commissions ask for more: industry, insurers, the lands of the Alentejo. The left says the revolution stops if the economy stops; employers and the Church speak of expropriation and chaos.',
+      'Nationalising and advancing with agrarian reform gives the revolution a material base and creates powerful enemies. Moderating with compensation calms the centre; halting gives the economy time but hands the streets to the radical left.',
+    ],
+    options: {
+      aprofundar: {
+        label: 'Nationalise banking and deepen agrarian reform',
+        letterTitle: 'Agrarian reform moved forward',
+        letterParagraphs: [
+          'Mr President, the lands of the Alentejo passed to the cooperatives and the workers’ commissions. There is wheat, there are conflicts and there are landowners fleeing to Spain.',
+          'The economy is no longer the same: production has fallen on the large estates, but nobody in the Government speaks of turning back.',
+        ],
+      },
+      moderar: { label: 'Nationalise banking with compensation and halt agrarian reform' },
+      travar: { label: 'Suspend the nationalisations and agrarian reform' },
+    },
+  },
+  req_prec_resultados: {
+    title: 'The result at the ballot box',
+    summary: 'The PS won the Constituent Assembly with 37.9%; decide how to govern with the mandate of the ballot box.',
+    letter: [
+      'Mr President, 91.7% of the Portuguese voted on 25 April. The PS was the most voted party and claims the right to govern according to the result; the PPD and the CDS also have seats. The PCP and the MFA say that the ballot box cannot erase the conquests of the revolution.',
+      'If the Government respects the vote, the Constituent Assembly gains authority and democracy is born with roots. If it shares power with the MFA and the Communists against the result, or governs with a popular front, the revolution radicalises — and the centre and the right feel robbed.',
+    ],
+    options: {
+      governar_ps: {
+        label: 'Govern according to the electoral result, with the PS at the head',
+        letterTitle: 'The PS governs with the mandate of the ballot box',
+        letterParagraphs: [
+          'Mr President, the Government adopted the PS programme and opened negotiations with the PPD and the CDS. The radical left speaks of betrayal of the revolution; the centre breathes.',
+          'The Constituent Assembly will write the Constitution with its eyes on the electorate. It is the slowest road — and the only one that gives legitimacy to what comes after.',
+        ],
+      },
+      partilhar: { label: 'Share power with the MFA and the PCP' },
+      frente_popular: { label: 'Popular-front Government with the PCP and the radical left' },
+    },
+  },
+  req_prec_retornados: {
+    title: 'Hundreds of thousands on their way home',
+    summary: 'Housing, work and documents for those arriving from the independent provinces.',
+    letter: [
+      'Mr President, planes and ships arrive every day from Luanda, Lourenço Marques and Bissau. People born in Africa who do not know Lisbon, who lost home, job and country in a week. Estimates speak of hundreds of thousands — and they will keep arriving until decolonisation ends.',
+      'A national reception plan gives them shelter and work, but costs millions and stirs the country. Screening camps save money and keep order, at the cost of yet another wound. Leaving everything to families and charitable societies is the cheapest — and the cruellest.',
+    ],
+    options: {
+      acolher: {
+        label: 'National reception and integration plan',
+        letterTitle: 'The retornados have shelter and work',
+        letterParagraphs: [
+          'Mr President, reception centres operate in Lisbon, Oporto and Setúbal; there are documents, temporary housing and work in public works. Many still wait, but they are no longer alone.',
+          'In schools there are children who arrived from Angola and speak of a land that no longer exists. Portugal is beginning to realise that they too are the country.',
+        ],
+      },
+      campos: { label: 'Screening centres and temporary camps' },
+      negar: { label: 'Leave families and charitable societies to deal with it' },
+    },
+  },
+  req_prec_verao: {
+    title: 'Violence in the North',
+    summary: 'Attacks on left-wing party and newspaper offices attributed to anti-communist groups; decide the Government’s response.',
+    letter: [
+      'Mr President, in the North and Centre left-wing party and newspaper offices are attacked and set on fire every day. In Aveiro, Guimarães, Famalicão and Fafe there were deaths. Responsibility is attributed to clandestine anti-communist groups — with no single command, but with local complicity and support from parts of the Church and from abroad.',
+      'The Government can defend democratic legality and protect all parties, impose a state of emergency and occupy the region militarily, or mobilise workers and the left against the “reaction”. Each path has a cost — and the Hot Summer will not wait.',
+    ],
+    options: {
+      legalidade: {
+        label: 'Defend democratic legality and protect all parties',
+        letterTitle: 'Legality held through the Summer',
+        letterParagraphs: [
+          'Mr President, the Guard and the Army escorted PCP and PS offices, and the attacks decreased without the country falling into a war of all against all. The foreign press speaks of restraint.',
+          'The clandestine groups have not disappeared; they have only returned to the shadows. On 25 November, legality will be tested again.',
+        ],
+      },
+      emergencia: { label: 'State of emergency and military occupation of the conflict zones' },
+      mobilizar: { label: 'Mobilise workers and the left against the reaction' },
+    },
+  },
+  req_prec_norte: {
+    title: 'The Church of the North and the revolution',
+    summary: 'The clergy and Catholic populations of the North ask for protection against the anti-clerical campaign.',
+    letter: [
+      'Mr President, in the North, parishes are accused of conspiring and priests are insulted in the streets; in return, groups of Catholic youths and retornados attack left-wing offices. My diocese asks the Government to protect the churches and put an end to the anti-clerical campaign — before violence takes over everything.',
+      'But be warned, Mr President: those who ask me to speak to you are not all men of peace. Some want to use the pulpit to bring down the revolution. Choose whether you protect the Church, negotiate with the bishops and local authorities, or send the police against the anti-communist organisations of the North.',
+    ],
+    options: {
+      proteger_igreja: { label: 'Guarantee protection for the parishes and condemn the anti-clerical campaign' },
+      pacto_norte: {
+        label: 'Receive bishops and local councillors from the North and negotiate social peace',
+        letterTitle: 'Social peace in the North',
+        letterParagraphs: [
+          'Mr President, the bishops and the mayors of the North signed a truce: the parishes condemn the attacks and the Government suspends collective accusations against Catholics.',
+          'It is neither friendship nor conversion: it is the peace that is possible. In the streets of Oporto and Braga there are fewer bombs again — and more words.',
+        ],
+      },
+      reprimir_norte: { label: 'Send the police against the anti-communist organisations of the North' },
+    },
+  },
+  req_prec_constituicao: {
+    title: 'The 1976 Constitution',
+    summary: 'Set the constitutional compromise: the conquests of April, property and elections.',
+    letter: [
+      'Mr President, the Constituent Assembly will vote on the text in April. There are three paths: a Constitution of compromise between pluralist democracy and the conquests of April; a Constitution of transition to socialism, which subordinates property to popular power; or a conservative revision, which halts the nationalisations and agrarian reform.',
+      'The text that emerges from here will govern Portugal for decades — or be merely a sheet of paper between two regimes.',
+    ],
+    options: {
+      compromisso: { label: 'Constitution of compromise: the conquests of April and pluralist democracy' },
+      revolucionaria: { label: 'Constitution of transition to socialism' },
+      revisao: { label: 'Conservative revision: halt nationalisations and agrarian reform' },
+    },
+  },
+  req_prec_presidencia: {
+    title: 'The elections of 25 April 1976',
+    summary: 'Consolidate the regime with free elections or keep military tutelage and a strong Presidency.',
+    letter: [
+      'Mr President, on 25 April 1976 we can close the cycle opened in 1961 with the first free legislative elections in fifty years. The country is tired of revolutions and bombs; it wants to vote and wants to see the Government respect the vote.',
+      'Some propose keeping the Council of the Revolution as military tutelage, and others want a strong President with exceptional powers. The choice decides whether Portuguese democracy is born whole or under tutelage.',
+    ],
+    options: {
+      eleicoes: { label: 'Free elections and a constitutional Government' },
+      tutela: { label: 'Keep the Council of the Revolution in tutelage' },
+      presidente: { label: 'Strengthen the Presidency and military power' },
     },
   },
 };

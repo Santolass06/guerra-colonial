@@ -792,6 +792,72 @@ export const CODEX: CodexEntry[] = [
     aliases: ['Frente Democrática'],
   },
   {
+    id: 'prec',
+    category: 'Cronologia e lugares',
+    name: 'PREC — Processo Revolucionário Em Curso',
+    kicker: '1974–1976 · entre a revolução e a Constituição',
+    paragraphs: [
+      'O PREC designa o período revolucionário aberto pelo 25 de Abril de 1974 e fechado politicamente com o 25 de Novembro de 1975 e a Constituição de 1976. Em sentido amplo vai de Abril de 1974 à entrada em vigor da Constituição, a 25 de Abril de 1976; em sentido restrito, é a fase radical que começa depois do 11 de Março de 1975, atinge o auge no Verão Quente e termina com o 25 de Novembro de 1975.',
+      'Marcam-no a queda de Spínola (28 de Setembro de 1974), a tentativa de golpe de 11 de Março de 1975, as nacionalizações da banca e da indústria, o Conselho da Revolução, a eleição da Assembleia Constituinte a 25 de Abril de 1975, a descolonização, a violência política do Verão Quente, o 25 de Novembro e a Constituição de 1976. O jogo trata este período como Livro VI, com as suas próprias correntes e acontecimentos alternativos.',
+    ],
+    aliases: ['Processo Revolucionário Em Curso'],
+  },
+  {
+    id: 'onze-marco',
+    category: 'Cronologia e lugares',
+    name: 'O 11 de Março de 1975',
+    kicker: 'O golpe falhado e a radicalização da revolução',
+    paragraphs: [
+      'Na madrugada de 11 de Março de 1975, militares ligados ao antigo Presidente Spínola tentaram um golpe de estado: pára-quedistas atacaram o Regimento de Artilharia Ligeira 1, em Lisboa. A tentativa falhou após horas de tensão e negociações; Spínola refugiou-se em Espanha e foi expulso das Forças Armadas a 25 de Março.',
+      'Nos dias seguintes, a mobilização popular e do MFA acelerou a radicalização: a 14 de Março foram nacionalizadas a banca (Decreto-Lei 132-A/75) e criados o Conselho da Revolução e a Assembleia do MFA (Lei 5/75). A esquerda ganhou força; o Governo de Vasco Gonçalves aproximou-se do PCP e das comissões de trabalhadores.',
+    ],
+    aliases: ['11 de Março'],
+  },
+  {
+    id: 'constituinte-1975',
+    category: 'Cronologia e lugares',
+    name: 'A Assembleia Constituinte de 1975',
+    kicker: '25 de Abril de 1975 · 91,7% de afluência',
+    paragraphs: [
+      'A 25 de Abril de 1975, um ano depois da revolução, os portugueses elegeram livremente a Assembleia Constituinte: 91,7% de afluência, a maior da história portuguesa. O PS obteve 37,9% dos votos, o PPD 26,4%, o PCP 12,5%, o CDS 7,6%, o MDP 4,1% e a UDP 0,7%.',
+      'O resultado desmentiu tanto quem dizia que o País era comunista como quem o dizia reaccionário: a maioria dos eleitores escolheu partidos da esquerda moderada e do centro-direita. A Assembleia Constituinte abriu em Junho de 1975 e aprovou a Constituição a 2 de Abril de 1976.',
+    ],
+    aliases: ['Assembleia Constituinte'],
+  },
+  {
+    id: 'verao-quente',
+    category: 'Cronologia e lugares',
+    name: 'O Verão Quente e a violência política',
+    kicker: '1975 · atentados, marchas e mortos',
+    paragraphs: [
+      'No Verão de 1975, sobretudo no Norte e no Centro, multiplicaram-se ataques e atentados contra sedes do PCP, de partidos de esquerda e de jornais, atribuídos a grupos anticomunistas clandestinos como o ELP, o MDLP e o Movimento Maria da Fonte — sem comando único comprovado, embora com complicitidades locais e apoio de sectores do clero e do estrangeiro. A violência foi assimétrica: um estudo ligado ao PCP contou 405 actos de terrorismo de extrema-direita entre Maio de 1975 e Março de 1976, mais de 70% no Norte; outras contagens falam de 453 actos registados pela polícia judiciária militar em 1976 e de 566 actos politicamente violentos entre Maio de 1975 e Abril de 1977, com mais de dez mortos.',
+      'Entre os casos mortais documentados contam-se Aveiro (18 de Julho de 1975), Guimarães (23 de Julho), Famalicão (3 de Agosto) e Fafe (7 de Agosto). Houve também violência de extrema-esquerda, ocupações e represálias, e violência das forças do Estado. Os números variam consoante as fontes e devem ser lidos como estimativas; a atribuição de cada atentado continua, em muitos casos, contestada.',
+    ],
+    aliases: ['Verão Quente'],
+  },
+  {
+    id: '25-novembro',
+    category: 'Cronologia e lugares',
+    name: 'O 25 de Novembro de 1975',
+    kicker: 'A tentativa de golpe da esquerda militar',
+    paragraphs: [
+      'A 25 de Novembro de 1975, cerca de mil pára-quedistas de Tancos ocuparam a Região Aérea de Monsanto e outras bases aéreas, numa tentativa de golpe da esquerda militar com apoio de unidades radicais e do COPCON. O Presidente Costa Gomes declarou o estado de sítio na região de Lisboa e autorizou a resposta; oficiais do Grupo dos Nove, com Ramalho Eanes entre eles, recuperaram o controlo.',
+      'A tentativa falhou. Otelo Saraiva de Carvalho e Fabião foram afastados, o COPCON dissolvido a 27 de Novembro e o VI Governo Provisório retomou funções. O 25 de Novembro fechou o PREC radical e abriu o caminho à Constituição de 1976 e às eleições livres de 25 de Abril de 1976.',
+    ],
+    aliases: ['25 de Novembro'],
+  },
+  {
+    id: 'constituicao-1976',
+    category: 'Cronologia e lugares',
+    name: 'A Constituição de 1976',
+    kicker: '2 e 25 de Abril de 1976',
+    paragraphs: [
+      'A Constituição da República Portuguesa foi aprovada pela Assembleia Constituinte a 2 de Abril de 1976 e entrou em vigor a 25 de Abril de 1976. Consagra a democracia pluralista, o sufrágio universal, os direitos fundamentais, a separação de poderes e um Presidente eleito por sufrágio directo — e inscreve também as conquistas de Abril: nacionalizações, reforma agrária e direitos dos trabalhadores.',
+      'A 25 de Abril de 1976 realizaram-se as primeiras eleições legislativas livres em cinquenta anos; o PS foi o partido mais votado e Mário Soares formou Governo. A 27 de Junho, Ramalho Eanes foi eleito Presidente da República. A descolonização completara-se: Moçambique independente a 25 de Junho de 1975, Cabo Verde a 5 de Julho, São Tomé e Príncipe a 12 de Julho, Angola a 11 de Novembro; Timor-Leste proclamou a independência a 28 de Novembro de 1975 e foi invadido pela Indonésia a 7 de Dezembro.',
+    ],
+    aliases: ['Constituição de 1976'],
+  },
+  {
     id: 'nota',
     category: 'Instituições e termos',
     name: 'Nota sobre fontes e ficção',

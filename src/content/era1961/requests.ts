@@ -1,4 +1,5 @@
 import type { Effect } from '../../sim/types';
+import { PREC_REQUESTS } from '../era1974/requests';
 
 export interface DelayedLetter {
   title: string;
@@ -52,7 +53,7 @@ const EDUARDO_MBALA_LETTER = (ok: boolean): DelayedLetter => ({
       ],
 });
 
-export const REQUESTS: RequestDef[] = [
+const ERA1961_REQUESTS: RequestDef[] = [
   // ---------------------------------------------------------------- TURN 0 (1961 I)
   {
     id: 'req_estrada',
@@ -2882,6 +2883,9 @@ export const REQUESTS: RequestDef[] = [
     ],
   },
 ];
+
+export const REQUESTS: RequestDef[] = [...ERA1961_REQUESTS, ...PREC_REQUESTS];
+
 
 export function requestsForTurn(turn: number): RequestDef[] {
   return REQUESTS.filter((r) => r.turn === turn);

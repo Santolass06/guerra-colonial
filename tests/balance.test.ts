@@ -63,6 +63,7 @@ function randomPlaythrough(seed: number): { state: GameState; pickLog: Record<st
   let s = startPrologue(createInitialState(seed));
   s = enterScenes(s, -1);
   for (let t = -1; t <= LAST_TURN; t++) {
+    if (s.phase === 'epilogue') break;
     if (t >= 0) s = enterScenes(s, t);
     let guard = 0;
     while (s.phase === 'scene') {
@@ -95,7 +96,7 @@ describe('balance and robustness across random playthroughs', () => {
       expect(state.phase).toBe('epilogue');
       expect(state.endingId).toBeTruthy();
       endings[state.endingId as string] = (endings[state.endingId as string] ?? 0) + 1;
-      expect(state.reports).toHaveLength(30);
+      expect([30, 35]).toContain(state.reports.length);
       for (const k of METER_KEYS) {
         expect(Number.isFinite(state.meters[k])).toBe(true);
         expect(state.meters[k]).toBeGreaterThanOrEqual(0);
@@ -137,6 +138,7 @@ describe('balance and robustness across random playthroughs', () => {
       s = enterScenes(s, -1);
       const rng = mulberry32(seed);
       for (let t = -1; t <= LAST_TURN; t++) {
+        if (s.phase === 'epilogue') break;
         if (t >= 0) s = enterScenes(s, t);
         while (s.phase === 'scene') {
           const scene = currentScene(s)!;

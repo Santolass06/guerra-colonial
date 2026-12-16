@@ -1,5 +1,6 @@
 import { METER_KEYS, type GameState, type MeterKey } from '../sim/types';
 import { TURN_INFO } from '../content/era1961/briefings';
+import { PREC_START_TURN } from '../sim/engine';
 import { useI18n, type I18nKey } from '../i18n';
 
 interface TopBarProps {
@@ -37,7 +38,7 @@ export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSav
         <div>
           <div className="topbar-kicker">{t('tb.kicker')}</div>
           <div className="topbar-chapter">{chapter}</div>
-          <div className="topbar-period">{period} · {t('tb.chief')}</div>
+          <div className="topbar-period">{period} · {state.turn >= PREC_START_TURN ? t('tb.prec') : t('tb.chief')}</div>
         </div>
       </div>
 

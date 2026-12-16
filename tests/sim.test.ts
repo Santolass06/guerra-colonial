@@ -20,6 +20,7 @@ import {
 import { requestsForTurn } from '../src/content/era1961/requests';
 import { METER_KEYS, type DoctrineAxis, type GameState, type Orders } from '../src/sim/types';
 import { computeEndingId, computeSuccessor, coupRisk, interimOutcome } from '../src/content/era1961/endings';
+import { PREC_ENDING_IDS } from '../src/content/era1974/endings';
 import { SCENES } from '../src/content/era1961/scenes';
 
 type LegacyOrderInput = Partial<Omit<Orders, 'doutrina' | 'operacoes'>> & {
@@ -81,6 +82,7 @@ function playFull(
   s = runScenes(s, picks);
   const scenesSeen: string[] = [];
   for (let t = 0; t <= lastTurn; t++) {
+    if (s.phase === 'epilogue') break;
     expect(s.phase).toBe('briefing');
     expect(s.turn).toBe(t);
     s = enterScenes(s, t);
@@ -122,14 +124,24 @@ describe('simulation core', () => {
     expect(s.theatres.mocambique).toBeDefined();
   });
 
-  it('runs a full historical-like playthrough with 30 turns and 70 scripted scenes after the prologue, plus any triggered alternative events', () => {
+  it('runs a full historical-like playthrough through 1961–74 and Livro VI (35 turns, 70 legacy + 10 PREC scripted scenes) plus alternative events', () => {
     const { state, scenesSeen } = playFull({}, historicalOrders);
     expect(state.phase).toBe('epilogue');
     expect(state.turn).toBe(LAST_TURN);
-    expect(state.reports).toHaveLength(30);
+    expect(state.reports).toHaveLength(35);
     expect(state.endingId).toBeTruthy();
-    expect(scenesSeen.filter((id) => !id.startsWith('alt_'))).toHaveLength(70);
-    expect(scenesSeen.length).toBeGreaterThanOrEqual(70);
+    expect(PREC_ENDING_IDS).toContain(state.endingId);
+    const legacySeen = scenesSeen.filter((id) => {
+      const sc = SCENES.find((x) => x.id === id);
+      return sc !== undefined && sc.turn <= 29;
+    });
+    const precSeen = scenesSeen.filter((id) => {
+      const sc = SCENES.find((x) => x.id === id);
+      return sc !== undefined && sc.turn >= 30;
+    });
+    expect(legacySeen).toHaveLength(70);
+    expect(precSeen).toHaveLength(10);
+    expect(scenesSeen.length).toBeGreaterThanOrEqual(80);
     expect(state.casualties.militares).toBeGreaterThan(200);
     expect(state.casualties.civis).toBeGreaterThan(2000);
     expect(state.history).toHaveLength(1 + scenesSeen.length);
@@ -199,7 +211,8 @@ describe('simulation core', () => {
     };
     const { state } = playFull(picks, historicalOrders);
     console.log('reform', state.meters, 'risk', coupRisk(state), 'ending', state.endingId, 'reservas', state.reservas);
-    expect(state.endingId).toBe('democracia');
+    expect(state.flags.precChegada).toBe('democracia');
+    expect(PREC_ENDING_IDS).toContain(state.endingId);
   });
 
   it('reaches the iron fist ending with a hardline record', () => {
@@ -259,7 +272,11 @@ describe('simulation core', () => {
     const risk = coupRisk(state);
     console.log('coup-risk play', risk, state.meters, state.endingId);
     expect(risk).toBeGreaterThan(35);
-    expect(computeEndingId(state)).toBe(state.endingId);
+    if (state.turn >= 30) {
+      expect(PREC_ENDING_IDS).toContain(state.endingId);
+    } else {
+      expect(computeEndingId(state)).toBe(state.endingId);
+    }
   });
 
   it('validates orders, request answers and accounts reserves', () => {
