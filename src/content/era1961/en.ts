@@ -1186,6 +1186,219 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
       },
     },
   },
+  req_deslandes_saude: {
+    title: 'Medical posts and schools in the North',
+    summary: '100 thousand contos for four medical posts and rural schools in the recaptured areas of the North.',
+    letter: [
+      'Mr President, we have recaptured villages, but the State has not yet entered them: there is no doctor, no school, nobody to register a birth. I ask for 100 thousand contos for four medical posts and rural schools in the North.',
+      'A village with a doctor and a school is a village that will not call the UPA again.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 100 thousand contos',
+        letterTitle: 'The Uíge medical post has opened',
+        letterParagraphs: [
+          'Mr President, the Uíge medical post has opened with a nurse, a midwife and two hundred consultations in its first month. Two rural schools began classes under new roofs.',
+          'The sobas of the neighbouring villages came to bring me chickens and maize. It is not votes: it is the first time they have seen the State do anything for them.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 50 thousand',
+        letterTitle: 'One medical post, no school',
+        letterParagraphs: [
+          'Mr President, with 50 thousand I opened a medical post in Uíge and left the schools for a better occasion. Consultations fill up; the children still have no classes.',
+          'It was half of what I asked for. It is also half of what the North needs.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — weapons first',
+        letterTitle: 'The North still has no doctor',
+        letterParagraphs: [
+          'Mr President, the medical post did not open. The sick of Uíge are still taken by cart to Malanje, when there is a cart and when there is a road.',
+          'The village headmen have stopped coming to ask me for things. I fear they have already worked out whom they should ask.',
+        ],
+      },
+    },
+  },
+  req_mbala_2: {
+    title: 'Books and lanterns for the schools',
+    summary: '35 thousand contos for books, lanterns and school supplies in Malanje.',
+    letter: [
+      'Mr President, I write again from Malanje. The existing schools need books, chalk and lanterns to study at night; and some want to open a second classroom.',
+      'I ask for 35 thousand contos. Not for me: for the children who still have to share one book between five.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 35 thousand contos',
+        letterTitle: 'Books and lanterns in Malanje',
+        letterParagraphs: [
+          'Mr President, the books and lanterns have arrived. At night, Malanje now has thirty lit lanterns over thirty exercise books — and a second classroom with twenty-five more pupils.',
+          'The parents pay me in maize and chickens what the State does not pay. If you ask whether it is worth it, look at the lights.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 20 thousand',
+        letterTitle: 'One book for every three pupils',
+        letterParagraphs: [
+          'Mr President, 20 thousand bought twelve books and six lanterns. One book for every three pupils; at night they study in turns.',
+          'It is little, and it is ours. Thank you for not forgetting Malanje.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — no funds',
+        letterTitle: 'The lanterns did not arrive',
+        letterParagraphs: [
+          'Mr President, the lanterns did not arrive. At night the school in Malanje closes at five and the children study from memory by the light of the kitchen lamp.',
+          'I keep teaching. I keep writing to you too.',
+        ],
+      },
+    },
+  },
+  req_colonos_estradas: {
+    title: 'Roads to carry the North’s produce',
+    summary: '90 thousand contos to repair bridges and roads in the settler areas of Uíge.',
+    letter: [
+      'Mr President, the farms still standing have coffee and cotton to carry out, but the bridges have been blown and lorries cannot pass. I ask for 90 thousand contos to repair bridges and roads in Uíge.',
+      'Whoever has land and a road has a reason to stay. Whoever does not, sells up and leaves.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 90 thousand contos',
+        letterTitle: 'Uíge’s bridges are repaired',
+        letterParagraphs: [
+          'Mr President, the bridges are repaired and the lorries pass again. Uíge coffee went down to the port and eleven families who were about to board for Brazil stayed on their land.',
+          'The settlers now say the Government, when it wants to, governs. May God give you health to keep wanting to.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 45 thousand',
+        letterTitle: 'One bridge, two weeks of waiting',
+        letterParagraphs: [
+          'Mr President, 45 thousand repaired one bridge and half a road. Coffee reaches the port two weeks late and half of it is left behind.',
+          'Better than nothing, say the settlers. But families are still packing their bags.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the settlers must wait',
+        letterTitle: 'The farms of Uíge are closing',
+        letterParagraphs: [
+          'Mr President, without roads the coffee rots in the warehouses and the settlers leave. Twenty-two families boarded for Luanda this month; as many more write to Brazil.',
+          'I no longer ask you for anything. I only tell you that the North you want to defend is being abandoned by those who defended it.',
+        ],
+      },
+    },
+  },
+  req_aida_2: {
+    title: 'A letter from my son',
+    summary: 'Speak publicly to the country about the mothers and soldiers of Angola.',
+    letter: [
+      'Mr President, my Manuel writes from Angola that the young men read the newspapers and find not a word about them. The mothers of Coimbra ask me whether you hear them.',
+      'I ask something that costs no money: that you speak to the country about the soldiers in Africa — and not only about those who return.',
+    ],
+    options: {
+      sim: {
+        label: 'Speak to the country about the families and the soldiers',
+        letterTitle: 'The mothers heard your speech',
+        letterParagraphs: [
+          'Mr President, I heard your speech on the radio, sitting with other mothers of Coimbra. When you said the soldiers in Africa were not numbers, one of them cried and another said: “at last”.',
+          'My Manuel read it aloud in the barracks, he says. The officers did not like it. The mothers did.',
+        ],
+      },
+      nao: {
+        label: 'Make no promises about the war',
+        letterTitle: 'The mothers of Coimbra read the newspapers',
+        letterParagraphs: [
+          'Mr President, your speech spoke of the Nation, the Overseas territories and history. It did not speak of our sons.',
+          'The mothers of Coimbra read the newspapers and kept them. My Manuel keeps writing to me; I keep reading his letters aloud to the others.',
+        ],
+      },
+    },
+  },
+  req_deslandes_2: {
+    title: 'Lorries and roads for the East',
+    summary: '110 thousand contos for roads and lorries linking the North to eastern Angola.',
+    letter: [
+      'Mr President, the guerrillas are moving East and we are still stuck with the roads of the North. I ask for 110 thousand contos to open tracks and buy lorries for the East.',
+      'Whoever arrives first keeps the ground. Whoever arrives second finds the enemy’s flag.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 110 thousand contos',
+        letterTitle: 'The lorries reached the East',
+        letterParagraphs: [
+          'Mr President, the lorries and new tracks brought the East within reach of the columns. Two guerrilla bases were found before they could be occupied.',
+          'The commander in the East asked me to tell you that, for the first time, the initiative is ours.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 55 thousand',
+        letterTitle: 'Halfway to the East',
+        letterParagraphs: [
+          'Mr President, 55 thousand bought four lorries and opened half the road to the East. The other half remains closed, and the guerrillas got there first.',
+          'We hold the initiative on half the ground.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — let the East wait',
+        letterTitle: 'The East was left waiting',
+        letterParagraphs: [
+          'Mr President, without lorries or roads the East was left to itself. The guerrillas settled in two villages before our men arrived.',
+          'I obeyed your order. I merely record that the order cost territory.',
+        ],
+      },
+    },
+  },
+  req_padre_2: {
+    title: 'An infirmary for the North',
+    summary: '60 thousand contos for an infirmary and a nursing school in Uíge.',
+    letter: [
+      'Mr President, the missions of the North fill with sick people who have nowhere to be treated. I ask for 60 thousand contos for an infirmary in Uíge and to teach local girls to care for their own.',
+      'I do not ask for doctors: I ask for people of the land who will stay when we leave.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 60 thousand contos',
+        letterTitle: 'The Uíge infirmary has opened',
+        letterParagraphs: [
+          'Mr President, the Uíge infirmary has opened with twelve beds and nine girls learning to care for the sick. Two already know how to stitch a wound and give injections.',
+          'In the first month they treated one hundred and sixty people. Of those, one hundred and fifty had never seen a nurse.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — no funds for infirmaries',
+        letterTitle: 'The infirmary did not open',
+        letterParagraphs: [
+          'Mr President, the infirmary did not open. We still treat the sick on the sacristy floor, with the few medicines sent by the ladies of Braga.',
+          'One of the girls I wanted to send to study went to the Congo. I will not tell you where she went; I only tell you she had a gift for healing.',
+        ],
+      },
+    },
+  },
+  req_final_deslandes: {
+    title: 'Supplies for winter in the East',
+    summary: '90 thousand contos for ammunition, food and evacuations before the rainy season.',
+    letter: [
+      'Mr President, before the rains I must supply the posts in the East and evacuate the wounded. I ask for 90 thousand contos for ammunition, food and transport.',
+      'If winter catches us without this, the posts will hold — the men, I am not so sure.',
+    ],
+    options: {
+      sim: { label: 'Grant the 90 thousand contos' },
+      parcial: { label: 'Grant in part — 45 thousand' },
+      nao: { label: 'Refuse — the Treasury is empty' },
+    },
+  },
+  req_cartas_natal: {
+    title: 'Soldiers’ letters at Christmas',
+    summary: 'Allow families to send parcels and letters to soldiers in Angola without prior censorship.',
+    letter: [
+      'Mr President, at Christmas the mothers of Coimbra want to send letters and parcels to their sons in Angola. They tell me censorship opens everything and many never arrive.',
+      'I ask you to let the mothers’ letters through. It is not politics: it is Christmas.',
+    ],
+    options: {
+      sim: { label: 'Allow parcels and letters without prior censorship' },
+      nao: { label: 'Keep censorship at Christmas too' },
+    },
+  },
 };
 
 export function requestInLang(req: RequestDef, lang: Lang): { request: RequestDef; translated: boolean } {
