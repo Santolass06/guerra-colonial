@@ -3,6 +3,8 @@ import type { EndingDef, EndingId, SuccessorDef, SuccessorId } from './endings';
 import type { OperationDef } from '../../sim/types';
 import type { SceneDef } from '../../sim/types';
 import type { Lang } from '../../i18n';
+import type { InboxItem } from '../../sim/types';
+import type { RequestDef } from './requests';
 
 /** English narrative layer (phase 2). Entries without a translation fall back to Portuguese. */
 
@@ -859,4 +861,300 @@ export function successorInLang(def: SuccessorDef, id: SuccessorId, lang: Lang):
     return { successor: { ...def, kicker: en.kicker, title: en.title, paragraphs: en.paragraphs, seeds: en.seeds }, translated: true };
   }
   return { successor: def, translated: lang === 'pt' };
+}
+
+
+export const EN_ROLES: Record<string, string> = {
+  'Governador-Geral de Angola': 'Governor-General of Angola',
+  'Comandante das forças em Angola': 'Commander of forces in Angola',
+  'Missionário no Norte de Angola': 'Missionary in northern Angola',
+  'Professor primário em Malanje': 'Primary-school teacher in Malanje',
+  'Agricultor português no Uíge': 'Portuguese farmer in Uíge',
+  'Inspector da PIDE': 'PIDE inspector',
+  'Mãe de um universitário convocado': 'Mother of a conscripted student',
+  'Oficial do Exército em Angola': 'Army officer in Angola',
+};
+
+export function roleInLang(role: string, lang: Lang): string {
+  return lang === 'en' ? EN_ROLES[role] ?? role : role;
+}
+
+export interface EnRequest {
+  title: string;
+  summary: string;
+  letter: string[];
+  options: Record<string, { label: string; letterTitle?: string; letterParagraphs?: string[] }>;
+}
+
+export const EN_REQUESTS: Record<string, EnRequest> = {
+  req_estrada: {
+    title: 'The track between Uíge and Sanza Pombo',
+    summary: '150 thousand contos to open the Uíge–Sanza Pombo track and garrison twelve villages.',
+    letter: [
+      'Mr President, the North is cut off for lack of roads. The UPA reaches Sanza Pombo in one night; my column takes two weeks. I ask for 150 thousand contos to open sixty kilometres of track between Uíge and Sanza Pombo, with bridges and twelve garrisoned villages.',
+      'I do not promise it will end the war. I promise that when the column arrives, it will find no ashes left.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 150 thousand contos',
+        letterTitle: 'The Sanza Pombo track is open',
+        letterParagraphs: [
+          'Mr President, the track is open. Captain Mendes’s column went from Uíge to Sanza Pombo in three days, with water, ammunition and a full company.',
+          'The villages along the way received protection. Captain Mendes asks me to tell you that, for the first time, his men arrived before the UPA.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 75 thousand',
+        letterTitle: 'The track goes halfway',
+        letterParagraphs: [
+          'Mr President, the first thirty kilometres are open. Beyond the river the track ends in the bush and the columns still lose a week going around.',
+          'We did what the escudos allowed. Half the road is done — and the other half still belongs to the enemy.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — no funds for roads',
+        letterTitle: 'The column reached Sanza Pombo too late',
+        letterParagraphs: [
+          'Mr President, without a road the column took ten days to reach Sanza Pombo. By the time it arrived, three villages had been burned and the village head was dead.',
+          'I will not ask you again for the same thing. But let it be recorded: it was not troops that were missing — it was the road.',
+        ],
+      },
+    },
+  },
+  req_helicopteros: {
+    title: 'Helicopters and transport aircraft',
+    summary: '120 thousand contos for helicopters and transport planes in the North.',
+    letter: [
+      'Mr President, my soldiers walk and the wounded come back on their comrades’ backs. I ask for 120 thousand contos for helicopters and transport aircraft: one hour of flight is worth a week of column.',
+      'With aircraft I reach attacked villages the same day. Without them, I arrive in time to bury the dead.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 120 thousand contos',
+        letterTitle: 'The first helicopters have arrived',
+        letterParagraphs: [
+          'Mr President, the first helicopters have begun flying in the North. The wounded reach Luanda in two hours, not four days; two attacked villages received help before nightfall.',
+          'The pilots ask for more airstrips. Army officers look at the sky with respect — and a touch of envy.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 60 thousand',
+        letterTitle: 'Two planes and no helicopter',
+        letterParagraphs: [
+          'Mr President, with 60 thousand I bought two transport aircraft and rented an airstrip. They carry supplies and orders; they cannot lift wounded out of the bush.',
+          'We kept half of what I asked for. We also kept half of the illusions.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — war is fought on foot',
+        letterTitle: 'The wounded still come on their backs',
+        letterParagraphs: [
+          'Mr President, I write from the North, where you do not know me. My platoon carried six wounded from an operation; two died on the way, on their comrades’ backs, because there was no aircraft.',
+          'Nobody here questions your reasons. I only ask that when you sign a dispatch about Angola, you remember that the numbers on your desk have names.',
+        ],
+      },
+    },
+  },
+  req_missoes: {
+    title: 'Roofs and medicines for three missions',
+    summary: '70 thousand contos for roofs, medicines and protection for the missions of the North.',
+    letter: [
+      'Mr President, I have three missions in the North, between Uíge and the Congo. Roof tiles, quinine and powdered milk are lacking; and men are lacking to ensure the neighbouring villages are not burned by anyone — by either side.',
+      'I ask for 70 thousand contos. It is not charity: it is the only presence of the State those people have seen in years.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 70 thousand contos',
+        letterTitle: 'The missions held out',
+        letterParagraphs: [
+          'Mr President, the roofs are new and the quinine arrived in time. When the UPA men passed the Quibaxe mission, they found the villages full and nobody fled.',
+          'I do not promise they will pray for you. I promise that this week nobody at those three missions went hungry or was afraid alone.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 35 thousand',
+        letterTitle: 'Enough for the roofs',
+        letterParagraphs: [
+          'Mr President, 35 thousand roofed two missions and bought half the quinine I asked for. The third mission still has a thatched roof and the children still have fever.',
+          'I am grateful for what came. God and you will know what to do with what was missing.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the missions must fend for themselves',
+        letterTitle: 'The Quibaxe mission was burned',
+        letterParagraphs: [
+          'Mr President, I write from the bush, with what is left of the Quibaxe mission. Last night armed men came in; they burned the roof, the beds and the school. Three catechists died.',
+          'I will not ask you for anything. I only ask that, if anyone ever asks you, you tell the families that you knew.',
+        ],
+      },
+    },
+  },
+  req_escola: {
+    title: 'A school in Malanje',
+    summary: '45 thousand contos to open a primary school in Malanje and pay four teachers.',
+    letter: [
+      'Mr President, I am a teacher in Malanje and I have forty-five children at the door of a classroom that does not exist. I ask for 45 thousand contos: a roof, benches, books and the salaries of four teachers.',
+      'Some tell you that teaching is dangerous. I say the opposite: it is the only thing that is not yet on the other side.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 45 thousand contos',
+        letterTitle: 'The school in Malanje has opened',
+        letterParagraphs: [
+          'Mr President, I write to you from the new classroom in Malanje, with forty-five pupils seated on new wooden benches. You do not know me and I am not a man to thank governments — but I promised to write if the school opened.',
+          'They learn to read their name, to count, and the map of Portugal. Next door, in the village, some say they no longer need the leaflets that come from the Congo. I hope they are right.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 25 thousand',
+        letterTitle: 'A classroom with twenty pupils',
+        letterParagraphs: [
+          'Mr President, with 25 thousand I opened one classroom with twenty pupils and one teacher. The other twenty-five stayed at the door.',
+          'Better than nothing. But do not ask me to tell you it is a school.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — it is not a priority',
+        letterTitle: 'The school that did not open',
+        letterParagraphs: [
+          'Mr President, the school is still closed. My pupils in Malanje spend their days at the door, and at night people read aloud the leaflets that come from the Congo.',
+          'I do not write to accuse you. I write to tell you what is lost when nothing is spent: forty-five children who did not learn to read this year.',
+        ],
+      },
+    },
+  },
+  req_milicias: {
+    title: 'Weapons for the militias of the North',
+    summary: '70 thousand contos for weapons and ammunition for the self-defence militias of Uíge.',
+    letter: [
+      'Mr President, I am a farmer in Uíge, a former Army sergeant. When the UPA fell on the farms, the men of the North defended themselves with shotguns and machetes. I ask for 70 thousand contos for weapons and ammunition for the self-defence militias.',
+      'I do not ask you to send soldiers — I have seen they do not arrive in time. I ask you to let us defend what is ours.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 70 thousand contos',
+        letterTitle: 'The Uíge militias fought well',
+        letterParagraphs: [
+          'Mr President, the weapons arrived and the men of Uíge no longer run. Last week we drove off a UPA group near our farm.',
+          'Some spoke of reprisals against neighbouring villages. I know nothing of that; I know the settlers sleep in their homes again — and that abroad, at the UN, they are calling us savages again.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 35 thousand',
+        letterTitle: 'Few weapons, many promises',
+        letterParagraphs: [
+          'Mr President, 35 thousand bought old weapons and half the ammunition I asked for. The settlers are grateful, but they do not forget they were the first to be attacked.',
+          'We keep what you sent. I hope I do not have to write to you again to say it was not enough.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — only the Army bears arms',
+        letterTitle: 'The settlers are boarding ships',
+        letterParagraphs: [
+          'Mr President, you did not answer me. Eleven families from Uíge have already boarded for Luanda; others are selling their land for whatever they can get.',
+          'You know better than I what that means. I only tell you what I see: those who should defend the North are leaving the North.',
+        ],
+      },
+    },
+  },
+  req_pide: {
+    title: 'Network of informers in Luanda and the North',
+    summary: '50 thousand contos for a network of informers and listening posts in Luanda and the North.',
+    letter: [
+      'Mr President, the political police knows less today than the enemy. I ask for 50 thousand contos to set up a network of informers in Luanda and the North, with listening posts at stations and docks.',
+      'Without information, we can only arrest after the damage is done. With it, we can arrest before.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 50 thousand contos',
+        letterTitle: 'The informer network is in place',
+        letterParagraphs: [
+          'Mr President, the network is in place. Last week we broke up a clandestine meeting in Luanda and detained forty-seven people; some had no case to answer, but all now know PIDE listens.',
+          'Catholic circles and students complain. That is not my concern: my concern is order.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 25 thousand',
+        letterTitle: 'Informers only in Luanda',
+        letterParagraphs: [
+          'Mr President, with 25 thousand I set up informers in Luanda; in the North we are still blind. Rumours reached us of a meeting in the Dembos, but nobody saw it.',
+          'Order grows slowly, like everything bought at half price.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — PIDE needs no more',
+        letterTitle: 'We learned too late',
+        letterParagraphs: [
+          'Mr President, without the network we learned late of a meeting in the Dembos. By the time our men arrived, nobody was there. Three days later a column was ambushed.',
+          'I record the fact for the archive. You will decide whether the archive interests you.',
+        ],
+      },
+    },
+  },
+  req_estudantes: {
+    title: 'My son and his exams',
+    summary: 'Postpone by one year the call-up of university students drafted in 1961.',
+    letter: [
+      'Mr President, my son Manuel is nineteen and in his second year of Law at Coimbra. His call-up notice has arrived for the contingent leaving for Angola. I ask you to let him finish the year; I promise he will report for the next contingent.',
+      'I am not politics. I am a mother. I know you have many young men to send. I ask only for one.',
+    ],
+    options: {
+      sim: {
+        label: 'Postpone the call-up of university students by one year',
+        letterTitle: 'My Manuel reported',
+        letterParagraphs: [
+          'Mr President, my Manuel sat his exams and passed. He reported at the barracks yesterday, as I promised, and will leave with the next contingent.',
+          'I know officers grumbled at your decision. I have not slept better since I heard — but I sleep with a gratitude I cannot put into writing.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — everyone leaves equally',
+        letterTitle: 'My son embarked yesterday',
+        letterParagraphs: [
+          'Mr President, my Manuel embarked for Angola yesterday. He left his books on the table and asked me to keep them.',
+          'I wish you no harm. I only wish that when the young men of Coimbra ask to speak, you remember they were somebody’s sons.',
+        ],
+      },
+    },
+  },
+};
+
+export function requestInLang(req: RequestDef, lang: Lang): { request: RequestDef; translated: boolean } {
+  const en = lang === 'en' ? EN_REQUESTS[req.id] : undefined;
+  if (!en) return { request: { ...req, role: roleInLang(req.role, lang) }, translated: lang === 'pt' };
+  const options = req.options.map((o) => {
+    const eo = en.options[o.id];
+    if (!eo) return o;
+    const consequence = o.consequence && eo.letterTitle
+      ? {
+          ...o.consequence,
+          letter: {
+            ...o.consequence.letter,
+            role: roleInLang(o.consequence.letter.role, lang),
+            title: eo.letterTitle,
+            paragraphs: eo.letterParagraphs ?? o.consequence.letter.paragraphs,
+          },
+        }
+      : o.consequence
+        ? { ...o.consequence, letter: { ...o.consequence.letter, role: roleInLang(o.consequence.letter.role, lang) } }
+        : undefined;
+    return { ...o, label: eo.label, consequence };
+  });
+  return {
+    request: { ...req, title: en.title, summary: en.summary, letter: en.letter, role: roleInLang(req.role, lang), options },
+    translated: true,
+  };
+}
+
+export function inboxInLang(item: InboxItem, chosenAnswer: string | undefined, lang: Lang): { item: InboxItem; translated: boolean } {
+  if (lang !== 'en') return { item, translated: true };
+  const en = EN_REQUESTS[item.requestId];
+  const eo = en && chosenAnswer ? en.options[chosenAnswer] : undefined;
+  if (eo?.letterTitle && eo.letterParagraphs) {
+    return {
+      item: { ...item, title: eo.letterTitle, role: roleInLang(item.role, lang), paragraphs: eo.letterParagraphs },
+      translated: true,
+    };
+  }
+  return { item: { ...item, role: roleInLang(item.role, lang) }, translated: false };
 }

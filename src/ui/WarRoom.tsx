@@ -31,7 +31,7 @@ import { sfx } from '../audio';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { useI18n } from '../i18n';
-import { opInLang, requirementTextInLang } from '../content/era1961/en';
+import { opInLang, requestInLang, requirementTextInLang } from '../content/era1961/en';
 
 interface WarRoomProps {
   state: GameState;
@@ -73,6 +73,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
   const turnRequests = useMemo(() => requestsForTurn(state.turn), [state.turn]);
+  const displayRequests = useMemo(() => turnRequests.map((raw) => ({ raw, ...requestInLang(raw, lang) })), [turnRequests, lang]);
   const answeredCount = turnRequests.filter((r) => Boolean(orders.answers[r.id])).length;
   const errors = validateOrders(state, orders);
   const reservesAfter = estimatedReservesAfter(state, orders);
@@ -143,29 +144,29 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
               — para bem ou para mal — nos próximos meses, nas cartas e nas cenas que chegarem ao gabinete.
             </p>
             <div className="requests-list">
-              {turnRequests.map((req) => {
+              {displayRequests.map(({ raw: req, request: rq, translated }) => {
                 const chosen = orders.answers[req.id];
                 return (
                   <article className={`request-card ${chosen ? 'is-answered' : ''}`} key={req.id} data-request-card={req.id}>
                     <div className="request-head">
                       <Portrait id={req.portrait} size="sm" />
                       <div className="request-who">
-                        <span className="request-from">{req.from}</span>
-                        <span className="request-role">{req.role}</span>
+                        <span className="request-from">{rq.from}</span>
+                        <span className="request-role">{rq.role}{lang === 'en' && !translated ? ' · PT' : ''}</span>
                       </div>
-                      <span className="request-ask-tag">{req.kind === 'verba' ? 'Pede verba' : 'Pede decisão'}</span>
+                      <span className="request-ask-tag">{lang === 'en' ? (req.kind === 'verba' ? 'Asks for funds' : 'Asks for a decision') : req.kind === 'verba' ? 'Pede verba' : 'Pede decisão'}</span>
                     </div>
-                    <h3 className="request-title">{req.title}</h3>
-                    <p className="request-summary">{req.summary}</p>
+                    <h3 className="request-title">{rq.title}</h3>
+                    <p className="request-summary">{rq.summary}</p>
                     <div className="request-letter">
-                      {req.letter.map((p, i) => (
+                      {rq.letter.map((p, i) => (
                         <p key={i}>
                           <RichText text={p} onTerm={onOpenTerm} />
                         </p>
                       ))}
                     </div>
-                    <div className="request-options" role="group" aria-label={`Resposta ao pedido: ${req.title}`}>
-                      {req.options.map((opt) => (
+                    <div className="request-options" role="group" aria-label={`${lang === 'en' ? 'Answer to request' : 'Resposta ao pedido'}: ${rq.title}`}>
+                      {rq.options.map((opt) => (
                         <button
                           key={opt.id}
                           type="button"
@@ -179,7 +180,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                           data-option={opt.id}
                         >
                           <strong>{opt.label}</strong>
-                          <span>{opt.cost > 0 ? `${fmt(opt.cost)} milhares de contos` : 'Sem custo directo'}</span>
+                          <span>{opt.cost > 0 ? `${fmt(opt.cost)} ${lang === 'en' ? 'thousand contos' : 'milhares de contos'}` : lang === 'en' ? 'No direct cost' : 'Sem custo directo'}</span>
                         </button>
                       ))}
                     </div>

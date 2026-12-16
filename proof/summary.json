@@ -1,5 +1,5 @@
 {
-  "shots": 196,
+  "shots": 197,
   "scenes": 71,
   "log": [
     "language switch ok: EN start/settings/prologue/scene, html lang=en -> back to PT",
@@ -12,6 +12,7 @@
     "scene: O Norte de Angola (1+ beats, Três dias depois) -> forca",
     "scene: A Abrilada (1+ beats, Na tarde seguinte) -> assume",
     "scene: A casa de São Bento (1+ beats, Na manhã seguinte) -> cozinha",
+    "EN requests ok: turn-0 request title/option translated -> back to PT",
     "turn 0 resolved (requests answered: 7)",
     "inbox letters at turn 1: 5",
     "private card at turn 1: saúde=Cansado, casa=Aquecida",

@@ -138,7 +138,7 @@ const STRINGS: Record<string, Entry> = {
   'wr.angola': { pt: 'Angola · dispositivo', en: 'Angola · deployment' },
   'wr.ops': { pt: 'Operações', en: 'Operations' },
   'wr.resolve': { pt: 'Fechar o Conselho e aguardar o relatório →', en: 'Close the Council and await the report →' },
-  'wr.enNote': { pt: 'As cartas e as descrições das operações mantêm-se em português nesta versão.', en: 'Letters and operation briefings remain in Portuguese in this build. Interface: English.' },
+  'wr.enNote': { pt: 'Os textos ainda não traduzidos aparecem em português nesta versão.', en: 'Any narrative text not yet translated appears in Portuguese in this build. Interface: English.' },
 
   'rp.title': { pt: 'Relatório de situação', en: 'Situation report' },
   'rp.what': { pt: 'O que se passou', en: 'What happened' },

@@ -413,7 +413,29 @@ async function main() {
   const ordersForTurn = async (turn) => {
     await page.waitForSelector('.warroom-screen');
     await page.waitForTimeout(350);
-    if (turn === 0) await shot('08-warroom-requests');
+    if (turn === 0) {
+      await shot('08-warroom-requests');
+      // Turn-0 requests and options are translated: switch to EN, check the first card, then back to PT.
+      await page.getByRole('button', { name: 'Definições' }).click();
+      await page.waitForSelector('[data-testid="settings-modal"]');
+      await page.locator('[data-testid="lang-en"]').click();
+      await page.waitForTimeout(150);
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
+      const reqTitleEn = await page.locator('[data-request-card="req_estrada"] .request-title').innerText();
+      if (reqTitleEn !== 'The track between Uíge and Sanza Pombo') throw new Error('turn-0 request not in English: ' + reqTitleEn);
+      const optEn = await page.locator('[data-request-card="req_estrada"] .request-option').first().innerText();
+      if (!optEn.includes('Grant the 150 thousand contos')) throw new Error('turn-0 request option not in English: ' + optEn.slice(0, 80));
+      await shot('08b-warroom-requests-en');
+      await page.getByRole('button', { name: 'Settings' }).click();
+      await page.waitForSelector('[data-testid="settings-modal"]');
+      await page.locator('[data-testid="lang-pt"]').click();
+      await page.waitForTimeout(150);
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
+      if (!(await page.locator('[data-request-card="req_estrada"] .request-title').innerText()).includes('picada')) throw new Error('request did not return to Portuguese');
+      log.push('EN requests ok: turn-0 request title/option translated -> back to PT');
+    }
     // Answer every request of the quarter.
     const cards = page.locator('[data-request-card]');
     const n = await cards.count();

@@ -3,7 +3,7 @@ import { getBriefing, TURN_INFO } from '../content/era1961/briefings';
 import { computeSuccessor, getEnding, coupRisk, SUCCESSORS, type EndingId, type SuccessorId } from '../content/era1961/endings';
 import { privateEpilogue, privateStats } from '../content/era1961/private';
 import { bondStats } from '../content/era1961/relations';
-import { briefingInLang, endingInLang, successorInLang } from '../content/era1961/en';
+import { briefingInLang, endingInLang, inboxInLang, successorInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { METER_KEYS, METER_LABELS } from '../sim/types';
@@ -118,7 +118,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const gu = state.theatres.guine;
   const mo = state.theatres.mocambique;
   const risk = coupRisk(state);
-  const letters = state.inbox.filter((i) => i.turn === state.turn);
+  const letters = state.inbox.filter((i) => i.turn === state.turn).map((raw) => ({ raw, ...inboxInLang(raw, state.requests[raw.requestId], lang) }));
   const priv = privateStats(state);
   const bonds = bondStats(state);
   const succFlag = state.flags.sucessor1968;
@@ -294,19 +294,24 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
         <section className="inbox-section" aria-label="Correspondência recebida">
           <p className="section-eyebrow">{t('br.inboxEyebrow')}</p>
           <h2 className="inbox-heading">{t('br.inbox')}</h2>
+          {lang === 'en' && letters.some((l) => !l.translated) && (
+            <p className="i18n-note" data-testid="inbox-fallback">
+              Some letters remain in Portuguese in this build. Translated letters appear in English.
+            </p>
+          )}
           <div className="inbox-grid">
             {letters.map((l) => (
-              <article className="inbox-letter" key={l.requestId + l.title}>
+              <article className="inbox-letter" key={l.raw.requestId + l.item.title}>
                 <div className="inbox-head">
-                  <Portrait id={l.portrait} size="sm" />
+                  <Portrait id={l.item.portrait} size="sm" />
                   <div>
-                    <span className="request-from">{l.from}</span>
-                    <span className="request-role">{l.role}</span>
+                    <span className="request-from">{l.item.from}</span>
+                    <span className="request-role">{l.item.role}</span>
                   </div>
                 </div>
-                <h3>{l.title}</h3>
+                <h3>{l.item.title}</h3>
                 <div className="request-letter">
-                  {l.paragraphs.map((p, i) => (
+                  {l.item.paragraphs.map((p, i) => (
                     <p key={i}>
                       <RichText text={p} onTerm={onOpenTerm} />
                     </p>

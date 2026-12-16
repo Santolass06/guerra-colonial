@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { dictionaryEntry, dictionaryKeys } from '../src/i18n';
-import { EN_BRIEFINGS, EN_ENDINGS, EN_SCENES, EN_SUCCESSORS, briefingInLang, endingInLang, opInLang, requirementTextInLang, sceneInLang, successorInLang } from '../src/content/era1961/en';
+import { EN_BRIEFINGS, EN_ENDINGS, EN_REQUESTS, EN_ROLES, EN_SCENES, EN_SUCCESSORS, briefingInLang, endingInLang, inboxInLang, opInLang, requestInLang, requirementTextInLang, sceneInLang, successorInLang } from '../src/content/era1961/en';
 import { SCENES } from '../src/content/era1961/scenes';
 import { OPERATIONS, requirementText } from '../src/content/era1961/operations';
 import { getEnding, SUCCESSORS } from '../src/content/era1961/endings';
 import { getBriefing } from '../src/content/era1961/briefings';
+import { REQUESTS, requestsForTurn } from '../src/content/era1961/requests';
+import type { InboxItem } from '../src/sim/types';
 import { createInitialState } from '../src/sim/engine';
 
 describe('i18n (PT/EN)', () => {
@@ -135,5 +137,68 @@ describe('English narrative layer (phase 2)', () => {
     const fallbackBrief = briefingInLang(outOfRange, 99, 'en');
     expect(fallbackBrief.translated).toBe(false);
     expect(fallbackBrief.briefing.lead).toBe(outOfRange.lead);
+  });
+});
+
+
+describe('English narrative layer — requests and delayed letters (turn 0)', () => {
+  it('translates all seven turn-0 requests, options and delayed letters with key parity', () => {
+    const turn0 = requestsForTurn(0);
+    expect(turn0).toHaveLength(7);
+    for (const req of turn0) {
+      const en = EN_REQUESTS[req.id];
+      expect(en, `missing EN request ${req.id}`).toBeDefined();
+      expect(en.title).not.toBe(req.title);
+      expect(en.summary.length).toBeGreaterThan(20);
+      expect(en.letter).toHaveLength(req.letter.length);
+      const loc = requestInLang(req, 'en');
+      expect(loc.translated).toBe(true);
+      expect(loc.request.title).toBe(en.title);
+      expect(loc.request.letter).toHaveLength(req.letter.length);
+      expect(Object.keys(en.options).sort()).toEqual(req.options.map((o) => o.id).sort());
+      for (const opt of req.options) {
+        const eo = en.options[opt.id];
+        expect(eo.label.length).toBeGreaterThan(5);
+        if (opt.consequence) {
+          expect(eo.letterTitle?.length).toBeGreaterThan(5);
+          expect(eo.letterParagraphs, `missing consequence paragraphs ${req.id}:${opt.id}`).toHaveLength(opt.consequence.letter.paragraphs.length);
+        }
+      }
+    }
+    expect(Object.keys(EN_ROLES).length).toBeGreaterThanOrEqual(8);
+    // Request roles are translated; untranslated requests fall back to Portuguese with the flag.
+    const estrada = turn0.find((r) => r.id === 'req_estrada')!;
+    const loc = requestInLang(estrada, 'en');
+    expect(loc.request.role).toBe('Governor-General of Angola');
+    expect(loc.request.options.find((o) => o.id === 'sim')?.consequence?.letter.role).toBe('Governor-General of Angola');
+    const later = requestsForTurn(1)[0];
+    const fallback = requestInLang(later, 'en');
+    expect(fallback.translated).toBe(false);
+    expect(fallback.request.title).toBe(later.title);
+    expect(requestInLang(estrada, 'pt').request.title).toBe(estrada.title);
+  });
+
+  it('translates delayed inbox letters when the request has an English consequence', () => {
+    const item: InboxItem = {
+      turn: 1,
+      requestId: 'req_estrada',
+      title: 'A picada de Sanza Pombo está aberta',
+      from: 'Álvaro da Silva Tavares',
+      role: 'Governador-Geral de Angola',
+      portrait: 'tavares',
+      paragraphs: ['PT 1', 'PT 2'],
+    };
+    const loc = inboxInLang(item, 'sim', 'en');
+    expect(loc.translated).toBe(true);
+    expect(loc.item.title).toBe('The Sanza Pombo track is open');
+    expect(loc.item.role).toBe('Governor-General of Angola');
+    expect(loc.item.paragraphs).toHaveLength(2);
+    expect(loc.item.paragraphs[0]).toContain('Captain Mendes');
+    const partial = inboxInLang(item, 'parcial', 'en');
+    expect(partial.translated).toBe(true);
+    expect(partial.item.title).toBe('The track goes halfway');
+    const fallbackItem: InboxItem = { ...item, requestId: REQUESTS.find((r) => r.turn === 1)!.id };
+    expect(inboxInLang(fallbackItem, 'sim', 'en').translated).toBe(false);
+    expect(inboxInLang(item, 'sim', 'pt').item.title).toBe(item.title);
   });
 });
