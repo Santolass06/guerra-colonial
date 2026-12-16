@@ -45,6 +45,24 @@ describe('content integrity', () => {
     }
   });
 
+  it('credits every RTP outbound reference with a link and a reuse note', () => {
+    const withMedia = CODEX.filter((c) => c.media && c.media.length > 0);
+    expect(withMedia.length).toBeGreaterThanOrEqual(3);
+    expect(CODEX.some((c) => c.id === 'rtp-arquivos')).toBe(true);
+    expect(CODEX.some((c) => c.id === 'declaracao-1963')).toBe(true);
+    for (const entry of withMedia) {
+      for (const m of entry.media!) {
+        expect(m.url.startsWith('https://')).toBe(true);
+        expect(m.url).toMatch(/rtp\.pt/);
+        expect(m.credit).toContain('RTP');
+        expect(m.label.length).toBeGreaterThan(5);
+      }
+    }
+    const rtp = CODEX.find((c) => c.id === 'rtp-arquivos')!;
+    expect(rtp.paragraphs.join(' ')).toContain('licenciamento');
+    expect(rtp.paragraphs.join(' ')).toContain('direito de citação');
+  });
+
   it('has an interlude for every authored scene, and operations only where authored', () => {
     for (const scene of SCENES) {
       expect(INTERLUDES[scene.id], `missing interlude for ${scene.id}`).toBeDefined();

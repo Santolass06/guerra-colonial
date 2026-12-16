@@ -116,6 +116,19 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
                 <RichText text={p} onTerm={goToEntry} allowWikiLinks />
               </p>
             ))}
+            {selected.media && selected.media.length > 0 && (
+              <div className="media-credit" data-testid="media-credit">
+                <p className="media-credit-title">Fontes externas creditadas</p>
+                {selected.media.map((m) => (
+                  <p key={m.url} className="media-credit-item">
+                    <a href={m.url} target="_blank" rel="noopener noreferrer">
+                      {m.label} ↗
+                    </a>
+                    <span>{m.credit}</span>
+                  </p>
+                ))}
+              </div>
+            )}
             {place && (
               <figure className="place-photo">
                 <img src={place.src} alt={place.name} loading="lazy" />

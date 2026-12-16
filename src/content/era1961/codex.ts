@@ -7,6 +7,8 @@ export interface CodexEntry {
   fiction?: string;
   /** Terms auto-linked in scene/briefing text to this entry. Keep the list curated to avoid noise. */
   aliases?: string[];
+  /** Credited outbound references (e.g. RTP archive pages); the game links out, never embeds media without a licence. */
+  media?: { label: string; url: string; credit: string }[];
 }
 
 export const CODEX: CodexEntry[] = [
@@ -698,6 +700,40 @@ export const CODEX: CodexEntry[] = [
     kicker: 'Lisboa · 25 de Abril de 1974',
     paragraphs: [
       'Golpe militar do Movimento das Forças Armadas que derrubou o Estado Novo e entregou o poder à Junta de Salvação Nacional. A Lei 7/74 (27 de Julho) abriu caminho à independência das províncias; Argel (26 de Agosto, com o PAIGC) e Lusaka (7 de Setembro, com a FRELIMO) negociaram a descolonização.',
+    ],
+    media: [
+      { label: 'RTP Ensina — recursos educativos sobre o 25 de Abril', url: 'https://ensina.rtp.pt/', credit: 'RTP · ligação externa, com crédito' },
+    ],
+  },
+  {
+    id: 'declaracao-1963',
+    category: 'Cronologia e lugares',
+    name: 'A declaração de 12 de Agosto de 1963',
+    kicker: 'Rádio e imprensa · «Portugal não está para venda»',
+    paragraphs: [
+      'Na declaração ao País de 12 de Agosto de 1963, Salazar afirmou que «Portugal não está para venda» e que Angola era «uma criação portuguesa». Do mesmo passo, admitiu que o povo português se poderia pronunciar «em acto solene e público» sobre a política ultramarina — a semente de uma consulta nacional.',
+    ],
+    media: [
+      {
+        label: 'RTP — Descolonização Portuguesa: «As razões de uma política ultramarina: dois discursos» (Salazar, 12 de Agosto de 1963)',
+        url: 'https://media.rtp.pt/descolonizacaoportuguesa/pecas/as-razoes-de-uma-politica-ultramarina-dois-discursos/',
+        credit: 'RTP · citação e ligação externa, com crédito · sem reprodução de vídeo ou áudio sem licença',
+      },
+    ],
+  },
+  {
+    id: 'rtp-arquivos',
+    category: 'Instituições e termos',
+    name: 'RTP Arquivos e o uso de imagens com crédito',
+    kicker: 'Arquivo audiovisual público · termos de utilização',
+    paragraphs: [
+      'A RTP Arquivos disponibiliza o arquivo histórico da rádio e da televisão pública, incluindo discursos, noticiários e imagens da Guerra Colonial. A consulta é pública, mas a reprodução de imagens e sons em novos conteúdos — vídeos, séries, jogos — exige autorização prévia e licenciamento junto da RTP (arquivo@rtp.pt).',
+      'A tabela de preços prevê licenças comerciais de Internet/Webcasting (3 anos, vários países, a partir de 400 €/minuto de televisão, mais custos de arquivo) e licenças não comerciais limitadas a visionamento privado e em circuito fechado. Os termos da RTP admitem ainda o direito de citação — excertos curtos, com origem, autor e data claramente identificados — e proíbem a reprodução sem consentimento. Neste jogo usam-se apenas referências e ligações externas creditadas, sem incorporar ficheiros de vídeo ou áudio da RTP.',
+    ],
+    media: [
+      { label: 'RTP Arquivos — portal do arquivo audiovisual', url: 'https://arquivos.rtp.pt/', credit: 'RTP · ligação externa, com crédito' },
+      { label: 'RTP Arquivos — tabela de preços de licenciamento', url: 'https://arquivos.rtp.pt/tabela-de-precos/', credit: 'RTP · ligação externa' },
+      { label: 'RTP Arquivos — termos e condições gerais', url: 'https://arquivos.rtp.pt/termos-condicoes-gerais/', credit: 'RTP · ligação externa' },
     ],
   },
   {

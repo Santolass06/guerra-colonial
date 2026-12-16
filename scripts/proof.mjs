@@ -600,6 +600,16 @@ async function main() {
   const maputoCaption = await page.locator('.place-photo figcaption').innerText();
   if (!maputoCaption.includes('Fotografia:')) throw new Error('Maputo photo missing credit: ' + maputoCaption);
   log.push('place photo ok: ' + maputoCaption.replace(/\s+/g, ' ').trim());
+  // RTP credited outbound reference (no media copied): Instituições e termos -> RTP Arquivos.
+  await page.locator('.archive-tab').nth(1).click();
+  await page.waitForTimeout(200);
+  await page.locator('.archive-item').filter({ has: page.locator('strong', { hasText: 'RTP Arquivos' }) }).first().click();
+  await page.waitForSelector('[data-testid="media-credit"] a');
+  const rtpLink = await page.locator('[data-testid="media-credit"] a').first().getAttribute('href');
+  if (!rtpLink || !rtpLink.startsWith('https://arquivos.rtp.pt/')) throw new Error('RTP outbound link missing: ' + rtpLink);
+  const rtpCredit = await page.locator('[data-testid="media-credit"]').innerText();
+  if (!rtpCredit.includes('RTP')) throw new Error('RTP credit missing');
+  log.push('RTP credited outbound link ok: ' + rtpLink);
   await page.getByRole('button', { name: 'Fechar arquivo' }).click();
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene('13-scene-goa');
