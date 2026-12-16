@@ -1,10 +1,11 @@
 {
-  "shots": 195,
+  "shots": 196,
   "scenes": 71,
   "log": [
-    "language switch ok: EN start/settings/prologue, html lang=en -> back to PT",
+    "language switch ok: EN start/settings/prologue/scene, html lang=en -> back to PT",
     "prologue intro ok",
     "scene: O paquete desaparecido (1+ beats, Duas semanas depois) -> silencio",
+    "EN narrative ok: turn-0 briefing lead/memo translated -> back to PT",
     "briefing 1961-I ok",
     "term link ok: \"Cotonang\" -> archive entry \"Cotonang\"",
     "scene: A revolta da Baixa do Cassange (1+ beats, Alguns dias depois) -> inspeccao",

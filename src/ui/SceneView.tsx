@@ -4,6 +4,7 @@ import { currentChoice, currentScene } from '../sim/engine';
 import { SPEAKER_PORTRAITS } from '../content/era1961/portraits';
 import { AIDES, DEFAULT_INTERLUDE, INTERLUDES } from '../content/era1961/interludes';
 import { useI18n } from '../i18n';
+import { sceneInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 
@@ -52,14 +53,14 @@ function Block({ block, onOpenTerm }: { block: SceneBlock; onOpenTerm: (id: stri
 
 export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneViewProps) {
   const { lang, t } = useI18n();
-  const scene = currentScene(state);
+  const rawScene = currentScene(state);
   const choice = currentChoice(state);
   const [revealed, setRevealed] = useState(1);
   const [outcomeStep, setOutcomeStep] = useState(0);
   const topRef = useRef<HTMLDivElement>(null);
   const lastBlockRef = useRef<HTMLDivElement>(null);
 
-  const sceneId = scene?.id ?? '';
+  const sceneId = rawScene?.id ?? '';
   useEffect(() => {
     setRevealed(1);
     setOutcomeStep(0);
@@ -74,17 +75,21 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
     if (revealed > 1) lastBlockRef.current?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
   }, [revealed]);
 
-  if (!scene) return null;
+  if (!rawScene) return null;
+  const loc = sceneInLang(rawScene, lang);
+  const scene = loc.scene;
+  const interludeEn = loc.interlude;
 
   // ----- Interlude "some days later" + consequence (not an automatic report) -----
   if (choice) {
     const inter = INTERLUDES[scene.id] ?? DEFAULT_INTERLUDE;
     const who = inter.who;
     const person = AIDES[who];
-    const days = scene.daysLater ?? inter.days;
+    const days = scene.daysLater ?? interludeEn?.days ?? inter.days;
+    const interLine = interludeEn?.line ?? inter.line;
     return (
       <main id="main-content" tabIndex={-1} className="scene-screen" ref={topRef}>
-        {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('sc.enNote')}</p>}
+        {lang === 'en' && !loc.translated && <p className="i18n-note" data-testid="en-note">{t('sc.enNote')}</p>}
         {outcomeStep === 0 ? (
           <article className="interlude-card" key="interlude">
             <p className="interlude-days">{days}</p>
@@ -98,7 +103,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
               <div className="interlude-text">
                 <p className="speech-speaker">{person.name}</p>
                 <p className="speech-role">{person.role}</p>
-                <p className="interlude-line">«{choice.aideLine ?? inter.line}»</p>
+                <p className="interlude-line">«{choice.aideLine ?? interLine}»</p>
                 <div className="interlude-actions">
                   <button
                     type="button"
@@ -137,7 +142,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
 
   return (
     <main id="main-content" tabIndex={-1} className="scene-screen" ref={topRef}>
-        {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('sc.enNote')}</p>}
+        {lang === 'en' && !loc.translated && <p className="i18n-note" data-testid="en-note">{t('sc.enNote')}</p>}
       <article className="scene-card" key={scene.id}>
         <header className="scene-head">
           <p className="scene-eyebrow">{scene.eyebrow ?? t('sc.defaultEyebrow')}</p>

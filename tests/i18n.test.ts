@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { dictionaryEntry, dictionaryKeys } from '../src/i18n';
+import { EN_BRIEFINGS, EN_ENDINGS, EN_SCENES, EN_SUCCESSORS, briefingInLang, endingInLang, opInLang, requirementTextInLang, sceneInLang, successorInLang } from '../src/content/era1961/en';
+import { SCENES } from '../src/content/era1961/scenes';
+import { OPERATIONS, requirementText } from '../src/content/era1961/operations';
+import { getEnding, SUCCESSORS } from '../src/content/era1961/endings';
+import { getBriefing } from '../src/content/era1961/briefings';
+import { createInitialState } from '../src/sim/engine';
 
 describe('i18n (PT/EN)', () => {
   it('has a non-empty Portuguese and English string for every key', () => {
@@ -34,5 +40,84 @@ describe('i18n (PT/EN)', () => {
     const app = readFileSync('src/App.tsx', 'utf8');
     expect(app).toContain('I18nProvider');
     expect(app).toContain("lang === 'en' ? 'en' : 'pt-PT'");
+  });
+});
+
+
+describe('English narrative layer (phase 2)', () => {
+  it('translates every ending and successor completely', () => {
+    const state = createInitialState();
+    const endingIds = ['abril', 'acordo', 'democracia', 'punho', 'junta'] as const;
+    for (const id of endingIds) {
+      expect(EN_ENDINGS[id]).toBeDefined();
+      const loc = endingInLang(getEnding(id, state), id, 'en');
+      expect(loc.translated).toBe(true);
+      expect(loc.ending.title).toBe(EN_ENDINGS[id].title);
+      expect(loc.ending.paragraphs.length).toBeGreaterThanOrEqual(2);
+      expect(loc.ending.seeds.length).toBeGreaterThanOrEqual(3);
+      for (const p of [...loc.ending.paragraphs, ...loc.ending.seeds]) expect(p.trim().length).toBeGreaterThan(10);
+    }
+    const succIds = ['caetano', 'moreira', 'nogueira', 'deslandes'] as const;
+    for (const id of succIds) {
+      expect(EN_SUCCESSORS[id]).toBeDefined();
+      const loc = successorInLang(SUCCESSORS[id], id, 'en');
+      expect(loc.translated).toBe(true);
+      expect(loc.successor.paragraphs.length).toBeGreaterThanOrEqual(2);
+      expect(loc.successor.seeds.length).toBeGreaterThanOrEqual(3);
+      expect(successorInLang(SUCCESSORS[id], id, 'pt').translated).toBe(true);
+      expect(successorInLang(SUCCESSORS[id], id, 'pt').successor.paragraphs[0]).toBe(SUCCESSORS[id].paragraphs[0]);
+    }
+  });
+
+  it('translates every operation card and its requirements', () => {
+    for (const op of OPERATIONS) {
+      const loc = opInLang(op, 'en');
+      expect(loc.translated, `missing EN operation ${op.id}`).toBe(true);
+      expect(loc.name).not.toBe(op.name);
+      expect(loc.blurb.length).toBeGreaterThan(20);
+      expect(loc.note.length).toBeGreaterThan(20);
+      const req = requirementTextInLang(op, 'en', requirementText);
+      expect(req.length).toBeGreaterThan(3);
+      expect(req).not.toMatch(/mil homens|Requer|Mobilidade|Ocupação|Acção/);
+      if (op.requires?.axis) {
+        expect(req).toMatch(/Mobility|Occupation|Psychological action/);
+      }
+      expect(loc.op.id).toBe(op.id);
+    }
+  });
+
+  it('translates the prologue scene block-by-block and the opening briefing', () => {
+    const scene = SCENES.find((s) => s.id === 'p_santa_maria')!;
+    const en = EN_SCENES.p_santa_maria;
+    expect(en.blocks).toHaveLength(scene.blocks.length);
+    expect(Object.keys(en.choices).sort()).toEqual(scene.choices.map((c) => c.id).sort());
+    for (const c of scene.choices) {
+      expect(en.choices[c.id].label.length).toBeGreaterThan(10);
+      expect(en.choices[c.id].outcome.length).toBeGreaterThan(40);
+    }
+    const loc = sceneInLang(scene, 'en');
+    expect(loc.translated).toBe(true);
+    expect(loc.scene.title).toBe('The missing liner');
+    expect(loc.scene.blocks[0].text).toContain('telephone rings');
+    expect(loc.interlude?.line).toContain('Recife');
+    // Untranslated scenes fall back to Portuguese with a flag for the UI notice.
+    const other = SCENES.find((s) => s.id === 't0_cassanje')!;
+    const fallback = sceneInLang(other, 'en');
+    expect(fallback.translated).toBe(false);
+    expect(fallback.scene.title).toBe(other.title);
+    expect(sceneInLang(scene, 'pt').translated).toBe(true);
+
+    const b0 = EN_BRIEFINGS[0]!;
+    expect(b0.lead).toBe('THE SANTA MARIA IS STILL MISSING');
+    expect(b0.items).toHaveLength(3);
+    expect(b0.memoParagraphs).toHaveLength(2);
+    expect(b0.agenda).toHaveLength(3);
+    const state = createInitialState();
+    const brief = briefingInLang(getBriefing(state, 0), 0, 'en');
+    expect(brief.translated).toBe(true);
+    expect(brief.briefing.lead).toBe(b0.lead);
+    const fallbackBrief = briefingInLang(getBriefing(state, 1), 1, 'en');
+    expect(fallbackBrief.translated).toBe(false);
+    expect(fallbackBrief.briefing.lead).toBe(getBriefing(state, 1).lead);
   });
 });

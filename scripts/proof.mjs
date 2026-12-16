@@ -173,6 +173,15 @@ async function main() {
   await page.waitForSelector('.letter-sheet');
   const prologueEn = await page.locator('.letter-title').innerText();
   if (!prologueEn.includes('President of the Council')) throw new Error('prologue did not switch to English: ' + prologueEn);
+  await page.getByRole('button', { name: 'Open the office' }).click();
+  await page.waitForSelector('.scene-card');
+  await page.waitForTimeout(300);
+  const sceneEnTitle = await page.locator('.scene-title').innerText();
+  if (sceneEnTitle !== 'The missing liner') throw new Error('prologue scene did not switch to English: ' + sceneEnTitle);
+  const sceneEnBeat = await page.locator('.beat').first().innerText();
+  if (!sceneEnBeat.includes('telephone rings')) throw new Error('scene beat not in English: ' + sceneEnBeat.slice(0, 80));
+  if ((await page.locator('[data-testid="en-note"]').count()) !== 0) throw new Error('translated scene should not show fallback notice');
+  await shot('02b-scene-santa-maria-en');
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.waitForSelector('[data-testid="settings-modal"]');
   await page.locator('[data-testid="lang-pt"]').click();
@@ -180,15 +189,11 @@ async function main() {
   if ((await page.locator('#settings-title').innerText()) !== 'Definições') throw new Error('settings did not switch back to Portuguese');
   await page.keyboard.press('Escape');
   await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
-  if ((await page.locator('.letter-title').innerText()) !== 'Ao Senhor Presidente do Conselho') throw new Error('prologue did not return to Portuguese');
-  log.push('language switch ok: EN start/settings/prologue, html lang=en -> back to PT');
+  const scenePtTitle = await page.locator('.scene-title').innerText();
+  if (scenePtTitle !== 'O paquete desaparecido') throw new Error('scene did not return to Portuguese: ' + scenePtTitle);
+  log.push('language switch ok: EN start/settings/prologue/scene, html lang=en -> back to PT');
   await page.waitForTimeout(450);
-  await shot('02-prologue');
   log.push('prologue intro ok');
-
-  await page.getByRole('button', { name: 'Abrir o gabinete' }).click();
-  await page.waitForSelector('.scene-card');
-  await page.waitForTimeout(450);
   await shot('03-scene-santa-maria');
 
   // Generic helper to resolve current scene: advance beats, optional term-link check, choose, interlude, outcome.
@@ -325,6 +330,27 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(500);
   await shot('05-briefing-1961-I');
+  // Turn-0 briefing is fully translated: switch to EN, check newspaper lead/memo, then back to PT.
+  const leadPt = await page.locator('.newspaper-lead').innerText();
+  await page.getByRole('button', { name: 'Definições' }).click();
+  await page.waitForSelector('[data-testid="settings-modal"]');
+  await page.locator('[data-testid="lang-en"]').click();
+  await page.waitForTimeout(150);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
+  if ((await page.locator('.newspaper-lead').innerText()) !== 'THE SANTA MARIA IS STILL MISSING') throw new Error('turn-0 briefing lead not in English');
+  if ((await page.locator('[data-testid="en-note"]').count()) !== 0) throw new Error('translated turn-0 briefing should not show fallback notice');
+  const memoEn = await page.locator('.memo-subject').innerText();
+  if (!memoEn.includes('Province of Angola')) throw new Error('turn-0 memo not in English: ' + memoEn);
+  await shot('05b-briefing-1961-I-en');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.waitForSelector('[data-testid="settings-modal"]');
+  await page.locator('[data-testid="lang-pt"]').click();
+  await page.waitForTimeout(150);
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
+  if ((await page.locator('.newspaper-lead').innerText()) !== leadPt) throw new Error('briefing did not return to Portuguese');
+  log.push('EN narrative ok: turn-0 briefing lead/memo translated -> back to PT');
   log.push('briefing 1961-I ok');
 
   const requestPicks = {

@@ -3,6 +3,7 @@ import { getBriefing, TURN_INFO } from '../content/era1961/briefings';
 import { computeSuccessor, getEnding, coupRisk, SUCCESSORS, type EndingId, type SuccessorId } from '../content/era1961/endings';
 import { privateEpilogue, privateStats } from '../content/era1961/private';
 import { bondStats } from '../content/era1961/relations';
+import { briefingInLang, endingInLang, successorInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { METER_KEYS, METER_LABELS } from '../sim/types';
@@ -111,7 +112,7 @@ interface BriefingProps {
 
 export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingProps) {
   const { lang, t } = useI18n();
-  const b = getBriefing(state, state.turn);
+  const { briefing: b, translated: briefTranslated } = briefingInLang(getBriefing(state, state.turn), state.turn, lang);
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
   const gu = state.theatres.guine;
@@ -136,7 +137,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
         <p className="section-eyebrow">{t('br.eyebrow')} · {info.chapter}</p>
         <h1 className="section-title">{info.period}</h1>
         <p className="section-sub">{t('br.sub')}</p>
-        {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('br.enNote')}</p>}
+        {lang === 'en' && !briefTranslated && <p className="i18n-note" data-testid="en-note">{t('br.enNote')}</p>}
         {headName && (
           <p className="briefing-head-of-gov" data-testid="head-of-government">
             {t('br.head')}: <strong>{headName}</strong> · {t('br.succ')}
@@ -183,7 +184,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               {t('br.reserved')}
             </span>
             <p className="memo-role">{b.memoFrom} · {b.memoRole}</p>
-            <h3 className="memo-subject">Assunto: {b.memoSubject}</h3>
+            <h3 className="memo-subject">{lang === 'en' ? 'Subject' : 'Assunto'}: {b.memoSubject}</h3>
             <div className="memo-body">
               {b.memoParagraphs.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -198,7 +199,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               <div><span>{t('br.controlo')}</span><strong>{Math.round(ang.controlo)}%</strong></div>
               <div><span>{t('br.guerrilha')}</span><strong>{Math.round(ang.guerrilha)}</strong></div>
               <div><span>{t('br.apoio')}</span><strong>{Math.round(ang.apoio)}</strong></div>
-              <div><span>{t('br.tropas')}</span><strong>{ang.tropas} mil</strong></div>
+              <div><span>{t('br.tropas')}</span><strong>{lang === 'en' ? `${ang.tropas}k` : `${ang.tropas} mil`}</strong></div>
             </div>
             <p className="situation-caption">
               Controlo: presença do Estado (0–100%) · Guerrilha: força da insurgência · Apoio: colaboração das populações · Tropas: milhares de homens em Angola.
@@ -215,7 +216,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
                 <div><span>{t('br.controlo')}</span><strong>{Math.round(gu.controlo)}%</strong></div>
                 <div><span>{t('br.guerrilha')}</span><strong>{Math.round(gu.guerrilha)}</strong></div>
                 <div><span>{t('br.apoio')}</span><strong>{Math.round(gu.apoio)}</strong></div>
-                <div><span>{t('br.tropas')}</span><strong>{gu.tropas} mil</strong></div>
+                <div><span>{t('br.tropas')}</span><strong>{lang === 'en' ? `${gu.tropas}k` : `${gu.tropas} mil`}</strong></div>
               </div>
               <p className="situation-caption">
                 Segunda frente aberta em Tite (23 de janeiro de 1963). As bases do PAIGC em Conacri alimentam a infiltração pelas bolanhas e pelos rios.
@@ -236,7 +237,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
                 <div><span>{t('br.controlo')}</span><strong>{Math.round(mo.controlo)}%</strong></div>
                 <div><span>{t('br.guerrilha')}</span><strong>{Math.round(mo.guerrilha)}</strong></div>
                 <div><span>{t('br.apoio')}</span><strong>{Math.round(mo.apoio)}</strong></div>
-                <div><span>{t('br.tropas')}</span><strong>{mo.tropas} mil</strong></div>
+                <div><span>{t('br.tropas')}</span><strong>{lang === 'en' ? `${mo.tropas}k` : `${mo.tropas} mil`}</strong></div>
               </div>
               <p className="situation-caption">
                 Terceira frente aberta pela FRELIMO em Chai e Cóbue (25 de setembro de 1964). O planalto dos Macondes, em Cabo Delgado, é o principal teatro.
@@ -336,13 +337,15 @@ export function EpilogueScreen({
   onOpenArchive: () => void;
 }) {
   const { lang, t } = useI18n();
-  const ending = getEnding((state.endingId ?? 'abril') as EndingId, state);
+  const endingRaw = getEnding((state.endingId ?? 'abril') as EndingId, state);
+  const { ending, translated: endingTranslated } = endingInLang(endingRaw, endingRaw.id, lang);
   const succId = (typeof state.flags.sucessor1968 === 'string' ? state.flags.sucessor1968 : computeSuccessor(state)) as SuccessorId;
-  const successor = SUCCESSORS[succId] ?? SUCCESSORS.caetano;
+  const successorRaw = SUCCESSORS[succId] ?? SUCCESSORS.caetano;
+  const { successor } = successorInLang(successorRaw, successorRaw.id, lang);
   return (
     <main id="main-content" tabIndex={-1} className="epilogue-screen">
       <article className="epilogue-card">
-        {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('ep.enNote')}</p>}
+        {lang === 'en' && !endingTranslated && <p className="i18n-note" data-testid="en-note">{t('ep.enNote')}</p>}
         <p className="epilogue-kicker">{ending.kicker}</p>
         <h1 className="epilogue-title">{ending.title}</h1>
         <div className="start-rule">

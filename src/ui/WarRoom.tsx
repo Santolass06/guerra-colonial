@@ -31,6 +31,7 @@ import { sfx } from '../audio';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { useI18n } from '../i18n';
+import { opInLang, requirementTextInLang } from '../content/era1961/en';
 
 interface WarRoomProps {
   state: GameState;
@@ -368,10 +369,12 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
             ) : (
               <div className="ops-list">
                 {opsThisTurn.map((op) => {
+                  const loc = opInLang(op, lang);
                   const blocked = operationBlockedReason(op, state.turn, tropasAfter, state.flags, orders);
                   const selected = orders.operacoes.includes(op.id);
                   const maxed = !selected && orders.operacoes.length >= MAX_OPERATIONS;
                   const disabled = !selected && (blocked !== null || maxed);
+                  const blockedEn = blocked ? blocked.replace('Fora do período disponível', 'Outside the available period').replace(/^Requer (.+) mil homens em Angola$/, 'Requires $1k men in Angola').replace(/^Requer (.+)$/, 'Requires $1') : blocked;
                   return (
                     <button
                       key={op.id}
@@ -386,19 +389,27 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                       data-op={op.id}
                     >
                       <div className="op-head">
-                        <strong>{op.name}</strong>
-                        <span className="op-cost">{op.cost} milhares de contos</span>
+                        <strong>{loc.name}</strong>
+                        <span className="op-cost">{op.cost} {lang === 'en' ? 'thousand contos' : 'milhares de contos'}</span>
                       </div>
-                      <p>{op.blurb}</p>
-                      <span className="op-req">Requisitos: {requirementText(op)}</span>
+                      <p>{loc.blurb}</p>
+                      <span className="op-req">{lang === 'en' ? 'Requirements' : 'Requisitos'}: {requirementTextInLang(op, lang, requirementText)}</span>
                       <span className="op-note">
-                        {selected
-                          ? 'Autorizada — clique para retirar.'
-                          : blocked
-                            ? `Indisponível: ${blocked}.`
-                            : maxed
-                              ? `Limite de ${MAX_OPERATIONS} operações por trimestre atingido.`
-                              : 'Disponível.'}
+                        {lang === 'en'
+                          ? selected
+                            ? 'Authorised — click to withdraw.'
+                            : blocked
+                              ? `Unavailable: ${blockedEn}.`
+                              : maxed
+                                ? `Limit of ${MAX_OPERATIONS} operations per quarter reached.`
+                                : 'Available.'
+                          : selected
+                            ? 'Autorizada — clique para retirar.'
+                            : blocked
+                              ? `Indisponível: ${blocked}.`
+                              : maxed
+                                ? `Limite de ${MAX_OPERATIONS} operações por trimestre atingido.`
+                                : 'Disponível.'}
                       </span>
                     </button>
                   );
