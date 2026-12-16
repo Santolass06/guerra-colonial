@@ -21,6 +21,7 @@ import {
 } from '../sim/engine';
 import { DOCTRINES, OPERATIONS, operationAvailable } from '../content/era1961/operations';
 import { TURN_INFO } from '../content/era1961/briefings';
+import { sfx } from '../audio';
 
 interface WarRoomProps {
   state: GameState;
@@ -116,7 +117,10 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
                     <button
                       type="button"
                       className="stepper-btn"
-                      onClick={() => setAlloc(key, -ALLOC_STEP)}
+                      onClick={() => {
+                        sfx('tick');
+                        setAlloc(key, -ALLOC_STEP);
+                      }}
                       disabled={orders.alloc[key] <= 0}
                       aria-label={`Diminuir ${ALLOC_LABELS[key]}`}
                     >
@@ -128,7 +132,10 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
                     <button
                       type="button"
                       className="stepper-btn"
-                      onClick={() => setAlloc(key, ALLOC_STEP)}
+                      onClick={() => {
+                        sfx('tick');
+                        setAlloc(key, ALLOC_STEP);
+                      }}
                       disabled={remaining < ALLOC_STEP}
                       aria-label={`Aumentar ${ALLOC_LABELS[key]}`}
                     >
@@ -186,7 +193,10 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
                 <button
                   type="button"
                   className="stepper-btn"
-                  onClick={() => setContingente(-CONTINGENTE_STEP)}
+                  onClick={() => {
+                    sfx('tick');
+                    setContingente(-CONTINGENTE_STEP);
+                  }}
                   disabled={orders.contingente <= 0}
                   aria-label="Diminuir contingente"
                 >
@@ -198,7 +208,10 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
                 <button
                   type="button"
                   className="stepper-btn"
-                  onClick={() => setContingente(CONTINGENTE_STEP)}
+                  onClick={() => {
+                    sfx('tick');
+                    setContingente(CONTINGENTE_STEP);
+                  }}
                   disabled={orders.contingente >= MAX_CONTINGENTE}
                   aria-label="Aumentar contingente"
                 >
@@ -217,7 +230,10 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
                     key={d}
                     type="button"
                     className={`doctrine-card ${selected ? 'is-selected' : ''}`}
-                    onClick={() => setDoctrine(d)}
+                    onClick={() => {
+                      sfx('choose');
+                      setDoctrine(d);
+                    }}
                     aria-pressed={selected}
                     data-doctrine={d}
                     style={{ ['--accent' as string]: doc.accent }}
@@ -249,7 +265,10 @@ export function WarRoom({ state, onConfirm }: WarRoomProps) {
                       key={op.id}
                       type="button"
                       className={`op-card ${selected ? 'is-selected' : ''}`}
-                      onClick={() => toggleOp(op.id)}
+                      onClick={() => {
+                        sfx('stamp');
+                        toggleOp(op.id);
+                      }}
                       disabled={!available}
                       aria-pressed={selected}
                       data-op={op.id}

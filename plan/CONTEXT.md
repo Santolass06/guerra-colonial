@@ -21,7 +21,10 @@ D1 era order (Colonial War first) · D2 first seat PM Lisbon 1961–74, slice 19
   - `src/content/era1961/`: 14 scenes (prologue + 6 turns), 6 briefings (newspaper + memo + agenda), operations (Norte, Fronteira), doctrines, endings, 25 codex entries.
   - `src/ui/`: React app — start, prologue letter, briefing newspaper, scene/outcome, war room, report, epilogue, archive modal, settings (font scale, reduce motion), autosave, responsive mobile.
   - `scripts/proof.mjs`: Playwright E2E proof — 36 screenshots in `proof/`, 14 scenes, 6 turns, archive, settings, autosave reload, mobile views; 0 console errors after favicon fix (re-run pending).
-- **Subagents running (background)**: History Desk deep verification dossier `research/history/2026-12-16-dossier-v1-1961-1962.md`; Writing Room dramaturgy review `research/writing/2026-12-16-dramaturgy-review.md`. Apply their corrections when they land.
+- **History Desk v1 delivered and applied**: `research/history/2026-12-16-dossier-v1-1961-1962.md` (34 fact-check corrections applied to scenes, briefings, codex, endings; Goa numbers tweaked).
+- **Sound & Atmosphere brief delivered**: `plan/sound-brief.md` (Motivo da Cifra, 11 music cues, SFX list, Web Audio spec). Implemented P0-style **procedural audio v0** in `src/audio/` (policy + engine + tests): generative motif-driven cues per phase, tension layer, ducking, 9 SFX, settings (mute/M, music/sfx volume, reduced sound). Listening pass still needed; recorded cues later replace generators behind the same cue IDs.
+- **Subagents running (background)**: Writing Room dramaturgy review; QA & Playtest slice audit; History Desk phase 2 (1963–74 dossier + personalities both sides). Apply when they land.
+- Tests: 17/17 (sim 10, balance 3, audio policy 4). Proof: 36 shots, 0 console errors, 0 overflow.
 - New artifacts: `plan/real-people-and-relationships.md`, `research/history/2026-12-16-period-debates-alternate-paths.md`, `research/quality/2026-12-16-game-quality-research.md`, `plan/quality-bar.md`, `plan/knowledge.md`, `plan/lessons.md`, `plan/product-bible.md`, `plan/core-loop.md`.
 
 ## Open product decisions for the CEO
