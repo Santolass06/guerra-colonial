@@ -11,6 +11,7 @@ import {
   startPrologue,
   LAST_TURN,
   validateOrders,
+  nextTheatreCue,
 } from '../src/sim/engine';
 import { METER_KEYS, BRANCH_KEYS, DOCTRINE_AXES, type GameState, type Orders } from '../src/sim/types';
 import { requestsForTurn } from '../src/content/era1961/requests';
@@ -81,6 +82,7 @@ function randomPlaythrough(seed: number): { state: GameState; pickLog: Record<st
       ordersLog.push(o);
       const res = resolveTurn(s, o);
       s = afterReport(res.state);
+      while (s.phase === 'theatre') s = nextTheatreCue(s);
     }
   }
   return { state: s, pickLog, ordersLog };
@@ -152,6 +154,7 @@ describe('balance and robustness across random playthroughs', () => {
           expect(res.report.before.reservas).toBe(before);
           expect(res.report.after.reservas).toBe(res.state.reservas);
           s = afterReport(res.state);
+          while (s.phase === 'theatre') s = nextTheatreCue(s);
         }
       }
       expect(s.phase).toBe('epilogue');

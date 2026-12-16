@@ -6,6 +6,18 @@ import { ERA1974_SENTIMENTS, driftEra1974Sentiments } from '../content/era1974/s
 import { computePrecEndingId } from '../content/era1974/endings';
 import { precReportNarrative, precReportPress, precReportWarnings } from '../content/era1974/reports';
 import { OPERATIONS, MAX_OPERATIONS, operationBlockedReason } from '../content/era1961/operations';
+import { theatreProfileFor } from '../content/era1961/theatre';
+import {
+  isOperationExposed,
+  exposureRiskFor,
+  opContextFromState,
+  phaseOutcomeEffects,
+  planIsHistorical,
+  planSecretCost,
+  planTreasuryCost,
+  scoreOperation,
+  validateOperationPlan,
+} from './theatre';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { REQUESTS, requestsForTurn } from '../content/era1961/requests';
 import { computeEndingId, computeSuccessor, coupRisk, interimOutcome, type EndingId } from '../content/era1961/endings';
@@ -31,7 +43,7 @@ import {
   type TurnReport,
 } from './types';
 
-export const STATE_VERSION = 3;
+export const STATE_VERSION = 4;
 export const EXTRA_POOL = 800;
 export const CONTINGENTE_STEP = 5;
 export const CONTINGENTE_UNIT_COST = 25;
@@ -54,6 +66,7 @@ export function emptyOrders(): Orders {
     ramos: { exercito: 50, forcaAerea: 30, fuzileiros: 20 },
     doutrina: { mobilidade: 50, ocupacao: 30, psicossocial: 20 },
     operacoes: [],
+    opPlans: {},
   };
 }
 
@@ -275,12 +288,38 @@ export function validateOrders(state: GameState, orders: Orders): string[] {
     }
     const reason = operationBlockedReason(op, state.turn, tropas, state.flags, orders);
     if (reason) errors.push(`${op.name}: ${reason}.`);
+    const profile = theatreProfileFor(id);
+    if (profile) {
+      const plan = orders.opPlans?.[id] ?? profile.historicalPlan;
+      const planError = validateOperationPlan(profile, plan, {
+        secretFunds: state.secretFunds,
+        internacional: state.meters.internacional,
+        opCost: op.cost,
+      });
+      if (planError) errors.push(`${op.name}: ${planError}.`);
+    }
   }
   return errors;
 }
 
 export function operationCosts(orders: Orders): number {
-  return orders.operacoes.reduce((sum, id) => sum + (OPERATIONS.find((o) => o.id === id)?.cost ?? 0), 0);
+  return orders.operacoes.reduce((sum, id) => {
+    const op = OPERATIONS.find((o) => o.id === id);
+    if (!op) return sum;
+    const profile = theatreProfileFor(id);
+    const plan = profile ? orders.opPlans?.[id] ?? profile.historicalPlan : undefined;
+    return sum + planTreasuryCost(op.cost, profile, plan);
+  }, 0);
+}
+
+export function operationSecretCosts(orders: Orders): number {
+  return orders.operacoes.reduce((sum, id) => {
+    const op = OPERATIONS.find((o) => o.id === id);
+    if (!op) return sum;
+    const profile = theatreProfileFor(id);
+    const plan = profile ? orders.opPlans?.[id] ?? profile.historicalPlan : undefined;
+    return sum + planSecretCost(op.cost, profile, plan);
+  }, 0);
 }
 
 export function estimatedReservesAfter(state: GameState, orders: Orders): number {
@@ -308,6 +347,114 @@ function snapshot(s: GameState): Snapshot {
   };
 }
 
+interface TheatreTurnResult {
+  state: GameState;
+  notes: string[];
+  press: { paper: string; line: string }[];
+  warnings: string[];
+}
+
+function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult {
+  let s = state;
+  const cues: { opId: string; sceneId: string; phaseIndex: number }[] = [];
+  const notes: string[] = [];
+  const press: { paper: string; line: string }[] = [];
+  const warnings: string[] = [];
+
+  // Advance pending phases of pilot operations launched in earlier turns.
+  const progress: GameState['operationProgress'] = { ...s.operationProgress };
+  for (const [opId, prog] of Object.entries(progress)) {
+    if (prog.status !== 'emCurso') continue;
+    const profile = theatreProfileFor(opId);
+    if (!profile) continue;
+    const phase = profile.phases[prog.phaseIndex];
+    if (!phase) {
+      progress[opId] = { ...prog, status: 'concluida' };
+      continue;
+    }
+    if (s.turn >= prog.startedTurn + phase.turnOffset) {
+      s = applyEffect(s, phaseOutcomeEffects(phase, prog.grade));
+      const scene = profile.scenes[phase.sceneId];
+      if (scene) cues.push({ opId, sceneId: scene.id, phaseIndex: prog.phaseIndex });
+      const nextIndex = prog.phaseIndex + 1;
+      progress[opId] = { ...prog, phaseIndex: nextIndex, status: nextIndex >= profile.phases.length ? 'concluida' : 'emCurso' };
+      if (opId === 'op_tridente') {
+        warnings.push('A retirada da maior parte das forças de Tridente deixou as ilhas de Como outra vez expostas ao regresso do PAIGC.');
+      }
+      notes.push(`Teatro de Operações — ${profile.name}: ${phase.title}. ${phase.progress[prog.grade]}`);
+    }
+  }
+  s = { ...s, operationProgress: progress };
+
+  // Launch operations selected this turn that have a theatre profile.
+  for (const opId of orders.operacoes) {
+    const profile = theatreProfileFor(opId);
+    if (!profile) continue;
+    const op = OPERATIONS.find((o) => o.id === opId);
+    if (!op) continue;
+    const plan = orders.opPlans?.[opId] ?? profile.historicalPlan;
+    const ctx = opContextFromState(
+      { turn: s.turn, theatres: s.theatres, meters: s.meters, flags: s.flags },
+      orders,
+      profile.theatre,
+    );
+    const scored = scoreOperation(profile, plan, ctx);
+    const risk = exposureRiskFor(profile, plan);
+    const exposed = isOperationExposed(profile, plan, scored.grade, risk);
+    const outcome = profile.outcomes[scored.grade];
+    s = applyEffect(s, outcome.effects);
+    if (exposed && profile.exposure) s = applyEffect(s, profile.exposure.effects);
+    if (plan.funding === 'colonos') {
+      s = applyEffect(s, { sentiments: { africanistas: 4 }, flags: { colonosAgradecidos: true } });
+    } else if (plan.funding === 'estrangeiro') {
+      s = applyEffect(s, { flags: { apoioEstrangeiroTeatro: true } });
+    } else if (plan.funding === 'requisicao') {
+      if (profile.theatre === 'angola') s = applyEffect(s, { angola: { apoio: -3 } });
+      else if (profile.theatre === 'guine') s = applyEffect(s, { guine: { apoio: -3 } });
+      else s = applyEffect(s, { mocambique: { apoio: -3 } });
+    }
+    const alternateHistory = !(planIsHistorical(profile, plan) && scored.grade === 'historico');
+    const phase0 = profile.phases[0];
+    const scene0 = phase0 ? profile.scenes[phase0.sceneId] : undefined;
+    const prog = {
+      opId,
+      plan,
+      startedTurn: s.turn,
+      resolvedTurn: s.turn,
+      score: scored.score,
+      grade: scored.grade,
+      alternateHistory,
+      phaseIndex: 1,
+      status: profile.phases.length <= 1 ? ('concluida' as const) : ('emCurso' as const),
+      exposed,
+      exposureRisk: risk,
+      coverStory: profile.coverStory,
+    };
+    s = { ...s, operationProgress: { ...s.operationProgress, [opId]: prog } };
+    if (scene0) cues.push({ opId, sceneId: scene0.id, phaseIndex: 0 });
+    if (profile.secrecy === 'secreta') {
+      notes.push(`Comunicado oficial — ${profile.name}: ${profile.coverStory ?? 'sem comentários.'}`);
+      if (exposed) {
+        notes.push(`${profile.name}: ${outcome.outcome} A operação foi exposta; a imprensa estrangeira fala de Conacri e a ONU prepara-se para actuar.`);
+      } else {
+        notes.push(`${profile.name}: ${outcome.outcome} A cobertura aguentou-se; não há crédito público nem condenação imediata.`);
+      }
+    } else {
+      notes.push(`Teatro de Operações — ${profile.name}: ${outcome.title}. ${outcome.outcome}${alternateHistory ? ' [História alternativa]' : ''}`);
+    }
+    if (outcome.press && profile.secrecy !== 'secreta') {
+      press.push({ paper: 'A Hora Nova', line: outcome.press });
+    }
+    if (exposed && opId === 'op_mar_verde') {
+      warnings.push('Mar Verde libertou 26 prisioneiros, mas Sékou Touré sobreviveu e Cabral não estava em Conacri: a OUA e a ONU condenam Portugal (Internacional −1,2).');
+    }
+    if (scored.grade === 'falha' && profile.secrecy !== 'publica') {
+      warnings.push(`${profile.name} falhou: ${outcome.outcome}`);
+    }
+  }
+  return { state: { ...s, theatreQueue: [...s.theatreQueue, ...cues] }, notes, press, warnings };
+}
+
 export function resolveTurn(state: GameState, orders: Orders): { state: GameState; report: TurnReport } {
   const errors = validateOrders(state, orders);
   if (errors.length > 0) throw new Error(errors.join(' '));
@@ -332,6 +479,8 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     committedItems.push({ title: req.title, answer: opt.label, cost: opt.cost });
   }
   const committed = requestCommitment(orders);
+  const theatre = resolveTheatreTurn(working, orders);
+  working = theatre.state;
 
   const flags: Record<string, number | string | boolean> = { ...working.flags };
   const meters: Record<MeterKey, number> = { ...working.meters };
@@ -397,36 +546,14 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
 
   // Guinea theatre: PAIGC insurgency from Conakry bases; operations and patrols hold the south.
   const pendingWarnings: string[] = [];
-  let tridenteRetirada = false;
   const gu = { ...working.theatres.guine };
   const guineActive = state.turn >= 6;
   if (guineActive) {
     const navio = guineOps.some((o) => o.id === 'op_guine_patrulhas');
-    const tridente = guineOps.some((o) => o.id === 'op_tridente');
     const grifo = guineOps.some((o) => o.id === 'op_grifo');
-    const marVerde = guineOps.some((o) => o.id === 'op_mar_verde');
-    if (marVerde) {
-      gu.controlo = clamp(gu.controlo + 0.8, 8, 98);
-      gu.guerrilha = clamp(gu.guerrilha - 0.3, 4, 100);
-      flags.marVerdeFeito = true;
-      meters.internacional -= 1.2;
-      meters.autoridade += 0.4;
-      pendingWarnings.push('Mar Verde libertou 26 prisioneiros, mas Sékou Touré sobreviveu e Cabral não estava em Conacri: a OUA e a ONU condenam Portugal (Internacional −1,2).');
-    }
     if (grifo) {
       gu.controlo = clamp(gu.controlo + 0.6, 8, 98);
       gu.guerrilha = clamp(gu.guerrilha - 0.9, 4, 100);
-    }
-    if (tridente) {
-      gu.controlo = clamp(gu.controlo + 4, 8, 98);
-      gu.guerrilha = clamp(gu.guerrilha - 2.2, 4, 100);
-      flags.tridenteFeito = true;
-      flags.tridenteRetiradaEm = state.turn + 1;
-    }
-    if (!tridente && typeof flags.tridenteRetiradaEm === 'number' && state.turn === flags.tridenteRetiradaEm) {
-      gu.controlo = clamp(gu.controlo - 2.4, 8, 98);
-      gu.guerrilha = clamp(gu.guerrilha + 1.5, 4, 100);
-      tridenteRetirada = true;
     }
     gu.guerrilha = clamp(gu.guerrilha + 1.8 - (navio ? 1.4 : 0) + (100 - gu.controlo) * 0.012, 4, 100);
     gu.controlo = clamp(gu.controlo + (navio ? 2.2 : 0) - (gu.guerrilha > 24 ? 0.9 : 0.4), 8, 98);
@@ -483,10 +610,8 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     orders.contingente * CONTINGENTE_UNIT_COST -
     ang.tropas * TROOP_UPKEEP -
     operationCosts(orders);
+  const secretFundsAfter = clamp((working.secretFunds ?? 180) + 35 - operationSecretCosts(orders), 0, 400);
   const warnings: string[] = [...pendingWarnings];
-  if (tridenteRetirada) {
-    warnings.push('A retirada da maior parte das forças de Tridente deixou as ilhas de Como outra vez expostas ao regresso do PAIGC.');
-  }
   if (reservasAfter < 0) {
     meters.economia -= 6;
     meters.autoridade -= 2;
@@ -533,6 +658,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     phase: 'report',
     meters,
     reservas: reservasAfter,
+    secretFunds: secretFundsAfter,
     theatres: { ...working.theatres, angola: ang, guine: gu, mocambique: mo },
     flags,
     sentiments,
@@ -542,6 +668,9 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   };
 
   const report = buildReport(nextState, before, orders, ops, war, warnings, committedItems, committed);
+  report.narrative.push(...theatre.notes);
+  report.press.push(...theatre.press);
+  report.warnings.push(...theatre.warnings);
   const moves = sentimentMoves(ERA1961_SENTIMENTS, state.sentiments, sentiments, 0.5);
   if (moves.length > 0) {
     const summary = moves.slice(0, 3).map((m) => `${m.name} ${fmtSigned(m.delta, 1)}`).join(' · ');
@@ -920,6 +1049,7 @@ function buildReport(
 
 export function afterReport(state: GameState): GameState {
   if (state.phase !== 'report') return state;
+  if (state.theatreQueue.length > 0) return { ...state, phase: 'theatre' };
   if (state.turn === LEGACY_LAST_TURN) {
     const arrival = computeEndingId(state);
     if (arrival === 'punho' || arrival === 'junta') {
@@ -936,6 +1066,13 @@ export function afterReport(state: GameState): GameState {
     return beginTurn({ ...state, flags: { ...state.flags, sucessor1968: successor } }, 24);
   }
   return beginTurn(state, state.turn + 1);
+}
+
+export function nextTheatreCue(state: GameState): GameState {
+  if (state.phase !== 'theatre') return state;
+  const rest = state.theatreQueue.slice(1);
+  if (rest.length > 0) return { ...state, theatreQueue: rest };
+  return afterReport({ ...state, phase: 'report', theatreQueue: [] });
 }
 
 export function endingFor(state: GameState): EndingId {

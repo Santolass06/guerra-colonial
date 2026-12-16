@@ -1,0 +1,311 @@
+import type {
+  BranchId,
+  Effect,
+  FundingSource,
+  GameState,
+  IntelLevel,
+  OpGrade,
+  OpSecrecy,
+  OperationPlan,
+  Orders,
+  SceneBlock,
+  TheatreId,
+  TheatreState,
+} from './types';
+import { mixFit } from './types';
+
+export const OP_GRADES: OpGrade[] = ['falha', 'parcial', 'historico', 'sucesso', 'excepcional'];
+
+export interface TheatreMapPoint {
+  id: string;
+  x: number;
+  y: number;
+  label: string;
+  kind: 'ponto' | 'objectivo' | 'base' | 'desembarque';
+}
+
+export interface TheatreMapRoute {
+  id: string;
+  from: string;
+  to: string;
+  kind: 'terra' | 'rio' | 'mar' | 'ar' | 'info';
+  phase: number;
+  via?: { x: number; y: number }[];
+}
+
+export interface TheatreMapDef {
+  id: string;
+  title: string;
+  viewBox: string;
+  shapes: { d: string; kind: 'costa' | 'rio' | 'fronteira' | 'planalto' }[];
+  points: TheatreMapPoint[];
+  routes: TheatreMapRoute[];
+}
+
+export interface OperationSceneDef {
+  id: string;
+  opId: string;
+  phaseIndex: number;
+  kind: 'preparacao' | 'lancamento' | 'fase' | 'desfecho' | 'exposicao';
+  eyebrow: string;
+  dateLabel: string;
+  title: string;
+  mapId: string;
+  highlightPoints: string[];
+  highlightRoutes: string[];
+  blocks: SceneBlock[];
+  coverStory?: string;
+}
+
+export interface OperationPhaseDef {
+  id: string;
+  title: string;
+  turnOffset: number;
+  points: string[];
+  routes: string[];
+  sceneId: string;
+  progress: Record<OpGrade, string>;
+  effects?: Effect;
+  effectsByGrade?: Partial<Record<OpGrade, Effect>>;
+}
+
+export interface OperationOutcomeDef {
+  grade: OpGrade;
+  title: string;
+  outcome: string;
+  effects?: Effect;
+  press?: string;
+}
+
+export interface ExposureCoverOption {
+  id: string;
+  label: string;
+  note: string;
+  riskDelta: number;
+  scoreDelta: number;
+}
+
+export interface OperationExposure {
+  baseRisk: number;
+  coverOptions: ExposureCoverOption[];
+  effects: Effect;
+}
+
+export interface OperationCommander {
+  id: string;
+  name: string;
+  role: string;
+  branch: BranchId;
+  fit: number;
+  note: string;
+}
+
+export interface OperationProfile {
+  opId: string;
+  name: string;
+  theatre: TheatreId;
+  secrecy: OpSecrecy;
+  mapId: string;
+  fundingAllowed: FundingSource[];
+  commanders: OperationCommander[];
+  historicalPlan: OperationPlan;
+  baselineTurn: number;
+  reference: { controlo: number; guerrilha: number; apoio: number; internacional: number; fit: number };
+  phases: OperationPhaseDef[];
+  outcomes: Record<OpGrade, OperationOutcomeDef>;
+  exposure?: OperationExposure;
+  coverStory?: string;
+  scenes: Record<string, OperationSceneDef>;
+}
+
+export interface OpContext {
+  turn: number;
+  controlo: number;
+  guerrilha: number;
+  apoio: number;
+  internacional: number;
+  fit: number;
+  flags: Record<string, number | string | boolean>;
+}
+
+export interface ScoreLine {
+  label: string;
+  value: number;
+}
+
+export interface ScoreResult {
+  score: number;
+  grade: OpGrade;
+  lines: ScoreLine[];
+}
+
+export function opContextFromState(
+  state: Pick<GameState, 'turn' | 'theatres' | 'meters' | 'flags'>,
+  orders: Pick<Orders, 'ramos' | 'doutrina'>,
+  theatre: TheatreId,
+): OpContext {
+  const t: TheatreState = state.theatres[theatre];
+  return {
+    turn: state.turn,
+    controlo: t.controlo,
+    guerrilha: t.guerrilha,
+    apoio: t.apoio,
+    internacional: state.meters.internacional,
+    fit: mixFit(orders.ramos, orders.doutrina),
+    flags: state.flags,
+  };
+}
+
+export function gradeFromScore(score: number): OpGrade {
+  if (score <= 24) return 'falha';
+  if (score <= 39) return 'parcial';
+  if (score <= 62) return 'historico';
+  if (score <= 81) return 'sucesso';
+  return 'excepcional';
+}
+
+export function treasuryShare(funding: FundingSource): number {
+  switch (funding) {
+    case 'orcamento':
+      return 1;
+    case 'reservados':
+      return 0.35;
+    case 'colonos':
+      return 0;
+    case 'estrangeiro':
+      return 0.4;
+    case 'requisicao':
+      return 0;
+  }
+}
+
+export function secretShare(funding: FundingSource): number {
+  return funding === 'reservados' ? 0.65 : 0;
+}
+
+export function planTreasuryCost(opCost: number, profile: OperationProfile | undefined, plan: OperationPlan | undefined): number {
+  if (!profile || !plan) return opCost;
+  return Math.round(opCost * treasuryShare(plan.funding));
+}
+
+export function planSecretCost(opCost: number, profile: OperationProfile | undefined, plan: OperationPlan | undefined): number {
+  if (!profile || !plan) return 0;
+  return Math.round(opCost * secretShare(plan.funding));
+}
+
+export function planIsHistorical(profile: OperationProfile, plan: OperationPlan): boolean {
+  const h = profile.historicalPlan;
+  return plan.funding === h.funding && plan.commander === h.commander && plan.intel === h.intel && (plan.cover ?? '') === (h.cover ?? '');
+}
+
+const FUNDING_SCORE: Record<FundingSource, number> = {
+  orcamento: 0,
+  reservados: 0,
+  colonos: -2,
+  estrangeiro: 12,
+  requisicao: -4,
+};
+
+const INTEL_SCORE: Record<IntelLevel, number> = {
+  minima: -12,
+  normal: 0,
+  reforcada: 24,
+};
+
+export function exposureRiskFor(profile: OperationProfile, plan: OperationPlan): number {
+  if (profile.secrecy !== 'secreta' || !profile.exposure) return 0;
+  let risk = profile.exposure.baseRisk;
+  const cover = profile.exposure.coverOptions.find((c) => c.id === plan.cover);
+  if (!plan.cover) risk += 20;
+  else if (!cover) risk += 15;
+  else risk += cover.riskDelta;
+  if (plan.intel === 'minima') risk += 15;
+  else if (plan.intel === 'reforcada') risk -= 18;
+  if (plan.funding === 'reservados') risk -= 8;
+  else if (plan.funding === 'estrangeiro') risk += 5;
+  else if (plan.funding === 'colonos') risk += 12;
+  const commander = profile.commanders.find((c) => c.id === plan.commander);
+  if (commander && commander.fit < 0.65) risk += 10;
+  return Math.max(0, Math.min(100, Math.round(risk)));
+}
+
+export function isExposureBand(risk: number): 'baixo' | 'moderado' | 'elevado' | 'critico' {
+  if (risk < 25) return 'baixo';
+  if (risk < 50) return 'moderado';
+  if (risk < 75) return 'elevado';
+  return 'critico';
+}
+
+export function isOperationExposed(profile: OperationProfile, plan: OperationPlan, grade: OpGrade, risk: number): boolean {
+  if (profile.secrecy !== 'secreta') return false;
+  if (grade === 'falha') return true;
+  if (planIsHistorical(profile, plan)) return true;
+  return risk >= 50;
+}
+
+function applyGates(profile: OperationProfile, plan: OperationPlan, grade: OpGrade): OpGrade {
+  let g = grade;
+  if (profile.secrecy === 'secreta') {
+    const strongFunding = plan.funding === 'reservados' || plan.funding === 'estrangeiro';
+    const topCommander = profile.commanders.find((c) => c.id === plan.commander)?.fit ?? 0;
+    if (g === 'excepcional' && !(plan.intel === 'reforcada' && topCommander >= 0.85 && strongFunding)) g = 'sucesso';
+    if (g === 'sucesso' && plan.intel === 'minima') g = 'parcial';
+    if ((plan.funding === 'colonos' || plan.funding === 'requisicao') && (g === 'sucesso' || g === 'excepcional')) g = 'parcial';
+  } else {
+    if (g === 'excepcional' && plan.intel === 'minima') g = 'sucesso';
+    if (plan.funding === 'requisicao' && g === 'excepcional') g = 'sucesso';
+  }
+  return g;
+}
+
+export function scoreOperation(profile: OperationProfile, plan: OperationPlan, ctx: OpContext): ScoreResult {
+  const lines: ScoreLine[] = [];
+  let score = 50;
+  const add = (label: string, value: number) => {
+    score += value;
+    if (Math.abs(value) > 0.001) lines.push({ label, value: Math.round(value * 10) / 10 });
+  };
+  add('financiamento', FUNDING_SCORE[plan.funding]);
+  const cmd = profile.commanders.find((c) => c.id === plan.commander);
+  const hist = profile.commanders.find((c) => c.id === profile.historicalPlan.commander);
+  add('comandante', ((cmd?.fit ?? 0.45) - (hist?.fit ?? 0.7)) * 25);
+  add('informação', INTEL_SCORE[plan.intel]);
+  if (profile.secrecy === 'secreta') {
+    const cover = profile.exposure?.coverOptions.find((c) => c.id === plan.cover);
+    add('cobertura', plan.cover ? (cover?.scoreDelta ?? -4) : -8);
+  }
+  add('timing', -Math.abs(ctx.turn - profile.baselineTurn) * 4);
+  add('doutrina', (ctx.fit - profile.reference.fit) * 25);
+  add('terreno', (ctx.controlo - profile.reference.controlo) * 0.08);
+  add('guerrilha', (profile.reference.guerrilha - ctx.guerrilha) * 0.05);
+  add('apoio', (ctx.apoio - profile.reference.apoio) * 0.04);
+  add('internacional', (ctx.internacional - profile.reference.internacional) * 0.04);
+  const grade = applyGates(profile, plan, gradeFromScore(score));
+  return { score: Math.round(score * 10) / 10, grade, lines };
+}
+
+export function validateOperationPlan(
+  profile: OperationProfile,
+  plan: OperationPlan,
+  ctx: { secretFunds: number; internacional: number; opCost: number },
+): string | null {
+  if (!profile.fundingAllowed.includes(plan.funding)) return 'Fonte de recursos não permitida para esta operação';
+  if (!profile.commanders.some((c) => c.id === plan.commander)) return 'Comandante inválido';
+  if (!['minima', 'normal', 'reforcada'].includes(plan.intel)) return 'Nível de informação inválido';
+  if (profile.secrecy === 'secreta') {
+    const covers = profile.exposure?.coverOptions ?? [];
+    if (!plan.cover || !covers.some((c) => c.id === plan.cover)) return 'Operação secreta exige uma cobertura válida';
+  }
+  if (plan.funding === 'reservados' && Math.round(ctx.opCost * secretShare('reservados')) > ctx.secretFunds) {
+    return 'Fundos reservados insuficientes';
+  }
+  if (plan.funding === 'estrangeiro' && ctx.internacional < 35) {
+    return 'Apoio estrangeiro indisponível com Internacional abaixo de 35';
+  }
+  return null;
+}
+
+export function phaseOutcomeEffects(phase: OperationPhaseDef, grade: OpGrade): Effect | undefined {
+  return phase.effectsByGrade?.[grade] ?? phase.effects;
+}
+

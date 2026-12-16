@@ -1,0 +1,202 @@
+import type { OperationProfile } from '../../../sim/theatre';
+
+/**
+ * Operação Tridente (Guiné, 14 Jan–24 Mar 1964) — public multi-phase pilot.
+ * Anchors: History Desk operations dossier (BCav 490, Ten-Cor. Fernando Cavaleiro,
+ * 71 days, 9 dead/47 wounded Portuguese, PAIGC returns after withdrawal, garrison at Cachil).
+ * All soldiers and radio voices are fictional.
+ */
+export const TRIDENTE_PROFILE: OperationProfile = {
+  opId: 'op_tridente',
+  name: 'Operação Tridente',
+  theatre: 'guine',
+  secrecy: 'publica',
+  mapId: 'guine_como',
+  fundingAllowed: ['orcamento', 'colonos', 'requisicao'],
+  commanders: [
+    {
+      id: 'cavaleiro',
+      name: 'Tenente-Coronel Fernando Cavaleiro',
+      role: 'Comando da operação · Cavalaria 490',
+      branch: 'exercito',
+      fit: 0.92,
+      note: 'Comandante histórico do BCav 490; conhece as marés e o terreno das ilhas.',
+    },
+    {
+      id: 'louro',
+      name: 'Brigadeiro Louro de Sousa',
+      role: 'Comando superior · Guiné',
+      branch: 'exercito',
+      fit: 0.75,
+      note: 'Autor da directiva; mais longe do combate e das companhias de cavalaria.',
+    },
+    {
+      id: 'dfe',
+      name: 'Comando dos Fuzileiros',
+      role: 'Destacamentos de fuzileiros · DFE',
+      branch: 'fuzileiros',
+      fit: 0.68,
+      note: 'Os fuzileiros vão à frente, mas falta-lhes a leitura de conjunto do Exército.',
+    },
+  ],
+  historicalPlan: { funding: 'orcamento', commander: 'cavaleiro', intel: 'normal' },
+  baselineTurn: 9,
+  reference: { controlo: 84, guerrilha: 18, apoio: 54, internacional: 44, fit: 1.09 },
+  phases: [
+    {
+      id: 'tridente_lancamento',
+      title: 'Desembarque em Caiar e Como',
+      turnOffset: 0,
+      points: ['catio', 'caiar', 'como', 'catungo'],
+      routes: ['r_catio_caiar', 'r_catio_como', 'r_como_catungo'],
+      sceneId: 'tridente_lancamento',
+      progress: {
+        falha: 'As lanchas desviaram-se das praias; a operação foi abortada com perdas e o PAIGC mantém as ilhas.',
+        parcial: 'Caiar foi tomada, mas Como resistiu; a força ficou semanas a meio caminho.',
+        historico: 'Caiar, Como e Catungo foram tomadas em 71 dias de combate; 9 mortos e 47 feridos portugueses; o PAIGC recuou para o sul.',
+        sucesso: 'As ilhas foram tomadas com menos baixas; Caiar, Como e Catungo ficaram sob controlo português.',
+        excepcional: 'As ilhas foram tomadas quase sem resistência e as bases do PAIGC desmanteladas; o sul da Guiné reabriu à navegação.',
+      },
+    },
+    {
+      id: 'tridente_retirada',
+      title: 'Cachil e a retirada',
+      turnOffset: 1,
+      points: ['cachil', 'como'],
+      routes: ['r_como_cachil'],
+      sceneId: 'tridente_retirada',
+      progress: {
+        falha: 'Sem base sólida, a retirada foi confusa; o PAIGC voltou ainda mais depressa.',
+        parcial: 'Cachil aguentou pouco tempo; o PAIGC regressou às ilhas meses depois.',
+        historico: 'A guarnição ficou em Cachil; quando o grosso saiu, o PAIGC voltou às ilhas e ameaçou Catió e Bedanda.',
+        sucesso: 'A guarnição de Cachil segurou as ilhas; o PAIGC voltou apenas a zonas periféricas.',
+        excepcional: 'Cachil e uma rede de postos mantiveram o sul sob controlo; o PAIGC não reocupou as ilhas.',
+      },
+      effects: { guine: { controlo: -2.4, guerrilha: 1.5 }, flags: { tridenteRetirado: true } },
+      effectsByGrade: {
+        sucesso: { guine: { controlo: -1.8, guerrilha: 1.0 }, flags: { tridenteRetirado: true } },
+        excepcional: { guine: { controlo: -1.2, guerrilha: 0.6 }, flags: { tridenteRetirado: true } },
+      },
+    },
+  ],
+  outcomes: {
+    falha: {
+      grade: 'falha',
+      title: 'Falhanço em Como',
+      outcome:
+        'A operação foi abortada com pesadas perdas. As ilhas continuam em mãos do PAIGC e o Exército pergunta por que se gastaram tantos meios.',
+      effects: { guine: { controlo: 1.0, guerrilha: -0.4 }, meters: { opiniao: -1.0, exercito: -0.5 } },
+      press: '«OPERAÇÃO EM COMO TERMINOU SEM OBJECTIVOS» — A Hora Nova',
+    },
+    parcial: {
+      grade: 'parcial',
+      title: 'Meia vitória nas ilhas',
+      outcome:
+        'Caiar foi tomada, mas Como resistiu e a força ficou semanas em combate. O PAIGC mantém presença no arquipélago e a vitória é apresentada com prudência.',
+      effects: { guine: { controlo: 2.2, guerrilha: -1.2 }, meters: { opiniao: -0.5 } },
+      press: '«CAIAR TOMADA; COMO AINDA RESISTE» — A Hora Nova',
+    },
+    historico: {
+      grade: 'historico',
+      title: 'Tridente: as ilhas tomadas',
+      outcome:
+        'As ilhas de Caiar, Como e Catungo foram reconquistadas em 71 dias. O PAIGC recuou para o sul; a guarnição de Cachil fica a segurar o arquipélago.',
+      effects: { guine: { controlo: 4, guerrilha: -2.2 }, flags: { tridenteFeito: true } },
+      press: '«TRIDENTE: ILHAS DE COMO RECONQUISTADAS» — A Hora Nova',
+    },
+    sucesso: {
+      grade: 'sucesso',
+      title: 'Tridente: vitória limpa',
+      outcome:
+        'As ilhas foram tomadas com menos baixas e as bases do PAIGC desmanteladas. A Marinha reabre a navegação no sul e o Governo apresenta a operação como prova de que a Guiné pode ser segurada.',
+      effects: {
+        guine: { controlo: 5.2, guerrilha: -3.0 },
+        meters: { internacional: 0.5, opiniao: 0.5 },
+        flags: { tridenteFeito: true },
+      },
+      press: '«VITÓRIA NAS ILHAS: PAIGC RETIRA-SE DO ARQUIPÉLAGO» — A Hora Nova',
+    },
+    excepcional: {
+      grade: 'excepcional',
+      title: 'Tridente: o sul reaberto',
+      outcome:
+        'Caiar, Como e Catungo caíram quase sem resistência; as bases do PAIGC foram desmanteladas e a navegação no sul da Guiné reabriu. O Governo ganha o melhor resultado possível — e uma dívida de gratidão com os fuzileiros e cavaleiros.',
+      effects: {
+        guine: { controlo: 6.5, guerrilha: -3.8 },
+        meters: { internacional: 1.0, opiniao: 1.0 },
+        flags: { tridenteFeito: true, tridenteExcepcional: true },
+      },
+      press: '«OPERAÇÃO TRIDENTE: SUL DA GUINÉ REABERTO» — A Hora Nova',
+    },
+  },
+  scenes: {
+    tridente_lancamento: {
+      id: 'tridente_lancamento',
+      opId: 'op_tridente',
+      phaseIndex: 0,
+      kind: 'lancamento',
+      eyebrow: 'Guiné · Ilhas de Como',
+      dateLabel: '14–20 de janeiro de 1964',
+      title: 'Tridente — o desembarque',
+      mapId: 'guine_como',
+      highlightPoints: ['catio', 'caiar', 'como', 'catungo'],
+      highlightRoutes: ['r_catio_caiar', 'r_catio_como', 'r_como_catungo'],
+      blocks: [
+        {
+          kind: 'narrator',
+          text: '14 de janeiro de 1964. Às primeiras horas da manhã, as lanchas de desembarque deixam Catió e cortam as águas do sul da Guiné em direcção às ilhas de Caiar, Como e Catungo. Vão cerca de mil e cem homens: o Batalhão de Cavalaria 490, fuzileiros dos destacamentos DFE, pára-quedistas, artilharia e aviação. A operação chama-se Tridente.',
+        },
+        {
+          kind: 'speech',
+          speaker: 'Tenente-Coronel Fernando Cavaleiro',
+          role: 'Comando da operação · Cavalaria 490',
+          portrait: 'cavaleiro',
+          text: 'A maré vaza às cinco e meia. Os fuzileiros vão à frente, a cavalaria desembarca atrás e ninguém pára na praia: quem pára na praia é morto pela metralhadora do outro lado. Objectivo: Caiar, Como, Catungo. Em três dias quero as três ilhas cercadas.',
+        },
+        {
+          kind: 'speech',
+          speaker: 'Tenente Alpoim Calvão',
+          role: 'Comando dos fuzileiros · DFE 8',
+          portrait: 'calvao',
+          text: 'Os fuzileiros entram primeiro. Se as lanchas chegarem à areia sem sermos vistos, tomamos as bases antes do café. Se o PAIGC nos esperar, o Exército que traga artilharia — e Deus que ajude os que ficarem na praia.',
+        },
+        {
+          kind: 'narrator',
+          text: 'Durante setenta e um dias, a aviação faz oitocentas e cinquenta e uma missões de apoio; a fragata Nuno Tristão e as lanchas bombardeiam as margens; Caiar cai primeiro, Como resiste semanas, Catungo é varrida no fim. O PAIGC recua para o sul, deixando setenta e seis mortos e nove prisioneiros segundo os relatórios portugueses. Do lado português, nove mortos e quarenta e sete feridos.',
+        },
+        {
+          kind: 'narrator',
+          text: 'No fim, uma companhia fica guarnecida em Cachil. O Governo fala de reconquista; os oficiais mais velhos olham para o mapa e perguntam quanto tempo é que a guarnição aguenta sem o grosso da força.',
+        },
+      ],
+    },
+    tridente_retirada: {
+      id: 'tridente_retirada',
+      opId: 'op_tridente',
+      phaseIndex: 1,
+      kind: 'fase',
+      eyebrow: 'Guiné · Cachil e o sul',
+      dateLabel: 'Março–Abril de 1964',
+      title: 'Tridente — Cachil e a retirada',
+      mapId: 'guine_como',
+      highlightPoints: ['cachil', 'como', 'catio'],
+      highlightRoutes: ['r_como_cachil'],
+      blocks: [
+        {
+          kind: 'narrator',
+          text: 'Março de 1964. As lanchas levam de volta o grosso do Batalhão de Cavalaria 490 e os fuzileiros. Em Cachil fica uma companhia, com morteiros e pouca água doce. Do outro lado do canal, os guerrilheiros do PAIGC observam as praias vazias.',
+        },
+        {
+          kind: 'speech',
+          speaker: 'Alferes Sousa',
+          role: 'Guarnição de Cachil · personagem ficcional',
+          text: 'Meu comandante, com isto não seguramos três ilhas. Seguramos Cachil e o porto. Se o PAIGC voltar em força, temos munições para uma semana — e reforços que vêm de Bissau em três horas, se o mar deixar.',
+        },
+        {
+          kind: 'narrator',
+          text: 'O PAIGC não tarda: regressa às ilhas por infiltração, instala-se em Cantanhez e Quitafine e volta a ameaçar Catió e Bedanda. A vitória de Tridente durou o tempo de uma estação; a guerra no sul da Guiné continua.',
+        },
+      ],
+    },
+  },
+};

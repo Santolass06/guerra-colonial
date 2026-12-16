@@ -131,6 +131,8 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     tone: '#4a3a30',
     fictional: true,
   },
+  cavaleiro: { id: 'cavaleiro', name: 'Fernando Cavaleiro', initials: 'FC', tone: '#3a4034' },
+  calvao: { id: 'calvao', name: 'Alpoim Calvão', initials: 'AC', tone: '#34404a' },
 };
 
 /** Speaker name (as written in scene blocks) → portrait id. */
@@ -167,7 +169,10 @@ export const SPEAKER_PORTRAITS: Record<string, string> = {
   'António de Spínola': 'spinola',
   'Otelo Saraiva de Carvalho': 'otelo',
   'Mário Soares': 'soares',
-  'António Ramalho Eanes': 'eanes',
+  'António Ramalho Eanes': 'eanes',  'Tenente-Coronel Fernando Cavaleiro': 'cavaleiro',
+  'Tenente Alpoim Calvão': 'calvao',
+  'Alpoim Calvão': 'calvao',
+
 };
 
 /** Codex entry id → portrait id (for the Archive). */
