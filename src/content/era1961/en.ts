@@ -866,6 +866,7 @@ export function successorInLang(def: SuccessorDef, id: SuccessorId, lang: Lang):
 
 export const EN_ROLES: Record<string, string> = {
   'Governador-Geral de Angola': 'Governor-General of Angola',
+  'Governador-Geral e Comandante-Chefe de Angola': 'Governor-General and Commander-in-Chief of Angola',
   'Comandante das forças em Angola': 'Commander of forces in Angola',
   'Missionário no Norte de Angola': 'Missionary in northern Angola',
   'Professor primário em Malanje': 'Primary-school teacher in Malanje',
@@ -1113,6 +1114,74 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         letterParagraphs: [
           'Mr President, my Manuel embarked for Angola yesterday. He left his books on the table and asked me to keep them.',
           'I wish you no harm. I only wish that when the young men of Coimbra ask to speak, you remember they were somebody’s sons.',
+        ],
+      },
+    },
+  },
+  req_guias: {
+    title: 'Guides and Angolan soldiers',
+    summary: '60 thousand contos to recruit guides and Angolan soldiers for the columns in the North.',
+    letter: [
+      'Mr President, soldiers from the metropole do not know these tracks or these languages. I ask for 60 thousand contos to recruit guides and Angolan soldiers: men who know where the villages are and where the rivers can be crossed.',
+      'With them, the columns move fast and make fewer mistakes. Without them, we walk blind — and pay with lives.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 60 thousand contos',
+        letterTitle: 'The guides opened the tracks',
+        letterParagraphs: [
+          'Mr President, the guides and Angolan soldiers went with the columns. In two weeks, three tracks were crossed without a single casualty and two villages received help in time.',
+          'Captain Mendes wrote to me in his own hand: “now we arrive before the UPA”. The settlers of Uíge, for their part, still look sideways at our new soldiers.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 30 thousand',
+        letterTitle: 'Guides for half the columns',
+        letterParagraphs: [
+          'Mr President, with 30 thousand I enlisted guides for half the columns. Those move fast; the others still walk blind, and one lost a whole day at a crossing of tracks.',
+          'We did what the escudos allowed. The other half of the North is still waiting for eyes.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — troops from the metropole are enough',
+        letterTitle: 'The columns are still blind',
+        letterParagraphs: [
+          'Mr President, without guides my column got lost for two days in the bush and walked into an ambush beside a village the maps did not show. Two dead, five wounded.',
+          'My men ask me why we should discover alone a country the people of the land already know. I did not know what to answer.',
+        ],
+      },
+    },
+  },
+  req_refugiados: {
+    title: 'Supplies for the refugees of the North',
+    summary: '80 thousand contos for food, blankets and medicines for families who fled the villages.',
+    letter: [
+      'Mr President, thousands of people have fled the villages of the North and are camped around Luanda and Uíge, without roofs or food. The rains begin in a few weeks. I ask for 80 thousand contos for food, blankets and medicines.',
+      'I do not ask you to save the war. I ask you to save this rainy season.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 80 thousand contos',
+        letterTitle: 'The camps have roofs',
+        letterParagraphs: [
+          'Mr President, the blankets and maize arrived before the rains. In the camps of Uíge and Luanda there are now canvas roofs, latrines and one pot of soup per family.',
+          'Children still die of fever, but no longer of cold and hunger. This week nobody called me to bury anyone.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 40 thousand',
+        letterTitle: 'Half the blankets',
+        letterParagraphs: [
+          'Mr President, 40 thousand roofed two camps and bought half the blankets. In the queues at the gate were left the women with small children and the old without family.',
+          'I am grateful for what came. I will not hide what was missing.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — let each look after their own',
+        letterTitle: 'The rains took three children',
+        letterParagraphs: [
+          'Mr President, the rains came and the camps had no roofs. Last week I buried three children from a single family, dead of cold and fever.',
+          'I do not write to accuse you. I write because I promised to tell you what is happening, and what is happening is this.',
         ],
       },
     },

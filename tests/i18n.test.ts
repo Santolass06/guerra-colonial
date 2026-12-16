@@ -171,7 +171,21 @@ describe('English narrative layer — requests and delayed letters (turn 0)', ()
     const loc = requestInLang(estrada, 'en');
     expect(loc.request.role).toBe('Governor-General of Angola');
     expect(loc.request.options.find((o) => o.id === 'sim')?.consequence?.letter.role).toBe('Governor-General of Angola');
-    const later = requestsForTurn(1)[0];
+    // Turn 1: both requests translated with complete options and consequence letters.
+    const turn1 = requestsForTurn(1);
+    expect(turn1).toHaveLength(2);
+    for (const req of turn1) {
+      const en = EN_REQUESTS[req.id];
+      expect(en, `missing EN request ${req.id}`).toBeDefined();
+      expect(en.letter).toHaveLength(req.letter.length);
+      expect(Object.keys(en.options).sort()).toEqual(req.options.map((o) => o.id).sort());
+      for (const opt of req.options) {
+        expect(en.options[opt.id].label.length).toBeGreaterThan(5);
+        if (opt.consequence) expect(en.options[opt.id].letterParagraphs).toHaveLength(opt.consequence.letter.paragraphs.length);
+      }
+      expect(requestInLang(req, 'en').translated).toBe(true);
+    }
+    const later = requestsForTurn(2)[0];
     const fallback = requestInLang(later, 'en');
     expect(fallback.translated).toBe(false);
     expect(fallback.request.title).toBe(later.title);
@@ -197,7 +211,7 @@ describe('English narrative layer — requests and delayed letters (turn 0)', ()
     const partial = inboxInLang(item, 'parcial', 'en');
     expect(partial.translated).toBe(true);
     expect(partial.item.title).toBe('The track goes halfway');
-    const fallbackItem: InboxItem = { ...item, requestId: REQUESTS.find((r) => r.turn === 1)!.id };
+    const fallbackItem: InboxItem = { ...item, requestId: REQUESTS.find((r) => r.turn === 2)!.id };
     expect(inboxInLang(fallbackItem, 'sim', 'en').translated).toBe(false);
     expect(inboxInLang(item, 'sim', 'pt').item.title).toBe(item.title);
   });
