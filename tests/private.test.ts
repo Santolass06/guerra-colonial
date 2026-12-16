@@ -44,8 +44,8 @@ function runScenes(state: GameState, picks: Record<string, string>): GameState {
 
 describe('private life layer (A casa de São Bento)', () => {
   it('authors one private scene per turn, each with deltas for every choice, interlude and codex-worthy cast', () => {
-    expect(PRIVATE_SCENES).toHaveLength(9);
-    expect(new Set(PRIVATE_SCENES.map((s) => s.turn))).toEqual(new Set([0, 1, 2, 3, 4, 5, 6, 7, 8]));
+    expect(PRIVATE_SCENES).toHaveLength(15);
+    expect(new Set(PRIVATE_SCENES.map((s) => s.turn))).toEqual(new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]));
     for (const sc of PRIVATE_SCENES) {
       expect(INTERLUDES[sc.id], `missing interlude ${sc.id}`).toBeDefined();
       expect(SCENES.some((s) => s.id === sc.id)).toBe(true);
@@ -67,7 +67,7 @@ describe('private life layer (A casa de São Bento)', () => {
 
     const best: GameState = {
       ...fresh,
-      flags: { priv_t0: 'cozinha', priv_t1: 'caminhada', priv_t2: 'falar_goa', priv_t3: 'semana', priv_t4: 'despedida', priv_t5: 'ceia', priv_t6: 'jantar', priv_t7: 'ouvir', priv_t8: 'mesa' },
+      flags: { priv_t0: 'cozinha', priv_t1: 'caminhada', priv_t2: 'falar_goa', priv_t3: 'semana', priv_t4: 'despedida', priv_t5: 'ceia', priv_t6: 'jantar', priv_t7: 'ouvir', priv_t8: 'mesa', priv_t9: 'jantar', priv_t10: 'visitar', priv_t11: 'mesa', priv_t12: 'visitar', priv_t13: 'fundao', priv_t14: 'mesa' },
     };
     const b = privateStats(best);
     expect(b.saude).toBeGreaterThanOrEqual(70);
@@ -100,12 +100,18 @@ describe('private life layer (A casa de São Bento)', () => {
       priv_t6: 'trabalhar',
       priv_t7: 'fechar',
       priv_t8: 'gabinete',
+      priv_t9: 'trabalhar',
+      priv_t10: 'adiar',
+      priv_t11: 'gabinete',
+      priv_t12: 'telefonar',
+      priv_t13: 'rotina',
+      priv_t14: 'gabinete',
     };
     let s = startPrologue(createInitialState());
     s = enterScenes(s, -1);
     s = runScenes(s, {});
     let lastWarnings: string[] = [];
-    for (let t = 0; t <= 8; t++) {
+    for (let t = 0; t <= 14; t++) {
       s = enterScenes(s, t);
       s = runScenes(s, taxing);
       const res = resolveTurn(s, answered(s));

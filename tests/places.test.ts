@@ -25,7 +25,7 @@ describe('content integrity', () => {
   it('gives every turn requests and every request a unique id with letters, options and consequences', () => {
     const ids = REQUESTS.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
-    for (let turn = 0; turn <= 8; turn++) {
+    for (let turn = 0; turn <= 14; turn++) {
       const list = requestsForTurn(turn);
       expect(list.length).toBeGreaterThanOrEqual(2);
     }
@@ -50,7 +50,7 @@ describe('content integrity', () => {
       expect(INTERLUDES[scene.id], `missing interlude for ${scene.id}`).toBeDefined();
       expect(scene.choices.length).toBeGreaterThanOrEqual(2);
     }
-    expect(SCENES).toHaveLength(33);
-    expect(OPERATIONS.length).toBeGreaterThanOrEqual(6);
+    expect(SCENES).toHaveLength(46);
+    expect(OPERATIONS.length).toBeGreaterThanOrEqual(8);
   });
 });

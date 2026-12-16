@@ -23,6 +23,12 @@ export const TURN_INFO: { period: string; chapter: string; short: string }[] = [
   { period: 'janeiro — abril de 1963', chapter: 'O Ano da Guiné · I', short: 'Jan–Abr 1963' },
   { period: 'maio — agosto de 1963', chapter: 'O Ano da Guiné · II', short: 'Mai–Ago 1963' },
   { period: 'setembro — dezembro de 1963', chapter: 'O Ano da Guiné · III', short: 'Set–Dez 1963' },
+  { period: 'janeiro — abril de 1964', chapter: 'O Ano dos Três Teatros · I', short: 'Jan–Abr 1964' },
+  { period: 'maio — agosto de 1964', chapter: 'O Ano dos Três Teatros · II', short: 'Mai–Ago 1964' },
+  { period: 'setembro — dezembro de 1964', chapter: 'O Ano dos Três Teatros · III', short: 'Set–Dez 1964' },
+  { period: 'janeiro — abril de 1965', chapter: 'Orgulhosamente Sós · I', short: 'Jan–Abr 1965' },
+  { period: 'maio — agosto de 1965', chapter: 'Orgulhosamente Sós · II', short: 'Mai–Ago 1965' },
+  { period: 'setembro — dezembro de 1965', chapter: 'Orgulhosamente Sós · III', short: 'Set–Dez 1965' },
 ];
 
 export function getBriefing(state: GameState, turn: number): Briefing {
@@ -281,6 +287,174 @@ export function getBriefing(state: GameState, turn: number): Briefing {
         'Franco Nogueira propõe recusar a competência da ONU. Parte do Governo admite um gesto limitado para ganhar tempo em Nova Iorque.',
       ],
       agenda: ['Onze de Dezembro: a Resolução 183', 'O Natal de 1963'],
+    },
+    {
+      masthead: 'Diário da Nação',
+      edition: 'Lisboa · janeiro de 1964 · 10 centavos',
+      lead: 'PREPARA-SE OFENSIVA NA GUINÉ',
+      sub: 'Operação Tridente levará mais de mil homens às ilhas de Como. PAIGC reúne congresso em Cassacá.',
+      items: [
+        {
+          title: 'Guiné',
+          text: 'BCaç 490, fuzileiros, pára-quedistas e aviação concentram-se para reconquistar as ilhas de Caiar, Como e Catungo.',
+        },
+        {
+          title: 'Angola',
+          text: 'Governador Silvino Silvério Marques insiste em estradas, escolas e aldeamentos no Leste e no Norte.',
+        },
+        {
+          title: 'Mundo',
+          text: 'Em Nova Iorque, a questão colonial continua na ordem do dia. A OUA financia os movimentos a partir de Dar es Salaam.',
+        },
+      ],
+      memoFrom: 'Estado-Maior do Exército',
+      memoRole: 'Reservado',
+      memoSubject: 'Operação Tridente e o congresso do PAIGC em Cassacá',
+      memoParagraphs: [
+        'A Operação Tridente, comandada pelo tenente-coronel Fernando Cavaleiro, foi preparada para reconquistar as ilhas de Como em setenta e um dias, com cerca de mil e cem homens e apoio da Marinha e da Força Aérea.',
+        'Os serviços de informação registam a preparação do primeiro congresso do PAIGC em Cassacá, no sul da Guiné. O Governador da Guiné pede meios para a população do sul, enquanto a operação decorre.',
+      ],
+      agenda: ['Tridente: as ilhas de Como', 'A casa de São Bento'],
+    },
+    {
+      masthead: 'Diário da Nação',
+      edition: 'Lisboa · maio de 1964 · 10 centavos',
+      lead: 'BISSAU: NOVO GOVERNADOR E COMANDANTE-CHEFE',
+      sub: 'Brigadeiro Arnaldo Schulz reúne poderes civis e militares na Guiné. PAIGC elegeu Cabral em Cassacá.',
+      items: [
+        {
+          title: 'Guiné',
+          text: 'Schulz tomou posse a 20 de Maio, substituindo o Governador Vasco Rodrigues e o comandante-chefe Louro de Sousa.',
+        },
+        {
+          title: 'Angola',
+          text: 'Silvino Silvério Marques pede estradas e escolas para o Leste; colonos do Norte queixam-se da falta de braços.',
+        },
+        {
+          title: 'África',
+          text: 'A Zâmbia prepara a independência para Outubro. A FRELIMO instala-se na Tanzânia e olha para o Norte de Moçambique.',
+        },
+      ],
+      memoFrom: 'Ministério do Ultramar',
+      memoRole: 'Confidencial',
+      memoSubject: 'Comando unido em Bissau e a ameaça em Moçambique',
+      memoParagraphs: [
+        'O Brigadeiro Arnaldo Schulz reuniu numa só mão o governo e o comando militar da Guiné. Espera-se que a quadrícula e os aldeamentos substituam as grandes operações convencionais.',
+        'Em Cassacá, o PAIGC elegeu Amílcar Cabral secretário-geral e adoptou uma estrutura militar de partido. Para Moçambique, os relatórios falam de campos de instrução da FRELIMO na Tanzânia e de infiltrações iminentes em Cabo Delgado e no Niassa.',
+      ],
+      agenda: ['Comando unido em Bissau', 'A casa de São Bento'],
+    },
+    {
+      masthead: 'Diário da Nação',
+      edition: 'Lisboa · setembro de 1964 · 10 centavos',
+      lead: 'MOÇAMBIQUE EM ALERTA: FRELIMO AMEAÇA ATACAR',
+      sub: 'Movimento de Eduardo Mondlane prepara ataques em Cabo Delgado e no Niassa. Zâmbia fica independente em Outubro.',
+      items: [
+        {
+          title: 'Moçambique',
+          text: 'O Governador-Geral Costa Almeida pede guarnições e estradas no Norte. A província tem pouco mais de vinte mil homens.',
+        },
+        {
+          title: 'Zâmbia',
+          text: 'A independência da Zâmbia, a 24 de Outubro, abre a fronteira de Tete e do Niassa à infiltração.',
+        },
+        {
+          title: 'Guiné',
+          text: 'Com Schulz, a Guerra na Guiné entra em regime de quadrícula: menos grandes operações, mais presença junto das populações.',
+        },
+      ],
+      memoFrom: 'Ministério do Ultramar',
+      memoRole: 'Reservado',
+      memoSubject: 'Moçambique: iminência de abertura de uma terceira frente',
+      memoParagraphs: [
+        'A FRELIMO, fundada em 1962 e dirigida por Eduardo Mondlane, prepara ataques em Cabo Delgado e no Niassa para o fim de Setembro, a partir de bases na Tanzânia.',
+        'A independência da Zâmbia em Outubro retira a barreira política à infiltração no Tete e no Niassa. O Governador-Geral de Moçambique pede meios para guarnecer o Norte.',
+      ],
+      agenda: ['Chai: 25 de Setembro', 'A casa de São Bento'],
+    },
+    {
+      masthead: 'Diário da Nação',
+      edition: 'Lisboa · janeiro de 1965 · 10 centavos',
+      lead: 'OPOSIÇÃO EM EXÍLIO AGITA O ESTRANGEIRO',
+      sub: 'Humberto Delgado concede entrevistas e prepara novo movimento contra o Governo.',
+      items: [
+        {
+          title: 'Lisboa',
+          text: 'A PIDE segue os passos de Delgado no exílio. O Governo prepara uma declaração sobre a campanha de Moçambique.',
+        },
+        {
+          title: 'Guiné',
+          text: 'O Brigadeiro Schulz reforça a quadrícula e os aldeamentos. O PAIGC mantém bases em Conacri.',
+        },
+        {
+          title: 'Moçambique',
+          text: 'A FRELIMO alarga a guerrilha em Cabo Delgado e no Niassa. O planalto dos Macondes continua por dominar.',
+        },
+      ],
+      memoFrom: 'Presidência do Conselho',
+      memoRole: 'Reservado',
+      memoSubject: 'Delgado, a campanha de 1965 e o Ultramar',
+      memoParagraphs: [
+        'Nos últimos meses, Humberto Delgado multiplicou entrevistas e contactos no estrangeiro, anunciando um novo movimento contra o Governo. A PIDE recebeu instruções para o vigiar de perto.',
+        'No Ultramar, a guerra entra no quinto ano. O Governo prepara uma declaração sobre o esforço de defesa e estuda uma remodelação do Ultramar e da Economia.',
+      ],
+      agenda: ['Treze de Fevereiro', 'Orgulhosamente sós', 'A casa de São Bento'],
+    },
+    {
+      masthead: 'Diário da Nação',
+      edition: 'Lisboa · junho de 1965 · 10 centavos',
+      lead: 'OPERAÇÃO ÁGUIA NO PLANALTO DOS MACONDES',
+      sub: 'Agrupamento 23 ataca o planalto entre o Rovuma e o Messalo. Américo Tomás prepara reeleição em Julho.',
+      items: [
+        {
+          title: 'Moçambique',
+          text: 'BCaç 558 e BCaç de Nampula, artilharia e aviação varrem Cabo Delgado. A FRELIMO evita a batalha e mantém a população.',
+        },
+        {
+          title: 'Lisboa',
+          text: 'Em Março, Silva Cunha assumiu o Ultramar e Correia de Oliveira a Economia; em Junho, Ulisses Cortês as Finanças.',
+        },
+        {
+          title: 'Mundo',
+          text: 'A Rodésia de Ian Smith prepara a independência unilateral. Londres ameaça sanções e Lisboa hesita.',
+        },
+      ],
+      memoFrom: 'Estado-Maior do Exército',
+      memoRole: 'Confidencial',
+      memoSubject: 'Operação Águia e a reeleição do Presidente da República',
+      memoParagraphs: [
+        'A Operação Águia, entregue ao Agrupamento 23, prossegue em fases de nomadização entre o Rovuma e o Messalo. O planalto dos Macondes é o objectivo; a população é a verdadeira aposta.',
+        'O Colégio Eleitoral reúne-se em Julho para reeleger o Presidente Américo Tomás para o mandato de 1965–1972. A União Nacional prepara as eleições legislativas de Novembro.',
+      ],
+      agenda: ['Águia: o planalto dos Macondes', 'A casa de São Bento'],
+    },
+    {
+      masthead: 'Diário da Nação',
+      edition: 'Lisboa · outubro de 1965 · 10 centavos',
+      lead: 'RODÉSIA PREPARA INDEPENDÊNCIA UNILATERAL',
+      sub: 'Ian Smith desafia Londres. Lisboa dividida entre as sanções e a vizinhança de Salisbury.',
+      items: [
+        {
+          title: 'Rodésia',
+          text: 'A minoria branca de Ian Smith prepara a declaração unilateral de independência. Londres fala em sanções; Lisboa recusa comentar.',
+        },
+        {
+          title: 'Nações Unidas',
+          text: 'O Conselho de Segurança prepara nova resolução sobre os territórios portugueses. A OUA pede condenação firme.',
+        },
+        {
+          title: 'Moçambique',
+          text: 'No planalto dos Macondes, a Operação Águia termina sem batalha decisiva. A FRELIMO mantém quadros e população.',
+        },
+      ],
+      memoFrom: 'Ministério dos Negócios Estrangeiros',
+      memoRole: 'Reservado',
+      memoSubject: 'UDI da Rodésia e Resolução 218 do Conselho de Segurança',
+      memoParagraphs: [
+        'A Rodésia prepara a declaração unilateral de independência para Novembro. O Reino Unido ameaça sanções e bloqueio naval; Lisboa teme que a queda de Salisbury abra Moçambique a leste.',
+        'Em Nova Iorque, prepara-se nova resolução do Conselho de Segurança sobre os territórios portugueses. A delegação portuguesa espera instruções.',
+      ],
+      agenda: ['Onze de Novembro: a UDI da Rodésia', 'A casa de São Bento'],
     },
   ];
   return base[turn] ?? base[0];

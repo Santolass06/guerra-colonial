@@ -96,6 +96,9 @@ export const PORTRAITS: Record<string, PortraitDef> = {
   aida: { id: 'aida', name: 'D. Aida Ramalho', initials: 'AR', tone: '#4d3340', fictional: true },
   lobo: { id: 'lobo', name: 'Dr. Armando Lobo', initials: 'AL', tone: '#2f3742', fictional: true },
   silvino: { id: 'silvino', name: 'Silvino Silvério Marques', initials: 'SM', tone: '#35413b' },
+  schulz: { id: 'schulz', name: 'Arnaldo Schulz', initials: 'AS', tone: '#33403a' },
+  almeida: { id: 'almeida', name: 'José Augusto da Costa Almeida', initials: 'CA', tone: '#3a3a45' },
+  amelia: { id: 'amelia', name: 'D. Amélia Mucavele', initials: 'AM', tone: '#4a3a2e', fictional: true },
   vasco: { id: 'vasco', name: 'Vasco António Martins Rodrigues', initials: 'VR', tone: '#31424a' },
   emilia: { id: 'emilia', name: 'D. Emília Pais', initials: 'EP', tone: '#4a3a34', fictional: true },
   guedes: { id: 'guedes', name: 'Dr. Antero Guedes', initials: 'AG', tone: '#37404a', fictional: true },
@@ -140,6 +143,9 @@ export const SPEAKER_PORTRAITS: Record<string, string> = {
   'Sr. Joaquim Rebola': 'rebola',
   'Coronel Silvino Silvério Marques': 'silvino',
   'Capitão-de-mar-guerra Vasco Rodrigues': 'vasco',
+  'Brigadeiro Arnaldo Schulz': 'schulz',
+  'José Augusto da Costa Almeida': 'almeida',
+  'D. Amélia Mucavele': 'amelia',
 };
 
 /** Codex entry id → portrait id (for the Archive). */
@@ -168,6 +174,9 @@ export const CODEX_PORTRAITS: Record<string, string> = {
   lobo: 'lobo',
   silvino: 'silvino',
   vasco: 'vasco',
+  schulz: 'schulz',
+  almeida: 'almeida',
+  amelia: 'amelia',
   emilia: 'emilia',
   guedes: 'guedes',
   rebola: 'rebola',

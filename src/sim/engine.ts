@@ -30,7 +30,7 @@ export const CONTINGENTE_STEP = 5;
 export const CONTINGENTE_UNIT_COST = 25;
 export const TROOP_UPKEEP = 12;
 export const BASE_NET = 600;
-export const LAST_TURN = 8;
+export const LAST_TURN = 14;
 export const PERCENT_STEP = 5;
 
 export function emptyOrders(): Orders {
@@ -152,7 +152,7 @@ export function applyEffect(state: GameState, effect?: Effect): GameState {
     }
   }
   const theatres = { ...state.theatres };
-  const applyTheatre = (id: 'angola' | 'guine', d: Partial<Pick<typeof theatres.angola, 'controlo' | 'guerrilha' | 'apoio' | 'tropas' | 'equipamento' | 'comando'>>) => {
+  const applyTheatre = (id: 'angola' | 'guine' | 'mocambique', d: Partial<Pick<typeof theatres.angola, 'controlo' | 'guerrilha' | 'apoio' | 'tropas' | 'equipamento' | 'comando'>>) => {
     const cur = theatres[id];
     theatres[id] = {
       ...cur,
@@ -166,6 +166,7 @@ export function applyEffect(state: GameState, effect?: Effect): GameState {
   };
   if (effect.angola) applyTheatre('angola', effect.angola);
   if (effect.guine) applyTheatre('guine', effect.guine);
+  if (effect.mocambique) applyTheatre('mocambique', effect.mocambique);
   return { ...state, meters, flags, theatres, reservas: state.reservas + (effect.reservas ?? 0) };
 }
 
@@ -313,13 +314,14 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
 
   const ang = { ...working.theatres.angola };
   ang.tropas = ang.tropas + orders.contingente;
-  const equipamento = clamp(ang.equipamento - 1.5, 0, 100);
+  const equipamento = clamp(ang.equipamento - 0.6, 0, 100);
 
   const ops: OperationDef[] = orders.operacoes
     .map((id) => OPERATIONS.find((o) => o.id === id))
     .filter((o): o is OperationDef => Boolean(o));
   const angolaOps = ops.filter((o) => (o.theatre ?? 'angola') === 'angola');
   const guineOps = ops.filter((o) => o.theatre === 'guine');
+  const mozOps = ops.filter((o) => o.theatre === 'mocambique');
 
   const war = resolveAngolaWar({
     tropas: ang.tropas,
@@ -355,9 +357,9 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     }
   }
 
-  meters.opiniao += -war.militaresMortos * 0.014 - war.civisMortos * 0.00055 - 0.2;
+  meters.opiniao += -war.militaresMortos * 0.008 - war.civisMortos * 0.00035 + 0.55;
   meters.autoridade += 0.2;
-  meters.exercito += 0.4 - war.militaresMortos * 0.011 + (equipamento > 55 ? 0.3 : 0) - (ang.tropas > 32 ? 0.4 : 0);
+  meters.exercito += 0.55 - war.militaresMortos * 0.006 + (equipamento > 55 ? 0.3 : 0) - (ang.tropas > 32 ? 0.45 : 0);
   meters.economia += 0.4;
   meters.internacional +=
     -0.9 + (flags.alfabetizacao ? 0.3 : 0) + (flags.autonomiaAceite ? 0.3 : 0) - (war.civisMortos > 2400 ? 0.8 : 0);
@@ -366,14 +368,43 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   meters.opiniao += war.guerrilhaDelta < 0 ? 0.3 : -0.2;
   if (state.turn >= 6) meters.internacional -= 0.2;
 
-  // Guinea theatre: PAIGC insurgency from Conakry bases; naval/river patrols hold the south.
+  // Guinea theatre: PAIGC insurgency from Conakry bases; operations and patrols hold the south.
+  let tridenteRetirada = false;
   const gu = { ...working.theatres.guine };
   const guineActive = state.turn >= 6;
   if (guineActive) {
-    const navio = guineOps.length > 0;
+    const navio = guineOps.some((o) => o.id === 'op_guine_patrulhas');
+    const tridente = guineOps.some((o) => o.id === 'op_tridente');
+    if (tridente) {
+      gu.controlo = clamp(gu.controlo + 4, 8, 98);
+      gu.guerrilha = clamp(gu.guerrilha - 2.2, 4, 100);
+      flags.tridenteFeito = true;
+      flags.tridenteRetiradaEm = state.turn + 1;
+    }
+    if (!tridente && typeof flags.tridenteRetiradaEm === 'number' && state.turn === flags.tridenteRetiradaEm) {
+      gu.controlo = clamp(gu.controlo - 2.4, 8, 98);
+      gu.guerrilha = clamp(gu.guerrilha + 1.5, 4, 100);
+      tridenteRetirada = true;
+    }
     gu.guerrilha = clamp(gu.guerrilha + 1.8 - (navio ? 1.4 : 0) + (100 - gu.controlo) * 0.012, 4, 100);
     gu.controlo = clamp(gu.controlo + (navio ? 2.2 : 0) - (gu.guerrilha > 24 ? 0.9 : 0.4), 8, 98);
     gu.apoio = clamp(gu.apoio + (navio ? 0.6 : 0) - 0.4, 4, 100);
+  }
+
+  // Mozambique theatre: FRELIMO opens the third front in September 1964; Águia sweeps the Maconde plateau.
+  const mo = { ...working.theatres.mocambique };
+  const mozActive = state.turn >= 11;
+  if (mozActive) {
+    const aguia = mozOps.some((o) => o.id === 'op_aguia');
+    if (aguia) {
+      mo.controlo = clamp(mo.controlo + 2.6, 8, 98);
+      mo.guerrilha = clamp(mo.guerrilha - 0.7, 4, 100);
+      mo.apoio = clamp(mo.apoio - 1.0, 4, 100);
+      flags.aguiaFeita = true;
+    }
+    mo.guerrilha = clamp(mo.guerrilha + 1.9 - (aguia ? 0.5 : 0) + (100 - mo.controlo) * 0.012, 4, 100);
+    mo.controlo = clamp(mo.controlo - (mo.guerrilha > 22 ? 0.9 : 0.4) + (aguia ? 0.6 : 0), 8, 98);
+    mo.apoio = clamp(mo.apoio - 0.5, 4, 100);
   }
 
   const reservasAfter =
@@ -384,6 +415,9 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     ang.tropas * TROOP_UPKEEP -
     operationCosts(orders);
   const warnings: string[] = [];
+  if (tridenteRetirada) {
+    warnings.push('A retirada da maior parte das forças de Tridente deixou as ilhas de Como outra vez expostas ao regresso do PAIGC.');
+  }
   if (reservasAfter < 0) {
     meters.economia -= 6;
     meters.autoridade -= 2;
@@ -401,6 +435,9 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   if (flags.purgas1961 && state.turn <= 2) warnings.push('O Exército continua a ressentir-se das purgas de abril.');
   if (guineActive && gu.controlo < 70) {
     warnings.push('Na Guiné, o controlo do território continua a recuar: as bases do PAIGC em Conacri alimentam as infiltrações (controlo ' + Math.round(gu.controlo) + '%).');
+  }
+  if (mozActive && mo.controlo < 74) {
+    warnings.push('Em Moçambique, o controlo do Norte recua: a FRELIMO entra pelo Rovuma e pelo Niassa e a população do planalto dos Macondes afasta-se (controlo ' + Math.round(mo.controlo) + '%).');
   }
   const priv = privateStats(working);
   if (priv.saude >= 70) {
@@ -423,7 +460,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     phase: 'report',
     meters,
     reservas: reservasAfter,
-    theatres: { ...working.theatres, angola: ang, guine: gu },
+    theatres: { ...working.theatres, angola: ang, guine: gu, mocambique: mo },
     flags,
     casualties,
     lastOrders: orders,
@@ -492,7 +529,7 @@ export function resolveAngolaWar(inp: WarInput): WarOutput {
   const opsBonus = opsBonusRaw * (0.75 + 0.5 * fit) * opsFactor;
   const effort = effortBase + opsBonus;
 
-  const exterBase = [0, 0.25, 0.6, 0.8, 1.2, 1.5][Math.min(Math.max(inp.turn, 0), 5)] ?? 0;
+  const exterBase = [0, 0.25, 0.6, 0.8, 1.2, 1.5, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9][Math.min(Math.max(inp.turn, 0), 14)] ?? 1.9;
   const interditada =
     inp.flags.fronteiraInterditada === true &&
     typeof inp.flags.fronteiraAtivaAte === 'number' &&
@@ -622,6 +659,12 @@ function buildReport(
   if (state.turn === 6) narrative.push('A guerra abriu uma segunda frente: a Guiné. Com pouco mais de dois mil homens numa província plana e atravessada por rios, Lisboa descobre que não há mapa onde a guerra caiba inteira.');
   if (state.turn === 7) narrative.push('Em Adis Abeba nasceu a OUA e, em Nova Iorque, a Resolução 180 pôs a diplomacia portuguesa entre a firmeza e a consulta. A declaração de 12 de Agosto fica na memória de todos — e a frase sobre o «acto solene e público» também.');
   if (state.turn === 8) narrative.push('Onze de Dezembro: a Resolução 183 pede uma amnistia e marca o fim do ano. A Guiné pegou fogo, a OUA existe, e a guerra já não é só Angola.');
+  if (state.turn === 9) narrative.push('No sul da Guiné, a Operação Tridente levou mais de mil homens às ilhas de Como: setenta e um dias de ofensiva convencional — e a antiga lição de que a guerrilha regressa quando a força se retira.');
+  if (state.turn === 10) narrative.push('Em Bissau, o Brigadeiro Arnaldo Schulz reuniu numa só mão o governo e o comando militar da Guiné. Em Cassacá, o PAIGC elegeu Amílcar Cabral secretário-geral e deu ao partido o comando da luta armada.');
+  if (state.turn === 11) narrative.push('A 25 de Setembro, a FRELIMO abriu a terceira frente em Moçambique, com ataques a Cóbue e a Chai. A independência da Zâmbia, um mês depois, deixou Tete e o Niassa expostos.');
+  if (state.turn === 12) narrative.push('A 13 de Fevereiro, Humberto Delgado foi morto perto de Olivença, com a sua secretária Arajaryr Campos. A 18, Salazar disse que os portugueses combatem «orgulhosamente sós»; em Março, o Ultramar passou para Joaquim da Silva Cunha.');
+  if (state.turn === 13) narrative.push('Entre Julho e Setembro, a Operação Águia varreu o planalto dos Macondes. A FRELIMO evitou a batalha e manteve a população; em Julho, Américo Tomás fora reeleito pelo Colégio Eleitoral.');
+  if (state.turn === 14) narrative.push('A 11 de Novembro, a Rodésia declarou unilateralmente a independência; Lisboa recusou aderir às sanções e ficou mais perto de Salisbury e mais longe de Londres. A 23 de Novembro, a Resolução 218 do Conselho de Segurança voltou a condenar Portugal.');
 
   const press: { paper: string; line: string }[] = [];
   press.push({

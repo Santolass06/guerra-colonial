@@ -20,7 +20,7 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
     <main className="start-screen">
       <div className="start-vignette" aria-hidden="true" />
       <div className="start-inner">
-        <p className="start-kicker">Livro I–II · 1961–1963</p>
+        <p className="start-kicker">Livro I–III · 1961–1965</p>
         <h1 className="start-year" aria-label="1961">
           1961
         </h1>
@@ -60,7 +60,7 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
         )}
 
         <p className="start-note">
-          Prólogo + nove trimestres (janeiro de 1961 — dezembro de 1963) · Obra de ficção histórica baseada em factos
+          Prólogo + quinze trimestres (janeiro de 1961 — dezembro de 1965) · Obra de ficção histórica baseada em factos
           documentados · Fatia vertical de demonstração.
         </p>
       </div>
@@ -93,7 +93,7 @@ export function PrologueIntro({ onOpen }: { onOpen: () => void }) {
             Lisboa e no Ultramar.
           </p>
           <p>
-            Este caderno acompanha os seus dois primeiros anos de governo: de janeiro de 1961 a dezembro de 1963. As
+            Este caderno acompanha os seus cinco primeiros anos de governo: de janeiro de 1961 a dezembro de 1965. As
             decisões são suas. As consequências também.
           </p>
         </div>
@@ -122,6 +122,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
   const gu = state.theatres.guine;
+  const mo = state.theatres.mocambique;
   const risk = coupRisk(state);
   const letters = state.inbox.filter((i) => i.turn === state.turn);
   const priv = privateStats(state);
@@ -227,6 +228,27 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
             </section>
           )}
 
+          {state.turn >= 11 && (
+            <section className="panel situation-card mocambique-card" aria-label="Situação em Moçambique" data-testid="mocambique-card">
+              <h3 className="panel-title">Situação em Moçambique</h3>
+              <div className="situation-grid">
+                <div><span>Controlo</span><strong>{Math.round(mo.controlo)}%</strong></div>
+                <div><span>Guerrilha</span><strong>{Math.round(mo.guerrilha)}</strong></div>
+                <div><span>Apoio</span><strong>{Math.round(mo.apoio)}</strong></div>
+                <div><span>Tropas</span><strong>{mo.tropas} mil</strong></div>
+              </div>
+              <p className="situation-caption">
+                Terceira frente aberta pela FRELIMO em Chai e Cóbue (25 de setembro de 1964). O planalto dos Macondes, em Cabo Delgado, é o principal teatro.
+              </p>
+              <p className={`situation-note ${mo.controlo < 74 ? 'is-danger' : ''}`}>
+                <strong>Norte:</strong>{' '}
+                {mo.controlo < 74
+                  ? 'o controlo do planalto recua; a FRELIMO entra pelo Rovuma e pelo Niassa e a população afasta-se.'
+                  : 'os principais postos aguentam; a população do planalto continua a ser a verdadeira aposta.'}
+              </p>
+            </section>
+          )}
+
           <section className="panel private-card" aria-label="Vida privada: a casa de São Bento" data-testid="private-card">
             <div className="private-head">
               <Portrait id="emilia" size="sm" />
@@ -316,7 +338,7 @@ export function EpilogueScreen({
         </div>
 
         <section className="epilogue-seeds">
-          <h2>O que fica para 1964–1974</h2>
+          <h2>O que fica para 1966–1974</h2>
           <ul>
             {ending.seeds.map((s) => (
               <li key={s}>{s}</li>
@@ -325,7 +347,7 @@ export function EpilogueScreen({
         </section>
 
         <section className="epilogue-state">
-          <h2>Estado do País no fim de 1963</h2>
+          <h2>Estado do País no fim de 1965</h2>
           <div className="epilogue-grid">
             {METER_KEYS.map((k) => (
               <div key={k} className="epilogue-meter">
@@ -377,7 +399,7 @@ export function EpilogueScreen({
           </button>
         </div>
         <p className="epilogue-foot">
-          Fim do Livro II · 1963. O Livro III (1964–1965) — Moçambique em chamas, a Guiné em guerra e o desgaste — está em preparação.
+          Fim do Livro III · 1965. O Livro IV (1966–1968) — a sucessão — está em preparação.
         </p>
       </article>
     </main>

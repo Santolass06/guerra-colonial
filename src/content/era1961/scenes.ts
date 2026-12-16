@@ -1389,5 +1389,358 @@ export const SCENES: SceneDef[] = [
       },
     ],
   },
+  {
+    id: 't9_tridente',
+    turn: 9,
+    eyebrow: 'Estado-Maior do Exército · Lisboa',
+    dateLabel: 'Janeiro de 1964',
+    title: 'Tridente',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Janeiro de 1964. O tenente-coronel Fernando Cavaleiro apresenta no Estado-Maior o plano da Operação Tridente: reconquistar as ilhas de Como, no sul da Guiné, com cerca de mil e cem homens, fuzileiros, pára-quedistas, artilharia e aviação, em setenta e um dias.',
+      },
+      {
+        kind: 'document',
+        text: 'PLANO TRIDENTE — «As ilhas de Caiar, Como e Catungo servem de base às incursões do PAIGC contra Bissau e o sul da província. Objectivo: destruir as instalações, reconquistar o terreno e instalar uma guarnição em Cachil. Meios: BCaç 490, destacamentos de fuzileiros, pára-quedistas, artilharia e aviação.»',
+      },
+      {
+        kind: 'narrator',
+        text: 'A Marinha apoia o plano. O Governador-Geral da Guiné pede que a operação não deixe as populações do sul sem assistência. Os oficiais do Estado-Maior lembram que, em Angola, as grandes operações também prometeram muito.',
+      },
+    ],
+    daysLater: 'Semanas depois',
+    choices: [
+      {
+        id: 'aprovar',
+        label: 'Aprovar o plano: mil e cem homens, setenta e um dias, ilhas de Como.',
+        effects: { reservas: -30, guine: { controlo: 1, guerrilha: -0.5 }, meters: { exercito: 0.5 }, flags: { tridenteAprovado: true } },
+        outcome:
+          'A 14 de Janeiro começa a Operação Tridente. Durante setenta e um dias, as ilhas de Como são bombardeadas, assaltadas e reconquistadas. Os relatórios portugueses falam de nove mortos e quarenta e sete feridos, e de setenta e seis guerrilheiros mortos; o PAIGC recua para o interior e para a Guiné-Conacri. Quando a maior parte das forças se retira, a guerrilha regressa às ilhas.',
+      },
+      {
+        id: 'quadricula',
+        label: 'Recusar a ofensiva: ficar pela quadrícula e pela protecção das populações.',
+        effects: { guine: { controlo: 0.5, apoio: 0.6 }, meters: { exercito: -0.2 }, flags: { tridenteRecusado: true } },
+        outcome:
+          'Em vez de uma ofensiva convencional, a Guiné recebe mais guarnições e menos homens em coluna. Os oficiais de Cavaleiro ficam com o plano na gaveta; o Governador-Geral agradece os meios para as populações do sul. A guerra na Guiné será mais lenta, mais barata e mais parecida com uma ocupação.',
+      },
+      {
+        id: 'adiar',
+        label: 'Adiar Tridente e esperar pelo congresso do PAIGC em Cassacá.',
+        effects: { guine: { guerrilha: 0.6 }, meters: { autoridade: 0.2 }, flags: { tridenteAdiado: true } },
+        outcome:
+          'O plano fica suspenso até depois do congresso do PAIGC em Cassacá, onde Amílcar Cabral sai eleito secretário-geral e o partido adopta uma estrutura militar. O PAIGC ganha semanas de tempo; o Estado-Maior ganha um argumento para pedir mais meios no trimestre seguinte.',
+      },
+    ],
+  },
+  {
+    id: 't10_comando_bissau',
+    turn: 10,
+    eyebrow: 'Palácio do Governo · Bissau',
+    dateLabel: '20 de maio de 1964',
+    title: 'Comando unido em Bissau',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '20 de Maio de 1964. O Brigadeiro Arnaldo Schulz toma posse em Bissau como Governador-Geral e Comandante-Chefe da Guiné, reunindo numa só mão os poderes civis e militares. Em Cassacá, no sul, o PAIGC elegeu Amílcar Cabral secretário-geral e deu ao partido o comando da luta armada.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Brigadeiro Arnaldo Schulz',
+        role: 'Governador-Geral e Comandante-Chefe da Guiné',
+        portrait: 'schulz',
+        text: 'Senhor Presidente, na Guiné não se ganha com colunas que vão e voltam. Peço meios para a quadrícula: guarnições, aldeamentos, arroz, estradas e gente da terra. E peço uma coisa que nenhum decreto dá: tempo.',
+      },
+      {
+        kind: 'narrator',
+        text: 'A Guiné é pequena, plana, atravessada por rios e bolanhas. A população é a verdadeira aposta — e a verdadeira arma. O PAIGC sabe-o tão bem como Schulz.',
+      },
+    ],
+    daysLater: 'Semanas depois',
+    choices: [
+      {
+        id: 'quadricula',
+        label: 'Dar a Schulz a quadrícula: guarnições, aldeamentos e protecção das populações.',
+        effects: { reservas: -35, guine: { controlo: 1.4, apoio: 0.8, guerrilha: -0.3 }, meters: { exercito: 0.3 }, flags: { quadriculaGuine: true } },
+        outcome:
+          'Schulz divide a província em quadrículas, cobre as tabancas com guarnições e põe os soldados a cavar poços e a abrir estradas. As grandes colunas desaparecem do mapa. O PAIGC continua a entrar pelo rio e pela fronteira, mas encontra menos quem lhe dê jantar e mais quem avise a guarnição.',
+      },
+      {
+        id: 'ofensiva',
+        label: 'Manter as grandes operações: fogo sobre as bases do PAIGC.',
+        effects: { guine: { controlo: -0.5, guerrilha: -1, apoio: -0.5 }, meters: { autoridade: 0.3 }, flags: { ofensivaGuine: true } },
+        outcome:
+          'O Governo autoriza novas operações de grande envergadura, com fogo de artilharia e aviação sobre as bases do PAIGC. Algumas bases são destruídas; outras reaparecem noutro bolão. A população das bolanhas aprende a afastar-se dos dois lados.',
+      },
+      {
+        id: 'politica',
+        label: 'Autorizar Schulz a abrir contactos com chefes das tabancas e com enviados do PAIGC.',
+        effects: { guine: { apoio: 0.6 }, meters: { internacional: 0.4, autoridade: -0.3 }, flags: { contactosGuine1964: true } },
+        outcome:
+          'Schulz recebe chefes de tabanca em Bissau e, por interposta pessoa, manda dizer a Conacri que ouve propostas. Nada fica assinado; em Lisboa, a ala dura cheira a traição. Mas em Nova Iorque e em Londres, alguns diplomatas tomam nota de que existe alguém na Guiné disposto a falar.',
+      },
+    ],
+  },
+  {
+    id: 't11_chai',
+    turn: 11,
+    eyebrow: 'Cabo Delgado e Niassa · Moçambique',
+    dateLabel: '25 de setembro de 1964',
+    title: 'Chai',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '25 de Setembro de 1964. Na noite de 24 para 25, a FRELIMO ataca Cóbue, no Niassa, e Chai, em Cabo Delgado. A terceira frente da guerra abriu-se em Moçambique. Um mês depois, a Zâmbia fica independente e Tete e o Niassa passam a ter fronteira aberta.',
+      },
+      {
+        kind: 'document',
+        text: 'COMUNICADO DO COMANDO DE MOÇAMBIQUE — «Grupos armados atacaram postos em Cóbue e Chai. A FRELIMO reivindica os ataques. A província tem pouco mais de vinte mil homens para cobrir um território do tamanho da França.»',
+      },
+      {
+        kind: 'speech',
+        speaker: 'José Augusto da Costa Almeida',
+        role: 'Governador-Geral de Moçambique',
+        portrait: 'almeida',
+        text: 'Senhor Presidente, o Norte é grande, a tropa é pouca e a fronteira com a Tanzânia não tem muro. Ou mandamos meios e estradas para o planalto dos Macondes, ou a FRELIMO instala-se lá como se estivesse em casa.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Em Lisboa, a notícia chega ao mesmo tempo que os relatórios da Guiné e de Angola. O País tem agora três frentes — e um Exército que ainda pensa como se tivesse uma.',
+      },
+    ],
+    daysLater: 'Semanas depois',
+    choices: [
+      {
+        id: 'reforcar',
+        label: 'Mandar reforços para o Norte de Moçambique e abrir estradas para o planalto.',
+        effects: { reservas: -45, mocambique: { controlo: -4, guerrilha: 7, apoio: -1 }, meters: { exercito: 0.4 } },
+        outcome:
+          'Seguem para o Norte dois batalhões, engenheiros e uma companhia de caçadores. As estradas avançam devagar entre o Rovuma e o Messalo; a FRELIMO recua para as matas do planalto e evita o choque. O Governador escreve que o Norte tem agora uma oportunidade — e continua a precisar de tudo.',
+      },
+      {
+        id: 'esperar',
+        label: 'Confiar no dispositivo existente: a FRELIMO é um grupo pequeno.',
+        effects: { mocambique: { controlo: -8, guerrilha: 11, apoio: -2.5 }, meters: { autoridade: 0.2, exercito: -0.3 } },
+        outcome:
+          'O Governo decide que Moçambique tem homens suficientes. Nas semanas seguintes, os ataques multiplicam-se em Cabo Delgado e no Niassa, e as povoações do planalto dos Macondes começam a ver passar grupos armados que ninguém persegue. A três frentes, o Exército começa a esticar-se.',
+      },
+      {
+        id: 'dialogo',
+        label: 'Propor um plano de desenvolvimento para o Norte e abrir canal com a FRELIMO.',
+        effects: { mocambique: { controlo: -6, guerrilha: 9, apoio: -1.5 }, meters: { internacional: 0.5, opiniao: 0.2, autoridade: -0.3 }, flags: { dialogoMocambique1964: true } },
+        outcome:
+          'O Governo aprova um plano de escolas, saúde e estradas para o Norte e, por intermediários em Dar es Salaam, faz saber que ouviria uma proposta da FRELIMO. A resposta é fria: liberdade e independência. Os ataques continuam; a proposta fica em cima da mesa de Lisboa como uma porta entreaberta.',
+      },
+    ],
+  },
+  {
+    id: 't12_delgado',
+    turn: 12,
+    eyebrow: 'Olivença · Fronteira com Espanha',
+    dateLabel: '13 de fevereiro de 1965',
+    title: 'Treze de Fevereiro',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '13 de Fevereiro de 1965. Humberto Delgado, o general sem medo, é morto perto de Olivença, do outro lado da fronteira espanhola, junto com a sua secretária brasileira Arajaryr Campos. A PIDE segue-o há meses; em Lisboa, ninguém assume o crime — e todos sabem quem o podia ter mandado.',
+      },
+      {
+        kind: 'document',
+        text: 'NOTA DA PIDE — «O general Humberto Delgado e a sua secretária foram encontrados sem vida em Villar de Maçada. Prosseguem as investigações. A polícia política não confirma nem desmente qualquer participação.»',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Nuno de Vasconcelos',
+        role: 'Chefe de Gabinete',
+        portrait: 'aide',
+        text: 'Senhor Presidente, a oposição em Paris e no Brasil vai chamar-lhe assassinato. A imprensa estrangeira também. Se o Governo ficar em silêncio, o silêncio será lido como confissão; se abrir inquérito, os jornais vão perguntar quem deu a ordem.',
+      },
+      {
+        kind: 'narrator',
+        text: 'O corpo de Arajaryr Campos fica dois dias por identificar. A oposição tem agora um mártir; o Governo, um problema que não se resolve com censura.',
+      },
+    ],
+    daysLater: 'Dias depois',
+    choices: [
+      {
+        id: 'silencio',
+        label: 'Guardar silêncio oficial: não comentar a morte nem abrir inquérito.',
+        effects: { meters: { autoridade: 0.3, internacional: -0.6, opiniao: -0.4 }, flags: { delgadoSilencio: true } },
+        outcome:
+          'A imprensa portuguesa publica três linhas e uma nota de condolências à família. Em Paris e no Rio de Janeiro, a oposição enche salas e jornais com o nome de Delgado; em Nova Iorque, os delegados africanos citam o crime como prova de que Portugal não mudou. O silêncio de Lisboa fala mais alto do que qualquer comunicado.',
+      },
+      {
+        id: 'inquerito',
+        label: 'Abrir um inquérito e deixar a imprensa noticiar a morte.',
+        effects: { meters: { internacional: 0.6, opiniao: 0.4, autoridade: -0.4, ordem: -0.2 }, flags: { delgadoInquerito: true } },
+        outcome:
+          'O Governo promete apurar responsabilidades e levanta a censura sobre a notícia. Os jornais estrangeiros registam a novidade; a oposição divide-se entre quem acredita no inquérito e quem o chama farsa. Em Lisboa, a PIDE recebe o processo com um silêncio gelado.',
+      },
+      {
+        id: 'propaganda',
+        label: 'Atribuir a morte a ajustes de contas da oposição e à imprensa estrangeira.',
+        effects: { meters: { autoridade: 0.4, ordem: 0.3, internacional: -0.8, opiniao: -0.3 }, flags: { delgadoPropaganda: true } },
+        outcome:
+          'A imprensa da situação escreve que Delgado foi vítima dos seus próprios aliados e que a imprensa estrangeira inventa crimes para desacreditar Portugal. Em Lisboa, poucos acreditam; em Londres e em Nova Iorque, ninguém. O nome de Delgado entra na história da oposição como uma acusação permanente.',
+      },
+    ],
+  },
+  {
+    id: 't12_orgulhosamente',
+    turn: 12,
+    eyebrow: 'Posse da União Nacional · Lisboa',
+    dateLabel: '18 de fevereiro de 1965',
+    title: 'Orgulhosamente sós',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '18 de Fevereiro de 1965. Cinco dias depois da morte de Delgado, o Presidente do Conselho discursa na posse da direcção da União Nacional. Fala do esforço de defesa — três milhões e meio de contos por ano, mais centenas de milhares das províncias — e dos quatro anos de luta.',
+      },
+      {
+        kind: 'document',
+        text: 'DISCURSO DE 18 DE FEVEREIRO DE 1965 — «Os portugueses europeus e africanos combatemos sem espectáculo e sem alianças, orgulhosamente sós.» Mais adiante: «em quatro anos de lutas»; e admite que «nos sete anos a seguir» o País não poderá evitar opções.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Nuno de Vasconcelos',
+        role: 'Chefe de Gabinete',
+        portrait: 'aide',
+        text: 'Senhor Presidente, a frase vai correr o mundo. O Ultramar está cansado, a Economia cresce mas emigra, e lá fora dizem que Portugal está cada vez mais só. O senhor quer acentuar essa solidão — ou abrir uma porta que se possa atravessar?',
+      },
+      {
+        kind: 'narrator',
+        text: 'A Rua aplaude a frase. Em Londres e em Washington, os jornais escrevem que Portugal se isolou. No Ultramar, três frentes esperam pelo próximo orçamento.',
+      },
+    ],
+    daysLater: 'Na semana seguinte',
+    choices: [
+      {
+        id: 'firmeza',
+        label: 'Acentuar a linha: orgulhosamente sós, sem negociar com a ONU.',
+        effects: { meters: { autoridade: 0.6, ordem: 0.3, internacional: -0.6 }, flags: { orgulhosamente1965: true } },
+        outcome:
+          'O discurso fica como está, e o Governo repete-o em cada ocasião. Em Lisboa, os jornais da situação falam de dignidade; no estrangeiro, de teimosia. Os aliados continuam a vender o que podem e a condenar o que devem. Portugal entra no quinto ano de guerra sem uma porta política à vista.',
+      },
+      {
+        id: 'abertura',
+        label: 'Manter a firmeza no discurso, mas abrir discretamente a porta a uma solução política.',
+        effects: { meters: { internacional: 0.6, opiniao: 0.4, autoridade: -0.3 }, flags: { abertura1965: true } },
+        outcome:
+          'Ao lado da firmeza, o gabinete começa a estudar o que poderia ser uma solução política: autonomia, consulta, negociação em condições. Os generais e os colonos desconfiam; em Londres e em Nova Iorque, alguns diplomatas voltam a atender os telefonemas de Lisboa com curiosidade.',
+      },
+      {
+        id: 'reformar',
+        label: 'Anunciar uma remodelação: Silva Cunha no Ultramar, Correia de Oliveira na Economia, Ulisses Cortês nas Finanças.',
+        effects: { meters: { economia: 0.4, autoridade: 0.3, internacional: 0.2 }, flags: { reformaGoverno1965: true } },
+        outcome:
+          'Em Março, o Governo remodela-se: Joaquim da Silva Cunha assume o Ultramar, José Gonçalo Correia de Oliveira a Economia e, em Junho, Ulisses Cortês as Finanças. O País nota que o Presidente do Conselho continua a mandar; os ministros novos juram fidelidade e prometem eficiência. A guerra continua igual.',
+      },
+    ],
+  },
+  {
+    id: 't13_aguia',
+    turn: 13,
+    eyebrow: 'Planalto dos Macondes · Cabo Delgado',
+    dateLabel: 'Agosto de 1965',
+    title: 'Águia',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Agosto de 1965. A Operação Águia cumpre as últimas fases no planalto dos Macondes, entre o Rovuma e o Messalo: o Agrupamento 23, com BCaç 558 e BCaç de Nampula, artilharia e aviação, varre o planalto há semanas. A FRELIMO não dá batalha: recua, dispersa-se e leva a população consigo.',
+      },
+      {
+        kind: 'document',
+        text: 'COMUNICADO DO COMANDO DE MOÇAMBIQUE — «As fases Águia Branca, Amarela, d’Ouro e Vermelha cumpriram os objectivos. As baixas portuguesas são de cerca de dez mortos e quarenta e cinco feridos. Os principais postos de Mueda, Nangololo, Diaca e Mocímboa do Rovuma mantêm-se guarnecidos.»',
+      },
+      {
+        kind: 'speech',
+        speaker: 'José Augusto da Costa Almeida',
+        role: 'Governador-Geral de Moçambique',
+        portrait: 'almeida',
+        text: 'Senhor Presidente, tomámos os postos e perdemos o planalto. A guerrilha evita a batalha e leva a população; quando os nossos homens saem, ficam as bases vazias e o mato de novo.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Em Julho, o Colégio Eleitoral reelegeu Américo Tomás para o mandato de 1965–1972. Em Novembro haverá eleições legislativas; a União Nacional apresenta-se sem concorrência. No planalto, a guerra não espera por eleições.',
+      },
+    ],
+    daysLater: 'Semanas depois',
+    choices: [
+      {
+        id: 'continuar',
+        label: 'Prosseguir as grandes varreduras no planalto.',
+        effects: { reservas: -50, mocambique: { controlo: 1.2, guerrilha: -0.5, apoio: -1.2 }, meters: { exercito: 0.3 }, flags: { aguiaContinuar: true } },
+        outcome:
+          'O Governo autoriza novas varreduras e mais fogo sobre o planalto. As bases da FRELIMO são desalojadas; os guerrilheiros dispersam-se e reaparecem noutro sector. A população dos Macondes foge para as matas e para a Tanzânia, e o planalto fica sem quem trabalhe a terra nem quem informe os portugueses.',
+      },
+      {
+        id: 'aldeamentos',
+        label: 'Parar as varreduras e fixar homens, escolas e saúde no planalto.',
+        effects: { mocambique: { controlo: 0.4, apoio: 1, guerrilha: 0.3 }, meters: { autoridade: 0.2 }, flags: { aldeamentosMocambique: true } },
+        outcome:
+          'O Governo suspende as grandes operações e manda fixar postos administrativos, professores e enfermeiros no planalto. É pouco, é lento e não dá manchetes; nas povoações onde há médico e escola, a FRELIMO começa a encontrar menos portas abertas.',
+      },
+      {
+        id: 'retirar',
+        label: 'Retirar para os principais postos e poupar a tropa.',
+        effects: { mocambique: { controlo: -1, guerrilha: 0.2, apoio: -0.3 }, reservas: 20, meters: { autoridade: -0.2 } },
+        outcome:
+          'As forças regressam aos principais postos e o planalto fica entregue a si próprio. A tropa descansa e o Tesouro respira; em Lisboa, os jornais falam de «consolidação». Nas matas dos Macondes, a FRELIMO volta a instalar-se.',
+      },
+    ],
+  },
+  {
+    id: 't14_udi',
+    turn: 14,
+    eyebrow: 'Salisbury · Londres · Nova Iorque',
+    dateLabel: '11 de novembro de 1965',
+    title: 'Onze de Novembro',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '11 de Novembro de 1965. Ian Smith declara unilateralmente a independência da Rodésia. O Reino Unido fala em sanções, petróleo e bloqueio naval no canal da Beira; Lisboa recusa aderir, troca Londres por Salisbury e aproxima-se de Pretória. A 23 de Novembro, o Conselho de Segurança aprova a Resolução 218, que volta a condenar Portugal — sete votos a favor, quatro abstenções.',
+      },
+      {
+        kind: 'document',
+        text: 'RESOLUÇÃO 218 (1965) — «... deplora a atitude de Portugal, considera que a situação nos territórios sob a sua administração constitui uma ameaça à paz e à segurança internacionais e apela a todos os Estados para que se abstenham de prestar assistência que permita a Portugal continuar a sua política.»',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Alberto Franco Nogueira',
+        role: 'Ministro dos Negócios Estrangeiros',
+        portrait: 'nogueira',
+        text: 'Senhor Presidente, Londres quer que nos juntemos às sanções contra a Rodésia. Se o fizermos, perdemos o corredor de Moçambique e ficamos à mercê de um Governo que já nos condenou na ONU. Se recusarmos, ficamos mais perto de Salisbury e mais longe de Londres.',
+      },
+      {
+        kind: 'narrator',
+        text: 'A 7 de Novembro, a União Nacional venceu todas as cadeiras da Assembleia Nacional. Em Moçambique, a fronteira com a Rodésia é a única estrada que ainda liga o Norte ao mar sem passar por adversários. Em Lisboa, ninguém quer perder essa estrada.',
+      },
+    ],
+    daysLater: 'Dias depois',
+    choices: [
+      {
+        id: 'recusar_sancoes',
+        label: 'Recusar as sanções contra a Rodésia e manter abertas as fronteiras de Moçambique.',
+        effects: { meters: { autoridade: 0.5, ordem: 0.3, economia: 0.2, internacional: -1 }, flags: { recusaSancoesRodesia: true } },
+        outcome:
+          'Portugal recusa aderir às sanções e mantém o tráfego de petróleo e mercadorias por Moçambique. Em Londres, a aliança de seis séculos fica reduzida a palavras; em Salisbury e em Pretória, Lisboa ganha amigos que não a defendem na ONU. A Resolução 218 é arquivada sem resposta.',
+      },
+      {
+        id: 'aderir',
+        label: 'Aderir às sanções e à Beira patrol, ao lado de Londres.',
+        effects: { meters: { internacional: 1.2, autoridade: -0.5, economia: -0.5, exercito: -0.2 }, flags: { sancoesRodesia: true } },
+        outcome:
+          'Contra a ala dura e contra os interesses do corredor de Moçambique, Portugal junta-se às sanções. Londres agradece em notas discretas; em Nova Iorque, a delegação portuguesa deixa de estar completamente sozinha. Em Moçambique, as tropas passam a ter de vigiar também a fronteira ocidental, e os colonos falam de traição.',
+      },
+      {
+        id: 'mediar',
+        label: 'Oferecer mediação discreta entre Londres e Salisbury, sem sanções nem ruptura.',
+        effects: { meters: { internacional: 0.4, autoridade: -0.2 }, flags: { mediacaoRodesia: true } },
+        outcome:
+          'Lisboa oferece-se como intermediário discreto entre Londres e Salisbury. Nem Londres nem Salisbury levam a oferta a sério; em Nova Iorque, a delegação portuguesa evita o pior da Resolução 218. Em Moçambique, nada muda: a fronteira continua aberta e a guerra continua.',
+      },
+    ],
+  },
   ...PRIVATE_SCENES,
 ];

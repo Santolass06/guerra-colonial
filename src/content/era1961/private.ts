@@ -42,6 +42,24 @@ export const PRIVATE_DELTAS: Record<string, PrivateDelta> = {
   'priv_t8:mesa': { saude: 5, casa: 8 },
   'priv_t8:igreja': { saude: 3, casa: 4 },
   'priv_t8:gabinete': { saude: -6, casa: -4 },
+  'priv_t9:jantar': { saude: 5, casa: 7 },
+  'priv_t9:ministros': { saude: -2, casa: -2 },
+  'priv_t9:trabalhar': { saude: -6, casa: -3 },
+  'priv_t10:ferias': { saude: 1, casa: -2 },
+  'priv_t10:adiar': { saude: -1, casa: 1 },
+  'priv_t10:visitar': { saude: 4, casa: 7 },
+  'priv_t11:mesa': { saude: 5, casa: 8 },
+  'priv_t11:igreja': { saude: 3, casa: 4 },
+  'priv_t11:gabinete': { saude: -6, casa: -4 },
+  'priv_t12:visitar': { saude: 2, casa: 7 },
+  'priv_t12:tratamento': { saude: 0, casa: 3 },
+  'priv_t12:telefonar': { saude: -2, casa: -6 },
+  'priv_t13:fundao': { saude: 4, casa: 6 },
+  'priv_t13:cartas': { saude: 2, casa: 4 },
+  'priv_t13:rotina': { saude: -2, casa: -3 },
+  'priv_t14:mesa': { saude: 5, casa: 8 },
+  'priv_t14:igreja': { saude: 3, casa: 4 },
+  'priv_t14:gabinete': { saude: -6, casa: -4 },
 };
 
 export interface PrivateStats {
@@ -60,7 +78,7 @@ function clampPct(n: number): number {
 export function privateStats(state: GameState): PrivateStats {
   let saude = PRIVATE_BASE.saude;
   let casa = PRIVATE_BASE.casa;
-  for (let t = 0; t <= 8; t++) {
+  for (let t = 0; t <= 14; t++) {
     const choice = state.flags[`priv_t${t}`];
     if (typeof choice !== 'string') continue;
     const d = PRIVATE_DELTAS[`priv_t${t}:${choice}`];
@@ -146,6 +164,44 @@ export function privateEpilogue(state: GameState): string {
     parts.push('Na missa do Galo de 1963, Salazar voltou a pé para São Bento, de colarinho levantado, ao lado do Dr. Antero.');
   } else if (state.flags.priv_t8 === 'gabinete') {
     parts.push('Na noite de Natal de 1963, a luz do gabinete ficou acesa até de madrugada; o jantar esfriou na mesa da cozinha.');
+  }
+  if (state.flags.priv_t9 === 'jantar') {
+    parts.push('Nos setenta e cinco anos, voltou a haver bolo de azeite e vinho do Dão à mesa da cozinha.');
+  } else if (state.flags.priv_t9 === 'ministros' || state.flags.priv_t9 === 'trabalhar') {
+    parts.push('Nos setenta e cinco anos, o bolo de azeite ficou outra vez na mesa da cozinha, coberto por um pano.');
+  }
+  if (state.flags.priv_t10 === 'visitar') {
+    parts.push('No Verão de 1964, Salazar levou D. Emília ao Ribatejo e almoçou com a família dela debaixo de uma parreira.');
+  } else if (state.flags.priv_t10 === 'ferias') {
+    parts.push('Na semana em que D. Emília foi ao Ribatejo, D. Helena levou-lhe sopa a São Bento todas as noites.');
+  } else if (state.flags.priv_t10 === 'adiar') {
+    parts.push('D. Emília adiou a viagem ao Ribatejo; a casa continuou arrumada e silenciosa como sempre.');
+  }
+  if (state.flags.priv_t11 === 'mesa' || state.flags.priv_t11 === 'igreja') {
+    parts.push('O Natal de 1964 foi passado com o Dr. Antero à mesa ou a caminho da missa do Galo.');
+  } else if (state.flags.priv_t11 === 'gabinete') {
+    parts.push('Na noite de Natal de 1964, Salazar ficou no gabinete e o bacalhau esfriou na mesa da cozinha.');
+  }
+  if (state.flags.priv_t12 === 'visitar') {
+    parts.push('Quando o Dr. Antero teve o ataque do coração, em Abril de 1965, Salazar foi ao Fundão visitá-lo — e ficou dois dias.');
+  } else if (state.flags.priv_t12 === 'tratamento') {
+    parts.push('Quando o Dr. Antero adoeceu, Salazar mandou o melhor médico de Lisboa ao Fundão e pagou o tratamento.');
+  } else if (state.flags.priv_t12 === 'telefonar') {
+    parts.push('Quando o Dr. Antero adoeceu, Salazar telefonou-lhe e voltou aos despachos; o telefone ficou poucos minutos.');
+  }
+  if (state.flags.priv_t13 === 'fundao') {
+    parts.push('Em Agosto, passou dois dias à cabeceira do amigo no Fundão, a jogar às cartas e a ouvir histórias de Coimbra.');
+  } else if (state.flags.priv_t13 === 'cartas') {
+    parts.push('Em Agosto, escreveu ao Dr. Antero todas as semanas, com a letra miúda de sempre.');
+  } else if (state.flags.priv_t13 === 'rotina') {
+    parts.push('Em Agosto, a rotina de São Bento voltou a fechar-se sobre si própria; a cadeira do Dr. Antero ficou vazia.');
+  }
+  if (state.flags.priv_t14 === 'mesa') {
+    parts.push('A última noite de 1965 foi passada à mesa da cozinha, com D. Emília e o Dr. Antero, sem telefones nem telegramas.');
+  } else if (state.flags.priv_t14 === 'igreja') {
+    parts.push('A última noite de 1965 foi passada na missa do Galo, com o Dr. Antero a seu lado e a cidade em silêncio.');
+  } else if (state.flags.priv_t14 === 'gabinete') {
+    parts.push('A última noite de 1965 foi passada no gabinete, com três telegramas de Moçambique em cima da mesa.');
   }
   return parts.join(' ');
 }
@@ -613,6 +669,300 @@ export const PRIVATE_SCENES: SceneDef[] = [
         effects: { flags: { priv_t8: 'gabinete' }, meters: { autoridade: 0.5 } },
         outcome:
           'A luz do gabinete fica acesa até de madrugada. Sobre a mesa, três telegramas de Bissau e um relatório de Angola. D. Emília deixa-lhe um prato tapado à porta; quando o levanta, às duas da manhã, o bacalhau está frio.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t9',
+    turn: 9,
+    eyebrow: 'Residência de São Bento · Setenta e cinco anos',
+    dateLabel: 'Abril de 1964',
+    title: 'Os setenta e cinco anos',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Abril de 1964. O Presidente do Conselho faz setenta e cinco anos. D. Emília pôs na mesa da cozinha um bolo de azeite e o Dr. Antero chegou do Fundão com uma garrafa de vinho do Dão e uma história nova sobre Coimbra.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Antero Guedes',
+        role: 'Médico e amigo de Coimbra',
+        portrait: 'guedes',
+        text: 'Setenta e cinco anos, e Vossa Excelência ainda quer governar o mundo sozinho. Deixe-me dizer-lhe uma coisa: o mundo não se governa sozinho, mas também não se deixa. Coma o bolo e durma oito horas esta noite.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Emília Pais',
+        role: 'Governanta da residência de São Bento',
+        portrait: 'emilia',
+        text: 'Senhor Presidente, os cartões dos ministros já estão no gabinete. A mesa da cozinha está posta para três. Diga o senhor o que prefere.',
+      },
+    ],
+    daysLater: 'Na manhã seguinte',
+    choices: [
+      {
+        id: 'jantar',
+        label: 'Jantar com os dois à mesa da cozinha, sem telefones nem despachos.',
+        effects: { flags: { priv_t9: 'jantar' } },
+        outcome:
+          'Comem sopa, bolo de azeite e queijo. O Dr. Antero conta a história nova e D. Emília ri como há muito não se ouvia em São Bento. Às onze horas, ninguém fala de guerra nem de Ministério.',
+      },
+      {
+        id: 'ministros',
+        label: 'Receber os cumprimentos dos ministros e voltar aos despachos.',
+        effects: { flags: { priv_t9: 'ministros' }, meters: { autoridade: 0.4 } },
+        outcome:
+          'Os ministros passam pelo gabinete em fila; o Dr. Antero espera na cozinha com D. Emília, e às cinco da tarde desiste e volta para o Fundão. O bolo fica intacto debaixo de um pano.',
+      },
+      {
+        id: 'trabalhar',
+        label: 'Trabalhar até tarde: há três frentes e um Orçamento para fechar.',
+        effects: { flags: { priv_t9: 'trabalhar' }, meters: { autoridade: 0.4 } },
+        outcome:
+          'A luz do gabinete fica acesa até à uma da manhã. D. Emília guarda uma fatia de bolo numa caixa de lata e escreve no papel: «para amanhã». Amanhã não é comido.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t10',
+    turn: 10,
+    eyebrow: 'Residência de São Bento · A semana sem D. Emília',
+    dateLabel: 'Agosto de 1964',
+    title: 'A semana sem D. Emília',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Agosto de 1964. D. Emília pede licença para passar uma semana no Ribatejo, na terra, com a irmã doente. Faz anos que não falta a São Bento; diz que a sobrinha a substitui, e que D. Helena se ofereceu para levar as refeições.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Emília Pais',
+        role: 'Governanta da residência de São Bento',
+        portrait: 'emilia',
+        text: 'Senhor Presidente, é só uma semana. A sobrinha sabe onde está tudo e D. Helena fica de olho. Se o senhor preferir que eu não vá, eu não vou — mas a minha irmã já tem oitenta anos.',
+      },
+      {
+        kind: 'narrator',
+        text: 'A casa de São Bento fica de repente maior sem D. Emília: os corredores compridos, a cozinha silenciosa, a mesa posta para um só prato.',
+      },
+    ],
+    daysLater: 'Na manhã seguinte',
+    choices: [
+      {
+        id: 'ferias',
+        label: 'Dar-lhe a semana e ficar em São Bento com D. Helena a levar as refeições.',
+        effects: { flags: { priv_t10: 'ferias' } },
+        outcome:
+          'D. Emília parte para o Ribatejo com uma cesta de fruta. Na semana seguinte, D. Helena traz a sopa todas as noites às oito e meia, sempre com uma pergunta sobre o arquivo para não deixar o silêncio entrar. D. Emília volta com um ramo de alecrim e cheiro a terra.',
+      },
+      {
+        id: 'adiar',
+        label: 'Pedir-lhe que adie a viagem para o Outono.',
+        effects: { flags: { priv_t10: 'adiar' } },
+        outcome:
+          'D. Emília acena e volta para a cozinha. Escreve à irmã que só vai quando for possível; a casa continua arrumada, quente e muda. Durante semanas, ninguém em São Bento fala da irmã doente — nem ela.',
+      },
+      {
+        id: 'visitar',
+        label: 'Levar D. Emília de automóvel ao Ribatejo e almoçar com a família dela.',
+        effects: { flags: { priv_t10: 'visitar' } },
+        outcome:
+          'O automóvel sai de São Bento numa manhã de Agosto, sem escolta e sem imprensa. Na casa da irmã de D. Emília há uma parreira, cabrito assado e crianças que não acreditam em quem está à mesa. Salazar come duas vezes e à tarde joga às cartas com o cunhado.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t11',
+    turn: 11,
+    eyebrow: 'Residência de São Bento · Noite de Natal de 1964',
+    dateLabel: 'Dezembro de 1964',
+    title: 'O Natal de 1964',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '24 de Dezembro de 1964. Três frentes de guerra, um Ultramar cansado e um País que emigra. Em São Bento, D. Emília pôs a toalha boa na mesa da cozinha e o Dr. Antero chegou ao fim da tarde com um saco de castanhas e uma garrafa de vinho do Dão.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t10 === 'visitar',
+        text: 'A família de D. Emília mandou um cabaz de Natal com queijo, chouriço e um bolo caseiro. A cozinha cheira a casa de gente.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Antero Guedes',
+        role: 'Médico e amigo de Coimbra',
+        portrait: 'guedes',
+        text: 'Vossa Excelência faz anos em Abril, mas hoje é a noite mais comprida do ano. As castanhas levam meia hora; a missa é à meia-noite. E a guerra pode esperar por uma consoada, que já esperou por mais.',
+      },
+    ],
+    daysLater: 'Na manhã de Natal',
+    choices: [
+      {
+        id: 'mesa',
+        label: 'Sentar-se à mesa da cozinha e deixar que falem eles.',
+        effects: { flags: { priv_t11: 'mesa' } },
+        outcome:
+          'Comem bacalhau, castanhas e arroz doce. O Dr. Antero conta histórias do Fundão e D. Emília ri até lhe doerem as costas. Salazar ouve mais do que fala; quando dá por si, passou da meia-noite e ninguém lhe lembrou os telegramas.',
+      },
+      {
+        id: 'igreja',
+        label: 'Ir à missa do Galo com o Dr. Antero e voltar a pé para casa.',
+        effects: { flags: { priv_t11: 'igreja' } },
+        outcome:
+          'Os dois sobem a pé até São Bento, de colarinho levantado contra o frio. Na rua, poucos os reconhecem; os que reconhecem param e fazem continência. Salazar pergunta ao Dr. Antero se ainda se lembra do latim do primeiro ano.',
+      },
+      {
+        id: 'gabinete',
+        label: 'Cear depressa e fechar-se no gabinete: há relatórios de três teatros.',
+        effects: { flags: { priv_t11: 'gabinete' }, meters: { autoridade: 0.5 } },
+        outcome:
+          'A luz do gabinete fica acesa até de madrugada. Sobre a mesa, relatórios de Angola, da Guiné e de Moçambique. D. Emília deixa-lhe um prato tapado à porta; quando o levanta, às duas da manhã, o bacalhau está frio.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t12',
+    turn: 12,
+    eyebrow: 'Residência de São Bento · Abril de 1965',
+    dateLabel: 'Abril de 1965',
+    title: 'O coração do Dr. Antero',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Abril de 1965. D. Emília entra no gabinete com um telegrama do Fundão: o Dr. Antero sofreu um ataque do coração e está acamado em casa, aos cuidados do médico da vila.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Emília Pais',
+        role: 'Governanta da residência de São Bento',
+        portrait: 'emilia',
+        text: 'Senhor Presidente, o Dr. Antero tem setenta e três anos e mora longe dos médicos de Lisboa. A irmã dele pede-me que lhe diga. Eu fiz o meu ofício: disse-lhe.',
+      },
+      {
+        kind: 'narrator',
+        text: 'O Dr. Antero é dos poucos que lhe falam pelo nome e sem cerimónia. À distância de um telegrama, a amizade fica reduzida a uma decisão: ir, mandar, ou telefonar.',
+      },
+    ],
+    daysLater: 'Na manhã seguinte',
+    choices: [
+      {
+        id: 'visitar',
+        label: 'Ir ao Fundão, de automóvel, visitá-lo.',
+        effects: { flags: { priv_t12: 'visitar' } },
+        outcome:
+          'O automóvel faz a estrada do Fundão numa manhã de Abril. O Dr. Antero está na cama, mais magro, com a mão fria; ao ver Salazar à porta, tenta endireitar-se e ralha com ele por causa das curvas. Ficam duas horas à conversa. Na despedida, o médico diz: «Volte para Lisboa, António. E coma.»',
+      },
+      {
+        id: 'tratamento',
+        label: 'Mandar o melhor médico de Lisboa ao Fundão e pagar o tratamento.',
+        effects: { flags: { priv_t12: 'tratamento' } },
+        outcome:
+          'Um médico de Lisboa segue no primeiro comboio para o Fundão, com instruções para não poupar despesas. O Dr. Antero recupera devagar e manda dizer que agradece — e que não era preciso tanto aparato por um coração velho.',
+      },
+      {
+        id: 'telefonar',
+        label: 'Telefonar-lhe e continuar a trabalhar: há três frentes e o Governo.',
+        effects: { flags: { priv_t12: 'telefonar' }, meters: { autoridade: 0.3 } },
+        outcome:
+          'A chamada dura três minutos. A voz do Dr. Antero está fraca; ele pergunta pelos despachos e manda-o trabalhar. Quando desliga, Salazar fica um momento com a mão no auscultador — e depois volta à mesa. As cartas para o Fundão passam a ser escritas por D. Emília.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t13',
+    turn: 13,
+    eyebrow: 'Residência de São Bento · Agosto de 1965',
+    dateLabel: 'Agosto de 1965',
+    title: 'A cadeira vazia',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Agosto de 1965. O Dr. Antero ainda não pode viajar e a mesa da cozinha de São Bento tem uma cadeira vazia. D. Emília põe o prato dele por hábito e depois tira-o, sem dizer nada.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t12 === 'visitar',
+        text: 'Desde a visita ao Fundão, chega uma carta do médico todas as semanas. A letra treme um pouco, mas as opiniões continuam firmes.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'D. Emília Pais',
+        role: 'Governanta da residência de São Bento',
+        portrait: 'emilia',
+        text: 'Senhor Presidente, o Dr. Antero escreveu a perguntar se o senhor ainda se lembra de jogar às cartas. Eu não sei o que lhe hei-de responder. O senhor é que sabe.',
+      },
+    ],
+    daysLater: 'Na manhã seguinte',
+    choices: [
+      {
+        id: 'fundao',
+        label: 'Passar dois dias no Fundão, à cabeceira do amigo.',
+        effects: { flags: { priv_t13: 'fundao' } },
+        outcome:
+          'Salazar chega ao Fundão numa tarde quente e fica dois dias. Jogam às cartas, discutem Coimbra e o preço das coisas, e o Dr. Antero conta-lhe como era a vida de estudante em 1910. Na despedida, o médico acompanha-o até ao portão, de bengala, e não diz nada.',
+      },
+      {
+        id: 'cartas',
+        label: 'Escrever-lhe todas as semanas, com a letra de sempre.',
+        effects: { flags: { priv_t13: 'cartas' } },
+        outcome:
+          'Todas as semanas, D. Emília leva ao correio um envelope com a letra miúda do Presidente do Conselho. O Dr. Antero responde por postal, duas ou três linhas: «Recebida. Estou melhor. Não trabalhe tanto.»',
+      },
+      {
+        id: 'rotina',
+        label: 'Voltar à rotina de sempre: os despachos não esperam por amigos.',
+        effects: { flags: { priv_t13: 'rotina' }, meters: { autoridade: 0.3 } },
+        outcome:
+          'A cadeira continua vazia à mesa da cozinha. D. Emília deixa de pôr o prato. Em São Bento, a rotina fecha-se sobre si própria, arrumada e silenciosa; ao fim de um mês, já ninguém fala do Dr. Antero em voz alta.',
+      },
+    ],
+  },
+  {
+    id: 'priv_t14',
+    turn: 14,
+    eyebrow: 'Residência de São Bento · Noite de Natal de 1965',
+    dateLabel: 'Dezembro de 1965',
+    title: 'O Natal de 1965',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '24 de Dezembro de 1965. O ano fecha com três guerras, uma Rodésia independente e um País cada vez mais só. Em São Bento, D. Emília pôs a toalha boa na mesa da cozinha e o Dr. Antero, ainda de bengala, chegou do Fundão com um saco de castanhas.',
+      },
+      {
+        kind: 'narrator',
+        when: (s) => s.flags.priv_t13 === 'rotina',
+        text: 'Desde Agosto que o Dr. Antero não vinha a São Bento. Esta noite bateu à porta sem telefonar, como nos velhos tempos.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Antero Guedes',
+        role: 'Médico e amigo de Coimbra',
+        portrait: 'guedes',
+        text: 'Vossa Excelência faz anos em Abril, mas hoje é a noite mais comprida do ano. Já tenho setenta e três anos e uma bengala; o senhor tem setenta e seis e três guerras. Assemos as castanhas e não falemos de política.',
+      },
+    ],
+    daysLater: 'Na manhã de Natal',
+    choices: [
+      {
+        id: 'mesa',
+        label: 'Sentar-se à mesa da cozinha e deixar que falem eles.',
+        effects: { flags: { priv_t14: 'mesa' } },
+        outcome:
+          'Comem bacalhau, castanhas e arroz doce. O Dr. Antero conta histórias do Fundão e D. Emília ri até lhe doerem as costas. Salazar ouve mais do que fala; quando dá por si, passou da meia-noite e ninguém lhe lembrou os telegramas.',
+      },
+      {
+        id: 'igreja',
+        label: 'Ir à missa do Galo com o Dr. Antero e voltar a pé para casa.',
+        effects: { flags: { priv_t14: 'igreja' } },
+        outcome:
+          'Os dois sobem a pé até São Bento, o médico apoiado na bengala e no braço do amigo, de colarinho levantado contra o frio. Na rua, os que os reconhecem param e fazem continência. Salazar devolve o cumprimento e pergunta ao Dr. Antero se ainda se lembra do latim do primeiro ano.',
+      },
+      {
+        id: 'gabinete',
+        label: 'Cear depressa e fechar-se no gabinete: os telegramas não esperam pelo Natal.',
+        effects: { flags: { priv_t14: 'gabinete' }, meters: { autoridade: 0.5 } },
+        outcome:
+          'A luz do gabinete fica acesa até de madrugada. Sobre a mesa, três telegramas de Moçambique e um relatório da Guiné. D. Emília deixa-lhe um prato tapado à porta; quando o levanta, às duas da manhã, o bacalhau está frio.',
       },
     ],
   },

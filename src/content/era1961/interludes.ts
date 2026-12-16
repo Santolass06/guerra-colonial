@@ -142,6 +142,71 @@ export const INTERLUDES: Record<string, InterludeDef> = {
     days: 'Na manhã de Natal',
     line: 'Senhor Presidente, em São Bento há castanhas na mesa e o Dr. Antero ficou a dormir no sofá. A cidade acordou em paz.',
   },
+  t9_tridente: {
+    who: 'aide',
+    days: 'Semanas depois',
+    line: 'Senhor Presidente, o Estado-Maior espera a sua palavra sobre Tridente. O Governador da Guiné pede meios para as populações do sul.',
+  },
+  t10_comando_bissau: {
+    who: 'aide',
+    days: 'Semanas depois',
+    line: 'Senhor Presidente, o Brigadeiro Schulz está em Bissau com poderes civis e militares. Pede uma linha clara para a Guiné.',
+  },
+  t11_chai: {
+    who: 'secretary',
+    days: 'Semanas depois',
+    line: 'Senhor Presidente, Moçambique abriu a terceira frente. O Governador Costa Almeida pede instruções; o Estado-Maior pede meios.',
+  },
+  t12_delgado: {
+    who: 'secretary',
+    days: 'Dias depois',
+    line: 'Senhor Presidente, a morte de Delgado correu mundo. A imprensa estrangeira espera uma reacção sua.',
+  },
+  t12_orgulhosamente: {
+    who: 'aide',
+    days: 'Na semana seguinte',
+    line: 'Senhor Presidente, a frase «orgulhosamente sós» está em todos os jornais. O Ultramar espera o próximo orçamento.',
+  },
+  t13_aguia: {
+    who: 'aide',
+    days: 'Semanas depois',
+    line: 'Senhor Presidente, a Operação Águia terminou sem batalha decisiva. O planalto dos Macondes continua por ganhar.',
+  },
+  t14_udi: {
+    who: 'secretary',
+    days: 'Dias depois',
+    line: 'Senhor Presidente, a UDI da Rodésia e a Resolução 218 estão na sua mesa. Londres espera uma resposta; Salisbury também.',
+  },
+  priv_t9: {
+    who: 'secretary',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, o Dr. Antero deixou um recado: que Vossa Excelência durma oito horas esta noite. E que o bolo era para ser comido.',
+  },
+  priv_t10: {
+    who: 'secretary',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, D. Emília deixou a cozinha em ordem e uma lista de instruções. D. Helena pergunta se pode trazer a sopa às oito e meia.',
+  },
+  priv_t11: {
+    who: 'secretary',
+    days: 'Na manhã de Natal',
+    line: 'Senhor Presidente, em São Bento há castanhas na mesa e o Dr. Antero ficou a dormir no sofá. A cidade acordou em paz.',
+  },
+  priv_t12: {
+    who: 'aide',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, o Dr. Antero está a recuperar no Fundão. D. Emília pergunta se há notícias.',
+  },
+  priv_t13: {
+    who: 'secretary',
+    days: 'Na manhã seguinte',
+    line: 'Senhor Presidente, chegou uma carta do Fundão com a letra do Dr. Antero. D. Emília pôs a cadeira dele à mesa.',
+  },
+  priv_t14: {
+    who: 'aide',
+    days: 'Na manhã de Natal',
+    line: 'Senhor Presidente, o primeiro dia de 1966 está em paz. Em São Bento há castanhas na mesa e o Dr. Antero ficou a dormir no sofá.',
+  },
   priv_t0: {
     who: 'secretary',
     days: 'Na manhã seguinte',

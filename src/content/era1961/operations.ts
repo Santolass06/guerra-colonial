@@ -101,6 +101,39 @@ export const OPERATIONS: OperationDef[] = [
     extraGuerDead: 0,
     note: 'Disponível em 1963. Faz recuar a guerrilha na Guiné e segura o controlo das bolanhas e dos rios.',
   },
+  {
+    id: 'op_tridente',
+    theatre: 'guine',
+    name: 'Operação Tridente — reconquista das ilhas de Como',
+    blurb:
+      'Ofensiva convencional de 71 dias com BCaç 490, fuzileiros, pára-quedistas, artilharia e aviação para reconquistar as ilhas de Caiar, Como e Catungo, bases do PAIGC no sul da Guiné.',
+    cost: 170,
+    minTroops: 0,
+    fromTurn: 9,
+    toTurn: 9,
+    effortBonus: 1,
+    extraGovDead: 0,
+    extraCivDead: 0,
+    extraGuerDead: 0,
+    note: 'Disponível em 1964. Reconquista as ilhas de Como e faz recuar a guerrilha na Guiné — mas o PAIGC regressa quando a força se retira.',
+  },
+  {
+    id: 'op_aguia',
+    theatre: 'mocambique',
+    name: 'Operação Águia — Maconde, Cabo Delgado',
+    blurb:
+      'Agrupamento 23 (BCaç 558 e BCaç de Nampula), artilharia e aviação varrem o planalto dos Macondes entre o Rovuma e o Messalo, em fases de nomadização.',
+    cost: 260,
+    minTroops: 0,
+    fromTurn: 13,
+    toTurn: 13,
+    effortBonus: 1,
+    extraGovDead: 0,
+    extraCivDead: 0,
+    extraGuerDead: 0,
+    note: 'Disponível em 1965. Golpeia as bases da FRELIMO no planalto; a guerrilha evita a batalha e a população do planalto afasta-se.',
+    flag: 'aguia',
+  },
 ];
 
 function yearOfTurn(turn: number): number {
@@ -110,6 +143,7 @@ function yearOfTurn(turn: number): number {
 export function requirementText(op: OperationDef): string {
   const parts: string[] = [];
   if (op.theatre === 'guine') parts.push('Guiné');
+  if (op.theatre === 'mocambique') parts.push('Moçambique');
   if (op.fromTurn >= 0) {
     const from = yearOfTurn(op.fromTurn);
     const to = yearOfTurn(op.toTurn);

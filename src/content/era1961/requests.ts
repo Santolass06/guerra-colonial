@@ -1510,6 +1510,818 @@ export const REQUESTS: RequestDef[] = [
       },
     ],
   },
+  // ---------------------------------------------------------------- TURN 9 (1964 I)
+  {
+    id: 'req_mendes_enfermaria',
+    turn: 9,
+    kind: 'verba',
+    from: 'Capitão Álvaro Mendes',
+    role: 'Oficial do Exército em Angola',
+    portrait: 'mendes',
+    title: 'Uma enfermaria de campanha no Leste',
+    summary: '55 milhares de contos para uma equipa cirúrgica e evacuações rápidas no Leste de Angola.',
+    letter: [
+      'Senhor Presidente, no Leste, um ferido leva dois dias a chegar a um médico — quando chega. Peço 55 milhares de contos para uma enfermaria de campanha com um cirurgião, material de sutura e um avião de evacuação.',
+      'Não lhe peço para acabar com a guerra. Peço-lhe para não deixar morrer em cima de uma maca quem podia viver.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 55 milhares de contos',
+        cost: 55,
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: 0.4 }, meters: { exercito: 0.5, opiniao: 0.4 } },
+          letter: {
+            title: 'A enfermaria do Leste abriu',
+            from: 'Capitão Álvaro Mendes',
+            role: 'Oficial do Exército em Angola',
+            portrait: 'mendes',
+            paragraphs: [
+              'Senhor Presidente, a enfermaria abriu numa barraca de lona com um cirurgião de Luanda e duas dezenas de camas. No primeiro mês, operou trinta e dois homens e evacuou nove para a metrópole.',
+              'Um deles, um alferes de vinte anos, pediu-me para lhe escrever: diz que quer voltar à companhia. Respondi-lhe que primeiro aprenda a andar.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 25 milhares',
+        cost: 25,
+        consequence: {
+          delay: 1,
+          effects: { meters: { exercito: 0.2 } },
+          letter: {
+            title: 'Uma enfermaria sem cirurgião',
+            from: 'Capitão Álvaro Mendes',
+            role: 'Oficial do Exército em Angola',
+            portrait: 'mendes',
+            paragraphs: [
+              'Senhor Presidente, 25 milhares deram para camas, ligaduras e um enfermeiro. O cirurgião ficou em Luanda, à espera de transporte.',
+              'Fazemos o que podemos com o que temos. Neste momento, isso quer dizer atar feridas e rezar para que a evacuação chegue a tempo.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — os feridos seguem para Luanda',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: -0.3 }, meters: { exercito: -0.5 } },
+          letter: {
+            title: 'Os feridos continuam a caminho de Luanda',
+            from: 'Capitão Álvaro Mendes',
+            role: 'Oficial do Exército em Angola',
+            portrait: 'mendes',
+            paragraphs: [
+              'Senhor Presidente, sem enfermaria, os feridos continuam a fazer a estrada até Luanda. Um sargento morreu a vinte quilómetros do hospital; a maca foi trocada três vezes.',
+              'Os homens não se queixam de mim. Queixam-se do Governo, e eu já não os corrijo.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+  {
+    id: 'req_mbala_livros',
+    turn: 9,
+    kind: 'verba',
+    from: 'Dr. Joaquim Mbala',
+    role: 'Professor primário em Malanje',
+    portrait: 'mbala',
+    title: 'Livros e cadernos para o curso de professores',
+    summary: '30 milhares de contos para livros, cadernos e material para o curso de professores de Malanje.',
+    letter: [
+      'Senhor Presidente, o curso de professores de Malanje continua de pé, mas os alunos partilham três manuais e escrevem em cadernos usados. Peço 30 milhares de contos para livros, cadernos e giz.',
+      'Não lhe peço edifícios: peço o que se põe nas mãos de quem quer aprender a ensinar.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 30 milhares de contos',
+        cost: 30,
+        effects: { flags: { req_professores_1964: true } },
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 0.8 }, meters: { economia: 0.2 } },
+          letter: {
+            title: 'Os alunos do curso já têm livros',
+            from: 'Dr. Joaquim Mbala',
+            role: 'Professor primário em Malanje',
+            portrait: 'mbala',
+            paragraphs: [
+              'Senhor Presidente, cada aluno do curso recebeu um manual e uma resma de papel. As aulas passaram a ter casa cheia e as mulheres que ensinam nas sanzalas vieram pedir livros para as suas escolas.',
+              'Um dos alunos, o Sr. Domingos, escreveu na primeira página: «para ensinar os filhos dos outros». Fica bem mais bonito do que qualquer discurso.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 15 milhares',
+        cost: 15,
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 0.3 } },
+          letter: {
+            title: 'Um livro para cada dois alunos',
+            from: 'Dr. Joaquim Mbala',
+            role: 'Professor primário em Malanje',
+            portrait: 'mbala',
+            paragraphs: [
+              'Senhor Presidente, 15 milhares deram para um livro para cada dois alunos e giz até ao fim do ano. Estudar ainda se faz em voz alta, aos pares.',
+              'Não acento a falta de nada; apenas lhe digo que os meus alunos continuam a escrever em papel dobrado.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — não há verba para livros',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: -0.4 } },
+          letter: {
+            title: 'Os cadernos continuam a ser partilhados',
+            from: 'Dr. Joaquim Mbala',
+            role: 'Professor primário em Malanje',
+            portrait: 'mbala',
+            paragraphs: [
+              'Senhor Presidente, sem livros nem cadernos, os alunos continuam a partilhar o que têm. Dois dos melhores desistiram este trimestre.',
+              'Continuo a dar aulas. E continuo a escrever-lhe, porque um professor também tem obrigação de contar o que se passa na sua sala.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- TURN 10 (1964 II)
+  {
+    id: 'req_schulz_quadricula',
+    turn: 10,
+    kind: 'verba',
+    from: 'Brigadeiro Arnaldo Schulz',
+    role: 'Governador-Geral e Comandante-Chefe da Guiné',
+    portrait: 'schulz',
+    title: 'Arroz, estradas e guarnições para a quadrícula',
+    summary: '90 milhares de contos para guarnições, estradas, arroz e poços nas tabancas do sul da Guiné.',
+    letter: [
+      'Senhor Presidente, a quadrícula exige presença e a presença exige pão: sem estradas, arroz e poços, as guarnições ficam ilhadas e as populações vão-se embora. Peço 90 milhares de contos para abrir estradas, guarnecer tabancas e comprar sementes e arroz.',
+      'Cada tabanca que fica do nosso lado é uma tabanca que o PAIGC não pode usar de noite.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 90 milhares de contos',
+        cost: 90,
+        consequence: {
+          delay: 1,
+          effects: { guine: { controlo: 2, apoio: 1.2, guerrilha: -0.5 }, meters: { exercito: 0.2 } },
+          letter: {
+            title: 'As tabancas do sul têm estradas e arroz',
+            from: 'Brigadeiro Arnaldo Schulz',
+            role: 'Governador-Geral e Comandante-Chefe da Guiné',
+            portrait: 'schulz',
+            paragraphs: [
+              'Senhor Presidente, as estradas chegaram a quatro tabancas, os poços estão abertos e as guarnições têm arroz para cozinhar. Os chefes do sul começaram a mandar os filhos à escola do posto.',
+              'O PAIGC continua a atravessar os rios à noite, mas já não encontra jantar nem silêncio. A quadrícula avança devagar — é assim que avança.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 45 milhares',
+        cost: 45,
+        consequence: {
+          delay: 1,
+          effects: { guine: { controlo: 0.8, apoio: 0.4 } },
+          letter: {
+            title: 'A quadrícula chegou a metade das tabancas',
+            from: 'Brigadeiro Arnaldo Schulz',
+            role: 'Governador-Geral e Comandante-Chefe da Guiné',
+            portrait: 'schulz',
+            paragraphs: [
+              'Senhor Presidente, 45 milhares deram para abrir uma estrada e reforçar três guarnições. As tabancas do centro continuam à espera.',
+              'Fiz o que os escudos permitiram. Nunca me ouvirá dizer que é suficiente.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — a Guiné já consome demasiado',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { guine: { controlo: -1.5, apoio: -0.8 }, meters: { exercito: -0.4 } },
+          letter: {
+            title: 'As guarnições continuam ilhadas',
+            from: 'Brigadeiro Arnaldo Schulz',
+            role: 'Governador-Geral e Comandante-Chefe da Guiné',
+            portrait: 'schulz',
+            paragraphs: [
+              'Senhor Presidente, sem estradas nem arroz, as guarnições do sul continuam ilhadas e as tabancas fazem contas. Duas já mandaram dizer que não querem guarnição ao lado.',
+              'Cumpri a sua ordem. Registo só que a quadrícula sem dinheiro é um mapa com pontos marcados a lápis.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+  {
+    id: 'req_silvino_leste',
+    turn: 10,
+    kind: 'verba',
+    from: 'Coronel Silvino Silvério Marques',
+    role: 'Governador-Geral de Angola',
+    portrait: 'silvino',
+    title: 'Estradas e escolas no Leste de Angola',
+    summary: '100 milhares de contos para abrir estradas e escolas no Leste, antes que a guerrilha chegue primeiro.',
+    letter: [
+      'Senhor Presidente, no Leste de Angola há estradas de areia que acabam a meio e escolas que ainda não começaram. A FNLA e o MPLA já lá entraram; se não chegarmos com estradas e escolas, chegam eles com bandeiras. Peço 100 milhares de contos.',
+      'Quem abre uma estrada antes da guerrilha não precisa de a conquistar depois.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 100 milhares de contos',
+        cost: 100,
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: 1.2, apoio: 1.2 }, meters: { economia: 0.4 } },
+          letter: {
+            title: 'O Leste tem estradas e duas escolas novas',
+            from: 'Coronel Silvino Silvério Marques',
+            role: 'Governador-Geral de Angola',
+            portrait: 'silvino',
+            paragraphs: [
+              'Senhor Presidente, a estrada de areia chegou a duas povoações do Leste e duas escolas abriram com professores da terra. Os comerciantes voltaram a mandar camiões.',
+              'A FNLA continua a passar a fronteira, mas já há administrador, escola e estrada onde antes só havia mato. O Leste começa a existir para o Estado.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 50 milhares',
+        cost: 50,
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: 0.5, apoio: 0.5 }, meters: { economia: 0.2 } },
+          letter: {
+            title: 'Uma estrada e uma escola no Leste',
+            from: 'Coronel Silvino Silvério Marques',
+            role: 'Governador-Geral de Angola',
+            portrait: 'silvino',
+            paragraphs: [
+              'Senhor Presidente, 50 milhares deram para prolongar a estrada e abrir uma escola. A outra povoação continua à espera de telhado.',
+              'É meio caminho. No Leste, meio caminho é melhor do que nenhum — mas ainda se vê o mato dos dois lados.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — o Leste pode esperar',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { angola: { controlo: -0.8, apoio: -0.4 } },
+          letter: {
+            title: 'O Leste continua à espera',
+            from: 'Coronel Silvino Silvério Marques',
+            role: 'Governador-Geral de Angola',
+            portrait: 'silvino',
+            paragraphs: [
+              'Senhor Presidente, o Leste continua sem estrada nem escola. Nas povoações onde ainda não há administrador, os panfletos da FNLA chegam antes das cartilhas.',
+              'Cumpri a sua ordem. Registo que o Leste é grande e que a paciência das populações é menor do que ele.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- TURN 11 (1964 III)
+  {
+    id: 'req_almeida_norte',
+    turn: 11,
+    kind: 'verba',
+    from: 'José Augusto da Costa Almeida',
+    role: 'Governador-Geral de Moçambique',
+    portrait: 'almeida',
+    title: 'Guarnições e estradas no Norte de Moçambique',
+    summary: '90 milhares de contos para guarnições, estradas e telhados em Cabo Delgado e no Niassa.',
+    letter: [
+      'Senhor Presidente, a FRELIMO abriu a terceira frente e o Norte está à mostra: postos com dez homens, estradas que acabam no mato, povoações sem telhado. Peço 90 milhares de contos para guarnecer Cabo Delgado e o Niassa e abrir estradas para o planalto.',
+      'Se a estrada chegar antes da FRELIMO, o planalto fica nosso. Se chegar depois, fica deles.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 90 milhares de contos',
+        cost: 90,
+        consequence: {
+          delay: 1,
+          effects: { mocambique: { controlo: 2.5, guerrilha: -1, apoio: 0.8 }, meters: { exercito: 0.2 } },
+          letter: {
+            title: 'As guarnições e as estradas do Norte',
+            from: 'José Augusto da Costa Almeida',
+            role: 'Governador-Geral de Moçambique',
+            portrait: 'almeida',
+            paragraphs: [
+              'Senhor Presidente, as guarnições de Cabo Delgado e do Niassa receberam homens e telhados, e a estrada chegou ao planalto dos Macondes. Os ataques da FRELIMO continuam, mas já encontram postos guarnecidos.',
+              'Os chefes dos Macondes vieram apertar-me a mão em Mueda. Não é paz; é uma frente que aguenta o Inverno.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 45 milhares',
+        cost: 45,
+        consequence: {
+          delay: 1,
+          effects: { mocambique: { controlo: 1, guerrilha: -0.4 } },
+          letter: {
+            title: 'Metade das guarnições do Norte',
+            from: 'José Augusto da Costa Almeida',
+            role: 'Governador-Geral de Moçambique',
+            portrait: 'almeida',
+            paragraphs: [
+              'Senhor Presidente, 45 milhares deram para reforçar metade das guarnições e prolongar a estrada até ao primeiro planalto. O Niassa ficou como estava.',
+              'Fizemos o que deu. A FRELIMO também sabe contar os escudos que lá chegam.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — Moçambique tem-se governado sozinho',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { mocambique: { controlo: -2, guerrilha: 1.5 }, meters: { exercito: -0.4 } },
+          letter: {
+            title: 'O Norte está à mostra',
+            from: 'José Augusto da Costa Almeida',
+            role: 'Governador-Geral de Moçambique',
+            portrait: 'almeida',
+            paragraphs: [
+              'Senhor Presidente, sem reforços nem estradas, os postos do Norte continuam à mostra. A FRELIMO atacou duas povoações em Cabo Delgado e instalou-se no planalto dos Macondes.',
+              'A província aguenta. Mas cada mês que passa custa mais caro do que os 90 milhares que pedi.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+  {
+    id: 'req_aida_feridos',
+    turn: 11,
+    kind: 'verba',
+    from: 'D. Aida Ramalho',
+    role: 'Mãe de um universitário convocado',
+    portrait: 'aida',
+    title: 'O comboio dos feridos',
+    summary: '40 milhares de contos para transportar feridos de África a casa dos pais, para o Natal.',
+    letter: [
+      'Senhor Presidente, soube que há feridos da Guiné e de Moçambique que passam o Natal no hospital de Bissau e de Lourenço Marques, longe das mães. Peço 40 milhares de contos para os trazer de barco e comboio a casa dos pais, os que puderem viajar.',
+      'O meu Manuel está bem, tanto quanto se pode estar em Angola. Outras mães não têm essa sorte; ao menos que tenham os filhos à mesa.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 40 milhares de contos',
+        cost: 40,
+        consequence: {
+          delay: 1,
+          effects: { meters: { opiniao: 1.2, exercito: 0.4 } },
+          letter: {
+            title: 'Os feridos chegaram a casa para o Natal',
+            from: 'D. Aida Ramalho',
+            role: 'Mãe de um universitário convocado',
+            portrait: 'aida',
+            paragraphs: [
+              'Senhor Presidente, não sei como lhe agradecer: cento e vinte feridos chegaram a casa antes do Natal, alguns de muletas, alguns de barco e de comboio, todos com a mãe à porta.',
+              'Em Coimbra, as mães que os receberam dizem que o Governo, quando quer, lembra-se das pessoas. Fiquei de lhe escrever para lhe dizer que não foram só os jornais a notar.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 20 milhares',
+        cost: 20,
+        consequence: {
+          delay: 1,
+          effects: { meters: { opiniao: 0.5 } },
+          letter: {
+            title: 'Metade dos feridos chegaram a casa',
+            from: 'D. Aida Ramalho',
+            role: 'Mãe de um universitário convocado',
+            portrait: 'aida',
+            paragraphs: [
+              'Senhor Presidente, 20 milhares deram para trazer sessenta feridos a casa e para os das ilhas que ficaram a ver a terra ao longe.',
+              'Já é muito para quem veio. Pouco para quem ficou.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — os feridos ficam nos hospitais militares',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { meters: { opiniao: -0.8 } },
+          letter: {
+            title: 'Os hospitais militares ficaram cheios',
+            from: 'D. Aida Ramalho',
+            role: 'Mãe de um universitário convocado',
+            portrait: 'aida',
+            paragraphs: [
+              'Senhor Presidente, os feridos ficaram nos hospitais de Bissau e de Lourenço Marques. Em Coimbra, as mães passaram o Natal com uma fotografia na mesa.',
+              'Não lhe escrevo para o acusar. Escrevo porque me tinha oferecido para ajudar e prometi contar-lhe o que se passava.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- TURN 12 (1965 I)
+  {
+    id: 'req_lobo_delgado',
+    turn: 12,
+    kind: 'verba',
+    from: 'Dr. Armando Lobo',
+    role: 'Inspector da PIDE',
+    portrait: 'lobo',
+    title: 'Informadores sobre a oposição no estrangeiro',
+    summary: '60 milhares de contos para uma rede de informadores em Paris, Madrid e no Rio de Janeiro, depois da morte de Delgado.',
+    letter: [
+      'Senhor Presidente, depois de Olivença, a oposição vai redobrar a propaganda no estrangeiro e todos os olhos estarão postos em nós. Peço 60 milhares de contos para pagar informadores em Paris, Madrid e no Rio de Janeiro e para escutar as reuniões dos exilados.',
+      'Não lhe peço para prender ninguém: peço-lhe para saber primeiro o que eles vão dizer.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 60 milhares de contos',
+        cost: 60,
+        effects: { flags: { req_pide_1965: true } },
+        consequence: {
+          delay: 1,
+          effects: { meters: { autoridade: 0.4, ordem: 0.4, internacional: -0.5, opiniao: -0.4 } },
+          letter: {
+            title: 'A rede de informadores está montada',
+            from: 'Dr. Armando Lobo',
+            role: 'Inspector da PIDE',
+            portrait: 'lobo',
+            paragraphs: [
+              'Senhor Presidente, a rede está montada em três cidades. No primeiro mês, informou-nos de duas reuniões da oposição antes de acabarem e de um jornal que preparava um artigo sobre Olivença.',
+              'Em Paris, já não há conversa entre exilados que não chegue a Lisboa antes de chegar a Londres. Quanto ao que se diz de nós na imprensa estrangeira, isso não se compra com escudos.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 30 milhares',
+        cost: 30,
+        consequence: {
+          delay: 1,
+          effects: { meters: { autoridade: 0.2, internacional: -0.3, opiniao: -0.2 } },
+          letter: {
+            title: 'Informadores para metade da Europa',
+            from: 'Dr. Armando Lobo',
+            role: 'Inspector da PIDE',
+            portrait: 'lobo',
+            paragraphs: [
+              'Senhor Presidente, 30 milhares deram para informadores em Paris e Madrid; no Rio de Janeiro, só um correspondente de ocasião.',
+              'Fazemos o que se pode. A oposição continua a falar; nós continuamos a ouvir uma parte.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — a PIDE não precisa de mais dinheiro',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { meters: { autoridade: -0.3, internacional: 0.2, opiniao: 0.2 } },
+          letter: {
+            title: 'A oposição fala sem ser ouvida',
+            from: 'Dr. Armando Lobo',
+            role: 'Inspector da PIDE',
+            portrait: 'lobo',
+            paragraphs: [
+              'Senhor Presidente, sem verbas, a rede ficou como estava. Em Paris e no Rio, a oposição reuniu-se e publicou manifestos que chegaram a Lisboa pelos jornais estrangeiros.',
+              'Tomámos nota. Se o senhor prefere que a PIDE não gaste, gastaremos menos — e saberemos menos.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+  {
+    id: 'req_padre_escolas_1965',
+    turn: 12,
+    kind: 'verba',
+    from: 'Padre Manuel Torres',
+    role: 'Missionário no Norte de Angola',
+    portrait: 'padre',
+    title: 'Escolas e missões ameaçadas no Norte',
+    summary: '55 milhares de contos para escolas, medicamentos e telhados em três missões do Uíge.',
+    letter: [
+      'Senhor Presidente, três missões do Norte receberam ameaças e duas escolas anexas foram fechadas. As famílias continuam a mandar os filhos, mas faltam telhados, quinino e livros. Peço 55 milhares de contos.',
+      'Não lhe peço protecção armada: peço escolas abertas e medicamentos. Uma escola aberta é mais difícil de queimar do que uma bandeira.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 55 milhares de contos',
+        cost: 55,
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 1.1 }, meters: { internacional: 0.3 } },
+          letter: {
+            title: 'As escolas do Uíge reabriram',
+            from: 'Padre Manuel Torres',
+            role: 'Missionário no Norte de Angola',
+            portrait: 'padre',
+            paragraphs: [
+              'Senhor Presidente, as três escolas reabriram com telhado novo e livros; as missões receberam quinino, soro e uma parteira. As famílias voltaram a mandar os filhos de manhã.',
+              'Ainda há medo no Norte. Mas a escola é a única coisa que ninguém consegue explicar a uma criança de outra maneira.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 25 milhares',
+        cost: 25,
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: 0.5 } },
+          letter: {
+            title: 'Duas escolas reabriram',
+            from: 'Padre Manuel Torres',
+            role: 'Missionário no Norte de Angola',
+            portrait: 'padre',
+            paragraphs: [
+              'Senhor Presidente, 25 milhares deram para reabrir duas escolas e comprar medicamentos para uma missão. A terceira continua de portas fechadas.',
+              'Fico-lhe grato pelo que veio. Não lhe escondo o que faltou.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — as missões que se governem',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { angola: { apoio: -0.6 }, meters: { internacional: -0.2 } },
+          letter: {
+            title: 'Duas escolas continuam fechadas',
+            from: 'Padre Manuel Torres',
+            role: 'Missionário no Norte de Angola',
+            portrait: 'padre',
+            paragraphs: [
+              'Senhor Presidente, sem verbas, as escolas continuam fechadas. As crianças passam o dia na sanzala; algumas já não voltam quando a escola reabrir.',
+              'Escrevo-lhe porque prometi dizer-lhe o que se passa. O que se passa é isto.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- TURN 13 (1965 II)
+  {
+    id: 'req_almeida_planalto',
+    turn: 13,
+    kind: 'verba',
+    from: 'José Augusto da Costa Almeida',
+    role: 'Governador-Geral de Moçambique',
+    portrait: 'almeida',
+    title: 'Saúde e alimentos para o planalto dos Macondes',
+    summary: '70 milhares de contos para mantimentos, postos de saúde e administradores no planalto dos Macondes.',
+    letter: [
+      'Senhor Presidente, depois da Águia, o planalto dos Macondes ficou sem gente: as povoações fugiram para o mato e para a Tanzânia. Peço 70 milhares de contos para mantimentos, postos de saúde e administradores que levem o Estado atrás da tropa.',
+      'Sem povo, o planalto é só mato. E no mato manda quem lá está.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 70 milhares de contos',
+        cost: 70,
+        consequence: {
+          delay: 1,
+          effects: { mocambique: { controlo: 0.8, apoio: 1.2, guerrilha: -0.2 }, meters: { internacional: 0.2 } },
+          letter: {
+            title: 'O planalto volta a ter gente e pão',
+            from: 'José Augusto da Costa Almeida',
+            role: 'Governador-Geral de Moçambique',
+            portrait: 'almeida',
+            paragraphs: [
+              'Senhor Presidente, os mantimentos e os postos de saúde fizeram voltar algumas famílias às povoações do planalto. Há agora administrador, professor e enfermeiro em três delas.',
+              'A FRELIMO continua nas matas, mas começa a faltar-lhe quem lhe dê de comer. Os chefes macondes vieram a Mueda pedir mais escolas.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 35 milhares',
+        cost: 35,
+        consequence: {
+          delay: 1,
+          effects: { mocambique: { apoio: 0.5, controlo: 0.3 } },
+          letter: {
+            title: 'Mantimentos para metade do planalto',
+            from: 'José Augusto da Costa Almeida',
+            role: 'Governador-Geral de Moçambique',
+            portrait: 'almeida',
+            paragraphs: [
+              'Senhor Presidente, 35 milhares deram para manter os postos de saúde e distribuir mantimentos a metade das povoações. A outra metade continua no mato.',
+              'O planalto está mais perto do Estado do que há três meses; ainda está longe de ser uma província tranquila.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — não há dinheiro para o planalto',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { mocambique: { controlo: -0.8, apoio: -0.8 } },
+          letter: {
+            title: 'O planalto ficou vazio',
+            from: 'José Augusto da Costa Almeida',
+            role: 'Governador-Geral de Moçambique',
+            portrait: 'almeida',
+            paragraphs: [
+              'Senhor Presidente, sem mantimentos nem postos de saúde, as famílias não voltaram. As povoações do planalto continuam vazias e a FRELIMO circula por elas.',
+              'Cumpri a sua ordem. Registo que um planalto sem gente é uma vitória que não se pode guardar.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+  {
+    id: 'req_amelia_escola',
+    turn: 13,
+    kind: 'verba',
+    from: 'D. Amélia Mucavele',
+    role: 'Professora primária em Cabo Delgado',
+    portrait: 'amelia',
+    title: 'Uma escola em Chai',
+    summary: '35 milhares de contos para reabrir a escola de Chai com telhado, livros e uma segunda professora.',
+    letter: [
+      'Senhor Presidente, sou professora em Chai, onde a guerra começou. A escola perdeu o telhado e metade das crianças; as que ficaram sentam-se no chão à sombra da mangueira. Peço 35 milhares de contos para telhado, livros, carteiras e para pagar a uma segunda professora.',
+      'Não lhe peço armas nem discursos. Peço-lhe uma sala com telhado para cinquenta crianças que ainda querem aprender a ler.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 35 milhares de contos',
+        cost: 35,
+        effects: { flags: { req_escolas_1965: true } },
+        consequence: {
+          delay: 1,
+          effects: { mocambique: { apoio: 0.9 }, meters: { internacional: 0.2, economia: 0.2 } },
+          letter: {
+            title: 'A escola de Chai tem telhado novo',
+            from: 'D. Amélia Mucavele',
+            role: 'Professora primária em Cabo Delgado',
+            portrait: 'amelia',
+            paragraphs: [
+              'Senhor Presidente, a escola tem telhado de zinco, carteiras e livros novos, e somos duas professoras. Voltaram cinquenta e três crianças, algumas vindas do mato com as mães.',
+              'As mães dizem que, com escola aberta, já não têm de escolher entre mandar os filhos para a Tanzânia ou vê-los crescer sem saber ler. Obrigada, em nome de Chai.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 18 milhares',
+        cost: 18,
+        consequence: {
+          delay: 1,
+          effects: { mocambique: { apoio: 0.4 } },
+          letter: {
+            title: 'A escola de Chai reabriu com metade das carteiras',
+            from: 'D. Amélia Mucavele',
+            role: 'Professora primária em Cabo Delgado',
+            portrait: 'amelia',
+            paragraphs: [
+              'Senhor Presidente, 18 milhares deram para pôr telhado em metade da escola e comprar vinte carteiras. As outras crianças continuam sentadas no chão.',
+              'Já não chove dentro da sala. É pouco, e é nosso. Obrigada por se ter lembrado de Chai.',
+            ],
+          },
+        },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — não há verba para escolas em zona de guerra',
+        cost: 0,
+        consequence: {
+          delay: 1,
+          effects: { mocambique: { apoio: -0.4 } },
+          letter: {
+            title: 'A escola de Chai continua sem telhado',
+            from: 'D. Amélia Mucavele',
+            role: 'Professora primária em Cabo Delgado',
+            portrait: 'amelia',
+            paragraphs: [
+              'Senhor Presidente, sem as verbas, a escola continua sem telhado e as crianças continuam à sombra da mangueira. Algumas já não voltaram depois das férias.',
+              'Continuo a ensinar as que vêm. E continuo a escrever-lhe, porque prometi que lhe diria o que se passa em Chai.',
+            ],
+          },
+        },
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- TURN 14 (1965 III)
+  {
+    id: 'req_nogueira_udi',
+    turn: 14,
+    kind: 'politica',
+    from: 'Alberto Franco Nogueira',
+    role: 'Ministro dos Negócios Estrangeiros',
+    title: 'A resposta à UDI da Rodésia',
+    summary: 'Decidir se Portugal adere às sanções contra Salisbury ou mantém aberto o corredor de Moçambique.',
+    portrait: 'nogueira',
+    letter: [
+      'Senhor Presidente, com a independência unilateral da Rodésia, Londres pede-nos que adiramos às sanções e à Beira patrol. O corredor da Beira e a fronteira de Moçambique ficam em jogo.',
+      'A delegação em Nova Iorque espera instruções antes da Resolução 218. Ou acompanhamos Londres, ou recusamos e ficamos mais perto de Salisbury e de Pretória.',
+    ],
+    options: [
+      {
+        id: 'recusar',
+        label: 'Recusar as sanções contra a Rodésia e manter aberto o corredor de Moçambique',
+        cost: 0,
+        effects: { flags: { recusaSancoesRodesia: true }, meters: { autoridade: 0.5, ordem: 0.3, economia: 0.2, internacional: -1 } },
+      },
+      {
+        id: 'sancoes',
+        label: 'Aderir às sanções e à Beira patrol, ao lado de Londres',
+        cost: 0,
+        effects: { flags: { sancoesRodesia: true }, meters: { internacional: 1.2, autoridade: -0.5, economia: -0.5, exercito: -0.2 } },
+      },
+      {
+        id: 'mediar',
+        label: 'Oferecer mediação discreta entre Londres e Salisbury, sem sanções nem ruptura',
+        cost: 0,
+        effects: { flags: { mediacaoRodesia: true }, meters: { internacional: 0.4, autoridade: -0.2 } },
+      },
+    ],
+  },
+  {
+    id: 'req_mendes_natal_1965',
+    turn: 14,
+    kind: 'verba',
+    from: 'Capitão Álvaro Mendes',
+    role: 'Oficial do Exército em Angola',
+    portrait: 'mendes',
+    title: 'O Natal dos oficiais no Leste',
+    summary: '45 milhares de contos para rotações e licenças de Natal dos oficiais no Leste de Angola.',
+    letter: [
+      'Senhor Presidente, no Leste, os oficiais que não foram de licença em 1965 pedem para passar o Natal em casa. Peço 45 milhares de contos para rotações, passagens e rações para os que ficam.',
+      'Não é muito: é um Natal. Mas, para quem está no mato há dois anos, um Natal em casa vale por uma promoção.',
+    ],
+    options: [
+      {
+        id: 'sim',
+        label: 'Conceder os 45 milhares de contos',
+        cost: 45,
+        effects: { meters: { exercito: 0.5, opiniao: 0.4 }, angola: { controlo: 0.2 } },
+      },
+      {
+        id: 'parcial',
+        label: 'Conceder em parte — 25 milhares',
+        cost: 25,
+        effects: { meters: { exercito: 0.2 } },
+      },
+      {
+        id: 'nao',
+        label: 'Recusar — a guerra não para no Natal',
+        cost: 0,
+        effects: { meters: { exercito: -0.4, opiniao: -0.3 } },
+      },
+    ],
+  },
 ];
 
 export function requestsForTurn(turn: number): RequestDef[] {

@@ -509,6 +509,108 @@ export const CODEX: CodexEntry[] = [
     ],
   },
   {
+    id: 'schulz',
+    category: 'Pessoas',
+    name: 'Arnaldo Schulz',
+    kicker: 'Governador-Geral e Comandante-Chefe da Guiné · 1964–1968',
+    paragraphs: [
+      'Brigadeiro (depois general), tomou posse em Bissau a 20 de Maio de 1964 como Governador-Geral e Comandante-Chefe da Guiné, substituindo o Governador Vasco Rodrigues e o comandante-chefe Brigadeiro Fernando Louro de Sousa e reunindo os dois cargos. Ficou até Maio de 1968, quando foi substituído por Spínola.',
+      'O seu governo na Guiné ficou associado à quadrícula, à protecção das populações e aos aldeamentos. Os seus pedidos e cartas neste jogo são ficção histórica construída sobre a situação documentada.',
+    ],
+    fiction: 'Diálogo e correspondência ficcionados; a biografia e as datas de governo são documentadas.',
+  },
+  {
+    id: 'almeida',
+    category: 'Pessoas',
+    name: 'José Augusto da Costa Almeida',
+    kicker: 'Governador-Geral de Moçambique · 1964–1968',
+    paragraphs: [
+      'Governador-Geral de Moçambique a partir de 1964, sucedendo ao contra-almirante Sarmento Rodrigues, e até 1968. Governou a província quando a FRELIMO abriu a terceira frente em Cabo Delgado e no Niassa (Setembro de 1964).',
+      'A correspondência e os pedidos que lhe são atribuídos neste jogo são ficção histórica; as datas de governo e o contexto são documentados.',
+    ],
+    fiction: 'Diálogo e correspondência ficcionados a partir do cargo e do contexto documentado.',
+  },
+  {
+    id: 'amelia',
+    category: 'Pessoas',
+    name: 'D. Amélia Mucavele',
+    kicker: 'Professora primária em Cabo Delgado · personagem ficcional',
+    paragraphs: [
+      'Professora primária em Chai, Cabo Delgado, 34 anos, onde a guerra em Moçambique começou em Setembro de 1964. Pede telhado, livros e uma segunda professora para as crianças que ficaram.',
+      'É a voz das populações do Norte de Moçambique, entre a FRELIMO e o Exército português: gente que não escolheu a guerra e que ainda quer uma escola com telhado.',
+    ],
+    fiction: 'Personagem inteiramente ficcional. Qualquer semelhança com pessoas reais é coincidência.',
+  },
+  {
+    id: 'mocambique',
+    category: 'Cronologia e lugares',
+    name: 'Moçambique',
+    kicker: 'Província de Moçambique · terceira frente, 1964',
+    paragraphs: [
+      'Província portuguesa na África Oriental, com o Norte separado do resto pelo rio Messalo e do estrangeiro pela Tanzânia e pelo Niassa; a independência da Zâmbia (24 de Outubro de 1964) abriu Tete e o Niassa à infiltração.',
+      'A 25 de Setembro de 1964, com ataques a Cóbue e a Chai, a FRELIMO abriu a terceira frente da guerra. O planalto dos Macondes, em Cabo Delgado, tornou-se o principal teatro.',
+    ],
+  },
+  {
+    id: 'frelimo',
+    category: 'Instituições e termos',
+    name: 'FRELIMO',
+    kicker: 'Frente de Libertação de Moçambique · fundada em 1962',
+    paragraphs: [
+      'Frente de Libertação de Moçambique, fundada em 1962 e dirigida por Eduardo Mondlane. Com bases na Tanzânia, abriu a luta armada em Moçambique na noite de 24 para 25 de Setembro de 1964, com ataques a Cóbue (Niassa) e a Chai (Cabo Delgado); a data oficial é 25 de Setembro.',
+      'Evitava as grandes batalhas e procurava manter junto de si a população do planalto dos Macondes, enquanto o Exército português tentava vencer por fogo e mobilidade.',
+    ],
+  },
+  {
+    id: 'tridente',
+    category: 'Cronologia e lugares',
+    name: 'Operação Tridente',
+    kicker: 'Guiné · 14 de Janeiro — 24 de Março de 1964',
+    paragraphs: [
+      'Ofensiva convencional tripartida sobre as ilhas de Caiar, Como e Catungo, na Guiné, comandada pelo tenente-coronel Fernando Cavaleiro e organizada pelo Brigadeiro Louro de Sousa. Cerca de mil e cem homens, BCaç 490, fuzileiros, pára-quedistas, artilharia, aviação e Marinha.',
+      'As ilhas foram reconquistadas ao fim de setenta e um dias, com nove mortos e quarenta e sete feridos portugueses e setenta e seis guerrilheiros mortos segundo os relatórios portugueses. Quando a maior parte da força se retirou, o PAIGC regressou; foi o aviso das limitações das operações convencionais na Guiné.',
+    ],
+  },
+  {
+    id: 'aguia',
+    category: 'Cronologia e lugares',
+    name: 'Operação Águia',
+    kicker: 'Moçambique · 2 de Julho — 6 de Setembro de 1965',
+    paragraphs: [
+      'Operação do Agrupamento 23 (BCaç 558 e BCaç de Nampula, com artilharia e aviação) no planalto dos Macondes, entre o Rovuma e o Messalo, em Cabo Delgado, conduzida em fases de nomadização.',
+      'A FRELIMO evitou a batalha, sofreu poucas baixas e manteve a população; no fim, os portugueses guarneciam os principais postos, mas a maior parte da população do planalto estava fora do seu controlo.',
+    ],
+  },
+  {
+    id: 'orgulhosamente',
+    category: 'Instituições e termos',
+    name: '«Orgulhosamente sós»',
+    kicker: 'Discurso de 18 de Fevereiro de 1965',
+    paragraphs: [
+      'Na posse da direcção da União Nacional, Salazar afirmou: «os portugueses europeus e africanos combatemos sem espectáculo e sem alianças, orgulhosamente sós». Referiu o esforço de defesa de três milhões e meio de contos por ano, mais centenas de milhares das províncias, e os quatro anos de luta.',
+      'A frase tornou-se o resumo da política externa portuguesa no auge do isolamento: sem aliados de peso, sem negociação com a ONU, com as três frentes de guerra abertas.',
+    ],
+  },
+  {
+    id: 'udi',
+    category: 'Instituições e termos',
+    name: 'UDI da Rodésia',
+    kicker: '11 de Novembro de 1965',
+    paragraphs: [
+      'A declaração unilateral de independência da Rodésia por Ian Smith, a 11 de Novembro de 1965, rompeu com Londres. O Reino Unido impôs sanções e organizou a Beira patrol; Lisboa recusou aderir, mantendo aberto o corredor de Moçambique e aproximando-se de Salisbury e de Pretória.',
+      'O episódio agravou o isolamento diplomático português: a aliança com Londres ficou reduzida a palavras e a Resolução 218 do Conselho de Segurança voltou a condenar Portugal.',
+    ],
+  },
+  {
+    id: 'resolucao-218',
+    category: 'Instituições e termos',
+    name: 'Resolução 218 do Conselho de Segurança',
+    kicker: '23 de Novembro de 1965',
+    paragraphs: [
+      'Resolução do Conselho de Segurança da ONU sobre os territórios sob administração portuguesa, aprovada a 23 de Novembro de 1965 com sete votos a favor e quatro abstenções. Deplorou a atitude de Portugal e apelou aos Estados para que se abstivessem de prestar assistência à sua política ultramarina.',
+    ],
+  },
+  {
     id: 'nota',
     category: 'Instituições e termos',
     name: 'Nota sobre fontes e ficção',

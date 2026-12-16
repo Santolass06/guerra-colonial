@@ -98,6 +98,19 @@ async function main() {
     priv_t6: 'jantar',
     priv_t7: 'ouvir',
     priv_t8: 'mesa',
+    t9_tridente: 'aprovar',
+    t10_comando_bissau: 'quadricula',
+    t11_chai: 'dialogo',
+    t12_delgado: 'inquerito',
+    t12_orgulhosamente: 'abertura',
+    t13_aguia: 'aldeamentos',
+    t14_udi: 'aderir',
+    priv_t9: 'jantar',
+    priv_t10: 'visitar',
+    priv_t11: 'mesa',
+    priv_t12: 'visitar',
+    priv_t13: 'fundao',
+    priv_t14: 'mesa',
   };
 
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
@@ -197,6 +210,19 @@ async function main() {
       'A discussão na sala': picks.priv_t7,
       'Onze de Dezembro': picks.t8_resolucao_183,
       'O Natal de 1963': picks.priv_t8,
+      Tridente: picks.t9_tridente,
+      'Os setenta e cinco anos': picks.priv_t9,
+      'Comando unido em Bissau': picks.t10_comando_bissau,
+      'A semana sem D. Emília': picks.priv_t10,
+      Chai: picks.t11_chai,
+      'O Natal de 1964': picks.priv_t11,
+      'Treze de Fevereiro': picks.t12_delgado,
+      'Orgulhosamente sós': picks.t12_orgulhosamente,
+      'O coração do Dr. Antero': picks.priv_t12,
+      Águia: picks.t13_aguia,
+      'A cadeira vazia': picks.priv_t13,
+      'Onze de Novembro': picks.t14_udi,
+      'O Natal de 1965': picks.priv_t14,
     };
     const pick = titleToPick[title] ?? (await page.locator('.choice-btn').first().getAttribute('data-choice'));
     await page.locator(`[data-choice="${pick}"]`).click();
@@ -241,6 +267,18 @@ async function main() {
     req_mbala_professores: 'sim',
     req_nogueira_183: 'amnistia',
     req_aida_nomes: 'sim',
+    req_mendes_enfermaria: 'parcial',
+    req_mbala_livros: 'parcial',
+    req_schulz_quadricula: 'parcial',
+    req_silvino_leste: 'parcial',
+    req_almeida_norte: 'parcial',
+    req_aida_feridos: 'parcial',
+    req_lobo_delgado: 'nao',
+    req_padre_escolas_1965: 'parcial',
+    req_almeida_planalto: 'parcial',
+    req_amelia_escola: 'parcial',
+    req_nogueira_udi: 'sancoes',
+    req_mendes_natal_1965: 'parcial',
   };
   const ordersForTurn = async (turn) => {
     await page.waitForSelector('.warroom-screen');
@@ -257,7 +295,7 @@ async function main() {
       else await cards.nth(i).locator(`[data-request="${reqId}"]`).first().click();
       await page.waitForTimeout(80);
     }
-    const cont = turn === 0 ? 3 : 1;
+    const cont = turn === 0 ? 3 : turn <= 2 ? 1 : 0;
     for (let i = 0; i < cont; i++) await page.getByRole('button', { name: 'Aumentar contingente' }).click();
     if (turn === 1) {
       const op = page.locator('[data-op="op_norte"]');
@@ -279,6 +317,16 @@ async function main() {
       await page.waitForTimeout(90);
       const op = page.locator('[data-op="op_aldeamentos"]');
       if (!(await op.isEnabled())) throw new Error('op_aldeamentos unavailable in 1963 II');
+      await op.click();
+    }
+    if (turn === 9) {
+      const op = page.locator('[data-op="op_tridente"]');
+      if (!(await op.isEnabled())) throw new Error('op_tridente unavailable in 1964 I');
+      await op.click();
+    }
+    if (turn === 13) {
+      const op = page.locator('[data-op="op_aguia"]');
+      if (!(await op.isEnabled())) throw new Error('op_aguia unavailable in 1965 II');
       await op.click();
     }
     await page.waitForTimeout(300);
@@ -427,6 +475,65 @@ async function main() {
   await resolveScene('38-scene-onze-de-dezembro');
   await resolveScene('39-scene-natal-1963');
   await ordersForTurn(8);
+
+  // Turn 9 (1964 I — Tridente)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('40-briefing-1964-I');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('41-scene-tridente');
+  await resolveScene('42-scene-sao-bento-75');
+  await ordersForTurn(9);
+
+  // Turn 10 (1964 II — Comando unido em Bissau)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  const letters10 = await page.locator('.inbox-letter').count();
+  if (letters10 < 2) throw new Error('expected delayed 1964 letters at turn 10, got ' + letters10);
+  log.push(`inbox letters at turn 10: ${letters10}`);
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await resolveScene();
+  await ordersForTurn(10);
+
+  // Turn 11 (1964 III — Chai, third front opens)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('43-briefing-1964-III');
+  if ((await page.locator('[data-testid="mocambique-card"]').count()) !== 1) throw new Error('missing Mozambique situation card in 1964 III');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('44-scene-chai');
+  await resolveScene();
+  await ordersForTurn(11);
+
+  // Turn 12 (1965 I — Delgado murdered, «orgulhosamente sós»)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('45-briefing-1965-I');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('46-scene-treze-de-fevereiro');
+  await resolveScene();
+  await resolveScene();
+  await ordersForTurn(12);
+
+  // Turn 13 (1965 II — Águia)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  const letters13 = await page.locator('.inbox-letter').count();
+  if (letters13 < 2) throw new Error('expected delayed 1965 letters at turn 13, got ' + letters13);
+  log.push(`inbox letters at turn 13: ${letters13}`);
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await resolveScene();
+  await ordersForTurn(13);
+
+  // Turn 14 (1965 III — UDI da Rodésia, Resolução 218)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('47-scene-onze-de-novembro');
+  await resolveScene();
+  await ordersForTurn(14);
 
   // Epilogue
   await page.waitForSelector('.epilogue-screen');

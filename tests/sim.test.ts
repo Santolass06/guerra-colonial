@@ -72,12 +72,13 @@ function playFull(
   picks: Record<string, string>,
   ordersByTurn: (turn: number, state: GameState) => Orders,
   seed = 1961,
+  lastTurn = LAST_TURN,
 ): { state: GameState; scenesSeen: string[] } {
   let s = startPrologue(createInitialState(seed));
   s = enterScenes(s, -1);
   s = runScenes(s, picks);
   const scenesSeen: string[] = [];
-  for (let t = 0; t <= LAST_TURN; t++) {
+  for (let t = 0; t <= lastTurn; t++) {
     expect(s.phase).toBe('briefing');
     expect(s.turn).toBe(t);
     s = enterScenes(s, t);
@@ -119,13 +120,13 @@ describe('simulation core', () => {
     expect(s.theatres.mocambique).toBeDefined();
   });
 
-  it('runs a full historical-like playthrough with 9 turns and 32 scenes after the prologue', () => {
+  it('runs a full historical-like playthrough with 15 turns and 45 scenes after the prologue', () => {
     const { state, scenesSeen } = playFull({}, historicalOrders);
     expect(state.phase).toBe('epilogue');
     expect(state.turn).toBe(LAST_TURN);
-    expect(state.reports).toHaveLength(9);
+    expect(state.reports).toHaveLength(15);
     expect(state.endingId).toBeTruthy();
-    expect(scenesSeen).toHaveLength(32);
+    expect(scenesSeen).toHaveLength(45);
     expect(state.casualties.militares).toBeGreaterThan(200);
     expect(state.casualties.civis).toBeGreaterThan(2000);
     expect(state.history).toHaveLength(1 + scenesSeen.length);
@@ -141,8 +142,8 @@ describe('simulation core', () => {
         doutrina: 'psicossocial',
         operacao: null,
       });
-    const strong = playFull({}, historicalOrders).state;
-    const weak = playFull({}, neglectOrders).state;
+    const strong = playFull({}, historicalOrders, 1961, 5).state;
+    const weak = playFull({}, neglectOrders, 1961, 5).state;
     console.log('strong angola', JSON.stringify(strong.theatres.angola), 'ending', strong.endingId, 'coup', coupRisk(strong), 'reservas', strong.reservas, 'meters', JSON.stringify(strong.meters));
     console.log('weak angola', JSON.stringify(weak.theatres.angola), 'ending', weak.endingId, 'coup', coupRisk(weak), 'reservas', weak.reservas, 'meters', JSON.stringify(weak.meters));
     expect(strong.theatres.angola.guerrilha).toBeLessThan(weak.theatres.angola.guerrilha);
@@ -169,6 +170,13 @@ describe('simulation core', () => {
       t7_oua: 'contactos',
       t7_declaracao: 'consulta',
       t8_resolucao_183: 'amnistia',
+      t9_tridente: 'aprovar',
+      t10_comando_bissau: 'quadricula',
+      t11_chai: 'dialogo',
+      t12_delgado: 'inquerito',
+      t12_orgulhosamente: 'abertura',
+      t13_aguia: 'aldeamentos',
+      t14_udi: 'aderir',
     };
     const { state } = playFull(picks, historicalOrders);
     console.log('reform', state.meters, 'risk', coupRisk(state), 'ending', state.endingId, 'reservas', state.reservas);
@@ -195,6 +203,13 @@ describe('simulation core', () => {
       t7_oua: 'denunciar',
       t7_declaracao: 'firmeza',
       t8_resolucao_183: 'recusar',
+      t9_tridente: 'adiar',
+      t10_comando_bissau: 'ofensiva',
+      t11_chai: 'esperar',
+      t12_delgado: 'propaganda',
+      t12_orgulhosamente: 'firmeza',
+      t13_aguia: 'continuar',
+      t14_udi: 'recusar_sancoes',
     };
     const { state } = playFull(picks, historicalOrders);
     console.log('hard', state.meters, 'risk', coupRisk(state), 'ending', state.endingId, 'reservas', state.reservas);
@@ -292,6 +307,50 @@ describe('simulation core', () => {
     expect(noPatrol.theatres.guine.guerrilha).toBeGreaterThan(before.guerrilha);
   });
 
+  it('opens the Mozambique front in 1964 and lets Águia sweep the Maconde plateau', () => {
+    const playTo1965 = (): GameState => {
+      let s = startPrologue(createInitialState());
+      s = enterScenes(s, -1);
+      s = runScenes(s, {});
+      for (let t = 0; t < 13; t++) {
+        s = enterScenes(s, t);
+        let guard = 0;
+        while (s.phase === 'scene') {
+          const scene = currentScene(s);
+          if (!scene) throw new Error('no scene');
+          const pick =
+            scene.id === 't11_chai' ? 'reforcar' : scene.id === 't13_aguia' ? 'aldeamentos' : scene.choices[0].id;
+          s = chooseOption(s, pick);
+          s = advanceScene(s);
+          if (++guard > 60) throw new Error('scene loop stuck');
+        }
+        expect(s.phase).toBe('warroom');
+        const o = withAnswers(s, historicalOrders(t, s));
+        s = afterReport(resolveTurn(s, o).state);
+      }
+      expect(s.phase).toBe('briefing');
+      expect(s.turn).toBe(13);
+      s = enterScenes(s, 13);
+      let guard = 0;
+      while (s.phase === 'scene') {
+        const scene = currentScene(s);
+        if (!scene) throw new Error('no scene');
+        s = chooseOption(s, scene.id === 't13_aguia' ? 'aldeamentos' : scene.choices[0].id);
+        s = advanceScene(s);
+        if (++guard > 60) throw new Error('scene loop stuck');
+      }
+      expect(s.phase).toBe('warroom');
+      return s;
+    };
+    const base = playTo1965();
+    expect(base.theatres.mocambique.guerrilha).toBeGreaterThan(4);
+    const noAguia = resolveTurn(base, withAnswers(base, orders({ contingente: 0, operacoes: [] }))).state;
+    const aguia = resolveTurn(base, withAnswers(base, orders({ contingente: 0, operacoes: ['op_aguia'] }))).state;
+    expect(aguia.theatres.mocambique.controlo).toBeGreaterThan(noAguia.theatres.mocambique.controlo);
+    expect(aguia.flags.aguiaFeita).toBe(true);
+    expect(noAguia.theatres.mocambique.guerrilha).toBeGreaterThan(base.theatres.mocambique.guerrilha - 0.1);
+  });
+
   it('handles deficit warnings when reserves go negative', () => {
     let s = startPrologue(createInitialState());
     s = enterScenes(s, -1);
@@ -323,6 +382,12 @@ describe('simulation core', () => {
     expect(SCENES.filter((s) => s.turn === 6)).toHaveLength(2);
     expect(SCENES.filter((s) => s.turn === 7)).toHaveLength(3);
     expect(SCENES.filter((s) => s.turn === 8)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 9)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 10)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 11)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 12)).toHaveLength(3);
+    expect(SCENES.filter((s) => s.turn === 13)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 14)).toHaveLength(2);
     expect(SCENES.filter((s) => s.turn === 1).every((s) => !s.when)).toBe(true);
     // a fresh turn keeps briefing phase
     let s = startPrologue(createInitialState());

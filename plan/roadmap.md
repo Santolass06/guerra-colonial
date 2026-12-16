@@ -16,11 +16,11 @@ Vision and scope: `plan/product-bible.md`. Quality gates: `plan/quality-bar.md`.
 6. CEO playtest of the slice; PXI scorecard (10 constructs) collected and recorded.
 7. Package desktop build (Tauri) and a shareable web build.
 
-## v0.3 — Book II: 1963–1965 (full Lisbon seat continues) — 1963 BUILT (turns 6–8), 1964–65 next
+## v0.3 — Book II–III: 1963–1965 — BUILT (turns 6–14)
 - Content: Guiné war opens (PAIGC, Jan 1963; Tite), Moçambique (FRELIMO, Sep 1964; Mueda), OAU and UN pressure (Addis Ababa 1963; UNSC 180), "orgulhosamente sós" (Feb 1965), Delgado murder (Feb 1965), Rhodesia UDI (Nov 1965), economic growth/emigration, Moreira's exit consequences, new operations (Tridente, Grifo, Viriato, Esmeralda) and commanders (Spínola in Guiné 1968, Arriaga in Moçambique 1970 as they arrive), three active theatre boards.
 - Systems: second and third theatres active; more operations; minister relations; coup-risk detail; alt-path branch state machine continues from Book I ending (autonomy, democratisation, federalism, negotiation seeds).
 
-## v0.4 — Book III: 1966–1968 (succession)
+## v0.4 — Book IV: 1966–1968 (succession) — next
 - Content: Cheche disaster (1966), economic/social unrest, student and labour opposition, Salazar's stroke (Sep 1968) → **succession by alignment** (D11) to Caetano or another real figure depending on the record; primavera marcelista opening; "A Cadeira Vazia".
 
 ## v0.5 — Book IV: 1969–1974 (the end of the regime)
