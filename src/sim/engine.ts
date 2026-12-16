@@ -30,8 +30,13 @@ export const CONTINGENTE_STEP = 5;
 export const CONTINGENTE_UNIT_COST = 25;
 export const TROOP_UPKEEP = 12;
 export const BASE_NET = 600;
-export const LAST_TURN = 14;
+export const LAST_TURN = 23;
 export const PERCENT_STEP = 5;
+
+/** Net quarterly treasury inflow (thousands of contos), including the 1966 transaction tax if enacted. */
+export function baseNet(state: Pick<GameState, 'flags'>): number {
+  return BASE_NET + (state.flags.impostoTransaccoes === true ? 120 : 0);
+}
 
 export function emptyOrders(): Orders {
   return {
@@ -261,7 +266,7 @@ export function estimatedReservesAfter(state: GameState, orders: Orders): number
   const tropasAfter = state.theatres.angola.tropas + orders.contingente;
   return (
     state.reservas +
-    BASE_NET -
+    baseNet(state) -
     requestCommitment(orders) -
     orders.contingente * CONTINGENTE_UNIT_COST -
     tropasAfter * TROOP_UPKEEP -
@@ -357,9 +362,9 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     }
   }
 
-  meters.opiniao += -war.militaresMortos * 0.008 - war.civisMortos * 0.00035 + 0.55;
+  meters.opiniao += -war.militaresMortos * 0.005 - war.civisMortos * 0.00025 + 1.2;
   meters.autoridade += 0.2;
-  meters.exercito += 0.55 - war.militaresMortos * 0.006 + (equipamento > 55 ? 0.3 : 0) - (ang.tropas > 32 ? 0.45 : 0);
+  meters.exercito += 0.8 - war.militaresMortos * 0.0045 + (equipamento > 55 ? 0.3 : 0) - (ang.tropas > 32 ? 0.4 : 0);
   meters.economia += 0.4;
   meters.internacional +=
     -0.9 + (flags.alfabetizacao ? 0.3 : 0) + (flags.autonomiaAceite ? 0.3 : 0) - (war.civisMortos > 2400 ? 0.8 : 0);
@@ -375,6 +380,11 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   if (guineActive) {
     const navio = guineOps.some((o) => o.id === 'op_guine_patrulhas');
     const tridente = guineOps.some((o) => o.id === 'op_tridente');
+    const grifo = guineOps.some((o) => o.id === 'op_grifo');
+    if (grifo) {
+      gu.controlo = clamp(gu.controlo + 0.6, 8, 98);
+      gu.guerrilha = clamp(gu.guerrilha - 0.9, 4, 100);
+    }
     if (tridente) {
       gu.controlo = clamp(gu.controlo + 4, 8, 98);
       gu.guerrilha = clamp(gu.guerrilha - 2.2, 4, 100);
@@ -396,6 +406,13 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   const mozActive = state.turn >= 11;
   if (mozActive) {
     const aguia = mozOps.some((o) => o.id === 'op_aguia');
+    const tete = mozOps.some((o) => o.id === 'op_tete');
+    if (tete) {
+      mo.controlo = clamp(mo.controlo + 0.9, 8, 98);
+      mo.apoio = clamp(mo.apoio + 0.3, 4, 100);
+      mo.guerrilha = clamp(mo.guerrilha - 0.2, 4, 100);
+      flags.sectorF = true;
+    }
     if (aguia) {
       mo.controlo = clamp(mo.controlo + 2.6, 8, 98);
       mo.guerrilha = clamp(mo.guerrilha - 0.7, 4, 100);
@@ -409,7 +426,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
 
   const reservasAfter =
     working.reservas +
-    BASE_NET -
+    baseNet(working) -
     committed -
     orders.contingente * CONTINGENTE_UNIT_COST -
     ang.tropas * TROOP_UPKEEP -
@@ -665,6 +682,15 @@ function buildReport(
   if (state.turn === 12) narrative.push('A 13 de Fevereiro, Humberto Delgado foi morto perto de Olivença, com a sua secretária Arajaryr Campos. A 18, Salazar disse que os portugueses combatem «orgulhosamente sós»; em Março, o Ultramar passou para Joaquim da Silva Cunha.');
   if (state.turn === 13) narrative.push('Entre Julho e Setembro, a Operação Águia varreu o planalto dos Macondes. A FRELIMO evitou a batalha e manteve a população; em Julho, Américo Tomás fora reeleito pelo Colégio Eleitoral.');
   if (state.turn === 14) narrative.push('A 11 de Novembro, a Rodésia declarou unilateralmente a independência; Lisboa recusou aderir às sanções e ficou mais perto de Salisbury e mais longe de Londres. A 23 de Novembro, a Resolução 218 do Conselho de Segurança voltou a condenar Portugal.');
+  if (state.turn === 15) narrative.push('Em Março, em Tchocué do Muangai, no Moxico, Jonas Savimbi e dissidentes fundam a UNITA. O Leste de Angola ganha um terceiro movimento e o Exército, uma frente a mais.');
+  if (state.turn === 16) narrative.push('A guerra entra no sexto ano. Começa a africanização do Exército em Angola e, em 1966, nasce o Imposto sobre as Transações para financiar o esforço militar no Ultramar.');
+  if (state.turn === 17) narrative.push('A 14 de Outubro, o Conselho de Segurança aprova a Resolução 226 sobre os territórios portugueses. Em Lisboa, o Governo responde com a mesma linha: a ONU não tem competência.');
+  if (state.turn === 18) narrative.push('O País cresce a 6,9% ao ano e emigra: perto de um milhão de portugueses parte na década, muitos sem passaporte, para fugir à conscrição e à pobreza.');
+  if (state.turn === 19) narrative.push('A Igreja divide-se: missionários e bispos denunciam a guerra e a PIDE vigia; em Lisboa, o Governo continua a contar com a hierarquia para justificar o Ultramar.');
+  if (state.turn === 20) narrative.push('Em Outubro, um despacho conjunto do Ultramar e da Defesa cria o Sector F, em Tete. A 25 e 26 de Novembro, cheias catastróficas arrasam a região de Lisboa: centenas de mortos, milhares de casas destruídas, estudantes nas brigadas de socorro.');
+  if (state.turn === 21) narrative.push('1968 começa com três frentes acesas e uma economia que cresce enquanto o País emigra. Em Lisboa, ninguém fala em sucessão — todos pensam nela.');
+  if (state.turn === 22) narrative.push('A 2 de Maio, Spínola é nomeado Governador-Geral e Comandante-Chefe da Guiné; toma posse em Lisboa a 20 e chega a Bissau a 24. Em Julho, a FRELIMO reúne o II Congresso em Matchedje. A 3 de Agosto, Salazar cai de uma cadeira no Forte de Santo António, no Estoril.');
+  if (state.turn === 23) narrative.push('A 16 de Setembro, Salazar sofre um AVC. A 26, Américo Tomás exonera-o e nomeia o sucessor; a 27, o novo Presidente do Conselho toma posse. A cadeira vazia é preenchida — e o País continua a fingir que ele ainda governa.');
 
   const press: { paper: string; line: string }[] = [];
   press.push({

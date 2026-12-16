@@ -14,10 +14,12 @@ import {
   validateOrders,
   STATE_VERSION,
   LAST_TURN,
+  baseNet,
+  BASE_NET,
 } from '../src/sim/engine';
 import { requestsForTurn } from '../src/content/era1961/requests';
 import { METER_KEYS, type DoctrineAxis, type GameState, type Orders } from '../src/sim/types';
-import { computeEndingId, coupRisk } from '../src/content/era1961/endings';
+import { computeEndingId, computeSuccessor, coupRisk } from '../src/content/era1961/endings';
 import { SCENES } from '../src/content/era1961/scenes';
 
 type LegacyOrderInput = Partial<Omit<Orders, 'doutrina' | 'operacoes'>> & {
@@ -120,13 +122,13 @@ describe('simulation core', () => {
     expect(s.theatres.mocambique).toBeDefined();
   });
 
-  it('runs a full historical-like playthrough with 15 turns and 45 scenes after the prologue', () => {
+  it('runs a full historical-like playthrough with 24 turns and 64 scenes after the prologue', () => {
     const { state, scenesSeen } = playFull({}, historicalOrders);
     expect(state.phase).toBe('epilogue');
     expect(state.turn).toBe(LAST_TURN);
-    expect(state.reports).toHaveLength(15);
+    expect(state.reports).toHaveLength(24);
     expect(state.endingId).toBeTruthy();
-    expect(scenesSeen).toHaveLength(45);
+    expect(scenesSeen).toHaveLength(64);
     expect(state.casualties.militares).toBeGreaterThan(200);
     expect(state.casualties.civis).toBeGreaterThan(2000);
     expect(state.history).toHaveLength(1 + scenesSeen.length);
@@ -177,6 +179,16 @@ describe('simulation core', () => {
       t12_orgulhosamente: 'abertura',
       t13_aguia: 'aldeamentos',
       t14_udi: 'aderir',
+      t15_unita: 'reforcar_leste',
+      t16_recrutas: 'recrutar',
+      t17_226: 'gesto',
+      t18_emigracao: 'legalizar',
+      t19_igreja: 'dialogo',
+      t20_tete: 'dialogo',
+      t20_cheias: 'brigadas',
+      t22_spinola: 'apoiar',
+      t22_queda: 'delegar',
+      t23_cadeira_vazia: 'caetano',
     };
     const { state } = playFull(picks, historicalOrders);
     console.log('reform', state.meters, 'risk', coupRisk(state), 'ending', state.endingId, 'reservas', state.reservas);
@@ -210,6 +222,16 @@ describe('simulation core', () => {
       t12_orgulhosamente: 'firmeza',
       t13_aguia: 'continuar',
       t14_udi: 'recusar_sancoes',
+      t15_unita: 'ignorar',
+      t16_recrutas: 'nenhum',
+      t17_226: 'rejeitar',
+      t18_emigracao: 'fechar',
+      t19_igreja: 'vigiar',
+      t20_tete: 'esperar',
+      t20_cheias: 'censura',
+      t22_spinola: 'limitar',
+      t22_queda: 'trabalhar',
+      t23_cadeira_vazia: 'nogueira',
     };
     const { state } = playFull(picks, historicalOrders);
     console.log('hard', state.meters, 'risk', coupRisk(state), 'ending', state.endingId, 'reservas', state.reservas);
@@ -351,6 +373,39 @@ describe('simulation core', () => {
     expect(noAguia.theatres.mocambique.guerrilha).toBeGreaterThan(base.theatres.mocambique.guerrilha - 0.1);
   });
 
+  it('aligns the 1968 successor with the record and funds the IT tax', () => {
+    const base = createInitialState();
+    expect(computeSuccessor(base, 'guerra')).toBe('caetano');
+    expect(computeSuccessor(base, 'golpe')).toBe('deslandes');
+    expect(computeSuccessor(base, 'punho')).toBe('nogueira');
+    expect(computeSuccessor({ ...base, flags: { consultaNacional1963: true } }, 'abertura')).toBe('caetano');
+    expect(computeSuccessor({ ...base, flags: { moreiraMantido: true, consultaNacional1963: true } }, 'abertura')).toBe('moreira');
+    expect(baseNet(base)).toBe(BASE_NET);
+    expect(baseNet({ ...base, flags: { impostoTransaccoes: true } })).toBe(BASE_NET + 120);
+    // Reform path ends in abertura with Moreira as the aligned reformist successor; hardline ends in punho/golpe.
+    const reformPicks: Record<string, string> = {
+      t5_moreira: 'manter',
+      t4_estudos: 'alfabetizar',
+      t5_conselho: 'autonomia',
+      t7_declaracao: 'consulta',
+      t8_resolucao_183: 'amnistia',
+      t10_comando_bissau: 'quadricula',
+      t11_chai: 'dialogo',
+      t12_delgado: 'inquerito',
+      t12_orgulhosamente: 'abertura',
+      t13_aguia: 'aldeamentos',
+      t14_udi: 'aderir',
+      t17_226: 'gesto',
+      t18_emigracao: 'legalizar',
+      t19_igreja: 'dialogo',
+      t20_tete: 'dialogo',
+      t20_cheias: 'brigadas',
+    };
+    const reform = playFull(reformPicks, historicalOrders).state;
+    expect(reform.endingId).toBe('abertura');
+    expect(computeSuccessor(reform, 'abertura')).toBe('moreira');
+  });
+
   it('handles deficit warnings when reserves go negative', () => {
     let s = startPrologue(createInitialState());
     s = enterScenes(s, -1);
@@ -388,6 +443,15 @@ describe('simulation core', () => {
     expect(SCENES.filter((s) => s.turn === 12)).toHaveLength(3);
     expect(SCENES.filter((s) => s.turn === 13)).toHaveLength(2);
     expect(SCENES.filter((s) => s.turn === 14)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 15)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 16)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 17)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 18)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 19)).toHaveLength(2);
+    expect(SCENES.filter((s) => s.turn === 20)).toHaveLength(3);
+    expect(SCENES.filter((s) => s.turn === 21)).toHaveLength(1);
+    expect(SCENES.filter((s) => s.turn === 22)).toHaveLength(3);
+    expect(SCENES.filter((s) => s.turn === 23)).toHaveLength(2);
     expect(SCENES.filter((s) => s.turn === 1).every((s) => !s.when)).toBe(true);
     // a fresh turn keeps briefing phase
     let s = startPrologue(createInitialState());

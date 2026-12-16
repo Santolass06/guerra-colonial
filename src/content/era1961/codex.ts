@@ -611,6 +611,48 @@ export const CODEX: CodexEntry[] = [
     ],
   },
   {
+    id: 'rebocho',
+    category: 'Pessoas',
+    name: 'Camilo Rebocho Vaz',
+    kicker: 'Governador-Geral de Angola · 1966–1972',
+    paragraphs: [
+      'Coronel (depois general) Camilo Augusto de Miranda Rebocho Vaz foi Governador-Geral e Alto-Comissário de Angola de 27 de Outubro de 1966 a 1 de Novembro de 1972, sucedendo a Silvino Silvério Marques.',
+      'Governou Angola no período da expansão da UNITA no Leste e da africanização do Exército. As suas cartas e pedidos neste jogo são ficção histórica.',
+    ],
+    fiction: 'Diálogo e correspondência ficcionados a partir do cargo e do contexto documentado.',
+  },
+  {
+    id: 'spinola',
+    category: 'Pessoas',
+    name: 'António de Spínola',
+    kicker: 'Governador-Geral e Comandante-Chefe da Guiné · 1968–1973',
+    paragraphs: [
+      'Brigadeiro (depois general), nomeado a 2 de Maio de 1968 Governador-Geral e Comandante-Chefe da Guiné; tomou posse em Lisboa a 20 de Maio e chegou a Bissau a 24 de Maio, substituindo Arnaldo Schulz. Ficou na Guiné até 6 de Agosto de 1973.',
+      'Na Guiné procurou combinar acção militar com contacto com as populações e tropas locais, e mais tarde defendeu uma solução política e federalista para o Ultramar. Em 1974 seria Presidente da Junta de Salvação Nacional. Os seus pedidos e falas neste jogo são ficção histórica.',
+    ],
+    fiction: 'Diálogo e correspondência ficcionados a partir da biografia e do contexto documentados.',
+  },
+  {
+    id: 'unita',
+    category: 'Instituições e termos',
+    name: 'UNITA',
+    kicker: 'União Nacional para a Independência Total de Angola · 1966',
+    paragraphs: [
+      'Fundada em Março de 1966 em Tchocué do Muangai, no Moxico, por Jonas Savimbi e dissidentes da FNLA e do MPLA; a PIDE registou a sua criação a 11 de Abril de 1966.',
+      'Com base no Leste de Angola e apoio entre as populações ovimbundu, tornou-se o terceiro movimento da luta armada angolana, ao lado da FNLA e do MPLA.',
+    ],
+  },
+  {
+    id: 'cheias1967',
+    category: 'Cronologia e lugares',
+    name: 'As cheias de Novembro de 1967',
+    kicker: 'Lisboa · 25 e 26 de Novembro de 1967',
+    paragraphs: [
+      'Chuvas torrenciais na noite de 25 para 26 de Novembro de 1967 provocaram cheias catastróficas na região de Lisboa: 462 mortos oficiais, talvez até setecentos, e cerca de vinte mil casas destruídas.',
+      'Estudantes de Lisboa organizaram brigadas de socorro e foram depois perseguidos pelo regime — um episódio marcante de radicalização da juventude universitária.',
+    ],
+  },
+  {
     id: 'nota',
     category: 'Instituições e termos',
     name: 'Nota sobre fontes e ficção',

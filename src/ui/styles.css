@@ -2346,6 +2346,70 @@ html {
   font-size: 0.72rem;
 }
 
+.successor-card {
+  margin: 1.5rem 0 0.4rem;
+  padding: 1.1rem 1.2rem 1rem;
+  border: 1px solid rgba(31, 27, 22, 0.25);
+  border-top: 4px solid var(--oxblood);
+  background: #f8f1e2;
+  box-shadow: var(--shadow-soft);
+}
+
+.successor-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0 0.7rem;
+}
+
+.successor-head .portrait {
+  width: 86px;
+}
+
+.successor-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.successor-title {
+  margin: 0.25rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink-faint);
+}
+
+.successor-body p {
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.62;
+  margin: 0 0 0.65rem;
+}
+
+.successor-seeds-title {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0.7rem 0 0.3rem;
+}
+
+.successor-seeds {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.successor-seeds li {
+  margin-bottom: 0.25rem;
+}
+
 /* ---------- portraits ---------- */
 .portrait {
   margin: 0;

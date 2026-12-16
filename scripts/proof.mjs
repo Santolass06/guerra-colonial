@@ -111,6 +111,25 @@ async function main() {
     priv_t12: 'visitar',
     priv_t13: 'fundao',
     priv_t14: 'mesa',
+    t15_unita: 'reforcar_leste',
+    t16_recrutas: 'recrutar',
+    t17_226: 'gesto',
+    t18_emigracao: 'legalizar',
+    t19_igreja: 'dialogo',
+    t20_tete: 'dialogo',
+    t20_cheias: 'brigadas',
+    t22_spinola: 'apoiar',
+    t22_queda: 'delegar',
+    t23_cadeira_vazia: 'caetano',
+    priv_t15: 'jantar',
+    priv_t16: 'fundao',
+    priv_t17: 'mesa',
+    priv_t18: 'jantar',
+    priv_t19: 'descanso',
+    priv_t20: 'mesa',
+    priv_t21: 'jantar',
+    priv_t22: 'exame',
+    priv_t23: 'ficcao',
   };
 
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
@@ -223,6 +242,25 @@ async function main() {
       'A cadeira vazia': picks.priv_t13,
       'Onze de Novembro': picks.t14_udi,
       'O Natal de 1965': picks.priv_t14,
+      'Tchocué do Muangai': picks.t15_unita,
+      'Os setenta e sete anos': picks.priv_t15,
+      'Tropas da terra': picks.t16_recrutas,
+      'Uma semana no Fundão': picks.priv_t16,
+      'Resolução 226': picks.t17_226,
+      'O Natal de 1966': picks.priv_t17,
+      'Os que partem': picks.t18_emigracao,
+      'Os setenta e oito anos': picks.priv_t18,
+      'A Igreja dividida': picks.t19_igreja,
+      'As mãos de D. Emília': picks.priv_t19,
+      'Sector F': picks.t20_tete,
+      'As cheias': picks.t20_cheias,
+      'O Natal de 1967': picks.priv_t20,
+      'Os setenta e nove anos': picks.priv_t21,
+      'Spínola em Bissau': picks.t22_spinola,
+      'A queda no Estoril': picks.t22_queda,
+      'O quarto do Estoril': picks.priv_t22,
+      'A Cadeira Vazia': picks.t23_cadeira_vazia,
+      'O jornal de D. Emília': picks.priv_t23,
     };
     const pick = titleToPick[title] ?? (await page.locator('.choice-btn').first().getAttribute('data-choice'));
     await page.locator(`[data-choice="${pick}"]`).click();
@@ -279,6 +317,24 @@ async function main() {
     req_amelia_escola: 'parcial',
     req_nogueira_udi: 'sancoes',
     req_mendes_natal_1965: 'parcial',
+    req_mendes_unita: 'parcial',
+    req_mbala_bolsas: 'parcial',
+    req_schulz_tropas: 'parcial',
+    req_aida_desertores: 'amnistia',
+    req_nogueira_226: 'gesto',
+    req_rebocho_1966: 'parcial',
+    req_rebocho_leste: 'parcial',
+    req_padre_1967: 'parcial',
+    req_lobo_mocambique: 'nao',
+    req_amelia_1967: 'parcial',
+    req_almeida_tete: 'parcial',
+    req_aida_cheias: 'parcial',
+    req_schulz_1968: 'parcial',
+    req_mbala_1968: 'parcial',
+    req_spinola_guine: 'parcial',
+    req_rebocho_1968: 'parcial',
+    req_nogueira_1968: 'abertura',
+    req_mbala_escola_1968: 'parcial',
   };
   const ordersForTurn = async (turn) => {
     await page.waitForSelector('.warroom-screen');
@@ -328,6 +384,20 @@ async function main() {
       const op = page.locator('[data-op="op_aguia"]');
       if (!(await op.isEnabled())) throw new Error('op_aguia unavailable in 1965 II');
       await op.click();
+    }
+    if (turn === 15) {
+      const g = page.locator('[data-op="op_grifo"]');
+      if (!(await g.isEnabled())) throw new Error('op_grifo unavailable in 1966 I');
+      await g.click();
+      await page.waitForTimeout(80);
+      const a = page.locator('[data-op="op_africanizacao"]');
+      if (!(await a.isEnabled())) throw new Error('op_africanizacao unavailable in 1966 I');
+      await a.click();
+    }
+    if (turn === 20) {
+      const t = page.locator('[data-op="op_tete"]');
+      if (!(await t.isEnabled())) throw new Error('op_tete unavailable in 1967 III');
+      await t.click();
     }
     await page.waitForTimeout(300);
     await shot(`09-warroom-filled-t${turn}`);
@@ -535,6 +605,82 @@ async function main() {
   await resolveScene();
   await ordersForTurn(14);
 
+  // Turn 15 (1966 I — UNITA at Tchocué do Muangai)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('50-briefing-1966-I');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('51-scene-tchocue');
+  await resolveScene('52-scene-sao-bento-77');
+  await ordersForTurn(15);
+
+  // Turn 16 (1966 II — Tropas da terra)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  const letters16 = await page.locator('.inbox-letter').count();
+  if (letters16 < 2) throw new Error('expected delayed 1966 letters at turn 16, got ' + letters16);
+  log.push(`inbox letters at turn 16: ${letters16}`);
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await resolveScene();
+  await ordersForTurn(16);
+
+  // Turn 17 (1966 III — Resolução 226)
+  await page.waitForSelector('.briefing-screen');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await resolveScene();
+  await ordersForTurn(17);
+
+  // Turn 18 (1967 I — Os que partem)
+  await page.waitForSelector('.briefing-screen');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await resolveScene();
+  await ordersForTurn(18);
+
+  // Turn 19 (1967 II — A Igreja dividida)
+  await page.waitForSelector('.briefing-screen');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await resolveScene();
+  await ordersForTurn(19);
+
+  // Turn 20 (1967 III — Sector F and the floods)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('53-briefing-1967-III');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await resolveScene();
+  await resolveScene();
+  await ordersForTurn(20);
+
+  // Turn 21 (1968 I — private scene only)
+  await page.waitForSelector('.briefing-screen');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await ordersForTurn(21);
+
+  // Turn 22 (1968 II — Spínola in Bissau, the fall at Estoril)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('54-briefing-1968-II');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene();
+  await resolveScene();
+  await resolveScene();
+  await ordersForTurn(22);
+
+  // Turn 23 (1968 III — A Cadeira Vazia)
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(400);
+  await shot('55-briefing-1968-III');
+  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await resolveScene('56-scene-cadeira-vazia');
+  await resolveScene();
+  await ordersForTurn(23);
+
   // Epilogue
   await page.waitForSelector('.epilogue-screen');
   await page.waitForTimeout(600);
@@ -543,6 +689,9 @@ async function main() {
   const privEpi = await page.locator('[data-testid="epilogue-private"]').innerText();
   if (!privEpi.includes('povoada')) throw new Error('expected best-path private epilogue, got: ' + privEpi);
   log.push('private epilogue ok: ' + privEpi.slice(0, 80).replace(/\s+/g, ' '));
+  const successorName = await page.locator('[data-testid="successor-name"]').innerText();
+  if (!successorName.trim()) throw new Error('missing 1968 successor block');
+  log.push('1968 successor ok: ' + successorName.trim());
   log.push('epilogue ok');
 
   // Settings modal proof (focus trap + accessible switch names)

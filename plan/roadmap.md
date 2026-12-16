@@ -20,10 +20,10 @@ Vision and scope: `plan/product-bible.md`. Quality gates: `plan/quality-bar.md`.
 - Content: Guiné war opens (PAIGC, Jan 1963; Tite), Moçambique (FRELIMO, Sep 1964; Mueda), OAU and UN pressure (Addis Ababa 1963; UNSC 180), "orgulhosamente sós" (Feb 1965), Delgado murder (Feb 1965), Rhodesia UDI (Nov 1965), economic growth/emigration, Moreira's exit consequences, new operations (Tridente, Grifo, Viriato, Esmeralda) and commanders (Spínola in Guiné 1968, Arriaga in Moçambique 1970 as they arrive), three active theatre boards.
 - Systems: second and third theatres active; more operations; minister relations; coup-risk detail; alt-path branch state machine continues from Book I ending (autonomy, democratisation, federalism, negotiation seeds).
 
-## v0.4 — Book IV: 1966–1968 (succession) — next
+## v0.4 — Book IV: 1966–1968 (succession) — BUILT (turns 15–23)
 - Content: Cheche disaster (1966), economic/social unrest, student and labour opposition, Salazar's stroke (Sep 1968) → **succession by alignment** (D11) to Caetano or another real figure depending on the record; primavera marcelista opening; "A Cadeira Vazia".
 
-## v0.5 — Book IV: 1969–1974 (the end of the regime)
+## v0.5 — Book V: 1969–1974 (the end of the regime) — next
 - Content: Primavera Marcelista and its closing; Mar Verde (Nov 1970); Nó Górdio (Jul–Aug 1970); UN/OAU; Wiriyamu (1972–73); oil shock (1973); MFA; 25 April 1974; decolonisation; all ending families (collapses, autonomy, democratisation, hardening/victory, federalism); seed export for later eras.
 - Formal check: property tests + state-chart diagram for the era state machine; batch simulation of endings distribution.
 

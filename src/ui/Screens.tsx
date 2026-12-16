@@ -1,6 +1,6 @@
 import type { GameState, TurnReport } from '../sim/types';
 import { getBriefing, TURN_INFO } from '../content/era1961/briefings';
-import { getEnding, coupRisk } from '../content/era1961/endings';
+import { computeSuccessor, getEnding, coupRisk, SUCCESSORS } from '../content/era1961/endings';
 import { privateEpilogue, privateStats } from '../content/era1961/private';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
@@ -20,7 +20,7 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
     <main className="start-screen">
       <div className="start-vignette" aria-hidden="true" />
       <div className="start-inner">
-        <p className="start-kicker">Livro I–III · 1961–1965</p>
+        <p className="start-kicker">Livro I–IV · 1961–1968</p>
         <h1 className="start-year" aria-label="1961">
           1961
         </h1>
@@ -60,7 +60,7 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
         )}
 
         <p className="start-note">
-          Prólogo + quinze trimestres (janeiro de 1961 — dezembro de 1965) · Obra de ficção histórica baseada em factos
+          Prólogo + vinte e quatro trimestres (janeiro de 1961 — dezembro de 1968) · Obra de ficção histórica baseada em factos
           documentados · Fatia vertical de demonstração.
         </p>
       </div>
@@ -93,7 +93,7 @@ export function PrologueIntro({ onOpen }: { onOpen: () => void }) {
             Lisboa e no Ultramar.
           </p>
           <p>
-            Este caderno acompanha os seus cinco primeiros anos de governo: de janeiro de 1961 a dezembro de 1965. As
+            Este caderno acompanha os seus oito primeiros anos de governo: de janeiro de 1961 a dezembro de 1968. As
             decisões são suas. As consequências também.
           </p>
         </div>
@@ -320,6 +320,7 @@ export function EpilogueScreen({
   onOpenArchive: () => void;
 }) {
   const ending = getEnding((state.endingId ?? 'guerra') as 'golpe' | 'abertura' | 'punho' | 'guerra', state);
+  const successor = SUCCESSORS[computeSuccessor(state, ending.id)];
   return (
     <main className="epilogue-screen">
       <article className="epilogue-card">
@@ -337,8 +338,30 @@ export function EpilogueScreen({
           <p className="epilogue-private" data-testid="epilogue-private">{privateEpilogue(state)}</p>
         </div>
 
+        <section className="successor-card" data-testid="successor-card" aria-label="A sucessão de 1968">
+          <p className="section-eyebrow">{successor.kicker}</p>
+          <div className="successor-head">
+            <Portrait id={successor.portrait} size="lg" showName={false} />
+            <div>
+              <h2 className="successor-name" data-testid="successor-name">{successor.name}</h2>
+              <p className="successor-title">{successor.title}</p>
+            </div>
+          </div>
+          <div className="successor-body">
+            {successor.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+          <h3 className="successor-seeds-title">O que espera o sucessor</h3>
+          <ul className="successor-seeds">
+            {successor.seeds.map((sd) => (
+              <li key={sd}>{sd}</li>
+            ))}
+          </ul>
+        </section>
+
         <section className="epilogue-seeds">
-          <h2>O que fica para 1966–1974</h2>
+          <h2>O que fica para 1969–1974</h2>
           <ul>
             {ending.seeds.map((s) => (
               <li key={s}>{s}</li>
@@ -347,7 +370,7 @@ export function EpilogueScreen({
         </section>
 
         <section className="epilogue-state">
-          <h2>Estado do País no fim de 1965</h2>
+          <h2>Estado do País no fim de 1968</h2>
           <div className="epilogue-grid">
             {METER_KEYS.map((k) => (
               <div key={k} className="epilogue-meter">
@@ -399,7 +422,7 @@ export function EpilogueScreen({
           </button>
         </div>
         <p className="epilogue-foot">
-          Fim do Livro III · 1965. O Livro IV (1966–1968) — a sucessão — está em preparação.
+          Fim do Livro IV · 1968. O Livro V (1969–1974) — a Primavera Marcelista, a guerra em três frentes e o 25 de Abril — está em preparação.
         </p>
       </article>
     </main>

@@ -44,8 +44,8 @@ function runScenes(state: GameState, picks: Record<string, string>): GameState {
 
 describe('private life layer (A casa de São Bento)', () => {
   it('authors one private scene per turn, each with deltas for every choice, interlude and codex-worthy cast', () => {
-    expect(PRIVATE_SCENES).toHaveLength(15);
-    expect(new Set(PRIVATE_SCENES.map((s) => s.turn))).toEqual(new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]));
+    expect(PRIVATE_SCENES).toHaveLength(24);
+    expect(new Set(PRIVATE_SCENES.map((s) => s.turn))).toEqual(new Set(Array.from({ length: 24 }, (_, i) => i)));
     for (const sc of PRIVATE_SCENES) {
       expect(INTERLUDES[sc.id], `missing interlude ${sc.id}`).toBeDefined();
       expect(SCENES.some((s) => s.id === sc.id)).toBe(true);
@@ -67,7 +67,7 @@ describe('private life layer (A casa de São Bento)', () => {
 
     const best: GameState = {
       ...fresh,
-      flags: { priv_t0: 'cozinha', priv_t1: 'caminhada', priv_t2: 'falar_goa', priv_t3: 'semana', priv_t4: 'despedida', priv_t5: 'ceia', priv_t6: 'jantar', priv_t7: 'ouvir', priv_t8: 'mesa', priv_t9: 'jantar', priv_t10: 'visitar', priv_t11: 'mesa', priv_t12: 'visitar', priv_t13: 'fundao', priv_t14: 'mesa' },
+      flags: { priv_t0: 'cozinha', priv_t1: 'caminhada', priv_t2: 'falar_goa', priv_t3: 'semana', priv_t4: 'despedida', priv_t5: 'ceia', priv_t6: 'jantar', priv_t7: 'ouvir', priv_t8: 'mesa', priv_t9: 'jantar', priv_t10: 'visitar', priv_t11: 'mesa', priv_t12: 'visitar', priv_t13: 'fundao', priv_t14: 'mesa', priv_t15: 'jantar', priv_t16: 'fundao', priv_t17: 'mesa', priv_t18: 'jantar', priv_t19: 'descanso', priv_t20: 'mesa', priv_t21: 'jantar', priv_t22: 'exame', priv_t23: 'ficcao' },
     };
     const b = privateStats(best);
     expect(b.saude).toBeGreaterThanOrEqual(70);
@@ -106,12 +106,21 @@ describe('private life layer (A casa de São Bento)', () => {
       priv_t12: 'telefonar',
       priv_t13: 'rotina',
       priv_t14: 'gabinete',
+      priv_t15: 'trabalhar',
+      priv_t16: 'trabalho',
+      priv_t17: 'gabinete',
+      priv_t18: 'trabalhar',
+      priv_t19: 'rotina',
+      priv_t20: 'gabinete',
+      priv_t21: 'trabalhar',
+      priv_t22: 'trabalhar',
+      priv_t23: 'verdade',
     };
     let s = startPrologue(createInitialState());
     s = enterScenes(s, -1);
     s = runScenes(s, {});
     let lastWarnings: string[] = [];
-    for (let t = 0; t <= 14; t++) {
+    for (let t = 0; t <= 23; t++) {
       s = enterScenes(s, t);
       s = runScenes(s, taxing);
       const res = resolveTurn(s, answered(s));

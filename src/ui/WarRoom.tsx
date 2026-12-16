@@ -13,7 +13,7 @@ import {
   type Orders,
 } from '../sim/types';
 import {
-  BASE_NET,
+  baseNet,
   CONTINGENTE_STEP,
   CONTINGENTE_UNIT_COST,
   PERCENT_STEP,
@@ -189,7 +189,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
             <h2 className="panel-title">Tesouro</h2>
             <dl className="budget-list">
               <div><dt>Reservas à entrada do trimestre</dt><dd>{fmt(state.reservas)}</dd></div>
-              <div><dt>Saldo corrente do trimestre</dt><dd className="pos">+{fmt(BASE_NET)}</dd></div>
+              <div><dt>Saldo corrente do trimestre{state.flags.impostoTransaccoes === true ? ' (inclui IT)' : ''}</dt><dd className="pos">+{fmt(baseNet(state))}</dd></div>
               <div><dt>Pedidos respondidos ({answeredCount})</dt><dd className="neg">−{fmt(committed)}</dd></div>
               <div><dt>Novo contingente ({orders.contingente} mil homens × {CONTINGENTE_UNIT_COST})</dt><dd className="neg">−{fmt(contingenteCost)}</dd></div>
               <div><dt>Manutenção das tropas em Angola ({tropasAfter} mil × {TROOP_UPKEEP})</dt><dd className="neg">−{fmt(upkeep)}</dd></div>

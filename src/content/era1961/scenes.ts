@@ -1742,5 +1742,460 @@ export const SCENES: SceneDef[] = [
       },
     ],
   },
+  {
+    id: 't15_unita',
+    turn: 15,
+    eyebrow: 'Moxico · Leste de Angola',
+    dateLabel: 'Março de 1966',
+    title: 'Tchocué do Muangai',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Março de 1966. Em Tchocué do Muangai, no Moxico, Jonas Savimbi e um grupo de dissidentes da FNLA e do MPLA fundam a UNITA. A PIDE confirma a criação do movimento a 11 de Abril. O Leste de Angola, até agora atravessado por guerrilhas pequenas, passa a ter um terceiro movimento.',
+      },
+      {
+        kind: 'document',
+        text: 'RELATÓRIO DA PIDE — «O grupo de Savimbi instalou-se no Leste, com apoio de bases no exterior e contacto com as populações ovimbundu. Não tem a força da FNLA nem a organização do MPLA, mas conhece o mato e fala a língua da terra.»',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Nuno de Vasconcelos',
+        role: 'Chefe de Gabinete',
+        portrait: 'aide',
+        text: 'Senhor Presidente, a UNITA é uma cisão entre inimigos. Pode ser um alívio — ou um terceiro Exército a combater no Leste. O Governador de Angola pede estradas e guarnições antes que o movimento se enraíze.',
+      },
+    ],
+    daysLater: 'Semanas depois',
+    choices: [
+      {
+        id: 'ignorar',
+        label: 'Ignorar a UNITA: é uma cisão entre inimigos que se destroem uns aos outros.',
+        effects: { meters: { autoridade: 0.2, ordem: 0.2 } },
+        outcome:
+          'O Governo decide não dar importância à cisão. Nos meses seguintes, a UNITA instala-se nas povoações do Moxico, abre escolas e promete justiça; em Lisboa, continua a ser tratada nos relatórios como «grupo de bandidos».',
+      },
+      {
+        id: 'canal',
+        label: 'Abrir um canal discreto com Savimbi para o dividir da FNLA e do MPLA.',
+        effects: { meters: { autoridade: -0.2, internacional: 0.2 }, flags: { canalUnita: true } },
+        outcome:
+          'Por intermédio de um comerciante do Leste, Lisboa manda sinais a Savimbi: dinheiro, armas e tolerância em troca de combater a FNLA e o MPLA. O canal fica em segredo; os serviços de informação chamam-lhe «a carta do Leste».',
+      },
+      {
+        id: 'reforcar_leste',
+        label: 'Reforçar o Leste: estradas, guarnições e administração antes que a UNITA cresça.',
+        effects: { reservas: -30, angola: { controlo: 0.8, apoio: 0.3 } },
+        outcome:
+          'Seguem para o Leste engenheiros, dois pelotões e dinheiro para estradas. O Governador de Angola escreve que a UNITA já não encontra povoações sem administrador; em Lisboa, o Tesouro paga a conta.',
+      },
+    ],
+  },
+  {
+    id: 't16_recrutas',
+    turn: 16,
+    eyebrow: 'Palácio da Cidade · Luanda e Lisboa',
+    dateLabel: 'Junho de 1966',
+    title: 'Tropas da terra',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '1966. A guerra entra no sexto ano e o Exército começa a recrutar soldados da terra em Angola: de cerca de um quarto dos efectivos, os africanos vão passar a mais de um terço. Ao mesmo tempo, as Finanças estudam o Imposto sobre as Transações (IT) para financiar o esforço militar no Ultramar.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Os oficiais dividem-se: uns dizem que os soldados angolanos conhecem o terreno e as línguas; outros lembram que, em 1961, muitos desertaram ou mudaram de lado. Em Lisboa, o País emigra para fugir à conscrição.',
+      },
+    ],
+    daysLater: 'Semanas depois',
+    choices: [
+      {
+        id: 'recrutar',
+        label: 'Apostar no recrutamento local: mais soldados angolanos, cabos e sargentos da terra.',
+        effects: { angola: { controlo: 0.5, equipamento: 1.5 }, meters: { exercito: 0.4 }, flags: { recrutamentoLocal: true } },
+        outcome:
+          'Formam-se novas companhias de soldados angolanos e as primeiras promoções de cabos e sargentos da terra. O Exército ganha intérpretes e guias; alguns oficiais metropolitanos resmungam, mas as colunas passam a andar mais depressa.',
+      },
+      {
+        id: 'imposto',
+        label: 'Criar o Imposto sobre as Transações para financiar o Ultramar.',
+        effects: { meters: { economia: -0.3, autoridade: -0.2 }, flags: { impostoTransaccoes: true } },
+        outcome:
+          'O Imposto sobre as Transações entra em vigor: uma pequena taxa sobre cada compra, cobrada sem grande alarido, que passa a render ao Tesouro mais 120 milhares de contos por trimestre para a guerra. O País paga a guerra sem dar por isso — ou dá, e cala-se.',
+      },
+      {
+        id: 'nenhum',
+        label: 'Manter o Exército como está: nem recrutas da terra nem impostos novos.',
+        effects: { meters: { autoridade: 0.3, economia: 0.2 } },
+        outcome:
+          'Nada muda: o recrutamento local continua devagar e as Finanças não criam impostos. Em Lisboa, o comércio respira; no Leste de Angola, as colunas continuam a precisar de guias que não têm.',
+      },
+    ],
+  },
+  {
+    id: 't17_226',
+    turn: 17,
+    eyebrow: 'Conselho de Segurança · Nova Iorque',
+    dateLabel: '14 de outubro de 1966',
+    title: 'Resolução 226',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '14 de Outubro de 1966. O Conselho de Segurança das Nações Unidas aprova a Resolução 226 sobre os territórios sob administração portuguesa, reafirmando a condenação da política ultramarina de Portugal e apelando aos Estados para que não prestem assistência ao esforço de guerra.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Alberto Franco Nogueira',
+        role: 'Ministro dos Negócios Estrangeiros',
+        portrait: 'nogueira',
+        text: 'Senhor Presidente, a Resolução 226 não nos diz nada de novo: é a mesma condenação com outro número. Se respondermos com um gesto, os aliados respiram e os africanos pedem mais. Se recusarmos, ficamos como sempre — orgulhosamente sós.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Em Nova Iorque, a delegação portuguesa espera instruções. Em Londres e em Washington, os diplomatas aconselham «contenção»; em Dar es Salaam e em Conakry, os movimentos preparam nova ofensiva diplomática.',
+      },
+    ],
+    daysLater: 'Dias depois',
+    choices: [
+      {
+        id: 'rejeitar',
+        label: 'Recusar a Resolução 226 e reafirmar que a ONU não tem competência.',
+        effects: { meters: { autoridade: 0.5, ordem: 0.2, internacional: -0.6 }, flags: { recusa226: true } },
+        outcome:
+          'A resposta portuguesa é curta: a ONU não tem competência para se pronunciar sobre províncias portuguesas. Os jornais da situação aplaudem; em Nova Iorque, a delegação portuguesa volta a ficar sozinha e os aliados limitam-se a encolher os ombros.',
+      },
+      {
+        id: 'gesto',
+        label: 'Fazer um gesto mínimo: responder à ONU e estudar uma medida humanitária.',
+        effects: { meters: { internacional: 0.8, autoridade: -0.3 }, flags: { gesto226: true } },
+        outcome:
+          'Portugal responde por escrito ao Secretário-Geral e deixa estudar uma medida humanitária para as populações deslocadas. Não é muito; em Nova Iorque, alguns delegados registam a novidade. Em Lisboa, a ala dura fala de fraqueza.',
+      },
+      {
+        id: 'aliados',
+        label: 'Reforçar a diplomacia bilateral com Londres, Washington e Paris.',
+        effects: { meters: { internacional: 0.3, autoridade: 0.1 } },
+        outcome:
+          'Franco Nogueira multiplica-se em visitas e memorandos. Os aliados prometem compreensão e continuam a vender o que podem; a Resolução 226 fica sem resposta formal, como tantas outras.',
+      },
+    ],
+  },
+  {
+    id: 't18_emigracao',
+    turn: 18,
+    eyebrow: 'Cais de Alcântara · Lisboa',
+    dateLabel: 'Abril de 1967',
+    title: 'Os que partem',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '1967. A economia cresce 6,9% ao ano e, ao mesmo tempo, perto de um milhão de portugueses parte na década — muitos sem passaporte, por caminhos de contrabando em Trás-os-Montes para França, outros para o Brasil. Fogem da pobreza e da conscrição: são os «faltosos» e os «refratários».',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Nuno de Vasconcelos',
+        role: 'Chefe de Gabinete',
+        portrait: 'aide',
+        text: 'Senhor Presidente, cada aldeia do interior tem mais homens em França do que na praça. O Exército queixa-se de que não há braços para a tropa; a Economia diz que as remessas dos emigrantes sustentam o País. Não podemos fechar as portas e a guerra ao mesmo tempo.',
+      },
+    ],
+    daysLater: 'Semanas depois',
+    choices: [
+      {
+        id: 'fechar',
+        label: 'Apertar a fiscalização da emigração clandestina e punir os que fogem à tropa.',
+        effects: { meters: { ordem: 0.3, autoridade: 0.2, opiniao: -0.4, economia: -0.2 } },
+        outcome:
+          'A Guarda Fiscal recebe ordens para apertar os caminhos de Trás-os-Montes e as listas de faltosos passam a ser lidas nos quartéis. Alguns milhares são apanhados; outros tantos partem mais cedo, por caminhos mais caros. Nas aldeias, o Governo fica ainda mais longe.',
+      },
+      {
+        id: 'legalizar',
+        label: 'Abrir a emigração legal e negociar com França o envio organizado de trabalhadores.',
+        effects: { meters: { economia: 0.4, opiniao: 0.5, ordem: -0.2 }, flags: { emigracaoLegal: true } },
+        outcome:
+          'Lisboa abre negociações com Paris para a emigração legal e controlada. As remessas dos emigrantes crescem e aliviam a balança de pagamentos; nas aldeias, as famílias têm dinheiro francês e filhos longe. O Exército continua a queixar-se da falta de braços.',
+      },
+      {
+        id: 'interior',
+        label: 'Investir no interior: estradas, escolas e trabalho para fixar gente em Portugal.',
+        effects: { reservas: -40, angola: { apoio: 0.6 }, meters: { opiniao: 0.4, autoridade: 0.2 }, flags: { interior1967: true } },
+        outcome:
+          'O Governo lança um plano de estradas e escolas nas províncias do interior. É pouco dinheiro para tanto Portugal, mas em algumas aldeias há obras e jovens que ficam. A emigração continua; a fuga apenas fica menos total.',
+      },
+    ],
+  },
+  {
+    id: 't19_igreja',
+    turn: 19,
+    eyebrow: 'Lisboa e o Ultramar · Igreja dividida',
+    dateLabel: 'Junho de 1967',
+    title: 'A Igreja dividida',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '1967. A morte do bispo da Beira, D. Sebastião Soares de Resende, crítico da ordem colonial, deixa a Igreja portuguesa mais dividida. Missionários no Ultramar denunciam violências e a PIDE vigia os mais críticos; em Lisboa, a hierarquia continua a defender o dever cristão de civilizar o Ultramar.',
+      },
+      {
+        kind: 'narrator',
+        text: 'A Igreja foi sempre um pilar do Estado Novo. Agora, padres e bispos dividem-se entre a fidelidade a Roma e a fidelidade a Lisboa. O Governo precisa dela para justificar a guerra; a guerra começa a manchar a Igreja por dentro.',
+      },
+    ],
+    daysLater: 'Semanas depois',
+    choices: [
+      {
+        id: 'dialogo',
+        label: 'Abrir um canal com a hierarquia e ouvir os missionários do Ultramar.',
+        effects: { meters: { internacional: 0.4, opiniao: 0.3, autoridade: -0.2 }, flags: { dialogoIgreja: true } },
+        outcome:
+          'O Governo recebe bispos e missionários e promete estudar as queixas sobre abusos. A hierarquia agradece a atenção; alguns missionários continuam a escrever cartas, agora com mais medo de as enviar. Roma observa.',
+      },
+      {
+        id: 'vigiar',
+        label: 'Pôr a PIDE a vigiar os missionários estrangeiros mais críticos.',
+        effects: { meters: { ordem: 0.3, autoridade: 0.3, internacional: -0.4, opiniao: -0.2 }, flags: { vigiarIgreja: true } },
+        outcome:
+          'Agentes da PIDE passam a assistir às missas e a ler a correspondência das missões. Dois padres estrangeiros são expulsos. Em Lisboa, a hierarquia cala-se; na imprensa católica estrangeira, o nome de Portugal começa a aparecer ao lado da palavra «missão» com outro sentido.',
+      },
+      {
+        id: 'missoes',
+        label: 'Financiar missões e escolas para recuperar a influência da Igreja no Ultramar.',
+        effects: { reservas: -35, angola: { apoio: 0.7 }, meters: { internacional: 0.2 } },
+        outcome:
+          'O Governo aumenta as verbas para missões, escolas e hospitais em Angola e Moçambique. A hierarquia agradece em cartas discretas; nas missões onde há escolas abertas, a Igreja volta a apoiar o Estado à mesa e no púlpito.',
+      },
+    ],
+  },
+  {
+    id: 't20_tete',
+    turn: 20,
+    eyebrow: 'Tete · Moçambique',
+    dateLabel: 'Outubro de 1967',
+    title: 'Sector F',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Outubro de 1967. Um despacho conjunto dos ministros do Ultramar e da Defesa redefine os conceitos de contra-subversão e cria o Sector F, em Tete, no oeste de Moçambique. A FRELIMO ainda não chegou ao Zambeze, mas avança no Niassa e prepara-se para descer para o centro do País.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'José Augusto da Costa Almeida',
+        role: 'Governador-Geral de Moçambique',
+        portrait: 'almeida',
+        text: 'Senhor Presidente, Tete é hoje uma província tranquila e um futuro campo de batalha. Se garantirmos a fronteira com a Zâmbia e o corredor do Zambeze, a FRELIMO não entra no centro; se esperarmos, encontra estradas abertas até à Beira.',
+      },
+    ],
+    daysLater: 'Semanas depois',
+    choices: [
+      {
+        id: 'sector_f',
+        label: 'Criar o Sector F e enviar meios para Tete e Cahora Bassa.',
+        effects: { reservas: -40, mocambique: { controlo: 1.2, apoio: 0.3 }, flags: { sectorF: true } },
+        outcome:
+          'O Sector F nasce com estado-maior próprio, engenheiros e guarnições ao longo do Zambeze. A fronteira da Zâmbia passa a ter postos; a futura barragem de Cahora Bassa, uma protecção. A FRELIMO vai precisar de mais tempo para chegar ao centro.',
+      },
+      {
+        id: 'esperar',
+        label: 'Não criar novos comandos: Tete que espere pela FRELIMO.',
+        effects: { mocambique: { controlo: -0.8 }, meters: { autoridade: 0.2 } },
+        outcome:
+          'O despacho fica por aplicar e Tete continua dependente do comando de Nampula. A província é tranquila, mas fina de meios. Quando a FRELIMO descer do Niassa, encontrará estradas e administração por proteger.',
+      },
+      {
+        id: 'dialogo',
+        label: 'Aproveitar Tete para abrir estradas e escolas, não só quartéis.',
+        effects: { reservas: -30, mocambique: { controlo: 0.4, apoio: 0.7 }, meters: { internacional: 0.3 }, flags: { teteDesenvolvimento: true } },
+        outcome:
+          'O Sector F nasce com uma novidade: engenheiros e professores a trabalhar ao lado das guarnições. Em Tete, povoações que nunca viram administrador recebem estrada, escola e posto de saúde. Em Lisboa, alguns chamam-lhe «paciência»; outros, «fraqueza».',
+      },
+    ],
+  },
+  {
+    id: 't20_cheias',
+    turn: 20,
+    eyebrow: 'Lisboa · 25 e 26 de novembro de 1967',
+    dateLabel: 'Novembro de 1967',
+    title: 'As cheias',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '25 e 26 de Novembro de 1967. Chuvas torrenciais caem sobre a região de Lisboa durante a noite. Riachos e ribeiras transbordam, casas desabam, ruas enchem-se de água e de lama. Centenas de pessoas morrem — talvez mais de setecentas — e milhares de casas ficam destruídas.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Na manhã seguinte, estudantes de Lisboa organizam brigadas de socorro e recolhem mantimentos e roupas para os desalojados. A PIDE observa: para o Governo, os jovens que salvam gente nas cheias são os mesmos que protestam nas universidades.',
+      },
+    ],
+    daysLater: 'Dias depois',
+    choices: [
+      {
+        id: 'brigadas',
+        label: 'Aceitar e apoiar as brigadas de estudantes no socorro às vítimas.',
+        effects: { meters: { opiniao: 0.8, autoridade: -0.2 }, flags: { brigadas1967: true } },
+        outcome:
+          'O Governo abre estradas e escolas às brigadas de estudantes, que passam a ser vistas na rua como heróis. A PIDE recebe ordem para não prender ninguém durante o socorro. Nas universidades, os mesmos jovens descobrem que a rua também é deles.',
+      },
+      {
+        id: 'censura',
+        label: 'Controlar a informação sobre as cheias e vigiar os estudantes.',
+        effects: { meters: { ordem: 0.3, autoridade: 0.2, opiniao: -0.6 }, flags: { censuraCheias: true } },
+        outcome:
+          'A censura corta fotografias e números; a PIDE identifica estudantes e faz prisões dias depois. O País percebe que o Governo teve mais medo dos jovens do que das cheias. O número oficial de mortos fica abaixo do real.',
+      },
+      {
+        id: 'ajuda',
+        label: 'Lançar um plano de emergência e reconstrução com dinheiro do Tesouro.',
+        effects: { reservas: -50, meters: { opiniao: 0.6, autoridade: 0.2, economia: 0.1 } },
+        outcome:
+          'O Governo liberta verbas para alojamento, hospitais e reconstrução. As obras começam devagar, como sempre; mas em muitas casas há telhado novo e em Lisboa há quem reconheça que o Estado estava lá.',
+      },
+    ],
+  },
+  {
+    id: 't22_spinola',
+    turn: 22,
+    eyebrow: 'Bissau · 24 de maio de 1968',
+    dateLabel: 'Maio de 1968',
+    title: 'Spínola em Bissau',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '20 e 24 de Maio de 1968. O Brigadeiro António de Spínola toma posse em Lisboa como Governador-Geral e Comandante-Chefe da Guiné e chega a Bissau quatro dias depois, substituindo Arnaldo Schulz. Traz um programa próprio: mais contacto com as populações, mais tropas locais e uma linha política que não cabe só no Exército.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Brigadeiro António de Spínola',
+        role: 'Governador-Geral e Comandante-Chefe da Guiné',
+        portrait: 'spinola',
+        text: 'Senhor Presidente, na Guiné não se vence só com tiros. Vossa Excelência deu-me uma província pequena, cansada e cheia de gente que ainda não escolheu lado nenhum. Peço-lhe meios para a ganhar — ou pelo menos para evitar que a percamos a ela e ao País.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Em Bissau, Spínola começa a percorrer o interior. Em Lisboa, alguns ministros desconfiam do brigadeiro que fala de povos e de futuro; Américo Tomás observa. No Niassa, a FRELIMO reúne o seu II Congresso e reforça a linha militar em torno de Samora Machel.',
+      },
+    ],
+    daysLater: 'Semanas depois',
+    choices: [
+      {
+        id: 'apoiar',
+        label: 'Apoiar Spínola: dar-lhe meios para ganhar as populações da Guiné.',
+        effects: { reservas: -30, guine: { controlo: 1, apoio: 1.2, guerrilha: -0.3 }, meters: { exercito: 0.3 }, flags: { spinolaApoiado: true } },
+        outcome:
+          'Spínola recebe meios para escolas, saúde e tropas locais na Guiné. Em Bissau e nas tabancas, o novo Governador é recebido com curiosidade. O PAIGC chama-lhe «o inimigo mais perigoso»; em Lisboa, os generais mais velhos torcem o nariz.',
+      },
+      {
+        id: 'limitar',
+        label: 'Apoiar Spínola, mas sem lhe dar autonomia política: a Guiné é uma província militar.',
+        effects: { guine: { controlo: 0.2, apoio: 0.2 }, meters: { autoridade: 0.2 } },
+        outcome:
+          'Spínola recebe meios limitados e instruções estritas: nada de política, só guerra. O Governador cumpre e cala-se. Em Bissau, os chefes das tabancas continuam à espera de saber quem manda; em Lisboa, ninguém se compromete.',
+      },
+      {
+        id: 'contactos',
+        label: 'Autorizar Spínola a abrir contactos discretos com chefes do PAIGC.',
+        effects: { guine: { apoio: 0.5 }, meters: { internacional: 0.5, autoridade: -0.3 }, flags: { contactosPaigc1968: true } },
+        outcome:
+          'Por intermédio de missionários e de chefes de tabanca, Spínola manda sinais a Conacri. O PAIGC responde com condições que Lisboa ainda não pode aceitar; a conversa fica em segredo, como uma porta encostada.',
+      },
+    ],
+  },
+  {
+    id: 't22_queda',
+    turn: 22,
+    eyebrow: 'Forte de Santo António · Estoril',
+    dateLabel: '3 de agosto de 1968',
+    title: 'A queda no Estoril',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: '3 de Agosto de 1968. No Forte de Santo António, no Estoril, onde passa o Verão, o Presidente do Conselho cai de uma cadeira de lona na varanda e bate com a cabeça. Parece apenas abalado; continua a receber visitas e a despachar. A imprensa estrangeira fala de cansaço e de boatos sobre a sua saúde.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Dr. Antero Guedes',
+        role: 'Médico e amigo de Coimbra',
+        portrait: 'guedes',
+        text: 'António, isso na cabeça não é nada de somenos. Deixe-me levar-lhe o médico de Lisboa e faça um exame a sério. Vossa Excelência tem setenta e nove anos e governa três frentes — não é de ferro.',
+      },
+      {
+        kind: 'narrator',
+        text: 'O hematoma ainda não se revelou. Salazar insiste em trabalhar; o gabinete prepara a operação de Setembro. Em Lisboa, ninguém fala de sucessão — todos olham para o Estoril.',
+      },
+    ],
+    daysLater: 'Dias depois',
+    choices: [
+      {
+        id: 'sigilo',
+        label: 'Manter segredo sobre a queda e continuar a rotina como se nada fosse.',
+        effects: { meters: { autoridade: 0.3, opiniao: 0.1 }, flags: { quedaSigilo: true } },
+        outcome:
+          'A queda fica em segredo. Salazar aparece nas fotografias oficiais, lê despachos e recebe ministros; o País continua a vê-lo como sempre. Só o Dr. Antero e D. Emília sabem que a cabeça lhe doi e que o passo já não é o mesmo.',
+      },
+      {
+        id: 'trabalhar',
+        label: 'Continuar a trabalhar ainda mais: o País não pode parar por causa de uma cadeira.',
+        effects: { meters: { autoridade: 0.4, economia: 0.1 }, flags: { quedaTrabalho: true } },
+        outcome:
+          'Salazar trabalha o dobro nas semanas seguintes, como se pudesse vencer o hematoma por cansaço. Os despachos saem assinados; o corpo, esse, começa a passar-lhe a factura.',
+      },
+      {
+        id: 'delegar',
+        label: 'Recolher a São Bento, delegar despachos e descansar.',
+        effects: { meters: { autoridade: -0.2, economia: 0.2 }, flags: { quedaDelegar: true } },
+        outcome:
+          'Salazar recolhe a São Bento e delega mais nos ministros. O gabinete respira; os ministros descobrem que conseguem decidir sem ele. A saúde agradece — e o poder, que nunca se delega de bom grado, fica um pouco mais longe.',
+      },
+    ],
+  },
+  {
+    id: 't23_cadeira_vazia',
+    turn: 23,
+    eyebrow: 'Forte de Santo António e São Bento · Setembro de 1968',
+    dateLabel: 'Setembro de 1968',
+    title: 'A Cadeira Vazia',
+    blocks: [
+      {
+        kind: 'narrator',
+        text: 'Setembro de 1968. Salazar está no Hospital da Cruz Vermelha depois de operado a um hematoma cerebral. A 16 de Setembro, às 13h45, sofre um acidente vascular cerebral que o deixa gravemente incapacitado. Pela primeira vez em trinta e seis anos, a cadeira do Presidente do Conselho está vazia.',
+      },
+      {
+        kind: 'narrator',
+        text: 'Pela Constituição, só o Presidente da República pode exonerar o Presidente do Conselho e nomear o sucessor. Américo Tomás ouve o Conselho de Estado, os chefes militares e os notáveis. Marcelo Caetano, Franco Nogueira e o general Deslandes são os nomes que correm. O País prende a respiração.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Américo Tomás',
+        role: 'Presidente da República',
+        portrait: 'tomas',
+        text: 'Professor, o País precisa de saber que continua governado. Se o senhor tiver de se afastar por uns tempos, diga-me com quem devo contar — e com que rumo. A decisão é minha; mas ouço sempre quem governou.',
+      },
+      {
+        kind: 'narrator',
+        text: 'A conversa fica entre os dois. Na véspera, Salazar tinha escrito numa folha, para si próprio: «O Estado não pode ter dois donos, nem pode ficar sem nenhum.» A folha fica na gaveta; a decisão fica com Tomás, com os generais e com o que o Governo construiu desde 1961.',
+      },
+    ],
+    daysLater: 'Na semana seguinte',
+    choices: [
+      {
+        id: 'caetano',
+        label: 'Dizer a Tomás que, se for preciso, conte com Marcelo Caetano e a continuidade do Governo.',
+        effects: { flags: { aconselhouCaetano: true }, meters: { autoridade: 0.2 } },
+        outcome:
+          'Salazar pronuncia o nome de Caetano sem entusiasmo e sem hesitação: é o homem do Estado, o jurista da continuidade. Tomás agradece e não promete nada: ouvirá ainda o Conselho de Estado e os chefes militares. A 26 de Setembro exonera Salazar; a 27, o sucessor toma posse com a promessa de «continuidade que é movimento».',
+      },
+      {
+        id: 'nogueira',
+        label: 'Dizer a Tomás que confie em Franco Nogueira e na linha dura do Ultramar.',
+        effects: { flags: { aconselhouNogueira: true }, meters: { autoridade: 0.3 } },
+        outcome:
+          'Salazar diz a Tomás que o Ultramar não pode ser entregue a mãos moles: Franco Nogueira sabe o que é preciso defender. Tomás ouve e guarda o nome. A 26 de Setembro exonera Salazar e decide depois de ouvir os generais; a 27, o sucessor toma posse.',
+      },
+      {
+        id: 'silencio',
+        label: 'Não indicar ninguém: o Estado não pode ter dois donos.',
+        effects: { flags: { aconselhouSilencio: true }, meters: { autoridade: 0.1 } },
+        outcome:
+          'Salazar não indica ninguém. Diz apenas que a Constituição tem as suas regras e que Tomás sabe o que faz. A 26 de Setembro é exonerado por razões de saúde; a 27, o sucessor toma posse. A cadeira vazia é preenchida sem a sua mão.',
+      },
+    ],
+  },
   ...PRIVATE_SCENES,
 ];

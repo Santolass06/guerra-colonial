@@ -95,7 +95,7 @@ describe('balance and robustness across random playthroughs', () => {
       expect(state.phase).toBe('epilogue');
       expect(state.endingId).toBeTruthy();
       endings[state.endingId as string] = (endings[state.endingId as string] ?? 0) + 1;
-      expect(state.reports).toHaveLength(15);
+      expect(state.reports).toHaveLength(24);
       for (const k of METER_KEYS) {
         expect(Number.isFinite(state.meters[k])).toBe(true);
         expect(state.meters[k]).toBeGreaterThanOrEqual(0);
