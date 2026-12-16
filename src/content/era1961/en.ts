@@ -2296,6 +2296,168 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
       },
     },
   },
+  req_schulz_1968: {
+    title: 'Schulz’s last months in Bissau',
+    summary: '70 thousand contos for schools, roads and garrisons in Guinea before the handover of command.',
+    letter: [
+      'Mr President, my time in Bissau is nearing its end. Before handing over command, I ask for 70 thousand contos for schools, roads and garrisons in the villages of the south.',
+      'I leave Guinea at war, but with schools open. It is little for what has been lost; it is much for those who stay.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 70 thousand contos',
+        letterTitle: 'Schulz hands over Guinea with schools open',
+        letterParagraphs: [
+          'Mr President, the schools and roads are done. I hand Guinea to my successor with the villages closer to the State than when I arrived.',
+          'I leave you an unfinished war and a people who have not yet chosen a side. Good luck to you both.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 35 thousand',
+        letterTitle: 'Half of Schulz’s works',
+        letterParagraphs: [
+          'Mr President, 35 thousand paid for two schools and one road.',
+          'I hand over what there is.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the successor will decide',
+        letterTitle: 'Schulz hands over Guinea with no new works',
+        letterParagraphs: [
+          'Mr President, without funds I hand over Guinea as I received it: at war and waiting.',
+          'I obeyed.',
+        ],
+      },
+    },
+  },
+  req_mbala_1968: {
+    title: 'The first teachers from the Malanje course',
+    summary: '40 thousand contos to place the first graduates of the course in rural schools.',
+    letter: [
+      'Mr President, the first students of the teachers’ course will graduate this year. I ask for 40 thousand contos to place them in rural schools in Malanje, with pay and materials.',
+      'I do not ask you to celebrate the course: I ask you to give it work.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 40 thousand contos',
+        letterTitle: 'The new teachers left for the villages',
+        letterParagraphs: [
+          'Mr President, the eighteen graduates went to rural schools in Malanje and the interior. Each takes a letter from me and a notebook of plans.',
+          'For the first time there are teachers who come from the land and want to stay there.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 20 thousand',
+        letterTitle: 'Half the teachers placed',
+        letterParagraphs: [
+          'Mr President, 20 thousand placed half the graduates.',
+          'The others wait for schools with roofs.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — there are no posts for them',
+        letterTitle: 'The new teachers stayed at home',
+        letterParagraphs: [
+          'Mr President, without posts or salaries the graduates stayed at home or went to the Congo.',
+          'The course did what it could.',
+        ],
+      },
+    },
+  },
+  req_spinola_guine: {
+    title: 'Winning the people of Guinea',
+    summary: '90 thousand contos for schools, health, local troops and roads in Guinea with Spínola in Bissau.',
+    letter: [
+      'Mr President, I have reached Bissau and seen the province with my own eyes: there are people who have not yet chosen a side. I ask for 90 thousand contos for schools, health posts, local troops and roads.',
+      'Guinea is decided in the villages, not in Lisbon. Give me the means and I will give you the province.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 90 thousand contos',
+        letterTitle: 'Spínola wins villages',
+        letterParagraphs: [
+          'Mr President, schools and health posts have opened; local troops have grown and roads have reached new villages.',
+          'The PAIGC remains strong, but it is no longer the only flag in the interior. I ask you for time — and courage for what comes next.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 45 thousand',
+        letterTitle: 'Spínola advances with half the means',
+        letterParagraphs: [
+          'Mr President, 45 thousand opened schools in half the planned villages.',
+          'I do what I can with what you give me.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — Guinea already has enough means',
+        letterTitle: 'Spínola is left without means',
+        letterParagraphs: [
+          'Mr President, without means the programme stays on paper. I keep fighting the war with what there is.',
+          'I record your decision.',
+        ],
+      },
+    },
+  },
+  req_rebocho_1968: {
+    title: 'The East and UNITA in 1968',
+    summary: '85 thousand contos for roads, schools and administration in eastern Angola.',
+    letter: [
+      'Mr President, in the East UNITA already has schools and promises; we have roads and administration in half the villages. I ask for 85 thousand contos to reach the other half.',
+      'The East is decided by the school and the road, not by barbed wire.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 85 thousand contos',
+        letterTitle: 'The East has administration everywhere',
+        letterParagraphs: [
+          'Mr President, the roads and schools reached Moxico. UNITA complains that the villages no longer obey it.',
+          'Angola is ours for the time being — and the time being depends on these things.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 42 thousand',
+        letterTitle: 'Half the East covered',
+        letterParagraphs: [
+          'Mr President, 42 thousand paid for two more roads and one school.',
+          'The rest waits.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the East already has enough',
+        letterTitle: 'The East remains half done',
+        letterParagraphs: [
+          'Mr President, without funds the East remains half done. UNITA is grateful.',
+          'I obeyed.',
+        ],
+      },
+    },
+  },
+  req_nogueira_1968: {
+    title: 'The reply to the UN and the movements',
+    summary: 'Decide the political line for 1969: refuse the UN, open a political door or promise a consultation.',
+    letter: [
+      'Mr President, the year closes with three fronts and an ever more hostile UN. For 1969 the Ministry prepares three scenarios: refuse UN competence, open a political door to a negotiated solution, or promise a national consultation on the Overseas territories.',
+      'The word is yours — and it will be this Government’s last word before whatever comes.',
+    ],
+    options: {
+      recusar: { label: 'Refuse UN competence and keep the hard line' },
+      abertura: { label: 'Open a political door to a negotiated solution' },
+      consulta: { label: 'Promise a national consultation on the Overseas territories' },
+    },
+  },
+  req_mbala_escola_1968: {
+    title: 'A secondary school in Malanje',
+    summary: '45 thousand contos to open Malanje’s first secondary school, with classrooms, books and teachers.',
+    letter: [
+      'Mr President, students from the teachers’ course already teach in the villages and ask me to continue their studies. There is no secondary school in Malanje. I ask for 45 thousand contos to open the first.',
+      'A people that learns to read does not turn back. Help us give it the second book.',
+    ],
+    options: {
+      sim: { label: 'Grant the 45 thousand contos' },
+      parcial: { label: 'Grant in part — 25 thousand' },
+      nao: { label: 'Refuse — no funds for a secondary school' },
+    },
+  },
 };
 
 export function requestInLang(req: RequestDef, lang: Lang): { request: RequestDef; translated: boolean } {
