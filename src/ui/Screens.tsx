@@ -46,7 +46,7 @@ export function StartScreen({ hasSave, onNew, onContinue, onOpenArchive }: Start
         </div>
 
         <p className="start-note">
-          Prólogo + seis trimestres (Janeiro de 1961 — Dezembro de 1962) · Obra de ficção histórica baseada em factos
+          Prólogo + seis trimestres (janeiro de 1961 — dezembro de 1962) · Obra de ficção histórica baseada em factos
           documentados · Fatia vertical de demonstração.
         </p>
       </div>
@@ -64,7 +64,7 @@ export function PrologueIntro({ onOpen }: { onOpen: () => void }) {
         </header>
         <div className="letter-meta">
           <span>Lisboa</span>
-          <span>Janeiro de 1961</span>
+          <span>janeiro de 1961</span>
         </div>
         <h1 className="letter-title">Ao Senhor Presidente do Conselho</h1>
         <div className="letter-body">
@@ -79,7 +79,7 @@ export function PrologueIntro({ onOpen }: { onOpen: () => void }) {
             amigos e por inimigos, em Lisboa e no Ultramar.
           </p>
           <p>
-            Este caderno acompanha o seu primeiro ano e meio de governo: de Janeiro de 1961 a Dezembro de 1962. As
+            Este caderno acompanha o seu primeiro ano e meio de governo: de janeiro de 1961 a dezembro de 1962. As
             decisões são suas. As consequências também.
           </p>
         </div>

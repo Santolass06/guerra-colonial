@@ -17,7 +17,7 @@ function meterTone(v: number): string {
 export function TopBar({ state, onOpenArchive, onOpenSettings }: TopBarProps) {
   const isPrologue = state.turn < 0;
   const info = TURN_INFO[Math.min(Math.max(state.turn, 0), TURN_INFO.length - 1)];
-  const chapter = isPrologue ? 'Prólogo · Janeiro de 1961' : info.chapter;
+  const chapter = isPrologue ? 'Prólogo · janeiro de 1961' : info.chapter;
   const period = isPrologue ? 'Lisboa' : info.period;
   const risk = coupRisk(state);
 

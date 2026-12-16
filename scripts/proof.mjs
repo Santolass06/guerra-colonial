@@ -135,7 +135,7 @@ async function main() {
       'A Abrilada': picks.t0_abrilada,
       'As primeiras tropas': picks.t1_chegada,
       'Nova Iorque condena': picks.t1_onu,
-      'Goa': picks.t2_goa,
+      'Trinta e seis horas': picks.t2_goa,
       'O balanço do ano': picks.t2_balanco,
       'A Cidade Universitária': picks.t3_estudantes,
       'O Código e os colonos': picks.t3_reformas,

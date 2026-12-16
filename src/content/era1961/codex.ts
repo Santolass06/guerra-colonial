@@ -17,15 +17,15 @@ export const CODEX: CodexEntry[] = [
       'Professor de Finanças na Universidade de Coimbra, ministro das Finanças em 1928 e Presidente do Conselho desde 1932. Governa com mão de ferro o Estado Novo, acumulando pastas e decidindo por despacho. A 13 de abril de 1961 assume também a Defesa Nacional, depois da Abrilada, e nela fica até dezembro de 1962.',
       'A vida privada é austera e solitária: solteiro, sem família constituída. A guerra colonial consome-lhe os últimos anos de poder: em setembro de 1968 é atingido por um acidente vascular cerebral e afastado da política.',
     ],
-    fiction: 'Neste jogo podes agir de forma diferente da do Salazar histórico — incluindo na tua vida privada. Essas escolhas são história alternativa e não facto histórico.',
+    fiction: 'Neste jogo, o jogador pode agir de forma diferente do Salazar histórico — incluindo na sua vida privada. Essas escolhas são história alternativa, não facto histórico.',
   },
   {
     id: 'tomas',
     category: 'Pessoas',
-    name: 'Américo Thomaz',
+    name: 'Américo Tomás',
     kicker: 'Presidente da República · 1894–1987',
     paragraphs: [
-      'Contra-almirante da Marinha, foi eleito Presidente da República em 1958, na eleição que consagrou Humberto Delgado como candidato da oposição. A Presidência tem poderes de reserva, sobretudo em crises; em 1961–62 apoia sem reservas a política colonial do Governo.',
+      'Contra-almirante da Marinha, foi eleito Presidente da República em 1958, derrotando oficialmente Humberto Delgado, candidato da oposição, que denunciou fraude. A Presidência tem poderes de reserva, sobretudo em crises; em 1961–62 apoia sem reservas a política colonial do Governo.',
     ],
   },
   {
@@ -73,7 +73,7 @@ export const CODEX: CodexEntry[] = [
     name: 'Henrique Galvão',
     kicker: 'Opositor · 1895–1970',
     paragraphs: [
-      'Antigo oficial do Exército e administrador colonial, rompe com o Estado Novo nos anos 40 e é preso. Exilado na Venezuela, lidera em janeiro de 1961 o assalto ao paquete Santa Maria à frente de um comando do Directório Revolucionário Ibérico de Libertação (DRIL). A operação — "Dulcineia" — termina no Recife, com asilo político no Brasil.',
+      'Antigo oficial do Exército e administrador colonial, rompe com o Estado Novo nos anos 40 e é preso. Exilado na Venezuela, lidera em janeiro de 1961 o assalto ao paquete Santa Maria à frente de um comando do Diretório Revolucionário Ibérico de Libertação (DRIL). A operação — "Dulcineia" — termina no Recife, com asilo político no Brasil.',
     ],
   },
   {
@@ -91,7 +91,7 @@ export const CODEX: CodexEntry[] = [
     name: 'Manuel Vassalo e Silva',
     kicker: 'Governador-Geral do Estado da Índia',
     paragraphs: [
-      'General, governador-geral e comandante-chefe em Goa em dezembro de 1961. Perante a invasão indiana, desobedece à ordem de resistir até ao fim e assina a rendição incondicional a 19 de dezembro, evitando um massacre inútil. Cerca de três mil soldados portugueses são feitos prisioneiros. De regresso, é julgado e expulso do Exército.',
+      'General, governador-geral e comandante-chefe em Goa em dezembro de 1961. Perante a invasão indiana, desobedece à ordem de resistir até ao fim e assina a rendição incondicional a 19 de dezembro, alegando evitar um massacre inútil. Cerca de três mil soldados portugueses são feitos prisioneiros. De regresso, é julgado e expulso do Exército.',
     ],
   },
   {
@@ -147,14 +147,14 @@ export const CODEX: CodexEntry[] = [
     name: 'O assalto ao Santa Maria',
     kicker: '22 de janeiro a 2 de fevereiro de 1961',
     paragraphs: [
-      'O paquete Santa Maria, da Companhia Colonial de Navegação, é tomado na madrugada de 22 de janeiro de 1961 por cerca de duas dezenas de homens do DRIL, liderados pelo capitão Henrique Galvão. Seguiam a bordo cerca de 600 passageiros e 350 tripulantes; um oficial morre ao resistir. O navio é rebaptizado "Santa Liberdade" e, depois de dias de busca internacional, entra no Recife a 2 de fevereiro. Os assaltantes recebem asilo no Brasil; o navio regressa a Lisboa a 16 de fevereiro.',
+      'O paquete Santa Maria, da Companhia Colonial de Navegação, é tomado na madrugada de 22 de janeiro de 1961 por cerca de duas dezenas de homens do DRIL, liderados pelo capitão Henrique Galvão. Seguiam a bordo cerca de 600 passageiros e 350 tripulantes; um oficial morre ao resistir. O navio é rebatizado "Santa Liberdade" e, depois de dias de busca internacional, entra no Recife a 2 de fevereiro. Os assaltantes recebem asilo no Brasil; o navio regressa a Lisboa a 16 de fevereiro.',
     ],
   },
   {
     id: 'cassanje',
     category: 'Cronologia e lugares',
     name: 'Baixa do Cassange',
-    kicker: 'Janeiro–fevereiro de 1961',
+    kicker: 'janeiro–fevereiro de 1961',
     paragraphs: [
       'Região produtora de algodão no distrito de Malanje, sob a exploração da Cotonang. Os cultivadores, obrigados a produzir algodão a preços baixos, recusam-se a trabalhar e queimam sementes no início de 1961, num movimento atravessado por um culto de Maria. A revolta é reprimida com violência pelas autoridades e pela companhia.',
     ],
@@ -162,7 +162,7 @@ export const CODEX: CodexEntry[] = [
   {
     id: 'marco',
     category: 'Cronologia e lugares',
-    name: 'O 4 de Fevereiro e o 15 de Março de 1961',
+    name: 'O 4 de fevereiro e o 15 de março de 1961',
     kicker: 'O início da guerra em Angola',
     paragraphs: [
       'A 4 de fevereiro de 1961, grupos armados atacam prisões e esquadras em Luanda; o MPLA reivindica o gesto como início da luta armada. A 15 de março, a UPA lança ataques simultâneos a fazendas e povoações no Norte de Angola: entre 300 e 800 colonos são mortos nas semanas seguintes (há estimativas superiores), e as represálias do Exército e das milícias fazem entre 4 mil e 50 mil mortos entre a população africana, segundo os autores. Cerca de 150 mil angolanos refugiam-se no Congo.',

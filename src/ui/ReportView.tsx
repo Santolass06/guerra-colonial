@@ -87,7 +87,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
               </div>
             </div>
             <p className="cost-total">
-              Desde Janeiro de 1961: <strong>{state.casualties.militares.toLocaleString('pt-PT')}</strong> militares
+              Desde janeiro de 1961: <strong>{state.casualties.militares.toLocaleString('pt-PT')}</strong> militares
               portugueses mortos; <strong>{state.casualties.civis.toLocaleString('pt-PT')}</strong> civis mortos
               (estimativa do modelo de jogo).
             </p>

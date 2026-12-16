@@ -5,7 +5,7 @@ export const SCENES: SceneDef[] = [
     id: 'p_santa_maria',
     turn: -1,
     eyebrow: 'Palácio de São Bento · Gabinete do Presidente do Conselho',
-    dateLabel: '24 de Janeiro de 1961',
+    dateLabel: '24 de janeiro de 1961',
     title: 'O paquete desaparecido',
     blocks: [
       {
@@ -14,7 +14,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'Nas horas seguintes o quadro completa-se. Na madrugada de 22 de janeiro, um comando de cerca de duas dezenas de portugueses e espanhóis tomou o navio. À frente deles, o capitão Henrique Galvão, antigo oficial do regime, exilado na Venezuela, que fala em nome de um "Directório Revolucionário Ibérico de Libertação". A bordo seguiam cerca de seiscentos passageiros e trezentos e cinquenta tripulantes. O terceiro-piloto tentou resistir e foi morto a tiro.',
+        text: 'Nas horas seguintes o quadro completa-se. Na madrugada de 22 de janeiro, um comando de cerca de duas dezenas de portugueses e espanhóis tomou o navio. À frente deles, o capitão Henrique Galvão, antigo oficial do regime, exilado na Venezuela, que fala em nome de um "Diretório Revolucionário Ibérico de Libertação". A bordo seguiam cerca de seiscentos passageiros e trezentos e cinquenta tripulantes. O terceiro-piloto tentou resistir e foi morto a tiro.',
       },
       {
         kind: 'narrator',
@@ -24,7 +24,7 @@ export const SCENES: SceneDef[] = [
         kind: 'speech',
         speaker: 'General Botelho Moniz',
         role: 'Ministro da Defesa Nacional',
-        text: 'Senhor Presidente do Conselho, isto não é um assalto: é uma afronta política montada de fora. Se respondermos com fogo, damos-lhe a razão que ele procura. Se respondermos com silêncio, o mundo decide por nós.',
+        text: 'Senhor Presidente do Conselho, isto não é um assalto: é uma afronta política montada de fora. Se respondermos com fogo, damos a Galvão a razão que procura. Se respondermos com silêncio, o mundo decide por nós.',
       },
     ],
     choices: [
@@ -33,7 +33,7 @@ export const SCENES: SceneDef[] = [
         label: 'Pirataria é pirataria. Que se exija o navio e que Galvão seja tratado como criminoso comum.',
         effects: { meters: { autoridade: 2, internacional: -2, opiniao: 1 }, flags: { santaMariaDura: true } },
         outcome:
-          'A nota oficial não pronuncia a palavra política: fala de pirataria, de bandidos ao serviço de interesses estrangeiros. A imprensa da situação repete-a. Lá fora, porém, o nome de Galvão enche páginas e ecrãs, e o Santa Maria — rebaptizado Santa Liberdade — entra no Recife a 2 de fevereiro. Os passageiros desembarcam; os assaltantes recebem asilo no Brasil; o navio regressa ao Tejo a 16, embandeirado, como se nada fosse. O mundo viu o regime humilhado.',
+          'A nota oficial não pronuncia a palavra política: fala de pirataria, de bandidos ao serviço de interesses estrangeiros. A imprensa da situação repete-a. Lá fora, porém, o nome de Galvão enche páginas de jornais e noticiários, e o Santa Maria — rebatizado Santa Liberdade — entra no Recife a 2 de fevereiro. Os passageiros desembarcam; os assaltantes recebem asilo no Brasil; o navio regressa ao Tejo a 16, embandeirado, como se nada fosse. O mundo viu o regime humilhado.',
       },
       {
         id: 'silencio',
@@ -47,7 +47,7 @@ export const SCENES: SceneDef[] = [
         label: 'Transformar a afronta em bandeira: denunciar a mão estrangeira e mobilizar o país.',
         effects: { meters: { opiniao: 2, internacional: -3, autoridade: 1 }, flags: { santaMariaMobiliza: true } },
         outcome:
-          'A rádio e os jornais falam de uma conspiração internacional contra Portugal. As manifestações de apoio ao Governo sucedem-se em Lisboa e no Porto. O Santa Maria chega ao Recife a 2 de fevereiro e os assaltantes recebem asilo no Brasil. A rua está contigo; as chancelarias, não. E ninguém em Lisboa sabe ainda que, enquanto o navio cruzava o Atlântico, um outro fogo se preparava em Angola.',
+          'A rádio e os jornais falam de uma conspiração internacional contra Portugal. As manifestações de apoio ao Governo sucedem-se em Lisboa e no Porto. O Santa Maria chega ao Recife a 2 de fevereiro e os assaltantes recebem asilo no Brasil. A rua, convocada pela União Nacional, responde; as chancelarias, não. E ninguém em Lisboa sabe ainda que, enquanto o navio cruzava o Atlântico, um outro fogo se preparava em Angola.',
       },
     ],
   },
@@ -56,12 +56,12 @@ export const SCENES: SceneDef[] = [
     id: 't0_cassanje',
     turn: 0,
     eyebrow: 'Ministério do Ultramar · Relatório reservado',
-    dateLabel: 'Janeiro de 1961',
+    dateLabel: 'janeiro de 1961',
     title: 'A revolta da Baixa do Cassange',
     blocks: [
       {
         kind: 'document',
-        text: 'RELATÓRIO RESERVADO — Província de Angola, distrito de Malanje. Na Baixa do Cassange, os cultivadores recusam-se a semear. Queimaram as sementes de algodão e atacaram guardas da Cotonang. Por trás da recusa corre um culto, dizem que de Maria, que manda não trabalhar para os brancos. A companhia exige mão forte. A administração local pede instruções.',
+        text: 'RELATÓRIO RESERVADO — Província de Angola, distrito de Malanje. Na Baixa do Cassange, os cultivadores recusam-se a semear. Queimaram as sementes de algodão e atacaram feitores da Companhia Geral dos Algodões de Angola (Cotonang). Por trás da recusa corre um culto, um movimento religioso, dizem, em torno de Maria, que manda não trabalhar para os brancos. A companhia exige mão forte. A administração local pede instruções.',
       },
       {
         kind: 'narrator',
@@ -71,7 +71,7 @@ export const SCENES: SceneDef[] = [
         kind: 'speech',
         speaker: 'Adriano Moreira',
         role: 'Subsecretário de Estado da Administração Ultramarina',
-        text: 'Senhor Presidente, há duas maneiras de acabar com uma revolta. Uma é calá-la. A outra é ouvi-la antes que ela cresça. A Cotonang não manda em Angola — manda em alguns cadernos de encargos.',
+        text: 'Senhor Presidente, há duas maneiras de acabar com uma revolta. Uma é calá-la. A outra é ouvi-la antes que ela cresça. E ouvi-la não é bondade: é contabilidade. A Cotonang não manda em Angola — mas em Malanje manda muito.',
       },
     ],
     choices: [
@@ -84,7 +84,7 @@ export const SCENES: SceneDef[] = [
           flags: { cassanjeMaoDuracao: true },
         },
         outcome:
-          'A revolta é esmagada em poucos dias. Há mortos que os boletins não contam. A Cotonang respira; os cadernos voltam a encher-se. Na Baixa do Cassange fica um silêncio novo, e a certeza, entre quem sobreviveu, de que o Estado só sabe responder de uma maneira.',
+          'A revolta é esmagada em poucos dias. Os relatórios militares falam em algumas centenas de mortos; missionários e opositores falam em milhares. A Cotonang respira; os cadernos voltam a encher-se. Na Baixa do Cassange fica um silêncio novo, e a certeza, entre quem sobreviveu, de que o Estado só sabe responder de uma maneira.',
       },
       {
         id: 'inspeccao',
@@ -96,7 +96,7 @@ export const SCENES: SceneDef[] = [
           flags: { reformaAlgodao: true },
         },
         outcome:
-          'A inspecção parte para Malanje e a Cotonang protesta junto do Ministério. Os cultivadores voltam às suas terras e semeiam o que querem. É pouco, e é tarde, mas em Lisboa fica registada a ideia incómoda de que a ordem não se compra só com força. Os colonos do Norte tomam nota: o Governo hesita.',
+          'A inspecção parte para Malanje e a Cotonang protesta junto do Ministério. Os cultivadores voltam às suas terras e semeiam o que querem. Em Lisboa fica registada a ideia incómoda de que a ordem não se compra só com força. Os colonos do Norte tomam nota: o Governo hesita.',
       },
       {
         id: 'cotonang',
@@ -107,7 +107,7 @@ export const SCENES: SceneDef[] = [
           flags: { cassanjeLaissezFaire: true },
         },
         outcome:
-          'A companhia e o administrador entendem-se como sempre: à bastonada. A revolta apaga-se sem chegar aos jornais de Lisboa. Em Luanda e na Baixa, ninguém a esquece. E a poucas semanas de distância, no Norte, começa a correr a notícia de que há quem prepare outra coisa.',
+          'A companhia e o administrador entendem-se como sempre: pela força. A revolta apaga-se sem chegar aos jornais de Lisboa. Em Luanda e na Baixa, ninguém a esquece. E a poucas semanas de distância, no Norte, começa a correr a notícia de que há quem prepare outra coisa.',
       },
     ],
   },
@@ -116,16 +116,16 @@ export const SCENES: SceneDef[] = [
     id: 't0_marco',
     turn: 0,
     eyebrow: 'Conselho de Ministros · Palácio da Presidência',
-    dateLabel: '20 de Março de 1961',
+    dateLabel: '20 de março de 1961',
     title: 'O Norte de Angola',
     blocks: [
       {
         kind: 'narrator',
-        text: 'A 15 de março, ao som de tambores, grupos armados com ligações à UPA e às redes do Congo caíram sobre fazendas, povoações e postos no Norte de Angola. A União das Populações de Angola, de Holden Roberto, reclama a acção. As primeiras notícias são um catálogo de horror: famílias de colonos mortas, trabalhadores africanos mortos, casas queimadas, gente em fuga para o mato e para o Congo.',
+        text: 'A 15 de março, a UPA — União das Populações de Angola, de Holden Roberto — lançou ataques coordenados a fazendas, povoações e postos no Norte de Angola, a partir de redes locais e das bases no Congo. A UPA reivindica os ataques como o início da luta armada. As primeiras notícias são um catálogo de horror: famílias de colonos mortas, trabalhadores africanos mortos, casas queimadas, gente em fuga para o mato e para o Congo.',
       },
       {
         kind: 'narrator',
-        text: 'Em Angola há poucos soldados e menos estradas. A Força Aérea fala de voar sem meios. Em Luanda, os colonos armam-se como podem e exigem protecção. Nas Nações Unidas, a Libéria já pediu para se discutir Angola. O embaixador americano, Elbrick, tem pressionado por "reformas imediatas".',
+        text: 'Em Angola há poucos soldados e menos estradas. A Força Aérea fala de voar sem meios. Em Luanda, os colonos armam-se como podem e exigem protecção. Nas Nações Unidas, a Libéria já pediu para se discutir Angola. O embaixador americano, Elbrick, insiste junto do Governo em "reformas imediatas".',
       },
       {
         kind: 'speech',
@@ -143,14 +143,14 @@ export const SCENES: SceneDef[] = [
     choices: [
       {
         id: 'forca',
-        label: '"Para Angola, rapidamente e em força."',
+        label: '«Para Angola, rapidamente e em força».',
         effects: {
           meters: { autoridade: 2, internacional: -1, opiniao: 1 },
           angola: { guerrilha: 22, controlo: -12, apoio: -4 },
           flags: { rapidamenteEmForca: true },
         },
         outcome:
-          'A ordem sai a 13 de abril: a explicação é Angola, e andar rapidamente e em força é o objectivo que vai pôr à prova a capacidade de decisão da Nação. Nos dias seguintes, navios e aviões começam a despejar em Luanda os primeiros contingentes. O país percebe que há uma guerra; os que partem, também.',
+          'A ordem sai nos dias seguintes, e a 13 de abril, à noite, Salazar anuncia ao país pelo rádio e pela televisão: «A explicação é Angola, e andar rapidamente e em força é o objetivo que vai pôr à prova a capacidade de decisão da Nação.» Nos dias seguintes, navios e aviões começam a despejar em Luanda os primeiros contingentes. O país percebe que há uma guerra; os que partem, também.',
       },
       {
         id: 'limitado',
@@ -161,7 +161,7 @@ export const SCENES: SceneDef[] = [
           flags: { reforcoLimitado: true },
         },
         outcome:
-          'Anunciam-se reforços contidos e uma comissão de estudo do Ultramar. A ala dura do regime ferve em surdina; Botelho Moniz aplaude em público e conspira em privado. Em Angola, os primeiros contingentes chegam tarde e poucos, e o Norte continua a arder.',
+          'Anunciam-se reforços contidos e uma comissão de estudo do Ultramar. Meia medida para uma guerra inteira: em Lisboa ninguém rompe com ninguém, e em Angola continua-se à espera. A ala dura do regime ferve em surdina; Botelho Moniz aplaude em público e conspira em privado.',
       },
       {
         id: 'esperar',
@@ -181,13 +181,13 @@ export const SCENES: SceneDef[] = [
     id: 't0_abrilada',
     turn: 0,
     when: (s) => s.flags.abriladaResolvida !== true,
-    eyebrow: 'Gabinete do Presidente do Conselho · Noite de 13 de Abril',
-    dateLabel: '13 de Abril de 1961',
+    eyebrow: 'Gabinete do Presidente do Conselho · Noite de 13 de abril',
+    dateLabel: '13 de abril de 1961',
     title: 'A Abrilada',
     blocks: [
       {
         kind: 'narrator',
-        text: 'O telefone volta a tocar. Do outro lado está um oficial da Aeronáutica que se manteve leal: o general Botelho Moniz encontrou-se com o embaixador americano, generais e oficiais da Força Aérea reuniram-se longe dos olhos do Governo e falou-se em "reformas imediatas" e em "substituir o Governo". Esta madrugada, o Ministro da Defesa e um grupo de oficiais tentaram consumar a substituição. Não contavam com a tua velocidade.',
+        text: 'O telefone volta a tocar. Do outro lado está um oficial da Aeronáutica que se manteve leal: o general Botelho Moniz encontrou-se com o embaixador americano, generais e oficiais da Força Aérea encontraram-se longe dos olhos do Governo e falou-se em «reformas imediatas» e em demitir Salazar. Ao início da tarde de 13 de abril, os conspiradores reuniram-se para consumar a substituição. Não contavam com a rapidez de São Bento.',
       },
       {
         kind: 'narrator',
@@ -197,7 +197,7 @@ export const SCENES: SceneDef[] = [
         kind: 'speech',
         speaker: 'Adriano Moreira',
         role: 'Professor do Instituto Superior de Estudos Ultramarinos',
-        text: 'Senhor Presidente, o senhor sabe que eu não sou homem de quartel. Mas se é para fazer reformas no Ultramar, agora é o momento: quem se lhe opunha está de saída. Se o senhor me chamar, eu vou.',
+        text: 'Senhor Presidente, Vossa Excelência sabe que eu não sou homem de quartel. Mas se é para fazer reformas no Ultramar, agora é o momento: quem se lhe opunha está de saída. Se Vossa Excelência me chamar, vou.',
       },
     ],
     choices: [
@@ -220,7 +220,7 @@ export const SCENES: SceneDef[] = [
           flags: { aberturaAbril1961: true, moreiraUltramar: true, abriladaResolvida: true },
         },
         outcome:
-          'Botelho Moniz fica na Defesa e sai reforçado; o País e a América respiram. Adriano Moreira entra no Ultramar e Franco Nogueira nas Necessidades. Mas a ala dura do regime — e os generais que se julgavam traídos por um chefe que perdoa — não te perdoam a clemência. O golpe falhou; a divisão fica dentro de casa.',
+          'Botelho Moniz fica na Defesa e sai reforçado; o País e a América respiram. Adriano Moreira entra no Ultramar e Franco Nogueira nas Necessidades. Mas a ala dura do regime — e os generais que se julgavam traídos por um chefe que perdoa — não perdoam a clemência. O golpe falhou; a divisão fica dentro de casa. À noite, Salazar explica ao país que assumiu a Defesa porque a explicação é Angola.',
       },
       {
         id: 'purga',
@@ -231,7 +231,7 @@ export const SCENES: SceneDef[] = [
           flags: { salazarDefesa: true, purgas1961: true, moreiraUltramar: true, abriladaResolvida: true },
         },
         outcome:
-          'Não há clemência: os implicados são demitidos, alguns passam à reserva, outros são vigiados. Salazar assume a Defesa, Mário Silva o Exército, Adriano Moreira o Ultramar. A oficialidade fecha-se em copas. Obedece — e conta. Cada oficial que vê um companheiro de armas humilhado sem culpa formada é mais um homem que, um dia, pode ouvir quem fale em mudar isto.',
+          'Não há clemência: os implicados são demitidos, alguns passam à reserva, outros são vigiados. Salazar assume a Defesa, Mário Silva o Exército, Adriano Moreira o Ultramar. A oficialidade fecha-se em copas. Obedece — e conta. Cada oficial que vê um companheiro de armas humilhado sem culpa formada é mais um homem que, um dia, pode ouvir quem fale em mudar isto. À noite, Salazar explica ao país que assumiu a Defesa porque a explicação é Angola.',
       },
     ],
   },
@@ -240,21 +240,21 @@ export const SCENES: SceneDef[] = [
     id: 't1_chegada',
     turn: 1,
     eyebrow: 'Comando Militar de Angola · Relatório ao Presidente do Conselho',
-    dateLabel: 'Maio de 1961',
+    dateLabel: 'maio de 1961',
     title: 'As primeiras tropas',
     blocks: [
       {
         kind: 'document',
-        text: 'RELATÓRIO — Chegaram a Luanda os primeiros contingentes. O Norte está às escuras: estradas cortadas, fazendas abandonadas, povoações sem autoridade. A UPA move-se nas matas e volta a atravessar a fronteira quando lhe convém. Os colonos pedem armas e protecção. Faltam guias, faltam mapas, falta aviação de transporte.',
+        text: 'RELATÓRIO — LUANDA, MAIO DE 1961. Chegaram os primeiros contingentes; o Norte continua às escuras. Estradas cortadas, fazendas abandonadas, povoações sem autoridade. A UPA move-se nas matas e volta a atravessar a fronteira quando lhe convém. Os colonos pedem armas e protecção. Faltam guias, faltam mapas, falta aviação de transporte.',
       },
       {
         kind: 'narrator',
-        text: 'O comandante pede uma linha clara: o que fazer com os homens que chegam. O tempo das colunas é o tempo das chuvas e das picadas; cada dia de indecisão custa fazendas, vidas e autoridade.',
+        text: 'O comandante pede uma linha clara: o que fazer com os homens que chegam. O tempo das colunas é o tempo das chuvas e das picadas; cada dia de indecisão custa vidas, colheitas e autoridade.',
       },
       {
         kind: 'speech',
-        speaker: 'Coronel Costa Gomes',
-        role: 'Antigo Subsecretário de Estado do Exército',
+        speaker: 'General Monteiro Libório',
+        role: 'Comandante das forças em Angola',
         text: 'Senhor Presidente, os soldados que vão para o Norte não conhecem aquela terra. Quem a conhece são os angolanos. Sem eles, andamos às cegas e a terra fica por conquistar duas vezes.',
       },
     ],
@@ -291,7 +291,7 @@ export const SCENES: SceneDef[] = [
           flags: { tropasLocais: true },
         },
         outcome:
-          'Compram-se guias, recrutam-se carregadores e soldados angolanos que conhecem cada picada e cada língua. As colunas andam mais depressa e erram menos. Nas fazendas e nas sanzalas, porém, mais de um colono torce o nariz: "agora é que eles têm armas". E há quem diga que se está a armar o inimigo para o servir.',
+          'Compram-se guias, recrutam-se carregadores e soldados angolanos que conhecem cada picada e cada língua. Metade dos guias são antigos trabalhadores das roças; sabem os nomes dos sobas e as horas em que os rios se atravessam. As colunas andam mais depressa e erram menos. Nas fazendas e nas sanzalas, porém, mais de um colono torce o nariz: "agora é que eles têm armas". E há quem diga que se está a armar o inimigo para o servir.',
       },
     ],
   },
@@ -300,7 +300,7 @@ export const SCENES: SceneDef[] = [
     id: 't1_onu',
     turn: 1,
     eyebrow: 'Ministério dos Negócios Estrangeiros · Palácio das Necessidades',
-    dateLabel: '9 de Junho de 1961',
+    dateLabel: '9 de junho de 1961',
     title: 'Nova Iorque condena',
     blocks: [
       {
@@ -311,7 +311,7 @@ export const SCENES: SceneDef[] = [
         kind: 'speech',
         speaker: 'Franco Nogueira',
         role: 'Ministro dos Negócios Estrangeiros',
-        text: 'Senhor Presidente, a tese jurídica é clara: Angola é província ultramarina, Portugal é uno e indivisível, e a ONU não tem jurisdição sobre o que se passa dentro de Portugal. Podemos defendê-la com unhas e dentes, e perdê-la todos os anos. Ou podemos ganhar tempo, e alguns amigos, com uma concessão de forma. A escolha é sua.',
+        text: 'Senhor Presidente, a tese jurídica é clara: Angola é província ultramarina, Portugal é uno e indivisível, e a ONU não tem jurisdição sobre o que se passa dentro de Portugal. Podemos defendê-la com unhas e dentes, e perdê-la todos os anos. Ou podemos ganhar tempo, e alguns amigos, com uma concessão de forma. A decisão cabe a Vossa Excelência.',
       },
     ],
     choices: [
@@ -333,7 +333,7 @@ export const SCENES: SceneDef[] = [
           flags: { dialogoOnu: true },
         },
         outcome:
-          'Portugal responde que não tem nada a esconder e abre a porta a uma visita. Em Nova Iorque a surpresa é grande; em Lisboa, os jornais da situação falam de cedência. A ala dura acusa-te de dar a mão a quem quer desmembrar o Império. Mas pela primeira vez, em meses, alguém em Londres e em Washington diz que Portugal talvez não seja impossível de ouvir.',
+          'Portugal responde que não tem nada a esconder e abre a porta a uma visita. Em Nova Iorque a surpresa é grande; em Lisboa, os jornais da situação falam de cedência — e há quem fale em traição. A ala dura acusa o Governo de dar a mão a quem quer desmembrar o Império. Mas pela primeira vez, em meses, alguém em Londres e em Washington diz que Portugal talvez não seja impossível de ouvir.',
       },
       {
         id: 'aliados',
@@ -344,7 +344,7 @@ export const SCENES: SceneDef[] = [
           flags: { aliadosOnu: true },
         },
         outcome:
-          'Telegramas para Londres, Washington e Paris; argumentos da NATO, do Atlântico, do anticomunismo. Os aliados ouvem, agradecem e prometem "compreensão". Nas votações, abstêm-se. A ONU continua a condenar Portugal por maioria esmagadora, mas a máquina diplomática aprendeu a arte de perder mais devagar.',
+          'Telegramas para Londres, Washington e Paris; argumentos da NATO, do Atlântico, do anticomunismo. Os aliados ouvem, agradecem e prometem «compreensão». Na votação, França e Reino Unido abstêm-se e Washington vota a favor com um discurso sobre o diálogo. A ONU continua a condenar Portugal por maioria esmagadora, mas a máquina diplomática aprendeu a arte de perder mais devagar.',
       },
     ],
   },
@@ -353,8 +353,8 @@ export const SCENES: SceneDef[] = [
     id: 't2_goa',
     turn: 2,
     eyebrow: 'Estado da Índia · Comunicado urgente',
-    dateLabel: '18 de Dezembro de 1961',
-    title: 'Goa',
+    dateLabel: '18 de dezembro de 1961',
+    title: 'Trinta e seis horas',
     blocks: [
       {
         kind: 'narrator',
@@ -362,7 +362,13 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'O governador-geral, general Vassalo e Silva, recebeu ordem tua quatro dias antes: resistir até ao fim, não esperar tréguas nem prisioneiros portugueses. Do outro lado do telefone, a voz do governador não promete nada. Em Lisboa, os jornais preparam edições que falam de resistência heróica.',
+        text: 'Goa é o símbolo de um império que o regime diz do Minho a Timor. Quatro dias antes, Lisboa enviou ao governador-geral, general Vassalo e Silva, uma ordem expressa: resistir até ao fim e não admitir tréguas nem negociação — «apenas poderá haver soldados e marinheiros vitoriosos ou mortos». Em Lisboa, os jornais preparam edições que falam de resistência heróica.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Franco Nogueira',
+        role: 'Ministro dos Negócios Estrangeiros',
+        text: 'Senhor Presidente, não temos navios nem aviões que cheguem a Goa em socorro de ninguém. A União Indiana tem dezenas de milhares de homens e nós alguns milhares. Resistir é uma ordem que só pode acabar de uma maneira; não resistir é uma rendição que este país não perdoa. Em Nova Iorque, pelo menos, ainda podemos obrigar o Conselho de Segurança a ouvir-nos.',
       },
     ],
     choices: [
@@ -374,7 +380,7 @@ export const SCENES: SceneDef[] = [
           flags: { goaResistir: true },
         },
         outcome:
-          'Goa resiste trinta e seis horas. Ao princípio da tarde de 19 de dezembro, Vassalo e Silva decide render-se para evitar um massacre inútil e assina a rendição incondicional às 20h30. Entre três mil e quatro mil e quinhentos soldados são feitos prisioneiros. Em Lisboa, o Governo fala de traição; o governador será julgado e expulso do Exército. O país chora em silêncio uma derrota que ninguém quer explicar.',
+          'A ordem era resistir até ao fim. Goa resiste trinta e seis horas; a 19 de dezembro, Vassalo e Silva desobedece e assina a rendição incondicional às 20h30, alegando evitar um massacre inútil. Entre três mil e quatro mil e quinhentos soldados são feitos prisioneiros. Em Lisboa, o Governo fala de traição; o governador será julgado e expulso do Exército. Nas casas dos soldados prisioneiros, reza-se e espera-se.',
       },
       {
         id: 'poupar',
@@ -384,7 +390,7 @@ export const SCENES: SceneDef[] = [
           flags: { goaRendicao: true },
         },
         outcome:
-          'Vassalo e Silva rende-se a 19 de dezembro, com Goa já perdida, e poupa os seus homens a um sacrifício sem sentido. A ala dura fala de humilhação; as famílias dos soldados respiram. O Estado da Índia está perdido — e o regime mostra, por uma vez, que sabe contar vidas.',
+          'Vassalo e Silva rende-se a 19 de dezembro, com Goa já perdida, e poupa os seus homens a um sacrifício sem sentido. A ala dura fala de humilhação e de traição; nas casas dos soldados que voltam, respira-se. O Estado da Índia está perdido — e, por uma vez, Lisboa poupou vidas e chamou-lhe rendição.',
       },
       {
         id: 'apelo',
@@ -395,7 +401,7 @@ export const SCENES: SceneDef[] = [
           flags: { goaApelo: true },
         },
         outcome:
-          'Portugal pede a convocação urgente do Conselho de Segurança. O órgão reúne-se, ouve, e o veto soviético trava tudo. Goa cai em trinta e seis horas. Nos corredores da ONU fica a ideia de que Portugal acredita mesmo que os aliados morrerão por Goa. Os aliados, esses, mandam condolências.',
+          'Portugal pede a convocação urgente do Conselho de Segurança. O órgão reúne-se, ouve; o veto soviético trava tudo e franceses e britânicos limitam-se a lamentar. Goa cai em trinta e seis horas. Nos corredores da ONU fica a ideia de que Portugal acredita mesmo que os aliados morrerão por Goa. Os aliados, esses, mandam condolências.',
       },
     ],
   },
@@ -404,12 +410,12 @@ export const SCENES: SceneDef[] = [
     id: 't2_balanco',
     turn: 2,
     eyebrow: 'Conselho de Ministros · Fim de ano',
-    dateLabel: '28 de Dezembro de 1961',
+    dateLabel: '28 de dezembro de 1961',
     title: 'O balanço do ano',
     blocks: [
       {
         kind: 'narrator',
-        text: 'O ano acaba em surdina. Em Nova Iorque foi criado o Comité dos Sete para tratar dos territórios sob administração portuguesa. Em Angola, a guerra não tem fim à vista. Em Lisboa, as famílias contam os filhos que partiram e os que não voltaram. Há quem diga que 1961 foi o ano horrível.',
+        text: 'O ano acaba em surdina. Em Nova Iorque foi criado o Comité dos Sete para tratar dos territórios sob administração portuguesa. Em Angola, a guerra não tem fim à vista. Em Lisboa, as famílias contam os filhos que partiram e os que não voltaram. Ninguém faz o balanço em voz alta.',
       },
       {
         kind: 'speech',
@@ -427,7 +433,7 @@ export const SCENES: SceneDef[] = [
           flags: { franqueza1961: true },
         },
         outcome:
-          'O discurso de fim de ano não promete vitórias fáceis. Fala de sacrifício, de anos difíceis, de reformas necessárias. Os jornais da situação engolem a seco; a oposição não sabe bem o que dizer. Nas cidades, muitos respiram: finalmente alguém disse a verdade. Nos quartéis, alguns oficiais perguntam se um Governo que admite dificuldades não estará a admitir fraqueza.',
+          'O discurso de fim de ano não promete vitórias fáceis. Fala de sacrifício, de anos difíceis, de reformas necessárias. Os jornais da situação engolem a seco; a oposição não sabe bem o que dizer. Nas cidades, muitos respiram; nas bolsas, os títulos cedem; nos quartéis, fala-se em fraqueza. Nos quartéis, alguns oficiais perguntam se um Governo que admite dificuldades não estará a admitir fraqueza.',
       },
       {
         id: 'firmeza',
@@ -437,7 +443,7 @@ export const SCENES: SceneDef[] = [
           flags: { otimismo1961: true },
         },
         outcome:
-          'O discurso é um hino: Portugal cumpre o seu dever, os soldados são heróis, o Ultramar é uno e indivisível. A rua aplaude nas primeiras páginas. Quem tem um filho em Angola à espera de carta não se engana: a guerra continua, e o Governo não disse quanto tempo.',
+          'O discurso é um hino: Portugal cumpre o seu dever, os soldados são heróis, o Ultramar é uno e indivisível. Os jornais aplaudem em manchetes; a rua, nos primeiros dias. Quem tem um filho em Angola à espera de carta não se engana: a guerra continua, e o Governo não disse quanto tempo.',
       },
       {
         id: 'censura',
@@ -456,7 +462,7 @@ export const SCENES: SceneDef[] = [
     id: 't3_estudantes',
     turn: 3,
     eyebrow: 'Ministério do Interior · Nota urgente',
-    dateLabel: '24 de Março de 1962',
+    dateLabel: '24 de março de 1962',
     title: 'A Cidade Universitária',
     blocks: [
       {
@@ -471,7 +477,7 @@ export const SCENES: SceneDef[] = [
         kind: 'speech',
         speaker: 'Marcelo Caetano',
         role: 'Reitor da Universidade de Lisboa',
-        text: 'Senhor Presidente, eu servi este regime desde sempre e não é agora que lhe vou faltar. Mas a Universidade não é um quartel, e os estudantes não são inimigos. Se a polícia voltar a entrar, eu não posso continuar a ser reitor de coisa nenhuma.',
+        text: 'Senhor Presidente, eu servi o Estado Novo desde o seu início e não é agora que lhe vou faltar. Mas a Universidade não é um quartel, e os estudantes não são inimigos. Se a polícia voltar a entrar, não poderei continuar à frente da reitoria.',
       },
     ],
     choices: [
@@ -483,7 +489,7 @@ export const SCENES: SceneDef[] = [
           flags: { repressaoEstudantil: true },
         },
         outcome:
-          'A proibição mantém-se e a Polícia de Choque ocupa a Cidade Universitária. O Governo chega a autorizar as celebrações para 7 e 8 de abril, mas volta atrás a 5 de abril; nesse dia Marcelo Caetano demite-se de reitor. O luto académico dura até junho; em maio, uma greve de fome iniciada por oitenta e um estudantes na cantina termina com centenas de detidos quando a polícia cerca o edifício. Os jornais portugueses não dão uma linha; a imprensa estrangeira noticia. Pela primeira vez, uma geração inteira descobre na própria pele o que é o Estado Novo.',
+          'A proibição mantém-se e a Polícia de Choque ocupa a Cidade Universitária. O Governo chega a autorizar as celebrações para 7 e 8 de abril, mas volta atrás a 5 de abril; nesse dia Marcelo Caetano demite-se de reitor. O luto académico dura até junho; em maio, uma greve de fome iniciada por oitenta e um estudantes na cantina termina com centenas de detidos quando a polícia cerca o edifício. Os jornais portugueses não dão uma linha; a imprensa estrangeira noticia. Nos corredores de Letras e de Direito, os nomes dos detidos passam de mão em mão.',
       },
       {
         id: 'recuar',
@@ -493,7 +499,7 @@ export const SCENES: SceneDef[] = [
           flags: { aberturaUniversitaria: true, caetanoAliado: true },
         },
         outcome:
-          'A autorização sai a tempo das celebrações. Caetano fica na reitoria e sai dela com mais prestígio do que entrou. Os estudantes cantam e discursam sem polícia à porta. Nas fileiras da ala dura do regime fala-se de fraqueza e de um reitor que se julga primeiro-ministro. Tu sabes que acabaste de comprar tempo — e talvez um aliado para o dia em que a cadeira apertar.',
+          'A autorização sai a tempo das celebrações. Caetano fica na reitoria e sai dela com mais prestígio do que entrou: agradece a Salazar em privado e não promete nada sobre a liberdade de associação. A Universidade fica protegida, não mais livre. Os estudantes cantam e discursam sem polícia à porta. Nas fileiras da ala dura do regime fala-se de fraqueza e de um reitor que se julga chefe do Governo. O Presidente do Conselho comprou tempo — e talvez um aliado para o dia em que a cadeira apertar.',
       },
       {
         id: 'negociar',
@@ -513,7 +519,7 @@ export const SCENES: SceneDef[] = [
     id: 't3_reformas',
     turn: 3,
     eyebrow: 'Ministério do Ultramar · Anteprojecto de decreto',
-    dateLabel: '27 de Abril de 1962',
+    dateLabel: '27 de abril de 1962',
     title: 'O Código e os colonos',
     blocks: [
       {
@@ -522,13 +528,19 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'A reacção não se fez esperar. As associações de colonos de Angola e Moçambique falam de "traição aos interesses de Portugal". A Cotonang e as companhias de café e sisal movem influências em Lisboa. Na imprensa da situação, Moreira é tratado por "o ministro dos indígenas". A ala dura do Governo espera uma palavra tua.',
+        text: 'A reacção não se fez esperar. As associações de colonos de Angola e Moçambique falam de "traição aos interesses de Portugal". A Cotonang e as companhias de café e sisal movem influências em Lisboa. Na imprensa da situação, Moreira é tratado por "o ministro dos indígenas". A ala dura do Governo aguarda uma palavra do Presidente do Conselho.',
       },
       {
         kind: 'speech',
         speaker: 'Adriano Moreira',
         role: 'Ministro do Ultramar',
-        text: 'Senhor Presidente, quem trabalha nas culturas obrigatórias não é um inimigo: é um homem a quem se prometeu trabalho e que só recebeu um caderno. Se lhe dermos contrato e salário, damos-lhe uma razão para ficar do lado de Portugal. Se o deixarmos como está, a UPA e o PAIGC não precisam de recrutar ninguém.',
+        text: 'Senhor Presidente, quem trabalha nas culturas obrigatórias não é um inimigo: é um homem a quem se prometeu trabalho e que só recebeu um caderno. Se lhe dermos contrato e salário, damos-lhe uma razão para ficar do lado de Portugal. Se o deixarmos como está, a UPA não precisa de recrutar ninguém.',
+      },
+      {
+        kind: 'speech',
+        speaker: 'Associações de colonos',
+        role: 'Associação Comercial de Angola · parecer entregue ao Ministério',
+        text: 'Senhor Presidente, o senhor ministro chama-lhe justiça. Em Malanje e no Huambo chamam-lhe ruína. Quem lavrou aquela terra não tem contrato escrito nem salário mínimo: tem uma dívida ao banco e uma família em Lisboa. Mexam no algodão e no café, e o Norte fica sem colonos. Sem colonos, não há quem pague a guerra.',
       },
     ],
     choices: [
@@ -564,7 +576,7 @@ export const SCENES: SceneDef[] = [
           flags: { moreiraTravado: true },
         },
         outcome:
-          'O Código fica na gaveta. As culturas obrigatórias continuam. Moreira sai do gabinete sem dizer palavra. A Cotonang e os colonos brindam em silêncio. Em Nova Iorque, o representante da Libéria lê em voz alta os números da mortalidade infantil em Angola; ninguém em Lisboa lhe responde.',
+          'O Código fica na gaveta. As culturas obrigatórias continuam. Moreira sai do gabinete sem dizer palavra. A Cotonang e os colonos rejubilam em silêncio; nas associações comerciais de Luanda fala-se de vitória. Em Nova Iorque, o representante da Libéria lê em voz alta os números da mortalidade infantil em Angola; ninguém em Lisboa lhe responde.',
       },
     ],
   },
@@ -573,7 +585,7 @@ export const SCENES: SceneDef[] = [
     id: 't4_estudos',
     turn: 4,
     eyebrow: 'Ministério do Ultramar · Decreto-Lei',
-    dateLabel: '21 de Agosto de 1962',
+    dateLabel: '21 de agosto de 1962',
     title: 'Estudos Gerais',
     blocks: [
       {
@@ -630,12 +642,12 @@ export const SCENES: SceneDef[] = [
     id: 't4_guerra',
     turn: 4,
     eyebrow: 'Estado-Maior do Exército · Relatório de situação',
-    dateLabel: 'Julho de 1962',
+    dateLabel: 'julho de 1962',
     title: 'A guerrilha aprende',
     blocks: [
       {
         kind: 'document',
-        text: 'SITUAÇÃO EM ANGOLA — A 27 de março de 1962 nasce a FNLA, da fusão da UPA com outros grupos; a 5 de abril é anunciado o GRAE, governo no exílio. Mantém bases no Congo e reaparece onde não há tropa. O MPLA tenta instalar-se nos Dembos e em Cabinda e mantém redes em Luanda. As colunas portuguesas reocupam povoações de dia; à noite, o sertão é de quem o conhece. O dispositivo precisa de mais homens, ou de mais asas, ou de melhores olhos.',
+        text: 'SITUAÇÃO EM ANGOLA — LUANDA, JULHO DE 1962. A 27 de março nasceu a FNLA, da fusão da UPA de Holden Roberto com outros grupos; a 5 de abril foi anunciado o GRAE, governo no exílio. Mantém bases no Congo e reaparece onde não há tropa. O MPLA de Agostinho Neto, dividido e a reconstruir-se, tenta instalar-se nos Dembos e em Cabinda e mantém redes em Luanda. As colunas portuguesas reocupam povoações de dia; à noite, o mato é de quem o conhece. O dispositivo precisa de mais homens, ou de mais asas, ou de melhores olhos.',
       },
       {
         kind: 'narrator',
@@ -677,7 +689,7 @@ export const SCENES: SceneDef[] = [
           flags: { maisAviacao: true },
         },
         outcome:
-          'Chegam helicópteros e aviões de transporte; abrem-se pistas no interior. As colunas deixam de andar semanas a pé. O Governo compra tempo e braços sem chamar mais gente. Os pilotos e os pára-quedistas tornam-se a ponta de lança da guerra — e os seus oficiais, os mais cansados de todos.',
+          'Chegam helicópteros e aviões de transporte; abrem-se pistas no interior. As colunas deixam de andar semanas a pé. O Governo ganha mobilidade sem chamar mais gente. Os pilotos e os pára-quedistas tornam-se a ponta de lança da guerra — e os oficiais da Força Aérea, os mais cansados de todos.',
       },
     ],
   },
@@ -685,8 +697,8 @@ export const SCENES: SceneDef[] = [
   {
     id: 't5_conselho',
     turn: 5,
-    eyebrow: 'Conselho Ultramarino · Plenário de Outubro',
-    dateLabel: 'Outubro de 1962',
+    eyebrow: 'Conselho Ultramarino · Plenário de outubro',
+    dateLabel: 'outubro de 1962',
     title: 'O Conselho Ultramarino',
     blocks: [
       {
@@ -697,7 +709,7 @@ export const SCENES: SceneDef[] = [
         kind: 'speech',
         speaker: 'Adriano Moreira',
         role: 'Ministro do Ultramar',
-        text: 'Senhor Presidente, a unidade não se defende com a palavra "indivisível" escrita na Constituição. Defende-se com instituições onde as gentes do Ultramar possam decidir dos seus interesses. Açores e Madeira têm governos próprios. Porque não havemos de estudar o mesmo para Cabo Verde, para a Guiné, para Angola, para Moçambique?',
+        text: 'Senhor Presidente, a unidade não se defende com a palavra "indivisível" escrita na Constituição. Defende-se com instituições onde as gentes do Ultramar possam decidir dos seus interesses. Açores e Madeira têm órgãos próprios de governo. Porque não havemos de estudar o mesmo para Cabo Verde, para a Guiné, para Angola, para Moçambique?',
       },
       {
         kind: 'speech',
@@ -727,7 +739,7 @@ export const SCENES: SceneDef[] = [
           flags: { autonomiaAceite: true },
         },
         outcome:
-          'O Conselho aprova o princípio da autonomia progressiva e manda estudar um estatuto para Cabo Verde semelhante ao das ilhas adjacentes. É um documento tímido, cheio de condições, mas diz o que nunca se disse: que o Ultramar pode ter governos próprios. A ala dura fala de traição. Em Nova Iorque, pela primeira vez, um luso-africano não é recebido como inimigo.',
+          'O Conselho aprova o princípio da autonomia progressiva e manda estudar um estatuto para Cabo Verde semelhante ao das ilhas adjacentes. É um documento tímido, cheio de condições, mas diz o que nunca se disse: que o Ultramar pode ter governos próprios. A ala dura fala de traição. Em Nova Iorque, os diplomatas que pediam audiências começam a ser recebidos.',
       },
       {
         id: 'federalismo',
@@ -748,18 +760,18 @@ export const SCENES: SceneDef[] = [
     id: 't5_moreira',
     turn: 5,
     eyebrow: 'Palácio da Presidência · Gabinete do Presidente do Conselho',
-    dateLabel: '4 de Dezembro de 1962',
+    dateLabel: '4 de dezembro de 1962',
     title: 'O ministro incómodo',
     blocks: [
       {
         kind: 'narrator',
-        text: 'Adriano Moreira está por um fio. Os colonos e as companhias pedem a sua cabeça; metade do Governo não o suporta; Salazar ouviu dele, no regresso do plenário, que era impossível continuar a linha descentralizadora. O Presidente da República e os ministros mais antigos esperam uma decisão tua.',
+        text: 'Adriano Moreira está por um fio. Os colonos e as companhias pedem a sua cabeça; metade do Governo não o suporta. Moreira pediu demissão depois de uma conversa em que Salazar lhe confessou ser impossível continuar a linha descentralizadora. O Presidente da República e os ministros mais antigos aguardam uma decisão do Presidente do Conselho.',
       },
       {
         kind: 'speech',
         speaker: 'Adriano Moreira',
         role: 'Ministro do Ultramar',
-        text: 'Senhor Presidente, eu não me agarro ao lugar. Se me mandar sair, saio e agradeço. Só lhe peço que pense no que fica: umas reformas a meio, umas escolas abertas, uns quantos colonos convencidos de que o Governo lhes pertence. Se eu sair e tudo parar, ninguém acredita outra vez em reformas feitas por este regime.',
+        text: 'Senhor Presidente, eu não me agarro ao lugar. Se me mandar sair, saio e agradeço. Só lhe peço que pense no que fica: umas reformas a meio, umas escolas abertas, uns quantos funcionários convencidos de que o Estado ainda pode ser reformado. Se eu sair e tudo parar, ninguém acredita outra vez em reformas feitas por este regime.',
       },
     ],
     choices: [
@@ -772,7 +784,7 @@ export const SCENES: SceneDef[] = [
           flags: { moreiraDemitido: true },
         },
         outcome:
-          'A 4 de dezembro, numa remodelação mais vasta — que também faz sair Salazar da Defesa e troca as pastas do Exército, da Educação, da Economia e da Saúde —, Adriano Moreira deixa o Ministério do Ultramar. A ala dura respira; os colonos brindam em Luanda e em Lourenço Marques. As reformas ficam sem padrinho e sem pressa. O caminho volta a ser o de sempre: a guerra primeiro, tudo o resto depois.',
+          'A 4 de dezembro, numa remodelação mais vasta — que também faz sair Salazar da Defesa e troca as pastas do Exército, da Educação, da Economia e da Saúde —, Adriano Moreira deixa o Ministério do Ultramar. A ala dura respira; os colonos rejubilam em Luanda e em Lourenço Marques. As reformas ficam sem padrinho e sem pressa. O caminho volta a ser o de sempre: a guerra primeiro, tudo o resto depois.',
       },
       {
         id: 'manter',
@@ -783,7 +795,7 @@ export const SCENES: SceneDef[] = [
           flags: { moreiraMantido: true },
         },
         outcome:
-          'Moreira fica. A ala dura do regime, os colonos e boa parte dos ministros passam para a oposição interna. O Presidente da República faz chegar o seu desagrado. Ganhaste um ministro leal e uma política — e pagaste por ela com capital político que vais precisar noutras frentes.',
+          'Moreira fica. A ala dura do regime, os colonos e boa parte dos ministros passam para a oposição interna. O Presidente da República faz chegar o seu desagrado. O Presidente do Conselho ganhou um ministro leal e uma política — e pagou por eles com capital político de que vai precisar noutras frentes.',
       },
       {
         id: 'limitar',
