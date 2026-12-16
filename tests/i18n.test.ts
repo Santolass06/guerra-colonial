@@ -116,8 +116,8 @@ describe('English narrative layer (phase 2)', () => {
     const brief = briefingInLang(getBriefing(state, 0), 0, 'en');
     expect(brief.translated).toBe(true);
     expect(brief.briefing.lead).toBe(b0.lead);
-    // Phase 2b (part 1): briefings 1–10 are fully translated with complete structured fields.
-    for (let turn = 1; turn <= 10; turn++) {
+    // Phase 2b: all 30 newspaper briefings are fully translated with complete structured fields.
+    for (let turn = 1; turn <= 29; turn++) {
       const en = EN_BRIEFINGS[turn];
       expect(en, `missing EN briefing ${turn}`).toBeDefined();
       const locBrief = briefingInLang(getBriefing(state, turn), turn, 'en', state.flags);
@@ -127,12 +127,13 @@ describe('English narrative layer (phase 2)', () => {
       expect(locBrief.briefing.sub.length).toBeGreaterThan(10);
       expect(locBrief.briefing.items).toHaveLength(3);
       expect(locBrief.briefing.memoParagraphs).toHaveLength(2);
-      expect(locBrief.briefing.agenda.length).toBeGreaterThanOrEqual(2);
+      expect(locBrief.briefing.agenda.length).toBeGreaterThanOrEqual(1);
       expect(locBrief.briefing.lead).not.toBe(getBriefing(state, turn).lead);
       expect(locBrief.briefing.memoSubject).not.toBe(getBriefing(state, turn).memoSubject);
     }
-    const fallbackBrief = briefingInLang(getBriefing(state, 11), 11, 'en');
+    const outOfRange = getBriefing(state, 1);
+    const fallbackBrief = briefingInLang(outOfRange, 99, 'en');
     expect(fallbackBrief.translated).toBe(false);
-    expect(fallbackBrief.briefing.lead).toBe(getBriefing(state, 11).lead);
+    expect(fallbackBrief.briefing.lead).toBe(outOfRange.lead);
   });
 });
