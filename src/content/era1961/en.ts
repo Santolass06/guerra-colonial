@@ -2092,6 +2092,210 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
       },
     },
   },
+  req_rebocho_leste: {
+    title: 'Roads and villages in eastern Angola',
+    summary: '95 thousand contos for roads, wells and villages in the East and Moxico.',
+    letter: [
+      'Mr President, the East is a province the size of France with three sand roads. I ask for 95 thousand contos for roads, wells and villages linking the settlements to the garrisons and the market.',
+      'The guerrillas live on distance. Shorten the distance and the guerrillas have nowhere to stay.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 95 thousand contos',
+        letterTitle: 'The East is closer',
+        letterParagraphs: [
+          'Mr President, the roads and wells have changed the East. Villages sell maize to the garrisons and send their children to school.',
+          'UNITA is still in the bush, but it is no longer the only one promising a future.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 48 thousand',
+        letterTitle: 'Half the roads of the East',
+        letterParagraphs: [
+          'Mr President, 48 thousand opened one road and three wells. Half the villages remain far from everything.',
+          'It is a beginning.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — no funds for the East',
+        letterTitle: 'The East remains far away',
+        letterParagraphs: [
+          'Mr President, without funds the East remains far from everything. UNITA is grateful for the distance.',
+          'I obeyed your order.',
+        ],
+      },
+    },
+  },
+  req_padre_1967: {
+    title: 'Schools and dispensaries in the North',
+    summary: '50 thousand contos for two schools and a dispensary in missions of northern Angola.',
+    letter: [
+      'Mr President, in the North the missions still do the work the State does not manage to do: schools, dispensaries, births. I ask for 50 thousand contos for two schools and a dispensary.',
+      'Nobody here asks which side a sick man is on.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 50 thousand contos',
+        letterTitle: 'The Northern dispensary has opened',
+        letterParagraphs: [
+          'Mr President, the dispensary has opened and the two schools have roofs. In the first month the priest-doctor treated one hundred and eighty people.',
+          'The war goes on outside. In here there is quinine and there are exercise books.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 25 thousand',
+        letterTitle: 'One school and half a dispensary',
+        letterParagraphs: [
+          'Mr President, 25 thousand paid for one school and medicines for half the dispensary.',
+          'I am grateful for what came.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the missions must fend for themselves',
+        letterTitle: 'The missions still have no funds',
+        letterParagraphs: [
+          'Mr President, without funds the schools of the North still have thatched roofs and the dispensary has no medicines.',
+          'I keep writing to you.',
+        ],
+      },
+    },
+  },
+  req_lobo_mocambique: {
+    title: 'Informer network in Mozambique',
+    summary: '55 thousand contos for PIDE informers and infiltrators in northern Mozambique and Tanzania.',
+    letter: [
+      'Mr President, in Mozambique we are strong in the towns and blind in the bush. I ask for 55 thousand contos for informers in Cabo Delgado, Niassa and beside FRELIMO camps in Tanzania.',
+      'Arresting in Lisbon is easy. What matters is knowing who enters through the Rovuma before they enter.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 55 thousand contos',
+        letterTitle: 'The network is in place in the North',
+        letterParagraphs: [
+          'Mr President, the network is in place in Cabo Delgado and Niassa. Our infiltrators reached FRELIMO camps in Tanzania.',
+          'In Lisbon the foreign press speaks of “spy rings”. We call it intelligence.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 28 thousand',
+        letterTitle: 'Informers in Cabo Delgado',
+        letterParagraphs: [
+          'Mr President, 28 thousand paid for informers in Cabo Delgado. Niassa and Tanzania remain uncovered.',
+          'We do what we can.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — PIDE already spends too much',
+        letterTitle: 'FRELIMO enters unseen',
+        letterParagraphs: [
+          'Mr President, without the network FRELIMO enters through the Rovuma and settles on the plateau without PIDE knowing.',
+          'We took note of what we could.',
+        ],
+      },
+    },
+  },
+  req_amelia_1967: {
+    title: 'A second teacher for Chai',
+    summary: '30 thousand contos to pay a second teacher and buy school supplies in Chai.',
+    letter: [
+      'Mr President, the school in Chai has sixty children and one teacher. I ask for 30 thousand contos to pay a second teacher and buy exercise books and chalk.',
+      'The war took our roof; the school gave us back our children. Help me not to lose them again.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 30 thousand contos',
+        letterTitle: 'The school in Chai has two teachers',
+        letterParagraphs: [
+          'Mr President, there are two of us teachers and sixty children with new exercise books. The mothers no longer have to choose between school and the bush.',
+          'Thank you, in the name of Chai.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 15 thousand',
+        letterTitle: 'Exercise books for half the children',
+        letterParagraphs: [
+          'Mr President, 15 thousand bought exercise books for half the children. The second teacher is still unpaid.',
+          'It is little, and it is ours.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — no funds for schools in a war zone',
+        letterTitle: 'The school in Chai remains alone',
+        letterParagraphs: [
+          'Mr President, the school still has one teacher and sixty children. Some have stopped coming.',
+          'I keep writing to you.',
+        ],
+      },
+    },
+  },
+  req_almeida_tete: {
+    title: 'Tete, Cahora Bassa and the road to Niassa',
+    summary: '100 thousand contos for Sector F, roads in Tete and protection for Cahora Bassa.',
+    letter: [
+      'Mr President, with Sector F, Tete needs roads, garrisons and engineers before FRELIMO comes down from Niassa. I ask for 100 thousand contos for Sector F and the road to Tete.',
+      'Tete is the gateway to central Mozambique. Whoever closes it closes the country.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 100 thousand contos',
+        letterTitle: 'Sector F is operational',
+        letterParagraphs: [
+          'Mr President, Sector F has a staff, engineers and garrisons along the roads of Tete. The Zambian border is covered.',
+          'FRELIMO has not yet reached the Zambezi. When it does, we will already be there.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 50 thousand',
+        letterTitle: 'Half a Sector F',
+        letterParagraphs: [
+          'Mr President, 50 thousand installed the Sector F staff and opened half the road.',
+          'Tete is better protected; not entirely.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — Tete can wait',
+        letterTitle: 'Tete is still waiting',
+        letterParagraphs: [
+          'Mr President, without funds Sector F stayed on paper. Tete still depends on Nampula and the road remains unopened.',
+          'I obeyed your order.',
+        ],
+      },
+    },
+  },
+  req_aida_cheias: {
+    title: 'The November floods',
+    summary: '60 thousand contos for shelter, clothing and medicines for the victims of the Lisbon floods.',
+    letter: [
+      'Mr President, I saw the Lisbon floods from my window and then in the street, with the students’ brigades. There are families without homes, without clothes and without their children. I ask for 60 thousand contos for shelter, clothing and medicines.',
+      'My Manuel is in Angola; other sons are under the mud. Help them.',
+    ],
+    options: {
+      sim: {
+        label: 'Grant the 60 thousand contos',
+        letterTitle: 'The flood families have roofs',
+        letterParagraphs: [
+          'Mr President, the funds arrived before Christmas. There is shelter, clothing and medicine for the homeless.',
+          'In Lisbon the students’ brigades and the Government worked side by side. It was the first time in years I heard both praised in the same sentence.',
+        ],
+      },
+      parcial: {
+        label: 'Grant in part — 30 thousand',
+        letterTitle: 'Half the families received help',
+        letterParagraphs: [
+          'Mr President, 30 thousand housed half the families. The rest are still with relatives and in public halls.',
+          'It is a great deal for those who received; little for those still waiting.',
+        ],
+      },
+      nao: {
+        label: 'Refuse — the floods are not a Government priority',
+        letterTitle: 'The flood victims were left without help',
+        letterParagraphs: [
+          'Mr President, without funds the flood families were left to themselves and to the students’ brigades.',
+          'I write to tell you what I saw. It is not politics: it is Lisbon.',
+        ],
+      },
+    },
+  },
 };
 
 export function requestInLang(req: RequestDef, lang: Lang): { request: RequestDef; translated: boolean } {
