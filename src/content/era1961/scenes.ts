@@ -1403,7 +1403,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'document',
-        text: 'PLANO TRIDENTE — «As ilhas de Caiar, Como e Catungo servem de base às incursões do PAIGC contra Bissau e o sul da província. Objectivo: destruir as instalações, reconquistar o terreno e instalar uma guarnição em Cachil. Meios: BCaç 490, destacamentos de fuzileiros, pára-quedistas, artilharia e aviação.»',
+        text: 'PLANO TRIDENTE — «As ilhas de Caiar, Como e Catungo servem de base às incursões do PAIGC contra Bissau e o sul da província. Objectivo: destruir as instalações, reconquistar o terreno e instalar uma guarnição em Cachil. Meios: BCav 490, destacamentos de fuzileiros, pára-quedistas, artilharia e aviação.»',
       },
       {
         kind: 'narrator',

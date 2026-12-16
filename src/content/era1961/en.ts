@@ -1,4 +1,4 @@
-import type { Briefing } from './briefings';
+import { yearOfTurn, type Briefing } from './briefings';
 import type { EndingDef, EndingId, SuccessorDef, SuccessorId } from './endings';
 import type { OperationDef } from '../../sim/types';
 import type { SceneDef } from '../../sim/types';
@@ -174,7 +174,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     lead: 'OFFENSIVE PREPARED IN GUINEA',
     sub: 'Operation Tridente will take more than a thousand men to the Como islands. PAIGC holds congress at Cassacá.',
     items: [
-      { title: 'Guinea', text: 'BCaç 490, marines, paratroopers and aircraft mass to retake the islands of Caiar, Como and Catungo.' },
+      { title: 'Guinea', text: 'BCav 490 (Cavalry Battalion 490), marines, paratroopers and aircraft mass to retake the islands of Caiar, Como and Catungo.' },
       { title: 'Angola', text: 'Governor Silvino Silvério Marques insists on roads, schools and villages in the East and North.' },
       { title: 'World', text: 'In New York the colonial question stays on the agenda. The OAU funds the movements from Dar es Salaam.' },
     ],
@@ -301,7 +301,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     sub: 'Local recruitment grows in Angola; Government studies a tax to fund the Overseas territories.',
     items: [
       { title: 'Angola', text: 'New companies of Angolan soldiers form in Luanda and the North. Officers disagree on their usefulness.' },
-      { title: 'Guinea', text: 'Paratroopers of BCP 12 prepare ambushes in the Guileje corridor in the south.' },
+      { title: 'Guinea', text: 'Paratroopers prepare ambushes in the Guileje corridor in the south.' },
       { title: 'Lisbon', text: 'The Finance Ministry studies the Transactions Tax to fund the military effort overseas.' },
     ],
     memoFrom: 'Ministry of Defence',
@@ -702,7 +702,7 @@ export const EN_OPERATIONS: Record<string, { name: string; blurb: string; note: 
   op_comandos: {
     name: 'Marine raid on UPA bases',
     blurb: 'A sensitive short operation: landing, assault on camps and capture of materiel, carried out by Marines and Commandos.',
-    note: 'Available in 1962, with at least 18k men and Marines ≥ 30%.',
+    note: 'Available in 1961–62, with at least 18k men and Marines ≥ 30%.',
   },
   op_fronteira: {
     name: 'Border interdiction operation',
@@ -721,7 +721,7 @@ export const EN_OPERATIONS: Record<string, { name: string; blurb: string; note: 
   },
   op_tridente: {
     name: 'Operation Tridente — recapture of the Como islands',
-    blurb: 'A 71-day conventional offensive with BCaç 490, marines, paratroopers, artillery and air power to retake the islands of Caiar, Como and Catungo, PAIGC bases in southern Guinea.',
+    blurb: 'A 71-day conventional offensive with Cavalry Battalion 490 (BCav 490), marines, paratroopers, artillery and air power to retake the islands of Caiar, Como and Catungo, PAIGC bases in southern Guinea.',
     note: 'Available in 1964. Retakes the Como islands and pushes the guerrillas back — but the PAIGC returns once the force withdraws.',
   },
   op_aguia: {
@@ -731,8 +731,8 @@ export const EN_OPERATIONS: Record<string, { name: string; blurb: string; note: 
   },
   op_grifo: {
     name: 'Operation Grifo — ambush in the Guileje corridor',
-    blurb: 'Elements of Paratroop Battalion No. 12 ambush a PAIGC column in the Guileje corridor, southern Guinea.',
-    note: 'Available in 1966. Small intelligence and ambush operation: pushes the guerrillas back in Guinea at little political cost.',
+    blurb: 'Paratroopers of the AB2 company ambush a PAIGC column in the Guileje corridor, southern Guinea.',
+    note: 'Available in 1966. A hard ambush in the Guileje corridor: the column is hit, but a Portuguese captain is killed and there is no political credit.',
   },
   op_africanizacao: {
     name: 'Local recruitment and African troops',
@@ -995,8 +995,8 @@ export function requirementTextInLang(op: OperationDef, lang: Lang, base: (op: O
   if (op.theatre === 'guine') parts.push('Guinea');
   if (op.theatre === 'mocambique') parts.push('Mozambique');
   if (op.fromTurn >= 0) {
-    const from = 1961 + Math.floor(op.fromTurn / 3);
-    const to = 1961 + Math.floor(op.toTurn / 3);
+    const from = yearOfTurn(op.fromTurn);
+    const to = yearOfTurn(op.toTurn);
     parts.push(from === to ? `${from}` : `${from}–${to}`);
   }
   if (op.minTroops > 0) parts.push(`≥ ${op.minTroops}k men`);

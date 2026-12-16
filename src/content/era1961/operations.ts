@@ -1,4 +1,5 @@
 import type { BranchId, DoctrineAxis, OperationDef, Orders } from '../../sim/types';
+import { yearOfTurn } from './briefings';
 
 export const MAX_OPERATIONS = 2;
 
@@ -49,7 +50,7 @@ export const OPERATIONS: OperationDef[] = [
     extraGovDead: 30,
     extraCivDead: 60,
     extraGuerDead: 260,
-    note: 'Disponível em 1962, com pelo menos 18 mil homens e Fuzileiros ≥ 30%.',
+    note: 'Disponível em 1961–62, com pelo menos 18 mil homens e Fuzileiros ≥ 30%.',
     requires: { branch: { fuzileiros: 30 } },
   },
   {
@@ -106,7 +107,7 @@ export const OPERATIONS: OperationDef[] = [
     theatre: 'guine',
     name: 'Operação Tridente — reconquista das ilhas de Como',
     blurb:
-      'Ofensiva convencional de 71 dias com BCaç 490, fuzileiros, pára-quedistas, artilharia e aviação para reconquistar as ilhas de Caiar, Como e Catungo, bases do PAIGC no sul da Guiné.',
+      'Ofensiva convencional de 71 dias com o Batalhão de Cavalaria 490 (BCav 490), fuzileiros, pára-quedistas, artilharia e aviação para reconquistar as ilhas de Caiar, Como e Catungo, bases do PAIGC no sul da Guiné.',
     cost: 170,
     minTroops: 0,
     fromTurn: 9,
@@ -139,7 +140,7 @@ export const OPERATIONS: OperationDef[] = [
     theatre: 'guine',
     name: 'Operação Grifo — emboscada no corredor de Guileje',
     blurb:
-      'Elementos do Batalhão de Caçadores Pára-quedistas n.º 12 montam uma emboscada a uma coluna do PAIGC no corredor de Guileje, no sul da Guiné.',
+      'Pára-quedistas da companhia AB2 montam uma emboscada a uma coluna do PAIGC no corredor de Guileje, no sul da Guiné.',
     cost: 70,
     minTroops: 0,
     fromTurn: 15,
@@ -148,7 +149,7 @@ export const OPERATIONS: OperationDef[] = [
     extraGovDead: 0,
     extraCivDead: 0,
     extraGuerDead: 0,
-    note: 'Disponível em 1966. Pequena operação de informação e emboscada: faz recuar a guerrilha na Guiné sem grande custo político.',
+    note: 'Disponível em 1966. Emboscada dura no corredor de Guileje: a coluna é atingida, mas um capitão português morre e não há crédito político.',
   },
   {
     id: 'op_africanizacao',
@@ -232,10 +233,6 @@ export const OPERATIONS: OperationDef[] = [
     note: 'Disponível em 1972. Represália secreta: efeito local imediato, mas o escândalo internacional acaba por vir ao de cima.',
   },
 ];
-
-function yearOfTurn(turn: number): number {
-  return 1961 + Math.floor(turn / 3);
-}
 
 export function requirementText(op: OperationDef): string {
   const parts: string[] = [];

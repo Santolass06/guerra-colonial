@@ -50,6 +50,13 @@ const LEGACY_TURN_INFO: { period: string; chapter: string; short: string }[] = [
 export const TURN_INFO: { period: string; chapter: string; short: string }[] = [...LEGACY_TURN_INFO, ...PREC_TURN_INFO];
 
 
+/** Calendar year of a turn, read from TURN_INFO (quarters 1961–68, annual years 1969–74, PREC periods 1974–76). */
+export function yearOfTurn(turn: number): number {
+  const period = TURN_INFO[turn]?.period;
+  const m = period?.match(/(\d{4})/);
+  return m ? Number(m[1]) : 1961 + Math.floor(turn / 3);
+}
+
 export function getBriefing(state: GameState, turn: number): Briefing {
   const f = state.flags;
   const base: Briefing[] = [
@@ -315,7 +322,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
       items: [
         {
           title: 'Guiné',
-          text: 'BCaç 490, fuzileiros, pára-quedistas e aviação concentram-se para reconquistar as ilhas de Caiar, Como e Catungo.',
+          text: 'BCav 490, fuzileiros, pára-quedistas e aviação concentram-se para reconquistar as ilhas de Caiar, Como e Catungo.',
         },
         {
           title: 'Angola',
@@ -501,7 +508,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
       sub: 'Recrutamento local cresce em Angola; Governo estuda imposto para financiar o Ultramar.',
       items: [
         { title: 'Angola', text: 'Novas companhias de soldados angolanos formam-se em Luanda e no Norte. Oficiais dividem-se sobre a sua utilidade.' },
-        { title: 'Guiné', text: 'Pára-quedistas do BCP 12 preparam emboscadas no corredor de Guileje, no sul.' },
+        { title: 'Guiné', text: 'Pára-quedistas preparam emboscadas no corredor de Guileje, no sul.' },
         { title: 'Lisboa', text: 'As Finanças estudam o Imposto sobre as Transações para financiar o esforço militar no Ultramar.' },
       ],
       memoFrom: 'Ministério da Defesa',

@@ -569,7 +569,7 @@ export const CODEX: CodexEntry[] = [
     name: 'Operação Tridente',
     kicker: 'Guiné · 14 de Janeiro — 24 de Março de 1964',
     paragraphs: [
-      'Ofensiva convencional tripartida sobre as ilhas de Caiar, Como e Catungo, na Guiné, comandada pelo tenente-coronel Fernando Cavaleiro e organizada pelo Brigadeiro Louro de Sousa. Cerca de mil e cem homens, BCaç 490, fuzileiros, pára-quedistas, artilharia, aviação e Marinha.',
+      'Ofensiva convencional tripartida sobre as ilhas de Caiar, Como e Catungo, na Guiné, comandada pelo tenente-coronel Fernando Cavaleiro e organizada pelo Brigadeiro Louro de Sousa. Cerca de mil e cem homens, o Batalhão de Cavalaria 490 (BCav 490), fuzileiros, pára-quedistas, artilharia, aviação e Marinha.',
       'As ilhas foram reconquistadas ao fim de setenta e um dias, com nove mortos e quarenta e sete feridos portugueses e setenta e seis guerrilheiros mortos segundo os relatórios portugueses. Quando a maior parte da força se retirou, o PAIGC regressou; foi o aviso das limitações das operações convencionais na Guiné.',
     ],
   },
