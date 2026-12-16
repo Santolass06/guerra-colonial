@@ -112,7 +112,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
   const upkeep = tropasAfter * TROOP_UPKEEP;
 
   return (
-    <main className="warroom-screen">
+    <main id="main-content" tabIndex={-1} className="warroom-screen">
       <div className="briefing-heading">
         <p className="section-eyebrow">Mesa do Conselho · {info.chapter}</p>
         <h1 className="section-title">As decisões do trimestre</h1>

@@ -18,7 +18,7 @@ interface StartProps {
 
 export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArchive, onOpenSettings }: StartProps) {
   return (
-    <main className="start-screen">
+    <main id="main-content" tabIndex={-1} className="start-screen">
       <div className="start-vignette" aria-hidden="true" />
       <div className="start-inner">
         <p className="start-kicker">Livro I–V · 1961–1974</p>
@@ -71,7 +71,7 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
 
 export function PrologueIntro({ onOpen }: { onOpen: () => void }) {
   return (
-    <main className="prologue-screen">
+    <main id="main-content" tabIndex={-1} className="prologue-screen">
       <article className="letter-sheet">
         <header className="letter-head">
           <span>Presidência do Conselho</span>
@@ -140,7 +140,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
           : 'Os quartéis mantêm-se leais. Por agora.';
 
   return (
-    <main className="briefing-screen">
+    <main id="main-content" tabIndex={-1} className="briefing-screen">
       <div className="briefing-heading">
         <p className="section-eyebrow">Abertura do trimestre · {info.chapter}</p>
         <h1 className="section-title">{info.period}</h1>
@@ -348,7 +348,7 @@ export function EpilogueScreen({
   const succId = (typeof state.flags.sucessor1968 === 'string' ? state.flags.sucessor1968 : computeSuccessor(state)) as SuccessorId;
   const successor = SUCCESSORS[succId] ?? SUCCESSORS.caetano;
   return (
-    <main className="epilogue-screen">
+    <main id="main-content" tabIndex={-1} className="epilogue-screen">
       <article className="epilogue-card">
         <p className="epilogue-kicker">{ending.kicker}</p>
         <h1 className="epilogue-title">{ending.title}</h1>

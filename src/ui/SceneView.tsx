@@ -81,7 +81,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
     const person = AIDES[who];
     const days = scene.daysLater ?? inter.days;
     return (
-      <main className="scene-screen" ref={topRef}>
+      <main id="main-content" tabIndex={-1} className="scene-screen" ref={topRef}>
         {outcomeStep === 0 ? (
           <article className="interlude-card" key="interlude">
             <p className="interlude-days">{days}</p>
@@ -133,7 +133,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
   const hasMore = revealed < scene.blocks.length;
 
   return (
-    <main className="scene-screen" ref={topRef}>
+    <main id="main-content" tabIndex={-1} className="scene-screen" ref={topRef}>
       <article className="scene-card" key={scene.id}>
         <header className="scene-head">
           <p className="scene-eyebrow">{scene.eyebrow ?? 'Conselho de Ministros'}</p>

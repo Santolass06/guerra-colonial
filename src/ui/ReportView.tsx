@@ -20,7 +20,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
   const w = report.war;
 
   return (
-    <main className="report-screen">
+    <main id="main-content" tabIndex={-1} className="report-screen">
       <div className="briefing-heading">
         <p className="section-eyebrow">{report.title}</p>
         <h1 className="section-title">Relatório de situação</h1>

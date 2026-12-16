@@ -35,7 +35,7 @@ export class ErrorBoundary extends Component<Props, State> {
   render(): ReactNode {
     if (!this.state.hasError) return this.props.children;
     return (
-      <main className="error-screen">
+      <main id="main-content" tabIndex={-1} className="error-screen">
         <article className="letter-sheet">
           <p className="section-eyebrow">Recuperação</p>
           <h1 className="letter-title">Algo correu mal neste gabinete.</h1>

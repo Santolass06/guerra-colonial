@@ -557,6 +557,9 @@ export default function App() {
 
   return (
     <div className={`app app-${state.phase}`}>
+      <a className="skip-link" href="#main-content">
+        Saltar para o conteúdo principal
+      </a>
       {liveRegion}
       <TopBar
         state={state}
