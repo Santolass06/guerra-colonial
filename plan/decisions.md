@@ -1,0 +1,20 @@
+# Decision log
+
+| ID | Date | Decision | Owner | Evidence / why | Status |
+|---|---|---|---|---|---|
+| D1 | 2026-12-16 | Era order: Portuguese Colonial War first, one era at a time; shared core + pluggable era packs; 1936, 1933 and 1974 come later. | CEO | Q6: "Vamos começar pela guerra colonial então"; Suzerain cost ~450k words / 4 years for one era. | Settled |
+| D2 | 2026-12-16 | First seat: Head of Government in Lisbon, 1961–74 (first playable slice 1961–62). Build the core first, architected to grow sideways (other seats/sides) and upwards (depth/eras). | CEO | Q9; no province map needed; three theatres as one statistical model. | Settled |
+| D3 | 2026-12-16 | Final product contains everything discussed (all seats, cross-playthrough seeds, all eras); first build leaves seeds and extra seats aside. | CEO | Q8. | Settled |
+| D4 | 2026-12-16 | Standalone game from scratch; not a HOI4 mod. | CEO | Q10; Lisbon seat is Suzerain-shaped; HOI4 gives resistance/compliance modifiers, wrong war model. | Settled |
+| D5 | 2026-12-16 | Stack: web-first TypeScript + React + Vite; headless deterministic simulation core; content as data packs; Tauri wrapper later for desktop/Steam. | CEO | Q11; matches user's crucible stack; Godot not installed here. | Settled |
+| D6 | 2026-12-16 | Roles: user = CEO (product, taste, final decisions); opencode = Studio Director (how, quality bar, teams, delivery). Updates in product language. | CEO | Studio charter. | Settled |
+| D7 | 2026-12-16 | Working mode: written, conversational product updates and idea discussion, then the director distributes to departments. | CEO | Studio charter. | Settled |
+| D8 | 2026-12-16 | Editorial stance: historical rigour; both sides authored seriously; operations and personalities of both sides are first-class; no whitewashing; fun comes from study and weight. | CEO | 2026-12-16 clarification. | Settled |
+| D9 | 2026-12-16 | Quality standard owned by the director: researched (quality layers, degree of done, PXI, accessibility, Suzerain lessons) and written in plan/quality-bar.md. | CEO + Director | 2026-12-16 clarification; research note. | v0 draft |
+| D10 | 2026-12-16 | CEO invites product questions at any time during development; director brings decisions with a recommendation and the CEO decides. | CEO | CEO message 2026-12-16. | Settled |
+| D11 | 2026-12-16 | Protagonist is a real historical person (HOI4-style): 1961 Lisbon seat starts as Salazar; the player may act differently from the real person; on heavy divergence, successors are real figures historically aligned with the player's record and the balance of forces (History Desk builds alignment dossiers). | CEO | Q12 answer. | Settled |
+| D12 | 2026-12-16 | Ministers and characters have interpersonal relationships (heterosexual, homosexual, bisexual), exclusive or concurrent, with impacts on story, private life and public perception. | CEO | Q12 answer. | Settled |
+| D13 | 2026-12-16 | Wide divergence in 1961–74 (HOI4 style): self-determination of peoples, helping or not its organisation; autonomous regions like Azores/Madeira if things go well; democratising the Estado Novo from within and preventing 25 April. History's collapse remains one path, not the only one. | CEO | Q13 answer. | Settled |
+| D14 | 2026-12-16 | Historical branches are the heart of the game and always the best-researched layer (facts exist). Alternate branches are deduced from what was actually debated in the period (e.g., self-determination with black and white people integrating equally; reforms that did not happen such as literacy and access to services) and must be plausibly reachable, not rare by design; History Desk reads monographs and period material to ground them. | CEO | Q14 answer. | Settled |
+| D15 | 2026-12-16 | Intimacy handling: Suzerain+ style (private scenes written with elegance, cut on physical intimacy, strong public consequences) plus a very small touch of candid adult prose. | CEO | Q15 answer ("a) + um niquinho de nada da b)"). | Settled |
+| — | open | Q16: game name — shortlist after the core is playable. | CEO | Later. | Open |

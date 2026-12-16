@@ -1,0 +1,144 @@
+import type { GameState, TurnReport } from '../sim/types';
+import { METER_KEYS, METER_LABELS } from '../sim/types';
+import { TURN_INFO } from '../content/era1961/briefings';
+
+interface ReportViewProps {
+  state: GameState;
+  report: TurnReport;
+  onNext: () => void;
+}
+
+function signed(n: number): string {
+  const v = Math.round(n);
+  if (v === 0) return '0';
+  return `${v > 0 ? '+' : '−'}${Math.abs(v)}`;
+}
+
+export function ReportView({ state, report, onNext }: ReportViewProps) {
+  const isLast = state.turn >= 5;
+  const nextInfo = isLast ? null : TURN_INFO[state.turn + 1];
+  const w = report.war;
+
+  return (
+    <main className="report-screen">
+      <div className="briefing-heading">
+        <p className="section-eyebrow">{report.title}</p>
+        <h1 className="section-title">Relatório de situação</h1>
+        <p className="section-sub">{report.periodLabel}</p>
+      </div>
+
+      <div className="report-grid">
+        <article className="report-main panel">
+          <h2 className="panel-title">O que se passou</h2>
+          <div className="report-narrative">
+            {report.narrative.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+
+          {report.warnings.length > 0 && (
+            <div className="report-warnings">
+              {report.warnings.map((wn) => (
+                <p key={wn}>⚠ {wn}</p>
+              ))}
+            </div>
+          )}
+
+          <div className="report-war">
+            <h3 className="subhead">Angola no fim do trimestre</h3>
+            <div className="war-stats">
+              <div>
+                <span>Controlo do Estado</span>
+                <strong>{Math.round(state.theatres.angola.controlo)}%</strong>
+                <em className={w.controloDelta >= 0 ? 'pos' : 'neg'}>{signed(w.controloDelta)}</em>
+              </div>
+              <div>
+                <span>Força da guerrilha</span>
+                <strong>{Math.round(state.theatres.angola.guerrilha)}</strong>
+                <em className={w.guerrilhaDelta <= 0 ? 'pos' : 'neg'}>{signed(w.guerrilhaDelta)}</em>
+              </div>
+              <div>
+                <span>Apoio das populações</span>
+                <strong>{Math.round(state.theatres.angola.apoio)}</strong>
+                <em className={w.apoioDelta >= 0 ? 'pos' : 'neg'}>{signed(w.apoioDelta)}</em>
+              </div>
+              <div>
+                <span>Tropas em Angola</span>
+                <strong>{state.theatres.angola.tropas} mil</strong>
+                <em>&nbsp;</em>
+              </div>
+            </div>
+          </div>
+
+          <div className="human-cost">
+            <h3 className="subhead">O custo humano do trimestre</h3>
+            <div className="cost-grid">
+              <div>
+                <span>Militares portugueses mortos</span>
+                <strong>{w.militaresMortos.toLocaleString('pt-PT')}</strong>
+              </div>
+              <div>
+                <span>Civis mortos (estimativa)</span>
+                <strong>{w.civisMortos.toLocaleString('pt-PT')}</strong>
+              </div>
+              <div>
+                <span>Guerrilheiros mortos (estimativa)</span>
+                <strong>{w.guerrilhaMortos.toLocaleString('pt-PT')}</strong>
+              </div>
+            </div>
+            <p className="cost-total">
+              Desde Janeiro de 1961: <strong>{state.casualties.militares.toLocaleString('pt-PT')}</strong> militares
+              portugueses mortos; <strong>{state.casualties.civis.toLocaleString('pt-PT')}</strong> civis mortos
+              (estimativa do modelo de jogo).
+            </p>
+          </div>
+        </article>
+
+        <aside className="report-side">
+          <section className="panel indicators-panel">
+            <h2 className="panel-title">Indicadores nacionais</h2>
+            <ul className="indicator-list">
+              {METER_KEYS.map((k) => {
+                const delta = report.after.meters[k] - report.before.meters[k];
+                const val = state.meters[k];
+                return (
+                  <li key={k} className="indicator-row">
+                    <span className="ind-label">{METER_LABELS[k]}</span>
+                    <span className="ind-bar"><i style={{ width: `${val}%` }} /></span>
+                    <span className="ind-value">{Math.round(val)}</span>
+                    <span className={`ind-delta ${delta >= 0 ? 'pos' : 'neg'}`}>{signed(delta)}</span>
+                  </li>
+                );
+              })}
+              <li className="indicator-row indicator-reserves">
+                <span className="ind-label">Reservas do Tesouro</span>
+                <span className="ind-value ind-wide">{Math.round(state.reservas).toLocaleString('pt-PT')}</span>
+                <span className={`ind-delta ${state.reservas - report.before.reservas >= 0 ? 'pos' : 'neg'}`}>
+                  {signed(state.reservas - report.before.reservas)}
+                </span>
+              </li>
+            </ul>
+          </section>
+
+          <section className="panel press-panel">
+            <h2 className="panel-title">Ecos na imprensa</h2>
+            <ul className="press-list">
+              {report.press.map((p) => (
+                <li key={p.paper}>
+                  <span className="press-paper">{p.paper}</span>
+                  <p>{p.line}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <div className="briefing-cta">
+        <button type="button" className="btn-primary btn-large" onClick={onNext} data-action="next-turn">
+          {isLast ? 'Fechar o Livro I →' : `Avançar para ${nextInfo?.short} →`}
+        </button>
+      </div>
+    </main>
+  );
+}

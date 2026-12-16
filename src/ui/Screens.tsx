@@ -1,0 +1,285 @@
+import type { GameState, TurnReport } from '../sim/types';
+import { getBriefing, TURN_INFO } from '../content/era1961/briefings';
+import { getEnding, coupRisk } from '../content/era1961/endings';
+import { METER_KEYS, METER_LABELS } from '../sim/types';
+
+interface StartProps {
+  hasSave: boolean;
+  onNew: () => void;
+  onContinue: () => void;
+  onOpenArchive: () => void;
+}
+
+export function StartScreen({ hasSave, onNew, onContinue, onOpenArchive }: StartProps) {
+  return (
+    <main className="start-screen">
+      <div className="start-vignette" aria-hidden="true" />
+      <div className="start-inner">
+        <p className="start-kicker">Livro I · 1961–1962</p>
+        <h1 className="start-year" aria-label="1961">
+          1961
+        </h1>
+        <div className="start-rule">
+          <span />
+          <i>✦</i>
+          <span />
+        </div>
+        <h2 className="start-title">O Ano Horrível</h2>
+        <p className="start-tagline">
+          Um jogo de estratégia narrativa sobre a Guerra Colonial Portuguesa.
+          <br />
+          Suzerain encontra Hearts of Iron — e o lugar de onde se decide é Lisboa.
+        </p>
+
+        <div className="start-actions">
+          <button type="button" className="btn-primary btn-large" onClick={onNew}>
+            Novo Governo
+          </button>
+          {hasSave && (
+            <button type="button" className="btn-secondary btn-large" onClick={onContinue}>
+              Continuar
+            </button>
+          )}
+          <button type="button" className="btn-quiet btn-large" onClick={onOpenArchive}>
+            Arquivo histórico
+          </button>
+        </div>
+
+        <p className="start-note">
+          Prólogo + seis trimestres (Janeiro de 1961 — Dezembro de 1962) · Obra de ficção histórica baseada em factos
+          documentados · Fatia vertical de demonstração.
+        </p>
+      </div>
+    </main>
+  );
+}
+
+export function PrologueIntro({ onOpen }: { onOpen: () => void }) {
+  return (
+    <main className="prologue-screen">
+      <article className="letter-sheet">
+        <header className="letter-head">
+          <span>Presidência do Conselho</span>
+          <span>Secretaria-Geral</span>
+        </header>
+        <div className="letter-meta">
+          <span>Lisboa</span>
+          <span>Janeiro de 1961</span>
+        </div>
+        <h1 className="letter-title">Ao Senhor Presidente do Conselho</h1>
+        <div className="letter-body">
+          <p>
+            O ano começa com o País a mudar debaixo dos pés. Em Angola, a ordem é frágil; em Nova Iorque, a ONU
+            prepara-se para dizer que o Ultramar não é Portugal; em Lisboa, os estudantes cantam, os generais murmuram e
+            as famílias vêem partir os filhos para França à procura de trabalho.
+          </p>
+          <p>
+            O Presidente da República confirma-o na chefia do Estado. O Governo é seu: cada despacho que assinar, cada
+            escudo que gastar, cada homem que enviar para África, cada palavra que disser ao País, tudo será pesado — por
+            amigos e por inimigos, em Lisboa e no Ultramar.
+          </p>
+          <p>
+            Este caderno acompanha o seu primeiro ano e meio de governo: de Janeiro de 1961 a Dezembro de 1962. As
+            decisões são suas. As consequências também.
+          </p>
+        </div>
+        <div className="letter-sign">
+          <span>O Secretário-Geral</span>
+          <i>— documento de trabalho · reservado —</i>
+        </div>
+        <div className="letter-actions">
+          <button type="button" className="btn-primary btn-large" onClick={onOpen}>
+            Abrir o gabinete
+          </button>
+        </div>
+      </article>
+    </main>
+  );
+}
+
+interface BriefingProps {
+  state: GameState;
+  onOpenCouncil: () => void;
+}
+
+export function BriefingScreen({ state, onOpenCouncil }: BriefingProps) {
+  const b = getBriefing(state, state.turn);
+  const info = TURN_INFO[state.turn];
+  const ang = state.theatres.angola;
+  const risk = coupRisk(state);
+
+  return (
+    <main className="briefing-screen">
+      <div className="briefing-heading">
+        <p className="section-eyebrow">Abertura do trimestre · {info.chapter}</p>
+        <h1 className="section-title">{info.period}</h1>
+        <p className="section-sub">O que chega ao seu gabinete nesta manhã.</p>
+      </div>
+
+      <div className="briefing-grid">
+        <section className="newspaper" aria-label="Primeira página do Diário da Nação">
+          <div className="newspaper-top">
+            <span>Ano XXXV · N.º 10.412</span>
+            <span>Preço: 10 centavos</span>
+          </div>
+          <h2 className="newspaper-masthead">{b.masthead}</h2>
+          <p className="newspaper-edition">{b.edition}</p>
+          <div className="rule-double" />
+          <h3 className="newspaper-lead">{b.lead}</h3>
+          <p className="newspaper-sub">{b.sub}</p>
+          <div className="rule-thin" />
+          <div className="newspaper-cols">
+            {b.items.map((it) => (
+              <div className="newspaper-item" key={it.title}>
+                <h4>{it.title}</h4>
+                <p>{it.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="newspaper-foot">Certificada pela Censura · Não se responsabiliza o jornal por doutrinas subversivas</p>
+        </section>
+
+        <aside className="briefing-side">
+          <section className="memo-card" aria-label="Relatório reservado">
+            <span className="stamp stamp-reservado" aria-hidden="true">
+              Reservado
+            </span>
+            <p className="memo-role">{b.memoFrom} · {b.memoRole}</p>
+            <h3 className="memo-subject">Assunto: {b.memoSubject}</h3>
+            <div className="memo-body">
+              {b.memoParagraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          </section>
+
+          <section className="panel agenda-card">
+            <h3 className="panel-title">Agenda do Conselho</h3>
+            <ol className="agenda-list">
+              {b.agenda.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="panel situation-card">
+            <h3 className="panel-title">Situação em Angola</h3>
+            <div className="situation-grid">
+              <div><span>Controlo</span><strong>{Math.round(ang.controlo)}%</strong></div>
+              <div><span>Guerrilha</span><strong>{Math.round(ang.guerrilha)}</strong></div>
+              <div><span>Apoio</span><strong>{Math.round(ang.apoio)}</strong></div>
+              <div><span>Tropas</span><strong>{ang.tropas} mil</strong></div>
+            </div>
+            <p className={`situation-note ${risk >= 50 ? 'is-danger' : ''}`}>
+              Risco de golpe militar: <strong>{risk}/100</strong>
+              {risk >= 50 ? ' — a oficialidade está inquieta.' : ' — a oficialidade observa.'}
+            </p>
+          </section>
+        </aside>
+      </div>
+
+      <div className="briefing-cta">
+        <button type="button" className="btn-primary btn-large" onClick={onOpenCouncil}>
+          Abrir o Conselho de Ministros →
+        </button>
+      </div>
+    </main>
+  );
+}
+
+export function EpilogueScreen({
+  state,
+  onNewGame,
+  onOpenArchive,
+}: {
+  state: GameState;
+  onNewGame: () => void;
+  onOpenArchive: () => void;
+}) {
+  const ending = getEnding((state.endingId ?? 'guerra') as 'golpe' | 'abertura' | 'punho' | 'guerra', state);
+  return (
+    <main className="epilogue-screen">
+      <article className="epilogue-card">
+        <p className="epilogue-kicker">{ending.kicker}</p>
+        <h1 className="epilogue-title">{ending.title}</h1>
+        <div className="start-rule">
+          <span />
+          <i>✦</i>
+          <span />
+        </div>
+        <div className="epilogue-body">
+          {ending.paragraphs.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+
+        <section className="epilogue-seeds">
+          <h2>O que fica para 1963–1974</h2>
+          <ul>
+            {ending.seeds.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="epilogue-state">
+          <h2>Estado do País no fim de 1962</h2>
+          <div className="epilogue-grid">
+            {METER_KEYS.map((k) => (
+              <div key={k} className="epilogue-meter">
+                <span>{METER_LABELS[k]}</span>
+                <strong>{Math.round(state.meters[k])}</strong>
+                <span className="mini-bar"><i style={{ width: `${state.meters[k]}%` }} /></span>
+              </div>
+            ))}
+            <div className="epilogue-meter">
+              <span>Reservas do Tesouro</span>
+              <strong>{Math.round(state.reservas).toLocaleString('pt-PT')}</strong>
+              <span className="mini-bar"><i style={{ width: `${Math.max(4, Math.min(100, (state.reservas / 4000) * 100))}%` }} /></span>
+            </div>
+          </div>
+          <div className="epilogue-casualties">
+            <div>
+              <span>Militares portugueses mortos</span>
+              <strong>{state.casualties.militares.toLocaleString('pt-PT')}</strong>
+            </div>
+            <div>
+              <span>Civis mortos (estimativa)</span>
+              <strong>{state.casualties.civis.toLocaleString('pt-PT')}</strong>
+            </div>
+            <div>
+              <span>Guerrilheiros mortos (estimativa)</span>
+              <strong>{state.casualties.guerrilha.toLocaleString('pt-PT')}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section className="epilogue-history">
+          <h2>As suas decisões</h2>
+          <ol>
+            {state.history.map((h, i) => (
+              <li key={i}>
+                <span>{h.title}</span>
+                <em>{h.choiceLabel}</em>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <div className="epilogue-actions">
+          <button type="button" className="btn-primary btn-large" onClick={onNewGame}>
+            Novo Governo
+          </button>
+          <button type="button" className="btn-secondary btn-large" onClick={onOpenArchive}>
+            Arquivo histórico
+          </button>
+        </div>
+        <p className="epilogue-foot">
+          Fim do Livro I. O Livro II (1963–1965) — a Guiné em chamas, a Moçambique a acender-se — está em preparação.
+        </p>
+      </article>
+    </main>
+  );
+}
+
+export type { TurnReport };

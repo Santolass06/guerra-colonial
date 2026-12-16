@@ -1,0 +1,39 @@
+# Studio context — Guerra Colonial game (working title: 1961 · O Ano Horrível)
+
+Updated: 2026-12-16 (after first autonomous build session). Read this first after any context loss.
+
+## What we are building
+A standalone 2D PC game fusing **HOI4** (strategy: resourcing, planning, employing forces, plausible deep alt-history, multi-era structure) with **Suzerain** (well-written unfolding story, hard choices, no happy path, budget, corruption, private life, diplomacy, consequences). First era: **Portuguese Colonial War, 1961–74**.
+
+## Final product (vision vault)
+- Four playable seats: Head of Government (Lisbon), Governor (Angola/Guiné/Moçambique), Officer on the ground, Liberation movement leader (PAIGC etc.).
+- Cross-playthrough seeds, career rise (Governor → PM), coups as PM.
+- Four eras: Estado Novo (~1933), 1936/WWII, Colonial War (1961–74), 1974 democracy. "History runs its course until the moment we choose to control it."
+- Real historical protagonists (Salazar 1961), succession by historical alignment, private lives/relationships (Suzerain+ intimacy with a touch of adult prose).
+- Wide divergence grounded in period debates (UN Res. 1541 routes; Moreira's autonomy; Cabo Verde/Adjacent Islands statute; federalism; literacy/services; democratisation without 25 April). Historical branches are the heart and best-researched layer.
+
+## Decisions settled (see plan/decisions.md)
+D1 era order (Colonial War first) · D2 first seat PM Lisbon 1961–74, slice 1961–62 · D3 final product has everything, first build cheapest seat only · D4 from scratch · D5 web-first TS+React+Vite, headless sim core, Tauri later · D6–D10 CEO/Director roles, product-level updates, editorial stance, questions welcome · D11 real protagonist + succession by alignment · D12 interpersonal relationships · D13 wide divergence · D14 alternate branches grounded in period debates, not rare by design · D15 intimacy Suzerain+.
+
+## Where we are (built in this session)
+- **Vertical slice implemented and playable**: `README.md` has run instructions.
+  - `src/sim/` headless deterministic core: 14 scenes flow, effects, budget, 3-doctrine statistical Angola war model, report generation, 4 endings. 10 Vitest tests pass.
+  - `src/content/era1961/`: 14 scenes (prologue + 6 turns), 6 briefings (newspaper + memo + agenda), operations (Norte, Fronteira), doctrines, endings, 25 codex entries.
+  - `src/ui/`: React app — start, prologue letter, briefing newspaper, scene/outcome, war room, report, epilogue, archive modal, settings (font scale, reduce motion), autosave, responsive mobile.
+  - `scripts/proof.mjs`: Playwright E2E proof — 36 screenshots in `proof/`, 14 scenes, 6 turns, archive, settings, autosave reload, mobile views; 0 console errors after favicon fix (re-run pending).
+- **Subagents running (background)**: History Desk deep verification dossier `research/history/2026-12-16-dossier-v1-1961-1962.md`; Writing Room dramaturgy review `research/writing/2026-12-16-dramaturgy-review.md`. Apply their corrections when they land.
+- New artifacts: `plan/real-people-and-relationships.md`, `research/history/2026-12-16-period-debates-alternate-paths.md`, `research/quality/2026-12-16-game-quality-research.md`, `plan/quality-bar.md`, `plan/knowledge.md`, `plan/lessons.md`, `plan/product-bible.md`, `plan/core-loop.md`.
+
+## Open product decisions for the CEO
+- Q16 — game name (shortlist later; working title "1961 · O Ano Horrível").
+- Nothing blocking the next step yet.
+
+## Next frontier (in order)
+1. Apply History Desk fact-check corrections + Writing Room edits; re-run tests and proof.
+2. Deepen slice quality: music/sound brief (Sound & Atmosphere), portraits/illustration direction (Art), private-life layer prototype, keyboard/accessibility audit, additional operations/characters.
+3. Extend Lisbon seat from 1962 to 1974 (turn content packs; 1963 Guiné entry, 1964 Moçambique, 1968 succession, 1970 Mar Verde/Nó Górdio, 1973–74).
+4. Then sideways: Governor seat as zoom on the same theatre model. Upwards: 1936 era pack.
+
+## Ground rules
+- User = CEO; opencode = Studio Director. Updates in Portuguese, product-level, short; docs in English.
+- Research, never memory; cite sources; record lessons and decisions; batch CEO asks; use subagents for parallel deep work.

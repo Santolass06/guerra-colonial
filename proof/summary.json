@@ -1,0 +1,32 @@
+{
+  "shots": 36,
+  "scenes": 14,
+  "log": [
+    "prologue intro ok",
+    "scene: O paquete desaparecido -> silencio",
+    "briefing 1961-I ok",
+    "scene: A revolta da Baixa do Cassange -> inspeccao",
+    "scene: O Norte de Angola -> forca",
+    "scene: A Abrilada -> assume",
+    "turn 0 resolved",
+    "scene: As primeiras tropas -> locais",
+    "scene: Nova Iorque condena -> dialogo",
+    "turn 1 resolved",
+    "scene: Goa -> poupar",
+    "scene: O balanço do ano -> franqueza",
+    "turn 2 resolved",
+    "scene: A Cidade Universitária -> recuar",
+    "scene: O Código e os colonos -> apoiar",
+    "turn 3 resolved",
+    "scene: Estudos Gerais -> alfabetizar",
+    "scene: A guerrilha aprende -> angolanos",
+    "turn 4 resolved",
+    "scene: O Conselho Ultramarino -> autonomia",
+    "scene: O ministro incómodo -> manter",
+    "turn 5 resolved",
+    "epilogue ok",
+    "autosave reload -> continuar -> epilogue ok"
+  ],
+  "consoleErrors": [],
+  "overflow": []
+}

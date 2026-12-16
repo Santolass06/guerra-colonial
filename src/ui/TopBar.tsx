@@ -1,0 +1,73 @@
+import { METER_KEYS, METER_LABELS, type GameState, type MeterKey } from '../sim/types';
+import { TURN_INFO } from '../content/era1961/briefings';
+import { coupRisk } from '../content/era1961/endings';
+
+interface TopBarProps {
+  state: GameState;
+  onOpenArchive: () => void;
+  onOpenSettings: () => void;
+}
+
+function meterTone(v: number): string {
+  if (v < 30) return 'is-low';
+  if (v > 70) return 'is-high';
+  return 'is-mid';
+}
+
+export function TopBar({ state, onOpenArchive, onOpenSettings }: TopBarProps) {
+  const isPrologue = state.turn < 0;
+  const info = TURN_INFO[Math.min(Math.max(state.turn, 0), TURN_INFO.length - 1)];
+  const chapter = isPrologue ? 'Prólogo · Janeiro de 1961' : info.chapter;
+  const period = isPrologue ? 'Lisboa' : info.period;
+  const risk = coupRisk(state);
+
+  return (
+    <header className="topbar" role="banner">
+      <div className="topbar-office">
+        <span className="seal" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" strokeWidth="1.4" />
+            <circle cx="20" cy="20" r="14.5" fill="none" stroke="currentColor" strokeWidth="0.7" />
+            <path d="M20 7.5 L23.6 16.4 L33 16.8 L25.7 22.6 L28.2 31.6 L20 26.8 L11.8 31.6 L14.3 22.6 L7 16.8 L16.4 16.4 Z" fill="none" stroke="currentColor" strokeWidth="1" />
+          </svg>
+        </span>
+        <div>
+          <div className="topbar-kicker">Presidência do Conselho</div>
+          <div className="topbar-chapter">{chapter}</div>
+          <div className="topbar-period">{period} · Chefe do Governo</div>
+        </div>
+      </div>
+
+      {!isPrologue && (
+        <div className="topbar-meters" aria-label="Indicadores nacionais">
+          <div className="chip chip-treasury" title="Reservas do Tesouro (milhares de contos)">
+            <span className="chip-label">Tesouro</span>
+            <span className="chip-value">{Math.round(state.reservas).toLocaleString('pt-PT')}</span>
+            <span className="chip-sub">milhares de contos</span>
+          </div>
+          {METER_KEYS.map((k: MeterKey) => (
+            <div key={k} className={`chip chip-meter ${meterTone(state.meters[k])}`} title={`${METER_LABELS[k]}: ${Math.round(state.meters[k])}/100`}>
+              <span className="chip-label">{METER_LABELS[k]}</span>
+              <span className="chip-value">{Math.round(state.meters[k])}</span>
+              <span className="chip-bar"><i style={{ width: `${state.meters[k]}%` }} /></span>
+            </div>
+          ))}
+          <div className={`chip chip-risk ${risk >= 50 ? 'is-danger' : ''}`} title="Risco de golpe militar (0–100)">
+            <span className="chip-label">Golpe</span>
+            <span className="chip-value">{risk}</span>
+            <span className="chip-bar"><i style={{ width: `${risk}%` }} /></span>
+          </div>
+        </div>
+      )}
+
+      <div className="topbar-actions">
+        <button type="button" className="btn-ghost" onClick={onOpenArchive}>
+          Arquivo
+        </button>
+        <button type="button" className="btn-ghost" onClick={onOpenSettings} aria-label="Definições">
+          Definições
+        </button>
+      </div>
+    </header>
+  );
+}
