@@ -56,7 +56,9 @@ export interface OperationSceneDef {
   highlightPoints: string[];
   highlightRoutes: string[];
   blocks: SceneBlock[];
+  blocksByGrade?: Partial<Record<OpGrade, SceneBlock[]>>;
   hiddenBlocks?: SceneBlock[];
+  hiddenBlocksByGrade?: Partial<Record<OpGrade, SceneBlock[]>>;
   coverStory?: string;
 }
 
@@ -368,8 +370,19 @@ export function outcomeTextFor(profile: OperationProfile, grade: OpGrade, expose
   return outcome.outcome;
 }
 
-export function sceneBlocksFor(profile: OperationProfile, scene: OperationSceneDef, exposed: boolean): SceneBlock[] {
-  if (profile.secrecy === 'secreta' && !exposed && scene.hiddenBlocks) return scene.hiddenBlocks;
+export function sceneBlocksFor(
+  profile: OperationProfile,
+  scene: OperationSceneDef,
+  exposed: boolean,
+  grade?: OpGrade,
+): SceneBlock[] {
+  const hidden = profile.secrecy === 'secreta' && !exposed;
+  if (hidden) {
+    if (grade && scene.hiddenBlocksByGrade?.[grade]) return scene.hiddenBlocksByGrade[grade];
+    if (scene.hiddenBlocks) return scene.hiddenBlocks;
+  }
+  if (grade && scene.blocksByGrade?.[grade]) return scene.blocksByGrade[grade];
+  if (hidden && scene.hiddenBlocks) return scene.hiddenBlocks;
   return scene.blocks;
 }
 

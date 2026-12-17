@@ -158,7 +158,7 @@ export const PREC_SCENARIOS: Record<string, { picks: Record<string, string>; ans
   },
   'prec-ordem-conservadora': {
     picks: { p34_constituicao: 'constituicao_revisao' },
-    answers: {},
+    answers: { req_prec_constituicao: 'revisao' },
   },
   'prec-republica-popular': {
     picks: { p33_25_novembro: 'apoiar_radicais' },

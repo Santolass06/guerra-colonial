@@ -456,7 +456,11 @@ describe('Livro VI — PREC (1974–76) integration', () => {
       const clean = endingInLang(getEnding(id, { ...base, flags: { precAtivo: true } }), id, 'en');
       expect(clean.translated, `missing EN ending ${id}`).toBe(true);
       expect(clean.ending.title.length).toBeGreaterThan(5);
-      const withExtra = endingInLang(getEnding(id, base), id, 'en');
+      const withExtra = endingInLang(
+        getEnding(id, { ...base, flags: { ...base.flags, marVerdeFeito: true, marVerdeExposto: true } }),
+        id,
+        'en',
+      );
       expect(withExtra.ending.seeds.length).toBeGreaterThan(clean.ending.seeds.length);
       expect(withExtra.translated).toBe(false);
     }
@@ -672,5 +676,205 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     const tutelaReport = tutela.reports[tutela.reports.length - 1].narrative.join(' ');
     expect(tutelaReport).toContain('democracia nasce de fachada');
     expect(tutelaReport).not.toContain('votou nas primeiras legislativas livres em cinquenta anos');
+  });
+
+  it('lets the later t30 PCP request override the government-composition scene choice', () => {
+    const excluded = playPrecPeriod(
+      precState(30),
+      { p30_junta: 'governo_amplo' },
+      { req_prec_pcp: 'excluir' },
+    );
+    expect(excluded.flags.precPcpFora).toBe(true);
+    expect(excluded.flags.precPcpNoGoverno).toBeUndefined();
+    expect(excluded.flags.prec30governo).toBeUndefined();
+    const excludedReport = excluded.reports[excluded.reports.length - 1].narrative.join(' ');
+    expect(excludedReport).toContain('tomou posse sem o PCP');
+    expect(excludedReport).not.toContain('tomou posse com ministros comunistas');
+
+    const included = playPrecPeriod(
+      precState(30),
+      { p30_junta: 'governo_moderado' },
+      { req_prec_pcp: 'incluir' },
+    );
+    expect(included.flags.precPcpNoGoverno).toBe(true);
+    expect(included.flags.precPcpFora).toBeUndefined();
+    expect(included.flags.prec30governo).toBeUndefined();
+    const includedReport = included.reports[included.reports.length - 1].narrative.join(' ');
+    expect(includedReport).toContain('tomou posse com ministros comunistas');
+    expect(includedReport).not.toContain('tomou posse sem o PCP');
+  });
+
+  it('resolves t31 economy and COPCON duplicate levers coherently with the later request decisions', () => {
+    const frozen = playPrecPeriod(
+      precState(31),
+      { p31_onze_marco: 'nacionalizar' },
+      { req_prec_economia: 'travar' },
+    );
+    expect(frozen.flags.precReformaTravada).toBe(true);
+    expect(frozen.flags.precNacionalizacao).toBeUndefined();
+    expect(frozen.flags.prec11MarModerado).toBeUndefined();
+    const frozenReport = frozen.reports[frozen.reports.length - 1].narrative.join(' ');
+    expect(frozenReport).toContain('As nacionalizações e a reforma agrária foram suspensas');
+    expect(frozenReport).not.toContain('A resposta ao 11 de Março foi a nacionalização da banca');
+    expect(frozenReport).not.toContain('nacionalizações limitadas');
+
+    const moderated = playPrecPeriod(
+      precState(31),
+      { p31_onze_marco: 'nacionalizar' },
+      { req_prec_economia: 'moderar' },
+    );
+    expect(moderated.flags.prec11MarModerado).toBe(true);
+    expect(moderated.flags.precReformaModerada).toBe(true);
+    expect(moderated.flags.precNacionalizacao).toBeUndefined();
+    const moderatedReport = moderated.reports[moderated.reports.length - 1].narrative.join(' ');
+    expect(moderatedReport).toContain('nacionalizações limitadas');
+    expect(moderatedReport).not.toContain('A resposta ao 11 de Março foi a nacionalização da banca');
+    expect(moderatedReport).not.toContain('As nacionalizações e a reforma agrária foram suspensas');
+
+    const dissolved = playPrecPeriod(
+      precState(31),
+      { p31_onze_marco: 'militarizar_11_marco' },
+      { req_prec_seguranca: 'dissolver', req_prec_economia: 'moderar' },
+    );
+    expect(dissolved.flags.precCopconDissolvido).toBe(true);
+    expect(dissolved.flags.precCopconForte).toBeUndefined();
+    const dissolvedReport = dissolved.reports[dissolved.reports.length - 1].narrative.join(' ');
+    expect(dissolvedReport).toContain('As forças irregulares do COPCON foram dissolvidas');
+    expect(dissolvedReport).not.toContain('COPCON ganharam iniciativa');
+
+    const limited = playPrecPeriod(
+      precState(31),
+      { p31_onze_marco: 'militarizar_11_marco' },
+      { req_prec_seguranca: 'limitar' },
+    );
+    expect(limited.flags.precCopconLimitado).toBe(true);
+    expect(limited.flags.precCopconForte).toBeUndefined();
+    const limitedReport = limited.reports[limited.reports.length - 1].narrative.join(' ');
+    expect(limitedReport).toContain('O COPCON ficou submetido ao Conselho da Revolução');
+    expect(limitedReport).not.toContain('COPCON ganharam iniciativa');
+  });
+
+  it('guards PREC extra epilogue seeds by ending family and keeps legacy theatre seeds in PREC epilogues', () => {
+    const base = precState(34);
+    const contested = {
+      ...base,
+      flags: {
+        ...base.flags,
+        precChegada: 'democracia',
+        precPcpNoGoverno: true,
+        precIntegracaoRetornados: true,
+        precCoroaAceita: true,
+        precConstituicaoConservadora: true,
+        precEleicoes1976: true,
+      },
+    };
+    expect(computePrecEndingId(contested)).toBe('ordem-conservadora');
+    const ordemSeeds = getPrecEnding('ordem-conservadora', contested).seeds.join(' ');
+    expect(ordemSeeds).not.toContain('Coroa voltou');
+    expect(ordemSeeds).not.toContain('democracia de 1976 não nasceu do nada');
+    expect(ordemSeeds).not.toContain('plano nacional');
+    expect(ordemSeeds).not.toContain('PCP entrou');
+
+    const crownCompromise = {
+      ...base,
+      flags: {
+        ...base.flags,
+        precChegada: 'democracia',
+        precPcpNoGoverno: true,
+        precIntegracaoRetornados: true,
+        precCoroaAceita: true,
+        precConstituicaoCompromisso: true,
+        precEleicoes1976: true,
+      },
+    };
+    expect(computePrecEndingId(crownCompromise)).toBe('presidencialismo-spinolista');
+    const crownSeeds = getPrecEnding('presidencialismo-spinolista', crownCompromise).seeds.join(' ');
+    expect(crownSeeds).toContain('A Coroa voltou a sentar-se no Palácio');
+    expect(crownSeeds).not.toContain('democracia de 1976 não nasceu do nada');
+    expect(crownSeeds).not.toContain('plano nacional');
+    expect(crownSeeds).not.toContain('PCP entrou');
+
+    const civilWar = {
+      ...base,
+      flags: {
+        ...base.flags,
+        precChegada: 'abril',
+        precPcpNoGoverno: true,
+        precIntegracaoRetornados: true,
+        precCoroaAceita: true,
+        precLeiMarcial: true,
+      },
+    };
+    expect(computePrecEndingId(civilWar)).toBe('guerra-civil');
+    const civilSeeds = getPrecEnding('guerra-civil', civilWar).seeds.join(' ');
+    expect(civilSeeds).not.toContain('Coroa voltou');
+    expect(civilSeeds).not.toContain('O 25 de Abril de 1974 abriu a porta');
+    expect(civilSeeds).not.toContain('plano nacional');
+    expect(civilSeeds).not.toContain('PCP entrou');
+
+    const democracy = {
+      ...base,
+      flags: {
+        ...base.flags,
+        precChegada: 'democracia',
+        precPcpNoGoverno: true,
+        precIntegracaoRetornados: true,
+      },
+    };
+    const democracySeeds = getPrecEnding('democracia1976', democracy).seeds.join(' ');
+    expect(democracySeeds).toContain('democracia de 1976 não nasceu do nada');
+    expect(democracySeeds).toContain('plano nacional');
+    expect(democracySeeds).toContain('PCP entrou');
+
+    const withLegacy = {
+      ...base,
+      flags: {
+        ...base.flags,
+        marVerdeFeito: true,
+        marVerdeExposto: true,
+        noGordioFeito: true,
+        maroscaFeita: true,
+        maroscaExposta: true,
+        sucessor1968: 'caetano',
+      },
+    };
+    const legacySeeds = getEnding('democracia1976', withLegacy).seeds.join(' ');
+    expect(legacySeeds).toContain('Mar Verde libertou 26 prisioneiros');
+    expect(legacySeeds).toContain('Nó Górdio');
+    expect(legacySeeds).toContain('Wiriyamu');
+    expect(legacySeeds).toContain('sucessor nomeado por Américo Tomás');
+  });
+
+  it('lets a national unity pact avoid the civil-war spiral in the PREC ending resolution', () => {
+    const base = precState(34);
+    const unity = {
+      ...base,
+      flags: {
+        ...base.flags,
+        precUnidadeNacional: true,
+        precMobilizacaoEsquerda: true,
+        precApoioNorte: true,
+      },
+    };
+    expect(computePrecEndingId(unity)).toBe('democracia1976');
+    const unityWithOrder = {
+      ...unity,
+      flags: { ...unity.flags, precOrdemRestaurada: true },
+    };
+    expect(computePrecEndingId(unityWithOrder)).toBe('ordem-conservadora');
+  });
+
+  it('makes church protection a reachable conservative-order trigger without the unreachable double flag', () => {
+    const protectedState = {
+      ...precState(34),
+      sentiments: { ...precState(34).sentiments, catolicos: 60 },
+      flags: { precAtivo: true, precChegada: 'abril', precProtecaoIgreja: true },
+    };
+    expect(computePrecEndingId(protectedState)).toBe('ordem-conservadora');
+    const repressedState = {
+      ...protectedState,
+      flags: { precAtivo: true, precChegada: 'abril', precRepressaoNorte: true },
+    };
+    expect(computePrecEndingId(repressedState)).toBe('democracia1976');
   });
 });

@@ -1234,6 +1234,74 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(outcomeTextFor(marVerde, 'falha', p.exposed)).toMatch(/não são libertados/i);
   });
 
+  it('picks grade-aware Mar Verde scene blocks coherently for every grade and exposure', () => {
+    const marVerde = theatreProfileFor('op_mar_verde')!;
+    const launch = marVerde.scenes.marverde_assalto;
+    const eco = marVerde.scenes.marverde_eco;
+    const hiddenBanned = /expost|condena|Resolução 290|\bOUA\b|\bONU\b/i;
+    for (const grade of OP_GRADES) {
+      const launchExposed = sceneBlocksFor(marVerde, launch, true, grade);
+      const ecoExposed = sceneBlocksFor(marVerde, eco, true, grade);
+      expect(launchExposed, `launch ${grade}`).toBe(launch.blocksByGrade![grade]);
+      expect(ecoExposed, `eco ${grade}`).toBe(eco.blocksByGrade![grade]);
+      const launchText = launchExposed.map((b) => b.text).join(' ');
+      const ecoText = ecoExposed.map((b) => b.text).join(' ');
+      if (grade === 'falha') {
+        for (const text of [launchText, ecoText]) {
+          expect(text).not.toMatch(/26 prisioneiros libertados|vinte e seis prisioneiros libertados|prisioneiros são libertados/i);
+        }
+        expect(launchText).toMatch(/retira-se sem os prisioneiros/i);
+        expect(ecoText).toMatch(/Resolução 290/i);
+      }
+      if (grade === 'excepcional') {
+        expect(launchText).toMatch(/derrubad|derruba|deposto/i);
+        expect(ecoText).toMatch(/queda de Sékou Touré|junta/i);
+        for (const text of [launchText, ecoText]) {
+          expect(text).not.toMatch(/sobreviveu|sobrevive|regime de Sékou Touré|não está onde os atacantes o procuram/i);
+        }
+      }
+      if (grade === 'historico') {
+        expect(launchText).toMatch(/Sékou Touré não está onde os atacantes o procuram/i);
+        expect(ecoText).toMatch(/Resolução 290/i);
+        expect(ecoText).toMatch(/OUA/);
+      }
+      const launchHidden = sceneBlocksFor(marVerde, launch, false, grade);
+      const ecoHidden = sceneBlocksFor(marVerde, eco, false, grade);
+      if (grade !== 'historico') {
+        const launchHiddenText = launchHidden.map((b) => b.text).join(' ');
+        expect(launchHiddenText, `hidden launch ${grade}`).not.toMatch(hiddenBanned);
+      }
+      const ecoHiddenText = ecoHidden.map((b) => b.text).join(' ');
+      expect(ecoHiddenText, `hidden eco ${grade}`).not.toMatch(hiddenBanned);
+      if (grade === 'excepcional') {
+        expect(ecoHiddenText).toMatch(/queda de Sékou Touré|junta/i);
+        expect(ecoHiddenText).not.toMatch(/regime de Sékou Touré|sobreviveu|base do PAIGC fica abalada/i);
+      }
+    }
+    const hiddenSuccess = sceneBlocksFor(marVerde, eco, false, 'sucesso').map((b) => b.text).join(' ');
+    expect(hiddenSuccess).not.toMatch(hiddenBanned);
+    expect(hiddenSuccess).toMatch(/negação/i);
+    expect(sceneBlocksFor(marVerde, launch, true)).toBe(launch.blocks);
+    expect(sceneBlocksFor(marVerde, eco, true)).toBe(eco.blocks);
+    expect(sceneBlocksFor(marVerde, eco, false)).toBe(eco.hiddenBlocks);
+  });
+
+  it('does not apply a hidden international penalty to Mar Verde parcial or sucesso outcomes', () => {
+    const marVerde = theatreProfileFor('op_mar_verde')!;
+    expect(marVerde.outcomes.parcial.effects?.meters?.internacional).toBeUndefined();
+    expect(marVerde.outcomes.sucesso.effects?.meters?.internacional).toBeUndefined();
+    const plan: OperationPlan = { funding: 'reservados', commander: 'calvao', intel: 'reforcada', cover: 'negacao' };
+    const risk = exposureRiskFor(marVerde, plan);
+    const seed = seedWithRoll('op_mar_verde', plan, (roll) => roll * 100 >= risk);
+    const state = { ...stateAt(25), rngSeed: seed };
+    const res = resolveTurn(state, ordersFor(state, 'op_mar_verde', plan));
+    const p = res.state.operationProgress.op_mar_verde;
+    expect(p.grade).toBe('sucesso');
+    expect(p.exposed).toBe(false);
+    const baseline = resolveTurn(state, ordersFor(state, null));
+    expect(res.state.meters.internacional).toBeCloseTo(baseline.state.meters.internacional, 5);
+  });
+
   it('accepts legitimate theatre saves and rejects malformed theatre saves', () => {
     const state = stateAt(9);
     const res = resolveTurn(state, ordersFor(state, 'op_tridente'));

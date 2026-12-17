@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   advanceScene,
   afterReport,
+  applyEffect,
   beginTurn,
   chooseOption,
   createInitialState,
@@ -20,7 +21,7 @@ import {
 } from '../src/sim/engine';
 import { requestsForTurn } from '../src/content/era1961/requests';
 import { METER_KEYS, type DoctrineAxis, type GameState, type Orders } from '../src/sim/types';
-import { computeEndingId, computeSuccessor, coupRisk, interimOutcome } from '../src/content/era1961/endings';
+import { computeEndingId, computeSuccessor, coupRisk, interimOutcome, reformScore } from '../src/content/era1961/endings';
 import { PREC_ENDING_IDS } from '../src/content/era1974/endings';
 import { SCENES } from '../src/content/era1961/scenes';
 
@@ -434,12 +435,59 @@ describe('simulation core', () => {
     expect(computeSuccessor({ ...base, flags: { moreiraMantido: true, consultaNacional1963: true } }, 'abertura')).toBe('moreira');
     expect(computeSuccessor({ ...base, flags: { aconselhouNogueira: true } }, 'abertura')).toBe('nogueira');
     expect(computeSuccessor({ ...base, flags: { aconselhouCaetano: true, moreiraMantido: true, consultaNacional1963: true } }, 'abertura')).toBe('caetano');
+    expect(computeSuccessor({ ...base, flags: { aconselhouCaetano: true } }, 'punho')).toBe('caetano');
     expect(computeSuccessor({ ...base, flags: { aconselhouNogueira: true } }, 'golpe')).toBe('deslandes');
+    expect(computeSuccessor({ ...base, flags: { aconselhouNogueira: true } }, 'punho')).toBe('nogueira');
+    const hardAt23 = {
+      ...base,
+      phase: 'report' as const,
+      turn: 23,
+      flags: {
+        aconselhouCaetano: true,
+        purgas1961: true,
+        repressaoEstudantil: true,
+        unitarismo: true,
+        moreiraDemitido: true,
+      },
+    };
+    expect(interimOutcome(hardAt23)).toBe('punho');
+    expect(afterReport(hardAt23).flags.sucessor1968).toBe('caetano');
+    expect(afterReport({ ...hardAt23, flags: { ...hardAt23.flags, aconselhouCaetano: false, aconselhouNogueira: true } }).flags.sucessor1968).toBe('nogueira');
+    expect(afterReport({ ...hardAt23, flags: { ...hardAt23.flags, aconselhouCaetano: false } }).flags.sucessor1968).toBe('nogueira');
     const collapsed = { ...base, turn: 10, theatres: { ...base.theatres, angola: { ...base.theatres.angola, controlo: 10, guerrilha: 90 } } };
     expect(coupRisk(collapsed)).toBeGreaterThan(coupRisk({ ...base, turn: 10 }));
     expect(baseNet(base)).toBe(BASE_NET);
     expect(baseNet({ ...base, flags: { impostoTransaccoes: true } })).toBe(BASE_NET + 120);
     expect(interimOutcome(base)).toBe('guerra');
+  });
+
+  it('honours the alt-event suspension of autonomy in the reform score and ending decision', () => {
+    const base = createInitialState();
+    const reformFlags = {
+      finalEleicoes: true,
+      moreiraApoiado: true,
+      alfabetizacao: true,
+      aberturaUniversitaria: true,
+      dialogoOnu: true,
+      moreiraMantido: true,
+      req_escola_sim: true,
+      req_estudantes_sim: true,
+      consultaNacional1963: true,
+      autonomia1963: true,
+      amnistia1963: true,
+      req_professores_sim: true,
+    };
+    const accepted = { ...base, flags: { ...reformFlags, autonomiaAceite: true } };
+    expect(reformScore(accepted)).toBe(16);
+    expect(computeEndingId(accepted)).toBe('democracia');
+    const suspended = { ...base, flags: { ...reformFlags, autonomiaAceite: true, autonomiaSuspensa: true } };
+    expect(reformScore(suspended)).toBe(14);
+    expect(computeEndingId(suspended)).toBe('abril');
+    const applied = applyEffect(accepted, { flags: { altColonosCeder: true, autonomiaSuspensa: true } });
+    expect(applied.flags.autonomiaAceite).toBeUndefined();
+    expect(applied.flags.autonomiaSuspensa).toBe(true);
+    expect(reformScore(applied)).toBe(14);
+    expect(computeEndingId(applied)).toBe('abril');
   });
 
   it('handles deficit warnings when reserves go negative', () => {

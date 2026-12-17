@@ -46,6 +46,21 @@ const PREC_FLAG_CONFLICT_GROUPS: readonly (readonly (readonly string[])[])[] = [
     ['prec11MarModerado'],
     ['precCopconForte'],
   ],
+  [
+    ['precPcpNoGoverno'],
+    ['precPcpFora'],
+    ['precPcpTolerado'],
+  ],
+  [
+    ['precReformaAgraria'],
+    ['precReformaModerada'],
+    ['precReformaTravada'],
+  ],
+  [
+    ['precCopconApoiado'],
+    ['precCopconLimitado'],
+    ['precCopconDissolvido'],
+  ],
 ];
 
 const FLAG_SIDE = new Map<string, { group: readonly (readonly string[])[]; side: number }>();
@@ -60,6 +75,11 @@ export function applyFlagsResolvingPrecConflicts(
   incoming: Record<string, FlagValue>,
 ): void {
   for (const [flag, value] of Object.entries(incoming)) {
+    if (flag === 'prec30governo') {
+      delete flags.precPcpNoGoverno;
+      delete flags.precPcpFora;
+      delete flags.precPcpTolerado;
+    }
     if (value === true) {
       const meta = FLAG_SIDE.get(flag);
       if (meta) {
@@ -70,6 +90,50 @@ export function applyFlagsResolvingPrecConflicts(
       }
     }
     flags[flag] = value;
+  }
+
+  if (flags.precPcpNoGoverno === true || flags.precPcpFora === true || flags.precPcpTolerado === true) {
+    delete flags.prec30governo;
+  }
+  if (flags.autonomiaSuspensa === true) {
+    delete flags.autonomiaAceite;
+    delete flags.federalismo;
+  }
+  normalizeElevenMarchFlags(flags);
+}
+
+function normalizeElevenMarchFlags(flags: Record<string, FlagValue>): void {
+  const clearScene = () => {
+    delete flags.precNacionalizacao;
+    delete flags.prec11MarModerado;
+    delete flags.precCopconForte;
+  };
+  const deepen = flags.precReformaAgraria === true;
+  const moderate = flags.precReformaModerada === true;
+  const freeze = flags.precReformaTravada === true;
+  const limitCopcon = flags.precCopconLimitado === true || flags.precCopconDissolvido === true;
+  const sceneNationalise = flags.precNacionalizacao === true;
+  const sceneCopcon = flags.precCopconForte === true;
+
+  if (deepen) {
+    clearScene();
+    flags.precNacionalizacao = true;
+    return;
+  }
+  if (moderate) {
+    clearScene();
+    flags.prec11MarModerado = true;
+    return;
+  }
+  if (freeze) {
+    clearScene();
+    if (limitCopcon) flags.prec11MarModerado = true;
+    else if (sceneCopcon) flags.precCopconForte = true;
+    return;
+  }
+  if (limitCopcon && !sceneNationalise) {
+    clearScene();
+    flags.prec11MarModerado = true;
   }
 }
 

@@ -37,7 +37,7 @@ export function reformScore(state: GameState): number {
     (f.moreiraApoiado ? 2 : f.reformaControlada ? 1 : 0) +
     (f.alfabetizacao ? 2 : f.estudosGerais ? 1 : 0) +
     (f.aberturaUniversitaria ? 2 : 0) +
-    (f.autonomiaAceite ? 2 : f.federalismo ? 2 : 0) +
+    (f.autonomiaSuspensa ? 0 : f.autonomiaAceite ? 2 : f.federalismo ? 2 : 0) +
     (f.dialogoOnu ? 1 : 0) +
     (f.moreiraMantido ? 1 : 0) +
     (f.req_escola_sim ? 1 : 0) +
@@ -160,8 +160,39 @@ export function computeEndingId(state: GameState): LegacyEndingId {
   return 'abril';
 }
 
+function legacyExtraSeeds(state: GameState, legacyId?: LegacyEndingId): string[] {
+  const f = state.flags;
+  const extra: string[] = [];
+  if (f.maroscaExposta || (f.maroscaFeita && !f.maroscaLimpa)) extra.push('Wiriyamu fica na memória do mundo como o nome que Portugal nunca soube ter: a represália de Tete pesa mais do que qualquer vitória.');
+  if (f.planoSenghorAceite && legacyId !== 'acordo') extra.push('O plano de Senghor continua em cima da mesa por cumprir.');
+  if (f.noGordioFeito) extra.push('Nó Górdio foi apresentado como vitória em 1970: as bases estavam vazias e a FRELIMO reapareceu em Tete.');
+  if (f.marVerdeFeito) {
+    if (f.marVerdeFalhou) {
+      extra.push('Mar Verde falhou em Conacri: os 26 prisioneiros não foram libertados e Lisboa ficou sem cobertura.');
+    } else if (f.marVerdeExposto) {
+      extra.push(
+        f.marVerdeExcepcional
+          ? 'Mar Verde derrubou Sékou Touré (história alternativa), mas a operação foi exposta e a OUA e a ONU condenaram Portugal.'
+          : 'Mar Verde libertou 26 prisioneiros e deixou Touré no poder, com a OUA e a ONU a condenar Portugal.',
+      );
+    } else {
+      extra.push(
+        f.marVerdeExcepcional
+          ? 'Mar Verde derrubou Sékou Touré (história alternativa) e a cobertura aguentou-se: não há crédito público para a operação.'
+          : 'Mar Verde libertou 26 prisioneiros e deixou Touré no poder; a cobertura aguentou-se e não há crédito público para a operação.',
+      );
+    }
+  }
+  if (f.sucessor1968) extra.push('O sucessor nomeado por Américo Tomás em 1968 governou até ao fim — e entra na História com o peso que esse tempo lhe der.');
+  return extra;
+}
+
 export function getEnding(id: EndingId, state: GameState): EndingDef {
-  if ((PREC_ENDING_IDS as string[]).includes(id)) return getPrecEnding(id as PrecEndingId, state);
+  if ((PREC_ENDING_IDS as string[]).includes(id)) {
+    const prec = getPrecEnding(id as PrecEndingId, state);
+    const extra = legacyExtraSeeds(state);
+    return { ...prec, seeds: [...prec.seeds, ...extra] };
+  }
   const f = state.flags;
   const endings: Record<LegacyEndingId, EndingDef> = {
     abril: {
@@ -249,28 +280,7 @@ export function getEnding(id: EndingId, state: GameState): EndingDef {
       paragraphs = [def.paragraphs[0].replace('1974. ', `1974. ${listPt(wins)}. `), ...def.paragraphs.slice(1)];
     }
   }
-  const extra: string[] = [];
-  if (f.maroscaExposta || (f.maroscaFeita && !f.maroscaLimpa)) extra.push('Wiriyamu fica na memória do mundo como o nome que Portugal nunca soube ter: a represália de Tete pesa mais do que qualquer vitória.');
-  if (f.planoSenghorAceite && legacyId !== 'acordo') extra.push('O plano de Senghor continua em cima da mesa por cumprir.');
-  if (f.noGordioFeito) extra.push('Nó Górdio foi apresentado como vitória em 1970: as bases estavam vazias e a FRELIMO reapareceu em Tete.');
-  if (f.marVerdeFeito) {
-    if (f.marVerdeFalhou) {
-      extra.push('Mar Verde falhou em Conacri: os 26 prisioneiros não foram libertados e Lisboa ficou sem cobertura.');
-    } else if (f.marVerdeExposto) {
-      extra.push(
-        f.marVerdeExcepcional
-          ? 'Mar Verde derrubou Sékou Touré (história alternativa), mas a operação foi exposta e a OUA e a ONU condenaram Portugal.'
-          : 'Mar Verde libertou 26 prisioneiros e deixou Touré no poder, com a OUA e a ONU a condenar Portugal.',
-      );
-    } else {
-      extra.push(
-        f.marVerdeExcepcional
-          ? 'Mar Verde derrubou Sékou Touré (história alternativa) e a cobertura aguentou-se: não há crédito público para a operação.'
-          : 'Mar Verde libertou 26 prisioneiros e deixou Touré no poder; a cobertura aguentou-se e não há crédito público para a operação.',
-      );
-    }
-  }
-  if (f.sucessor1968) extra.push('O sucessor nomeado por Américo Tomás em 1968 governou até ao fim — e entra na História com o peso que esse tempo lhe der.');
+  const extra = legacyExtraSeeds(state, legacyId);
   return { ...def, paragraphs, seeds: [...def.seeds, ...extra] };
 }
 
@@ -362,10 +372,10 @@ export const SUCCESSORS: Record<SuccessorId, SuccessorDef> = {
 export function computeSuccessor(state: GameState, endingId?: InterimId): SuccessorId {
   const interim = endingId ?? interimOutcome(state);
   if (interim === 'golpe') return 'deslandes';
-  if (interim === 'punho') return 'nogueira';
-  // Tomás listens to the advice given in «A Cadeira Vazia» before falling back to the record.
-  if (state.flags.aconselhouNogueira === true) return 'nogueira';
+  // The t23 «A Cadeira Vazia» advice is authoritative unless the Estado Novo collapses into a coup junta.
   if (state.flags.aconselhouCaetano === true) return 'caetano';
+  if (state.flags.aconselhouNogueira === true) return 'nogueira';
+  if (interim === 'punho') return 'nogueira';
   if (interim === 'abertura') {
     const reformRecord =
       state.flags.moreiraMantido === true ||

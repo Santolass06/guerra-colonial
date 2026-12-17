@@ -76,7 +76,7 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
   const outcome = profile.outcomes[progress.grade];
   const outcomeText = outcomeTextFor(profile, progress.grade, progress.exposed);
   const progressLine = progressLineFor(profile, phase, progress.grade, progress.exposed);
-  const blocks = sceneBlocksFor(profile, scene, progress.exposed);
+  const blocks = sceneBlocksFor(profile, scene, progress.exposed, progress.grade);
   const total = blocks.length;
   const shown = blocks.slice(0, Math.max(1, revealed));
   const ratio = Math.max(1, revealed) / total;
@@ -174,9 +174,11 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
                   </span>
                 )}
               </p>
-              <p className="theatre-outcome">
-                <strong>{outcome.title}.</strong> {outcomeText}
-              </p>
+              {cue.phaseIndex === profile.phases.length - 1 && (
+                <p className="theatre-outcome">
+                  <strong>{outcome.title}.</strong> {outcomeText}
+                </p>
+              )}
               {profile.secrecy === 'secreta' && (
                 <div className="theatre-secret">
                   {profile.coverStory && (

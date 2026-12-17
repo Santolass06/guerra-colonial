@@ -109,8 +109,10 @@ export function computePrecEndingId(state: GameState): PrecEndingId {
   // 1. Civil war: armed polarisation that no institution contains.
   const spiral =
     f.precLeiMarcial === true ||
-    (f.precMobilizacaoEsquerda === true && (f.precOrdemRestaurada === true || f.precApoioNorte === true)) ||
-    (f.precRadicaisVitoria === true && f.precOrdemRestaurada === true) ||
+    (f.precMobilizacaoEsquerda === true &&
+      (f.precOrdemRestaurada === true || f.precApoioNorte === true) &&
+      unidade !== true) ||
+    (f.precRadicaisVitoria === true && f.precOrdemRestaurada === true && unidade !== true) ||
     (comunistas >= 64 && conservadores >= 58 && !noke && !unidade && !compromisso);
   if (spiral) return 'guerra-civil';
 
@@ -118,7 +120,7 @@ export function computePrecEndingId(state: GameState): PrecEndingId {
   if (
     f.precConstituicaoConservadora === true ||
     (f.precOrdemRestaurada === true && !noke) ||
-    (f.precRepressaoNorte === true && f.precProtecaoIgreja === true && catolicos >= 58 && !noke)
+    (f.precProtecaoIgreja === true && catolicos >= 58 && !noke)
   ) {
     return 'ordem-conservadora';
   }
@@ -154,12 +156,19 @@ export function computePrecEndingId(state: GameState): PrecEndingId {
 export function getPrecEnding(id: PrecEndingId, state: GameState): EndingDef {
   const def = PREC_ENDINGS[id];
   const extra: string[] = [];
-  if (state.flags.precChegada === 'acordo') extra.push('A paz negociada em 1974 deu a Portugal uma vantagem rara: a descolonização começou antes de a revolução se dividir sobre ela.');
-  if (state.flags.precChegada === 'democracia') extra.push('As reformas de 1961–74 tinham preparado eleitores e instituições: a democracia de 1976 não nasceu do nada.');
-  if (state.flags.precChegada === 'abril') extra.push('O 25 de Abril de 1974 abriu a porta; o que veio depois foi decidido por quem teve coragem de não a fechar.');
-  if (state.flags.precPcpNoGoverno === true) extra.push('O PCP entrou no primeiro Governo provisório e ajudou a dar à revolução uma base operária sem a entregar a uma só facção.');
-  if (state.flags.precIntegracaoRetornados === true) extra.push('Centenas de milhares de retornados foram recebidos com um plano nacional: a maior operação de acolhimento da história portuguesa.');
-  if (state.flags.precCamposRetornados === true) extra.push('Os centros de triagem e os campos temporários marcaram uma geração de retornados.');
-  if (state.flags.precCoroaAceita === true) extra.push('A Coroa voltou a sentar-se no Palácio — não por herança, mas por acordo entre elites assustadas.');
+  const democratic = id === 'democracia1976';
+  const popular = id === 'republica-popular';
+  const monarchistOrStrongman = id === 'presidencialismo-spinolista';
+  if (democratic) {
+    if (state.flags.precChegada === 'acordo') extra.push('A paz negociada em 1974 deu a Portugal uma vantagem rara: a descolonização começou antes de a revolução se dividir sobre ela.');
+    if (state.flags.precChegada === 'democracia') extra.push('As reformas de 1961–74 tinham preparado eleitores e instituições: a democracia de 1976 não nasceu do nada.');
+    if (state.flags.precChegada === 'abril') extra.push('O 25 de Abril de 1974 abriu a porta; o que veio depois foi decidido por quem teve coragem de não a fechar.');
+  }
+  if ((democratic || popular) && state.flags.precPcpNoGoverno === true) extra.push('O PCP entrou no primeiro Governo provisório e ajudou a dar à revolução uma base operária sem a entregar a uma só facção.');
+  if (democratic) {
+    if (state.flags.precIntegracaoRetornados === true) extra.push('Centenas de milhares de retornados foram recebidos com um plano nacional: a maior operação de acolhimento da história portuguesa.');
+    if (state.flags.precCamposRetornados === true) extra.push('Os centros de triagem e os campos temporários marcaram uma geração de retornados.');
+  }
+  if (monarchistOrStrongman && state.flags.precCoroaAceita === true) extra.push('A Coroa voltou a sentar-se no Palácio — não por herança, mas por acordo entre elites assustadas.');
   return { ...def, paragraphs: [...def.paragraphs], seeds: [...def.seeds, ...extra] };
 }
