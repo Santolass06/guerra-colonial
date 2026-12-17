@@ -330,10 +330,10 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     tone: '#37404a',
     fictional: true,
   },
-  rebola: {
-    id: 'rebola',
-    name: 'Sr. Joaquim Rebola',
-    src: '/portraits/illus_rebola.svg',
+  rebelo: {
+    id: 'rebelo',
+    name: 'Sr. Joaquim Rebelo',
+    src: '/portraits/illus_rebelo.svg',
     illustration: true,
     initials: 'JR',
     tone: '#3c3c33',
@@ -465,7 +465,7 @@ export const SPEAKER_PORTRAITS: Record<string, string> = {
   'Dr. Armando Lobo': 'lobo',
   'D. Emília Pais': 'emilia',
   'Dr. Antero Guedes': 'guedes',
-  'Sr. Joaquim Rebola': 'rebola',
+  'Sr. Joaquim Rebelo': 'rebelo',
   'Coronel Silvino Silvério Marques': 'silvino',
   'Capitão-de-mar-guerra Vasco Rodrigues': 'vasco',
   'Brigadeiro Arnaldo Schulz': 'schulz',
@@ -517,5 +517,5 @@ export const CODEX_PORTRAITS: Record<string, string> = {
   amelia: 'amelia',
   emilia: 'emilia',
   guedes: 'guedes',
-  rebola: 'rebola',
+  rebelo: 'rebelo',
 };

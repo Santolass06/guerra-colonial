@@ -361,8 +361,8 @@ export const EN_CODEX: Record<string, EnCodexEntry> = {
     ],
     fiction: 'Entirely fictional character. Any resemblance to real persons is coincidental.',
   },
-  rebola: {
-    name: 'Mr. Joaquim Rebola',
+  rebelo: {
+    name: 'Mr. Joaquim Rebelo',
     kicker: 'Driver of the President of the Council · fictional character',
     paragraphs: [
       'Driver at São Bento for almost thirty years, 58 years old, from Vila Franca de Xira. Discreet, punctual, he knows Lisbon street by street and never comments on what he hears inside the car.',

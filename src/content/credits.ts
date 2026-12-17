@@ -289,7 +289,7 @@ export const CREDITS: Record<'pt' | 'en', CreditsCopy> = {
       'As personagens ficcionais e as ilustrações estão assinaladas no jogo («Personagem ficcional · ilustração» / «Ilustração»).',
     illustrationsFictionalLabel: 'Personagens ficcionais e colectivas:',
     illustrationsFictional:
-      'Capitão Álvaro Mendes, Dr. Joaquim Mbala, Padre Manuel Torres, Anacleto Bento, D. Aida Ramalho, Dr. Armando Lobo, D. Amélia Mucavele, D. Emília Pais, Dr. Antero Guedes, Sr. Joaquim Rebola, Dr. Nuno de Vasconcelos, D. Helena de Sousa, Associações de colonos, Comissão Nacional dos Retornados.',
+      'Capitão Álvaro Mendes, Dr. Joaquim Mbala, Padre Manuel Torres, Anacleto Bento, D. Aida Ramalho, Dr. Armando Lobo, D. Amélia Mucavele, D. Emília Pais, Dr. Antero Guedes, Sr. Joaquim Rebelo, Dr. Nuno de Vasconcelos, D. Helena de Sousa, Associações de colonos, Comissão Nacional dos Retornados.',
     illustrationsHistoricalLabel: 'Figuras históricas ilustradas:',
     illustrationsHistorical:
       'Monteiro Libório, Vasco Lopes Alves, Álvaro da Silva Tavares, Silvino Silvério Marques, Arnaldo Schulz, Camilo Rebocho Vaz, José Augusto da Costa Almeida, Vasco António Martins Rodrigues, Francisco da Costa Gomes, Vasco Gonçalves, António Ramalho Eanes, Fernando Cavaleiro.',
@@ -370,7 +370,7 @@ export const CREDITS: Record<'pt' | 'en', CreditsCopy> = {
       'Fictional characters and illustrations are labelled in-game ("Fictional character · illustration" / "Illustration").',
     illustrationsFictionalLabel: 'Fictional and collective characters:',
     illustrationsFictional:
-      'Captain Álvaro Mendes, Dr Joaquim Mbala, Father Manuel Torres, Anacleto Bento, D. Aida Ramalho, Dr Armando Lobo, D. Amélia Mucavele, D. Emília Pais, Dr Antero Guedes, Sr Joaquim Rebola, Dr Nuno de Vasconcelos, D. Helena de Sousa, Settler associations, National Commission of Returnees.',
+      'Captain Álvaro Mendes, Dr Joaquim Mbala, Father Manuel Torres, Anacleto Bento, D. Aida Ramalho, Dr Armando Lobo, D. Amélia Mucavele, D. Emília Pais, Dr Antero Guedes, Sr Joaquim Rebelo, Dr Nuno de Vasconcelos, D. Helena de Sousa, Settler associations, National Commission of Returnees.',
     illustrationsHistoricalLabel: 'Illustrated historical figures:',
     illustrationsHistorical:
       'Monteiro Libório, Vasco Lopes Alves, Álvaro da Silva Tavares, Silvino Silvério Marques, Arnaldo Schulz, Camilo Rebocho Vaz, José Augusto da Costa Almeida, Vasco António Martins Rodrigues, Francisco da Costa Gomes, Vasco Gonçalves, António Ramalho Eanes, Fernando Cavaleiro.',

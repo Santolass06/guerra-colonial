@@ -164,9 +164,9 @@ export function privateEpilogue(state: GameState): string {
     parts.push('D. Helena continua a escrever-lhe as cartas impecavelmente — e sem uma palavra a mais.');
   }
   if (state.flags.priv_t4 === 'despedida') {
-    parts.push('Na gaveta de cima guarda-se um mapa das ruas de Lisboa, dobrado em quatro, que o Sr. Rebola deixou na noite da despedida.');
+    parts.push('Na gaveta de cima guarda-se um mapa das ruas de Lisboa, dobrado em quatro, que o Sr. Rebelo deixou na noite da despedida.');
   } else if (state.flags.priv_t4 === 'substituir') {
-    parts.push('O novo motorista é pontual e não fala; o lugar do Sr. Rebola à mesa da cozinha continua vazio.');
+    parts.push('O novo motorista é pontual e não fala; o lugar do Sr. Rebelo à mesa da cozinha continua vazio.');
   }
   if (state.flags.priv_t5 === 'ceia') {
     parts.push('A última noite de 1962 foi passada à mesa da cozinha, com bacalhau, arroz doce e os sinos da cidade ao longe.');
@@ -377,7 +377,7 @@ export const PRIVATE_SCENES: SceneDef[] = [
       },
       {
         id: 'volta_carro',
-        label: 'Pedir ao Sr. Rebola que o leve, ao domingo, a uma volta até à periferia de Lisboa.',
+        label: 'Pedir ao Sr. Rebelo que o leve, ao domingo, a uma volta até à periferia de Lisboa.',
         effects: { flags: { priv_t1: 'volta_carro' } },
         outcome:
           'No domingo seguinte, o automóvel sai de São Bento sem escolta. Nas hortas da periferia, homens e mulheres param o trabalho para ver passar o Presidente do Conselho. Salazar manda parar duas vezes: pergunta o preço dos couves e o nome de um rapaz que vai a Angola no próximo contingente.',
@@ -430,10 +430,10 @@ export const PRIVATE_SCENES: SceneDef[] = [
       },
       {
         id: 'passeio_noite',
-        label: 'Chamar o Sr. Rebola e pedir-lhe que conduza sem destino, pela cidade adormecida.',
+        label: 'Chamar o Sr. Rebelo e pedir-lhe que conduza sem destino, pela cidade adormecida.',
         effects: { flags: { priv_t2: 'passeio_noite' } },
         outcome:
-          'O automóvel sobe o Areeiro, contorna a Rotunda, desce até ao rio. Lisboa está escura e molhada. O Sr. Rebola não pergunta para onde vai; aos vinte minutos, diz apenas: «Se quiser, senhor Presidente, ainda vamos a tempo de ver o nascer do sol.»',
+          'O automóvel sobe o Areeiro, contorna a Rotunda, desce até ao rio. Lisboa está escura e molhada. O Sr. Rebelo não pergunta para onde vai; aos vinte minutos, diz apenas: «Se quiser, senhor Presidente, ainda vamos a tempo de ver o nascer do sol.»',
       },
     ],
   },
@@ -491,23 +491,23 @@ export const PRIVATE_SCENES: SceneDef[] = [
     turn: 4,
     eyebrow: 'Pátio de São Bento · O automóvel parado',
     dateLabel: 'Agosto de 1962',
-    title: 'O último serviço do Sr. Rebola',
+    title: 'O último serviço do Sr. Rebelo',
     blocks: [
       {
         kind: 'narrator',
-        text: 'Agosto de 1962. O Sr. Joaquim Rebola, motorista do Presidente do Conselho há quase trinta anos, estaciona o automóvel à porta de São Bento e, contra o seu costume, não sai logo para abrir a porta.',
+        text: 'Agosto de 1962. O Sr. Joaquim Rebelo, motorista do Presidente do Conselho há quase trinta anos, estaciona o automóvel à porta de São Bento e, contra o seu costume, não sai logo para abrir a porta.',
       },
       {
         kind: 'speech',
-        speaker: 'Sr. Joaquim Rebola',
+        speaker: 'Sr. Joaquim Rebelo',
         role: 'Motorista do Presidente do Conselho',
-        portrait: 'rebola',
+        portrait: 'rebelo',
         text: 'Senhor Presidente, fiz as contas esta semana. Tenho cinquenta e oito anos e as mãos já não são as de antigamente. Pedia-lhe para passar o volante a outro e ir para a minha terra, em Vila Franca. Não é doença, nem queixa: é a idade.',
       },
       {
         kind: 'narrator',
         when: (s) => s.flags.priv_t2 === 'passeio_noite',
-        text: 'Desde a noite em que conduziram sem destino depois de Goa, o Sr. Rebola guarda o mapa das ruas de Lisboa debaixo do tapete do carro. Mostra-o agora, dobrado em quatro, como quem devolve uma coisa emprestada.',
+        text: 'Desde a noite em que conduziram sem destino depois de Goa, o Sr. Rebelo guarda o mapa das ruas de Lisboa debaixo do tapete do carro. Mostra-o agora, dobrado em quatro, como quem devolve uma coisa emprestada.',
       },
     ],
     daysLater: 'Na manhã seguinte',
@@ -517,21 +517,21 @@ export const PRIVATE_SCENES: SceneDef[] = [
         label: 'Aceitar o pedido e oferecer-lhe um jantar de despedida com D. Emília e o Dr. Antero.',
         effects: { flags: { priv_t4: 'despedida' } },
         outcome:
-          'Na noite da despedida, a mesa da cozinha tem quatro lugares. O Sr. Rebola conta histórias de viagens que nunca contara e o Dr. Antero ri até tossir. Ao partir, o motorista deixa em cima da mesa um mapa das ruas de Lisboa, dobrado em quatro. Salazar guarda-o na gaveta de cima.',
+          'Na noite da despedida, a mesa da cozinha tem quatro lugares. O Sr. Rebelo conta histórias de viagens que nunca contara e o Dr. Antero ri até tossir. Ao partir, o motorista deixa em cima da mesa um mapa das ruas de Lisboa, dobrado em quatro. Salazar guarda-o na gaveta de cima.',
       },
       {
         id: 'substituir',
         label: 'Agradecer-lhe os serviços e mandar chamar o substituto ainda esta semana.',
         effects: { flags: { priv_t4: 'substituir' } },
         outcome:
-          'O Sr. Rebola entrega as chaves na segunda-feira e parte para Vila Franca sem cerimónia. O substituto é pontual, discreto e não fala. D. Emília diz que a casa está mais silenciosa desde que o Sr. Rebola se foi embora.',
+          'O Sr. Rebelo entrega as chaves na segunda-feira e parte para Vila Franca sem cerimónia. O substituto é pontual, discreto e não fala. D. Emília diz que a casa está mais silenciosa desde que o Sr. Rebelo se foi embora.',
       },
       {
         id: 'poucos_anos',
         label: 'Pedir-lhe que fique mais dois anos e escolha ele próprio o aprendiz.',
         effects: { flags: { priv_t4: 'poucos_anos' } },
         outcome:
-          'O Sr. Rebola aceita, com a condição de escolher o rapaz que lhe limpa o carro aos domingos. Durante semanas, os dois andam por Lisboa de ponta a ponta, o velho a ensinar as ruas novas ao moço.',
+          'O Sr. Rebelo aceita, com a condição de escolher o rapaz que lhe limpa o carro aos domingos. Durante semanas, os dois andam por Lisboa de ponta a ponta, o velho a ensinar as ruas novas ao moço.',
       },
     ],
   },
@@ -549,12 +549,12 @@ export const PRIVATE_SCENES: SceneDef[] = [
       {
         kind: 'narrator',
         when: (s) => s.flags.priv_t4 === 'despedida',
-        text: 'O lugar do Sr. Rebola está ocupado pelo Dr. Antero, que veio de propósito do Fundão e trouxe uma garrafa de vinho do Dão.',
+        text: 'O lugar do Sr. Rebelo está ocupado pelo Dr. Antero, que veio de propósito do Fundão e trouxe uma garrafa de vinho do Dão.',
       },
       {
         kind: 'narrator',
         when: (s) => s.flags.priv_t4 === 'substituir',
-        text: 'O lugar do Sr. Rebola ficou vazio. D. Emília pôs nele uma vela acesa, «para o ano que vem», disse, e não explicou mais.',
+        text: 'O lugar do Sr. Rebelo ficou vazio. D. Emília pôs nele uma vela acesa, «para o ano que vem», disse, e não explicou mais.',
       },
       {
         kind: 'speech',

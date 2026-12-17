@@ -2465,7 +2465,7 @@ export const EN_SCENES: Record<string, EnScene> = {
           'The examination lasts six minutes. Dr. Antero puts away his stethoscope slowly, like a man putting away an objection. At the door he tells D. Emília: “Make him soup; it is the only medicine he accepts.”',
       },
       volta_carro: {
-        label: 'Ask Mr Rebola to take him for a drive to the outskirts of Lisbon on Sunday.',
+        label: 'Ask Mr Rebelo to take him for a drive to the outskirts of Lisbon on Sunday.',
         outcome:
           'The following Sunday the car leaves São Bento without escort. In the market gardens on the outskirts, men and women stop work to watch the President of the Council go by. Salazar has the car stopped twice: he asks the price of cabbages and the name of a young man going to Angola with the next draft.',
       },
@@ -2497,9 +2497,9 @@ export const EN_SCENES: Record<string, EnScene> = {
           'He fills four pages in small, straight handwriting. At five in the morning D. Emília finds him with the pen in his hand and his eyes red; she brings him a bowl of hot coffee and asks no questions.',
       },
       passeio_noite: {
-        label: 'Send for Mr Rebola and ask him to drive without a destination through the sleeping city.',
+        label: 'Send for Mr Rebelo and ask him to drive without a destination through the sleeping city.',
         outcome:
-          'The car climbs the Areeiro, goes round the Rotunda, comes down to the river. Lisbon is dark and wet. Mr Rebola does not ask where they are going; after twenty minutes he says only: “If you wish, Mr President, we can still be in time to see the sun rise.”',
+          'The car climbs the Areeiro, goes round the Rotunda, comes down to the river. Lisbon is dark and wet. Mr Rebelo does not ask where they are going; after twenty minutes he says only: “If you wish, Mr President, we can still be in time to see the sun rise.”',
       },
     },
     interlude: {
@@ -2539,34 +2539,34 @@ export const EN_SCENES: Record<string, EnScene> = {
     },
   },
   priv_t4: {
-    title: 'Mr Rebola’s last service',
+    title: 'Mr Rebelo’s last service',
     eyebrow: 'Courtyard of São Bento · The car at a standstill',
     dateLabel: 'August 1962',
     blocks: [
-      'August 1962. Mr Joaquim Rebola, driver to the President of the Council for almost thirty years, parks the car at the door of São Bento and, against his custom, does not get out at once to open the door.',
+      'August 1962. Mr Joaquim Rebelo, driver to the President of the Council for almost thirty years, parks the car at the door of São Bento and, against his custom, does not get out at once to open the door.',
       '“Mr President, I have done my sums this week. I am fifty-eight and my hands are no longer what they were. I would ask you to hand the wheel to someone else and let me go back home to Vila Franca. It is not illness, nor a complaint: it is age.”',
-      'Since the night they drove without destination after Goa, Mr Rebola has kept a map of Lisbon’s streets under the car mat. He shows it now, folded in four, like a man returning something borrowed.',
+      'Since the night they drove without destination after Goa, Mr Rebelo has kept a map of Lisbon’s streets under the car mat. He shows it now, folded in four, like a man returning something borrowed.',
     ],
     choices: {
       despedida: {
         label: 'Accept his request and give him a farewell dinner with D. Emília and Dr. Antero.',
         outcome:
-          'On the night of the farewell the kitchen table has four places. Mr Rebola tells stories of journeys he had never told, and Dr. Antero laughs until he coughs. As he leaves, the driver places on the table a map of Lisbon’s streets, folded in four. Salazar keeps it in the top drawer.',
+          'On the night of the farewell the kitchen table has four places. Mr Rebelo tells stories of journeys he had never told, and Dr. Antero laughs until he coughs. As he leaves, the driver places on the table a map of Lisbon’s streets, folded in four. Salazar keeps it in the top drawer.',
       },
       substituir: {
         label: 'Thank him for his service and send for a replacement that same week.',
         outcome:
-          'Mr Rebola hands over the keys on Monday and leaves for Vila Franca without ceremony. The replacement is punctual, discreet and says nothing. D. Emília says the house has been quieter since Mr Rebola went away.',
+          'Mr Rebelo hands over the keys on Monday and leaves for Vila Franca without ceremony. The replacement is punctual, discreet and says nothing. D. Emília says the house has been quieter since Mr Rebelo went away.',
       },
       poucos_anos: {
         label: 'Ask him to stay two more years and choose his own apprentice.',
         outcome:
-          'Mr Rebola agrees, on condition that he choose the boy who washes his car on Sundays. For weeks the two drive all over Lisbon, the old man teaching the lad the new streets.',
+          'Mr Rebelo agrees, on condition that he choose the boy who washes his car on Sundays. For weeks the two drive all over Lisbon, the old man teaching the lad the new streets.',
       },
     },
     interlude: {
       days: 'The next morning',
-      line: 'Mr President, the car is washed and at the door. Mr Rebola asks whether the map is still in the drawer.',
+      line: 'Mr President, the car is washed and at the door. Mr Rebelo asks whether the map is still in the drawer.',
     },
   },
   priv_t5: {
@@ -2575,8 +2575,8 @@ export const EN_SCENES: Record<string, EnScene> = {
     dateLabel: 'December 1962',
     blocks: [
       'December 1962. The last day of the year has come. In the city there are bells and fireworks; at São Bento, D. Emília has laid the kitchen table with the best cloth and asked whether it was to be for four or for one.',
-      'Mr Rebola’s place is taken by Dr. Antero, who came from the Fundão on purpose and brought a bottle of Dão wine.',
-      'Mr Rebola’s place was left empty. D. Emília set a lit candle there, “for the year to come”, she said, and explained no further.',
+      'Mr Rebelo’s place is taken by Dr. Antero, who came from the Fundão on purpose and brought a bottle of Dão wine.',
+      'Mr Rebelo’s place was left empty. D. Emília set a lit candle there, “for the year to come”, she said, and explained no further.',
       '“Your Excellency’s birthday is in April, but tonight the year is ending. If you wish, I will serve supper; if not, I will put everything away and warm it up tomorrow.”',
       'Outside, the country prepares another year of war. Inside, the house is the size of a table and three people.',
     ],

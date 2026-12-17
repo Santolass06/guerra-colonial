@@ -255,7 +255,7 @@ export const INTERLUDES: Record<string, InterludeDef> = {
   priv_t4: {
     who: 'secretary',
     days: 'Na manhã seguinte',
-    line: 'Senhor Presidente, o carro está lavado e à porta. O Sr. Rebola pergunta se o mapa ainda está na gaveta.',
+    line: 'Senhor Presidente, o carro está lavado e à porta. O Sr. Rebelo pergunta se o mapa ainda está na gaveta.',
   },
   priv_t5: {
     who: 'secretary',

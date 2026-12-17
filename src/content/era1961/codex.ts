@@ -463,9 +463,9 @@ export const CODEX: CodexEntry[] = [
     fiction: 'Personagem inteiramente ficcional. Qualquer semelhança com pessoas reais é coincidência.',
   },
   {
-    id: 'rebola',
+    id: 'rebelo',
     category: 'Pessoas',
-    name: 'Sr. Joaquim Rebola',
+    name: 'Sr. Joaquim Rebelo',
     kicker: 'Motorista do Presidente do Conselho · personagem ficcional',
     paragraphs: [
       'Motorista de São Bento há quase trinta anos, 58 anos, natural de Vila Franca de Xira. Discreto, pontual, conhece Lisboa rua por rua e nunca comenta o que ouve dentro do automóvel.',

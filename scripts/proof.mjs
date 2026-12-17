@@ -570,7 +570,7 @@ async function main() {
       'O café do Dr. Antero': picks.priv_t1,
       'A cadeira à mesa': picks.priv_t2,
       'A carta de D. Helena': picks.priv_t3,
-      'O último serviço do Sr. Rebola': picks.priv_t4,
+      'O último serviço do Sr. Rebelo': picks.priv_t4,
       'A última ceia do ano': picks.priv_t5,
       Tite: picks.t6_tite,
       'Os setenta e quatro anos': picks.priv_t6,
