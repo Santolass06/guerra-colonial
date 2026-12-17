@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/Santolass06/guerra-colonial/actions/workflows/ci.yml/badge.svg)](https://github.com/Santolass06/guerra-colonial/actions/workflows/ci.yml)
 [![Playable demo](https://img.shields.io/badge/%E2%96%B6%20demo-play%20in%20browser-243b31)](https://santolass06.github.io/guerra-colonial/)
-![Tests](https://img.shields.io/badge/tests-169%20passing%20%C2%B7%2022%20suites-3f6a4a)
+![Tests](https://img.shields.io/badge/tests-174%20passing%20%C2%B7%2022%20suites-3f6a4a)
 ![Languages](https://img.shields.io/badge/PT%20pre--1990%20%C2%B7%20EN-bilingual-8a6d2f)
 ![Desktop](https://img.shields.io/badge/desktop-Tauri%20v2-4b3a2a)
 
@@ -87,7 +87,7 @@ npm run preview    # serve dist/ at http://127.0.0.1:4173
 ```bash
 npm run check      # typecheck + ESLint 0 warnings + Vitest + build + a11y audit
 npm run proof      # full Playwright playthrough: screenshots + proof/summary.json
-npm test           # Vitest only (22 suites, 169 tests)
+npm test           # Vitest only (22 suites, 174 tests)
 npm run desktop:build   # Tauri v2 desktop bundle (Rust toolchain required)
 ```
 
@@ -111,7 +111,7 @@ src/ui/          screens, modals, maps, portraits, guided council
 src/audio/       procedural Web Audio score and effects
 src-tauri/       Tauri v2 desktop shell
 scripts/         proof.mjs, a11y-audit.mjs, QA harnesses
-tests/           Vitest (22 suites, 169 tests)
+tests/           Vitest (22 suites, 174 tests)
 plan/            context, playbook, decisions, designs, verification, release docs
 research/        history dossiers, QA reports, UX review, sources, media manifests
 proof/           Playwright screenshots and summary.json
