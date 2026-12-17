@@ -138,3 +138,24 @@ Requirements: Android 7.0+ (API 24) tablet with `arm64-v8a` (all modern tablets)
 - **Store artefact**: Play requires an Android App Bundle (`.aab`) for new apps; build with `cargo tauri android build --aab` (or `--apk --aab`) signed by the upload key, with Play App Signing enabled. Bump `versionCode`/`versionName` per release (currently derived from `tauri.conf.json` version `0.1.0` → code `1000`; can set `bundle.android.versionCode` or Tauri Android config).
 - **Store listing/compliance**: privacy policy URL, Data safety form (dev telemetry is local-only; confirm no network collection in release), content rating questionnaire (historical war/colonial themes, no ads/IAP), tablet screenshots and large-screen declaration, closed testing requirement for new personal Play Console accounts.
 - **Polish (optional)**: adaptive launcher icon (`mipmap-anydpi-v26` foreground/background; current icons are legacy PNG mipmaps generated from `src-tauri/icons/icon.png`), arm64-only or `--split-per-abi` to shrink downloads, APK/AAB size review, Play Console internal testing track for tablet testers, and a real-device smoke test on the target tablet.
+
+## Final APK — visual block commit `32b34a5` (2026-12-18)
+
+Rebuilt from the committed clean tree (`32b34a5`, V1/V2 visual block) with `scripts/build-android-apk.sh --release` (frontend build with `VITE_TELEMETRY` unset; release Rust profile; debug-signed sideload artefact; no product code changes).
+
+| Field | Value |
+| --- | --- |
+| Repo copy (git-ignored) | `dist-android/quinto-imperio-android-release.apk` |
+| Share copy | `/tmp/opencode/quinto-imperio-android-32b34a5.apk` |
+| Size | **29,347,337 bytes** (28.0 MiB) |
+| SHA-256 | `d6657bedd04d868ab62a2a453ac950d722a2024e1373c32ee3e56af5cd0f8e5b` |
+| Package / label | `pt.quintoimperio.jogo` / `Quinto Império` |
+| Version | `versionName 0.1.0`, `versionCode 1000` |
+| minSdk / targetSdk | 24 (Android 7.0+) / 37 |
+| ABIs | `arm64-v8a`, `x86_64` |
+| Signature | APK Signature Scheme v2, Android debug certificate (sideload) |
+| zipalign | `Verification successful` (4-byte aligned) |
+| Telemetry | dev telemetry disabled in the frontend build (`env -u VITE_TELEMETRY npm run build`) |
+| Device test | not run on physical tablet/emulator in this environment (no device/KVM); static apksigner/zipalign/aapt2 checks passed; web build proven by `npm run check` + full `npm run proof` on `32b34a5` |
+
+Install on tablet: copy the APK to the tablet, open it in Files, allow «Install unknown apps» for the file manager, then install; or with developer USB debugging run `adb install -r dist-android/quinto-imperio-android-release.apk`. This is a debug-signed sideload build for testing — Play Store/production needs an upload keystore (deferred per D20).
