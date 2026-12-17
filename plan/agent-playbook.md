@@ -37,11 +37,19 @@ Full chronological log: `plan/lessons.md`. Recurring/important ones:
 
 **Default:** before starting a substantial block, split the work into at least one delegated subagent task running in parallel with the lead's own work. Launch subagents in background, do not poll them, work on non-overlapping files, then integrate and verify.
 
+### Explicit roles (who does what)
+
+- **Lead / Director (me, opencode):** own the outcome; set scope and priorities; split work into blocks; write subagent briefs; coordinate parallel cells; review/integrate their work; run final verification (`npm run check`, `npm run proof`, QA); update `README.md`, `plan/CONTEXT.md`, `plan/lessons.md`, `plan/decisions.md`; commit and push under the CEO's identity (`André Santos`); keep the CEO informed in PT pre-AO90. **I do not carry all the hands-on work:** I delegate implementation, research, writing, translation, planning, verification and testing to subagents by default, and only do direct work for integration, verification, small unblocking fixes, or when no delegate can do it.
+- **CEO (André Santos, GitHub `Santolass06`):** product vision, taste, final product/budget/licence decisions, hands-on feedback and the manual validations only he can do (signing RTP agreements, sending emails from his account, testing with a screen reader/desktop window). No routine approval needed; only real blocking decisions are raised.
+- **Subagent cells (roles, detailed below):** Verification & Planning Agent, Exhaustive Hypothesis Tester, Game Tester (QA & Playtest), History Desk, Writing Room, Game Design, Art & Interface, Engineering, Localisation, Sound & Atmosphere, Research/Assets. Each cell has one clear job and writes its own report/artifact; none may commit/push or silently edit outside its assigned files.
+
 Standing cells:
 
 | Cell / role | When to spawn | Expected deliverable | Files it may touch |
 |---|---|---|---|
-| **Game Tester (QA & Playtest)** | Standing: during development, at every milestone, before release; also whenever balance/endings/UI change | Independent player simulation and QA report: all endings/choices/requests/ops/alt events exercised, UI/UX/a11y/overflow/console errors, balance/imbalance findings with evidence and severity | Only `research/qa/...` and its own throwaway/test scripts; **never** product code/tests/docs |
+| **Verification & Planning Agent** | Standing: at major checkpoints, after Part II/fix rounds, before starting a new block; whenever docs/claims need independent verification | Independent audit of what is done vs verified, what can be improved, what remains; detailed plan with milestones/gates, owners, evidence and exit criteria in `plan/verification-plan-YYYY-MM-DD.md` | Only its plan/report file; **never** product code/tests/docs |
+| **Exhaustive Hypothesis Tester (QA Explorer)** | Standing: in parallel with other work; on a pinned commit snapshot to avoid churn | Systematically tests all decisions, combinations, hypotheses and edge cases (engine + UI), seeking new endings, intermediate paths, new event opportunities, incoherences/contradictions; evidence-backed report and concrete proposals in `research/qa/` | Only `research/qa/...` and its own scripts under `scripts/qa/`; **never** product code/tests/docs |
+| **Game Tester (QA & Playtest)** | Standing: during development, at every milestone, before release; also whenever balance/endings/UI change | Independent player simulation and regression QA: full natural runs, all endings/choices/requests/ops/alt events/theatre plans, UI/UX/a11y/overflow/console errors, balance findings with evidence and severity | Only `research/qa/...` and its own throwaway/test scripts; **never** product code/tests/docs |
 | **History Desk** | New era/chapter/operation/event; fact-check; sourcing; dossiers | Sourced dossier with confidence markers, contested points flagged, design cautions | `research/history/...` (or new research file); no product code |
 | **Writing Room** | Batch of scenes, dialogue, briefings, letters, endings, alt events | Authored PT-pre-AO text aligned with voice/style sheet and flags/state constraints | Content files only when explicitly assigned; otherwise draft file |
 | **Game Design** | New mechanic, balance tuning, endings, economy, operations model | Rules/number spec, simulation evidence (batch runs), trade-off analysis | Design doc + simulations; code only when assigned |
@@ -49,6 +57,7 @@ Standing cells:
 | **Engineering** | Engine/UI implementation, bug fix, refactor | Code + tests + build; runs `npm run check` | `src/`, `tests/`, `scripts/` as assigned |
 | **Localisation** | EN layer for a batch of content/UI; parity/fallback tests | Translations in `src/content/era1961/en.ts` + new/updated tests; orthography/fallback green | `en.ts` + assigned test file; no PT content edits |
 | **Sound & Atmosphere** | Score/SFX brief or implementation | Brief/spec or audio code + tests | `plan/sound-brief.md`, `src/audio/` |
+| **Research/Assets (RTP/media)** | RTP clip shortlist/quote drafts, free-licence images/credits/manifests, source verification | Sourced shortlist/manifests/drafts with URLs and licence notes; no unlicensed media | `research/sources/...`, `research/history/...`; no product code |
 
 Rules for every subagent brief:
 - State working dir (`/home/andresantos/Work/guerra-colonial`), current commit/branch, exact task, context files to read, scope and files allowed to edit, things forbidden (usually: do not commit/push, do not edit product code unless assigned, do not run the full proof), verification commands, expected report/output path.

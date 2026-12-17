@@ -15,6 +15,8 @@ describe('agent operating docs (compaction survival)', () => {
       'npm run proof',
       'subagent',
       'Game Tester',
+      'Verification & Planning',
+      'Exhaustive Hypothesis Tester',
       'André Santos',
       'Santolass06',
     ]) {

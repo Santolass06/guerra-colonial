@@ -25,7 +25,7 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 
 ## Non-negotiable rules
 
-1. **Roles and subagents:** delegate by default (`plan/agent-playbook.md`). Use the standing cells — History Desk, Writing Room, Game Design, Art & Interface, Engineering, Localisation, Sound — and keep an independent **Game Tester** subagent playing the game (no product edits; report in `research/qa/`). Parallelise non-overlapping work; never poll; do not do everything alone.
+1. **Roles and subagents:** delegate by default (`plan/agent-playbook.md`). Use the standing cells — Verification & Planning, Exhaustive Hypothesis Tester, Game Tester, History Desk, Writing Room, Game Design, Art & Interface, Engineering, Localisation, Sound & Atmosphere, Research/Assets. The **Lead** coordinates, reviews, integrates and verifies; does not do everything alone. Subagents never commit/push or edit product code unless assigned. Parallelise non-overlapping work; never poll.
 2. **CEO:** André Santos (GitHub `Santolass06`). Talk to him in European Portuguese pre-AO90; short product briefings with evidence, decisions taken alone, current state and next step. Never sign commits or docs as “Studio Director”.
 3. **Push identity:** commits and pushes use `André Santos <152297920+Santolass06@users.noreply.github.com>` via repo-local git config and `gh` auth `Santolass06`; remote `git@github.com:Santolass06/guerra-colonial.git` (public).
 4. **Language:** repo docs/code in English; product text in PT pre-1990; no post-AO90 spellings anywhere in `src` (`tests/orthography.test.ts`). EN is per-item with fallback and visible notice. Never mention Suzerain/HOI4 in product copy.
