@@ -26,7 +26,7 @@ describe('i18n legacy scenes (1961, turns 0–2)', () => {
       expect(EN_SCENES[id], `missing EN_SCENES.${id}`).toBeDefined();
       expect(SCENES.find((s) => s.id === id), `missing PT scene ${id}`).toBeDefined();
     }
-    expect(EN_SCENES.priv_t12).toBeUndefined();
+    expect(EN_SCENES['__untranslated__']).toBeUndefined();
   });
 
   it('keeps block and choice parity for all nine scenes and translates them through sceneInLang', () => {
@@ -87,14 +87,15 @@ describe('i18n legacy scenes (1961, turns 0–2)', () => {
     }
   });
 
-  it('falls back to Portuguese for an untranslated private scene', () => {
-    const scene = SCENES.find((s) => s.id === 'priv_t12');
-    expect(scene, 'missing private scene priv_t12').toBeDefined();
-    const loc = sceneInLang(scene!, 'en');
+  it('falls back to Portuguese for an untranslated scene', () => {
+    const base = SCENES.find((s) => s.id === 'priv_t12');
+    expect(base, 'missing private scene priv_t12').toBeDefined();
+    const scene = { ...base!, id: '__untranslated__' };
+    const loc = sceneInLang(scene, 'en');
     expect(loc.translated).toBe(false);
     expect(loc.scene).toEqual(scene);
-    expect(loc.scene.title).toBe(scene!.title);
-    expect(sceneInLang(scene!, 'pt').translated).toBe(true);
+    expect(loc.scene.title).toBe(scene.title);
+    expect(sceneInLang(scene, 'pt').translated).toBe(true);
   });
 });
 
@@ -197,9 +198,7 @@ describe('i18n legacy scenes (turns 6–13, 1963–65)', () => {
       expect(EN_SCENES[id], `missing EN_SCENES.${id}`).toBeDefined();
       expect(SCENES.find((s) => s.id === id), `missing PT scene ${id}`).toBeDefined();
     }
-    expect(EN_SCENES.priv_t12).toBeUndefined();
-    expect(EN_SCENES.priv_t13).toBeUndefined();
-    expect(EN_SCENES.priv_t14).toBeUndefined();
+    expect(EN_SCENES['__untranslated__']).toBeUndefined();
   });
 
   it('keeps block, choice and interlude parity for all ten scenes and translates them through sceneInLang', () => {
@@ -282,8 +281,7 @@ describe('i18n legacy scenes (turns 14–22, 1966–69)', () => {
       expect(EN_SCENES[id], `missing EN_SCENES.${id}`).toBeDefined();
       expect(SCENES.find((s) => s.id === id), `missing PT scene ${id}`).toBeDefined();
     }
-    expect(EN_SCENES.priv_t14).toBeUndefined();
-    expect(EN_SCENES.priv_t22).toBeUndefined();
+    expect(EN_SCENES['__untranslated__']).toBeUndefined();
   });
 
   it('keeps block, choice and interlude parity for all ten scenes and translates them through sceneInLang', () => {
@@ -363,7 +361,7 @@ describe('i18n legacy scenes (turns 23–29, 1969–74)', () => {
       expect(EN_SCENES[id], `missing EN_SCENES.${id}`).toBeDefined();
       expect(SCENES.find((s) => s.id === id), `missing PT scene ${id}`).toBeDefined();
     }
-    expect(EN_SCENES.priv_t23).toBeUndefined();
+    expect(EN_SCENES['__untranslated__']).toBeUndefined();
   });
 
   it('keeps block, choice and interlude parity for all seven scenes and translates them through sceneInLang', () => {
@@ -453,6 +451,90 @@ describe('i18n private-life scenes (turns 0–11, 1961–64)', () => {
 
   it('keeps block, choice and interlude parity for all twelve scenes and translates them through sceneInLang', () => {
     for (const id of PRIVATE_T0_T11_IDS) {
+      const scene = SCENES.find((s) => s.id === id)!;
+      const en = EN_SCENES[id];
+      expect(en, `missing EN scene ${id}`).toBeDefined();
+      const e = en;
+
+      expect(e.title.trim().length, `${id} title`).toBeGreaterThan(3);
+      expect(e.title, `${id} title differs from PT`).not.toBe(scene.title);
+      expect(e.dateLabel.trim().length, `${id} dateLabel`).toBeGreaterThan(3);
+      expect(e.eyebrow?.trim().length ?? 0, `${id} eyebrow`).toBeGreaterThan(3);
+      expect(e.blocks, `${id} blocks length`).toHaveLength(scene.blocks.length);
+      e.blocks.forEach((block, i) => {
+        nonEmpty(block, `${id} block ${i}`);
+        expect(block.trim().length, `${id} block ${i}`).toBeGreaterThan(20);
+        expect(block, `${id} block ${i} differs from PT`).not.toBe(scene.blocks[i].text);
+      });
+
+      expect(Object.keys(e.choices).sort(), `${id} choice keys`).toEqual(
+        scene.choices.map((c) => c.id).sort(),
+      );
+      for (const choice of scene.choices) {
+        const ec = e.choices[choice.id];
+        expect(ec, `${id}:${choice.id} choice`).toBeDefined();
+        nonEmpty(ec.label, `${id}:${choice.id} label`);
+        nonEmpty(ec.outcome, `${id}:${choice.id} outcome`);
+        expect(ec.label.trim().length, `${id}:${choice.id} label`).toBeGreaterThan(10);
+        expect(ec.label, `${id}:${choice.id} label differs from PT`).not.toBe(choice.label);
+        expect(ec.outcome.trim().length, `${id}:${choice.id} outcome`).toBeGreaterThan(40);
+        expect(ec.outcome, `${id}:${choice.id} outcome differs from PT`).not.toBe(choice.outcome);
+      }
+
+      expect(!!e.interlude, `${id} interlude`).toBe(!!scene.daysLater);
+      if (e.interlude) {
+        nonEmpty(e.interlude.days, `${id} interlude days`);
+        nonEmpty(e.interlude.line, `${id} interlude line`);
+      }
+
+      const enLoc = sceneInLang(scene, 'en');
+      expect(enLoc.translated, `${id} sceneInLang en`).toBe(true);
+      expect(enLoc.scene.title).toBe(e.title);
+      expect(enLoc.scene.title).not.toBe(scene.title);
+      expect(enLoc.scene.eyebrow).toBe(e.eyebrow);
+      expect(enLoc.scene.dateLabel).toBe(e.dateLabel);
+      expect(enLoc.scene.blocks).toHaveLength(scene.blocks.length);
+      expect(enLoc.scene.blocks.map((b) => b.text)).toEqual(e.blocks);
+      expect(enLoc.scene.choices.map((c) => c.label)).toEqual(
+        scene.choices.map((c) => e.choices[c.id].label),
+      );
+      expect(enLoc.scene.choices.map((c) => c.outcome)).toEqual(
+        scene.choices.map((c) => e.choices[c.id].outcome),
+      );
+      expect(enLoc.interlude).toEqual(e.interlude);
+
+      const ptLoc = sceneInLang(scene, 'pt');
+      expect(ptLoc.translated, `${id} sceneInLang pt`).toBe(true);
+      expect(ptLoc.scene).toEqual(scene);
+    }
+  });
+});
+
+const PRIVATE_T12_T23_IDS = [
+  'priv_t12',
+  'priv_t13',
+  'priv_t14',
+  'priv_t15',
+  'priv_t16',
+  'priv_t17',
+  'priv_t18',
+  'priv_t19',
+  'priv_t20',
+  'priv_t21',
+  'priv_t22',
+  'priv_t23',
+] as const;
+
+describe('i18n private-life scenes (turns 12–23, 1965–68)', () => {
+  it('defines EN_SCENES for all twelve scenes', () => {
+    for (const id of PRIVATE_T12_T23_IDS) {
+      expect(EN_SCENES[id], `missing EN_SCENES.${id}`).toBeDefined();
+      expect(SCENES.find((s) => s.id === id), `missing PT scene ${id}`).toBeDefined();
+    }
+  });
+
+  it('keeps block, choice and interlude parity for all twelve scenes and translates them through sceneInLang', () => {
+    for (const id of PRIVATE_T12_T23_IDS) {
       const scene = SCENES.find((s) => s.id === id)!;
       const en = EN_SCENES[id];
       expect(en, `missing EN scene ${id}`).toBeDefined();
