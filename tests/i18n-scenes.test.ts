@@ -97,3 +97,83 @@ describe('i18n legacy scenes (1961, turns 0–2)', () => {
     expect(sceneInLang(scene!, 'pt').translated).toBe(true);
   });
 });
+
+const TURNS_3_5_IDS = [
+  't3_estudantes',
+  't3_o_que_o_norte_pede',
+  't3_reformas',
+  't4_guerra',
+  't4_recepcao',
+  't4_leste',
+  't4_estudos',
+  't5_conselho',
+  't5_moreira',
+  't5_natal',
+] as const;
+
+describe('i18n legacy scenes (turns 3–5, 1962–63)', () => {
+  it('defines EN_SCENES for all ten scenes', () => {
+    for (const id of TURNS_3_5_IDS) {
+      expect(EN_SCENES[id], `missing EN_SCENES.${id}`).toBeDefined();
+      expect(SCENES.find((s) => s.id === id), `missing PT scene ${id}`).toBeDefined();
+    }
+  });
+
+  it('keeps block and choice parity for all ten scenes and translates them through sceneInLang', () => {
+    for (const id of TURNS_3_5_IDS) {
+      const scene = SCENES.find((s) => s.id === id)!;
+      const en = EN_SCENES[id];
+      expect(en, `missing EN scene ${id}`).toBeDefined();
+      const e = en;
+
+      expect(e.title.trim().length, `${id} title`).toBeGreaterThan(3);
+      expect(e.title, `${id} title differs from PT`).not.toBe(scene.title);
+      expect(e.dateLabel.trim().length, `${id} dateLabel`).toBeGreaterThan(3);
+      expect(e.eyebrow?.trim().length ?? 0, `${id} eyebrow`).toBeGreaterThan(3);
+      expect(e.blocks, `${id} blocks length`).toHaveLength(scene.blocks.length);
+      e.blocks.forEach((block, i) => {
+        nonEmpty(block, `${id} block ${i}`);
+        expect(block.trim().length, `${id} block ${i}`).toBeGreaterThan(20);
+        expect(block, `${id} block ${i} differs from PT`).not.toBe(scene.blocks[i].text);
+      });
+
+      expect(Object.keys(e.choices).sort(), `${id} choice keys`).toEqual(
+        scene.choices.map((c) => c.id).sort(),
+      );
+      for (const choice of scene.choices) {
+        const ec = e.choices[choice.id];
+        expect(ec, `${id}:${choice.id} choice`).toBeDefined();
+        nonEmpty(ec.label, `${id}:${choice.id} label`);
+        nonEmpty(ec.outcome, `${id}:${choice.id} outcome`);
+        expect(ec.label.trim().length, `${id}:${choice.id} label`).toBeGreaterThan(10);
+        expect(ec.label, `${id}:${choice.id} label differs from PT`).not.toBe(choice.label);
+        expect(ec.outcome.trim().length, `${id}:${choice.id} outcome`).toBeGreaterThan(40);
+        expect(ec.outcome, `${id}:${choice.id} outcome differs from PT`).not.toBe(choice.outcome);
+      }
+
+      if (e.interlude) {
+        nonEmpty(e.interlude.days, `${id} interlude days`);
+        nonEmpty(e.interlude.line, `${id} interlude line`);
+      }
+
+      const enLoc = sceneInLang(scene, 'en');
+      expect(enLoc.translated, `${id} sceneInLang en`).toBe(true);
+      expect(enLoc.scene.title).toBe(e.title);
+      expect(enLoc.scene.title).not.toBe(scene.title);
+      expect(enLoc.scene.eyebrow).toBe(e.eyebrow);
+      expect(enLoc.scene.dateLabel).toBe(e.dateLabel);
+      expect(enLoc.scene.blocks).toHaveLength(scene.blocks.length);
+      expect(enLoc.scene.blocks.map((b) => b.text)).toEqual(e.blocks);
+      expect(enLoc.scene.choices.map((c) => c.label)).toEqual(
+        scene.choices.map((c) => e.choices[c.id].label),
+      );
+      expect(enLoc.scene.choices.map((c) => c.outcome)).toEqual(
+        scene.choices.map((c) => e.choices[c.id].outcome),
+      );
+
+      const ptLoc = sceneInLang(scene, 'pt');
+      expect(ptLoc.translated, `${id} sceneInLang pt`).toBe(true);
+      expect(ptLoc.scene).toEqual(scene);
+    }
+  });
+});

@@ -970,6 +970,319 @@ export const EN_SCENES: Record<string, EnScene> = {
       line: 'Mr President, the year is ending. The country asks what we are going to tell it at the end of the year.',
     },
   },
+  t3_estudantes: {
+    title: 'The University City',
+    eyebrow: 'Ministry of the Interior · Urgent note',
+    dateLabel: '24 March 1962',
+    blocks: [
+      'Lisbon students want to mark Student Day on 24 March. The Ministry of Education has banned it. The Inter-Associations Meeting decided to defy the ban. This morning, Riot Police occupied the University City and charged into hundreds of young people.',
+      'The rector of the University of Lisbon, Marcelo Caetano, protests against the invasion of the University. If the Government does not back down, he says, he will have no choice but to resign. In Coimbra, students vote for “academic mourning” — a class strike. Censorship prevents Portuguese newspapers from reporting the case; abroad, the foreign press is already speaking of a university crisis.',
+      'Mr President, I have served the Estado Novo since its beginning and it is not now that I will fail it. But the University is not a barracks, and students are not enemies. If the ban stands and the police remain inside the University, I cannot continue at the head of the rectory.',
+    ],
+    choices: {
+      reprimir: {
+        label: 'Order first: the police hold the University City and Student Day is not celebrated.',
+        outcome:
+          'The ban stands and Riot Police occupy the University City. The Government goes as far as authorising the celebrations for 7 and 8 April, but reverses course on 5 April; that day Marcelo Caetano resigns as rector. Academic mourning lasts until June; in May, a hunger strike begun by eighty-one students in the canteen ends with hundreds arrested when the police surround the building. Portuguese newspapers print not a line; the foreign press reports. In the corridors of Arts and Law, the names of those detained pass from hand to hand.',
+      },
+      recuar: {
+        label: 'Back down: authorise the celebrations and receive Caetano at the office.',
+        outcome:
+          'The Government authorises the celebrations for 7 and 8 April and the police leave the University City. Caetano stays at the rectory and leaves it with more prestige than he entered: he thanks Salazar in private and promises nothing on freedom of association. The University is protected, not freer. Students sing and make speeches with no police at the gate. In the ranks of the regime’s hardline wing there is talk of weakness and of a rector who thinks himself head of the Government. The President of the Council has bought time — and perhaps an ally for the day the chair grows tight.',
+      },
+      negociar: {
+        label: 'Ban the street, but negotiate an honourable exit with Caetano.',
+        outcome:
+          'The University City is evacuated without charges, and a mixed commission studies the rules of the associations. Caetano does not resign, but he does not win either. Students return to classes with the feeling that they have won half-victories. In Lisbon and Coimbra, the movement stays alive, waiting for another occasion.',
+      },
+    },
+    interlude: {
+      days: 'Two days later',
+      line: 'Mr President, the University City is occupied by Riot Police. There are students detained and the rector wants to speak to you.',
+    },
+  },
+  t3_o_que_o_norte_pede: {
+    title: 'What the North asks for',
+    eyebrow: 'Office of the President of the Council · March 1962',
+    dateLabel: 'March 1962',
+    blocks: [
+      'March 1962. News arrives from the Overseas Territories of what the medical posts, the schools and the books have bought — or not bought.',
+      'Mr President, the medical post in Uíge attended two hundred people in its first month. The sobas of the neighbouring sanzalas no longer go to the UPA for justice: they come knocking at the administrator’s door.',
+      'The medical post did not open. In Uíge, the sick are still taken by cart to Malanje, when there is a cart. The administrator writes that the sanzala chiefs have stopped coming.',
+      'Mr President, the lanterns stay lit until nine at night in Malanje. Thirty children study after dinner; the parents pay me in maize and chickens for what the State does not pay.',
+      'Mr President, the mothers of Coimbra heard your speech. My Manuel read it aloud in the barracks and the officers pulled long faces — but the mothers heard it.',
+      'The mothers of Coimbra read the newspapers and found no names of their sons there. D. Aida Ramalho wrote again, on school letter paper: “You spoke of the Nation. We are the Nation that has sons in Angola.”',
+    ],
+    choices: {
+      discurso: {
+        label: 'Cite these works in the Easter speech, without promising anything more.',
+        outcome:
+          'The Easter speech lists schools, medical posts and roads with exact numbers. It is dry, almost bookkeeping, and for that very reason nobody can accuse it of demagogy. In Malanje, Dr Mbala has the clipping pinned to the school wall.',
+      },
+      dobro: {
+        label: 'Promise double for next year.',
+        outcome:
+          'The office announces that the works will double in 1963. Father Torres thanks you; the Minister of Finance asks to speak to you before the next budget. Today’s promises are tomorrow’s bills.',
+      },
+      feito: {
+        label: 'Say that the Government has already done what it could.',
+        outcome:
+          'The sentence comes out short and final: “The Government did what was within its reach.” In Lisbon, the government newspapers applaud the firmness. In the North, those who expected more shrug their shoulders and go home.',
+      },
+    },
+    interlude: {
+      days: 'A few days later',
+      line: 'Mr President, the news from the North and from Coimbra is on your desk. What was promised in the speech has already come back in letters.',
+    },
+  },
+  t3_reformas: {
+    title: 'The Code and the settlers',
+    eyebrow: 'Ministry for Overseas Territories · Draft decree',
+    dateLabel: '27 April 1962',
+    blocks: [
+      'Adriano Moreira has a Rural Labour Code ready for the African provinces: written contract, minimum wage, working hours and labour inspection. The ban on compulsory crops — Cotonang’s cotton — had already been decided in 1961; the Code is the missing complement. It is what remains of the promise of progressive and irreversible autonomy for the territories.',
+      'The reaction was not slow in coming. Settler associations in Angola and Mozambique speak of “treason against Portugal’s interests”. Cotonang and the coffee and sisal companies pull strings in Lisbon. In the government press, Moreira is called “the minister of the natives”. The regime’s hardline wing awaits a word from the President of the Council.',
+      'Mr President, the man who works the compulsory crops is not an enemy: he is a man who was promised work and received only a ledger. If we give him a contract and a wage, we give him a reason to stay on Portugal’s side. If we leave him as he is, the UPA need not recruit anyone.',
+      'Mr President, the minister calls it justice. In Malanje and Huambo they call it ruin. Those who cleared that land have no written contract and no minimum wage: they have a debt to the bank and a family in Lisbon. Touch the cotton and the coffee, and the North will be left without settlers. Without settlers, there is nobody to pay for the war.',
+    ],
+    choices: {
+      apoiar: {
+        label: 'Support Moreira: publish the Rural Labour Code and extend protection of the land.',
+        outcome:
+          'The Rural Labour Code (Decree No. 44 309) is published on 27 April and comes into force on 1 October. The International Labour Organization, which had been conducting an inquiry since 1961 on a complaint from Ghana, now follows the application of the Code — and does not hide its doubts. In the sanzalas word spreads that paper is now worth more than the overseer’s word. Among the settler associations there is talk of conspiracy; in Lisbon, some ministers no longer greet Moreira.',
+      },
+      controlada: {
+        label: 'Publish the Code, but hold back autonomy: the Overseas Territories are one and indivisible.',
+        outcome:
+          'The Code comes out, but with a warning attached: no autonomy, no federalism, no concessions to the UN. Moreira thanks you in public and swallows it in private. The settlers calm down; foreign diplomats note that Lisbon keeps changing its language without changing its doctrine.',
+      },
+      travar: {
+        label: 'Call Moreira to reason: war first, reforms afterwards.',
+        outcome:
+          'The Code stays in the drawer. Compulsory crops were ended by decree in 1961, but work on the plantations remains the same. Moreira leaves the office without a word. Cotonang and the settlers rejoice in silence; in Luanda’s commercial associations there is talk of victory. In New York, the Liberian representative reads aloud the infant mortality figures for Angola; nobody in Lisbon answers him.',
+      },
+    },
+    interlude: {
+      days: 'A few days later',
+      line: 'Mr President, the Rural Labour Code is on your desk. The settler associations are asking for an audience.',
+    },
+  },
+  t4_guerra: {
+    title: 'The guerrillas learn',
+    eyebrow: 'Army General Staff · Situation report',
+    dateLabel: 'July 1962',
+    blocks: [
+      'SITUATION IN ANGOLA — LUANDA, JULY 1962. On 27 March the FNLA was born, from the merger of Holden Roberto’s UPA with other groups; on 5 April the GRAE, a government in exile, was announced. It keeps bases in the Congo and reappears where there are no troops. Agostinho Neto’s MPLA, divided and rebuilding, tries to establish itself in the Dembos and in Cabinda and keeps networks in Luanda. Portuguese columns reoccupy settlements by day; at night, the bush belongs to those who know it. The disposition needs more men, or more wings, or better eyes.',
+      'The commander in Angola asks for a fundamental decision on force: more soldiers from the metropole, more enlisted Angolans, or more aviation and mobility. Each option costs money, lives or tranquillity in Lisbon.',
+    ],
+    choices: {
+      angolanos: {
+        label: 'More Angolan soldiers and local guides: they know the land.',
+        outcome:
+          'More Angolans enlist in the hunter companies and the militias. They know the language, the paths, the rainy seasons. The Army is more present and cheaper than sending contingents from the metropole. But more and more settlers look at black soldiers with suspicion, and more and more traditional chiefs receive weapons that may one day be turned.',
+      },
+      metropole: {
+        label: 'More contingents from the metropole: the Nation does its duty.',
+        outcome:
+          'The ships fill again with twenty-year-old boys. Families say farewell on the Alcântara quay; call-up lists reach villages where nobody had ever seen a map of Angola. In Lisbon, mothers speak louder. The Army gains men; the regime spends a little of the country’s patience.',
+      },
+      aviacao: {
+        label: 'Strengthen aviation and mobility instead of more men.',
+        outcome:
+          'Helicopters and transport aircraft arrive; airstrips open in the interior. Columns no longer walk for weeks on foot. The Government gains mobility without calling up more people. Pilots and paratroopers become the spearhead of the war — and the Air Force officers, the most weary of all.',
+      },
+    },
+    interlude: {
+      days: 'A week later',
+      line: 'Mr President, the reports from Angola have arrived. The commander wants more men — or more wings.',
+    },
+  },
+  t4_recepcao: {
+    title: 'A toast at Palácio Foz',
+    eyebrow: 'Palácio Foz · National Union reception',
+    dateLabel: 'July 1962',
+    blocks: [
+      'The National Union holds a reception at Palácio Foz. Salazar rarely attends parties; tonight, advised by his chief of staff, he puts in an appearance. Glasses of port, generals in full dress, deputies and the government press at the door. Inside, three foreign journalists have managed to get an invitation.',
+      'Mr President, Minister Moreira has brought two teachers from Luanda. If you speak to them tonight, tomorrow it will be known in New York; if you do not speak, it will be known in Lisbon.',
+      'Mr President, one word from you is enough. Say that the Overseas Territories are not a farm and that reform continues — or say that everything is as it was, and I shall know what to do tomorrow.',
+    ],
+    choices: {
+      reformas: {
+        label: 'Speak to the guests: defend the reforms and promise that they will continue.',
+        outcome:
+          'The speech is brief and cold, as always. But the foreign journalists quote it word for word and the teachers from Luanda leave the room with a firmer step. At the generals’ tables, someone remarks that the President of the Council promises reforms to those who never asked for them. The hardline wing takes note once again.',
+      },
+      unidade: {
+        label: 'Toast the unity of the Estado Novo and promise nothing new.',
+        outcome:
+          'The toast is applauded standing. The generals and deputies leave reassured: everything continues as before. The foreign journalists write that Lisbon preferred to say nothing; the teachers from Luanda leave in silence, not knowing what awaits them tomorrow.',
+      },
+      sair: {
+        label: 'Leave early, without a speech: the office is waiting.',
+        outcome:
+          'Salazar greets half the room and withdraws before the toast. The reception goes on without him; the government press speaks of “work that cannot wait”. Outside, the foreign newspapers record only an absence and ask what it means.',
+      },
+    },
+    interlude: {
+      days: 'The following morning',
+      line: 'Mr President, Palácio Foz was left in the dark. Two thank-you cards have already arrived, and one demand for explanations.',
+    },
+  },
+  t4_leste: {
+    title: 'News from the East',
+    eyebrow: 'Military correspondence · Eastern Angola',
+    dateLabel: 'August 1962',
+    blocks: [
+      'August 1962. On the office desk lies a typewritten letter, on military letter paper, stamped with the Eastern Angola postmark. The chief of staff read it before handing it over.',
+      'EASTERN HEADQUARTERS, AUGUST 1962 — Mr President of the Council. I write to you from the East, where I have been posted with my company. Here there are no roads, only tracks; no farms, only bush. The FNLA and the MPLA are already appearing in settlements where only yesterday there was nothing but the Portuguese flag. My men are good; they lack trucks, guides and bread. If you ask me why I write to Your Excellency and not to my commander, I answer: because my commander writes numbers, and I write names. Captain Álvaro Mendes.',
+      'Mr President, Captain Mendes asks nothing for himself: he asks for trucks, guides and bread for his men. If we answer him, tomorrow we shall know whether the East is lost. If we do not answer, we shall know either way.',
+    ],
+    choices: {
+      reforcar: {
+        label: 'Answer him and send a route opened to the East.',
+        outcome:
+          'Four trucks, two bulldozers and a detachment of guides leave Luanda. Captain Mendes replies by telegram, three words: “Arrived. Thank you. Mendes.” The reserves fall by 40 thousand contos; the disposition in the East breathes.',
+      },
+      arquivar: {
+        label: 'File the letter in the confidential archive.',
+        outcome:
+          'The letter is filed in a folder stamped “Personal and confidential”. Nobody in Lisbon speaks of the East again this week. At the end of the month, Captain Mendes writes again — and this time he does not write to Your Excellency.',
+      },
+      chamar: {
+        label: 'Summon him to Lisbon to testify before the Council.',
+        outcome:
+          'Captain Mendes travels from Luanda to Lisbon, uniform washed, and speaks for an hour to the Council of Ministers. Nobody interrupts him. Two generals leave the room in silence; the country reads the next day that “an officer from the East met the President of the Council”.',
+      },
+    },
+    interlude: {
+      days: 'Two weeks later',
+      line: 'Mr President, Captain Mendes’s letter has been answered. The East has given a sign of life — or waits, according to your order.',
+    },
+  },
+  t4_estudos: {
+    title: 'General Studies',
+    eyebrow: 'Ministry for Overseas Territories · Decree-Law',
+    dateLabel: '21 August 1962',
+    blocks: [
+      'On the Council table, ready to sign, lies Decree-Law No. 44 530, creating the General University Studies in Angola and Mozambique, integrated into the Portuguese University. Classes will not begin until 1963, but it is the first time the Government has established higher education in the provinces. Beside the decree, Moreira lays another paper: a plan for primary schools, teacher training and literacy — made of numbers that frighten the Ministry of Finance.',
+      'Mr President, a university in Luanda to train doctors, engineers and teachers is cheap. What is expensive is governing, for thirty years, people who cannot read. Illiteracy is the best recruiter our enemies have.',
+    ],
+    choices: {
+      alfabetizar: {
+        label: 'Create the General Studies and launch a literacy and primary-school plan.',
+        outcome:
+          'The decree signed, the General Studies are born in Luanda and Lourenço Marques, and with them a plan for primary schools and teacher training. Catholic missions and local administrations receive orders to open classrooms wherever there are pupils. The results will not be seen in months but in years — if the country holds out until then. In the budget, the education line for the Overseas Territories triples.',
+      },
+      elites: {
+        label: 'Create the General Studies, and nothing more for now: the elites first.',
+        outcome:
+          'The decree signed, the General Studies are born with few courses and few students. It is a signal to the world and to the elites of the provinces. Primary school remains, for the overwhelming majority, a privilege of the few. In 1962, almost nobody in Angola or Mozambique can read a letter from the Government that governs them.',
+      },
+      adiar: {
+        label: 'Postpone: the escudos go to the war.',
+        outcome:
+          'The General Studies decree remains unsigned; the literacy plan dies in the drawer. The millions left over fatten the Defence line. Portugal’s adversaries at the UN cite the illiteracy figures for Angola — 97 per cent — as proof that the thesis of “overseas provinces” is a sham.',
+      },
+    },
+    interlude: {
+      days: 'A few days later',
+      line: 'Mr President, the General Studies decree is ready. Minister Moreira asks to speak to you before the Council.',
+    },
+  },
+  t5_conselho: {
+    title: 'The Overseas Council',
+    eyebrow: 'Overseas Council · October plenary',
+    dateLabel: 'October 1962',
+    blocks: [
+      'The Overseas Council meets to review the Organic Law of the Overseas Territories. In February, a Memorial attributed to Marcelo Caetano proposed a federal solution for the Overseas Territories; Salazar ordered it withdrawn, but its theses remain present in the plenary, alongside the unitarists and those who, with Moreira, speak of progressive autonomy. An old study recalls that it was once thought to give Cape Verde a statute similar to that of the adjacent islands — the Azores and Madeira.',
+      'Mr President, unity is not defended with the word “indivisible” written in the Constitution. It is defended with institutions where the peoples of the Overseas Territories can decide their own interests. The Azores and Madeira have their own organs of government. Why should we not study the same for Cape Verde, for Guinea, for Angola, for Mozambique?',
+      'Mr President, with all due respect to the Overseas Minister, every statute of autonomy we grant is a page the UN will read aloud tomorrow, demanding independence the day after. The unitary thesis is our legal trench. Whoever leaves it surrenders the field.',
+    ],
+    choices: {
+      unitarismo: {
+        label: 'Maintain unity: the Overseas Territories are Portugal, one and indivisible.',
+        outcome:
+          'The Council’s opinion ends without opening the door to autonomies. The revision of the Organic Law, the following year, will deny political autonomy to the provinces. The legal trench holds for another decade; those who asked for reforms within the regime are left without arguments.',
+      },
+      autonomia: {
+        label: 'Accept the opinion: progressive autonomy, with a special statute for Cape Verde.',
+        outcome:
+          'The Council approves the principle of progressive autonomy and orders a study of a statute for Cape Verde similar to that of the adjacent islands. It is a timid document, full of conditions, but it says what has never been said: that the Overseas Territories can have their own governments. The hardline wing speaks of treason. In New York, diplomats who had been asking for audiences begin to be received.',
+      },
+      federalismo: {
+        label: 'Go further: study a federal solution for the Overseas Territories.',
+        outcome:
+          'Jurists are sent to study a Portuguese federation, with chambers and representation of the provinces in the organs of sovereignty. The opinion is vague, the resistance enormous, and the hardline wing speaks of “Caetano-style federalism” as if it were a disease. But the idea is written down. One day, someone will reopen this dossier.',
+      },
+    },
+    interlude: {
+      days: 'Three days later',
+      line: 'Mr President, the Overseas Council has just voted. The opinion is on its way to your office.',
+    },
+  },
+  t5_moreira: {
+    title: 'The troublesome minister',
+    eyebrow: 'Palace of the Presidency · Office of the President of the Council',
+    dateLabel: '4 December 1962',
+    blocks: [
+      'Adriano Moreira is hanging by a thread. The settlers and the companies demand his head; half the Government cannot stand him. Moreira offered his resignation after a conversation in which Salazar confessed that it was impossible to continue the decentralising line. The President of the Republic and the most senior ministers await a decision from the President of the Council.',
+      'Mr President, I do not cling to the post. If you send me away, I shall go and thank you. I only ask you to think about what remains: some reforms half done, some schools opened, a few officials convinced that the State can still be reformed. If I leave and everything stops, nobody will ever believe again in reforms made by this regime.',
+    ],
+    choices: {
+      demitir: {
+        label: 'Dismiss Moreira.',
+        outcome:
+          'On 4 December, in a wider reshuffle — which also removes Salazar from Defence and changes the portfolios of the Army, Education, Economy and Health — Adriano Moreira leaves the Ministry for Overseas Territories. The hardline wing breathes; the settlers rejoice in Luanda and Lourenço Marques. The reforms are left without a patron and without haste. The path is the same as always again: war first, everything else after.',
+      },
+      manter: {
+        label: 'Keep Moreira and publicly defend the reforms.',
+        outcome:
+          'Moreira stays. The regime’s hardline wing, the settlers and a good part of the ministers move into internal opposition. The President of the Republic makes his displeasure known. The President of the Council has gained a loyal minister and a policy — and paid for them with political capital he will need on other fronts.',
+      },
+      limitar: {
+        label: 'Keep him, but subject him to the Overseas Council: reforms with a brake.',
+        outcome:
+          'Moreira stays at the Overseas Ministry, but every reform now depends on the plenary of the Overseas Council, where the unitarists hold a majority. The reforms continue to exist on paper and move at a procession’s pace. The settlers calm down, the reformers grow suspicious, and the Government gains a few months of quiet.',
+      },
+    },
+    interlude: {
+      days: 'A few days later',
+      line: 'Mr President, Minister Moreira is waiting outside. Half the Government is demanding his head.',
+    },
+  },
+  t5_natal: {
+    title: 'Christmas 1962',
+    eyebrow: 'Palace of São Bento · Christmas Eve 1962',
+    dateLabel: 'December 1962',
+    blocks: [
+      'December 1962. Lisbon decks itself out for Christmas. In the office, the chief of staff sets on the desk a small parcel and three letters that have arrived from the North and from Coimbra.',
+      'Mr President, my Manuel is on leave and came home for Christmas. He brought a photograph from the barracks and a letter for you. I will not tell you that the war is over; I will tell you that, this year, his chair is at the table.',
+      'Mr President, my Manuel is not coming home for Christmas. He stayed in Angola, on duty. I sent him a parcel with sweets and socks; I do not know if it will arrive. I know that his chair is still empty at the table.',
+      'Mr President, the infirmary in Uíge today has nine girls caring for the sick and twelve beds occupied. This year, for the first time, I celebrated midnight Mass without burying anyone on the eve.',
+      'The infirmary in Uíge did not open. Father Torres did not write this Christmas; he sent only a picture of the Infant Jesus with a two-word note: “We pray for Your Excellency”.',
+    ],
+    choices: {
+      quartel: {
+        label: 'Spend Christmas Eve dinner with the soldiers’ families at Headquarters.',
+        outcome:
+          'Salazar appears unannounced at the Headquarters mess, where the families of soldiers on leave are gathered. He makes no speech: he shakes hands, asks names, promises to remember. The photographs go round the country on the 26th. The soldiers talk about it for months.',
+      },
+      gabinete: {
+        label: 'Stay in the office, working through papers.',
+        outcome:
+          'The light in the São Bento office stays on late on Christmas night. The newspapers write that the President of the Council works while the country sits down to supper. In Coimbra, a mother reads the news and tells the others: “I work too, and nobody praises me.”',
+      },
+      mesa: {
+        label: 'Invite D. Aida and Father Torres to the presidential table.',
+        outcome:
+          'The President of the Council’s table this year has two guests who are not in the yearbooks: a mother from Coimbra and a missionary from the North. The country comments; the hardline wing finds it strange. D. Aida takes home a memory she will never tell anyone about.',
+      },
+    },
+    interlude: {
+      days: 'On Christmas morning',
+      line: 'Mr President, it is Christmas Day. There are people at the office door who have come a long way to see you — and the country is watching.',
+    },
+  },
   p30_junta: {
     title: 'The National Salvation Junta',
     eyebrow: 'Palace of São Bento · May 1974',
