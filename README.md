@@ -1,84 +1,149 @@
-# 1961 · O Ano Horrível — Livros I–VI (1961–1976)
+<div align="center">
 
-A narrative strategy game about the Portuguese Colonial War (1961–1974) and the PREC (1974–1976), built around **text-first narrative strategy**: you sit as Head of Government in Lisbon and live the war and the revolution through scenes, budget, appointments, doctrine, operations, alternative events and consequences. This repository holds **the complete Lisbon seat, Books I–VI**: Prologue + thirty-five turns, January 1961 – April 1976 (24 quarterly turns for 1961–68, six annual turns for 1969–74 and five PREC periods for 1974–76 after 25 April 1974).
+![1961 · O Ano Horrível — Livros I–VI, 1961–1976](docs/media/hero.png)
 
-The final product vision (all seats, seeds, 1933/1936/1961/1974 eras) lives in `plan/product-bible.md`. This slice is the cheapest complete seat: **Head of Government in Lisbon**.
+# 1961 · O Ano Horrível
 
-## Run it
+**Livros I–VI · 1961–1976** — a text-first narrative strategy game about the Portuguese Colonial War and the PREC.
+
+[![CI](https://github.com/Santolass06/guerra-colonial/actions/workflows/ci.yml/badge.svg)](https://github.com/Santolass06/guerra-colonial/actions/workflows/ci.yml)
+[![Playable demo](https://img.shields.io/badge/%E2%96%B6%20demo-play%20in%20browser-243b31)](https://santolass06.github.io/guerra-colonial/)
+![Tests](https://img.shields.io/badge/tests-133%20passing%20%C2%B7%2019%20suites-3f6a4a)
+![Languages](https://img.shields.io/badge/PT%20pre--1990%20%C2%B7%20EN-bilingual-8a6d2f)
+![Desktop](https://img.shields.io/badge/desktop-Tauri%20v2-4b3a2a)
+
+**[▶ Play the browser demo](https://santolass06.github.io/guerra-colonial/)** · [Português](#português) · [Documentation](plan/CONTEXT.md) · [Credits & notices](THIRD-PARTY-NOTICES.md)
+
+</div>
+
+---
+
+## The game
+
+**1961 · O Ano Horrível** puts you in the chair of the President of the Council in Lisbon, from the Santa Maria hijacking and the Baixa do Cassange revolt to the 25 April 1974 revolution, the PREC and the 1976 Constitution and elections. You govern as António de Oliveira Salazar and — in 1968 — as the successor your own record brings to power. Every quarter is played through newspaper briefings, illustrated scenes, petitions with delayed consequences, a war room with three theatres, operations planned down to funding, commanders and intelligence, and a detailed report of what your decisions did to the country, the empire and the people.
+
+The game is historical fiction built on documented facts. Both sides of the war are authored seriously: the Portuguese state, its armed forces and institutions, and the liberation movements. Alternate history is deduced from what was actually debated in the period, and every deviation is flagged.
+
+The whole game is in **Portuguese before the 1990 orthographic agreement**, with an **English localisation** layer (per-item fallback notice where a secondary text is still Portuguese).
+
+<br>
+
+<div align="center">
+
+![Guided mode — A História Original](docs/media/demo.gif)
+
+*«Modo guiado · A História Original» — the documented history plays itself, without choices or deviations.*
+
+[Download the demo video (MP4, 2.4 MB)](docs/media/demo.mp4)
+
+</div>
+
+---
+
+## What is inside Livros I–VI
+
+| | |
+|---|---|
+| **35 turns, 1961–1976** | Books I–VI: 24 quarterly turns (1961–68), six annual turns (1969–74) and five PREC periods (1974–76), each with its own newspaper briefing, decisions and report. |
+| **91 authored scenes** | 81 scripted scenes (47 public/PREC + 24 private-life scenes) and 10 alternative events, played beat by beat with portraits, period documents, speeches and interiors. Full English coverage. |
+| **75 requests, 217 decisions** | Ministers, governors, officers, settlers, missionaries, students and fictional citizens write to the President; every answer costs money, buys time, or sends a delayed letter that returns quarters later. |
+| **Teatro de Operações — 14 operations** | Every operation card has a full theatre profile: 28 phases, 70 outcome definitions, 6 schematic SVG maps, a plan panel (funding, commander, intelligence, cover story) and a five-grade verdict (`falha` → `excepcional`) with `[História alternativa]` flags. |
+| **Guided mode «A História Original»** | A separate start-screen button with its own save: the documented historical path (audited by the History Desk) plays without choices or deviations, with read-only historical councils and the historical ending. |
+| **Historical sentiments & alternative events** | Six currents in 1961–74 and six in the PREC drift with your decisions, appear on the briefing and can trigger alternative events — from «A causa do Rei» to «Os colonos levantados». |
+| **The PREC & seven endings** | Five 1961–74 outcomes (`abril`, `acordo`, `democracia`, `punho`, `junta`) and five post-PREC endings — «A República dos Cravos», «A República Popular», «A Ordem Restaurada», «O País Dividido», «O Presidente-Soldado». Successors are chosen by alignment with your record. |
+| **O Arquivo** | 82 codex entries on people, institutions, places and events, with auto-linked terms and **44 portraits**: 18 freely licensed historical photographs with credits and 26 original SVG illustrations in a house engraving style (fictional characters and figures without a free photo). |
+| **English localisation** | Interface, 35 briefings, 75 requests (217 options + delayed letters), 10 endings, 4 successors, 14 operation cards, all 91 scene scripts and all 82 archive entries. Fallback is always announced. |
+| **Accessibility** | Automated Playwright audit (0 failures / 11 checks: landmarks, headings, names, AA contrast, visible focus, skip link, modal focus trap, reduced motion, 200% text reflow), keyboard play, 132% text scale and 390×844@132% mobile support. |
+| **Atmosphere & persistence** | Original procedural score and SFX in Web Audio (mute, music/effects volume, reduced sound), autosave with corruption recovery, separate guided save, Tauri v2 desktop wrapper. |
+
+### Screens
+
+| | |
+|---|---|
+| ![Start screen — A História Original](docs/media/screenshots/01-start-guided.webp) **Start screen** — the campaign and the separate guided history | ![Newspaper briefing](docs/media/screenshots/02-briefing.webp) **Briefing** — period newspaper, lead, memo and historical currents |
+| ![Scene with portrait](docs/media/screenshots/03-scene-portrait.webp) **Scenes** — beats, documents and speaking portraits | ![Operation plan panel](docs/media/screenshots/04-plan-panel.webp) **Teatro de Operações** — plan funding, commander, intelligence, forecast |
+| ![Theatre verification](docs/media/screenshots/05-theatre-verify.webp) **Theatre map** — schematic SVG map, beats, verified progress and grade | ![Guided council](docs/media/screenshots/06-guided-council.webp) **Guided council** — read-only historical decisions |
+| ![PREC council](docs/media/screenshots/07-prec-council.webp) **PREC** — political decisions of 1974–76 | ![Ending](docs/media/screenshots/08-ending.webp) **Endings** — the whole record decides where the country lands |
+| ![Archive](docs/media/screenshots/09-archive.webp) **O Arquivo** — 82 cross-linked entries | ![Photograph with credit](docs/media/screenshots/10-archive-photo-credit.webp) **Historical photographs** — free licences, with credit and source links |
+| ![Illustrated portrait](docs/media/screenshots/11-archive-illustration.webp) **Original illustrations** — fictional characters and figures without a free photo | |
+
+---
+
+## Play it
+
+**In the browser (no install):** [santolass06.github.io/guerra-colonial](https://santolass06.github.io/guerra-colonial/) — built automatically from `master` by GitHub Actions and served from GitHub Pages.
+
+**Local development** (Node 20+):
 
 ```bash
 npm install
 npm run dev        # http://127.0.0.1:5173
-npm run build      # typecheck + production build (dist/)
-npm run preview    # serve dist/ on http://127.0.0.1:4173
-npm test           # simulation core tests (Vitest)
-npm run proof      # end-to-end Playwright proof -> proof/*.png + proof/summary.json
-npm run check      # typecheck + lint (0 warnings) + tests + build + a11y audit
+npm run build      # production web build in dist/
+npm run preview    # serve dist/ at http://127.0.0.1:4173
 ```
 
-The proof script expects a Chromium binary: set `CHROME_PATH` or let it pick the cached Playwright Chromium.
+**Checks and evidence:**
 
-## What is in the slice
-
-- **Seat:** António de Oliveira Salazar, President of the Council (also Minister of Defence from April 1961), January 1961 – 1974: first as Salazar, then from 1969 as the successor chosen by alignment in 1968. History is the base; the player may diverge.
-- **Structure:** prologue (Santa Maria hijacking) + 24 quarterly turns (4 months each): 1961 I–III ("O Ano Horrível"), 1962 I–III ("O Ano da Prova"), 1963 I–III ("O Ano da Guiné"), 1964 I–III ("O Ano dos Três Teatros"), 1965 I–III ("Orgulhosamente Sós"), 1966 I–III ("O Ano Longo"), 1967 I–III ("O Ano das Águas") and 1968 I–III ("A Cadeira Vazia") — followed by six annual turns: 1969 ("A Primavera"), 1970 ("O Ano das Grandes Operações"), 1971 ("A Autonomia Progressiva"), 1972 ("O Plano de Senghor"), 1973 ("O Cerco") and 1974 ("O 25 de Abril") — and, if 1974 ends with 25 April, a negotiated peace or a democratic transition, **Livro VI — PREC (1974–76)**: five periods (Abr–Set 1974 "A Junta e a maioria silenciosa", Out 1974–Mar 1975 "O 11 de Março", Abr–Jul 1975 "O 25 de Abril de 1975", Jul–Nov 1975 "O Verão Quente", Dez 1975–Abr 1976 "A Constituição"). A closed fist or a military junta in 1974 keeps its own dark epilogue and skips Livro VI.
-- **81 authored scenes, played beat by beat:** dialogue blocks reveal on click, each speaker with a portrait; after choosing, a **"some days later" interlude** with the fictional chief of staff (Dr. Nuno de Vasconcelos) or private secretary (D. Helena de Sousa) precedes the consequence. Scenes: Santa Maria, Baixa do Cassange, the March 1961 UPA attacks, the Abrilada, the first troops, UNSC Resolution 163, Goa («Trinta e seis horas»), the year-end balance, the 1962 academic crisis and Caetano, the Labour Code and the settlers, Estudos Gerais/literacy, the war's force mix, the Palácio Foz reception, the Overseas Council, Moreira's dismissal — plus four consequence scenes tied to the requests and the cast: «Gente que vem de longe» (May 1961), «O que se semeou» (Nov 1961), «O que o Norte pede» (Mar 1962), «Notícias do Leste» (Aug 1962) and «O Natal de 1962» (Dec 1962) — where the people behind the requests come to the office, write letters or send word of what was granted or refused. Book II opens in 1963 with the Guinea front: «Tite» (23 Jan 1963), «A voz da África» (OAU, May 1963), «Não está para venda» (UNSC 180 and Salazar's 12 Aug 1963 broadcast, including the «acto solene e público» seed) and «Onze de Dezembro» (UNSC 183). Book III (1964–65) adds Tridente, «Comando unido em Bissau» (Schulz, May 1964), «Chai» (FRELIMO opens the third front, 25 Sep 1964), «Treze de Fevereiro» (Delgado's murder, 1965), «Orgulhosamente sós» (18 Feb 1965), «Águia» (Maconde plateau, 1965) and «Onze de Novembro» (Rhodesian UDI and UNSC 218). Book IV (1966–68) adds «Tchocué do Muangai» (UNITA, 1966), «Tropas da terra» (Africanisation and IT tax), «Resolução 226», «Os que partem» (emigration), «A Igreja dividida», «Sector F» and «As cheias» (1967), «Spínola em Bissau» and «A queda no Estoril» (1968) and «A Cadeira Vazia» (stroke, Tomás's choice, succession by alignment). Book V (1969–74) adds «A Primavera», «O Ano das Grandes Operações» (Nó Górdio, Mar Verde, death of Salazar), «Autonomia progressiva» (Lei 3/71), «O Plano de Senghor», «O Cerco» (Wiriyamu, Guinea-Bissau independence, the captains' movement, oil shock) and «O 25 de Abril». Each quarter closes with a quiet **private-life scene** at the residence of São Bento (twenty-four in all, from «A casa de São Bento» to «O jornal de D. Emília», covering 1961–68), with the fictional household — D. Emília Pais (housekeeper), Dr. Antero Guedes (old friend and doctor) and Sr. Joaquim Rebola (chauffeur) — reacting to the quarter's private choices. Book VI adds ten PREC scenes (two per period): the National Salvation Junta, the «silent majority» crisis of 28 September 1974, 11 March 1975, the MFA–Parties Pact and the 25 April 1975 election, the Constituent Assembly, the return of the retornados, the Hot Summer, 25 November 1975, the 1976 Constitution and the 25 April 1976 elections.
-- **Requests instead of envelopes (Pedidos do trimestre):** each quarter opens 2–7 concrete letters/dossiers from named people (7 in 1961 I, 2 in each later quarter; 75 requests in all, including 10 PREC decisions — 1963–65 add the Governors of Guinea and Mozambique, Schulz, Silvino Silvério Marques, captain Mendes, Dr. Mbala, Franco Nogueira, D. Aida, the PIDE inspector Lobo and the fictional teacher D. Amélia Mucavele) — the Governor-General of Angola, the commander in Angola, a missionary, a teacher, a settler, a PIDE inspector, a conscript's mother, and others (7 in the first quarter; recurring fictional and real characters). For each request the player chooses to grant, grant in part, or refuse. Decisions cost money from the Treasury and bear fruit — or come back as grief — as delayed letters in the inbox one or two quarters later, and as scenes with the people affected (with conditional dialogue blocks reacting to the answers given). No abstract budget envelopes, no instant stat pop-ups.
-- **Historical sentiments and alternative events (cross-era layer):** six historical currents — Nacionalistas e base do regime, Católicos, Colonos e africanistas, Republicanos e democratas, Socialistas e comunistas, and **Monárquicos e Causa do Rei** — live in state (0–100), drift each quarter from the player's decisions and are shown on the briefing card «Sentimentos históricos» with qualitative bands; the quarterly report names the largest moves. When a current and its conditions reach a threshold, one of **six authored alternative events** is queued before the turn's regular scenes, once per playthrough: **A causa do Rei** (monarchist restorationist opening), **A greve que parou o Tejo**, **A Igreja na rua**, **Os colonos levantados**, **A Frente Democrática** and **A Liga da Nação** — each with beats, choices, effects on currents/meters, flags and consequences (speakers fictional). The engine (`src/sim/sentiments.ts`) is era-agnostic: the post-25-April **PREC (1974–76)** era config and five alternative-event blueprints (`democracia1976`, `republica-popular`, `ordem-conservadora`, `guerra-civil`, `presidencialismo-spinolista`, including a monarchist «A Coroa como saída» path) are ready in `src/content/era1974/sentiments.ts`; design in `plan/sentiments-and-alternative-events.md`.
-- **Livro VI — PREC (1974–76) and five post-PREC endings:** after 25 April 1974 (arrivals `abril`, `acordo` or `democracia`), the campaign continues into the PREC with **six era-specific currents** (0–100, drifting each period from decisions and institutions, shown on the briefing card): Monárquicos e direita tradicional, Católicos, Republicanos e moderados, Comunistas e esquerda revolucionária, Conservadores e spinolistas, Retornados e colonos. Four **PREC alternative events** — «A Coroa como saída», «A Marcha da Maioria Silenciosa», «Todo o Poder aos Trabalhadores», «O País Dividido» — are triggered by those currents and the player's record once per playthrough. Each of the five periods has **two authored scenes and two political decisions** (ten decisions in all; no war-room allocations, no contos cost — the currency is power), with delayed letters, a political report and warnings. **Five post-PREC endings** computed from flags, currents and meters: **A República dos Cravos** (`democracia1976`), **A República Popular** (`republica-popular`), **A Ordem Restaurada** (`ordem-conservadora`), **O País Dividido** (`guerra-civil`) and **O Presidente-Soldado** (`presidencialismo-spinolista`). Random 300-run distribution (including legacy `punho`/`junta`): ordem-conservadora 98, junta 52, presidencialismo-spinolista 52, punho 37, república-popular 29, guerra-civil 28, democracia1976 4 — all five PREC families reachable, plus the two 1974 dark epilogues (democracia1976 is no longer a passive fallback: strongman, revolutionary and postponed-election choices are honoured; the scripted/proof path reaches it).
-- **Book V (1969–74) and five final endings:** play continues as the 1968 successor (shown on the 1969 briefing: «Presidente do Conselho: …»). Six annual turns: the Marcelista Spring and the Liberal Wing, Nó Górdio and Mar Verde, the 1971 constitutional revision and the real-or-token «progressive autonomy», Senghor's plan (Cap Skiring 1972), Cabral's murder, Wiriyamu, Guinea-Bissau's independence and the captains' movement (1973), and 25 April 1974 with decolonisation (Lei 7/74, Algiers, Lusaka). 12 new requests (65 total), 3 new operations (Mar Verde, Nó Górdio, Marosca — 14 total), 6 regime/crisis scenes. **Five final endings** computed from the whole 1961–74 record and the last choice: **O 25 de Abril** (abril), **A Paz Negociada** (acordo), **A Democracia Conquistada** (democracia), **O Punho Fechado** (punho) and **A Junta Militar** (junta); random 300-run distribution of the 30-turn 1961–74 run (before the PREC extension): acordo 79, abril 79, democracia 49, punho 51, junta 42. (The 35-turn 1961–76 distribution is listed in the PREC bullet above.)
-- **Book IV (1966–68) and succession by alignment:** UNITA in the East, Africanisation + IT tax, UNSC 226, emigration, Church divided, Sector F/Tete, the 1967 floods, Spínola in Bissau (May 1968), the fall at Estoril (3 Aug), the stroke (16 Sep), Tomás's exoneration and nomination (26 Sep) and the successor taking office (27 Sep). `computeSuccessor` maps the record to one of four documented contenders: **Marcelo Caetano** (guerra/reform without Moreira), **Adriano Moreira** (strong reform record with Moreira kept/empowered), **Franco Nogueira** (punho) or **General Venâncio Deslandes** (golpe/military tutelage); the epilogue shows a full successor card with seeds for 1969–74.
-- **Book III (1964–65):** second and third fronts active (Guiné and Moçambique theatre boards), eight operations including Tridente (1964) and Águia (1965), seven 1964–65 scenes, twelve new requests with delayed letters, six new private scenes, and 1965 epilogue families with seeds for 1966–74.
-- **Guiné and Book II (1963):** second front opened at Tite (23 Jan 1963); Guinean theatre values on the briefing; two 1963 operations (river patrols in Guinea; aldeamentos in Angola); four 1963 scenes plus three private ones; six new requests with delayed letters; 1963 epilogue families (A Semente / A Obra Instalada / O Punho Fechado / A Cadeira Treme) with seeds for 1964–74.
-- **Teatro de Operações — rollout 1 (Tridente, Mar Verde, Águia, Nó Górdio):** operations with a theatre profile open a **«Plano da operação»** panel in the War Room — funding source (ordinary budget, reserved funds, settlers/business, discreet foreign support, local requisition), commander, intelligence level (minimal / standard / reinforced) and, for secret operations, a cover story — with a qualitative forecast and exposure-risk band. A deterministic five-grade outcome (`falha`, `parcial`, `historico`, `sucesso`, `excepcional`) is computed from the plan and context; the historical plan at baseline reproduces the documented baseline, and any other result is flagged **História alternativa**. After the report, **TheatreView** presents the operation beat-by-beat over an original schematic SVG map (animated routes and points; three base maps: Guiné/Como, Conacri, Cabo Delgado/Tete), with phase rail, accessible text timeline, «Saltar» and reduce-motion support, and a phase-verification card. **Tridente** (public, 1964) runs launch and next-turn Cachil withdrawal phases; **Mar Verde** (secret, 1970) uses reserved funds, a cover story, no public credit, an exposure-risk check, UNSC 290/OAU condemnation and the historical baseline (26 prisoners freed, Touré survives, Cabral absent, 3 dead/9 wounded); **Águia** (public, 1965) runs the Maconde plateau sweep and the next-turn aftermath; **Nó Górdio** (public, 1970) runs the encirclement of the abandoned bases and the FRELIMO shift to Tete. A briefing «Teatro de Operações» card tracks active/completed operations. The remaining 10 operations await rollout; design in `plan/teatro-de-operacoes.md`, history in `research/history/2026-12-16-operations-dossier.md`.
-- **Language (PT/EN, phase 2a):** language switch in Settings (persisted with settings; sets `html lang` to `pt-PT`/`en`). English covers the whole interface chrome — start screen, prologue letter, top bar, settings, help, briefing/epilogue headings and controls, scene and war-room controls, report headings, archive chrome — via a typed dictionary (`src/i18n.tsx`, parity tested). English narrative now also covers **all ten endings (five 1961–74 arrival endings and five post-PREC endings), all four successor cards, all fourteen operation cards (with requirements), the prologue scene (blocks, choices, outcomes, interlude) and the turn-0 briefing** (`src/content/era1961/en.ts`, with per-item fallback to Portuguese and a visible notice when an item is untranslated). Phase 2b adds **all 35 newspaper briefings (January 1961 – April 1976, including PREC turns 30–34 and the dynamic turn-1 lead/sub)** to the English layer. Phase 2b also translates **all 75 requests — 65 of 1961–74 plus 10 PREC decisions of 1974–76** — title, role, summary, letters, option labels and delayed consequence letters (with translated inbox letters when a translated request's answer arrives) — with role translations for the recurring cast and PREC actors (`tests/i18n.test.ts`, `tests/i18n-prec.test.ts`), the **10 PREC scenes** and the **19 legacy scenes of 1961–63** (`t0_cassanje`–`t5_natal`) — **30/81 scripted scenes in EN**, with parity tests (`tests/i18n-scenes.test.ts`), and **all 82 Archive entries** (`src/content/era1961/enCodex.ts`, `tests/i18n-codex.test.ts`, wired into the Archive UI). Remaining long-form narrative (51 scripted scenes, 10 alternative events, 8 theatre scenes, 24 private scenes/notes, bond notes) stays Portuguese with the fallback notice; phase 2b continues.
-- **Relationships (Relações):** four qualitative bonds on the briefing card — D. Emília Pais, Dr. Antero Guedes, D. Helena de Sousa and Capitão Álvaro Mendes — derived from private-life choices and answers to Mendes's requests (Íntima/Leal/Cordial/Distante, Amigo de sempre/Afastado, etc.), each with its own note; validated by tests.
-- **RTP credited references:** after the CEO's direction to use RTP material with credit, the Archive now cites RTP with credit and outbound links (RTP Arquivos entry, 12 August 1963 declaration on RTP Descolonização Portuguesa, RTP Ensina on 25 April) in a «Fontes externas creditadas» block — no RTP video/audio/image files are copied or embedded; **Media policy D16 (2026-12-17, free-first):** no paid RTP quote/licence and no RTP media embeds; credited outbound links only. Freely licensed material (PD, CC0, CC BY, CC BY-SA) with credit is used, such as the 15 historical portrait photographs from Wikimedia Commons (`research/assets/2026-12-17-portrait-photos.md`); fictional characters and figures without a free photograph receive original SVG illustrations made in code. Memos: `research/sources/2026-12-16-rtp-licensing.md`, `research/sources/2026-12-17-rtp-clip-shortlist.md` (record only).
-- **Private life (A casa de São Bento):** a fictional household around the historically austere Salazar, flagged as fiction in the codex. Twenty-four private-life scenes (one per quarter, 1961–68) offer choices of rest, friendship, staff and solitude; two qualitative indicators, **Saúde** and **Casa**, are shown on a briefing card and in the epilogue. Neglecting rest can leave the President exhausted — a warning plus Authority −0.5 each quarter — while genuine vigour steadies his hand (Authority +0.3). The private layer never presents undocumented intimacy as history; any such content would be counterfactual and flagged (CEO decisions D12/D15).
-- **War room (the rest):** set the contingent for Angola; split **100% of military effort across Exército / Força Aérea / Fuzileiros e Comandos** and **100% of doctrine across Mobilidade / Ocupação / Acção psicológica** (affinity coherence 60–126% effectiveness); authorise up to two historically grounded operations with troop/doctrine/branch requirements, costs and next-quarter effects (fourteen operations across 1961–74, including river patrols and Tridente, Águia, local recruitment, Sector F, Mar Verde, Nó Górdio and the secret Marosca reprisal in Tete). Two additional theatre boards, **Guiné** (1963) and **Moçambique** (Sep 1964), have their own control, guerrilla, support and drift, shown on the briefing. A statistical three-theatre model (Angola active in this slice) resolves each quarter.
-- **National meters:** Treasury reserves, Economy, Authority, Army, Opinion, International standing, Internal order. Coup risk is **hidden**: the briefing shows a qualitative "clima nos quartéis" line; warnings surface in reports and scenes.
-- **Consequences:** quarterly report, human cost, press echoes, warnings, and a layered ending system composed from the player's flags and decision history: five 1961–74 outcomes (`abril`, `acordo`, `democracia`, `punho`, `junta`; the first three continue into PREC), five post-PREC endings (`democracia1976`, `republica-popular`, `ordem-conservadora`, `guerra-civil`, `presidencialismo-spinolista`), and four successors.
-- **Archive (fixed size, cross-linked):** 82 sourced entries on people, institutions, terms and events (including entries for every historical current — Monárquicos e a Causa do Rei, Nacionalistas e integralismo, Católicos, Colonos e africanistas, Republicanos/democratas/socialistas — and six for Livro VI: PREC, 11 de Março de 1975, Assembleia Constituinte de 1975, Verão Quente e violência política, 25 de Novembro de 1975 and Constituição de 1976); clicking terms in scenes (Cotonang, UPA, FNLA, GRAE, MPLA, PAIGC, OIT, colunas e picadas, sanzalas, Fuzileiros, PIDE) opens the entry; entries link to each other; fiction flagged. Portraits: 8 freely licensed historical photographs (Salazar, Tomás, Moreira, Galvão, Delgado, Cabral, Neto, Holden Roberto) with photographer credit underneath; all other portraits are illustrations with no photographer credit (fictional characters marked). Place photographs: 5 freely licensed images in the Archive, each with credit and date/view label — Lisboa (Deensel, CC BY 2.0), Luanda (David Stanley, CC BY 2.0, 2015), Goa/Panaji (Fredericknoronha, CC BY-SA 4.0), Bissau (VOA Português, public domain, 2014), Maputo (Andrew Moir, CC BY 2.0); media manifest in `research/sources/places-manifest.json`.
-- **UX/accessibility:** automated Playwright accessibility audit (`npm run a11y`, also part of `npm run check`; report in `proof/a11y-report.json`, notes in `plan/a11y-audit.md`) covering names, landmarks, heading order, contrast (AA), visible keyboard focus, skip link, modal focus trap/restore, reduced motion and 200% reflow; full keyboard play; focus management, live region; responsive down to 390px at 132% text; pre-1990 Portuguese orthography enforced by `tests/orthography.test.ts`; PT-PT; explicit **Guardar** (toast), **Menu** (title screen with Continuar, confirmation before discarding a save), **Ajuda** ("Como ler o gabinete" legend of every meter, Angola numbers and the two text registers), **Definições** (text scale, reduce motion, mute/M, music/effects volume, reduced sound) reachable from the title screen; autosave; beat-by-beat dialogue; keyboard-only play; focus management, live region, focus-trapped modals; responsive down to 390px at 132% text.
-- **Audio (v0, procedural):** generative score and UI sound synthesised live with Web Audio (no audio files, no dependencies): main motif («A Cifra da Governo»), per-phase cues with longer cycles and octave/rhythm variation, tension layer driven by coup risk, ducking under scenes/overlays, and paper/stamp/tick/boom effects. Production brief for recorded cues: `plan/sound-brief.md`.
-
-Working title: **1961 · O Ano Horrível** (the game's final name is an open CEO decision, Q16).
-
-## Desktop build (Tauri v2)
-
-The same web build runs as a native desktop app via **Tauri v2** (`src-tauri/`): Rust entrypoint, strict production CSP, minimal `core:default` capability, icons generated from `public/favicon.svg`, and a Linux `.deb` bundle.
-
-- Requirements: Rust ≥ 1.77, WebKitGTK 4.1 + GTK 3 (Linux), and `cargo-tauri` 2.x (`cargo install tauri-cli` or the preinstalled binary).
-- Commands: `npm run desktop:dev` (Vite dev + native window), `npm run desktop:check` (fast `cargo check`), `npm run desktop:build` (release bundle; use `cargo tauri build --debug --bundles deb` for a quick debug `.deb`).
-- Verified in the build environment: `cargo build` and `cargo tauri build --debug --bundles deb` produced a 48.93 MiB `.deb`; config/icon/CSP guards live in `tests/desktop.test.ts`; notes and limits in `plan/desktop-packaging.md` (no display available for a visible-window smoke test; code signing and Windows/macOS bundles pending native runners).
-
-## Architecture
-
-```
-src/
-  sim/        headless deterministic simulation core
-    types.ts  state, orders, effects, report types
-    rng.ts    seeded RNG + hashing
-    sentiments.ts  era-agnostic historical currents + alternative-event queueing
-    theatre.ts  operation profiles, scoring/grades, exposure risk, plan validation
-    engine.ts scenes flow, effects, war model, budget, reports, theatre cues, endings flow
-  content/era1961/   content pack ("era x seat")
-    scenes.ts, briefings.ts, operations.ts, endings.ts, codex.ts
-    sentiments.ts, altEvents.ts  six currents, quarterly drift, six alternative events
-    theatre/  Teatro de Operações pilots: maps, Tridente, Mar Verde profiles/scenes
-  content/era1974/   Livro VI — PREC (1974–76): sentiments + drift, briefings, requests, scenes, altEvents, endings, reports
-  ui/         React components + stylesheet
-tests/sim.test.ts   10 tests: determinism, balance sanity, endings, save/load, validation
-scripts/proof.mjs   Playwright end-to-end proof, screenshots into proof/
-scripts/calibrate.ts war-model calibration harness (vite-node)
-plan/         product bible, core loop, quality bar, decisions, lessons, context
-research/     quality research, history dossiers, writing review
+```bash
+npm run check      # typecheck + ESLint 0 warnings + Vitest + build + a11y audit
+npm run proof      # full Playwright playthrough: screenshots + proof/summary.json
+npm test           # Vitest only (19 suites, 133 tests)
+npm run desktop:build   # Tauri v2 desktop bundle (Rust toolchain required)
 ```
 
-**Invariants:** `src/sim` never imports React/DOM; state is plain JSON (save/load = JSON round trip); turn resolution is deterministic for a given seed + orders; content is data + authored text, so new seats and eras plug into the same core.
+The Playwright proof plays the campaign turn by turn in the browser — 35 turns, 82 scenes, 14 operations, PREC, epilogue, guided mode, language switch, modals, autosave reload and mobile 390×844@132% — and fails on any console error or horizontal overflow. The latest run is recorded in [`proof/summary.json`](proof/summary.json), with screenshots in [`proof/`](proof/).
 
-## Status (v0.1 vertical slice)
+**Quality & planning docs:** [`plan/quality-bar.md`](plan/quality-bar.md) · [`plan/verification-plan-2026-12-17.md`](plan/verification-plan-2026-12-17.md) · [`research/qa/`](research/qa/) (independent Game Tester Parts I–III and exhaustive hypothesis testing) · [`research/ux/`](research/ux/) (UX & accessibility review) · [`research/history/`](research/history/) (dossiers and verification passes).
 
-- Simulation core: Livros I–VI, 93/93 tests passing across 17 suites (sim, balance, persist, orthography, audio, places/content, private life, desktop, i18n, i18n-prec, i18n-scenes, i18n-codex, sentiments, prec, operations, theatre, agent-docs); balanced across 35 turns so that all five PREC ending families plus the two 1974 dark epilogues (`punho`, `junta`) are reachable in random play (300 runs), historical-like play leaves a persistent insurgency, strong militarist play still pays heavily, neglect collapses control, reform/hardline records reach distinct arrivals, and all six 1961–74 + four PREC alternative events fire within 80 seeded random runs.
-- UI: complete flow from start to epilogue, archive, settings, autosave; Playwright proof covers all 81 scripted scenes and 35 turns (including the five PREC periods with their decision room and political reports), the historical-sentiments cards for 1961–74 and 1974–76, driven alternative events («A causa do Rei» and «Todo o Poder aos Trabalhadores») on injected saves, the Tridente/Mar Verde/Águia/Nó Górdio plan panels and theatre phases with schematic maps/verification cards, the briefing theatre card, any alternative events triggered during the run, the 1968 successor heading on the 1969 briefing, the succession card and the PREC ending «A República dos Cravos» (255 screenshots, 0 console errors, 0 overflow).
-- Not yet included: recorded music (procedural score v0 is in), Teatro de Operações rollout to the remaining 10 operations (Tridente, Mar Verde, Águia and Nó Górdio done — design in `plan/teatro-de-operacoes.md`, dossier in `research/history/2026-12-16-operations-dossier.md`), English localisation of remaining long-form narrative (51 scripted scenes, 10 alternative events, 8 theatre scenes, private/bond notes), remaining Game Tester follow-ups (deeper war/Treasury/ending balance, L3 dead flags, L5 transient progress persistence, rest of EN chrome; report in `research/qa/2026-12-16-game-tester-report.md`), other seats/eras (Governor, Officer, movements; 1933, 1936, 1976+), deeper relationship scenes (D12/D15), manual screen-reader and visible Tauri window smoke tests. See `plan/CONTEXT.md` for the next frontier.
+---
+
+## Under the hood
+
+- **Engine:** deterministic, DOM-free TypeScript simulation (`src/sim/`) — 35-turn state machine, statistical three-theatre war model, historical sentiments layer, theatre operations scoring and seeded exposure rolls, PREC resolution, save validation and migration.
+- **Content:** authored Portuguese data modules (`src/content/era1961/`, `src/content/era1974/`, `src/content/era1961/theatre/`) plus the English layer (`en.ts`, `enCodex.ts`) and the audited guided policy (`guided.ts`).
+- **UI:** React 19 + Vite, hand-written CSS in the game's paper-and-ink palette, original SVG maps, playable fonts (Barlow Condensed, EB Garamond, Playfair Display, Special Elite).
+- **Desktop:** Tauri v2 wrapper in `src-tauri/`.
+
+```text
+src/sim/         deterministic engine, sentiments, theatre, persistence
+src/content/    era1961 + era1974 narrative, guided policy, theatre profiles, EN layer
+src/ui/          screens, modals, maps, portraits, guided council
+src/audio/       procedural Web Audio score and effects
+src-tauri/       Tauri v2 desktop shell
+scripts/         proof.mjs, a11y-audit.mjs, QA harnesses
+tests/           Vitest (19 suites, 133 tests)
+plan/            context, playbook, decisions, designs, verification, release docs
+research/        history dossiers, QA reports, UX review, sources, media manifests
+proof/           Playwright screenshots and summary.json
+docs/media/      README hero art, demo video/GIF and screenshots
+```
+
+---
+
+## Media, credits and historical stance
+
+- **Free-first media policy (D16):** no paid RTP licence and no RTP media embeds. RTP pages appear only as credited outbound links. Freely licensed material — public domain, CC0, CC BY, CC BY-SA — is used with author, licence and source credit; 18 historical photographs from Wikimedia Commons carry their credits in the Archive and in the Credits modal.
+- **Original illustrations:** fictional characters and historical figures without a free photograph receive original SVG illustrations made for this project (no photographer credit). The 26 illustrations and 18 photographs together cover every portrait in the game.
+- **Rights and notices:** see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) and [`research/sources/2026-12-17-credits-final.md`](research/sources/2026-12-17-credits-final.md). Original content © André Santos; a project licence/EULA is still a CEO decision.
+- **Historical fiction, not endorsement:** facts, numbers, names and documented words are researched and cited in [`research/history/`](research/history/); dialogues and private-life scenes are fiction built on documented facts, and every alternate-history outcome is flagged in play. Playing the government or a movement is not an endorsement of its actions.
+
+## Roadmap
+
+- **Now — Lisbon seat (1961–1976):** complete Books I–VI, guided mode, 14 theatre operations, PT/EN and the desktop wrapper.
+- **Next — the three remaining perspectives (D18):** **Governor of a theatre** (Angola, Guiné, Moçambique), **Officer on the ground**, and **Liberation movement leadership** — including the **rebel officer** perspective inside the liberation movement. Further perspectives are expansions, not core. Design dossier: [`plan/seats-expansion.md`](plan/seats-expansion.md).
+- **Then — earlier eras (D17):** backwards to the 1908 regicide — **1936–45 Estado Novo & Second World War**, then **1910–26 First Republic with the 1908 regicide as opening**.
+- **Then — post-25 April expansions:** **1976–86 «A Democracia Conquistada»** as the first extraordinary expansion; later decades only as discrete anthology scenarios.
+
+## Português
+
+**1961 · O Ano Horrível** é um jogo de estratégia narrativa sobre a Guerra Colonial (1961–1974) e o PREC (1974–1976), em português anterior ao Acordo Ortográfico de 1990 e com camada inglesa. Joga-se em Lisboa, na pele de Salazar e do seu sucessor, ao longo de 35 turnos: jornais, cenas ilustradas, 75 pedidos com cartas diferidas, três teatros de guerra, **14 operações** com plano e mapa próprios, correntes históricas, acontecimentos alternativos, o PREC e sete finais. O **modo guiado «A História Original»** percorre a História documentada sem escolhas nem desvios. Joga já no browser: [santolass06.github.io/guerra-colonial](https://santolass06.github.io/guerra-colonial/).
+
+---
+
+<div align="center">
+
+*Livros I–VI · 1961–1976 · Um jogo de estratégia narrativa feito com células de História, Redacção, Design, Arte, Engenharia, Localização, Som e QA — sob a direcção do CEO André Santos.*
+
+[![Hero EN](docs/media/hero-en.png)](docs/media/hero-en.png)
+
+</div>
