@@ -69,7 +69,7 @@ describe('UX/a11y copy keys and content guards', () => {
 
   it('keeps every codex wiki link and codex portrait mapping pointing to an existing entry', () => {
     const ids = new Set(CODEX.map((c) => c.id));
-    expect(CODEX).toHaveLength(82);
+    expect(CODEX).toHaveLength(93);
     const wikiRe = /\[\[([a-z0-9-]+)(?:\|[^\]]+)?\]\]/g;
     for (const entry of CODEX) {
       for (const p of entry.paragraphs) {

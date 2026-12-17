@@ -151,8 +151,10 @@ export const CODEX: CodexEntry[] = [
     category: 'Cronologia e lugares',
     name: 'O assalto ao Santa Maria',
     kicker: '22 de janeiro a 2 de fevereiro de 1961',
+    aliases: ['Santa Maria', 'Santa Liberdade'],
     paragraphs: [
       'O paquete Santa Maria, da Companhia Colonial de Navegação, é tomado na madrugada de 22 de janeiro de 1961 por cerca de duas dezenas de homens do DRIL, liderados pelo capitão Henrique Galvão. Seguiam a bordo cerca de 600 passageiros e 350 tripulantes; um oficial morre ao resistir. O navio é rebaptizado "Santa Liberdade" e, depois de dias de busca internacional, entra no Recife a 2 de fevereiro. Os assaltantes recebem asilo no Brasil; o navio regressa a Lisboa a 16 de fevereiro.',
+      'Era um paquete transatlântico da carreira de Lisboa para a Venezuela, Curaçau e Miami. O assalto do DRIL, conhecido como operação «Dulcineia», não era pirataria comum: pretendia denunciar o Estado Novo à opinião internacional. Para o Governo de Salazar, foi um acto de pirataria e de banditismo ao serviço de interesses estrangeiros; para a oposição, uma denúncia pública do regime. No jogo, o desaparecimento do navio abre a cena de abertura e o briefing de Março de 1961.',
     ],
   },
   {
@@ -856,6 +858,127 @@ export const CODEX: CodexEntry[] = [
       'A 25 de Abril de 1976 realizaram-se as primeiras eleições legislativas livres em cinquenta anos; o PS foi o partido mais votado e Mário Soares formou Governo. A 27 de Junho, Ramalho Eanes foi eleito Presidente da República. A descolonização completara-se: Moçambique independente a 25 de Junho de 1975, Cabo Verde a 5 de Julho, São Tomé e Príncipe a 12 de Julho, Angola a 11 de Novembro; Timor-Leste proclamou a independência a 28 de Novembro de 1975 e foi invadido pela Indonésia a 7 de Dezembro.',
     ],
     aliases: ['Constituição de 1976'],
+  },
+  {
+    id: 'g3',
+    category: 'Instituições e termos',
+    name: 'Espingarda G-3',
+    kicker: 'Espingarda automática de ordenança · 1961–1974',
+    aliases: ['G-3', 'G3'],
+    paragraphs: [
+      'Espingarda automática de origem alemã (Heckler & Koch G3), de calibre 7,62×51 mm NATO, derivada da CETME espanhola e adoptada pela Bundeswehr em 1959. Portugal recebeu os primeiros lotes em 1961, designados m/961, e a partir de 1962 passou a produzi-la sob licença na Fábrica Militar de Braço de Prata, em Lisboa, onde quase 300 mil exemplares foram fabricados até 1974.',
+      'Foi a arma portátil básica das forças portuguesas nas três frentes de África — Exército, Fuzileiros e Força Aérea — e só em 1965 foi oficialmente classificada «arma regulamentar». Mais pesada e de calibre mais potente do que a AK-47, com carregador de 20 munições, era considerada robusta e simples de instruir conscritos; em 1974, soldados do MFA exibiram-na com cravos, ligando-a à Revolução dos Cravos.',
+    ],
+  },
+  {
+    id: 'ak47',
+    category: 'Instituições e termos',
+    name: 'AK-47',
+    kicker: 'Fuzil de assalto soviético · anos 60–70',
+    aliases: ['AK-47', 'AK47', 'Kalashnikov'],
+    paragraphs: [
+      'Fuzil de assalto soviético concebido por Mikhail Kalashnikov e adoptado pelo Exército Vermelho em 1949, no calibre 7,62×39 mm. A União Soviética, os países do Pacto de Varsóvia e a China produziram e forneceram grandes quantidades deste tipo — incluindo cópias como o Type 56 chinês — a Estados aliados e a movimentos de libertação durante a Guerra Fria.',
+      'Na África lusófona, o PAIGC, o MPLA e a FRELIMO usaram-no sobretudo a partir de meados dos anos 60, ao lado de carabinas SKS, PPSh e outras armas. Mais leve do que a G-3 e com carregador de 30 munições, dava mais fogo automático em combate próximo, embora tivesse menor alcance e potência; as fontes portuguesas consideram-no a arma mais comum da guerrilha. Não foi, porém, a única arma dos movimentos: no início da luta usaram-se espingardas de repetição e armas de origem diversa, e mais tarde surgiram lança-granadas RPG e outras armas pesadas.',
+    ],
+  },
+  {
+    id: 'alouette-iii',
+    category: 'Instituições e termos',
+    name: 'Alouette III',
+    kicker: 'Helicóptero ligeiro · Sud Aviation / Aérospatiale · 1963–1974',
+    aliases: ['Alouette III', 'Alouette'],
+    paragraphs: [
+      'Helicóptero ligeiro de origem francesa, projectado pela Sud Aviation (depois Aérospatiale, SE 3160) e usado pela Força Aérea Portuguesa a partir de 1963, ano em que chegaram a Angola os primeiros aparelhos; até 1975 foram adquiridos 142 exemplares. Podia levar cinco militares equipados ou duas macas e foi equipado com um canhão lateral de 20 mm para apoio de fogo. O Alouette II, anterior e mais pequeno, servira desde 1961 na ligação e evacuação sanitária.',
+      'Apesar da vulnerabilidade a armas ligeiras e antiaéreas, o Alouette III deu às forças portuguesas uma mobilidade inédita em Angola, na Guiné e em Moçambique: heliassaltos, transporte de tropas, evacuação sanitária, reconhecimento e apoio de fogo. No jogo aparece nos golpes de mão dos fuzileiros e em operações como Nó Górdio, muitas vezes na evacuação de feridos. Para os movimentos, tornou-se um alvo frequente quando receberam armas antiaéreas, como os Strela-2 soviéticos em 1973.',
+    ],
+  },
+  {
+    id: 'puma',
+    category: 'Instituições e termos',
+    name: 'Puma SA-330',
+    kicker: 'Helicóptero médio de transporte · Sud Aviation / Aérospatiale',
+    aliases: ['Puma', 'SA-330', 'SA 330'],
+    paragraphs: [
+      'Helicóptero médio de transporte francês, desenvolvido pela Sud Aviation (depois Aérospatiale) como SA 330 Puma, com dois motores e capacidade para cerca de 16 a 20 militares, seis macas ou cerca de três toneladas de carga. No virar da década de 60 para 70, a Força Aérea Portuguesa recebeu treze exemplares; o primeiro voo operacional em Angola ocorreu em Outubro de 1970.',
+      'Os Puma operaram sobretudo em Angola (Esquadra 94, no Norte e no Leste) e em Moçambique (a partir de 1971), em transporte de forças especiais, intercepção de colunas da guerrilha junto às fronteiras, evacuação sanitária e apoio logístico; à Guiné não chegaram durante a guerra. Mais autónomos do que os Alouette e capazes de voar de noite, eram poucos e continuavam vulneráveis a armas antiaéreas. No jogo representam o salto de mobilidade aérea português nos últimos anos do conflito.',
+    ],
+  },
+  {
+    id: 't6-texan',
+    category: 'Instituições e termos',
+    name: 'T-6 Texan',
+    kicker: 'North American T-6 · instrução e ataque ligeiro · 1961–1974',
+    aliases: ['T-6', 'T-6G', 'Texan'],
+    paragraphs: [
+      'Avião monomotor de treino e ataque ligeiro da North American Aviation, conhecido como T-6 Texan (Harvard nos países da Commonwealth), concebido em meados dos anos 30 e usado por dezenas de forças aéreas. A Força Aérea Portuguesa utilizou T-6 e Harvard desde finais dos anos 40; em 1961, perante a falta de meios, começou a armá-los com metralhadoras e casulos de foguetes para apoio próximo, reconhecimento armado e escolta de colunas.',
+      'Operou em Angola, na Guiné e em Moçambique a partir de pistas curtas e improvisadas, muitas vezes como posto de comando aéreo ou em apoio às operações fluviais da Marinha. Era flexível e económico, mas pouco blindado e vulnerável a fogo antiaéreo; a generalização de armas como o Strela-2 soviético, a partir de 1973, reduziu a sua margem de operação. No jogo surge no apoio aos fuzileiros e nas operações aéreas de Angola e de Nó Górdio.',
+    ],
+  },
+  {
+    id: 'f86f-sabre',
+    category: 'Instituições e termos',
+    name: 'F-86F Sabre',
+    kicker: 'North American F-86F · caça da Força Aérea · 1961–1964',
+    aliases: ['F-86F', 'F-86', 'Sabre'],
+    paragraphs: [
+      'Caça a jacto transónico da North American Aviation, usado na Guerra da Coreia e operado por vários países da NATO. Portugal recebeu F-86F Sabre ao abrigo dos acordos de defesa com os EUA no final dos anos 50; em Agosto de 1961, depois dos primeiros ataques no norte da Guiné, destacou oito aparelhos de Monte Real para Bissalanca, na operação «Atlas».',
+      'Na Guiné, onde a guerra do PAIGC começou em 1963, os F-86F foram o principal avião de combate da Força Aérea até 1964, voando em defesa aérea, reconhecimento armado e apoio de fogo com metralhadoras, bombas, foguetes e napalm. A sua presença gerou atrito com Washington, que não queria ver material do programa de ajuda militar dos EUA usado em África; em 1964, sob pressão americana, os Sabre foram retirados e substituídos sobretudo por T-6 e, mais tarde, pelos Fiat G.91.',
+    ],
+  },
+  {
+    id: 'pv2-harpoon',
+    category: 'Instituições e termos',
+    name: 'PV-2 Harpoon',
+    kicker: 'Lockheed PV-2 · patrulha e bombardeamento ligeiro',
+    aliases: ['PV-2', 'Harpoon'],
+    paragraphs: [
+      'Bombardeiro e avião de patrulha marítima bimotor da Lockheed (Vega PV-2 Harpoon), derivado do Ventura e concebido durante a Segunda Guerra Mundial para vigilância marítima e luta anti-submarina. A Força Aérea Portuguesa recebeu Harpoon excedentes a partir de 1954 e, em 1960, destacou os primeiros para Luanda, onde foram integrados na Esquadra 91; as torres de tiro foram retiradas e os aviões adaptados a bombardeamento táctico e apoio próximo em clima tropical.',
+      'Em Angola, os PV-2 foram dos primeiros meios de reacção em 1961: bombardearam e metralharam o Dembos com napalm a partir de 1 de Julho, apoiaram colunas e fizeram reconhecimento; um PV-2 perdeu-se perto de Sanza Pombo em Junho desse ano. Também voaram na Guiné, incluindo a Operação Tridente (1964), mas o bombardeamento de forças dispersas revelou-se pouco certeiro e os aparelhos eram lentos e vulneráveis; foram perdendo protagonismo sem deixar de ser usados até aos anos 70. No jogo aparecem na Operação Viriato, na fronteira norte e no apoio aos golpes de mão de 1961–62.',
+    ],
+  },
+  {
+    id: 'b26-invader',
+    category: 'Instituições e termos',
+    name: 'B-26 Invader',
+    kicker: 'Douglas B-26 · bombardeamento ligeiro e reconhecimento',
+    aliases: ['B-26', 'Invader'],
+    paragraphs: [
+      'Bombardeiro ligeiro e avião de ataque bimotor da Douglas, originalmente designado A-26 Invader e mais tarde rebaptizado B-26 — distinto do Martin B-26 Marauder da Segunda Guerra Mundial. Depois de Washington recusar a venda oficial de bombardeiros, a Força Aérea Portuguesa adquiriu sete exemplares a intermediários privados em 1965; chegaram a Tancos entre Junho e Agosto desse ano e foram revistos nas OGMA.',
+      'Em 1970 foram testados na Guiné e, em 1971–72, seis seguiram para Angola, onde reavivaram a Esquadra 93 na Base Aérea n.º 9, em Luanda, substituindo os F-84G em missões de reconhecimento armado, interdição e bombardeamento ligeiro. Eram poucos, já tinham mais de vinte anos de serviço e nunca tiveram papel decisivo; em 1974–75 foram abandonados em Luanda. A compra clandestina, feita fora dos circuitos oficiais, mostra as dificuldades de Portugal em obter material militar. No jogo, os B-26 representam o esforço aéreo tardio em Angola.',
+    ],
+  },
+  {
+    id: 'noratlas',
+    category: 'Instituições e termos',
+    name: 'Nord Noratlas',
+    kicker: 'Transporte táctico · Nord 2501 / 2502',
+    aliases: ['Noratlas'],
+    paragraphs: [
+      'Avião de transporte táctico bimotor francês da Nord Aviation (N 2501 e N 2502), concebido no final dos anos 40 e usado por França na Indochina e na Argélia e por vários países europeus. O N 2502 tinha dois pequenos reactores auxiliares nas pontas das asas para reforçar a potência na descolagem; a fuselagem em «barriga», alcunhada «barriga de ginguba» em Angola, facilitava a carga e o lançamento de pára-quedistas.',
+      'A Força Aérea Portuguesa operou Noratlas desde 1960, em Angola (Esquadra 92, Luanda), em Moçambique (Esquadra 102, Beira) e na Guiné, em transporte de tropas e carga, lançamento de pára-quedistas e ligação entre os teatros e a metrópole. Nos primeiros meses de 1961 foram decisivos na evacuação de cerca de 3500 pessoas do Norte de Angola para Luanda. Desarmados e já com desenho dos anos 40, eram lentos e vulneráveis, mas a capacidade de carga e o lançamento de pára-quedistas tornaram-nos um dos principais aviões de transporte táctico portugueses até ao fim do conflito. No jogo, representam a logística e a mobilidade aérea das forças em campanha.',
+    ],
+  },
+  {
+    id: 'do27',
+    category: 'Instituições e termos',
+    name: 'Dornier Do 27',
+    kicker: 'Ligação, observação e apoio ligeiro · Dornier',
+    aliases: ['DO-27', 'Do 27', 'Dornier'],
+    paragraphs: [
+      'Avião ligeiro monomotor de origem alemã (Dornier Do 27), de asa alta e concebido para pistas curtas e sumárias, com trem de aterragem fixo e lugar para cerca de meia dúzia de passageiros. A Força Aérea Portuguesa adquiriu cerca de 146 exemplares, incluindo lotes excedentes da Luftwaffe, e usou-os a partir de 1961 em Angola, na Guiné e em Moçambique.',
+      'Foi o «cavalo de trabalho» ligeiro da Força Aérea: ligação, observação, reconhecimento aéreo, evacuação de feridos, transporte de correio e posto de comando volante, operando muitas vezes a partir de pistas abertas junto às tropas. Alguns Do 27 foram equipados com casulos de foguetes de 37 mm para apoio de fogo ligeiro, mas o avião era lento e vulnerável a armas ligeiras e antiaéreas. No jogo surge no apoio aéreo de Nó Górdio (1970), entre os meios da Operação Santuário.',
+    ],
+  },
+  {
+    id: 'mig',
+    category: 'Instituições e termos',
+    name: 'MiG-17 e MiG-21',
+    kicker: 'Caças a jacto soviéticos · Guerra Fria e Guiné-Conacri',
+    aliases: ['MiG-17', 'MiG-21', 'MiGs', 'MiG'],
+    paragraphs: [
+      'Os MiG, sigla do gabinete soviético Mikoyan-Gurevich, foram dos caças a jacto mais exportados durante a Guerra Fria. O MiG-17, da geração dos anos 50, e o MiG-21, mais moderno e supersónico, foram fornecidos pela União Soviética e os seus aliados a Estados e movimentos de libertação em África e na Ásia.',
+      'Na Guiné-Conacri, vizinha da Guiné portuguesa, a Força Aérea Guineense recebeu dez MiG-17F e dois MiG-15 de treino no início dos anos 60; apesar de relatórios portugueses sobre MiG-21 e pilotos do PAIGC em formação, os MiG-21 só chegaram à Guiné em 1986. Em Novembro de 1970, a Operação Mar Verde visava destruir os MiG-17 no aeroporto de Conacri, mas estes não estavam lá — teriam sido deslocados para Labé ou estavam inoperacionais — e um MiG-17 ainda sobrevoou a cidade pela manhã. No jogo, a frase «os MiG não levantam» na Operação Mar Verde reflecte esse falhanço.',
+    ],
   },
   {
     id: 'nota',

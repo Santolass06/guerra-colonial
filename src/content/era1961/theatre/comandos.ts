@@ -34,7 +34,7 @@ export const COMANDOS_PROFILE: OperationProfile = {
     {
       id: 'forca_aerea',
       name: 'Comando da Força Aérea',
-      role: 'PV-2, T-6 e Alouette II/III',
+      role: 'PV-2, T-6 e Alouette II',
       branch: 'forcaAerea',
       fit: 0.64,
       note: 'A aviação dá apoio de fogo e transporte heliportado, mas não segura o objectivo no chão.',

@@ -51,8 +51,8 @@ The whole game is in **Portuguese before the 1990 orthographic agreement**, with
 | **Guided mode «A História Original»** | A separate start-screen button with its own save: the documented historical path (audited by the History Desk) plays without choices or deviations, with read-only historical councils and the historical ending. |
 | **Historical sentiments & alternative events** | Six currents in 1961–74 and six in the PREC drift with your decisions, appear on the briefing and can trigger alternative events — from «A causa do Rei» to «Os colonos levantados». |
 | **The PREC & seven endings** | Five 1961–74 outcomes (`abril`, `acordo`, `democracia`, `punho`, `junta`) and five post-PREC endings — «A República dos Cravos», «A República Popular», «A Ordem Restaurada», «O País Dividido», «O Presidente-Soldado». Successors are chosen by alignment with your record. |
-| **O Arquivo** | 82 codex entries on people, institutions, places and events, with auto-linked terms and **44 portraits**: 18 freely licensed historical photographs with credits and 26 original SVG illustrations in a house engraving style (fictional characters and figures without a free photo). |
-| **English localisation** | Interface, 35 briefings, 75 requests (217 options + delayed letters), 10 endings, 4 successors, 14 operation cards, all 91 scene scripts and all 82 archive entries. Fallback is always announced. |
+| **O Arquivo** | 93 codex entries on people, institutions, places and events, with auto-linked terms and **44 portraits**: 18 freely licensed historical photographs with credits and 26 original SVG illustrations in a house engraving style (fictional characters and figures without a free photo). |
+| **English localisation** | Interface, 35 briefings, 75 requests (217 options + delayed letters), 10 endings, 4 successors, 14 operation cards, all 91 scene scripts and all 93 archive entries. Fallback is always announced. |
 | **Accessibility** | Automated Playwright audit (0 failures / 11 checks: landmarks, headings, names, AA contrast, visible focus, skip link, modal focus trap, reduced motion, 200% text reflow), keyboard play, 132% text scale and 390×844@132% mobile support. |
 | **Atmosphere & persistence** | Original procedural score and SFX in Web Audio (mute, music/effects volume, reduced sound), autosave with corruption recovery, separate guided save, Tauri v2 desktop wrapper. |
 
@@ -64,7 +64,7 @@ The whole game is in **Portuguese before the 1990 orthographic agreement**, with
 | ![Scene with portrait](docs/media/screenshots/03-scene-portrait.webp) **Scenes** — beats, documents and speaking portraits | ![Operation plan panel](docs/media/screenshots/04-plan-panel.webp) **Teatro de Operações** — plan funding, commander, intelligence, forecast |
 | ![Theatre verification](docs/media/screenshots/05-theatre-verify.webp) **Theatre map** — schematic SVG map, beats, verified progress and grade | ![Guided council](docs/media/screenshots/06-guided-council.webp) **Guided council** — read-only historical decisions |
 | ![PREC council](docs/media/screenshots/07-prec-council.webp) **PREC** — political decisions of 1974–76 | ![Ending](docs/media/screenshots/08-ending.webp) **Endings** — the whole record decides where the country lands |
-| ![Archive](docs/media/screenshots/09-archive.webp) **O Arquivo** — 82 cross-linked entries | ![Photograph with credit](docs/media/screenshots/10-archive-photo-credit.webp) **Historical photographs** — free licences, with credit and source links |
+| ![Archive](docs/media/screenshots/09-archive.webp) **O Arquivo** — 93 cross-linked entries | ![Photograph with credit](docs/media/screenshots/10-archive-photo-credit.webp) **Historical photographs** — free licences, with credit and source links |
 | ![Illustrated portrait](docs/media/screenshots/11-archive-illustration.webp) **Original illustrations** — fictional characters and figures without a free photo | |
 
 ---

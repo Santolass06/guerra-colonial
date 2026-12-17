@@ -118,6 +118,7 @@ export const EN_CODEX: Record<string, EnCodexEntry> = {
     kicker: '22 January to 2 February 1961',
     paragraphs: [
       'The liner Santa Maria, of the Companhia Colonial de Navegação (Colonial Navigation Company), is seized in the early hours of 22 January 1961 by about two dozen DRIL men led by Captain Henrique Galvão. On board were some 600 passengers and 350 crew; one officer dies resisting. The ship is renamed "Santa Liberdade" and, after days of international search, enters Recife on 2 February. The attackers receive asylum in Brazil; the ship returns to Lisbon on 16 February.',
+      'She was a transatlantic liner on the Lisbon–Venezuela–Curaçao–Miami run. The DRIL seizure, known as Operation "Dulcineia", was not ordinary piracy: it sought to denounce the Estado Novo before international opinion. For Salazar\'s Government it was an act of piracy and banditry in the service of foreign interests; for the opposition, a public indictment of the regime. In the game, the ship\'s disappearance opens the opening scene and the briefing of March 1961.',
     ],
   },
   cassanje: {
@@ -654,6 +655,94 @@ export const EN_CODEX: Record<string, EnCodexEntry> = {
     paragraphs: [
       'The Constitution of the Portuguese Republic was approved by the Constituent Assembly on 2 April 1976 and entered into force on 25 April 1976. It enshrines pluralist democracy, universal suffrage, fundamental rights, separation of powers and a President elected by direct suffrage — and also writes in the conquests of April: nationalisations, agrarian reform and workers\' rights.',
       'On 25 April 1976 the first free legislative elections in fifty years were held; the PS was the most voted party and Mário Soares formed a Government. On 27 June, Ramalho Eanes was elected President of the Republic. Decolonisation was complete: Mozambique independent on 25 June 1975, Cape Verde on 5 July, São Tomé and Príncipe on 12 July, Angola on 11 November; East Timor proclaimed independence on 28 November 1975 and was invaded by Indonesia on 7 December.',
+    ],
+  },
+  g3: {
+    name: 'G-3 rifle',
+    kicker: 'Standard automatic rifle · 1961–1974',
+    paragraphs: [
+      'A German-designed automatic rifle (Heckler & Koch G3) in 7.62×51 mm NATO calibre, derived from the Spanish CETME and adopted by the Bundeswehr in 1959. Portugal received its first batches in 1961, designated m/961, and from 1962 produced it under licence at the Fábrica Militar de Braço de Prata in Lisbon, where almost 300,000 examples were made up to 1974.',
+      'It was the basic infantry weapon of the Portuguese forces on the three African fronts — Army, Marines (Fuzileiros) and Air Force — and only in 1965 was it officially classed as the "service rifle". Heavier and of more powerful calibre than the AK-47, with a 20-round magazine, it was considered robust and simple to train conscripts on; in 1974, MFA soldiers displayed it with carnations, linking it to the Carnation Revolution.',
+    ],
+  },
+  ak47: {
+    name: 'AK-47',
+    kicker: 'Soviet assault rifle · 1960s–70s',
+    paragraphs: [
+      'Soviet assault rifle designed by Mikhail Kalashnikov and adopted by the Red Army in 1949, in 7.62×39 mm calibre. The Soviet Union, the Warsaw Pact countries and China produced and supplied large quantities of this type — including copies such as the Chinese Type 56 — to allied states and liberation movements during the Cold War.',
+      'In Portuguese-speaking Africa, the PAIGC, the MPLA and FRELIMO used it above all from the mid-1960s, alongside SKS carbines, PPSh submachine guns and other weapons. Lighter than the G-3 and with a 30-round magazine, it gave more automatic fire in close combat, though with shorter range and less power; Portuguese sources consider it the most common guerrilla weapon. It was not, however, their only weapon: at the start of the struggle they used bolt-action rifles and weapons of various origins, and later RPG rocket launchers and other heavy weapons appeared.',
+    ],
+  },
+  'alouette-iii': {
+    name: 'Alouette III',
+    kicker: 'Light helicopter · Sud Aviation / Aérospatiale · 1963–1974',
+    paragraphs: [
+      'A French light helicopter designed by Sud Aviation (later Aérospatiale, SE 3160) and used by the Portuguese Air Force from 1963, the year the first aircraft reached Angola; 142 examples were acquired up to 1975. It could carry five equipped soldiers or two stretchers and was fitted with a side-mounted 20 mm cannon for fire support. The earlier, smaller Alouette II had been used since 1961 for liaison and medical evacuation.',
+      'Despite its vulnerability to small arms and anti-aircraft fire, the Alouette III gave the Portuguese forces unprecedented mobility in Angola, Guinea and Mozambique: heli-assaults, troop transport, medical evacuation, reconnaissance and fire support. In the game it appears in the Marines\' raids and in operations such as Nó Górdio, often evacuating wounded. For the movements it became a frequent target once they received anti-aircraft weapons, such as Soviet Strela-2 missiles in 1973.',
+    ],
+  },
+  puma: {
+    name: 'Puma SA-330',
+    kicker: 'Medium transport helicopter · Sud Aviation / Aérospatiale',
+    paragraphs: [
+      'A French medium transport helicopter, developed by Sud Aviation (later Aérospatiale) as the SA 330 Puma, with two engines and capacity for about 16 to 20 soldiers, six stretchers or some three tonnes of cargo. Around the turn of the 1970s, the Portuguese Air Force received thirteen examples; the first operational flight in Angola took place in October 1970.',
+      'The Pumas operated mainly in Angola (Squadron 94, in the North and East) and in Mozambique (from 1971), transporting special forces, intercepting guerrilla columns near the borders, and carrying out medical evacuation and logistics; they never reached Guinea during the war. More autonomous than the Alouettes and able to fly at night, they were few in number and remained vulnerable to anti-aircraft weapons. In the game they represent the Portuguese leap in air mobility in the final years of the conflict.',
+    ],
+  },
+  't6-texan': {
+    name: 'T-6 Texan',
+    kicker: 'North American T-6 · training and light attack · 1961–1974',
+    paragraphs: [
+      'A single-engine training and light attack aircraft by North American Aviation, known as the T-6 Texan (Harvard in Commonwealth countries), designed in the mid-1930s and used by dozens of air forces. The Portuguese Air Force flew T-6s and Harvards from the late 1940s; in 1961, short of means, it began arming them with machine guns and rocket pods for close support, armed reconnaissance and column escort.',
+      'It operated in Angola, Guinea and Mozambique from short, improvised strips, often as an airborne command post or supporting the Navy\'s river operations. It was flexible and economical, but lightly armoured and vulnerable to anti-aircraft fire; the spread of weapons such as the Soviet Strela-2 from 1973 reduced its room for manoeuvre. In the game it appears in support of the Marines and in the air operations in Angola and Nó Górdio.',
+    ],
+  },
+  'f86f-sabre': {
+    name: 'F-86F Sabre',
+    kicker: 'North American F-86F · Air Force fighter · 1961–1964',
+    paragraphs: [
+      'A transonic jet fighter by North American Aviation, used in the Korean War and operated by several NATO countries. Portugal received F-86F Sabres under its defence agreements with the United States in the late 1950s; in August 1961, after the first attacks in northern Guinea, it sent eight aircraft from Monte Real to Bissalanca in Operation "Atlas".',
+      'In Guinea, where the PAIGC war began in 1963, the F-86Fs were the Air Force\'s main combat aircraft until 1964, flying air defence, armed reconnaissance and fire support with machine guns, bombs, rockets and napalm. Their presence caused friction with Washington, which did not want equipment from the US military aid programme used in Africa; in 1964, under American pressure, the Sabres were withdrawn and replaced mainly by T-6s and, later, by Fiat G.91s.',
+    ],
+  },
+  'pv2-harpoon': {
+    name: 'PV-2 Harpoon',
+    kicker: 'Lockheed PV-2 · maritime patrol and light bombing',
+    paragraphs: [
+      'A twin-engine patrol bomber by Lockheed (Vega PV-2 Harpoon), derived from the Ventura and designed during the Second World War for maritime surveillance and anti-submarine warfare. The Portuguese Air Force received surplus Harpoons from 1954 and, in 1960, sent the first ones to Luanda, where they joined Squadron 91; the gun turrets were removed and the aircraft adapted for tactical bombing and close support in a tropical climate.',
+      'In Angola, the PV-2s were among the first means of response in 1961: they bombed and strafed the Dembos with napalm from 1 July, supported columns and carried out reconnaissance; one PV-2 was lost near Sanza Pombo in June that year. They also flew in Guinea, including Operation Tridente (1964), but bombing dispersed forces proved inaccurate and the aircraft were slow and vulnerable; they lost prominence without ceasing to be used into the 1970s. In the game they appear in Operation Viriato, on the northern border and supporting the 1961–62 raids.',
+    ],
+  },
+  'b26-invader': {
+    name: 'B-26 Invader',
+    kicker: 'Douglas B-26 · light bombing and reconnaissance',
+    paragraphs: [
+      'A twin-engine light bomber and attack aircraft by Douglas, originally designated A-26 Invader and later redesignated B-26 — distinct from the Second World War Martin B-26 Marauder. After Washington refused an official sale of bombers, the Portuguese Air Force acquired seven examples through private intermediaries in 1965; they reached Tancos between June and August that year and were overhauled at OGMA.',
+      'In 1970 they were tested in Guinea and, in 1971–72, six went to Angola, where they revived Squadron 93 at Air Base No. 9 in Luanda, replacing the F-84Gs in armed reconnaissance, interdiction and light bombing. They were few, already more than twenty years old, and never played a decisive role; in 1974–75 they were abandoned in Luanda. The clandestine purchase, made outside official channels, shows Portugal\'s difficulty in obtaining military equipment. In the game, the B-26s represent the late air effort in Angola.',
+    ],
+  },
+  noratlas: {
+    name: 'Nord Noratlas',
+    kicker: 'Tactical transport · Nord 2501 / 2502',
+    paragraphs: [
+      'A French twin-engine tactical transport aircraft by Nord Aviation (N 2501 and N 2502), designed in the late 1940s and used by France in Indochina and Algeria and by several European countries. The N 2502 had two small auxiliary jet engines at the wingtips to boost take-off power; its pod-like "belly" fuselage, nicknamed "barriga de ginguba" in Angola, made loading and parachute drops easier.',
+      'The Portuguese Air Force operated Noratlas aircraft from 1960, in Angola (Squadron 92, Luanda), Mozambique (Squadron 102, Beira) and Guinea, carrying troops and cargo, dropping paratroopers and linking the theatres with the metropole. In the first months of 1961 they were decisive in evacuating some 3,500 people from northern Angola to Luanda. Unarmed and already a 1940s design, they were slow and vulnerable, but their payload and paratroop capacity made them one of Portugal\'s main tactical transport aircraft until the end of the conflict. In the game they represent the logistics and air mobility of the forces in the field.',
+    ],
+  },
+  do27: {
+    name: 'Dornier Do 27',
+    kicker: 'Liaison, observation and light support · Dornier',
+    paragraphs: [
+      'A German single-engine light aircraft (Dornier Do 27), high-wing and built for short, rough strips, with fixed landing gear and room for about half a dozen passengers. The Portuguese Air Force acquired some 146 examples, including surplus Luftwaffe batches, and used them from 1961 in Angola, Guinea and Mozambique.',
+      'It was the Air Force\'s light "workhorse": liaison, observation, aerial reconnaissance, casualty evacuation, mail transport and airborne command post, often operating from strips cut near the troops. Some Do 27s were fitted with 37 mm rocket pods for light fire support, but the aircraft was slow and vulnerable to small arms and anti-aircraft fire. In the game it appears in the air support for Nó Górdio (1970), among the means of Operation Santuário.',
+    ],
+  },
+  mig: {
+    name: 'MiG-17 and MiG-21',
+    kicker: 'Soviet jet fighters · Cold War and Guinea-Conakry',
+    paragraphs: [
+      'The MiG, the designation of the Soviet Mikoyan-Gurevich design bureau, were among the most widely exported jet fighters of the Cold War. The MiG-17, a 1950s generation aircraft, and the more modern, supersonic MiG-21 were supplied by the Soviet Union and its allies to states and liberation movements in Africa and Asia.',
+      'In Guinea-Conakry, neighbour to Portuguese Guinea, the Guinean Air Force received ten MiG-17Fs and two training MiG-15s in the early 1960s; despite Portuguese reports of MiG-21s and PAIGC pilots in training, MiG-21s only reached Guinea in 1986. In November 1970, Operation Mar Verde aimed to destroy the MiG-17s at Conakry airport, but they were not there — they had reportedly been moved to Labé or were inoperable — and a MiG-17 still overflew the city in the morning. In the game, Operation Mar Verde reflects that failure: the MiGs do not take off.',
     ],
   },
   nota: {

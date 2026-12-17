@@ -4,7 +4,7 @@ import { EN_CODEX, codexInLang } from '../src/content/era1961/enCodex';
 
 describe('i18n codex (PT/EN)', () => {
   it('has an EN_CODEX entry for every CODEX id with full structural parity', () => {
-    expect(CODEX).toHaveLength(82);
+    expect(CODEX).toHaveLength(93);
     for (const entry of CODEX) {
       const en = EN_CODEX[entry.id];
       expect(en, `missing EN codex entry ${entry.id}`).toBeDefined();
