@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" width="1200" height="40" role="img" aria-label="Separador ornamentado — 1961 · O Ano Horrível">
+  <title>Separador ornamentado — 1961 · O Ano Horrível</title>
+  <defs>
+    <linearGradient id="fadeL" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
+      <stop offset="0" stop-color="#b08a44" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#b08a44" stop-opacity=".42"/>
+      <stop offset=".9" stop-color="#b08a44" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#b08a44" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="fadeR" gradientUnits="userSpaceOnUse" x1="1200" y1="0" x2="600" y2="0">
+      <stop offset="0" stop-color="#b08a44" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#b08a44" stop-opacity=".42"/>
+      <stop offset=".9" stop-color="#b08a44" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#b08a44" stop-opacity=".95"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="none" stroke="#b08a44" stroke-linecap="round">
+    <path d="M8 20 H 540" stroke="url(#fadeL)" stroke-width="1.5"/>
+    <path d="M660 20 H 1192" stroke="url(#fadeR)" stroke-width="1.5"/>
+    <path d="M496 15 H 542" stroke="url(#fadeL)" stroke-width="1" opacity=".8"/>
+    <path d="M496 25 H 542" stroke="url(#fadeL)" stroke-width="1" opacity=".8"/>
+    <path d="M704 15 H 658" stroke="url(#fadeR)" stroke-width="1" opacity=".8"/>
+    <path d="M704 25 H 658" stroke="url(#fadeR)" stroke-width="1" opacity=".8"/>
+  </g>
+
+  <g transform="translate(600 20)">
+    <path d="M0 -17 L9 0 L0 17 L-9 0 Z" fill="none" stroke="#b08a44" stroke-width="1.6"/>
+    <path d="M0 -8.5 L4.6 0 L0 8.5 L-4.6 0 Z" fill="#b08a44"/>
+    <circle cx="0" cy="0" r="1.5" fill="#f3e7cf" opacity=".85"/>
+    <path d="M-30 -4.2 L-25.8 0 L-30 4.2 L-34.2 0 Z" fill="#b08a44"/>
+    <path d="M30 -4.2 L34.2 0 L30 4.2 L25.8 0 Z" fill="#b08a44"/>
+    <circle cx="-47" cy="0" r="1.7" fill="#b08a44"/>
+    <circle cx="47" cy="0" r="1.7" fill="#b08a44"/>
+  </g>
+</svg>
