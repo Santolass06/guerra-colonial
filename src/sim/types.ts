@@ -290,4 +290,6 @@ export interface GameState {
   secretFunds: number;
   /** Pending theatre scenes to show after the report, in order. */
   theatreQueue: TheatreCue[];
+  /** Guided mode ("A História Original"): fixed historical decisions, no choices, no alternative events. */
+  guided?: boolean;
 }

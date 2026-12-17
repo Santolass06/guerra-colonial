@@ -18,14 +18,16 @@ import { useI18n, type I18nKey } from '../i18n';
 
 interface StartProps {
   hasSave: boolean;
+  hasGuidedSave?: boolean;
   saveNotice?: boolean;
   onNew: () => void;
   onContinue: () => void;
+  onGuided: () => void;
   onOpenArchive: () => void;
   onOpenSettings: () => void;
 }
 
-export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArchive, onOpenSettings }: StartProps) {
+export function StartScreen({ hasSave, hasGuidedSave, saveNotice, onNew, onContinue, onGuided, onOpenArchive, onOpenSettings }: StartProps) {
   const { t } = useI18n();
   return (
     <main id="main-content" tabIndex={-1} className="start-screen">
@@ -56,6 +58,15 @@ export function StartScreen({ hasSave, saveNotice, onNew, onContinue, onOpenArch
               {t('st.cont')}
             </button>
           )}
+          <button
+            type="button"
+            className="btn-secondary btn-large start-guided"
+            onClick={onGuided}
+            data-testid="start-guided"
+          >
+            <span className="start-guided-title">{t('st.guided')}</span>
+            <span className="start-guided-sub">{hasGuidedSave ? t('st.guidedResume') : t('st.guidedSub')}</span>
+          </button>
           <button type="button" className="btn-quiet btn-large" onClick={onOpenArchive}>
             {t('st.archive')}
           </button>
@@ -158,6 +169,11 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
         <p className="section-eyebrow">{isPrec ? t('br.precEyebrow') : t('br.eyebrow')} · {info.chapter}</p>
         <h1 className="section-title">{info.period}</h1>
         <p className="section-sub">{t('br.sub')}</p>
+        {state.guided && (
+          <p className="guided-note" role="note" data-testid="guided-note">
+            {t('gd.note')}
+          </p>
+        )}
         {lang === 'en' && !briefTranslated && <p className="i18n-note" data-testid="en-note">{t('br.enNote')}</p>}
         {!isPrec && headName && (
           <p className="briefing-head-of-gov" data-testid="head-of-government">
@@ -408,8 +424,13 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
       )}
 
       <div className="briefing-cta">
-        <button type="button" className="btn-primary btn-large" onClick={onOpenCouncil}>
-          {isPrec ? t('br.openPrec') : t('br.open')}
+        <button
+          type="button"
+          className="btn-primary btn-large"
+          onClick={onOpenCouncil}
+          data-action={state.guided ? 'guided-open' : undefined}
+        >
+          {state.guided ? t('gd.followBriefing') : isPrec ? t('br.openPrec') : t('br.open')}
         </button>
       </div>
     </main>
@@ -419,10 +440,12 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
 export function EpilogueScreen({
   state,
   onNewGame,
+  onRestartGuided,
   onOpenArchive,
 }: {
   state: GameState;
   onNewGame: () => void;
+  onRestartGuided?: () => void;
   onOpenArchive: () => void;
 }) {
   const { lang, t } = useI18n();
@@ -436,6 +459,7 @@ export function EpilogueScreen({
     <main id="main-content" tabIndex={-1} className="epilogue-screen">
       <article className="epilogue-card">
         {lang === 'en' && !endingTranslated && <p className="i18n-note" data-testid="en-note">{t('ep.enNote')}</p>}
+        {state.guided && <p className="guided-epilogue" data-testid="guided-epilogue">{t('gd.epilogue')}</p>}
         <p className="epilogue-kicker">{ending.kicker}</p>
         <h1 className="epilogue-title">{ending.title}</h1>
         <div className="start-rule">
@@ -531,6 +555,11 @@ export function EpilogueScreen({
           <button type="button" className="btn-primary btn-large" onClick={onNewGame}>
             {t('ep.new')}
           </button>
+          {state.guided && onRestartGuided && (
+            <button type="button" className="btn-secondary btn-large" onClick={onRestartGuided} data-action="guided-restart">
+              {t('st.guided')}
+            </button>
+          )}
           <button type="button" className="btn-secondary btn-large" onClick={onOpenArchive}>
             {t('ep.archive')}
           </button>

@@ -156,6 +156,111 @@ async function main() {
   await page.waitForTimeout(900);
   await shot('01-start');
 
+  // Guided mode ("A História Original"): separate button, no choices, historical decision badge,
+  // guided briefing note, read-only GuidedCouncil, report, and resumption from its own save key.
+  const guidedBtn = page.locator('[data-testid="start-guided"]');
+  if ((await guidedBtn.count()) !== 1) throw new Error('guided start button missing');
+  const guidedBtnText = (await guidedBtn.innerText()).toLowerCase();
+  if (!guidedBtnText.includes('a história original') || !guidedBtnText.includes('sem escolhas nem desvios')) {
+    throw new Error('guided start button copy missing: ' + guidedBtnText.replace(/\s+/g, ' '));
+  }
+  if ((await page.getByRole('button', { name: 'Continuar', exact: true }).count()) !== 0) {
+    throw new Error('campaign Continue must not appear for a guided-only save');
+  }
+  await page.waitForTimeout(400);
+  await shot('01c-start-guided');
+  await guidedBtn.click();
+  await page.waitForSelector('.letter-sheet');
+  if ((await page.locator('[data-testid="guided-pill"]').innerText()).trim().toLowerCase() !== 'modo guiado') {
+    throw new Error('guided topbar pill missing on prologue');
+  }
+  const guidedKeys = await page.evaluate(() => ({
+    campaign: localStorage.getItem('guerra-colonial-save-v1'),
+    guided: localStorage.getItem('guerra-colonial-guided-v1'),
+  }));
+  if (guidedKeys.campaign !== null) throw new Error('guided mode wrote the campaign save key');
+  if (!guidedKeys.guided || JSON.parse(guidedKeys.guided).guided !== true) throw new Error('guided save missing guided flag');
+  await page.getByRole('button', { name: 'Abrir o gabinete' }).click();
+  await page.waitForSelector('.scene-card');
+  await page.waitForTimeout(300);
+  while ((await page.locator('[data-action="next-beat"]').count()) > 0) {
+    await page.locator('[data-action="next-beat"]').first().click();
+    await page.waitForTimeout(110);
+  }
+  if ((await page.locator('.choice-btn').count()) !== 0) throw new Error('guided scene must not show choice buttons');
+  await page.waitForSelector('[data-action="guided-choose"]');
+  await page.waitForTimeout(250);
+  await shot('02c-guided-scene');
+  await page.locator('[data-action="guided-choose"]').click();
+  await page.waitForSelector('.interlude-card');
+  const guidedBadgeInterlude = (await page.locator('[data-testid="guided-decision"]').innerText()).toLowerCase();
+  if (!guidedBadgeInterlude.includes('decisão histórica') || !guidedBadgeInterlude.includes('silêncio')) {
+    throw new Error('guided interlude badge missing historical decision: ' + guidedBadgeInterlude);
+  }
+  await page.locator('[data-action="interlude-continue"]').click();
+  await page.waitForSelector('.outcome-panel');
+  const guidedBadgeOutcome = (await page.locator('.outcome-panel [data-testid="guided-decision"]').innerText()).toLowerCase();
+  if (!guidedBadgeOutcome.includes('decisão histórica')) throw new Error('guided outcome badge missing');
+  await page.locator('[data-action="continue"]').click();
+  await page.waitForSelector('.briefing-screen');
+  const guidedBriefNote = (await page.locator('.briefing-screen [data-testid="guided-note"]').innerText()).toLowerCase();
+  if (!guidedBriefNote.includes('modo guiado') || !guidedBriefNote.includes('sem escolhas nem desvios')) {
+    throw new Error('guided briefing note missing: ' + guidedBriefNote);
+  }
+  await page.locator('[data-action="guided-open"]').click();
+  for (let g = 0; g < 8; g++) {
+    await page.waitForSelector('.scene-card');
+    await page.waitForTimeout(250);
+    while ((await page.locator('[data-action="next-beat"]').count()) > 0) {
+      await page.locator('[data-action="next-beat"]').first().click();
+      await page.waitForTimeout(110);
+    }
+    if ((await page.locator('.choice-btn').count()) !== 0) throw new Error('guided turn-0 scene shows choices');
+    await page.waitForSelector('[data-action="guided-choose"]');
+    await page.locator('[data-action="guided-choose"]').click();
+    await page.waitForSelector('.interlude-card');
+    await page.locator('[data-testid="guided-decision"]').waitFor();
+    await page.locator('[data-action="interlude-continue"]').click();
+    await page.waitForSelector('.outcome-panel');
+    await page.locator('[data-action="continue"]').click();
+    await page.waitForTimeout(350);
+    if ((await page.locator('[data-testid="guided-council"]').count()) > 0) break;
+  }
+  await page.waitForSelector('[data-testid="guided-council"]');
+  await page.waitForTimeout(350);
+  const guidedCouncil = page.locator('[data-testid="guided-council"]');
+  if ((await guidedCouncil.locator('.request-option').count()) !== 0) throw new Error('guided council shows request options');
+  if ((await guidedCouncil.locator('button').count()) !== 1) throw new Error('guided council must expose a single Continue CTA');
+  if ((await guidedCouncil.locator('input, select, textarea').count()) !== 0) throw new Error('guided council must be read-only');
+  const guidedCouncilText = (await guidedCouncil.innerText()).toLowerCase();
+  for (const expected of [
+    'a história segue o seu curso',
+    'a picada entre uíge e sanza pombo',
+    'conceder os 150 milhares de contos',
+    'decisão histórica',
+  ]) {
+    if (!guidedCouncilText.includes(expected)) {
+      throw new Error('guided council missing "' + expected + '": ' + guidedCouncilText.replace(/\s+/g, ' ').slice(0, 220));
+    }
+  }
+  await shot('09g-guided-council');
+  await page.locator('[data-action="guided-resolve"]').click();
+  await page.waitForSelector('.report-screen');
+  await page.waitForTimeout(300);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('.start-screen');
+  const guidedResumeText = (await page.locator('[data-testid="start-guided"]').innerText()).toLowerCase();
+  if (!guidedResumeText.includes('continuar')) throw new Error('guided start button does not indicate resume: ' + guidedResumeText.replace(/\s+/g, ' '));
+  if ((await page.getByRole('button', { name: 'Continuar', exact: true }).count()) !== 0) {
+    throw new Error('campaign Continue appeared after guided save');
+  }
+  await page.locator('[data-testid="start-guided"]').click();
+  await page.waitForSelector('.report-screen');
+  log.push('guided mode ok: separate start button, no choices, historical decision badge, guided briefing, read-only council, report and guided-only resume');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('.start-screen');
+
   // English language switch: interface and prologue translate; html lang follows; then switch back to PT.
   await page.getByRole('button', { name: 'Definições' }).click();
   await page.waitForSelector('[data-testid="settings-modal"]');

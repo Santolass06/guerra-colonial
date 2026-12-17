@@ -95,6 +95,7 @@ export function isValidGameState(v: unknown): v is GameState {
   if (!isRecord(v)) return false;
   if (v.version !== STATE_VERSION) return false;
   if (typeof v.phase !== 'string' || !PHASES.includes(v.phase as Phase)) return false;
+  if (v.guided !== undefined && typeof v.guided !== 'boolean') return false;
   if (v.phase === 'start') return false;
   if (!Number.isInteger(v.turn) || (v.turn as number) < -1 || (v.turn as number) > LAST_TURN) return false;
   if (!Number.isInteger(v.sceneIndex) || (v.sceneIndex as number) < 0) return false;

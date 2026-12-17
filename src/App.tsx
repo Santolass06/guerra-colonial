@@ -30,6 +30,7 @@ import { BriefingScreen, EpilogueScreen, PrologueIntro, StartScreen } from './ui
 import { SceneView } from './ui/SceneView';
 import { WarRoom } from './ui/WarRoom';
 import { PrecCouncil } from './ui/PrecCouncil';
+import { GuidedCouncil } from './ui/GuidedCouncil';
 import { TheatreView } from './ui/TheatreView';
 import { theatreProfileFor } from './content/era1961/theatre';
 import { ReportView } from './ui/ReportView';
@@ -37,6 +38,7 @@ import { Modal } from './ui/Modal';
 import { I18nProvider, translate, type I18nKey, type Lang } from './i18n';
 
 const SAVE_KEY = 'guerra-colonial-save-v1';
+const GUIDED_SAVE_KEY = 'guerra-colonial-guided-v1';
 const SETTINGS_KEY = 'guerra-colonial-settings-v1';
 
 interface Settings {
@@ -65,22 +67,26 @@ function loadSettings(): Settings {
   }
 }
 
-function bootSave(): { state: GameState | null; corrupt: boolean } {
+function readSave(key: string): { state: GameState | null; corrupt: boolean } {
   try {
-    return safeParseSave(localStorage.getItem(SAVE_KEY));
+    return safeParseSave(localStorage.getItem(key));
   } catch {
     return { state: null, corrupt: false };
   }
 }
 
 export default function App() {
-  const [boot] = useState(() => bootSave());
+  const [boot] = useState(() => ({
+    campaign: readSave(SAVE_KEY),
+    guided: readSave(GUIDED_SAVE_KEY),
+  }));
   const [state, setState] = useState<GameState>(() => createInitialState(1961));
-  const [saved, setSaved] = useState<GameState | null>(boot.state);
-  const [saveNotice, setSaveNotice] = useState<boolean>(boot.corrupt);
+  const [saved, setSaved] = useState<GameState | null>(boot.campaign.state);
+  const [guidedSaved, setGuidedSaved] = useState<GameState | null>(boot.guided.state);
+  const [saveNotice, setSaveNotice] = useState<boolean>(boot.campaign.corrupt || boot.guided.corrupt);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [confirmNewOpen, setConfirmNewOpen] = useState(false);
+  const [confirmNew, setConfirmNew] = useState<null | 'campaign' | 'guided'>(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const [archiveTarget, setArchiveTarget] = useState<string | null>(null);
   const [atMenu, setAtMenu] = useState(false);
@@ -93,20 +99,24 @@ export default function App() {
   const tr = (key: I18nKey) => translate(settings.lang, key);
 
   useEffect(() => {
-    if (boot.corrupt) {
-      try {
-        localStorage.removeItem(SAVE_KEY);
-      } catch {
-        /* ignore */
-      }
+    try {
+      if (boot.campaign.corrupt) localStorage.removeItem(SAVE_KEY);
+      if (boot.guided.corrupt) localStorage.removeItem(GUIDED_SAVE_KEY);
+    } catch {
+      /* ignore */
     }
-  }, [boot.corrupt]);
+  }, [boot]);
 
   const persist = useCallback((next: GameState) => {
     try {
       if (next.phase !== 'start') {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(next));
-        setSaved(next);
+        if (next.guided) {
+          localStorage.setItem(GUIDED_SAVE_KEY, JSON.stringify(next));
+          setGuidedSaved(next);
+        } else {
+          localStorage.setItem(SAVE_KEY, JSON.stringify(next));
+          setSaved(next);
+        }
       }
     } catch {
       /* storage not available: keep playing in memory */
@@ -133,7 +143,7 @@ export default function App() {
     }
   }, [settings]);
 
-  const overlayOpen = archiveOpen || settingsOpen || confirmNewOpen || helpOpen;
+  const overlayOpen = archiveOpen || settingsOpen || confirmNew !== null || helpOpen;
 
   // Music director: one cue per phase, tension layer from state, duck under scenes and overlays.
   useEffect(() => {
@@ -154,10 +164,15 @@ export default function App() {
       }
       case 'briefing':
         return `${en ? 'Opening of the period' : 'Abertura do trimestre'}: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
-      case 'warroom':
-        return en
-          ? `Council table: decisions for ${TURN_INFO[Math.max(0, state.turn)].short}.`
-          : `Mesa do Conselho: decisões do trimestre ${TURN_INFO[Math.max(0, state.turn)].short}.`;
+      case 'warroom': {
+        const period = TURN_INFO[Math.max(0, state.turn)].short;
+        if (state.guided) {
+          return en
+            ? `Guided council: History follows its course in ${period}.`
+            : `Conselho guiado: a História segue o seu curso em ${period}.`;
+        }
+        return en ? `Council table: decisions for ${period}.` : `Mesa do Conselho: decisões do trimestre ${period}.`;
+      }
       case 'report':
         return `${en ? 'Situation report' : 'Relatório de situação'}: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
       case 'theatre': {
@@ -220,22 +235,57 @@ export default function App() {
     setAtMenu(false);
     setArchiveOpen(false);
     setSettingsOpen(false);
-    setConfirmNewOpen(false);
+    setConfirmNew(null);
     setHelpOpen(false);
     setSaveNotice(false);
     setState(fresh);
     persist(fresh);
   }, [persist]);
 
+  const doNewGuided = useCallback(() => {
+    audioDirector.unlock();
+    sfx('click');
+    try {
+      localStorage.removeItem(GUIDED_SAVE_KEY);
+    } catch {
+      /* ignore */
+    }
+    const fresh: GameState = { ...startPrologue(createInitialState(1961)), guided: true };
+    setGuidedSaved(null);
+    setAtMenu(false);
+    setArchiveOpen(false);
+    setSettingsOpen(false);
+    setConfirmNew(null);
+    setHelpOpen(false);
+    setSaveNotice(false);
+    setState(fresh);
+    persist(fresh);
+  }, [persist]);
+
+  const startGuided = useCallback(() => {
+    audioDirector.unlock();
+    sfx('click');
+    if (guidedSaved) {
+      setAtMenu(false);
+      setArchiveOpen(false);
+      setSettingsOpen(false);
+      setConfirmNew(null);
+      setHelpOpen(false);
+      setState(guidedSaved);
+      return;
+    }
+    doNewGuided();
+  }, [guidedSaved, doNewGuided]);
+
   const requestNewGame = useCallback(() => {
     audioDirector.unlock();
-    if (saved || state.phase !== 'start') {
+    if (saved || (state.phase !== 'start' && !state.guided)) {
       sfx('modal');
-      setConfirmNewOpen(true);
+      setConfirmNew('campaign');
     } else {
       doNewGame();
     }
-  }, [saved, state.phase, doNewGame]);
+  }, [saved, state.phase, state.guided, doNewGame]);
 
   const continueGame = useCallback(() => {
     audioDirector.unlock();
@@ -264,7 +314,7 @@ export default function App() {
     setArchiveOpen(false);
     setSettingsOpen(false);
     setHelpOpen(false);
-    setConfirmNewOpen(false);
+    setConfirmNew(null);
     setAtMenu(true);
   }, [persist, state]);
 
@@ -504,7 +554,19 @@ export default function App() {
           <div className="setting-group-title">{tr('set.game')}</div>
           <div className="setting-row">
             <span>{tr('set.current')}</span>
-            <button type="button" className="btn-ghost-dark" onClick={requestNewGame}>
+            <button
+              type="button"
+              className="btn-ghost-dark"
+              onClick={() => {
+                if (state.guided) {
+                  audioDirector.unlock();
+                  sfx('modal');
+                  setConfirmNew('guided');
+                } else {
+                  requestNewGame();
+                }
+              }}
+            >
               {tr('set.restart')}
             </button>
           </div>
@@ -557,17 +619,22 @@ export default function App() {
           </div>
         </Modal>
       )}
-      {confirmNewOpen && (
-        <Modal labelledBy="confirm-title" onClose={() => setConfirmNewOpen(false)} testId="confirm-modal">
+      {confirmNew !== null && (
+        <Modal labelledBy="confirm-title" onClose={() => setConfirmNew(null)} testId="confirm-modal">
           <h2 className="archive-title" id="confirm-title">
-            {tr('cf.title')}
+            {confirmNew === 'guided' ? tr('cf.titleGuided') : tr('cf.title')}
           </h2>
-          <p className="settings-note">{tr('cf.note')}</p>
+          <p className="settings-note">{confirmNew === 'guided' ? tr('cf.noteGuided') : tr('cf.note')}</p>
           <div className="confirm-actions">
-            <button type="button" className="btn-secondary" onClick={() => setConfirmNewOpen(false)}>
+            <button type="button" className="btn-secondary" onClick={() => setConfirmNew(null)}>
               {tr('cf.cancel')}
             </button>
-            <button type="button" className="btn-primary" onClick={doNewGame} data-testid="confirm-new-game">
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={confirmNew === 'guided' ? doNewGuided : doNewGame}
+              data-testid="confirm-new-game"
+            >
               {tr('cf.start')}
             </button>
           </div>
@@ -588,9 +655,11 @@ export default function App() {
         {liveRegion}
         <StartScreen
           hasSave={saved !== null}
+          hasGuidedSave={guidedSaved !== null}
           saveNotice={saveNotice}
           onNew={requestNewGame}
           onContinue={continueGame}
+          onGuided={startGuided}
           onOpenArchive={() => openArchive(null)}
           onOpenSettings={openSettings}
         />
@@ -626,7 +695,9 @@ export default function App() {
       )}
       {state.phase === 'briefing' && <BriefingScreen state={state} onOpenCouncil={onOpenCouncil} onOpenTerm={(id) => openArchive(id)} />}
       {state.phase === 'warroom' &&
-        (state.turn >= PREC_START_TURN ? (
+        (state.guided ? (
+          <GuidedCouncil state={state} onConfirm={onConfirmOrders} />
+        ) : state.turn >= PREC_START_TURN ? (
           <PrecCouncil state={state} onConfirm={onConfirmOrders} onOpenTerm={(id) => openArchive(id)} />
         ) : (
           <WarRoom state={state} onConfirm={onConfirmOrders} onOpenTerm={(id) => openArchive(id)} />
@@ -636,7 +707,12 @@ export default function App() {
         <TheatreView state={state} onNext={onNextTheatre} onOpenTerm={(id) => openArchive(id)} />
       )}
       {state.phase === 'epilogue' && (
-        <EpilogueScreen state={state} onNewGame={requestNewGame} onOpenArchive={() => openArchive(null)} />
+        <EpilogueScreen
+          state={state}
+          onNewGame={requestNewGame}
+          onRestartGuided={doNewGuided}
+          onOpenArchive={() => openArchive(null)}
+        />
       )}
       {overlays}
       {saveToast && (

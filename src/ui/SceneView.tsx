@@ -3,6 +3,7 @@ import type { GameState, SceneBlock } from '../sim/types';
 import { currentChoice, currentScene } from '../sim/engine';
 import { SPEAKER_PORTRAITS } from '../content/era1961/portraits';
 import { AIDES, DEFAULT_INTERLUDE, INTERLUDES } from '../content/era1961/interludes';
+import { GUIDED_SCENE_CHOICES } from '../content/guided';
 import { useI18n } from '../i18n';
 import { sceneInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
@@ -55,6 +56,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
   const { lang, t } = useI18n();
   const rawScene = currentScene(state);
   const choice = currentChoice(state);
+  const guided = state.guided === true;
   const [revealed, setRevealed] = useState(1);
   const [outcomeStep, setOutcomeStep] = useState(0);
   const topRef = useRef<HTMLDivElement>(null);
@@ -79,14 +81,22 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
   const loc = sceneInLang(rawScene, lang);
   const scene = loc.scene;
   const interludeEn = loc.interlude;
+  const chosen = choice ? scene.choices.find((c) => c.id === choice.id) ?? choice : null;
+  const guidedChoice =
+    scene.choices.find((c) => c.id === GUIDED_SCENE_CHOICES[rawScene.id]) ?? scene.choices[0] ?? null;
 
   // ----- Interlude "some days later" + consequence (not an automatic report) -----
-  if (choice) {
+  if (chosen) {
     const inter = INTERLUDES[scene.id] ?? DEFAULT_INTERLUDE;
     const who = inter.who;
     const person = AIDES[who];
     const days = scene.daysLater ?? interludeEn?.days ?? inter.days;
     const interLine = interludeEn?.line ?? inter.line;
+    const decisionLine = guided ? (
+      <p className="guided-decision" data-testid="guided-decision">
+        <span>{t('gd.historyDecision')}:</span> {chosen.label}
+      </p>
+    ) : null;
     return (
       <main id="main-content" tabIndex={-1} className="scene-screen" ref={topRef}>
         {lang === 'en' && !loc.translated && <p className="i18n-note" data-testid="en-note">{t('sc.enNote')}</p>}
@@ -103,7 +113,8 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
               <div className="interlude-text">
                 <p className="speech-speaker">{person.name}</p>
                 <p className="speech-role">{person.role}</p>
-                <p className="interlude-line">«{choice.aideLine ?? interLine}»</p>
+                {decisionLine}
+                <p className="interlude-line">«{chosen.aideLine ?? interLine}»</p>
                 <div className="interlude-actions">
                   <button
                     type="button"
@@ -122,8 +133,9 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
             <p className="outcome-kicker">
               {days} · {scene.title}
             </p>
+            {decisionLine}
             <p className="outcome-text">
-              <RichText text={choice.outcome} onTerm={onOpenTerm} />
+              <RichText text={chosen.outcome} onTerm={onOpenTerm} />
             </p>
             <div className="outcome-actions">
               <button type="button" className="btn-primary btn-large" onClick={onContinue} data-action="continue">
@@ -177,7 +189,22 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
           </div>
         )}
 
-        {!hasMore && (
+        {!hasMore && guided && guidedChoice && (
+          <div className="guided-scene-cta" data-testid="guided-scene-cta">
+            <p className="guided-scene-note">{t('gd.sceneNote')}</p>
+            <button
+              type="button"
+              className="btn-primary btn-large"
+              onClick={() => onChoose(guidedChoice.id)}
+              data-action="guided-choose"
+              data-choice={guidedChoice.id}
+            >
+              {t('gd.follow')}
+            </button>
+          </div>
+        )}
+
+        {!hasMore && !guided && (
           <div className="choices" role="group" aria-label={t('sc.choices')}>
             <p className="choices-label">{t('sc.decision')}</p>
             {scene.choices.map((c, i) => (

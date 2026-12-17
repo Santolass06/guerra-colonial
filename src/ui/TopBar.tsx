@@ -73,6 +73,11 @@ export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSav
       )}
 
       <div className="topbar-actions">
+        {state.guided && (
+          <span className="guided-pill" data-testid="guided-pill">
+            {t('tb.guided')}
+          </span>
+        )}
         <button type="button" className="btn-ghost" onClick={onSave} title={lang === 'en' ? 'Save progress' : 'Guardar progresso'}>
           {t('tb.save')}
         </button>

@@ -29,6 +29,7 @@ import { TURN_INFO } from '../content/era1961/briefings';
 import { REQUESTS, requestsForTurn } from '../content/era1961/requests';
 import { computeEndingId, computeSuccessor, coupRisk, interimOutcome, type EndingId } from '../content/era1961/endings';
 import { privateStats } from '../content/era1961/private';
+import { GUIDED_ORDERS, GUIDED_REQUEST_CHOICES } from '../content/guided';
 import { clamp, hashSeed, mulberry32 } from './rng';
 import { altScenesForTurn, clampSentiments, initialSentiments, sentimentMoves } from './sentiments';
 import {
@@ -127,8 +128,30 @@ export function startPrologue(state: GameState): GameState {
 
 export function scenesForTurn(state: GameState, turn: number): SceneDef[] {
   const fixed = SCENES.filter((s) => s.turn === turn && !state.playedScenes.includes(s.id) && (!s.when || s.when(state)));
+  if (state.guided) return fixed;
   const alts = turn >= PREC_START_TURN ? PREC_ALT_SCENES : ALT_SCENES;
   return [...altScenesForTurn(alts, state, turn), ...fixed];
+}
+
+/** Canonical orders for guided mode ("A História Original"): historical answers and orders, no player input. */
+export function guidedOrdersFor(state: GameState): Orders {
+  const orders = emptyOrders();
+  for (const req of requestsForTurn(state.turn)) {
+    const preferred = GUIDED_REQUEST_CHOICES[req.id];
+    const option = req.options.find((o) => o.id === preferred) ?? req.options[0];
+    if (option) orders.answers[req.id] = option.id;
+  }
+  if (state.turn < PREC_START_TURN) {
+    const policy = GUIDED_ORDERS[state.turn];
+    if (policy) {
+      orders.contingente = policy.contingente;
+      if (policy.ramos) orders.ramos = { ...orders.ramos, ...policy.ramos };
+      if (policy.doutrina) orders.doutrina = { ...orders.doutrina, ...policy.doutrina };
+      orders.operacoes = policy.operacoes ? [...policy.operacoes] : [];
+      orders.opPlans = policy.opPlans ? { ...policy.opPlans } : {};
+    }
+  }
+  return orders;
 }
 
 export function enterScenes(state: GameState, turn: number): GameState {
