@@ -1907,6 +1907,230 @@ export const EN_SCENES: Record<string, EnScene> = {
       line: 'Mr President, the fall at Estoril is a secret. Dr. Antero insisted on seeing you today.',
     },
   },
+  t23_cadeira_vazia: {
+    title: 'The Empty Chair',
+    eyebrow: 'Fort of Santo António and São Bento · September 1968',
+    dateLabel: 'September 1968',
+    blocks: [
+      'September 1968. Salazar is at the Cruz Vermelha Hospital after surgery for a cerebral haematoma. On 16 September, at 13:45, he suffers a stroke that leaves him gravely incapacitated. For the first time in thirty-six years, the chair of the President of the Council is empty.',
+      'Under the Constitution, only the President of the Republic can dismiss the President of the Council and appoint the successor. Américo Tomás hears the Council of State, the military chiefs and the notables. Marcelo Caetano, Franco Nogueira and General Deslandes are the names in circulation. The country holds its breath.',
+      'Professor, the country needs to know that it is still governed. If you must step aside for a while, tell me whom I should count on — and on what course. The decision is mine; but I always listen to those who have governed.',
+      'The conversation stays between the two of them. The day before, Salazar had written on a sheet, for himself: “The State cannot have two owners, nor can it be left with none.” The sheet stays in the drawer; the decision rests with Tomás, with the generals and with what the Government has built since 1961.',
+    ],
+    choices: {
+      caetano: {
+        label: 'Tell Tomás that, if need be, he can count on Marcelo Caetano and the continuity of the Government.',
+        outcome:
+          'Salazar pronounces Caetano’s name without enthusiasm and without hesitation: he is the man of the State, the jurist of continuity. Tomás thanks him and promises nothing: he will still hear the Council of State and the military chiefs. On 26 September he dismisses Salazar; on the 27th, the successor takes office promising “continuity that is movement”.',
+      },
+      nogueira: {
+        label: 'Tell Tomás to trust Franco Nogueira and the hard line on the overseas provinces.',
+        outcome:
+          'Salazar tells Tomás that the overseas provinces cannot be handed over to soft hands: Franco Nogueira knows what must be defended. Tomás listens and keeps the name. On 26 September he dismisses Salazar and decides after hearing the generals; on the 27th, the successor takes office.',
+      },
+      silencio: {
+        label: 'Name no one: the State cannot have two owners.',
+        outcome:
+          'Salazar names no one. He says only that the Constitution has its rules and that Tomás knows what he is doing. On 26 September he is dismissed on grounds of health; on the 27th, the successor takes office. The empty chair is filled without his hand.',
+      },
+    },
+    interlude: {
+      days: 'The following week',
+      line: 'Mr President, Tomás has summoned the Council of State. The country waits for a name.',
+    },
+  },
+  t24_primavera: {
+    title: 'The Spring',
+    eyebrow: 'Lisbon · 1969',
+    dateLabel: '1969',
+    blocks: [
+      '1969. The new President of the Council promises “continuity that is movement”. In October there are elections: the National Union opens its lists to independent candidates and a Liberal Wing is born — Sá Carneiro, Miller Guerra, Balsemão — speaking of liberties, of the press and of a revision of the Constitution.',
+      'Adriano Moreira governs with the credit of the 1961–62 reforms: the Liberal Wing looks at him with hope; the settlers and the generals, with distrust.',
+      'The new Government speaks of order and continuity, not of a Spring. The October elections are a formality; PIDE watches those who speak of liberties.',
+      'In the three theatres, the war continues. In Lisbon, part of the country believes that this time the opening is for real; another part prepares to close it.',
+    ],
+    choices: {
+      abertura: {
+        label: 'Give the Liberal Wing room: relax censorship and let the elections be contested.',
+        outcome:
+          'Censorship relaxes and the Liberal Wing manages to elect deputies in October. In the streets, students and journalists speak up again. The ultras and PIDE speak of betrayal; Tomás watches in silence.',
+      },
+      continuidade: {
+        label: 'Control the opening: elections within the National Union and reforms by the Government.',
+        outcome:
+          'The elections are held under control and the Liberal Wing enters the Assembly without power to change anything. The Government promises reforms for later; the street distrusts, the ultras breathe.',
+      },
+      fechar: {
+        label: 'Close the Spring: arrest the agitators and halt any opening.',
+        outcome:
+          'PIDE receives orders to act and the Liberal Wing’s lists are purged. The Spring lasts one Summer. In 1970, the country returns to the silence of the aligned newspapers.',
+      },
+    },
+    interlude: {
+      days: 'Months later',
+      line: 'Mr President, the October elections are approaching. The Liberal Wing is filling halls; the ultras are filling the corridors.',
+    },
+  },
+  t25_grandes_operacoes: {
+    title: 'The Year of the Great Operations',
+    eyebrow: 'Lisbon · 1970',
+    dateLabel: '1970',
+    blocks: [
+      '1970. In July, Operation Gordian Knot takes more than eight thousand men to the Maconde plateau; in November, Mar Verde attacks Conakry. On 27 July Salazar dies in São Bento, never having known that he had been replaced; the funeral in Vimieiro is national.',
+      'Gordian Knot is presented as a victory: the three FRELIMO bases are found abandoned and the guerrillas fall back to Tete. Mar Verde frees 26 prisoners, but Sékou Touré survives and Cabral is out of the country; the OAU and the UN condemn.',
+      'Mr President, Mar Verde failed in what mattered most: Touré governs and Cabral lives. Guinea is not decided in Conakry; it is decided in the tabancas. Let me negotiate before the war eats us all.',
+    ],
+    choices: {
+      autorizar: {
+        label: 'Authorise the great operations and present Gordian Knot as a victory.',
+        outcome:
+          'Gordian Knot fills the newspapers and Mar Verde is a secret until it ceases to be one. The country believes in a victory; in Tete and in Conakry, the war continues. The foreign press speaks of isolation and adventure.',
+      },
+      limitar: {
+        label: 'Limit the operations: no Mar Verde and containment in Mozambique.',
+        outcome:
+          'The Government cancels Mar Verde and limits Gordian Knot to presence actions. The OAU has no new crime to denounce; the generals speak of weakness and FRELIMO continues to establish itself in Tete.',
+      },
+      negociar: {
+        label: 'Keep the operations, but give Spínola a green light to negotiate with the PAIGC.',
+        outcome:
+          'Spínola receives discreet authorisation to listen to Conakry. The talks do not stop the war, but they open a door that, two years later, Senghor will try to walk through.',
+      },
+    },
+    interlude: {
+      days: 'Months later',
+      line: 'Mr President, Gordian Knot is on every front page. Spínola asks to speak about Guinea.',
+    },
+  },
+  t26_lei_3_71: {
+    title: 'Progressive Autonomy',
+    eyebrow: 'National Assembly · Lisbon',
+    dateLabel: 'August 1971',
+    blocks: [
+      '16 August 1971. Law No. 3/71 revises the Constitution and writes for the first time “progressive autonomy of the overseas provinces”. All the Liberal Wing’s proposals — direct election of the President, public liberties, press reform — are rejected. In July, twelve liberal deputies left the Assembly.',
+      'LAW NO. 3/71 — “The progressive autonomy of the overseas provinces...” In the same month, the Government closes trade-union offices after a bank workers’ demonstration in Lisbon. The Liberal Wing speaks of a “minimal revision”; the ultras speak of surrender.',
+      'The Government can turn progressive autonomy into a real policy — statutes, elected councils, negotiation — or leave it as a dead letter to placate New York and the allies.',
+    ],
+    choices: {
+      autonomia_real: {
+        label: 'Take progressive autonomy seriously: statutes, elected councils and negotiation.',
+        outcome:
+          'The Government approves statutes with elected councils and opens negotiations with the provinces. In New York, the Portuguese delegation is no longer alone; in Lisbon, the settlers and the generals speak of surrender.',
+      },
+      letra_morta: {
+        label: 'Leave autonomy as a dead letter: one phrase for the UN and the allies.',
+        outcome:
+          'The law stays in the codes and life goes on unchanged. The UN registers the word “autonomy” and does not change its position; the Liberal Wing denounces the farce and the ultras breathe.',
+      },
+      rejeitar: {
+        label: 'Halt autonomy: reinforce the unity of the State and censorship.',
+        outcome:
+          'Autonomy is forgotten and PIDE returns to the newsrooms. Portugal answers Resolution 294 with the same old line; in Lisbon, the Spring ends officially.',
+      },
+    },
+    interlude: {
+      days: 'Months later',
+      line: 'Mr President, the Assembly has voted Law 3/71. New York is watching.',
+    },
+  },
+  t27_senghor: {
+    title: 'Senghor’s Plan',
+    eyebrow: 'Cap Skiring · Senegal · 1972',
+    dateLabel: '1972',
+    blocks: [
+      '1972. On 18 May, at Cap Skiring, the Senegalese President Léopold Sédar Senghor presents Spínola with a three-stage plan for Guinea: ceasefire and negotiations; internal autonomy; independence within a Portuguese-African community. In Lisbon, the Government is divided.',
+      'Mr President, Senghor offers us an honourable way out for Guinea. If we refuse, the war continues and the UN recognises the PAIGC as the legitimate government. History does not forgive those who prefer a military defeat to a negotiation.',
+      'In November, the UN General Assembly recognises the PAIGC as the legitimate representative of Guinea and Cape Verde. In December, the police break up the peace vigil at the Chapel of the Rato.',
+    ],
+    choices: {
+      negociar: {
+        label: 'Accept Senghor’s plan: open negotiations with the PAIGC on autonomy and independence.',
+        outcome:
+          'Portugal agrees to sit down with the PAIGC through Senghor as intermediary. The talks are slow and winding; the hardliners speak of betrayal, the allies breathe. For the first time, the war can end at a table, not in a revolution.',
+      },
+      recusar: {
+        label: 'Reject the plan: there is no negotiating with those who speak on behalf of bandits.',
+        outcome:
+          'The answer is the usual one: Portugal does not negotiate with armed movements. Spínola receives orders to break off contacts; in Conakry, the PAIGC prepares new offensives.',
+      },
+      congelar: {
+        label: 'Freeze: listen to Senghor without accepting or refusing.',
+        outcome:
+          'Lisbon leaves the plan on the table without answering. Senghor waits; the PAIGC strengthens its diplomacy. The war continues with a door left ajar.',
+      },
+    },
+    interlude: {
+      days: 'Months later',
+      line: 'Mr President, Senghor’s plan has reached Lisbon. Spínola waits for an answer.',
+    },
+  },
+  t28_cerco: {
+    title: 'The Siege',
+    eyebrow: 'Lisbon · 1973',
+    dateLabel: '1973',
+    blocks: [
+      '1973. On 20 January, Amílcar Cabral is assassinated in Conakry. In July, the British newspaper The Times publishes the missionaries’ reports on Wiriyamu. On 24 September, Guinea-Bissau declares independence unilaterally. In October, the oil shock shakes the economy.',
+      'Decree 353/73 of 13 July allows permanent-cadre officers to transfer to the career, threatening the captains. In September, 136 captains and subaltern officers meet at Alcáçovas. The Captains’ Movement is born.',
+      'The Government can correct the injustice of the military career, repress the captains or deny Wiriyamu. Each path changes what remains of the regime.',
+    ],
+    choices: {
+      reformar_carreira: {
+        label: 'Correct the captains’ career grievance and open an inquiry into the Wiriyamu reports.',
+        outcome:
+          'The decree is revised and the captains breathe; the inquiry into Wiriyamu is announced aloud. The hardliners speak of betrayal; in Lisbon, officers begin to believe that the Government still listens to them.',
+      },
+      reprimir: {
+        label: 'Repress the Captains’ Movement: arrests and transfers.',
+        outcome:
+          'PIDE receives lists of captains and some are transferred to the three fronts. Those who remain in Lisbon shut themselves in silence. The regime looks stronger — and the barracks, more dangerous.',
+      },
+      negar: {
+        label: 'Deny everything: Wiriyamu is a foreign campaign against Portugal.',
+        outcome:
+          'The pro-government press speaks of slander and a foreign campaign. In London and Geneva, the missionaries are heard; in Lisbon, the word Wiriyamu enters PIDE’s files and street conversations.',
+      },
+    },
+    interlude: {
+      days: 'Months later',
+      line: 'Mr President, the captains are meeting in Alcáçovas. The news from Wiriyamu has crossed the border.',
+    },
+  },
+  t29_abril: {
+    title: '25 April',
+    eyebrow: 'Lisbon · 1974',
+    dateLabel: '1974',
+    blocks: [
+      '1974. In February, Spínola’s “Portugal and the Future” calls the military solution into question. In March, Costa Gomes and Spínola are dismissed; the Captains’ Movement widens. On 25 April, the MFA columns take to the streets and the Government falls in Lisbon without much resistance.',
+      'COMMUNIQUÉ OF THE ARMED FORCES MOVEMENT — “The Armed Forces Movement, in fulfilment of its programme, hands power to the National Salvation Junta. Law 7/74 opens the way to the independence of the provinces. The outgoing Government remains responsible for the acts committed up to today.”',
+      'On 27 July, Law 7/74 recognises the provinces’ right to self-determination and independence. Algiers (26 August) and Lusaka (7 September) negotiate with the PAIGC and FRELIMO. The country enters a revolution that no one knows where it will end.',
+    ],
+    choices: {
+      entrega: {
+        label: 'Hand power to the MFA and negotiate decolonisation.',
+        outcome:
+          'The Government hands over power without resisting. The National Salvation Junta opens negotiations with the PAIGC and FRELIMO; decolonisation is carried out in Algiers and Lusaka. It is 25 April that History will remember.',
+      },
+      acordo: {
+        label: 'Sign a negotiated agreement with the movements, with a ceasefire and self-determination.',
+        outcome:
+          'If the contacts of recent years have borne fruit, the country reaches 1974 with an open negotiating table: ceasefire, autonomy and independence in stages. If they have not, the agreement is a dead letter and April does the rest.',
+      },
+      eleicoes: {
+        label: 'Call free elections and a Constituent Assembly.',
+        outcome:
+          'The Government calls free elections and a Constituent Assembly. If the reforms of recent years have taken root, it is democracy that arrives in 1974; if not, the street and the barracks decide for it.',
+      },
+      resistir: {
+        label: 'Resist with loyal forces: call on the generals and defend the State.',
+        outcome:
+          'The Government calls on the loyal generals and orders the streets closed. If the Army still obeys and the regime has strength, Portugal remains in the hands of those who have always governed it; if not, it is the military who take the Palace in the name of order.',
+      },
+    },
+    interlude: {
+      days: 'After April',
+      line: 'Mr President, the MFA columns are in the streets of Lisbon. The Government has fallen.',
+    },
+  },
   p30_junta: {
     title: 'The National Salvation Junta',
     eyebrow: 'Palace of São Bento · May 1974',
