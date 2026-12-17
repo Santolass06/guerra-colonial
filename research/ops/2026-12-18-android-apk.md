@@ -159,3 +159,22 @@ Rebuilt from the committed clean tree (`32b34a5`, V1/V2 visual block) with `scri
 | Device test | not run on physical tablet/emulator in this environment (no device/KVM); static apksigner/zipalign/aapt2 checks passed; web build proven by `npm run check` + full `npm run proof` on `32b34a5` |
 
 Install on tablet: copy the APK to the tablet, open it in Files, allow «Install unknown apps» for the file manager, then install; or with developer USB debugging run `adb install -r dist-android/quinto-imperio-android-release.apk`. This is a debug-signed sideload build for testing — Play Store/production needs an upload keystore (deferred per D20).
+
+## Final APK — commit `2172b1f` (supersedes `32b34a5`; Pages asset-path fix + start-screen coherence)
+
+Rebuilt from the clean committed tree `2172b1f` with `scripts/build-android-apk.sh --release` after the GitHub Pages `assetUrl` fix and the start-screen menu regrouping (so the tablet APK also shows the coherent boxed menu). Frontend build with `VITE_TELEMETRY` unset; no device test in this environment.
+
+| Field | Value |
+| --- | --- |
+| Repo copy (git-ignored) | `dist-android/quinto-imperio-android-release.apk` |
+| Share copy | `/tmp/opencode/quinto-imperio-android-2172b1f.apk` |
+| Size | **29,347,785 bytes** (28.0 MiB) |
+| SHA-256 | `f453d25acc3e1245eaab41cec6c9a43f9733f1ec586190a42890bc4d79625a52` |
+| Package / label | `pt.quintoimperio.jogo` / `Quinto Império` |
+| Version | `versionName 0.1.0`, `versionCode 1000` |
+| minSdk / targetSdk | 24 (Android 7.0+) / 37 |
+| ABIs | `arm64-v8a`, `x86_64` |
+| Signature | APK Signature Scheme v2, Android debug certificate (sideload) |
+| zipalign | `Verification successful` (4-byte aligned) |
+| Telemetry | dev telemetry disabled (`env -u VITE_TELEMETRY npm run build`) |
+| Source checks | `npm run check` 29 suites / 249 tests, ESLint 0, build, a11y 0/11 on `2172b1f`; `npm run proof` 323 shots / 83 scenes / 35 turns / 0 console errors / 0 overflow on `2172b1f` |
