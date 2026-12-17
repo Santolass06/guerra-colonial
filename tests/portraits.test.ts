@@ -1,6 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { PORTRAITS, CODEX_PORTRAITS, SPEAKER_PORTRAITS } from '../src/content/era1961/portraits';
+
+
+function jpegSize(path: string): { width: number; height: number } {
+  const buf = readFileSync(path);
+  if (buf[0] !== 0xff || buf[1] !== 0xd8) throw new Error(`not a JPEG: ${path}`);
+  let i = 2;
+  while (i < buf.length) {
+    if (buf[i] !== 0xff) {
+      i++;
+      continue;
+    }
+    let marker = buf[i + 1];
+    while (marker === 0xff) {
+      i++;
+      marker = buf[i + 1];
+    }
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+    }
+    const len = buf.readUInt16BE(i + 2);
+    i += 2 + len;
+  }
+  throw new Error(`JPEG size not found: ${path}`);
+}
 
 describe('portraits: no monogram placeholders', () => {
   it('every portrait has a local photograph or original illustration, with the right credit rule', () => {
@@ -56,6 +80,15 @@ describe('portraits: no monogram placeholders', () => {
       expect(PORTRAITS[id].src, `${id} illustration src`).toBe(`/portraits/illus_${id}.svg`);
       expect(PORTRAITS[id].credit, `${id} removed research photo credit`).toBeUndefined();
       expect(PORTRAITS[id].sourceUrl, `${id} removed research photo URL`).toBeUndefined();
+    }
+  });
+
+
+  it('every photograph is pre-cropped to the 6:7 portrait frame so CSS never cuts heads', () => {
+    for (const [id, p] of Object.entries(PORTRAITS)) {
+      if (p.illustration) continue;
+      const { width, height } = jpegSize(`public${p.src}`);
+      expect({ id, width, height }).toEqual({ id, width: 700, height: 817 });
     }
   });
 
