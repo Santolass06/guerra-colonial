@@ -9,10 +9,11 @@ import { SENTIMENT_BANDS, sentimentBand } from '../sim/sentiments';
 import { isExposureBand } from '../sim/theatre';
 import { theatreProfileFor } from '../content/era1961/theatre';
 import { PREC_START_TURN } from '../sim/engine';
+import { PREC_ENDING_IDS } from '../content/era1974/endings';
 import { briefingInLang, endingInLang, inboxInLang, successorInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
-import { METER_KEYS, METER_LABELS } from '../sim/types';
+import { METER_KEYS } from '../sim/types';
 import { useI18n, type I18nKey } from '../i18n';
 
 interface StartProps {
@@ -426,6 +427,7 @@ export function EpilogueScreen({
 }) {
   const { lang, t } = useI18n();
   const endingRaw = getEnding((state.endingId ?? 'abril') as EndingId, state);
+  const isPrecEnding = (PREC_ENDING_IDS as string[]).includes(endingRaw.id);
   const { ending, translated: endingTranslated } = endingInLang(endingRaw, endingRaw.id, lang);
   const succId = (typeof state.flags.sucessor1968 === 'string' ? state.flags.sucessor1968 : computeSuccessor(state)) as SuccessorId;
   const successorRaw = SUCCESSORS[succId] ?? SUCCESSORS.caetano;
@@ -448,7 +450,7 @@ export function EpilogueScreen({
           <p className="epilogue-private" data-testid="epilogue-private">{privateEpilogue(state)}</p>
         </div>
 
-        <section className="successor-card" data-testid="successor-card" aria-label="A sucessão de 1968">
+        <section className="successor-card" data-testid="successor-card" aria-label={t('ep.succLabel')}>
           <p className="section-eyebrow">{successor.kicker}</p>
           <div className="successor-head">
             <Portrait id={successor.portrait} size="lg" showName={false} />
@@ -462,7 +464,7 @@ export function EpilogueScreen({
               <p key={i}>{p}</p>
             ))}
           </div>
-          <h3 className="successor-seeds-title">O que espera o sucessor</h3>
+          <h3 className="successor-seeds-title">{t('ep.succSeeds')}</h3>
           <ul className="successor-seeds">
             {successor.seeds.map((sd) => (
               <li key={sd}>{sd}</li>
@@ -471,7 +473,7 @@ export function EpilogueScreen({
         </section>
 
         <section className="epilogue-seeds">
-          <h2>{t('ep.seeds')}</h2>
+          <h2>{isPrecEnding ? t('ep.seedsPrec') : t('ep.seeds')}</h2>
           <ul>
             {ending.seeds.map((s) => (
               <li key={s}>{s}</li>
@@ -480,32 +482,32 @@ export function EpilogueScreen({
         </section>
 
         <section className="epilogue-state">
-          <h2>{t('ep.state')}</h2>
+          <h2>{isPrecEnding ? t('ep.statePrec') : t('ep.state')}</h2>
           <div className="epilogue-grid">
             {METER_KEYS.map((k) => (
               <div key={k} className="epilogue-meter">
-                <span>{METER_LABELS[k]}</span>
+                <span>{t(`m.${k}` as I18nKey)}</span>
                 <strong>{Math.round(state.meters[k])}</strong>
                 <span className="mini-bar"><i style={{ width: `${state.meters[k]}%` }} /></span>
               </div>
             ))}
             <div className="epilogue-meter">
-              <span>Reservas do Tesouro</span>
+              <span>{t('ep.treasury')}</span>
               <strong>{Math.round(state.reservas).toLocaleString('pt-PT')}</strong>
               <span className="mini-bar"><i style={{ width: `${Math.max(4, Math.min(100, (state.reservas / 4000) * 100))}%` }} /></span>
             </div>
           </div>
           <div className="epilogue-casualties">
             <div>
-              <span>Militares portugueses mortos</span>
+              <span>{t('ep.milDead')}</span>
               <strong>{state.casualties.militares.toLocaleString('pt-PT')}</strong>
             </div>
             <div>
-              <span>Civis mortos (estimativa)</span>
+              <span>{t('ep.civDead')}</span>
               <strong>{state.casualties.civis.toLocaleString('pt-PT')}</strong>
             </div>
             <div>
-              <span>Guerrilheiros mortos (estimativa)</span>
+              <span>{t('ep.guerDead')}</span>
               <strong>{state.casualties.guerrilha.toLocaleString('pt-PT')}</strong>
             </div>
           </div>
@@ -531,9 +533,7 @@ export function EpilogueScreen({
             {t('ep.archive')}
           </button>
         </div>
-        <p className="epilogue-foot">
-          Fim da era 1961–1974. Treze anos de governo, três frentes de guerra e uma revolução que mudou Portugal.
-        </p>
+        <p className="epilogue-foot">{isPrecEnding ? t('ep.footerPrec') : t('ep.footerLegacy')}</p>
       </article>
     </main>
   );

@@ -87,8 +87,8 @@ export default function App() {
   const [saveToast, setSaveToast] = useState<string | null>(null);
   const toastTimer = useRef<number | null>(null);
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
-  const lastAdvanceRef = useRef(0);
-  const lastCouncilRef = useRef(0);
+  const lastAdvanceRef = useRef(-Infinity);
+  const lastCouncilRef = useRef(-Infinity);
   const tr = (key: I18nKey) => translate(settings.lang, key);
 
   useEffect(() => {
@@ -141,33 +141,40 @@ export default function App() {
 
   // Screen-reader live message + document title for every phase/scene.
   const liveMessage = useMemo(() => {
+    const en = settings.lang === 'en';
     switch (state.phase) {
       case 'start':
-        return 'Ecrã de título: 1961, O Ano Horrível.';
+        return en ? 'Title screen: 1961, The Dreadful Year.' : 'Ecrã de título: 1961, O Ano Horrível.';
       case 'prologue':
-        return 'Prólogo. Carta de abertura do gabinete.';
+        return en ? 'Prologue. Opening letter from the office.' : 'Prólogo. Carta de abertura do gabinete.';
       case 'scene': {
         const sc = currentScene(state);
-        return sc ? `Cena: ${sc.title}. ${sc.dateLabel}.` : 'Cena em curso.';
+        return sc ? (en ? `Scene: ${sc.title}. ${sc.dateLabel}.` : `Cena: ${sc.title}. ${sc.dateLabel}.`) : en ? 'Scene in progress.' : 'Cena em curso.';
       }
       case 'briefing':
-        return `Abertura do trimestre: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
+        return `${en ? 'Opening of the period' : 'Abertura do trimestre'}: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
       case 'warroom':
-        return `Mesa do Conselho: decisões do trimestre ${TURN_INFO[Math.max(0, state.turn)].short}.`;
+        return en
+          ? `Council table: decisions for ${TURN_INFO[Math.max(0, state.turn)].short}.`
+          : `Mesa do Conselho: decisões do trimestre ${TURN_INFO[Math.max(0, state.turn)].short}.`;
       case 'report':
-        return `Relatório de situação: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
+        return `${en ? 'Situation report' : 'Relatório de situação'}: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
       case 'theatre': {
         const cue = state.theatreQueue[0];
         const profile = cue ? theatreProfileFor(cue.opId) : undefined;
         const scene = cue && profile ? profile.scenes[cue.sceneId] : undefined;
-        return scene ? `Teatro de Operações: ${scene.title}.` : 'Teatro de Operações.';
+        return scene
+          ? `${en ? 'Theatre of Operations' : 'Teatro de Operações'}: ${scene.title}.`
+          : en
+            ? 'Theatre of Operations.'
+            : 'Teatro de Operações.';
       }
       case 'epilogue': {
         const e = getEnding((state.endingId ?? 'abril') as EndingId, state);
-        return `Epílogo: ${e.title}.`;
+        return `${en ? 'Epilogue' : 'Epílogo'}: ${e.title}.`;
       }
     }
-  }, [state]);
+  }, [state, settings.lang]);
 
   useEffect(() => {
     document.title = `1961 · O Ano Horrível — ${liveMessage}`;
@@ -610,7 +617,13 @@ export default function App() {
       />
       {state.phase === 'prologue' && <PrologueIntro onOpen={() => update(enterScenes(state, -1))} />}
       {state.phase === 'scene' && (
-        <SceneView state={state} onChoose={onChoose} onContinue={onAdvanceScene} onOpenTerm={(id) => openArchive(id)} />
+        <SceneView
+          key={`${state.sceneQueue[state.sceneIndex] ?? 'scene'}-${state.sceneIndex}`}
+          state={state}
+          onChoose={onChoose}
+          onContinue={onAdvanceScene}
+          onOpenTerm={(id) => openArchive(id)}
+        />
       )}
       {state.phase === 'briefing' && <BriefingScreen state={state} onOpenCouncil={onOpenCouncil} onOpenTerm={(id) => openArchive(id)} />}
       {state.phase === 'warroom' &&

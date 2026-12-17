@@ -25,7 +25,7 @@ export const PREC_SCENES: SceneDef[] = [
       {
         kind: 'speech',
         speaker: 'Francisco da Costa Gomes',
-        role: 'Presidente da República interino',
+        role: 'Chefe do Estado-Maior-General das Forças Armadas',
         text: 'Senhor Presidente, a revolução venceu em Lisboa, mas o País não é só Lisboa. Se o Governo nascer fraco ou partidário, os quartéis e a rua tratam de o derrubar em poucas semanas.',
       },
       {
@@ -66,7 +66,7 @@ export const PREC_SCENES: SceneDef[] = [
           flags: { prec30governo: 'militar' },
         },
         outcome:
-          'O Governo nasce sob tutela militar: oficiais do MFA nos ministérios, os partidos em segundo plano. A Junta governa por comunicados e em poucas semanas a política transforma-se em conspiração entre capitanes e generais. Muitos portugueses começam a perguntar quando é que vão poder votar.',
+          'O Governo nasce sob tutela militar: oficiais do MFA nos ministérios, os partidos em segundo plano. A Junta governa por comunicados e em poucas semanas a política transforma-se em conspiração entre capitães e generais. Muitos portugueses começam a perguntar quando é que vão poder votar.',
       },
     ],
   },
@@ -79,7 +79,7 @@ export const PREC_SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'Spínola apela à «maioria silenciosa»: diz que o País está cansado de manifestações, de greves e de palavras de ordem, e convida os portugueses a reunirem-se emLisboa em apoio à sua presidência. Os partidos de esquerda e o MFA respondem com barricadas nas ruas; os manifestantes de Spínola não conseguem chegar ao centro.',
+        text: 'Spínola apela à «maioria silenciosa»: diz que o País está cansado de manifestações, de greves e de palavras de ordem, e convida os portugueses a reunirem-se em Lisboa em apoio à sua presidência. Os partidos de esquerda e o MFA respondem com barricadas nas ruas; os manifestantes de Spínola não conseguem chegar ao centro.',
       },
       {
         kind: 'narrator',
@@ -529,7 +529,7 @@ export const PREC_SCENES: SceneDef[] = [
         kind: 'speech',
         speaker: 'Deputada constituinte',
         role: 'Intervenção na Assembleia',
-        text: 'Senhora Presidente, esta Constituição não é a que cada partido quis — é a que o País conseguiu. Se a cumprirmos, Portugal terá democracia; se a usarmos como trincheira, teremos outra vez a revolução ou a ordem a governar-nos.',
+        text: 'Senhor Presidente da Assembleia, esta Constituição não é a que cada partido quis — é a que o País conseguiu. Se a cumprirmos, Portugal terá democracia; se a usarmos como trincheira, teremos outra vez a revolução ou a ordem a governar-nos.',
       },
       {
         kind: 'narrator',

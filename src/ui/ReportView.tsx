@@ -1,9 +1,9 @@
 import type { GameState, TurnReport } from '../sim/types';
-import { METER_KEYS, METER_LABELS } from '../sim/types';
+import { METER_KEYS } from '../sim/types';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { computeEndingId } from '../content/era1961/endings';
 import { LAST_TURN, LEGACY_LAST_TURN, PREC_START_TURN } from '../sim/engine';
-import { useI18n } from '../i18n';
+import { useI18n, type I18nKey } from '../i18n';
 
 interface ReportViewProps {
   state: GameState;
@@ -30,9 +30,11 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
       : lang === 'en'
         ? 'Close Book V →'
         : 'Fechar o Livro V →'
-    : lang === 'en'
-      ? `Advance to ${nextShort} →`
-      : `Avançar para ${nextShort} →`;
+    : state.turn === LEGACY_LAST_TURN
+      ? t('rp.turn29Next')
+      : lang === 'en'
+        ? `Advance to ${nextShort} →`
+        : `Avançar para ${nextShort} →`;
   const w = report.war;
 
   return (
@@ -124,7 +126,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
                 const val = state.meters[k];
                 return (
                   <li key={k} className="indicator-row">
-                    <span className="ind-label">{METER_LABELS[k]}</span>
+                    <span className="ind-label">{t(`m.${k}` as I18nKey)}</span>
                     <span className="ind-bar"><i style={{ width: `${val}%` }} /></span>
                     <span className="ind-value">{Math.round(val)}</span>
                     <span className={`ind-delta ${delta >= 0 ? 'pos' : 'neg'}`}>{signed(delta)}</span>

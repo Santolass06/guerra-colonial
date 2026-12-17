@@ -118,28 +118,29 @@ export function computePrecEndingId(state: GameState): PrecEndingId {
   if (
     f.precConstituicaoConservadora === true ||
     (f.precOrdemRestaurada === true && !noke) ||
-    (f.precPresidenteForte === true && conservadores >= 58 && !noke) ||
     (f.precRepressaoNorte === true && f.precProtecaoIgreja === true && catolicos >= 58 && !noke)
   ) {
     return 'ordem-conservadora';
   }
 
-  // 3. Strongman / monarchical presidency («solução de cima»).
+  // 3. Strongman / monarchical presidency («solução de cima»): an explicit choice of a strong
+  // President at the end of the period is honoured even after a moderate 25 November victory.
   if (
     f.precCoroaAceita === true ||
-    (f.precPresidenteForte === true && !noke) ||
+    f.precPresidenteForte === true ||
     (f.precSpinolaForte === true && f.precSpinolaCaiu !== true && !noke)
   ) {
     return 'presidencialismo-spinolista';
   }
 
-  // 4. People's republic: revolution carried past elections and pluralism.
+  // 4. People's republic: explicit revolutionary constitution/people's power always counts;
+  // postponed elections count unless free elections or a compromise constitution later overrode them.
   if (
     f.precPoderPopular === true ||
     (f.precRadicaisVitoria === true && !noke) ||
-    (f.precConstituicaoRevolucionaria === true && comunistas >= 52 && !noke) ||
-    (f.precEleicoesAdiadas === true && comunistas >= 52 && !noke) ||
-    (f.precAutogestao === true && comunistas >= 55 && !noke)
+    f.precConstituicaoRevolucionaria === true ||
+    (f.precEleicoesAdiadas === true && !noke && f.precEleicoes1976 !== true && f.precConstituicaoCompromisso !== true) ||
+    (f.precAutogestao === true && comunistas >= 50 && !noke)
   ) {
     return 'republica-popular';
   }

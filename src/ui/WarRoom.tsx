@@ -569,8 +569,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
               );
             })}
             <p className="panel-foot">
-              Guiné e Moçambique continuam sem luta armada aberta neste período — mas o que aqui se decide pesa lá
-              também. Máximo de {MAX_OPERATIONS} operações por trimestre.
+              {t(state.turn >= 11 ? 'wr.foot2' : state.turn >= 6 ? 'wr.foot1' : 'wr.foot0')} {t('wr.footMax')}
             </p>
           </section>
 

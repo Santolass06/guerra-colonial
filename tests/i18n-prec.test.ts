@@ -3,15 +3,16 @@ import {
   EN_BRIEFINGS,
   EN_REQUESTS,
   EN_ROLES,
+  EN_SCENES,
   briefingInLang,
   requestInLang,
   roleInLang,
   sceneInLang,
 } from '../src/content/era1961/en';
 import { getBriefing } from '../src/content/era1961/briefings';
-import { SCENES } from '../src/content/era1961/scenes';
 import { PREC_BRIEFINGS } from '../src/content/era1974/briefings';
 import { PREC_REQUESTS } from '../src/content/era1974/requests';
+import { PREC_SCENES } from '../src/content/era1974/scenes';
 import { createInitialState } from '../src/sim/engine';
 
 function nonEmpty(value: string | undefined, label: string): string {
@@ -173,12 +174,61 @@ describe('i18n PREC (Livro VI, turns 30–34)', () => {
     }
   });
 
-  it('falls back to Portuguese for an untranslated PREC scene', () => {
-    const scene = SCENES.find((s) => s.id === 'p30_junta');
-    expect(scene, 'missing PREC scene p30_junta').toBeDefined();
-    const loc = sceneInLang(scene!, 'en');
+  it('translates all 10 PREC scenes with block and choice parity', () => {
+    expect(PREC_SCENES).toHaveLength(10);
+
+    for (const scene of PREC_SCENES) {
+      const en = EN_SCENES[scene.id];
+      expect(en, `missing EN scene ${scene.id}`).toBeDefined();
+      const e = en!;
+
+      expect(e.title.trim().length, `${scene.id} title`).toBeGreaterThan(3);
+      expect(e.title, `${scene.id} title differs from PT`).not.toBe(scene.title);
+      expect(e.dateLabel.trim().length, `${scene.id} dateLabel`).toBeGreaterThan(3);
+      expect(e.eyebrow?.trim().length ?? 0, `${scene.id} eyebrow`).toBeGreaterThan(3);
+      expect(e.blocks, `${scene.id} blocks length`).toHaveLength(scene.blocks.length);
+      e.blocks.forEach((block, i) => {
+        expect(block.trim().length, `${scene.id} block ${i}`).toBeGreaterThan(20);
+        expect(block, `${scene.id} block ${i} differs from PT`).not.toBe(scene.blocks[i].text);
+      });
+
+      expect(Object.keys(e.choices).sort(), `${scene.id} choice keys`).toEqual(
+        scene.choices.map((c) => c.id).sort(),
+      );
+      for (const choice of scene.choices) {
+        const ec = e.choices[choice.id];
+        expect(ec, `${scene.id}:${choice.id} choice`).toBeDefined();
+        expect(ec.label.trim().length, `${scene.id}:${choice.id} label`).toBeGreaterThan(10);
+        expect(ec.label, `${scene.id}:${choice.id} label differs from PT`).not.toBe(choice.label);
+        expect(ec.outcome.trim().length, `${scene.id}:${choice.id} outcome`).toBeGreaterThan(40);
+        expect(ec.outcome, `${scene.id}:${choice.id} outcome differs from PT`).not.toBe(choice.outcome);
+      }
+
+      const enLoc = sceneInLang(scene, 'en');
+      expect(enLoc.translated, `${scene.id} sceneInLang en`).toBe(true);
+      expect(enLoc.scene.title).toBe(e.title);
+      expect(enLoc.scene.dateLabel).toBe(e.dateLabel);
+      expect(enLoc.scene.blocks).toHaveLength(scene.blocks.length);
+      expect(enLoc.scene.blocks.map((b) => b.text)).toEqual(e.blocks);
+      expect(enLoc.scene.choices.map((c) => c.label)).toEqual(
+        scene.choices.map((c) => e.choices[c.id].label),
+      );
+      expect(enLoc.scene.choices.map((c) => c.outcome)).toEqual(
+        scene.choices.map((c) => e.choices[c.id].outcome),
+      );
+
+      const ptLoc = sceneInLang(scene, 'pt');
+      expect(ptLoc.translated, `${scene.id} sceneInLang pt`).toBe(true);
+      expect(ptLoc.scene).toEqual(scene);
+    }
+  });
+
+  it('falls back to Portuguese for an untranslated scene', () => {
+    const base = PREC_SCENES.find((s) => s.id === 'p30_junta');
+    expect(base, 'missing PREC scene p30_junta').toBeDefined();
+    const scene = { ...base!, id: 'p30_junta_untranslated' };
+    const loc = sceneInLang(scene, 'en');
     expect(loc.translated).toBe(false);
-    expect(loc.scene.title).toBe(scene!.title);
-    expect(loc.scene.blocks).toEqual(scene!.blocks);
+    expect(loc.scene).toEqual(scene);
   });
 });

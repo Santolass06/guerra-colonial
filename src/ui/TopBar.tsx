@@ -19,7 +19,7 @@ function meterTone(v: number): string {
 }
 
 export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSave, onMenu }: TopBarProps) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const isPrologue = state.turn < 0;
   const info = TURN_INFO[Math.min(Math.max(state.turn, 0), TURN_INFO.length - 1)];
   const chapter = isPrologue ? 'Prólogo · janeiro de 1961' : info.chapter;
@@ -71,17 +71,17 @@ export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSav
       )}
 
       <div className="topbar-actions">
-        <button type="button" className="btn-ghost" onClick={onSave} title="Guardar progresso">
-          Guardar
+        <button type="button" className="btn-ghost" onClick={onSave} title={lang === 'en' ? 'Save progress' : 'Guardar progresso'}>
+          {t('tb.save')}
         </button>
-        <button type="button" className="btn-ghost" onClick={onMenu} title="Voltar ao menu principal">
-          Menu
+        <button type="button" className="btn-ghost" onClick={onMenu} title={lang === 'en' ? 'Back to main menu' : 'Voltar ao menu principal'}>
+          {t('tb.menu')}
         </button>
         <button type="button" className="btn-ghost" onClick={onOpenArchive}>
           {t('tb.archive')}
         </button>
-        <button type="button" className="btn-ghost" onClick={onOpenHelp} title="Como ler os indicadores" aria-label={t('tb.help')}>
-          {t('tb.archive') === 'Archive' ? 'Help' : 'Ajuda'}
+        <button type="button" className="btn-ghost" onClick={onOpenHelp} title={lang === 'en' ? 'How to read the indicators' : 'Como ler os indicadores'} aria-label={t('tb.help')}>
+          {t('tb.helpBtn')}
         </button>
         <button type="button" className="btn-ghost" onClick={onOpenSettings} aria-label={t('tb.settings')}>
           {t('tb.settings')}

@@ -3772,3 +3772,25 @@ body.reduce-motion .theatre-point.is-active circle {
     animation: none;
   }
 }
+
+/* Mobile topbar: long PREC chapter/period labels must wrap instead of overflowing 390px. */
+.topbar-office {
+  min-width: 0;
+  max-width: 100%;
+}
+.topbar-office > div {
+  min-width: 0;
+}
+.topbar-chapter,
+.topbar-period {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .topbar-office {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .topbar-office .seal {
+    flex: 0 0 auto;
+  }
+}

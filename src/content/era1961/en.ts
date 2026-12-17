@@ -686,6 +686,286 @@ export const EN_SCENES: Record<string, EnScene> = {
       line: 'Mr President, the Santa Maria has reached Recife. Half the world is talking about it; the chancelleries await our note.',
     },
   },
+  p30_junta: {
+    title: 'The National Salvation Junta',
+    eyebrow: 'Palace of São Bento · May 1974',
+    dateLabel: 'Lisbon, after 25 April',
+    blocks: [
+      'On 25 April 1974, the Armed Forces Movement brought down the Estado Novo in a few hours. The streets of Lisbon fill with people with carnations in the soldiers’ rifles; political prisoners leave Caxias; censorship ends. Power now lies in the hands of the National Salvation Junta and of a general whom the country learned to admire in the newspapers: António de Spínola.',
+      'The first Provisional Government is negotiated within days. The PS, the PPD, the PCP and the MFA jostle for ministries; Spínola wants a strong presidency and a moderate Government; the left wants the Communist Party inside the executive and immediate decolonisation.',
+      'Mr President, the revolution has won in Lisbon, but the country is not Lisbon alone. If the Government is born weak or partisan, the barracks and the street will bring it down within a few weeks.',
+      'The shape of the Government will decide the confidence of the parties, the military and the Church. The moment calls for a founding choice.',
+    ],
+    choices: {
+      governo_amplo: {
+        label: 'Broad Government, with the PCP and the whole democratic left.',
+        outcome:
+          'The provisional Government takes office with the PCP included and a left-wing majority. In Lisbon, workers applaud; the moderate barracks and the Catholic press speak of a “faction government”. The revolution gains a working-class base and enemies inside the State itself.',
+      },
+      governo_moderado: {
+        label: 'Moderate Government, without the PCP, with Spínola and the right.',
+        outcome:
+          'The Government takes office without communist ministers and with moderate military officers in key posts. The centre and the Church breathe; in the factories and neighbourhoods, the PCP and the radical left speak of “traitors to April”. The revolution has two Governments: that of São Bento and that of the streets.',
+      },
+      governo_militar: {
+        label: 'Government led by the MFA, under direct supervision of the Junta.',
+        outcome:
+          'The Government is born under military tutelage: MFA officers in the ministries, the parties in the background. The Junta rules by communiqué and within a few weeks politics turns into conspiracy between captains and generals. Many Portuguese begin to ask when they will be able to vote.',
+      },
+    },
+  },
+  p30_majoria_silencio: {
+    title: 'The silent majority',
+    eyebrow: 'Belém Palace · 28 September 1974',
+    dateLabel: 'The “silent majority”',
+    blocks: [
+      'Spínola appeals to the “silent majority”: he says the country is tired of demonstrations, strikes and slogans, and invites the Portuguese to gather in Lisbon in support of his presidency. The left-wing parties and the MFA respond with barricades in the streets; Spínola’s demonstrators cannot reach the centre.',
+      'Behind the scenes, there is talk of a show of force with generals loyal to the President. The Council of the Revolution closes ranks: either Spínola prevails or he is replaced by Costa Gomes. The country is two steps away from an open political crisis.',
+      'I am not against freedom: I am against the country being governed by the street. If this Government does not let me use the powers the Junta gave me, then someone tell me who rules Portugal.',
+      'The cabinet braces for the longest night since April. The answer it gives will decide who leaves Belém Palace and who governs.',
+    ],
+    choices: {
+      apoiar_spinola: {
+        label: 'Support recentralising power in Spínola’s Presidency.',
+        outcome:
+          'Spínola remains in Belém with reinforced powers and the left is pushed out of the institutions. The Catholic right and the notables breathe, but the factories and neighbourhoods occupy themselves in protest; the street and the President face each other like two armies. The revolution continues — it just no longer passes through the Palace.',
+      },
+      defender_mfa: {
+        label: 'Defend the MFA and the barricades of the left against Spínola.',
+        outcome:
+          'Spínola is isolated and resigns in the following days; Costa Gomes assumes the Presidency of the Republic. The MFA emerges stronger, the left-wing parties and radical military feel they own April; the right and part of the centre speak of a left-wing coup and begin to organise.',
+      },
+      compromisso_belém: {
+        label: 'Negotiate an institutional exit: Spínola resigns, Costa Gomes presides.',
+        outcome:
+          'Spínola resigns from the Presidency on 30 September; Costa Gomes, an officer respected across all quarters of the MFA, takes office. The crisis closes without shots and without clear winners. Left and right continue to distrust each other — but the country has gained a few weeks to breathe.',
+      },
+    },
+  },
+  p31_onze_marco: {
+    title: '11 March',
+    eyebrow: 'Light Artillery Regiment 1 · 11 March 1975',
+    dateLabel: 'Lisbon, early hours of 11 March',
+    blocks: [
+      'In the early hours of 11 March, paratroopers and soldiers linked to Spínola attack RAL 1 and attempt to seize power. The operation fails: MFA officers react, the paratroopers split, and Spínola flees to Spain by aeroplane. Within a few hours the country knows that the military right attempted a coup — and lost.',
+      'The response of the left is immediate: demonstrations, factory occupations, demands for nationalisation. On 14 March, the Government nationalises the banks (Decree-Law 132-A/75) and creates the Council of the Revolution (Law 5/75). The MFA concentrates powers; Vasco Gonçalves and the radical wing gain strength; moderates and the Church watch what is happening with alarm.',
+      'Mr President, the people and the MFA have saved the revolution from a fascist coup. It would be a shame to stop now: those who conspired against the people cannot go on running the banks, the land and the factories.',
+      'The Government can choose between nationalising and radicalising, moderating the process, or handing security to the revolutionary military. The answer defines whether March is the beginning or the end of the PREC.',
+    ],
+    choices: {
+      nacionalizar: {
+        label: 'Answer the coup with the nationalisation of the banks and the Council of the Revolution.',
+        outcome:
+          'The banks and insurance companies pass to the State; the Council of the Revolution concentrates the supervision of the Constitution. The left speaks of a historic victory; employers, the Church and moderate military speak of forced socialisation. The revolution changes gear — and those who only wanted to democratise the country can no longer stop it.',
+      },
+      moderar_11_marco: {
+        label: 'Contain radicalisation: limited nationalisations and a democratic front.',
+        outcome:
+          'The Government nationalises only strategic areas and keeps a broad front with the parties of the Constituent Assembly. The radical left cries betrayal; the centre and moderate military gain ground. The summer will be just as hot, but the revolution still has a pluralist direction.',
+      },
+      militarizar_11_marco: {
+        label: 'Hand security to the revolutionary military wing and COPCON.',
+        outcome:
+          'Otelo and COPCON take control of the streets and workers’ commissions arm themselves. The moderate parties lose power; the Church denounces a “left-wing military dictatorship”; conservative military and retornados take refuge in clandestinity. The State is divided into forces each calls its own.',
+      },
+    },
+  },
+  p31_pacto_eleicoes: {
+    title: 'The Pact and the elections',
+    eyebrow: 'Belém Palace · April 1975',
+    dateLabel: 'The MFA–Parties Pact and the election',
+    blocks: [
+      'On 11 April 1975, the MFA and the main parties sign a pact that subjects the future Constitution to the conquests of April and guarantees free elections to the Constituent Assembly on 25 April. The parties prepare their lists; the PCP, the PS, the PPD and the CDS fill the streets with posters; but the radical wing of the MFA still distrusts “bourgeois elections”.',
+      'The campaign is quick and enthusiastic: for the first time in fifty years, the Portuguese freely choose their deputies. But some propose postponing the vote and replacing it with popular assemblies, and others want to elect the Constituent Assembly without any pact with the military.',
+      'Mr President, let the people vote. If the MFA and the parties believe in the freedom they proclaim, 25 April 1975 will be the test — and the people will know how to reward them with their confidence.',
+      'The Government decides whether the pact applies, whether the vote is held without it, or whether the elections are postponed. The choice will echo in every ballot box — and in every barracks.',
+    ],
+    choices: {
+      pacto_eleicoes: {
+        label: 'Sign the MFA–Parties Pact and hold the elections of 25 April.',
+        outcome:
+          'The Pact is signed and the Constituent Assembly is elected freely on 25 April. The moderate left, the centre and the right claim victory; the radical wing of the MFA speaks of “bourgeois legality”. But the country now has an Assembly to talk to — and the democratic world recognises Portugal.',
+      },
+      eleicoes_sem_pacto: {
+        label: 'Hold free elections without a pact with the MFA.',
+        outcome:
+          'The elections take place freely, but the MFA does not accept limiting in advance the powers of the future Constituent Assembly. For weeks, nobody knows whether the Government will respect the vote or whether the military will reinterpret it. The popular will is freer — and more fragile.',
+      },
+      adiar_eleicoes: {
+        label: 'Postpone the elections and convene popular assemblies.',
+        outcome:
+          'The elections are postponed “until the people are mature”; workers’ and soldiers’ commissions organise assemblies. The revolutionary left applauds; the PS, the PPD, the CDS and the Church denounce a coup. The United States and Europe speak of people’s democracy; in Lisbon, people begin counting who has weapons.',
+      },
+    },
+  },
+  p32_constituinte: {
+    title: 'The Constituent Assembly',
+    eyebrow: 'Constituent Assembly · 25 April 1975',
+    dateLabel: 'The day of the ballot box',
+    blocks: [
+      'On 25 April 1975, 91.7% of Portuguese voters go to the polls — the highest turnout ever. The PS is the most voted party, with 37.9%; the PPD obtains 26.4%, the PCP 12.5%, the CDS 7.6%. The result gives no majority to anyone and contradicts all those who said the country was communist or reactionary.',
+      'The Constituent Assembly opens in June. The PS claims the right to govern; the MFA and the PCP recall that the ballot box does not erase the conquests of April; the centre-right parties demand that the result be respected without tutelage. In the streets, the radical left speaks of “bourgeois democracy” and the Catholic right of “betrayal by the ballot box”.',
+      'Mr President, 91.7% of the Portuguese voted. Anyone who wants to govern against this result will have to explain why they asked for the vote. Our mandate is clear: freedom, bread and democracy.',
+      'The Government can respect the result, share power with the MFA and the PCP, or accept the vote while accelerating social reforms. The month of July will be decided in this choice.',
+    ],
+    choices: {
+      respeitar_urnas: {
+        label: 'Respect the result and give the Government to the most voted party.',
+        outcome:
+          'The PS forms a Government with the mandate of the ballot box and opens talks with the PPD and the CDS. The right and the Church recognise the legitimacy of the result; the radical left speaks of betrayal of the revolution. The Portuguese political centre takes root — and the Constituent Assembly gains the authority to write the fundamental law.',
+      },
+      partilhar_poder: {
+        label: 'Share power with the MFA and the PCP, despite the result.',
+        outcome:
+          'The Government includes MFA officers and communists despite the vote. The left stays inside the institutions; the PS, the PPD and the CDS denounce fraud and some of their members go into opposition. The ballot box was respected on paper — and contradicted in practice.',
+      },
+      aprofundar_revolucao: {
+        label: 'Accept the vote and press ahead quickly with social reforms.',
+        outcome:
+          'The Government respects the result of the ballot box, but launches nationalisations and agrarian reform without waiting for the Constitution. The centre applauds democracy and is alarmed by the haste; the left criticises the slowness; the right speaks of a “Chilean road to communism”.',
+      },
+    },
+  },
+  p32_descolonizacao: {
+    title: 'The return',
+    eyebrow: 'Lisbon quays · June–July 1975',
+    dateLabel: 'The return',
+    blocks: [
+      'Mozambique becomes independent on 25 June; Cape Verde on 5 July; São Tomé and Príncipe on 12 July. In Angola, the three movements prepare for the independence set for 11 November. At Lisbon’s airports and quays, families born in Africa disembark every day: officials, traders, teachers, children who have never seen Portugal.',
+      'Estimates speak of hundreds of thousands of retornados — and they keep arriving. Many have lost home and job; some bring what they could; others arrive with nothing. The country, which still does not know quite what regime it will have, must decide how to receive them.',
+      'Mr President, we ask not for charity: we ask for a roof, work and respect. We fought, we built, and now we are strangers in our own land. What the Government does for us will say what the Portugal of April is.',
+      'A national reception plan costs money and patience; screening centres and camps keep order but humiliate; leaving everything to families and to the misericórdias is the easiest — and the one that marks a generation most.',
+    ],
+    choices: {
+      integrar: {
+        label: 'National reception and integration plan.',
+        outcome:
+          'The Government creates reception centres, provisional documents and work programmes. Municipal councils and the misericórdias cooperate; schools receive thousands of children. It is expensive and confusing, but in the streets of Lisbon there are no longer retornado families sleeping rough — and many begin to call Portugal “home” again.',
+      },
+      aquartelar: {
+        label: 'Screening centres and temporary camps under military control.',
+        outcome:
+          'The retornados pass through screening centres and provisional camps before being distributed across the country. Order is kept and costs are lower; but images of families behind wire and the bureaucracy of the camps feed the resentment of those who have already lost everything.',
+      },
+      abandonar: {
+        label: 'Leave it to families and the misericórdias to sort out.',
+        outcome:
+          'The State washes its hands: families, parishes and misericórdias do what they can. Many retornados sleep in boarding houses, garages and relatives’ homes; others leave for France. In the neighbourhoods of the North and the Lisbon outskirts, a resentment begins to grow that radical right-wing groups will capitalise on.',
+      },
+    },
+  },
+  p33_verao_quente: {
+    title: 'The Hot Summer',
+    eyebrow: 'Oporto, Braga, Famalicão · July–September 1975',
+    dateLabel: 'The Hot Summer',
+    blocks: [
+      'The summer of 1975 is the hottest in Portuguese political memory. In the North and Centre, headquarters of the PCP, the radical left and newspapers are attacked and burned; in Aveiro, Guimarães, Famalicão and Fafe there are deaths. Responsibility is attributed to clandestine anti-communist groups — with no proven single command, but with local convoys, support from parts of the clergy and contacts with foreign countries.',
+      'On 19 July, Fonte Luminosa fills with anti-communist demonstrators; on 10 August, Braga holds a huge march against “communism”. In the Army, the Document of the Nine (8 August) proposes a pluralist exit; Vasco Gonçalves falls at the end of the month and, in September, the Sixth Provisional Government under Pinheiro de Azevedo takes office.',
+      '«The country is divided between the fear of revolution and the fear of reaction. Anyone who wants to govern must choose which fear to fight first — and with what means.» — confidential report of the Presidency of the Republic',
+      'The Government can defend democratic legality and protect all parties, impose a state of emergency and occupy the conflict zones militarily, or mobilise workers and the left against “reaction”. The autumn will depend on this choice.',
+    ],
+    choices: {
+      defender_legalidade: {
+        label: 'Defend democratic legality and protect all parties.',
+        outcome:
+          'The Government puts the Guard and the Army to escort party headquarters, condemns the attacks and arrests some of their perpetrators. The violence does not disappear, but the State reaffirms its monopoly of force and law. The left and the centre acknowledge it; the radical right calls it “protection for communism”.',
+      },
+      estado_sitio: {
+        label: 'State of emergency and military occupation of the conflict zones.',
+        outcome:
+          'A state of emergency is declared in the North and Centre; troops occupy streets and headquarters. The attacks decrease, but mass arrests, arbitrary detentions and abuses by local military poison the relationship between the Government and the populations. Order returns by force; politics remains suspended.',
+      },
+      mobilizar_esquerda: {
+        label: 'Mobilise workers and the left against “reaction”.',
+        outcome:
+          'Workers’ commissions and left-wing militias organise across the country; they answer attacks with occupations, pickets and violence. The Catholic North and the retornados feel even more besieged; moderate barracks begin to prepare a solution by force. The Hot Summer turns into street war.',
+      },
+    },
+  },
+  p33_25_novembro: {
+    title: '25 November',
+    eyebrow: 'Monsanto Air Region · 25 November 1975',
+    dateLabel: 'Lisbon, the night of 25 November',
+    blocks: [
+      'On 25 November 1975, about a thousand paratroopers from Tancos occupy the Monsanto Air Region and other air bases. It is an attempted coup by the military left, supported by radical units and COPCON. Costa Gomes declares a state of siege in the Lisbon region and authorises a response; officers of the Group of the Nine, with Ramalho Eanes among them, regain control.',
+      'For hours, Lisbon fears civil war. Radio stations split, barracks barricade themselves, the parties call for calm. The attempted coup fails; the paratroopers surrender. In the following days, Otelo and Fabião are removed, COPCON is dissolved and the Sixth Government resumes its functions. The radical left loses; the moderates win — and with them the possibility of the 1976 Constitution.',
+      'They told us we were going to save the revolution from a right-wing coup. When we realised we were taking air bases against our own chief, it was already too late. Nobody fired a shot at us; the President’s word was enough and the whole Army ended up on the other side.',
+      'The Government must choose how to answer 25 November: support the solution of the Group of the Nine and legality; negotiate a political exit with the mutineers; or side with the radical coup.',
+    ],
+    choices: {
+      nove_vitoria: {
+        label: 'Support the Group of the Nine and democratic legality.',
+        outcome:
+          '25 November closes the radical PREC. Otelo is removed, COPCON is dissolved, the Government resumes its functions and the road to the 1976 Constitution stands open. The revolutionary left accuses the Nine of a moderate coup; the majority of the country, weary of violence, breathes. Portugal can now choose between pluralist democracy and new authoritarian temptations.',
+      },
+      negociar_25: {
+        label: 'Negotiate a political exit with the mutineers, without winners.',
+        outcome:
+          'The Government negotiates the surrender of the paratroopers in exchange for guarantees for the radical military. Bloodshed is avoided, but nobody is truly defeated: COPCON and the radical units keep influence, the moderates distrust, and the country is left with a fragile agreement that pushes the decision to the Constituent Assembly.',
+      },
+      apoiar_radicais: {
+        label: 'Support the radical military and the revolution against the Nine.',
+        outcome:
+          'The Government sides with the mutineers and 25 November wins. Otelo and COPCON take the lead; moderate officers are removed and the Group of the Nine dismantled. The country wakes up with a revolutionary power that promises bread and socialism — and with half the Army, the Church and the middle classes against it. Civil war draws closer.',
+      },
+    },
+  },
+  p34_constituicao: {
+    title: 'The Constitution',
+    eyebrow: 'Palace of São Bento · 2 April 1976',
+    dateLabel: 'The Constitution of the Republic',
+    blocks: [
+      'On 2 April 1976, the Constituent Assembly approves the Constitution of the Portuguese Republic. In the corridors of São Bento, deputies of every party crowd together and accuse one another; the final text is a difficult compromise between pluralist democracy and the conquests of April: popular sovereignty, fundamental rights, universal suffrage — and also nationalisations, agrarian reform and workers’ rights as “irreversible conquests”.',
+      'The text enters into force on 25 April 1976, two years after the revolution. But the Constitution can still be read in three ways: as a pact of compromise between parties and Army; as a programme of transition to socialism; or as a conservative brake on nationalisations and agrarian reform.',
+      'Madam President, this Constitution is not the one each party wanted — it is the one the country managed to achieve. If we keep it, Portugal will have democracy; if we use it as a trench, we will once again be ruled by revolution or by order.',
+      'The Government prepares its position on the text and its own political future. What it decides will weigh on the first truly free election in fifty years.',
+    ],
+    choices: {
+      constituicao_compromisso: {
+        label: 'Defend the compromise text: pluralist democracy and the conquests of April.',
+        outcome:
+          'The Government commits to the approval of the text produced by the Constituent Assembly and presents it to the country as a national pact. The PS, the PPD and the CDS recognise its legitimacy; the PCP regrets that it does not go further; the radical military speak of “bourgeois legality”. The Constitution is in a position to be upheld.',
+      },
+      constituicao_revolucionaria: {
+        label: 'Impose a Constitution of transition to socialism.',
+        outcome:
+          'The text is rewritten to enshrine popular power and the transition to socialism. The radical left celebrates; the centre and the right denounce a party Constitution; Western chancelleries turn off the tap. The law becomes a trench, not a pact.',
+      },
+      constituicao_revisao: {
+        label: 'Revise the text to halt nationalisations and agrarian reform.',
+        outcome:
+          'The Government imposes a revision that returns property and limits nationalisations and agrarian reform. The Church and the retornados applaud; the left speaks of a constitutional coup and the PCP leaves the Assembly. Economic order improves, but the Constitution is born with a war of legitimacy inside it.',
+      },
+    },
+  },
+  p34_eleicoes_1976: {
+    title: '25 April 1976',
+    eyebrow: 'Lisbon · 25 April 1976',
+    dateLabel: 'The first anniversary after the Constitution',
+    blocks: [
+      'On 25 April 1976, Portugal votes in the first free legislative elections in fifty years. The country fills with posters, rallies and debates; the retornados queue to register; women vote en masse. The PS wins without an absolute majority; the PPD, the CDS and the PCP enter Parliament. On 27 June, Ramalho Eanes is elected President of the Republic.',
+      'But democracy is not yet guaranteed: the Council of the Revolution keeps powers of veto, moderate and radical military continue to compete for influence, and some propose a strong President to “put order” in the country. Does the Government come out of the ballot box — or remain under the tutelage of those who hold the weapons?',
+      'Mr President, my sword is at the service of the Constitution and of the popular vote. An Army that respects itself does not govern: it guarantees that the elected Government can govern. If so, Portugal will have a democracy; if not, it will have only another form of authoritarianism.',
+      'The Government decides how to close the cycle opened in 1961: handing power to the elected, keeping military tutelage, or strengthening the Presidency and the power of the barracks.',
+    ],
+    choices: {
+      eleicoes_1976: {
+        label: 'Accept the elections and hand the Government to the winner.',
+        outcome:
+          'The elected Government takes office and governs without tutelage; the Council of the Revolution loses powers; the defeated parties accept the result. On 25 April 1976, Portugal closes the cycle opened in 1961 with genuine elections. Democracy is fragile, indebted and surrounded by wounds — but it belongs to the Portuguese.',
+      },
+      tutela_militar: {
+        label: 'Keep the Council of the Revolution as tutor of the Government.',
+        outcome:
+          'The elected Government governs with a Council of the Revolution that can veto laws and dismiss ministers. The left tolerates it; the centre and the right speak of a “façade democracy”. The elections took place, but power still passes through barracks and military offices.',
+      },
+      presidente_forte_1976: {
+        label: 'Strengthen the Presidency and military power to “stabilise” the country.',
+        outcome:
+          'The new President receives exceptional powers and governs with a militarised executive; the parties continue to exist, but they know the last word belongs to Belém. Order returns to the streets and the economy stabilises; Portuguese democracy is born with a tutor — and part of the country will never forgive it.',
+      },
+    },
+  },
 };
 
 export const EN_OPERATIONS: Record<string, { name: string; blurb: string; note: string }> = {

@@ -91,7 +91,7 @@ export const PREC_ALT_SCENES: AltSceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'Depois da missa, Braga enche-se de gente vinda de todo o Norte: famílias católicas, retornados de Angola e Moçambique, pequenos comerciantes, agricultores, jovens com lenços brancos. Não é um partido que os convoca: são as paróquias, as associações de retornados e as câmaras locais. Pedem «ordem, pão e respeito pela Portugal cristão» — e o fim das ocupações, das comissões revolucionárias e das campanhas anticlericais.',
+        text: 'Depois da missa, Braga enche-se de gente vinda de todo o Norte: famílias católicas, retornados de Angola e Moçambique, pequenos comerciantes, agricultores, jovens com lenços brancos. Não é um partido que os convoca: são as paróquias, as associações de retornados e as câmaras locais. Pedem «ordem, pão e respeito pelo Portugal cristão» — e o fim das ocupações, das comissões revolucionárias e das campanhas anticlericais.',
       },
       {
         kind: 'narrator',

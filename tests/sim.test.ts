@@ -209,7 +209,17 @@ describe('simulation core', () => {
       t28_cerco: 'reformar_carreira',
       t29_abril: 'eleicoes',
     };
-    const { state } = playFull(picks, historicalOrders);
+    const reformOrders = (turn: number, s: GameState): Orders => {
+      if (turn === 0) return orders({ doutrina: 'movel', contingente: 15 });
+      if (turn === 1) {
+        return orders({ doutrina: 'movel', contingente: 10, operacao: s.theatres.angola.tropas + 10 >= 12 ? 'op_norte' : null });
+      }
+      if (turn === 4) {
+        return orders({ doutrina: 'ocupacao', contingente: 10, operacao: s.theatres.angola.tropas + 10 >= 20 ? 'op_fronteira' : null });
+      }
+      return orders({ doutrina: 'ocupacao', contingente: 10 });
+    };
+    const { state } = playFull(picks, reformOrders);
     console.log('reform', state.meters, 'risk', coupRisk(state), 'ending', state.endingId, 'reservas', state.reservas);
     expect(state.flags.precChegada).toBe('democracia');
     expect(PREC_ENDING_IDS).toContain(state.endingId);
@@ -410,6 +420,11 @@ describe('simulation core', () => {
     expect(computeSuccessor(base, 'punho')).toBe('nogueira');
     expect(computeSuccessor({ ...base, flags: { consultaNacional1963: true } }, 'abertura')).toBe('caetano');
     expect(computeSuccessor({ ...base, flags: { moreiraMantido: true, consultaNacional1963: true } }, 'abertura')).toBe('moreira');
+    expect(computeSuccessor({ ...base, flags: { aconselhouNogueira: true } }, 'abertura')).toBe('nogueira');
+    expect(computeSuccessor({ ...base, flags: { aconselhouCaetano: true, moreiraMantido: true, consultaNacional1963: true } }, 'abertura')).toBe('caetano');
+    expect(computeSuccessor({ ...base, flags: { aconselhouNogueira: true } }, 'golpe')).toBe('deslandes');
+    const collapsed = { ...base, turn: 10, theatres: { ...base.theatres, angola: { ...base.theatres.angola, controlo: 10, guerrilha: 90 } } };
+    expect(coupRisk(collapsed)).toBeGreaterThan(coupRisk({ ...base, turn: 10 }));
     expect(baseNet(base)).toBe(BASE_NET);
     expect(baseNet({ ...base, flags: { impostoTransaccoes: true } })).toBe(BASE_NET + 120);
     expect(interimOutcome(base)).toBe('guerra');

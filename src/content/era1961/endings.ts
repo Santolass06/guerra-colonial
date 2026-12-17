@@ -23,6 +23,13 @@ export function coupRisk(state: GameState): number {
   if (f.salazarDefesa) risk -= 3;
   if (m.internacional < 25) risk += 5;
   if (f.maroscaExposta) risk += 3;
+  if (state.turn >= 0) {
+    if (state.theatres.angola.controlo <= 20 || state.theatres.angola.guerrilha >= 80) risk += 8;
+    if (state.turn >= 6 && (state.theatres.guine.controlo <= 25 || state.theatres.guine.guerrilha >= 80)) risk += 4;
+    if (state.turn >= 11 && (state.theatres.mocambique.controlo <= 25 || state.theatres.mocambique.guerrilha >= 80)) risk += 4;
+  }
+  if (state.reservas < -500) risk += 4;
+  if (state.reservas < -2000) risk += 4;
   return Math.max(0, Math.min(100, Math.round(risk)));
 }
 
@@ -324,6 +331,9 @@ export function computeSuccessor(state: GameState, endingId?: InterimId): Succes
   const interim = endingId ?? interimOutcome(state);
   if (interim === 'golpe') return 'deslandes';
   if (interim === 'punho') return 'nogueira';
+  // Tomás listens to the advice given in «A Cadeira Vazia» before falling back to the record.
+  if (state.flags.aconselhouNogueira === true) return 'nogueira';
+  if (state.flags.aconselhouCaetano === true) return 'caetano';
   if (interim === 'abertura') {
     const reformRecord =
       state.flags.moreiraMantido === true ||

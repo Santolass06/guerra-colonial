@@ -397,6 +397,13 @@ describe('Livro VI — PREC (1974–76) integration', () => {
       { id: 'guerra-civil', flags: { precMobilizacaoEsquerda: true, precApoioNorte: true } },
       { id: 'presidencialismo-spinolista', flags: { precCoroaAceita: true } },
       { id: 'presidencialismo-spinolista', flags: { precPresidenteForte: true } },
+      { id: 'presidencialismo-spinolista', flags: { precNoveVitoria: true, precPresidenteForte: true } },
+      { id: 'republica-popular', flags: { precNoveVitoria: true, precConstituicaoRevolucionaria: true } },
+      { id: 'republica-popular', flags: { precEleicoesAdiadas: true } },
+      {
+        id: 'democracia1976',
+        flags: { precNoveVitoria: true, precEleicoesAdiadas: true, precEleicoes1976: true, precConstituicaoCompromisso: true },
+      },
     ];
     for (const c of cases) {
       const s: GameState = {
