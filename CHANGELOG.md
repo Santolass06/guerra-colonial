@@ -4,6 +4,31 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 
 > **Version label note.** `0.2.0` below is a **release-candidate working name** for the Lisbon core web demo/feedback build dated 2026-12-17. It is **not a tagged release**; `package.json` and `src-tauri/tauri.conf.json` remain at `0.1.0` unless the Lead updates them. Dates are 2026-12-17.
 
+## [0.3.0] — Quinto Império core closure (2026-12-17, working label; not tagged)
+
+Core Lisbon seat (Livros I–VI, 1961–1976) closed for the GitHub release under the CEO-decided title **Quinto Império — História de Semi-Ficção Portuguesa** (*A Semi-Fictional History of Portugal*).
+
+### Changed / Added
+
+- **Rebranding D19** (`11782c2`, `01dbfd8`): new title, subtitle and campaign line («Livros I–VI · 1961–1976» / «Books I–VI · 1961–1976») across start screen, `document.title`, i18n PT/EN, `index.html` (with Open Graph), `package.json`, Tauri (`Quinto Imperio`, `pt.quintoimperio.jogo`), credits, README, proof assertions, new `tests/branding.test.ts`; «O Ano Horrível» kept only as Book I chapter names; new hero/social art PT/EN and re-recorded demo GIF/MP4 + refreshed screenshots.
+- **G2 balance & PREC (H1/H2)** (`529915c`): 15k/turn contingent cap and 60k Angola ceiling; tiered upkeep (8/10/12/20 per thousand); recalibrated Angola war model with deficit arrears (up to −24% effort) and Guiné/Moçambique garrison linkage; consecutive-deficit debt crisis and bankruptcy lifecycle; request costs ×1.5 rounded to 5 (3,515 → 5,315) with PT and EN text synced; operations feed CI credit/coercion into reform/PREC; PREC inherits war collapse, debt, treasury health, CI/coercion and reform mandate; positive democracy gate for `democracia1976` (legitimacy ≥55, no war loss/crisis, compromise + 1976 elections + won/negotiated 25 Nov); coherent `autogestão` + 25 Nov → `guerra-civil` and `lei_marcial` outcomes; locked-path normalization at turn 34.
+- **UX & accessibility remediation** (`529915c`): U1 focus/live announcements across beats, choices, interlude, outcome and theatre verification; U4 modal focus restore and single restart confirm dialog; U6 text scale 90–200% with 100% reset and disabled limits, overflow-safe request/plan options, synced scroll padding, compact mobile topbar (231px at 390×844@132%); U2/U3 briefing CTA «Continuar o trimestre →» with scene cue, WarRoom budget above requests, remaining-request counter, `aria-live` warnings; U9 heading/group/ARIA polish; T13 units/labels and t34 comma splice; N6 dead `neto` link fixed with wiki-link guard test; quick EN chrome (skip link, save toast, budget/report/briefing labels, `lang="pt-PT"` on PT fallbacks).
+- **Start-screen note** corrected from «Fatia vertical» to «História de semi-ficção baseada em factos documentados · Livros I–VI» (`830646b`).
+
+### Tests / Evidence
+
+- `npm run check` green on `830646b` (from `529915c` + copy/proof fixes): **169 tests / 22 suites**, ESLint 0 warnings, Vite build, automated a11y **0 failures / 11 checks**.
+- `npm run proof` green on the final tree (`830646b` dist): **310 screenshots, 83 scenes, 35 turns, 2 alternative events, 0 console errors, 0 overflow** — new brand assertions, guided mode, all 14 theatre operations, credits PT/EN, focus restoration chain, 200% reflow, mobile compact topbar, PREC and epilogue «A República dos Cravos». `proof/summary.json` refreshed (new proof screenshots added; older existing screenshots retained).
+- **300-run distribution:** `presidencialismo-spinolista` 23.7%, `ordem-conservadora` 23.3%, `punho` 15.7%, `república-popular` 14.7%, `guerra-civil` 9.7%, `junta` 8.0%, `democracia1976` 5.0% (theoretical ceiling ~5.6% under the positive gate); all 7 families ≥5%, none >35%. Turn-34 override **36.2%** (was 55.2%); negative-reserve runs **42/300** (was 300/300; turns 8,824 → 489); 0 invariant failures; 217/217 request options; guided mode still ends `democracia1976` with 0 alt scenes.
+
+### Known non-blocking gaps
+
+- EN theatre scene scripts (all 14 profiles) and private stats/bond notes/some chrome still fall back to PT with notices.
+- `alt_causa_do_rei` naturally fires 0/300 under the new balance and `prec_restauracao` 2/300 (synthetic coverage passes); tune triggers if natural firing matters.
+- Manual screen-reader walkthrough and visible Tauri-window smoke test not done in this environment.
+- D20: LICENSE/EULA, legal counsel on CC BY-SA/PD URLs, `spinola.jpg` RTP-origin question, ratings, signing and store packaging deferred to a Steam/commercial decision.
+- 3 remaining seats (D18) and eras (D17) are designed (`plan/seats-expansion.md`, `plan/era-expansions.md`) but not implemented.
+
 ## [0.2.0] — Lisbon core release candidate (2026-12-17)
 
 Books I–VI of the Lisbon seat (1961–1976) are content-complete and playable end-to-end: 35 turns, 91 authored scenes (81 scripted + 10 alternative events), 75 requests / 217 options, 14 operations with theatre profiles, 7 final endings, 4 successors, 82 codex entries and 44 portraits. This candidate adds guided mode, the completed Teatro de Operações rollout, full English scene and archive coverage, credits/notices, CI and a live browser demo.
