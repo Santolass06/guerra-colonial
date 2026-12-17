@@ -40,6 +40,8 @@ import { I18nProvider, translate, type I18nKey, type Lang } from './i18n';
 import { FONT_SCALE_DEFAULT, atMaxFontScale, atMinFontScale, clampFontScale, stepFontScale } from './ui/textScale';
 import { endingInLang, sceneInLang } from './content/era1961/en';
 import { periodInLang, shortInLang } from './ui/turnLabels';
+import { initTelemetry, track } from './devTelemetry';
+import { requestsForTurn } from './content/era1961/requests';
 
 const SAVE_KEY = 'guerra-colonial-save-v1';
 const GUIDED_SAVE_KEY = 'guerra-colonial-guided-v1';
@@ -79,6 +81,15 @@ function readSave(key: string): { state: GameState | null; corrupt: boolean } {
   }
 }
 
+
+function roundTelemetry<T extends Record<string, number>>(values: T): T {
+  const out = { ...values };
+  for (const key of Object.keys(out) as Array<keyof T>) {
+    out[key] = Math.round((out[key] as number) * 10) / 10 as T[keyof T];
+  }
+  return out;
+}
+
 export default function App() {
   const [boot] = useState(() => ({
     campaign: readSave(SAVE_KEY),
@@ -102,6 +113,12 @@ export default function App() {
   const lastTheatreRef = useRef(-Infinity);
   const lastCouncilRef = useRef(-Infinity);
   const tr = (key: I18nKey) => translate(settings.lang, key);
+  const telemetryStartRef = useRef(Date.now());
+  const telemetryPrevRef = useRef<GameState | null>(null);
+  const telemetrySceneStartRef = useRef<{ id: string; t: number } | null>(null);
+  const telemetryPhaseStartRef = useRef<{ turn: number; phase: string; t: number }>({ turn: 0, phase: 'start', t: Date.now() });
+  const telemetrySettingsRef = useRef<Settings | null>(null);
+  const telemetryInitRef = useRef(false);
 
   useEffect(() => {
     try {
@@ -147,6 +164,217 @@ export default function App() {
       /* ignore */
     }
   }, [settings]);
+
+  useEffect(() => {
+    if (telemetryInitRef.current) return;
+    telemetryInitRef.current = true;
+    initTelemetry({
+      app: 'quinto-imperio',
+      lang: settings.lang,
+      fontScale: settings.fontScale,
+      reduceMotion: settings.reduceMotion,
+      viewport: `${window.innerWidth}x${window.innerHeight}`,
+      devicePixelRatio: window.devicePixelRatio,
+      userAgent: navigator.userAgent,
+      campaignSave: Boolean(boot.campaign.state),
+      guidedSave: Boolean(boot.guided.state),
+      corruptSaveNotice: boot.campaign.corrupt || boot.guided.corrupt,
+    });
+  }, [boot, settings]);
+
+  useEffect(() => {
+    const prev = telemetrySettingsRef.current;
+    telemetrySettingsRef.current = settings;
+    if (!prev) return;
+    if (
+      prev.lang !== settings.lang ||
+      prev.fontScale !== settings.fontScale ||
+      prev.reduceMotion !== settings.reduceMotion ||
+      prev.audio.master !== settings.audio.master ||
+      prev.audio.mute !== settings.audio.mute ||
+      prev.audio.music !== settings.audio.music ||
+      prev.audio.sfx !== settings.audio.sfx ||
+      prev.audio.reduced !== settings.audio.reduced
+    ) {
+      track('settings_changed', {
+        lang: settings.lang,
+        fontScale: settings.fontScale,
+        reduceMotion: settings.reduceMotion,
+        audio: settings.audio,
+      });
+    }
+  }, [settings]);
+
+  useEffect(() => {
+    const prev = telemetryPrevRef.current;
+    telemetryPrevRef.current = state;
+    const now = Date.now();
+    const guided = Boolean(state.guided);
+    if (!prev) {
+      if (state.phase !== 'start') {
+        track('state_resumed', {
+          phase: state.phase,
+          turn: state.turn,
+          guided,
+          endingId: state.endingId,
+          reports: state.reports.length,
+        });
+      }
+      return;
+    }
+    if (prev.phase !== state.phase || prev.turn !== state.turn) {
+      track('phase_change', {
+        from: prev.phase,
+        to: state.phase,
+        fromTurn: prev.turn,
+        turn: state.turn,
+        guided,
+        reserves: Math.round(state.reservas),
+        meters: roundTelemetry(state.meters),
+      });
+      if (prev.phase !== state.phase) {
+        telemetryPhaseStartRef.current = { turn: state.turn, phase: state.phase, t: now };
+      }
+    }
+    const prevScene = prev.phase === 'scene' ? currentScene(prev) : null;
+    const sceneNow = state.phase === 'scene' ? currentScene(state) : null;
+    if (sceneNow && (!prevScene || prevScene.id !== sceneNow.id || prev.sceneIndex !== state.sceneIndex || prev.turn !== state.turn)) {
+      telemetrySceneStartRef.current = { id: sceneNow.id, t: now };
+      track('scene_enter', {
+        sceneId: sceneNow.id,
+        title: sceneNow.title,
+        turn: state.turn,
+        sceneIndex: state.sceneIndex,
+        queueLength: state.sceneQueue.length,
+        guided,
+      });
+    }
+    if (state.phase === 'scene' && state.chosenChoiceId && prev.chosenChoiceId !== state.chosenChoiceId) {
+      const sc = currentScene(state);
+      const choice = sc?.choices.find((c) => c.id === state.chosenChoiceId);
+      const dwellMs =
+        sc && telemetrySceneStartRef.current?.id === sc.id ? now - telemetrySceneStartRef.current.t : undefined;
+      track('choice_made', {
+        sceneId: sc?.id,
+        title: sc?.title,
+        turn: state.turn,
+        choiceId: state.chosenChoiceId,
+        label: choice?.label,
+        outcome: choice?.outcome,
+        guided,
+        dwellMs,
+      });
+    }
+    if (state.phase === 'theatre') {
+      const cue = state.theatreQueue[0];
+      const prevCue = prev.phase === 'theatre' ? prev.theatreQueue[0] : undefined;
+      if (
+        cue &&
+        (!prevCue ||
+          prevCue.opId !== cue.opId ||
+          prevCue.sceneId !== cue.sceneId ||
+          prevCue.phaseIndex !== cue.phaseIndex)
+      ) {
+        const prog = state.operationProgress[cue.opId];
+        const profile = theatreProfileFor(cue.opId);
+        track('theatre_cue', {
+          opId: cue.opId,
+          opName: profile?.name,
+          sceneId: cue.sceneId,
+          phaseIndex: cue.phaseIndex,
+          phases: profile?.phases.length,
+          grade: prog?.grade,
+          exposed: prog?.exposed,
+          alternateHistory: prog?.alternateHistory,
+          guided,
+        });
+      }
+    }
+    if (state.reports.length > prev.reports.length) {
+      const rep = state.reports[state.reports.length - 1];
+      const orders = state.lastOrders;
+      const requests = orders
+        ? requestsForTurn(rep.turn).map((r) => {
+            const opt = r.options.find((o) => o.id === orders.answers[r.id]);
+            return {
+              id: r.id,
+              title: r.title,
+              answer: orders.answers[r.id],
+              label: opt?.label,
+              cost: opt?.cost,
+            };
+          })
+        : [];
+      const turnDurationMs =
+        telemetryPhaseStartRef.current.turn === rep.turn ? now - telemetryPhaseStartRef.current.t : undefined;
+      track('turn_resolved', {
+        turn: rep.turn,
+        reportTitle: rep.title,
+        guided,
+        turnDurationMs,
+        orders: orders
+          ? {
+              contingente: orders.contingente,
+              ramos: orders.ramos,
+              doutrina: orders.doutrina,
+              operacoes: orders.operacoes,
+              requests,
+            }
+          : null,
+        reserves: Math.round(state.reservas),
+        meters: roundTelemetry(state.meters),
+        sentiments: roundTelemetry(state.sentiments),
+        theatres: state.theatres,
+        narrative: rep.narrative,
+        warnings: rep.warnings,
+        press: rep.press,
+        endingId: state.endingId,
+      });
+    }
+    if (
+      state.phase === 'epilogue' &&
+      state.endingId &&
+      (prev.phase !== 'epilogue' || prev.endingId !== state.endingId)
+    ) {
+      const ending = getEnding(state.endingId as EndingId, state);
+      track('ending_reached', {
+        endingId: state.endingId,
+        title: ending.title,
+        turn: state.turn,
+        guided,
+        successor: state.flags.sucessor1968 ?? null,
+        elapsedMs: now - telemetryStartRef.current,
+        reserves: Math.round(state.reservas),
+        meters: roundTelemetry(state.meters),
+        sentiments: roundTelemetry(state.sentiments),
+        theatres: state.theatres,
+      });
+    }
+  }, [state]);
+
+  useEffect(() => {
+    if (archiveOpen) track('archive_open', { entryId: archiveTarget });
+  }, [archiveOpen, archiveTarget]);
+
+  useEffect(() => {
+    if (settingsOpen) track('settings_open');
+  }, [settingsOpen]);
+
+  useEffect(() => {
+    if (helpOpen) track('help_open');
+  }, [helpOpen]);
+
+  useEffect(() => {
+    if (creditsOpen) track('credits_open');
+  }, [creditsOpen]);
+
+  useEffect(() => {
+    if (confirmNew !== null) track('confirm_new_open', { kind: confirmNew });
+  }, [confirmNew]);
+
+  useEffect(() => {
+    if (atMenu) track('menu_open');
+  }, [atMenu]);
 
   const overlayOpen = archiveOpen || settingsOpen || confirmNew !== null || helpOpen || creditsOpen;
 
@@ -230,6 +458,7 @@ export default function App() {
   }, []);
 
   const doNewGame = useCallback(() => {
+    track('new_campaign_start');
     audioDirector.unlock();
     sfx('click');
     try {
@@ -251,6 +480,7 @@ export default function App() {
   }, [persist]);
 
   const doNewGuided = useCallback(() => {
+    track('new_guided_start');
     audioDirector.unlock();
     sfx('click');
     try {
@@ -272,6 +502,7 @@ export default function App() {
   }, [persist]);
 
   const startGuided = useCallback(() => {
+    track(guidedSaved ? 'continue_guided' : 'new_guided_start');
     audioDirector.unlock();
     sfx('click');
     if (guidedSaved) {
@@ -298,6 +529,7 @@ export default function App() {
   }, [saved, state.phase, state.guided, doNewGame]);
 
   const continueGame = useCallback(() => {
+    track('continue_campaign');
     audioDirector.unlock();
     sfx('click');
     setAtMenu(false);
@@ -311,6 +543,7 @@ export default function App() {
   }, []);
 
   const saveNow = useCallback(() => {
+    track('manual_save', { turn: state.turn, phase: state.phase, guided: Boolean(state.guided) });
     audioDirector.unlock();
     sfx('paper');
     persist(state);
@@ -318,6 +551,7 @@ export default function App() {
   }, [persist, state, showToast, settings.lang]);
 
   const goMenu = useCallback(() => {
+    track('menu_open_click', { turn: state.turn, phase: state.phase, guided: Boolean(state.guided) });
     audioDirector.unlock();
     sfx('modal');
     persist(state);
