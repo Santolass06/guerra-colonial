@@ -25,6 +25,7 @@ import { SCENES } from '../src/content/era1961/scenes';
 import { PREC_SCENES } from '../src/content/era1974/scenes';
 import { INTERLUDES } from '../src/content/era1961/interludes';
 import { PREC_ALT_SCENES } from '../src/content/era1974/altEvents';
+import { precReportNarrative, precReportWarnings } from '../src/content/era1974/reports';
 import { ERA1974_SENTIMENTS, PREC_ALT_EVENTS, driftEra1974Sentiments } from '../src/content/era1974/sentiments';
 import {
   PREC_ENDING_IDS,
@@ -1089,5 +1090,90 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     expect(healthy.flags.precGuerraPerdida).toBeUndefined();
     expect(healthy.flags.precCriseFinanceira).toBeUndefined();
     expect(Number(healthy.flags.precLegitimidade)).toBeGreaterThanOrEqual(55);
+  });
+});
+
+
+describe('PREC locked-path final report coherence (Game Tester Part IV M1)', () => {
+  const base = precState(34);
+  const withFlags = (extra: Record<string, boolean | number | string>) => ({
+    ...base,
+    flags: { ...base.flags, ...extra },
+  });
+
+  it('guerra-civil locked path report describes crisis, not free elections', () => {
+    const state = withFlags({
+      precCaminho: 'guerra-civil',
+      precConstituicaoCompromisso: true,
+      precEleicoes1976: true,
+    });
+    normalizePrecFinalFlags(state.flags);
+    expect(computePrecEndingId(state)).toBe('guerra-civil');
+    const text = precReportNarrative(state, []).join(' ');
+    expect(text).not.toContain('realizaram-se em liberdade');
+    expect(text).not.toContain('Governo eleito tomou posse');
+    expect(text).toContain('não conseguiu aprovar uma Constituição');
+    expect(text).toContain('Não houve eleições livres');
+  });
+
+  it('republica-popular locked path report describes postponed/subordinated elections', () => {
+    const state = withFlags({
+      precCaminho: 'republica-popular',
+      precConstituicaoCompromisso: true,
+      precEleicoes1976: true,
+    });
+    normalizePrecFinalFlags(state.flags);
+    expect(computePrecEndingId(state)).toBe('republica-popular');
+    const text = precReportNarrative(state, []).join(' ');
+    expect(text).not.toContain('realizaram-se em liberdade');
+    expect(text).not.toContain('Governo eleito tomou posse');
+    expect(text).toContain('poder popular');
+    expect(text).toContain('transição para o socialismo');
+  });
+
+  it('ordem-conservadora locked path report describes limited elections and strong government', () => {
+    const state = withFlags({
+      precCaminho: 'ordem-conservadora',
+      precConstituicaoCompromisso: true,
+      precEleicoes1976: true,
+    });
+    normalizePrecFinalFlags(state.flags);
+    expect(computePrecEndingId(state)).toBe('ordem-conservadora');
+    const text = precReportNarrative(state, []).join(' ');
+    expect(text).toContain('revisão conservadora');
+    expect(text).toContain('eleições foram adiadas ou limitadas');
+    expect(text).not.toContain('realizaram-se em liberdade');
+  });
+
+  it('presidencialismo locked path report describes a tutelary constitution', () => {
+    const state = withFlags({
+      precCaminho: 'presidencialismo-spinolista',
+      precConstituicaoCompromisso: true,
+      precEleicoes1976: true,
+    });
+    normalizePrecFinalFlags(state.flags);
+    expect(computePrecEndingId(state)).toBe('presidencialismo-spinolista');
+    const text = precReportNarrative(state, []).join(' ');
+    expect(text).toContain('outorgada ou aprovada sob tutela');
+    expect(text).toContain('poderes excepcionais');
+    expect(text).not.toContain('texto de compromisso');
+  });
+
+  it('martial law followed by a positive democratic settlement drops the state-of-exception warning', () => {
+    const state = withFlags({
+      precCaminho: 'guerra-civil',
+      precLeiMarcial: true,
+      precNoveVitoria: true,
+      precConstituicaoCompromisso: true,
+      precEleicoes1976: true,
+      precLegitimidade: 80,
+    });
+    normalizePrecFinalFlags(state.flags);
+    expect(state.flags.precLeiMarcial).toBeUndefined();
+    expect(computePrecEndingId(state)).toBe('democracia1976');
+    const warnings = precReportWarnings(state).join(' ');
+    expect(warnings).not.toContain('estado de excepção');
+    const text = precReportNarrative(state, []).join(' ');
+    expect(text).toContain('votou nas primeiras legislativas livres');
   });
 });

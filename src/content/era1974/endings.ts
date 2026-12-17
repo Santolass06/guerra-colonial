@@ -140,7 +140,9 @@ function ruleFamily(state: GameState): PrecEndingId | null {
   // earlier political pressure and lone martial law.
   if (isPositiveDemocracySettlement(f)) return 'democracia1976';
 
-  // 3. Civil war: armed polarisation that no institution contains.
+  // 3. Civil war: armed polarisation that no institution contains; a locked guerra-civil path
+  // without a positive democratic settlement stays locked even after its settlement flags are stripped.
+  if (f.precCaminho === 'guerra-civil' && unidade !== true) return 'guerra-civil';
   const spiral =
     (f.precLeiMarcial === true && !t34Settlement) ||
     (f.precMobilizacaoEsquerda === true &&
@@ -217,7 +219,12 @@ export function normalizePrecFinalFlags(flags: GameState['flags']): void {
   if (!path || path === 'open') return;
   if (path !== 'guerra-civil' && path !== 'presidencialismo-spinolista' && isPositiveDemocracySettlement(flags)) return;
   if (path === 'guerra-civil') {
-    if (flags.precAutogestao !== true && isPositiveDemocracySettlement(flags)) return;
+    if (flags.precAutogestao !== true && isPositiveDemocracySettlement(flags)) {
+      delete flags.precLeiMarcial;
+      delete flags.precEstadoSitio;
+      delete flags.precEstadoEmergencia;
+      return;
+    }
   }
   delete flags.precConstituicaoCompromisso;
   delete flags.precConstituicaoRevolucionaria;

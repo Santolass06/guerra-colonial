@@ -1,4 +1,4 @@
-# Third-party notices / Avisos de terceiros — 1961 · O Ano Horrível
+# Third-party notices / Avisos de terceiros — Quinto Império — História de Semi-Ficção Portuguesa
 
 **Date:** 2026-12-17 · **Repo snapshot:** HEAD `af623b4` (with parallel theatre working-tree edits, which do not add third-party assets). **Owner:** Legal, Publishing & Licensing cell. **Scope:** web and Tauri desktop builds of the game.
 

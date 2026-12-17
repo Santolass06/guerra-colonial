@@ -1,4 +1,4 @@
-# 1961 · O Ano Horrível — Livros I–VI (1961–1976)
+# Quinto Império — História de Semi-Ficção Portuguesa (Livros I–VI · 1961–1976)
 
 Narrative strategy game about the Portuguese Colonial War (1961–74) and the PREC (1974–76); Lisbon seat (Head of Government), TypeScript/React/Vite + Tauri v2. Public repo: `github.com/Santolass06/guerra-colonial` (local: `/home/andresantos/Work/guerra-colonial`).
 
