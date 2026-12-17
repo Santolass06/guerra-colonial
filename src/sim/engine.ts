@@ -548,6 +548,24 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
     if (opId === 'op_no_gordio' && scored.grade !== 'falha') {
       warnings.push('Nó Górdio tomou os objectivos, mas as bases da FRELIMO estavam abandonadas: a população saiu e a guerrilha desloca-se para Tete.');
     }
+    if (opId === 'op_fronteira' && scored.grade !== 'falha') {
+      warnings.push('Fronteira Norte: a «barragem» contínua nunca foi montada — o terreno, a mata e a falta de homens tornam-na impossível; as buscas a sanzalas e colheitas deixam refugiados pelo caminho.');
+    }
+    if (opId === 'op_aldeamentos' && scored.grade !== 'falha') {
+      warnings.push('Aldeamentos no Norte: a concentração forçada protege as povoações mas afasta as populações — o apoio popular cai com a coerção, a fome e o abandono.');
+    }
+    if (opId === 'op_guine_patrulhas' && scored.grade !== 'falha') {
+      warnings.push('Patrulhas da Guiné: as lanchas e os fuzileiros seguram os rios e as bolanhas, mas as marés, a fronteira aberta e as buscas a canoas e arrozais deixam o PAIGC passar e a população desconfiada.');
+    }
+    if (opId === 'op_africanizacao' && scored.grade !== 'falha') {
+      warnings.push('Recrutamento local em Angola: o Exército fica mais africano e alivia a metrópole, mas o soldo desigual, a coerção no recrutamento e a violência das Flechas pesam no apoio das populações.');
+    }
+    if (opId === 'op_tete' && scored.grade !== 'falha') {
+      warnings.push('Sector F: Tete e o corredor do Zambeze ficam guarnecidos antes da ofensiva da FRELIMO, mas a frente abre a 8 de Março de 1968 e Cahora Bassa só começa em 1969; o reordenamento das populações do Zambeze vai pesar no apoio.');
+      if (plan.funding === 'estrangeiro') {
+        warnings.push('Sector F: o financiamento estrangeiro ligado a Cahora Bassa (Zamco e África do Sul) alivia o Tesouro, mas amarra Portugal ao apartheid e alimenta a campanha internacional contra a barragem.');
+      }
+    }
   }
   return { state: { ...s, theatreQueue: [...s.theatreQueue, ...cues] }, notes, press, warnings };
 }
@@ -582,9 +600,6 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   const flags: Record<string, number | string | boolean> = { ...working.flags };
   const meters: Record<MeterKey, number> = { ...working.meters };
 
-  if (flags.fronteiraAtivaAte !== undefined && state.turn > Number(flags.fronteiraAtivaAte)) delete flags.fronteiraInterditada;
-  if (flags.psicoAtivaAte !== undefined && state.turn > Number(flags.psicoAtivaAte)) delete flags.psicoSanzalas;
-
   const ang = { ...working.theatres.angola };
   ang.tropas = ang.tropas + orders.contingente;
   const equipamento = clamp(ang.equipamento - 0.6, 0, 100);
@@ -593,7 +608,6 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     .map((id) => OPERATIONS.find((o) => o.id === id))
     .filter((o): o is OperationDef => Boolean(o));
   const angolaOps = ops.filter((o) => (o.theatre ?? 'angola') === 'angola');
-  const guineOps = ops.filter((o) => o.theatre === 'guine');
   const mozOps = ops.filter((o) => o.theatre === 'mocambique');
   for (const op of ops) {
     if (op.flag && !theatreProfileFor(op.id)) flags[op.flag] = true;
@@ -621,18 +635,6 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   ang.apoio = clamp(war.apoio, 4, 100);
   ang.equipamento = equipamento;
 
-  for (const op of angolaOps) {
-    if (op.id === 'op_fronteira') {
-      flags.opFronteiraFeita = true;
-      flags.fronteiraInterditada = true;
-      flags.fronteiraAtivaAte = state.turn + 1;
-    }
-    if (op.id === 'op_sanzalas') {
-      flags.psicoSanzalas = true;
-      flags.psicoAtivaAte = state.turn + 1;
-    }
-  }
-
   meters.opiniao += -war.militaresMortos * 0.005 - war.civisMortos * 0.00025 + 1.2;
   meters.autoridade += 0.2;
   meters.exercito += 0.8 - war.militaresMortos * 0.0045 + (equipamento > 55 ? 0.3 : 0) - (ang.tropas > 32 ? 0.4 : 0);
@@ -650,10 +652,9 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   const gu = { ...working.theatres.guine };
   const guineActive = state.turn >= 6;
   if (guineActive) {
-    const navio = guineOps.some((o) => o.id === 'op_guine_patrulhas');
-    gu.guerrilha = clamp(gu.guerrilha + 1.8 - (navio ? 1.4 : 0) + (100 - gu.controlo) * 0.012, 4, 100);
-    gu.controlo = clamp(gu.controlo + (navio ? 2.2 : 0) - (gu.guerrilha > 24 ? 0.9 : 0.4), 8, 98);
-    gu.apoio = clamp(gu.apoio + (navio ? 0.6 : 0) - 0.4, 4, 100);
+    gu.guerrilha = clamp(gu.guerrilha + 1.8 + (100 - gu.controlo) * 0.012, 4, 100);
+    gu.controlo = clamp(gu.controlo - (gu.guerrilha > 24 ? 0.9 : 0.4), 8, 98);
+    gu.apoio = clamp(gu.apoio - 0.4, 4, 100);
   }
 
   // Mozambique theatre: FRELIMO opens the third front in September 1964; Águia sweeps the Maconde plateau.
@@ -661,13 +662,6 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   const mozActive = state.turn >= 11;
   if (mozActive) {
     const aguia = mozOps.some((o) => o.id === 'op_aguia');
-    const tete = mozOps.some((o) => o.id === 'op_tete');
-    if (tete) {
-      mo.controlo = clamp(mo.controlo + 0.9, 8, 98);
-      mo.apoio = clamp(mo.apoio + 0.3, 4, 100);
-      mo.guerrilha = clamp(mo.guerrilha - 0.2, 4, 100);
-      flags.sectorF = true;
-    }
     mo.guerrilha = clamp(mo.guerrilha + 1.9 - (aguia ? 0.5 : 0) + (100 - mo.controlo) * 0.012, 4, 100);
     mo.controlo = clamp(mo.controlo - (mo.guerrilha > 22 ? 0.9 : 0.4) + (aguia ? 0.6 : 0), 8, 98);
     mo.apoio = clamp(mo.apoio - 0.5, 4, 100);
@@ -917,21 +911,11 @@ export function resolveAngolaWar(inp: WarInput): WarOutput {
   const opsBonus = opsBonusRaw * (0.75 + 0.5 * fit) * opsFactor;
   const effort = effortBase + opsBonus;
 
-  const exterBase = [0, 0.25, 0.6, 0.8, 1.2, 1.5, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9][Math.min(Math.max(inp.turn, 0), 14)] ?? 1.9;
-  const interditada =
-    inp.flags.fronteiraInterditada === true &&
-    typeof inp.flags.fronteiraAtivaAte === 'number' &&
-    inp.turn <= (inp.flags.fronteiraAtivaAte as number);
-  const exter = Math.max(0, exterBase - (interditada ? 0.5 : 0));
-  const psicoActiva =
-    inp.flags.psicoSanzalas === true &&
-    typeof inp.flags.psicoAtivaAte === 'number' &&
-    inp.turn <= (inp.flags.psicoAtivaAte as number);
+  const exter = [0, 0.25, 0.6, 0.8, 1.2, 1.5, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9][Math.min(Math.max(inp.turn, 0), 14)] ?? 1.9;
 
   const growth =
     (2.3 + (100 - inp.controlo) * 0.05 + (100 - inp.apoio) * 0.035 + (inp.guerrilha < 55 ? 1.0 : 0)) *
-      (1 + exter * 0.5) -
-    (psicoActiva ? 0.8 : 0);
+    (1 + exter * 0.5);
   const attrition = effort * 0.2;
   const gDelta = clamp(growth - attrition, -10, 10);
   const guerrilha = clamp(inp.guerrilha + gDelta, 4, 100);
@@ -946,8 +930,7 @@ export function resolveAngolaWar(inp: WarInput): WarOutput {
   const opCiv = inp.ops.reduce((s, o) => s + o.extraCivDead, 0);
   const aDeltaRaw =
     apoioDoc +
-    (inp.doutrina.psicossocial >= 30 ? 0.3 : 0) +
-    (psicoActiva ? 0.8 : 0) -
+    (inp.doutrina.psicossocial >= 30 ? 0.3 : 0) -
     guerrilha * 0.035 -
     (opCiv > 300 ? 1.0 : 0) -
     (movel > 0.55 && inp.tropas > 25 ? 0.3 : 0);

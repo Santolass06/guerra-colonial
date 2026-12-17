@@ -180,23 +180,32 @@ function opTest(id: string, turn: number, doutrina: Partial<Orders['doutrina']>,
 
 opTest('op_norte', 1, {}, {}, () => 'ok');
 opTest('op_sanzalas', 2, { mobilidade: 30, ocupacao: 30, psicossocial: 40 }, {}, (s) => {
-  check(s.flags.psicoSanzalas === true && s.flags.psicoAtivaAte === 3, 'op_sanzalas flags wrong');
-  return `psicoSanzalas=true activeUntil=${s.flags.psicoAtivaAte}`;
+  check(s.flags.psicoSanzalas === undefined && s.flags.psicoAtivaAte === undefined, 'op_sanzalas legacy psico flags still set');
+  const grade = s.operationProgress.op_sanzalas?.grade;
+  if (grade === 'historico' || grade === 'sucesso' || grade === 'excepcional') {
+    check(s.flags.sanzalasFeita === true, `op_sanzalas flag sanzalasFeita missing for grade ${grade}`);
+  }
+  return `grade=${grade} sanzalasFeita=${String(s.flags.sanzalasFeita)} psicoSanzalas=${String(s.flags.psicoSanzalas)}`;
 });
-opTest('op_comandos', 2, {}, fuz, () => 'ok');
+opTest('op_comandos', 2, {}, fuz, (s) => `grade=${s.operationProgress.op_comandos?.grade} comandosFeito=${String(s.flags.comandosFeito)}`);
 opTest('op_fronteira', 3, {}, {}, (s) => {
-  check(s.flags.opFronteiraFeita === true && s.flags.fronteiraInterditada === true && s.flags.fronteiraAtivaAte === 4, 'op_fronteira flags wrong');
+  check(s.flags.opFronteiraFeita === true, 'op_fronteira flag opFronteiraFeita missing');
+  check(s.flags.fronteiraInterditada === undefined && s.flags.fronteiraAtivaAte === undefined, 'op_fronteira legacy interdiction flags still set');
   const op = OPERATIONS.find((o) => o.id === 'op_fronteira')!;
   const reason = operationBlockedReason(op, 4, 99, s.flags, withDoctrine(warroom[4], nat, {}, {}, []));
   check(reason === 'Já foi lançada', `op_fronteira second launch reason = ${reason}`);
-  return `flags set; second launch (turn 4): ${reason}`;
+  return `opFronteiraFeita=true; second launch (turn 4): ${reason}`;
 });
-opTest('op_aldeamentos', 5, occupy, {}, (s) => `aldeamentos flag=${String(s.flags.aldeamentos)}`);
+opTest('op_aldeamentos', 5, occupy, {}, (s) => {
+  check(s.flags.aldeamentos === true, 'op_aldeamentos flag missing');
+  return `aldeamentos flag=${String(s.flags.aldeamentos)}`;
+});
 opTest('op_guine_patrulhas', 6, {}, {}, (s, b) => {
+  check(s.flags.guinePatrulhasFeita === true, 'op_guine_patrulhas flag missing');
   const d = s.theatres.guine.controlo - b.theatres.guine.controlo;
   const dg = s.theatres.guine.guerrilha - b.theatres.guine.guerrilha;
   check(d > 0 && dg < 0, `op_guine_patrulhas guine delta control=${d.toFixed(2)} guerrilha=${dg.toFixed(2)}`);
-  return `guine control ${d.toFixed(2)}, guerrilha ${dg.toFixed(2)} vs no-op`;
+  return `guinePatrulhasFeita=true; guine control ${d.toFixed(2)}, guerrilha ${dg.toFixed(2)} vs no-op`;
 });
 opTest('op_tridente', 9, {}, {}, (s) => {
   check(s.flags.tridenteFeito === true, `op_tridente flags wrong: feito=${String(s.flags.tridenteFeito)}`);
@@ -214,8 +223,15 @@ opTest('op_aguia', 13, {}, {}, (s, b) => {
   return `aguiaFeita=true; moz control delta ${(s.theatres.mocambique.controlo - b.theatres.mocambique.controlo).toFixed(2)}`;
 });
 opTest('op_grifo', 15, {}, {}, (s, b) => `guine control delta ${(s.theatres.guine.controlo - b.theatres.guine.controlo).toFixed(2)}, guerrilha ${(s.theatres.guine.guerrilha - b.theatres.guine.guerrilha).toFixed(2)}`);
-opTest('op_africanizacao', 15, {}, {}, (s) => `flag=${String(s.flags.africanizacao)}`);
-opTest('op_tete', 20, {}, {}, (s) => `flag sectorF=${String(s.flags.sectorF)}`);
+opTest('op_africanizacao', 15, {}, {}, (s) => {
+  check(s.flags.africanizacao === true, 'op_africanizacao flag missing');
+  return `flag=${String(s.flags.africanizacao)}`;
+});
+opTest('op_tete', 20, {}, {}, (s, b) => {
+  check(s.flags.sectorF === true, 'op_tete flag sectorF missing');
+  const d = s.theatres.mocambique.controlo - b.theatres.mocambique.controlo;
+  return `flag sectorF=${String(s.flags.sectorF)}; moz control ${d.toFixed(2)} vs no-op`;
+});
 opTest('op_mar_verde', 25, {}, {}, (s, b, rep) => {
   check(s.flags.marVerdeFeito === true, 'marVerdeFeito missing');
   check(rep.warnings.some((w) => w.includes('Mar Verde libertou 26 prisioneiros')), 'mar verde warning missing');

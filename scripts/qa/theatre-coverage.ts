@@ -31,6 +31,20 @@ const baseCtx = (profile: OperationProfile, over: Partial<OpContext> = {}): OpCo
   ...over,
 });
 
+console.log('\n=== PROFILE REGISTRY ===');
+check(Object.keys(THEATRE_PROFILES).length === 14, `expected 14 theatre profiles, got ${Object.keys(THEATRE_PROFILES).length}`);
+for (const op of OPERATIONS) {
+  const profile = theatreProfileFor(op.id);
+  check(Boolean(profile), `missing theatre profile for ${op.id}`);
+  if (!profile) continue;
+  const scored = scoreOperation(profile, profile.historicalPlan, baseCtx(profile));
+  check(
+    scored.grade === 'historico' && scored.score === 50,
+    `${op.id}: historical plan at reference ctx = ${scored.score}/${scored.grade}`,
+  );
+}
+console.log('profiles:', Object.keys(THEATRE_PROFILES).length, '/ operations:', OPERATIONS.length);
+
 const ALL_INTELS = ['minima', 'normal', 'reforcada'] as const;
 
 function plansFor(profile: OperationProfile): OperationPlan[] {

@@ -6,11 +6,12 @@ import {
   nextTheatreCue,
   operationCosts,
   operationSecretCosts,
+  resolveAngolaWar,
   resolveTurn,
   validateOrders,
 } from '../src/sim/engine';
 import { requestsForTurn } from '../src/content/era1961/requests';
-import { OPERATIONS } from '../src/content/era1961/operations';
+import { OPERATIONS, operationBlockedReason } from '../src/content/era1961/operations';
 import { THEATRE_PROFILES, theatreMapFor, theatreProfileFor } from '../src/content/era1961/theatre';
 import {
   OP_GRADES,
@@ -23,6 +24,7 @@ import {
   isOperationExposed,
   leakGradesFor,
   outcomeTextFor,
+  phaseOutcomeEffects,
   planIsHistorical,
   planSecretCost,
   planTreasuryCost,
@@ -78,14 +80,22 @@ function referenceCtx(profile: (typeof THEATRE_PROFILES)[string]): OpContext {
 describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
   it('authors complete profiles, maps, phases, scenes and five outcomes for every operation', () => {
     expect(Object.keys(THEATRE_PROFILES).sort()).toEqual([
+      'op_africanizacao',
       'op_aguia',
+      'op_aldeamentos',
+      'op_comandos',
+      'op_fronteira',
       'op_grifo',
+      'op_guine_patrulhas',
       'op_mar_verde',
       'op_marosca',
       'op_no_gordio',
       'op_norte',
+      'op_sanzalas',
+      'op_tete',
       'op_tridente',
     ]);
+    expect(Object.keys(THEATRE_PROFILES)).toHaveLength(14);
     for (const opId of [
       'op_tridente',
       'op_mar_verde',
@@ -94,6 +104,13 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
       'op_norte',
       'op_grifo',
       'op_marosca',
+      'op_sanzalas',
+      'op_comandos',
+      'op_fronteira',
+      'op_aldeamentos',
+      'op_guine_patrulhas',
+      'op_africanizacao',
+      'op_tete',
     ]) {
       const profile = theatreProfileFor(opId)!;
       expect(profile).toBeDefined();
@@ -101,6 +118,9 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
       const map = theatreMapFor(profile.mapId)!;
       expect(map).toBeDefined();
       expect(profile.phases).toHaveLength(2);
+      expect(profile.phases.map((p) => p.turnOffset)).toEqual([0, 1]);
+      expect(profile.commanders.some((c) => c.id === profile.historicalPlan.commander)).toBe(true);
+      expect(profile.fundingAllowed).toContain(profile.historicalPlan.funding);
       expect(Object.keys(profile.outcomes).sort()).toEqual([...OP_GRADES].sort());
       for (const grade of OP_GRADES) {
         expect(profile.outcomes[grade].title.length).toBeGreaterThan(5);
@@ -135,6 +155,138 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(leakGradesFor(marosca)).toEqual(['historico', 'parcial']);
     expect(marosca.exposure?.coverOptions.map((c) => c.id).sort()).toEqual(['negacao', 'rotina', 'sem_comunicado']);
     expect(isLeakProfile(theatreProfileFor('op_mar_verde')!)).toBe(false);
+    for (const opId of ['op_sanzalas', 'op_fronteira', 'op_aldeamentos', 'op_guine_patrulhas', 'op_africanizacao', 'op_tete']) {
+      expect(theatreProfileFor(opId)!.secrecy).toBe('publica');
+    }
+    const comandos = theatreProfileFor('op_comandos')!;
+    expect(comandos.secrecy).toBe('discreta');
+    expect(comandos.exposure).toBeUndefined();
+    expect(comandos.coverStory).toBeUndefined();
+    expect(comandos.outcomes.falha.press).toBeUndefined();
+    expect(comandos.outcomes.parcial.press).toBeUndefined();
+    expect(comandos.outcomes.historico.press).toBeUndefined();
+    expect(comandos.outcomes.sucesso.press).toBeTruthy();
+    expect(comandos.outcomes.excepcional.press).toBeTruthy();
+  });
+
+  it('keeps the shared theatre maps referentially sound after merging batch 3 and 4 additions', () => {
+    for (const profile of Object.values(THEATRE_PROFILES)) {
+      const map = theatreMapFor(profile.mapId)!;
+      expect(map).toBeDefined();
+      const pointIds = map.points.map((p) => p.id);
+      expect(new Set(pointIds).size).toBe(pointIds.length);
+      const routeIds = map.routes.map((r) => r.id);
+      expect(new Set(routeIds).size).toBe(routeIds.length);
+      for (const route of map.routes) {
+        expect(pointIds).toContain(route.from);
+        expect(pointIds).toContain(route.to);
+        expect([0, 1]).toContain(route.phase);
+        for (const via of route.via ?? []) {
+          expect(Number.isFinite(via.x)).toBe(true);
+          expect(Number.isFinite(via.y)).toBe(true);
+        }
+      }
+    }
+    const angola = theatreMapFor('angola_norte')!;
+    for (const id of [
+      'luanda', 'nambuangongo', 'ucua', 'quitexe', 'carmona', 'negage', 'sanzala_dembos', 'sanzala_uige',
+      'sanzala_congo', 'acampamento', 'noqui', 'maquela', 'cuimba', 'mbonzokongo', 'tomboco', 'sanza_pombo',
+      'malanje', 'nova_lisboa', 'sa_bandeira',
+    ]) {
+      expect(angola.points.some((p) => p.id === id), `angola_norte missing point ${id}`).toBe(true);
+    }
+    for (const id of [
+      'r_v96_ucua_quitexe', 'r_sanzalas_equipas', 'r_comandos_assalto', 'r_fronteira_posts',
+      'r_aldeamentos_colheitas', 'r_africanizacao_recrutamento', 'r_africanizacao_sul',
+    ]) {
+      expect(angola.routes.some((r) => r.id === id), `angola_norte missing route ${id}`).toBe(true);
+    }
+    const guine = theatreMapFor('guine')!;
+    for (const id of ['mejo', 'guileje', 'emboscada', 'tenhege', 'bolama', 'cacheu', 'farim', 'buba', 'tite', 'bambadinca']) {
+      expect(guine.points.some((p) => p.id === id), `guine missing point ${id}`).toBe(true);
+    }
+    for (const id of ['r_grifo_mejo_emboscada', 'r_patrulhas_bissau_tite', 'r_patrulhas_buba_catio']) {
+      expect(guine.routes.some((r) => r.id === id), `guine missing route ${id}`).toBe(true);
+    }
+    const tete = theatreMapFor('tete_zambeze')!;
+    for (const id of ['songo', 'tete', 'joawo', 'wiriyamu', 'chawola', 'furancungo', 'fingoe', 'bene', 'chofombo', 'zobue']) {
+      expect(tete.points.some((p) => p.id === id), `tete_zambeze missing point ${id}`).toBe(true);
+    }
+    for (const id of ['r_marosca_tete_wiriyamu', 'r_tete_sector_f_quartel', 'r_tete_resposta_capoche']) {
+      expect(tete.routes.some((r) => r.id === id), `tete_zambeze missing route ${id}`).toBe(true);
+    }
+  });
+
+  it('pins metadata, phases, funding and commanders for the remaining seven operations', () => {
+    const expected: Record<string, {
+      funding: string[];
+      commanders: string[];
+      historicalPlan: OperationPlan;
+      baselineTurn: number;
+      phases: string[];
+    }> = {
+      op_sanzalas: {
+        funding: ['orcamento', 'colonos', 'requisicao'],
+        commanders: ['comando_psicologica', 'administracao_norte', 'forca_aerea'],
+        historicalPlan: { funding: 'orcamento', commander: 'comando_psicologica', intel: 'normal' },
+        baselineTurn: 2,
+        phases: ['sanzalas_equipas', 'sanzalas_escolas'],
+      },
+      op_comandos: {
+        funding: ['orcamento', 'reservados', 'requisicao'],
+        commanders: ['dfe1', 'comando_especial', 'forca_aerea'],
+        historicalPlan: { funding: 'orcamento', commander: 'dfe1', intel: 'normal' },
+        baselineTurn: 3,
+        phases: ['comandos_assalto', 'comandos_batida'],
+      },
+      op_fronteira: {
+        funding: ['orcamento', 'colonos', 'requisicao'],
+        commanders: ['comando_fronteira', 'batalhoes_fronteira', 'forca_aerea'],
+        historicalPlan: { funding: 'orcamento', commander: 'comando_fronteira', intel: 'normal' },
+        baselineTurn: 3,
+        phases: ['fronteira_postos', 'fronteira_interdicao'],
+      },
+      op_aldeamentos: {
+        funding: ['orcamento', 'colonos', 'requisicao'],
+        commanders: ['regiao_militar', 'administracao_civil', 'milicias_locais'],
+        historicalPlan: { funding: 'orcamento', commander: 'regiao_militar', intel: 'normal' },
+        baselineTurn: 6,
+        phases: ['aldeamentos_construcao', 'aldeamentos_colheitas'],
+      },
+      op_guine_patrulhas: {
+        funding: ['orcamento', 'colonos', 'requisicao'],
+        commanders: ['esquadrilha', 'dfe2', 'comando_terrestre'],
+        historicalPlan: { funding: 'orcamento', commander: 'esquadrilha', intel: 'normal' },
+        baselineTurn: 7,
+        phases: ['guine_rios', 'guine_bolanhas'],
+      },
+      op_africanizacao: {
+        funding: ['orcamento', 'colonos', 'requisicao'],
+        commanders: ['recrutamento', 'instrucao', 'auxiliares'],
+        historicalPlan: { funding: 'orcamento', commander: 'recrutamento', intel: 'normal' },
+        baselineTurn: 16,
+        phases: ['africanizacao_recrutamento', 'africanizacao_unidades'],
+      },
+      op_tete: {
+        funding: ['orcamento', 'colonos', 'estrangeiro', 'requisicao'],
+        commanders: ['sector_f', 'engenheiros', 'forca_aerea'],
+        historicalPlan: { funding: 'orcamento', commander: 'sector_f', intel: 'normal' },
+        baselineTurn: 21,
+        phases: ['tete_quartel', 'tete_frente'],
+      },
+    };
+    for (const [opId, exp] of Object.entries(expected)) {
+      const profile = theatreProfileFor(opId)!;
+      expect(profile.fundingAllowed).toEqual(exp.funding);
+      expect(profile.commanders.map((c) => c.id)).toEqual(exp.commanders);
+      expect(profile.historicalPlan).toEqual(exp.historicalPlan);
+      expect(profile.baselineTurn).toBe(exp.baselineTurn);
+      expect(profile.phases.map((p) => p.id)).toEqual(exp.phases);
+      expect(profile.phases.map((p) => p.sceneId)).toEqual(exp.phases);
+      expect(profile.phases.map((p) => profile.scenes[p.sceneId].kind)).toEqual(['lancamento', 'fase']);
+      expect(planIsHistorical(profile, profile.historicalPlan)).toBe(true);
+      expect(planIsHistorical(profile, { ...profile.historicalPlan, intel: 'reforcada' })).toBe(false);
+    }
   });
 
   it('grades operations deterministically and keeps all five grades reachable for both pilots', () => {
@@ -1107,5 +1259,567 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(noProgress.phase).toBe('theatre');
     expect(noProgress.theatreQueue).toHaveLength(1);
     expect(safeParseSave(JSON.stringify(noProgress)).corrupt).toBe(true);
+  });
+
+  it('keeps all five grades reachable for the remaining seven operations and enforces public/discreet gates', () => {
+    const low = (p: (typeof THEATRE_PROFILES)[string]): OpContext => ({
+      ...referenceCtx(p),
+      controlo: 20,
+      guerrilha: 80,
+      apoio: 10,
+      internacional: 5,
+      fit: 0.5,
+    });
+    const high = (p: (typeof THEATRE_PROFILES)[string]): OpContext => ({
+      ...referenceCtx(p),
+      controlo: 98,
+      guerrilha: 4,
+      apoio: 100,
+      internacional: 100,
+      fit: 1.2,
+    });
+    const forced = (p: (typeof THEATRE_PROFILES)[string]): OpContext => ({
+      ...referenceCtx(p),
+      controlo: 300,
+      guerrilha: -100,
+      apoio: 300,
+      internacional: 300,
+      fit: 3,
+    });
+    const cases: { id: string; plan: OperationPlan; ctx: (p: (typeof THEATRE_PROFILES)[string]) => OpContext; grade: string }[] = [
+      { id: 'op_sanzalas', plan: { funding: 'requisicao', commander: 'forca_aerea', intel: 'minima' }, ctx: low, grade: 'falha' },
+      { id: 'op_sanzalas', plan: { funding: 'colonos', commander: 'administracao_norte', intel: 'normal' }, ctx: referenceCtx, grade: 'parcial' },
+      { id: 'op_sanzalas', plan: { funding: 'orcamento', commander: 'comando_psicologica', intel: 'normal' }, ctx: referenceCtx, grade: 'historico' },
+      { id: 'op_sanzalas', plan: { funding: 'orcamento', commander: 'comando_psicologica', intel: 'reforcada' }, ctx: referenceCtx, grade: 'sucesso' },
+      { id: 'op_sanzalas', plan: { funding: 'orcamento', commander: 'comando_psicologica', intel: 'reforcada' }, ctx: high, grade: 'excepcional' },
+      { id: 'op_comandos', plan: { funding: 'requisicao', commander: 'forca_aerea', intel: 'minima' }, ctx: low, grade: 'falha' },
+      { id: 'op_comandos', plan: { funding: 'reservados', commander: 'forca_aerea', intel: 'minima' }, ctx: referenceCtx, grade: 'parcial' },
+      { id: 'op_comandos', plan: { funding: 'orcamento', commander: 'dfe1', intel: 'normal' }, ctx: referenceCtx, grade: 'historico' },
+      { id: 'op_comandos', plan: { funding: 'orcamento', commander: 'dfe1', intel: 'reforcada' }, ctx: referenceCtx, grade: 'sucesso' },
+      { id: 'op_comandos', plan: { funding: 'orcamento', commander: 'dfe1', intel: 'reforcada' }, ctx: high, grade: 'excepcional' },
+      { id: 'op_fronteira', plan: { funding: 'requisicao', commander: 'forca_aerea', intel: 'minima' }, ctx: low, grade: 'falha' },
+      { id: 'op_fronteira', plan: { funding: 'colonos', commander: 'batalhoes_fronteira', intel: 'normal' }, ctx: referenceCtx, grade: 'parcial' },
+      { id: 'op_fronteira', plan: { funding: 'orcamento', commander: 'comando_fronteira', intel: 'normal' }, ctx: referenceCtx, grade: 'historico' },
+      { id: 'op_fronteira', plan: { funding: 'orcamento', commander: 'comando_fronteira', intel: 'reforcada' }, ctx: referenceCtx, grade: 'sucesso' },
+      { id: 'op_fronteira', plan: { funding: 'orcamento', commander: 'comando_fronteira', intel: 'reforcada' }, ctx: high, grade: 'excepcional' },
+      { id: 'op_aldeamentos', plan: { funding: 'requisicao', commander: 'milicias_locais', intel: 'minima' }, ctx: low, grade: 'falha' },
+      { id: 'op_aldeamentos', plan: { funding: 'colonos', commander: 'administracao_civil', intel: 'normal' }, ctx: referenceCtx, grade: 'parcial' },
+      { id: 'op_aldeamentos', plan: { funding: 'orcamento', commander: 'regiao_militar', intel: 'normal' }, ctx: referenceCtx, grade: 'historico' },
+      { id: 'op_aldeamentos', plan: { funding: 'orcamento', commander: 'regiao_militar', intel: 'reforcada' }, ctx: referenceCtx, grade: 'sucesso' },
+      { id: 'op_aldeamentos', plan: { funding: 'orcamento', commander: 'regiao_militar', intel: 'reforcada' }, ctx: high, grade: 'excepcional' },
+      { id: 'op_guine_patrulhas', plan: { funding: 'requisicao', commander: 'comando_terrestre', intel: 'minima' }, ctx: low, grade: 'falha' },
+      { id: 'op_guine_patrulhas', plan: { funding: 'colonos', commander: 'dfe2', intel: 'normal' }, ctx: referenceCtx, grade: 'parcial' },
+      { id: 'op_guine_patrulhas', plan: { funding: 'orcamento', commander: 'esquadrilha', intel: 'normal' }, ctx: referenceCtx, grade: 'historico' },
+      { id: 'op_guine_patrulhas', plan: { funding: 'orcamento', commander: 'esquadrilha', intel: 'reforcada' }, ctx: referenceCtx, grade: 'sucesso' },
+      { id: 'op_guine_patrulhas', plan: { funding: 'orcamento', commander: 'esquadrilha', intel: 'reforcada' }, ctx: high, grade: 'excepcional' },
+      { id: 'op_africanizacao', plan: { funding: 'requisicao', commander: 'auxiliares', intel: 'minima' }, ctx: low, grade: 'falha' },
+      { id: 'op_africanizacao', plan: { funding: 'colonos', commander: 'instrucao', intel: 'normal' }, ctx: referenceCtx, grade: 'parcial' },
+      { id: 'op_africanizacao', plan: { funding: 'orcamento', commander: 'recrutamento', intel: 'normal' }, ctx: referenceCtx, grade: 'historico' },
+      { id: 'op_africanizacao', plan: { funding: 'orcamento', commander: 'recrutamento', intel: 'reforcada' }, ctx: referenceCtx, grade: 'sucesso' },
+      { id: 'op_africanizacao', plan: { funding: 'orcamento', commander: 'recrutamento', intel: 'reforcada' }, ctx: high, grade: 'excepcional' },
+      { id: 'op_tete', plan: { funding: 'requisicao', commander: 'forca_aerea', intel: 'minima' }, ctx: low, grade: 'falha' },
+      { id: 'op_tete', plan: { funding: 'colonos', commander: 'engenheiros', intel: 'normal' }, ctx: referenceCtx, grade: 'parcial' },
+      { id: 'op_tete', plan: { funding: 'orcamento', commander: 'sector_f', intel: 'normal' }, ctx: referenceCtx, grade: 'historico' },
+      { id: 'op_tete', plan: { funding: 'orcamento', commander: 'sector_f', intel: 'reforcada' }, ctx: referenceCtx, grade: 'sucesso' },
+      { id: 'op_tete', plan: { funding: 'orcamento', commander: 'sector_f', intel: 'reforcada' }, ctx: high, grade: 'excepcional' },
+    ];
+    for (const c of cases) {
+      const profile = theatreProfileFor(c.id)!;
+      const res = scoreOperation(profile, c.plan, c.ctx(profile));
+      expect(res.grade, `${c.id} ${JSON.stringify(c.plan)} score=${res.score}`).toBe(c.grade);
+    }
+    for (const id of ['op_sanzalas', 'op_fronteira', 'op_aldeamentos', 'op_guine_patrulhas', 'op_africanizacao', 'op_tete']) {
+      const profile = theatreProfileFor(id)!;
+      const minima = scoreOperation(profile, { funding: 'orcamento', commander: profile.historicalPlan.commander, intel: 'minima' }, forced(profile));
+      expect(minima.score).toBeGreaterThan(82);
+      expect(minima.grade, `${id} minima gate`).toBe('sucesso');
+      const requisicao = scoreOperation(profile, { funding: 'requisicao', commander: profile.historicalPlan.commander, intel: 'reforcada' }, forced(profile));
+      expect(requisicao.score).toBeGreaterThan(82);
+      expect(requisicao.grade, `${id} requisicao gate`).toBe('sucesso');
+      if (profile.fundingAllowed.includes('colonos')) {
+        const paid = scoreOperation(profile, profile.historicalPlan, referenceCtx(profile));
+        const colonos = scoreOperation(profile, { ...profile.historicalPlan, funding: 'colonos' }, referenceCtx(profile));
+        expect(paid.score - colonos.score, `${id} colonos trade-off`).toBeCloseTo(14, 1);
+      }
+    }
+    const comandos = theatreProfileFor('op_comandos')!;
+    expect(comandos.fundingAllowed).not.toContain('colonos');
+    expect(validateOperationPlan(comandos, { ...comandos.historicalPlan, funding: 'colonos' }, { secretFunds: 400, internacional: 60, opCost: 170 })).toContain('Fonte de recursos');
+    expect(planTreasuryCost(170, comandos, { funding: 'reservados', commander: 'dfe1', intel: 'normal' })).toBe(59);
+    expect(planSecretCost(170, comandos, { funding: 'reservados', commander: 'dfe1', intel: 'normal' })).toBe(111);
+    expect(validateOperationPlan(comandos, { funding: 'reservados', commander: 'dfe1', intel: 'normal' }, { secretFunds: 110, internacional: 60, opCost: 170 })).toContain('Fundos reservados insuficientes');
+    expect(validateOperationPlan(comandos, { funding: 'reservados', commander: 'dfe1', intel: 'normal' }, { secretFunds: 111, internacional: 60, opCost: 170 })).toBeNull();
+    const tete = theatreProfileFor('op_tete')!;
+    expect(validateOperationPlan(tete, { funding: 'estrangeiro', commander: 'sector_f', intel: 'normal' }, { secretFunds: 400, internacional: 34, opCost: 190 })).toContain('Internacional');
+    expect(validateOperationPlan(tete, { funding: 'estrangeiro', commander: 'sector_f', intel: 'normal' }, { secretFunds: 400, internacional: 35, opCost: 190 })).toBeNull();
+    expect(planTreasuryCost(190, tete, { funding: 'estrangeiro', commander: 'sector_f', intel: 'normal' })).toBe(76);
+    expect(planSecretCost(190, tete, { funding: 'estrangeiro', commander: 'sector_f', intel: 'normal' })).toBe(0);
+    expect(planTreasuryCost(190, tete, { funding: 'colonos', commander: 'sector_f', intel: 'normal' })).toBe(0);
+    expect(planTreasuryCost(190, tete, { funding: 'requisicao', commander: 'sector_f', intel: 'normal' })).toBe(0);
+    const teteEstrangeiro = scoreOperation(tete, { funding: 'estrangeiro', commander: 'sector_f', intel: 'normal' }, referenceCtx(tete));
+    expect(teteEstrangeiro.score).toBe(62);
+    expect(teteEstrangeiro.grade).toBe('historico');
+    const teteEstrangeiroReforcada = scoreOperation(tete, { funding: 'estrangeiro', commander: 'sector_f', intel: 'reforcada' }, referenceCtx(tete));
+    expect(teteEstrangeiroReforcada.score).toBe(86);
+    expect(teteEstrangeiroReforcada.grade).toBe('excepcional');
+  });
+
+  it('keeps historical scores inside the card windows and documents the Africanização window drift', () => {
+    const scoresFor = (id: string, turns: number[]) => {
+      const profile = theatreProfileFor(id)!;
+      return turns.map((turn) => {
+        const res = scoreOperation(profile, profile.historicalPlan, { ...referenceCtx(profile), turn });
+        return { score: res.score, grade: res.grade };
+      });
+    };
+    const historicoAt = (scores: number[]) => scores.map((score) => ({ score, grade: 'historico' }));
+    expect(scoresFor('op_sanzalas', [1, 2, 3, 4])).toEqual(historicoAt([46, 50, 46, 42]));
+    expect(scoresFor('op_comandos', [2, 3, 4, 5])).toEqual(historicoAt([46, 50, 46, 42]));
+    expect(scoresFor('op_fronteira', [3, 4, 5])).toEqual(historicoAt([50, 46, 42]));
+    expect(scoresFor('op_aldeamentos', [5, 6, 7, 8])).toEqual(historicoAt([46, 50, 46, 42]));
+    expect(scoresFor('op_guine_patrulhas', [6, 7, 8])).toEqual(historicoAt([46, 50, 46]));
+    expect(scoresFor('op_tete', [20, 21, 22, 23])).toEqual(historicoAt([46, 50, 46, 42]));
+    const africanizacao = scoresFor('op_africanizacao', [15, 16, 17, 18, 19, 20, 21, 22, 23]);
+    expect(africanizacao.slice(0, 4)).toEqual(historicoAt([46, 50, 46, 42]));
+    expect(africanizacao.slice(4)).toEqual([
+      { score: 38, grade: 'parcial' },
+      { score: 34, grade: 'parcial' },
+      { score: 30, grade: 'parcial' },
+      { score: 26, grade: 'parcial' },
+      { score: 22, grade: 'falha' },
+    ]);
+  });
+
+  it('runs Sanzalas as a public two-phase operation with historical baseline and no legacy psico flags', () => {
+    const profile = theatreProfileFor('op_sanzalas')!;
+    const state = stateAt(2);
+    const doutrina = { mobilidade: 30, ocupacao: 30, psicossocial: 40 };
+    const orders = { ...ordersFor(state, 'op_sanzalas'), contingente: 5, doutrina };
+    const baseOrders = { ...ordersFor(state, null), contingente: 5, doutrina };
+    expect(validateOrders(state, orders)).toEqual([]);
+    expect(operationCosts(orders)).toBe(110);
+    const base = resolveTurn(state, baseOrders);
+    const res = resolveTurn(state, orders);
+    const p = res.state.operationProgress.op_sanzalas;
+    expect(p.grade).toBe('historico');
+    expect(p.alternateHistory).toBe(false);
+    expect(p.status).toBe('emCurso');
+    expect(p.phaseIndex).toBe(1);
+    expect(res.state.flags.sanzalasFeita).toBe(true);
+    expect(res.state.flags.psicoSanzalas).toBeUndefined();
+    expect(res.state.flags.psicoAtivaAte).toBeUndefined();
+    expect(res.state.theatres.angola.controlo).toBeGreaterThan(base.state.theatres.angola.controlo);
+    expect(res.report.narrative.join(' ')).toContain('Teatro de Operações — Campanha de acção psicológica nas sanzalas');
+    expect(res.report.narrative.join(' ')).toContain('Sanzalas: conquistar e adesão');
+    expect(res.report.press.some((x) => x.line.includes('ACÇÃO PSICOLÓGICA NO NORTE'))).toBe(true);
+    expect(res.state.theatreQueue).toEqual([{ opId: 'op_sanzalas', sceneId: 'sanzalas_equipas', phaseIndex: 0 }]);
+    expect(profile.outcomes.historico.effects).toEqual({ angola: { controlo: 0.2 }, flags: { sanzalasFeita: true } });
+    expect(phaseOutcomeEffects(profile.phases[1], 'historico')).toEqual({ angola: { apoio: 0.8, guerrilha: -0.8 } });
+    expect(isValidGameState(res.state)).toBe(true);
+
+    const b3 = nextTheatreCue(afterReport(res.state));
+    expect(b3.phase).toBe('briefing');
+    expect(b3.turn).toBe(3);
+    const s3 = { ...b3, phase: 'warroom' as const };
+    const res3 = resolveTurn(s3, ordersFor(s3, null));
+    expect(res3.state.operationProgress.op_sanzalas.status).toBe('concluida');
+    expect(res3.state.operationProgress.op_sanzalas.phaseIndex).toBe(2);
+    expect(res3.state.theatreQueue).toEqual([{ opId: 'op_sanzalas', sceneId: 'sanzalas_escolas', phaseIndex: 1 }]);
+    expect(res3.report.narrative.join(' ')).toContain('Escolas e cartão-abstracção');
+    expect(res3.state.flags.sanzalasFeita).toBe(true);
+    expect(isValidGameState(res3.state)).toBe(true);
+    const b4 = nextTheatreCue(afterReport(res3.state));
+    expect(b4.phase).toBe('briefing');
+    expect(b4.turn).toBe(4);
+    const s4 = { ...b4, phase: 'warroom' as const };
+    const res4 = resolveTurn(s4, ordersFor(s4, null));
+    expect(res4.state.theatreQueue.some((c) => c.opId === 'op_sanzalas')).toBe(false);
+  });
+
+  it('runs Comandos as a discreet two-phase operation with withheld public credit and no cover', () => {
+    const profile = theatreProfileFor('op_comandos')!;
+    const state = stateAt(3);
+    const orders = { ...ordersFor(state, 'op_comandos'), contingente: 15, ramos: { exercito: 40, forcaAerea: 20, fuzileiros: 40 } };
+    expect(validateOrders(state, orders)).toEqual([]);
+    expect(operationCosts(orders)).toBe(170);
+    expect(profile.exposure).toBeUndefined();
+    expect(profile.coverStory).toBeUndefined();
+    expect(validateOperationPlan(profile, profile.historicalPlan, { secretFunds: 0, internacional: 0, opCost: 170 })).toBeNull();
+    expect(exposureRiskFor(profile, profile.historicalPlan)).toBe(0);
+    const res = resolveTurn(state, orders);
+    const p = res.state.operationProgress.op_comandos;
+    expect(p.grade).toBe('historico');
+    expect(p.alternateHistory).toBe(false);
+    expect(p.exposed).toBe(false);
+    expect(p.exposureRisk).toBe(0);
+    expect(p.status).toBe('emCurso');
+    expect(p.phaseIndex).toBe(1);
+    expect(res.state.flags.comandosFeito).toBe(true);
+    expect(res.report.narrative.join(' ')).toContain('Teatro de Operações — Golpe de mão dos Fuzileiros contra bases da UPA');
+    expect(res.report.press.some((x) => /FUZILEIROS|GOLPE DE MÃO/i.test(x.line))).toBe(false);
+    expect(res.state.theatreQueue).toEqual([{ opId: 'op_comandos', sceneId: 'comandos_assalto', phaseIndex: 0 }]);
+    expect(profile.outcomes.historico.effects).toEqual({
+      angola: { controlo: 0.6, guerrilha: -1.6, apoio: -0.2 },
+      meters: { exercito: 0.3 },
+      flags: { comandosFeito: true },
+    });
+    expect(phaseOutcomeEffects(profile.phases[1], 'historico')).toEqual({ angola: { controlo: 0.3, guerrilha: -0.8 } });
+    expect(isValidGameState(res.state)).toBe(true);
+
+    const b4 = nextTheatreCue(afterReport(res.state));
+    expect(b4.phase).toBe('briefing');
+    expect(b4.turn).toBe(4);
+    const s4 = { ...b4, phase: 'warroom' as const };
+    const res4 = resolveTurn(s4, ordersFor(s4, null));
+    expect(res4.state.operationProgress.op_comandos.status).toBe('concluida');
+    expect(res4.state.operationProgress.op_comandos.phaseIndex).toBe(2);
+    expect(res4.state.theatreQueue).toEqual([{ opId: 'op_comandos', sceneId: 'comandos_batida', phaseIndex: 1 }]);
+    expect(res4.report.narrative.join(' ')).toContain('Batida e emboscadas nas vias de fuga');
+    expect(res4.report.press.some((x) => /FUZILEIROS|GOLPE DE MÃO/i.test(x.line))).toBe(false);
+  });
+
+  it('runs Fronteira with the once-only gate on all five outcomes and no legacy interdiction flags', () => {
+    const profile = theatreProfileFor('op_fronteira')!;
+    const op = OPERATIONS.find((o) => o.id === 'op_fronteira')!;
+    for (const grade of OP_GRADES) {
+      expect(profile.outcomes[grade].effects?.flags?.opFronteiraFeita, `fronteira ${grade} flag`).toBe(true);
+    }
+    const state = stateAt(3);
+    const orders = { ...ordersFor(state, 'op_fronteira'), contingente: 15 };
+    expect(validateOrders(state, orders)).toEqual([]);
+    const base = resolveTurn(state, { ...ordersFor(state, null), contingente: 15 });
+    const res = resolveTurn(state, orders);
+    expect(res.state.operationProgress.op_fronteira.grade).toBe('historico');
+    expect(res.state.operationProgress.op_fronteira.alternateHistory).toBe(false);
+    expect(res.state.flags.opFronteiraFeita).toBe(true);
+    expect(res.state.flags.fronteiraInterditada).toBeUndefined();
+    expect(res.state.flags.fronteiraAtivaAte).toBeUndefined();
+    expect(res.state.theatres.angola.controlo).toBeGreaterThan(base.state.theatres.angola.controlo);
+    expect(operationBlockedReason(op, 4, 99, res.state.flags, ordersFor(state, null))).toBe('Já foi lançada');
+    expect(res.state.theatreQueue).toEqual([{ opId: 'op_fronteira', sceneId: 'fronteira_postos', phaseIndex: 0 }]);
+    expect(res.report.warnings.join(' ')).toContain('barragem');
+    expect(profile.outcomes.historico.effects).toEqual({
+      angola: { controlo: 0.3, guerrilha: -0.3, apoio: -0.3 },
+      meters: { opiniao: -0.2 },
+      flags: { opFronteiraFeita: true },
+    });
+    expect(phaseOutcomeEffects(profile.phases[1], 'historico')).toEqual({ angola: { controlo: 0.3, guerrilha: -0.6 } });
+    expect(isValidGameState(res.state)).toBe(true);
+
+    const b4 = nextTheatreCue(afterReport(res.state));
+    expect(b4.phase).toBe('briefing');
+    expect(b4.turn).toBe(4);
+    const s4 = { ...b4, phase: 'warroom' as const };
+    const res4 = resolveTurn(s4, ordersFor(s4, null));
+    expect(res4.state.operationProgress.op_fronteira.status).toBe('concluida');
+    expect(res4.state.theatreQueue).toEqual([{ opId: 'op_fronteira', sceneId: 'fronteira_interdicao', phaseIndex: 1 }]);
+    expect(res4.report.narrative.join(' ')).toContain('Interdição e contra-infiltração');
+
+    const weakBase = stateAt(3);
+    const weak: GameState = {
+      ...weakBase,
+      meters: { ...weakBase.meters, internacional: 5 },
+      theatres: {
+        ...weakBase.theatres,
+        angola: { ...weakBase.theatres.angola, controlo: 20, guerrilha: 80, apoio: 10 },
+      },
+    };
+    const failOrders = {
+      ...ordersFor(weak, 'op_fronteira', { funding: 'requisicao', commander: 'forca_aerea', intel: 'minima' }),
+      contingente: 15,
+    };
+    expect(validateOrders(weak, failOrders)).toEqual([]);
+    const failRes = resolveTurn(weak, failOrders);
+    expect(failRes.state.operationProgress.op_fronteira.grade).toBe('falha');
+    expect(failRes.state.flags.opFronteiraFeita).toBe(true);
+    expect(operationBlockedReason(op, 4, 99, failRes.state.flags, ordersFor(weak, null))).toBe('Já foi lançada');
+  });
+
+  it('runs Aldeamentos with coercion cost, aldeamentos flag on every outcome and phase-one harvests', () => {
+    const profile = theatreProfileFor('op_aldeamentos')!;
+    for (const grade of OP_GRADES) {
+      expect(profile.outcomes[grade].effects?.flags?.aldeamentos, `aldeamentos ${grade} flag`).toBe(true);
+    }
+    const state = stateAt(6);
+    const doutrina = { mobilidade: 30, ocupacao: 50, psicossocial: 20 };
+    const orders = { ...ordersFor(state, 'op_aldeamentos'), contingente: 15, doutrina };
+    expect(validateOrders(state, orders)).toEqual([]);
+    const base = resolveTurn(state, { ...ordersFor(state, null), contingente: 15, doutrina });
+    const res = resolveTurn(state, orders);
+    const p = res.state.operationProgress.op_aldeamentos;
+    expect(p.grade).toBe('historico');
+    expect(p.alternateHistory).toBe(false);
+    expect(p.status).toBe('emCurso');
+    expect(res.state.flags.aldeamentos).toBe(true);
+    expect(res.state.theatres.angola.apoio).toBeLessThan(base.state.theatres.angola.apoio);
+    expect(res.state.theatres.angola.controlo).toBeGreaterThan(base.state.theatres.angola.controlo);
+    expect(res.report.narrative.join(' ')).toContain('Teatro de Operações — Aldeamentos e campos de cultivo no Norte');
+    expect(res.report.press.some((x) => x.line.includes('ALDEAMENTOS NO NORTE'))).toBe(true);
+    expect(res.report.warnings.join(' ')).toContain('Aldeamentos no Norte');
+    expect(res.state.theatreQueue).toEqual([{ opId: 'op_aldeamentos', sceneId: 'aldeamentos_construcao', phaseIndex: 0 }]);
+    expect(profile.outcomes.historico.effects).toEqual({
+      angola: { controlo: 0.6, apoio: -0.7, guerrilha: -0.3 },
+      meters: { opiniao: -0.2 },
+      flags: { aldeamentos: true },
+    });
+    expect(phaseOutcomeEffects(profile.phases[1], 'historico')).toEqual({ angola: { controlo: 0.4, apoio: -0.4, guerrilha: -0.2 } });
+    expect(isValidGameState(res.state)).toBe(true);
+
+    const b7 = nextTheatreCue(afterReport(res.state));
+    expect(b7.phase).toBe('briefing');
+    expect(b7.turn).toBe(7);
+    const s7 = { ...b7, phase: 'warroom' as const };
+    const res7 = resolveTurn(s7, ordersFor(s7, null));
+    expect(res7.state.operationProgress.op_aldeamentos.status).toBe('concluida');
+    expect(res7.state.operationProgress.op_aldeamentos.phaseIndex).toBe(2);
+    expect(res7.state.theatreQueue).toEqual([{ opId: 'op_aldeamentos', sceneId: 'aldeamentos_colheitas', phaseIndex: 1 }]);
+    expect(res7.report.narrative.join(' ')).toContain('Colheitas');
+    expect(res7.state.flags.aldeamentos).toBe(true);
+  });
+
+  it('runs Guiné patrols preserving the legacy per-turn delta, re-selectable in turns 6-8, with no historical phase-one delta', () => {
+    const profile = theatreProfileFor('op_guine_patrulhas')!;
+    expect(profile.outcomes.historico.effects).toEqual({
+      guine: { controlo: 2.2, guerrilha: -1.4, apoio: 0.6 },
+      flags: { guinePatrulhasFeita: true },
+    });
+    expect(phaseOutcomeEffects(profile.phases[1], 'historico')).toBeUndefined();
+    for (const grade of OP_GRADES) {
+      expect(profile.outcomes[grade].effects?.flags?.guinePatrulhasFeita, `guine ${grade} flag`).toBe(true);
+    }
+    const state = stateAt(6);
+    const orders = ordersFor(state, 'op_guine_patrulhas');
+    expect(validateOrders(state, orders)).toEqual([]);
+    const base = resolveTurn(state, ordersFor(state, null));
+    const res = resolveTurn(state, orders);
+    const p = res.state.operationProgress.op_guine_patrulhas;
+    expect(p.grade).toBe('historico');
+    expect(p.alternateHistory).toBe(false);
+    expect(p.status).toBe('emCurso');
+    expect(p.phaseIndex).toBe(1);
+    expect(res.state.flags.guinePatrulhasFeita).toBe(true);
+    expect(res.state.theatres.guine.controlo - base.state.theatres.guine.controlo).toBeCloseTo(2.2, 5);
+    expect(res.state.theatres.guine.guerrilha - base.state.theatres.guine.guerrilha).toBeCloseTo(-1.4 - 2.2 * 0.012, 5);
+    expect(res.state.theatres.guine.apoio - base.state.theatres.guine.apoio).toBeCloseTo(0.6, 5);
+    expect(res.report.narrative.join(' ')).toContain('Teatro de Operações — Patrulhas navais e fluviais na Guiné');
+    expect(res.report.warnings.join(' ')).toContain('Patrulhas da Guiné');
+    expect(res.report.press.some((x) => x.line.includes('MARINHA E FUZILEIROS'))).toBe(true);
+    expect(res.state.theatreQueue).toEqual([{ opId: 'op_guine_patrulhas', sceneId: 'guine_rios', phaseIndex: 0 }]);
+    expect(isValidGameState(res.state)).toBe(true);
+
+    const b7 = nextTheatreCue(afterReport(res.state));
+    expect(b7.phase).toBe('briefing');
+    expect(b7.turn).toBe(7);
+    const s7 = { ...b7, phase: 'warroom' as const };
+    const s7Done: GameState = {
+      ...s7,
+      operationProgress: {
+        ...s7.operationProgress,
+        op_guine_patrulhas: { ...s7.operationProgress.op_guine_patrulhas, status: 'concluida' as const, phaseIndex: 2 },
+      },
+    };
+    const res7 = resolveTurn(s7, ordersFor(s7, null));
+    const base7 = resolveTurn(s7Done, ordersFor(s7, null));
+    expect(res7.state.operationProgress.op_guine_patrulhas.status).toBe('concluida');
+    expect(res7.state.operationProgress.op_guine_patrulhas.phaseIndex).toBe(2);
+    expect(res7.state.theatreQueue).toEqual([{ opId: 'op_guine_patrulhas', sceneId: 'guine_bolanhas', phaseIndex: 1 }]);
+    expect(res7.state.theatres.guine).toEqual(base7.state.theatres.guine);
+    expect(res7.state.meters).toEqual(base7.state.meters);
+    expect(res7.state.reservas).toBe(base7.state.reservas);
+    expect(res7.report.narrative.join(' ')).toContain('Bolanhas e Cacheu/Geba');
+
+    const reselectOrders = ordersFor(s7, 'op_guine_patrulhas');
+    expect(validateOrders(s7, reselectOrders)).toEqual([]);
+    const reselect = resolveTurn(s7, reselectOrders);
+    const rp = reselect.state.operationProgress.op_guine_patrulhas;
+    expect(rp.grade).toBe('historico');
+    expect(rp.startedTurn).toBe(7);
+    expect(rp.status).toBe('emCurso');
+    expect(rp.phaseIndex).toBe(1);
+    expect(reselect.state.theatreQueue).toEqual([
+      { opId: 'op_guine_patrulhas', sceneId: 'guine_bolanhas', phaseIndex: 1 },
+      { opId: 'op_guine_patrulhas', sceneId: 'guine_rios', phaseIndex: 0 },
+    ]);
+    expect(isValidGameState(reselect.state)).toBe(true);
+    const b8First = nextTheatreCue(afterReport(reselect.state));
+    expect(b8First.phase).toBe('theatre');
+    const b8 = nextTheatreCue(b8First);
+    expect(b8.phase).toBe('briefing');
+    expect(b8.turn).toBe(8);
+    const s8 = { ...b8, phase: 'warroom' as const };
+    const res8 = resolveTurn(s8, ordersFor(s8, null));
+    expect(res8.state.operationProgress.op_guine_patrulhas.status).toBe('concluida');
+    expect(res8.state.theatreQueue).toEqual([{ opId: 'op_guine_patrulhas', sceneId: 'guine_bolanhas', phaseIndex: 1 }]);
+    const op = OPERATIONS.find((o) => o.id === 'op_guine_patrulhas')!;
+    expect(operationBlockedReason(op, 9, 99, {}, ordersFor(s8, null))).toBe('Fora do período disponível');
+  });
+
+  it('runs Africanização preserving the legacy +0.15 Exército bonus, flag on all outcomes and no historical phase-one delta', () => {
+    const profile = theatreProfileFor('op_africanizacao')!;
+    for (const grade of OP_GRADES) {
+      expect(profile.outcomes[grade].effects?.flags?.africanizacao, `africanizacao ${grade} flag`).toBe(true);
+    }
+    expect(profile.outcomes.historico.effects).toEqual({ flags: { africanizacao: true } });
+    expect(phaseOutcomeEffects(profile.phases[1], 'historico')).toBeUndefined();
+    const state = stateAt(15);
+    const orders = { ...ordersFor(state, 'op_africanizacao'), contingente: 15 };
+    const baseOrders = { ...ordersFor(state, null), contingente: 15 };
+    expect(validateOrders(state, orders)).toEqual([]);
+    const base = resolveTurn(state, baseOrders);
+    const res = resolveTurn(state, orders);
+    const p = res.state.operationProgress.op_africanizacao;
+    expect(p.grade).toBe('historico');
+    expect(p.alternateHistory).toBe(false);
+    expect(p.status).toBe('emCurso');
+    expect(p.phaseIndex).toBe(1);
+    expect(res.state.flags.africanizacao).toBe(true);
+    expect(res.state.reservas).toBe(base.state.reservas - 120);
+    expect(res.report.narrative.join(' ')).toContain('Teatro de Operações — Recrutamento local e tropas africanas');
+    expect(res.report.warnings.join(' ')).toContain('Recrutamento local em Angola');
+    expect(res.report.press.some((x) => x.line.includes('EXÉRCITO RECRUTA MAIS ANGOLANOS'))).toBe(true);
+    expect(res.state.theatreQueue).toEqual([{ opId: 'op_africanizacao', sceneId: 'africanizacao_recrutamento', phaseIndex: 0 }]);
+    expect(isValidGameState(res.state)).toBe(true);
+
+    const bonusState = stateAt(10);
+    const withoutFlag = resolveTurn(bonusState, ordersFor(bonusState, null));
+    const withFlag = resolveTurn(
+      { ...bonusState, flags: { ...bonusState.flags, africanizacao: true } },
+      ordersFor(bonusState, null),
+    );
+    expect(withFlag.state.meters.exercito - withoutFlag.state.meters.exercito).toBeCloseTo(0.15, 5);
+
+    const op = OPERATIONS.find((o) => o.id === 'op_africanizacao')!;
+    const warInput = {
+      tropas: 20,
+      comando: 55,
+      equipamento: 26,
+      controlo: 80,
+      guerrilha: 10,
+      apoio: 52,
+      ramos: orders.ramos,
+      doutrina: orders.doutrina,
+      turn: 15,
+      flags: {},
+      r1: 1,
+      r2: 1,
+      r3: 1,
+    };
+    const warBase = resolveAngolaWar({ ...warInput, ops: [] });
+    const warWith = resolveAngolaWar({ ...warInput, ops: [op] });
+    expect(warWith.effort).toBeGreaterThan(warBase.effort);
+    expect(warWith.guerrilhaMortos).toBeGreaterThan(warBase.guerrilhaMortos);
+    expect(warWith.civisMortos).toBeGreaterThan(warBase.civisMortos);
+
+    const b16 = nextTheatreCue(afterReport(res.state));
+    expect(b16.phase).toBe('briefing');
+    expect(b16.turn).toBe(16);
+    const s16 = { ...b16, phase: 'warroom' as const };
+    const s16Done: GameState = {
+      ...s16,
+      operationProgress: {
+        ...s16.operationProgress,
+        op_africanizacao: { ...s16.operationProgress.op_africanizacao, status: 'concluida' as const, phaseIndex: 2 },
+      },
+    };
+    const res16 = resolveTurn(s16, ordersFor(s16, null));
+    const base16 = resolveTurn(s16Done, ordersFor(s16, null));
+    expect(res16.state.operationProgress.op_africanizacao.status).toBe('concluida');
+    expect(res16.state.operationProgress.op_africanizacao.phaseIndex).toBe(2);
+    expect(res16.state.theatreQueue).toEqual([{ opId: 'op_africanizacao', sceneId: 'africanizacao_unidades', phaseIndex: 1 }]);
+    expect(res16.state.theatres.angola).toEqual(base16.state.theatres.angola);
+    expect(res16.state.meters).toEqual(base16.state.meters);
+    expect(res16.state.reservas).toBe(base16.state.reservas);
+    expect(res16.report.narrative.join(' ')).toContain('Unidades especiais e custos');
+  });
+
+  it('runs Tete with sectorF on all outcomes, historical Mozambique deltas, warnings and no historical phase-one delta', () => {
+    const profile = theatreProfileFor('op_tete')!;
+    for (const grade of OP_GRADES) {
+      expect(profile.outcomes[grade].effects?.flags?.sectorF, `tete ${grade} flag`).toBe(true);
+    }
+    expect(profile.outcomes.historico.effects).toEqual({
+      mocambique: { controlo: 0.9, apoio: 0.3, guerrilha: -0.2 },
+      flags: { sectorF: true },
+    });
+    expect(phaseOutcomeEffects(profile.phases[1], 'historico')).toBeUndefined();
+    const state = stateAt(20);
+    const orders = ordersFor(state, 'op_tete');
+    expect(validateOrders(state, orders)).toEqual([]);
+    const base = resolveTurn(state, ordersFor(state, null));
+    const res = resolveTurn(state, orders);
+    const p = res.state.operationProgress.op_tete;
+    expect(p.grade).toBe('historico');
+    expect(p.alternateHistory).toBe(false);
+    expect(p.status).toBe('emCurso');
+    expect(p.phaseIndex).toBe(1);
+    expect(res.state.flags.sectorF).toBe(true);
+    expect(res.state.reservas).toBe(base.state.reservas - 190);
+    expect(res.state.theatres.mocambique.controlo - base.state.theatres.mocambique.controlo).toBeCloseTo(0.9, 5);
+    expect(res.state.theatres.mocambique.guerrilha - base.state.theatres.mocambique.guerrilha).toBeCloseTo(-0.2 - 0.9 * 0.012, 5);
+    expect(res.state.theatres.mocambique.apoio - base.state.theatres.mocambique.apoio).toBeCloseTo(0.3, 5);
+    const warnings = res.report.warnings.join(' ');
+    expect(warnings).toContain('Sector F');
+    expect(warnings).toContain('Cahora Bassa só começa em 1969');
+    expect(res.report.press.some((x) => x.line.includes('SECTOR F: TETE GUARNECIDO'))).toBe(true);
+    expect(res.state.theatreQueue).toEqual([{ opId: 'op_tete', sceneId: 'tete_quartel', phaseIndex: 0 }]);
+    expect(isValidGameState(res.state)).toBe(true);
+
+    const b21 = nextTheatreCue(afterReport(res.state));
+    expect(b21.phase).toBe('briefing');
+    expect(b21.turn).toBe(21);
+    const s21 = { ...b21, phase: 'warroom' as const };
+    const s21Done: GameState = {
+      ...s21,
+      operationProgress: {
+        ...s21.operationProgress,
+        op_tete: { ...s21.operationProgress.op_tete, status: 'concluida' as const, phaseIndex: 2 },
+      },
+    };
+    const res21 = resolveTurn(s21, ordersFor(s21, null));
+    const base21 = resolveTurn(s21Done, ordersFor(s21, null));
+    expect(res21.state.operationProgress.op_tete.status).toBe('concluida');
+    expect(res21.state.operationProgress.op_tete.phaseIndex).toBe(2);
+    expect(res21.state.theatreQueue).toEqual([{ opId: 'op_tete', sceneId: 'tete_frente', phaseIndex: 1 }]);
+    expect(res21.state.theatres.mocambique).toEqual(base21.state.theatres.mocambique);
+    expect(res21.state.meters).toEqual(base21.state.meters);
+    expect(res21.state.reservas).toBe(base21.state.reservas);
+    expect(res21.report.narrative.join(' ')).toContain('A abertura da frente de Tete');
+
+    const estrangeiro: OperationPlan = { funding: 'estrangeiro', commander: 'sector_f', intel: 'normal' };
+    const estOrders = { ...ordersFor(state, 'op_tete', estrangeiro) };
+    expect(validateOrders(state, estOrders)).toEqual([]);
+    const estRes = resolveTurn(state, estOrders);
+    expect(estRes.state.reservas).toBe(base.state.reservas - 76);
+    expect(estRes.state.flags.apoioEstrangeiroTeatro).toBe(true);
+    expect(estRes.state.operationProgress.op_tete.alternateHistory).toBe(true);
+    expect(estRes.report.narrative.join(' ')).toContain('[História alternativa]');
+    expect(estRes.report.warnings.join(' ')).toContain('financiamento estrangeiro');
+    expect(isValidGameState(estRes.state)).toBe(true);
+  });
+
+  it('removes legacy Angola war flag interactions for Sanzalas and Fronteira', () => {
+    const baseOrders = emptyOrders();
+    const input = {
+      tropas: 20,
+      comando: 55,
+      equipamento: 26,
+      controlo: 80,
+      guerrilha: 10,
+      apoio: 52,
+      ramos: baseOrders.ramos,
+      doutrina: baseOrders.doutrina,
+      ops: [],
+      turn: 4,
+      flags: {} as Record<string, number | string | boolean>,
+      r1: 1,
+      r2: 1,
+      r3: 1,
+    };
+    const plain = resolveAngolaWar(input);
+    const stale = resolveAngolaWar({
+      ...input,
+      flags: { fronteiraInterditada: true, fronteiraAtivaAte: 4, psicoSanzalas: true, psicoAtivaAte: 4 },
+    });
+    expect(stale).toEqual(plain);
   });
 });

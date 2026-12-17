@@ -583,7 +583,7 @@ async function main() {
     req_prec_constituicao: 'compromisso',
     req_prec_presidencia: 'eleicoes',
   };
-  const resolveTheatre = async (photoName, expectations = []) => {
+  const resolveTheatre = async (photoName, expectations = [], expectationsByTitle = {}) => {
     let guard = 0;
     while ((await page.locator('.theatre-screen').count()) > 0) {
       await page.waitForSelector('.theatre-screen');
@@ -604,9 +604,10 @@ async function main() {
       if (!verify.includes('Verificação da fase') || !verify.includes('Progresso verificado')) {
         throw new Error('theatre verification incomplete: ' + verify.slice(0, 120));
       }
-      if (guard === 0) {
+      const expectedList = [...(guard === 0 ? expectations : []), ...(expectationsByTitle[title] ?? [])];
+      if (expectedList.length > 0) {
         const screenText = `${title}\n${timeline}\n${verify}`;
-        for (const expected of expectations) {
+        for (const expected of expectedList) {
           if (!screenText.includes(expected)) {
             throw new Error(`theatre screen missing "${expected}" for ${title}: ${screenText.replace(/\s+/g, ' ').slice(0, 220)}`);
           }
@@ -616,7 +617,7 @@ async function main() {
       log.push(`theatre: ${title} (${beats} beats) -> ${verify.replace(/\s+/g, ' ').slice(0, 170)}`);
       await page.locator('[data-action="next-theatre"]').click();
       await page.waitForTimeout(700);
-      if (++guard > 6) throw new Error('theatre loop stuck');
+      if (++guard > 8) throw new Error('theatre loop stuck');
     }
   };
 
@@ -733,11 +734,33 @@ async function main() {
       const a = page.locator('[data-op="op_africanizacao"]');
       if (!(await a.isEnabled())) throw new Error('op_africanizacao unavailable in 1966 I');
       await a.click();
+      await page.waitForSelector('[data-plan-panel="op_africanizacao"]');
+      const africanizacaoPlan = await page.locator('[data-plan-panel="op_africanizacao"]').innerText();
+      if (
+        !africanizacaoPlan.includes('Plano da operação') ||
+        !africanizacaoPlan.includes('Previsão') ||
+        africanizacaoPlan.includes('Operação secreta') ||
+        africanizacaoPlan.includes('Risco de exposição')
+      ) {
+        throw new Error('Africanização public plan panel incomplete: ' + africanizacaoPlan.replace(/\s+/g, ' ').slice(0, 160));
+      }
+      log.push('Africanização plan panel ok: public funding/command/intel forecast');
     }
     if (turn === 20) {
       const t = page.locator('[data-op="op_tete"]');
       if (!(await t.isEnabled())) throw new Error('op_tete unavailable in 1967 III');
       await t.click();
+      await page.waitForSelector('[data-plan-panel="op_tete"]');
+      const tetePlan = await page.locator('[data-plan-panel="op_tete"]').innerText();
+      if (
+        !tetePlan.includes('Plano da operação') ||
+        !tetePlan.includes('Previsão') ||
+        tetePlan.includes('Operação secreta') ||
+        tetePlan.includes('Risco de exposição')
+      ) {
+        throw new Error('Sector F public plan panel incomplete: ' + tetePlan.replace(/\s+/g, ' ').slice(0, 160));
+      }
+      log.push('Sector F plan panel ok: public funding/command/intel forecast');
     }
     if (turn === 25) {
       const n = page.locator('[data-op="op_no_gordio"]');
@@ -923,6 +946,7 @@ async function main() {
   await resolveScene();
   await resolveScene('28-scene-ultimo-servico-rebola');
   await ordersForTurn(4);
+  await resolveTheatre('71n-scene-fronteira', ['Fronteira — os postos', 'Noqui', 'barragem']);
 
   // Turn 5 (three scenes: Conselho Ultramarino, Moreira, Natal de 1962)
   await page.waitForSelector('.briefing-screen');
@@ -932,6 +956,7 @@ async function main() {
   await resolveScene('23-scene-natal-de-1962');
   await resolveScene('29-scene-ultima-ceia-do-ano');
   await ordersForTurn(5);
+  await resolveTheatre('71o-scene-fronteira-interdicao', ['Fronteira — a interdição', 'Interdição e contra-infiltração', 'fronteira continua porosa']);
 
   // Turn 6 (1963 I — Guiné opens at Tite)
   await page.waitForSelector('.briefing-screen');
@@ -942,6 +967,7 @@ async function main() {
   await resolveScene('31-scene-tite');
   await resolveScene('32-scene-sao-bento-74');
   await ordersForTurn(6);
+  await resolveTheatre('71p-scene-guine-patrulhas', ['Patrulhas — os rios do Sul', 'Tite', '23 de Janeiro']);
 
   // Turn 7 (1963 II — OUA, declaração de 12 de Agosto)
   await page.waitForSelector('.briefing-screen');
@@ -955,6 +981,11 @@ async function main() {
   await resolveScene('35-scene-nao-esta-para-venda');
   await resolveScene('36-scene-discussao-na-sala');
   await ordersForTurn(7);
+  await resolveTheatre(
+    '71q-scene-guine-bolanhas',
+    ['Patrulhas — as bolanhas e o Cacheu', 'Cacheu', 'Trevo, Seta e Lima'],
+    { 'Aldeamentos — concentrar para proteger': ['Aldeamentos — concentrar para proteger', 'Sanzalas dos Dembos', 'concentradas em aldeamentos'] },
+  );
 
   // Turn 8 (1963 III — Resolução 183, Natal de 1963)
   await page.waitForSelector('.briefing-screen');
@@ -964,6 +995,7 @@ async function main() {
   await resolveScene('38-scene-onze-de-dezembro');
   await resolveScene('39-scene-natal-1963');
   await ordersForTurn(8);
+  await resolveTheatre('71r-scene-aldeamentos-colheitas', ['Aldeamentos — as colheitas', 'primeiras colheitas']);
 
   // Turn 9 (1964 I — Tridente)
   await page.waitForSelector('.briefing-screen');
@@ -1068,7 +1100,11 @@ async function main() {
   await resolveScene('51-scene-tchocue');
   await resolveScene('52-scene-sao-bento-77');
   await ordersForTurn(15);
-  await resolveTheatre('71h-scene-grifo', ['Grifo — a emboscada do Guileje', 'Tinoco de Faria', 'crédito político']);
+  await resolveTheatre(
+    '71h-scene-grifo',
+    ['Grifo — a emboscada do Guileje', 'Tinoco de Faria', 'crédito político'],
+    { 'Africanização — recrutar e instruir': ['Africanização — recrutar e instruir', 'Imposto sobre as Transações', 'Carmona (Uíge)'] },
+  );
 
   // Turn 16 (1966 II — Tropas da terra)
   await page.waitForSelector('.briefing-screen');
@@ -1080,7 +1116,11 @@ async function main() {
   await resolveScene();
   await resolveScene();
   await ordersForTurn(16);
-  await resolveTheatre('71i-scene-grifo-consequencias', ['Grifo — o que ficou do Guileje']);
+  await resolveTheatre(
+    '71i-scene-grifo-consequencias',
+    ['Grifo — o que ficou do Guileje'],
+    { 'Africanização — unidades especiais e custos': ['Africanização — unidades especiais e custos', '13 000', 'Nova Lisboa'] },
+  );
 
   // Turn 17 (1966 III — Resolução 226)
   await page.waitForSelector('.briefing-screen');
@@ -1112,12 +1152,14 @@ async function main() {
   await resolveScene();
   await resolveScene();
   await ordersForTurn(20);
+  await resolveTheatre('71l-scene-tete', ['Sector F — o quartel de Tete', 'Fingoé', 'Cahora Bassa']);
 
   // Turn 21 (1968 I — private scene only)
   await page.waitForSelector('.briefing-screen');
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene();
   await ordersForTurn(21);
+  await resolveTheatre('71m-scene-tete-frente', ['Sector F — a frente de Tete abre-se', 'Chofombo', '8 de Março de 1968']);
 
   // Turn 22 (1968 II — Spínola in Bissau, the fall at Estoril)
   await page.waitForSelector('.briefing-screen');
