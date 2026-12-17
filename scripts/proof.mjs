@@ -881,6 +881,7 @@ async function main() {
   await resolveScene();
   await resolveScene();
   await ordersForTurn(13);
+  await resolveTheatre('71d-scene-aguia');
 
   // Turn 14 (1965 III — UDI da Rodésia, Resolução 218)
   await page.waitForSelector('.briefing-screen');
@@ -889,6 +890,7 @@ async function main() {
   await resolveScene('47-scene-onze-de-novembro');
   await resolveScene();
   await ordersForTurn(14);
+  await resolveTheatre('71e-scene-aguia-planalto');
 
   // Turn 15 (1966 I — UNITA at Tchocué do Muangai)
   await page.waitForSelector('.briefing-screen');

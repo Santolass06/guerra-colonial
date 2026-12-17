@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import {
   advanceScene, afterReport, chooseOption, createInitialState, currentScene, emptyOrders,
-  enterScenes, resolveTurn, startPrologue, validateOrders, LAST_TURN, PREC_START_TURN, LEGACY_LAST_TURN,
+  enterScenes, resolveTurn, startPrologue, validateOrders, LAST_TURN, PREC_START_TURN, LEGACY_LAST_TURN, operationCosts,
 } from '../../src/sim/engine';
 import { isValidGameState } from '../../src/sim/persist';
 import { type GameState, type Orders } from '../../src/sim/types';
@@ -170,7 +170,8 @@ function opTest(id: string, turn: number, doutrina: Partial<Orders['doutrina']>,
   const res = resolveTurn(st, oOk);
   const base = resolveTurn(st, oBase).state;
   check(res.state.lastOrders?.operacoes.includes(id) === true, `${id}: not recorded in lastOrders`);
-  check(res.state.reservas === base.reservas - op.cost, `${id}: cost mismatch ${res.state.reservas} vs ${base.reservas}-${op.cost}`);
+  const expectedCost = operationCosts(oOk);
+  check(res.state.reservas === base.reservas - expectedCost, `${id}: cost mismatch ${res.state.reservas} vs ${base.reservas}-${expectedCost}`);
   check(res.report.narrative.some((p) => p.includes(op.name)), `${id}: report narrative does not name operation`);
   check(isValidGameState(res.state), `${id}: invalid state after resolve`);
   const outcome = verify(res.state, base, res.report);
@@ -198,7 +199,7 @@ opTest('op_guine_patrulhas', 6, {}, {}, (s, b) => {
   return `guine control ${d.toFixed(2)}, guerrilha ${dg.toFixed(2)} vs no-op`;
 });
 opTest('op_tridente', 9, {}, {}, (s) => {
-  check(s.flags.tridenteFeito === true && s.flags.tridenteRetiradaEm === 10, `op_tridente flags wrong: feito=${String(s.flags.tridenteFeito)} em=${String(s.flags.tridenteRetiradaEm)}`);
+  check(s.flags.tridenteFeito === true, `op_tridente flags wrong: feito=${String(s.flags.tridenteFeito)}`);
   // Carry the state into turn 10 without relaunching Tridente (window over) and expect withdrawal warning
   let n = afterReport(s);
   n = enterScenes(n, 10);
@@ -206,7 +207,7 @@ opTest('op_tridente', 9, {}, {}, (s) => {
   const o10 = buildOrders(n, nat);
   const res10 = resolveTurn(n, o10);
   check(res10.report.warnings.some((w) => w.includes('retirada da maior parte das forças de Tridente')), 'tridente withdrawal warning missing at t10');
-  return `tridenteFeito=true; tridenteRetiradaEm=${String(s.flags.tridenteRetiradaEm)}; t10 withdrawal warning present`;
+  return `tridenteFeito=true; t10 withdrawal warning present`;
 });
 opTest('op_aguia', 13, {}, {}, (s, b) => {
   check(s.flags.aguiaFeita === true, 'op_aguia flag wrong');

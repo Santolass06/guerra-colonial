@@ -1,6 +1,6 @@
 import {
   advanceScene, afterReport, chooseOption, createInitialState, currentScene, emptyOrders,
-  enterScenes, resolveTurn, startPrologue, validateOrders, LAST_TURN, PREC_START_TURN,
+  enterScenes, resolveTurn, startPrologue, validateOrders, LAST_TURN, PREC_START_TURN, nextTheatreCue,
 } from '../../src/sim/engine';
 import type { GameState, Orders } from '../../src/sim/types';
 import { requestsForTurn } from '../../src/content/era1961/requests';
@@ -119,6 +119,7 @@ export function runProfile(p: Profile): RunSummary {
       break;
     }
     s = afterReport(res.state);
+    while (s.phase === 'theatre') s = nextTheatreCue(s);
     if (!Number.isFinite(s.reservas)) {
       console.log(`[NaN-afterReport] ${p.name} turn ${t}: afterReport -> ${s.reservas} phase=${s.phase} turn=${s.turn}`);
       throw new Error(`reserves NaN after afterReport turn ${t}`);

@@ -1,6 +1,6 @@
 import {
   advanceScene, afterReport, chooseOption, createInitialState, currentScene, emptyOrders,
-  enterScenes, resolveTurn, startPrologue, validateOrders, LAST_TURN, PREC_START_TURN, LEGACY_LAST_TURN,
+  enterScenes, resolveTurn, startPrologue, validateOrders, LAST_TURN, PREC_START_TURN, LEGACY_LAST_TURN, nextTheatreCue,
 } from '../../src/sim/engine';
 import { METER_KEYS, BRANCH_KEYS, DOCTRINE_AXES, type GameState, type Orders } from '../../src/sim/types';
 import { requestsForTurn } from '../../src/content/era1961/requests';
@@ -109,6 +109,7 @@ export function runRandom(seed: number): RunResult {
       if (errs.length) throw new Error(`invalid random orders seed ${seed} t${t}: ${errs.join(' ')}`);
       const res = resolveTurn(s, o);
       s = afterReport(res.state);
+      while (s.phase === 'theatre') s = nextTheatreCue(s);
       check(s, `seed${seed}/t${t}`);
       if (s.reservas < 0) negativeReservesTurns.push(t);
       maxRisk = Math.max(maxRisk, coupRisk(s));
