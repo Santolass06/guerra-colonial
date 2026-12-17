@@ -13,7 +13,7 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 - `src/sim/`: headless deterministic engine (turns 0–34, feelings/sentiments, persistence, prec resolution).
 - `src/content/era1961/`, `src/content/era1974/`: PT narrative (scenes, requests, briefings, endings, codex, alt events).
 - `src/ui/`, `src/i18n.tsx`, `src/audio/`: React UI (incl. `PrecCouncil.tsx`), PT/EN dictionary, procedural audio.
-- `tests/`: Vitest (17 suites, incl. `prec`, `i18n-prec`, `i18n-scenes`, `i18n-codex`, `sentiments`, `theatre`, `agent-docs`); `scripts/proof.mjs`: Playwright proof; `scripts/a11y-audit.mjs`.
+- `tests/`: Vitest (20 suites / 149 tests, incl. `prec`, `i18n-prec`, `i18n-scenes`, `i18n-codex`, `guided`, `credits`, `sentiments`, `theatre`, `agent-docs`); `scripts/proof.mjs`: Playwright proof; `scripts/a11y-audit.mjs`.
 - `plan/`: context, playbook, lessons, decisions, charter, designs, verification plans, release/publishing docs; `research/`: history, QA, sources, drafts, ux, ops, assets; `proof/`: screenshots + `summary.json`.
 
 ## Commands
