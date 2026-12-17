@@ -60,7 +60,7 @@ const STRINGS: Record<string, Entry> = {
     en: 'Credits, sources and licences for photographs, illustrations, fonts and open-source libraries.',
   },
   'st.notice': { pt: 'A partida guardada estava danificada e foi descartada. Podes começar um novo governo.', en: 'The saved game was damaged and discarded. You can start a new government.' },
-  'st.note': { pt: 'Prólogo + trinta e cinco turnos (1961–1974 e PREC 1974–1976: 24 trimestres, 6 anos e 5 períodos) · Obra de ficção histórica baseada em factos documentados · Fatia vertical de demonstração.', en: 'Prologue + thirty-five turns (1961–1974 and PREC 1974–1976: 24 quarters, 6 years and 5 periods) · Historical fiction based on documented facts · Vertical slice build.' },
+  'st.note': { pt: 'Prólogo + trinta e cinco turnos (1961–1974 e PREC 1974–1976: 24 trimestres, 6 anos e 5 períodos) · História de semi-ficção baseada em factos documentados · Livros I–VI.', en: 'Prologue + thirty-five turns (1961–1974 and PREC 1974–1976: 24 quarters, 6 years and 5 periods) · Semi-fictional history based on documented facts · Books I–VI.' },
 
   'pr.head1': { pt: 'Presidência do Conselho', en: 'Presidency of the Council' },
   'pr.head2': { pt: 'Secretaria-Geral', en: 'Secretariat-General' },

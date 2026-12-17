@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **1961 · O Ano Horrível** are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+All notable changes to **Quinto Império — História de Semi-Ficção Portuguesa** (*A Semi-Fictional History of Portugal*) are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 > **Version label note.** `0.2.0` below is a **release-candidate working name** for the Lisbon core web demo/feedback build dated 2026-12-17. It is **not a tagged release**; `package.json` and `src-tauri/tauri.conf.json` remain at `0.1.0` unless the Lead updates them. Dates are 2026-12-17.
 

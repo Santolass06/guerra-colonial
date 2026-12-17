@@ -1694,7 +1694,7 @@ async function main() {
   await page.getByRole('button', { name: 'Recomeçar do prólogo' }).click();
   await page.waitForSelector('[data-testid="confirm-modal"]');
   await page.waitForTimeout(80);
-  if ((await page.locator('[role="dialog"]').count()) !== 1 || (await page.locator('.settings-modal').count()) !== 0) {
+  if ((await page.locator('[role="dialog"]').count()) !== 1 || (await page.locator('[data-testid="settings-modal"]').count()) !== 0) {
     throw new Error('restart confirm from settings nests dialogs');
   }
   await shot('16c-confirm-restart');
