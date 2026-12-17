@@ -1283,6 +1283,324 @@ export const EN_SCENES: Record<string, EnScene> = {
       line: 'Mr President, it is Christmas Day. There are people at the office door who have come a long way to see you — and the country is watching.',
     },
   },
+  t6_tite: {
+    title: 'The attack on Tite',
+    eyebrow: 'Tite barracks · Southern Guinea',
+    dateLabel: '23 January 1963',
+    blocks: [
+      '23 January 1963. Before dawn, the PAIGC attacks the barracks at Tite, south of Bissau. It is the first major attack of the armed struggle in Guinea: the small, flat province, crossed by rice paddies, wakes to war.',
+      'REPORT OF THE GUINEA COMMAND — “The attack was carried out by groups coming from the southern border, with automatic weapons and light mortars. The garrison resisted; there are dead and wounded. The supply bases are in Conakry. The province today has about two thousand men to cover rivers, rice paddies and an open border two hundred kilometres long.”',
+      'Mr President, Guinea is too small for a long war and too flat to hide in. Either we send it means now, or we will have to explain in Lisbon why Bissau lies two days’ march from an enemy base.',
+      'In Lisbon, the Council is divided. Guinea seems far away; the Navy says it is enough; the Army recalls that in Angola the same was said in 1961.',
+    ],
+    choices: {
+      reforcar: {
+        label: 'Send reinforcements to Guinea and open garrisons in the south.',
+        outcome:
+          'Two battalions reach Bissau, a flotilla of launches and enough sandbags to garrison Bissau, Bolama and Catió. The Governor writes that the posts in the south are no longer alone. The rice paddies remain open, but now there are those who patrol them.',
+      },
+      esperar: {
+        label: 'Trust the Navy and leave Guinea with the means it has.',
+        outcome:
+          'The Government decides that Guinea is a matter for the Navy and for the neighbourhood. In the following weeks, attacks multiply in the southern rice paddies and the advanced posts begin to be supplied at night, by boat, when the river allows.',
+      },
+      negociar: {
+        label: 'Send discreet envoys to Conakry to open negotiations with the PAIGC.',
+        outcome:
+          'The envoys are received in Conakry and return with a PAIGC condition: civic liberties and negotiations for independence. The Government does not accept; the attempt fades within weeks. In Lisbon, the official newspapers do not say a word; the opposition, in Paris, says there was fear of negotiating.',
+      },
+    },
+    interlude: {
+      days: 'A few days later',
+      line: 'Mr President, the attack on Tite has changed the map of the war. The Governor of Guinea awaits instructions; the General Staff asks for means.',
+    },
+  },
+  t7_oua: {
+    title: 'The voice of Africa',
+    eyebrow: 'Addis Ababa · Founding of the OAU',
+    dateLabel: '25 May 1963',
+    blocks: [
+      '25 May 1963. Thirty-two independent States sign in Addis Ababa the Charter of the Organisation of African Unity. In Dar es Salaam a Liberation Committee is born with money, weapons and promises for the movements fighting colonialism.',
+      'On 31 July, in New York, the Security Council adopts Resolution 180: eight votes in favour, three abstentions. The text states that the thesis of the overseas provinces is contrary to the Charter and asks the Secretary-General to establish contacts with Portugal and with the African States.',
+      'Mr President, the OAU has changed the map of our friendships. Where before there were States that sold us arms and listened to us, there will now be a committee that finances those who fight us. And Resolution 180 is no longer a moral condemnation: it is an invitation for us to sit down with the Africans.',
+      'Lisbon’s allies — London, Washington, Paris — say in private that they understand the Portuguese position and in public that it is awkward. The Vatican speaks of missions and of peoples, not of provinces.',
+    ],
+    choices: {
+      contra_ofensiva: {
+        label: 'Intensify bilateral diplomacy: London, Washington, Paris and the Vatican.',
+        outcome:
+          'Franco Nogueira multiplies himself in journeys and memoranda. In London, Whitehall promises “understanding”; in Washington, the State Department speaks of Africa and of patience; the Vatican receives him with tea and caution. Portugal gains a few months and no new ally.',
+      },
+      denunciar: {
+        label: 'Denounce the OAU as an instrument of Moscow and refuse any contact.',
+        outcome:
+          'The reply is short and definitive: Portugal does not sit with those who finance terrorists. In Lisbon, the newspapers applaud. In Addis Ababa and Dar es Salaam, the Portuguese delegation now has an empty chair beside those of the movements.',
+      },
+      contactos: {
+        label: 'Accept discreet contacts with moderate African States.',
+        outcome:
+          'Through a South American ambassador, Lisbon sends signals to two African States that do not want Moscow in Africa. The talks produce nothing immediately — but, for the first time, there are Africans willing to listen to Lisbon other than through the press.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, from Addis Ababa only bad news arrives. Minister Franco Nogueira asks to speak to you before the declaration.',
+    },
+  },
+  t7_declaracao: {
+    title: 'Not for sale',
+    eyebrow: 'National broadcast · Radio and press',
+    dateLabel: '12 August 1963',
+    blocks: [
+      '12 August 1963. Three weeks after Resolution 180, the President of the Council speaks to the country on radio and in the press. The declaration was written and rewritten for days; the Government, the ambassadors and the provinces await the final line.',
+      'DECLARATION ON OVERSEAS POLICY (12 August 1963) — “Portugal is not for sale.” “Angola is a Portuguese creation and does not exist without Portugal.” And further on: if necessary, the Portuguese people “will pronounce in a solemn and public act on what it thinks of overseas policy”.',
+      'Mr President, the sentence about the solemn and public act has been in the speech for two versions and nobody has touched it. If it is taken seriously, it changes everything — and not only in New York. The National Union and the generals will ask who votes, on what and with what guarantees.',
+      'The street shouts “Portugal is not for sale” and the government newspapers speak of firmness. In New York, the African delegates read the declaration attentively and note the only sentence that opens a door: that of the solemn and public act.',
+    ],
+    choices: {
+      firmeza: {
+        label: 'Close the door: the declaration is the policy and there is no consultation or negotiation.',
+        outcome:
+          'The declaration stands as it is: firmness without consultation. In Lisbon, the generals breathe a sigh of relief; in New York, the Portuguese delegation notes that there is nothing to negotiate. The word “self-determination” is pronounced again behind closed doors — and only in English.',
+      },
+      consulta: {
+        label: 'Take the “solemn and public act” seriously: promise to consult the country on overseas policy.',
+        outcome:
+          'The office begins to study what a national consultation would be: who would vote, with what questions and what guarantees. The country does not yet know whether it is to be taken seriously; neither does the National Union. But in New York and London, for the first time, there are those who ask what Portugal would do if the people spoke.',
+      },
+      autonomia: {
+        label: 'Announce a study of progressive autonomy for the provinces.',
+        outcome:
+          'Alongside firmness, the Government announces that it has ordered a study of progressive autonomy for the provinces. The settlers of the North call it treason aloud; the generals pull a face; some Africans who no longer believe in Lisbon pause for a moment to look at the door.',
+      },
+    },
+    interlude: {
+      days: 'The following week',
+      line: 'Mr President, the declaration has gone round the world. In New York they ask what the “solemn and public act” means; in Lisbon, so do the generals.',
+    },
+  },
+  t8_resolucao_183: {
+    title: 'The eleventh of December',
+    eyebrow: 'Security Council · New York',
+    dateLabel: '11 December 1963',
+    blocks: [
+      '11 December 1963. The Security Council adopts Resolution 183: ten votes in favour, none against, France abstained. The text deplores that contacts between Portugal and the African States have failed, reaffirms the right to self-determination and asks Portugal for an amnesty as proof of good faith.',
+      'RESOLUTION 183 (1963) — “... deplores that the contacts established in pursuance of resolution 180 have not led to agreement... reaffirms the right of peoples to self-determination... calls upon Portugal to grant an amnesty as proof of good faith... asks the Portuguese Government to inform the Secretary-General by 1 June 1964.”',
+      'Mr President, the resolution obliges us to nothing that we have not refused. But the word amnesty is the only one that can still buy us time in New York. If we refuse it as a whole, we remain besieged until the next resolution — and there will always be a next one.',
+      'In Lisbon, Christmas approaches. In homes where there are soldiers in Africa, letters count for more than newspapers; in the chancelleries, telegrams count for more than everything.',
+    ],
+    choices: {
+      amnistia: {
+        label: 'Grant a limited amnesty and reply in writing by June.',
+        outcome:
+          'The Government prepares a limited amnesty — release of some political prisoners, suspended sentences for others — and promises to reply to the UN by June. In New York, the delegates acknowledge the gesture without deluding themselves; in Lisbon, the hardline wing speaks of weakness and the opposition does not believe it.',
+      },
+      recusar: {
+        label: 'Reject the resolution and reaffirm sovereignty.',
+        outcome:
+          'Lisbon’s reply is a refusal and an affirmation of sovereignty. The government newspapers speak of dignity; in New York, the Portuguese delegation begins to prepare the June report as one prepares a trench.',
+      },
+      silencio: {
+        label: 'Do not reply: let the resolution fall into oblivion.',
+        outcome:
+          'The Government does not reply officially. The resolution is left without an addressee; the Secretary-General notes Lisbon’s silence. In Lisbon, nobody speaks of it; in New York, nobody forgets it.',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, Resolution 183 is on your desk. Franco Nogueira asks what we are to reply by June.',
+    },
+  },
+  t9_tridente: {
+    title: 'Operation Tridente',
+    eyebrow: 'Army General Staff · Lisbon',
+    dateLabel: 'January 1964',
+    blocks: [
+      'January 1964. Lieutenant-Colonel Fernando Cavaleiro presents to the General Staff the plan for Operation Tridente: to reconquer the islands of Como, in southern Guinea, with about one thousand one hundred men, marines, paratroopers, artillery and aviation, in seventy-one days.',
+      'TRIDENTE PLAN — “The islands of Caiar, Como and Catungo serve as bases for PAIGC incursions against Bissau and the south of the province. Objective: destroy the installations, reconquer the ground and install a garrison at Cachil. Means: BCav 490, detachments of marines, paratroopers, artillery and aviation.”',
+      'The Navy supports the plan. The Governor-General of Guinea asks that the operation not leave the populations of the south without assistance. The General Staff officers recall that, in Angola, the great operations also promised much.',
+    ],
+    choices: {
+      aprovar: {
+        label: 'Approve the plan: one thousand one hundred men, seventy-one days, the islands of Como.',
+        outcome:
+          'On 14 January Operation Tridente begins. For seventy-one days, the islands of Como are bombarded, assaulted and reconquered. The Portuguese reports speak of nine dead and forty-seven wounded, and of seventy-six guerrillas killed; the PAIGC withdraws to the interior and to Guinea-Conakry. When most of the forces withdraw, the guerrilla returns to the islands.',
+      },
+      quadricula: {
+        label: 'Reject the offensive: stick to the grid and to the protection of the populations.',
+        outcome:
+          'Instead of a conventional offensive, Guinea receives more garrisons and fewer men in column. Cavaleiro’s officers are left with the plan in the drawer; the Governor-General thanks you for the means for the populations of the south. The war in Guinea will be slower, cheaper and more like an occupation.',
+      },
+      adiar: {
+        label: 'Postpone Tridente and wait for the PAIGC congress at Cassacá.',
+        outcome:
+          'The plan is suspended until after the PAIGC congress at Cassacá, where Amílcar Cabral is elected secretary-general and the party adopts a military structure. The PAIGC gains weeks of time; the General Staff gains an argument to ask for more means in the following quarter.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, the General Staff awaits your word on Tridente. The Governor of Guinea asks for means for the populations of the south.',
+    },
+  },
+  t10_comando_bissau: {
+    title: 'United command in Bissau',
+    eyebrow: 'Government Palace · Bissau',
+    dateLabel: '20 May 1964',
+    blocks: [
+      '20 May 1964. Brigadier Arnaldo Schulz takes office in Bissau as Governor-General and Commander-in-Chief of Guinea, uniting civil and military powers in a single hand. At Cassacá, in the south, the PAIGC has elected Amílcar Cabral secretary-general and given the party command of the armed struggle.',
+      'Mr President, in Guinea you do not win with columns that go and come back. I ask for means for the grid: garrisons, villages, rice, roads and local people. And I ask for one thing that no decree gives: time.',
+      'Guinea is small, flat, crossed by rivers and rice paddies. The population is the real stake — and the real weapon. The PAIGC knows it as well as Schulz.',
+    ],
+    choices: {
+      quadricula: {
+        label: 'Give Schulz the grid: garrisons, villages and protection of the populations.',
+        outcome:
+          'Schulz divides the province into grids, covers the tabancas with garrisons and sets the soldiers to digging wells and opening roads. The great columns disappear from the map. The PAIGC continues to enter by the river and by the border, but finds fewer people to give it dinner and more people to warn the garrison.',
+      },
+      ofensiva: {
+        label: 'Keep the great operations: fire on the PAIGC bases.',
+        outcome:
+          'The Government authorises new large-scale operations, with artillery and aviation fire on the PAIGC bases. Some bases are destroyed; others reappear elsewhere. The population of the rice paddies learns to keep away from both sides.',
+      },
+      politica: {
+        label: 'Authorise Schulz to open contacts with tabanca chiefs and with PAIGC envoys.',
+        outcome:
+          'Schulz receives tabanca chiefs in Bissau and, through an intermediary, sends word to Conakry that he listens to proposals. Nothing is signed; in Lisbon, the hardline wing smells treason. But in New York and London, some diplomats note that there is someone in Guinea willing to talk.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, Brigadier Schulz is in Bissau with civil and military powers. He asks for a clear line for Guinea.',
+    },
+  },
+  t11_chai: {
+    title: 'The attack on Chai',
+    eyebrow: 'Cabo Delgado and Niassa · Mozambique',
+    dateLabel: '25 September 1964',
+    blocks: [
+      '25 September 1964. On the night of 24 to 25, FRELIMO attacks Cóbue, in Niassa, and Chai, in Cabo Delgado. The third front of the war has opened in Mozambique. A month later, Zambia becomes independent and Tete and Niassa acquire an open border.',
+      'COMMUNIQUÉ OF THE MOZAMBIQUE COMMAND — “Armed groups attacked posts at Cóbue and Chai. FRELIMO claims the attacks. The province has just over twenty thousand men to cover a territory the size of France.”',
+      'Mr President, the North is large, the troops are few and the border with Tanzania has no wall. Either we send means and roads to the Maconde plateau, or FRELIMO settles there as if it were at home.',
+      'In Lisbon, the news arrives at the same time as the reports from Guinea and Angola. The country now has three fronts — and an Army that still thinks as if it had one.',
+    ],
+    choices: {
+      reforcar: {
+        label: 'Send reinforcements to northern Mozambique and open roads to the plateau.',
+        outcome:
+          'Two battalions, engineers and a company of hunters leave for the North. The roads advance slowly between the Rovuma and the Messalo; FRELIMO withdraws into the forests of the plateau and avoids the clash. The Governor writes that the North now has an opportunity — and still needs everything.',
+      },
+      esperar: {
+        label: 'Trust the existing deployment: FRELIMO is a small group.',
+        outcome:
+          'The Government decides that Mozambique has enough men. In the following weeks, attacks multiply in Cabo Delgado and Niassa, and the villages of the Maconde plateau begin to see armed groups pass by that nobody pursues. On three fronts, the Army begins to stretch thin.',
+      },
+      dialogo: {
+        label: 'Propose a development plan for the North and open a channel with FRELIMO.',
+        outcome:
+          'The Government approves a plan of schools, health and roads for the North and, through intermediaries in Dar es Salaam, makes known that it would listen to a proposal from FRELIMO. The reply is cold: freedom and independence. The attacks continue; the proposal remains on the table in Lisbon like a door left ajar.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, Mozambique has opened the third front. Governor Costa Almeida asks for instructions; the General Staff asks for means.',
+    },
+  },
+  t12_delgado: {
+    title: 'The thirteenth of February',
+    eyebrow: 'Olivença · Border with Spain',
+    dateLabel: '13 February 1965',
+    blocks: [
+      '13 February 1965. Humberto Delgado, the general without fear, is killed near Olivença, on the other side of the Spanish border, together with his Brazilian secretary Arajaryr Campos. The PIDE has been following him for months; in Lisbon, nobody claims the crime — and everyone knows who could have ordered it.',
+      'PIDE NOTE — “General Humberto Delgado and his secretary were found lifeless in Villar de Maçada. Investigations continue. The political police neither confirms nor denies any involvement.”',
+      'Mr President, the opposition in Paris and in Brazil will call it assassination. The foreign press too. If the Government stays silent, silence will be read as confession; if it opens an inquiry, the newspapers will ask who gave the order.',
+      'Arajaryr Campos’s body remains unidentified for two days. The opposition now has a martyr; the Government, a problem that cannot be solved with censorship.',
+    ],
+    choices: {
+      silencio: {
+        label: 'Keep official silence: do not comment on the death or open an inquiry.',
+        outcome:
+          'The Portuguese press publishes three lines and a note of condolences to the family. In Paris and Rio de Janeiro, the opposition fills halls and newspapers with Delgado’s name; in New York, the African delegates cite the crime as proof that Portugal has not changed. Lisbon’s silence speaks louder than any communiqué.',
+      },
+      inquerito: {
+        label: 'Open an inquiry and let the press report the death.',
+        outcome:
+          'The Government promises to establish responsibilities and lifts censorship on the news. The foreign newspapers note the novelty; the opposition divides between those who believe in the inquiry and those who call it a farce. In Lisbon, the PIDE receives the case file with an icy silence.',
+      },
+      propaganda: {
+        label: 'Attribute the death to opposition score-settling and to the foreign press.',
+        outcome:
+          'The government press writes that Delgado was the victim of his own allies and that the foreign press invents crimes to discredit Portugal. In Lisbon, few believe it; in London and New York, nobody. Delgado’s name enters the history of the opposition as a permanent accusation.',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, Delgado’s death has gone round the world. The foreign press awaits a reaction from you.',
+    },
+  },
+  t12_orgulhosamente: {
+    title: 'Proudly alone',
+    eyebrow: 'Inauguration of the National Union · Lisbon',
+    dateLabel: '18 February 1965',
+    blocks: [
+      '18 February 1965. Five days after Delgado’s death, the President of the Council speaks at the inauguration of the National Union leadership. He speaks of the defence effort — three and a half million contos a year, plus hundreds of thousands from the provinces — and of four years of struggle.',
+      'SPEECH OF 18 FEBRUARY 1965 — “We Portuguese Europeans and Africans fought without spectacle and without alliances, proudly alone.” Further on: “in four years of struggles”; and he admits that “in the seven years to follow” the country will not be able to avoid choices.',
+      'Mr President, the phrase will go round the world. The Overseas Territories are tired, the Economy grows but emigrates, and abroad they say Portugal is increasingly alone. Do you want to accentuate that solitude — or open a door that can be walked through?',
+      'The street applauds the phrase. In London and Washington, the newspapers write that Portugal has isolated itself. In the Overseas Territories, three fronts await the next budget.',
+    ],
+    choices: {
+      firmeza: {
+        label: 'Accentuate the line: proudly alone, without negotiating with the UN.',
+        outcome:
+          'The speech stands as it is, and the Government repeats it on every occasion. In Lisbon, the government newspapers speak of dignity; abroad, of stubbornness. The allies continue to sell what they can and to condemn what they must. Portugal enters the fifth year of war without a political door in sight.',
+      },
+      abertura: {
+        label: 'Maintain firmness in the speech, but discreetly open the door to a political solution.',
+        outcome:
+          'Alongside firmness, the office begins to study what a political solution could be: autonomy, consultation, negotiation under conditions. The generals and the settlers are suspicious; in London and New York, some diplomats once again take Lisbon’s telephone calls with curiosity.',
+      },
+      reformar: {
+        label: 'Announce a reshuffle: Silva Cunha at the Overseas Ministry, Correia de Oliveira at the Economy, Ulisses Cortês at Finance.',
+        outcome:
+          'In March, the Government is reshuffled: Joaquim da Silva Cunha takes over the Overseas Ministry, José Gonçalo Correia de Oliveira the Economy and, in June, Ulisses Cortês Finance. The country notes that the President of the Council still rules; the new ministers swear loyalty and promise efficiency. The war continues unchanged.',
+      },
+    },
+    interlude: {
+      days: 'The following week',
+      line: 'Mr President, the phrase “proudly alone” is in every newspaper. The Overseas Territories await the next budget.',
+    },
+  },
+  t13_aguia: {
+    title: 'Operation Águia',
+    eyebrow: 'Maconde plateau · Cabo Delgado',
+    dateLabel: 'August 1965',
+    blocks: [
+      'August 1965. Operation Águia is completing its final phases on the Maconde plateau, between the Rovuma and the Messalo: Agrupamento 23, with BCaç 558 and BCaç de Nampula, artillery and aviation, has been sweeping the plateau for weeks. FRELIMO does not give battle: it withdraws, disperses and takes the population with it.',
+      'COMMUNIQUÉ OF THE MOZAMBIQUE COMMAND — “The White Eagle, Yellow Eagle, Golden Eagle and Red Eagle phases have met their objectives. Portuguese casualties are about ten dead and forty-five wounded. The main posts of Mueda, Nangololo, Diaca and Mocímboa do Rovuma remain garrisoned.”',
+      'Mr President, we have taken the posts and lost the plateau. The guerrilla avoids battle and takes the population with it; when our men leave, the bases are left empty and the bush returns.',
+      'In July, the Electoral College re-elected Américo Tomás for the 1965–1972 term. In November there will be legislative elections; the National Union stands without competition. On the plateau, the war does not wait for elections.',
+    ],
+    choices: {
+      continuar: {
+        label: 'Continue the great sweeps on the plateau.',
+        outcome:
+          'The Government authorises new sweeps and more fire on the plateau. FRELIMO bases are dislodged; the guerrillas disperse and reappear in another area. The population of the Macondes flees into the forests and into Tanzania, and the plateau is left without anyone to work the land or to inform the Portuguese.',
+      },
+      aldeamentos: {
+        label: 'Stop the sweeps and fix men, schools and health care on the plateau.',
+        outcome:
+          'The Government suspends the great operations and orders administrative posts, teachers and nurses to be established on the plateau. It is little, it is slow and it makes no headlines; in the settlements where there is a doctor and a school, FRELIMO begins to find fewer open doors.',
+      },
+      retirar: {
+        label: 'Withdraw to the main posts and spare the troops.',
+        outcome:
+          'The forces return to the main posts and the plateau is left to itself. The troops rest and the Treasury breathes; in Lisbon, the newspapers speak of “consolidation”. In the forests of the Macondes, FRELIMO settles in again.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, Operation Águia has ended without a decisive battle. The Maconde plateau remains to be won.',
+    },
+  },
   p30_junta: {
     title: 'The National Salvation Junta',
     eyebrow: 'Palace of São Bento · May 1974',
