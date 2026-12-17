@@ -25,6 +25,7 @@ import {
   type AudioSettings,
 } from './audio';
 import { TopBar } from './ui/TopBar';
+import { Journal } from './ui/Journal';
 import { Archive } from './ui/Archive';
 import { Credits } from './ui/Credits';
 import { BriefingScreen, EpilogueScreen, PrologueIntro, StartScreen } from './ui/Screens';
@@ -100,6 +101,7 @@ export default function App() {
   const [guidedSaved, setGuidedSaved] = useState<GameState | null>(boot.guided.state);
   const [saveNotice, setSaveNotice] = useState<boolean>(boot.campaign.corrupt || boot.guided.corrupt);
   const [archiveOpen, setArchiveOpen] = useState(false);
+  const [journalOpen, setJournalOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [confirmNew, setConfirmNew] = useState<null | 'campaign' | 'guided'>(null);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -470,6 +472,7 @@ export default function App() {
     setSaved(null);
     setAtMenu(false);
     setArchiveOpen(false);
+    setJournalOpen(false);
     setSettingsOpen(false);
     setConfirmNew(null);
     setHelpOpen(false);
@@ -492,6 +495,7 @@ export default function App() {
     setGuidedSaved(null);
     setAtMenu(false);
     setArchiveOpen(false);
+    setJournalOpen(false);
     setSettingsOpen(false);
     setConfirmNew(null);
     setHelpOpen(false);
@@ -508,6 +512,7 @@ export default function App() {
     if (guidedSaved) {
       setAtMenu(false);
       setArchiveOpen(false);
+      setJournalOpen(false);
       setSettingsOpen(false);
       setConfirmNew(null);
       setHelpOpen(false);
@@ -556,6 +561,7 @@ export default function App() {
     sfx('modal');
     persist(state);
     setArchiveOpen(false);
+    setJournalOpen(false);
     setSettingsOpen(false);
     setHelpOpen(false);
     setCreditsOpen(false);
@@ -950,13 +956,15 @@ export default function App() {
 
   return (
     <I18nProvider lang={settings.lang}>
-    <div className={`app app-${state.phase}`}>
+    <div className={`app app-${state.phase}${journalOpen ? ' app-with-journal' : ''}`}>
       <a className="skip-link" href="#main-content">
         {tr('a11y.skip')}
       </a>
       {liveRegion}
       <TopBar
         state={state}
+        journalOpen={journalOpen}
+        onToggleJournal={() => setJournalOpen((open) => !open)}
         onOpenArchive={() => openArchive(null)}
         onOpenSettings={openSettings}
         onOpenHelp={openHelp}
@@ -1000,6 +1008,7 @@ export default function App() {
           onOpenCredits={openCredits}
         />
       )}
+      {journalOpen && <Journal state={state} onClose={() => setJournalOpen(false)} />}
       {overlays}
       {saveToast && (
         <div className="toast" role="status" aria-live="polite">

@@ -5,6 +5,7 @@ import { CODEX_PORTRAITS } from '../content/era1961/portraits';
 import { CODEX_PLACES, PLACES } from '../content/era1961/places';
 import { Modal } from './Modal';
 import { CreditLinks } from './CreditLinks';
+import { PhotoLightbox } from './PhotoLightbox';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { useI18n } from '../i18n';
@@ -21,6 +22,7 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
   const initial = initialEntryId ? CODEX.find((c) => c.id === initialEntryId) : undefined;
   const [category, setCategory] = useState<CodexEntry['category']>(initial?.category ?? 'Pessoas');
   const [selectedId, setSelectedId] = useState<string>(initial?.id ?? CODEX[0].id);
+  const [placeZoomOpen, setPlaceZoomOpen] = useState(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const items = CODEX.filter((c) => c.category === category).map((c) => codexInLang(c, lang).entry);
@@ -139,18 +141,47 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
               </div>
             )}
             {place && (
-              <figure className="place-photo">
-                <img src={place.src} alt={place.name} loading="lazy" />
-                <figcaption>
-                  {place.name} · <span>{place.credit}</span>
-                  <CreditLinks
-                    name={place.name}
-                    sourceUrl={place.sourceUrl}
-                    licenseUrl={place.licenseUrl}
-                    changeNote={place.changeNote}
+              <>
+                <figure className="place-photo">
+                  <button
+                    type="button"
+                    className="place-photo-zoom"
+                    onClick={() => setPlaceZoomOpen(true)}
+                    aria-label={`${t('lightbox.zoomPlace')}: ${place.name}`}
+                    aria-haspopup="dialog"
+                    title={t('lightbox.hint')}
+                    data-testid="place-zoom"
+                  >
+                    <img src={place.src} alt={place.name} loading="lazy" />
+                    <span className="photo-zoom-cue" aria-hidden="true">
+                      {t('lightbox.cue')} ⤢
+                    </span>
+                  </button>
+                  <figcaption>
+                    {place.name} · <span>{place.credit}</span>
+                    <CreditLinks
+                      name={place.name}
+                      sourceUrl={place.sourceUrl}
+                      licenseUrl={place.licenseUrl}
+                      changeNote={place.changeNote}
+                    />
+                  </figcaption>
+                </figure>
+                {placeZoomOpen && (
+                  <PhotoLightbox
+                    image={{
+                      title: place.name,
+                      src: place.src,
+                      alt: place.name,
+                      credit: place.credit,
+                      sourceUrl: place.sourceUrl,
+                      licenseUrl: place.licenseUrl,
+                      changeNote: place.changeNote,
+                    }}
+                    onClose={() => setPlaceZoomOpen(false)}
                   />
-                </figcaption>
-              </figure>
+                )}
+              </>
             )}
             {selected.fiction && (
               <p className="archive-fiction">

@@ -7,3 +7,18 @@ proof/tmp
 # Tauri build output
 src-tauri/target
 src-tauri/gen/schemas
+
+# Tauri Android build output and local signing config
+src-tauri/gen/android/app/build
+src-tauri/gen/android/build
+src-tauri/gen/android/buildSrc/build
+src-tauri/gen/android/.gradle
+src-tauri/gen/android/.kotlin
+src-tauri/gen/android/buildSrc/.gradle
+src-tauri/gen/android/buildSrc/.kotlin
+src-tauri/gen/android/local.properties
+src-tauri/gen/android/keystore.properties
+src-tauri/gen/android/key.properties
+src-tauri/gen/android/*.jks
+src-tauri/gen/android/*.keystore
+dist-android

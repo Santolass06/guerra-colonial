@@ -6,7 +6,7 @@
     "[scene] main=scene-screen failures=0",
     "skip link is first tabbable and visible on focus: \"SALTAR PARA O CONTEÚDO PRINCIPAL\"",
     "skip link moves focus to #main-content",
-    "tab focus indicators checked (6): BUTTON:CONTINUAR ▸ > A:SALTAR PARA O CONTEÚDO PRINCIPAL > BUTTON:GUARDAR > BUTTON:MENU > BUTTON:ARQUIVO > BUTTON:Ajuda: como ler os indicadores",
+    "tab focus indicators checked (6): BUTTON:Santa Maria > BUTTON:CONTINUAR ▸ > A:SALTAR PARA O CONTEÚDO PRINCIPAL > BUTTON:Diário de decisões > BUTTON:GUARDAR > BUTTON:MENU",
     "[briefing] main=briefing-screen failures=0",
     "help modal dialog/trap/Escape/restore ok",
     "reduce-motion: class=true transitionDuration=1e-06s",

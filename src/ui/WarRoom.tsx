@@ -16,7 +16,6 @@ import {
   baseNet,
   CONTINGENTE_STEP,
   CONTINGENTE_UNIT_COST,
-  PERCENT_STEP,
   emptyOrders,
   estimatedReservesAfter,
   operationCosts,
@@ -30,6 +29,7 @@ import { TURN_INFO } from '../content/era1961/briefings';
 import { sfx } from '../audio';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
+import { defaultMix, rebalanceMix } from './warroomMix';
 import { useI18n, type I18nKey } from '../i18n';
 import { opInLang, requestInLang, requirementTextInLang } from '../content/era1961/en';
 import { theatreProfileFor } from '../content/era1961/theatre';
@@ -65,28 +65,6 @@ function fmt(n: number): string {
   return Math.round(n).toLocaleString('pt-PT');
 }
 
-function adjustMix<K extends string>(rec: Record<K, number>, keys: readonly K[], key: K, delta: number): Record<K, number> {
-  const cur = rec[key];
-  const target = Math.max(0, Math.min(100, cur + delta));
-  let diff = target - cur;
-  if (diff === 0) return rec;
-  const out: Record<K, number> = { ...rec };
-  out[key] = target;
-  const others = keys.filter((k) => k !== key);
-  let guard = 0;
-  while (diff !== 0 && guard < 40) {
-    guard++;
-    const step = Math.sign(diff) * PERCENT_STEP;
-    const candidates = others.filter((k) => (diff > 0 ? out[k] >= PERCENT_STEP : out[k] <= 100 - PERCENT_STEP));
-    if (candidates.length === 0) return rec;
-    candidates.sort((a, b) => (diff > 0 ? out[b] - out[a] : out[a] - out[b]));
-    const donor = candidates[0];
-    out[donor] = out[donor] - step;
-    diff -= step;
-  }
-  return out;
-}
-
 export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
   const { lang, t } = useI18n();
   const planErrorLabel = (reason: string): string => {
@@ -94,6 +72,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
     return key ? t(key) : reason;
   };
   const [orders, setOrders] = useState<Orders>(() => emptyOrders());
+  const [fineTuneOpen, setFineTuneOpen] = useState(false);
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
   const turnRequests = useMemo(() => requestsForTurn(state.turn), [state.turn]);
@@ -119,12 +98,20 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
     setOrders((prev) => ({ ...prev, contingente: Math.max(0, Math.min(MAX_CONTINGENTE, prev.contingente + delta)) }));
   };
 
-  const adjustDoctrine = (key: DoctrineAxis, delta: number) => {
-    setOrders((prev) => ({ ...prev, doutrina: adjustMix(prev.doutrina, DOCTRINE_AXES, key, delta) }));
+  const setDoctrine = (key: DoctrineAxis, value: number) => {
+    setOrders((prev) => ({ ...prev, doutrina: rebalanceMix(prev.doutrina, DOCTRINE_AXES, key, value) }));
   };
 
-  const adjustRamos = (key: BranchId, delta: number) => {
-    setOrders((prev) => ({ ...prev, ramos: adjustMix(prev.ramos, BRANCH_KEYS, key, delta) }));
+  const setRamos = (key: BranchId, value: number) => {
+    setOrders((prev) => ({ ...prev, ramos: rebalanceMix(prev.ramos, BRANCH_KEYS, key, value) }));
+  };
+
+  const resetDoctrine = () => {
+    setOrders((prev) => ({ ...prev, doutrina: defaultMix(DOCTRINE_AXES) }));
+  };
+
+  const resetRamos = () => {
+    setOrders((prev) => ({ ...prev, ramos: defaultMix(BRANCH_KEYS) }));
   };
 
   const toggleOp = (id: string) => {
@@ -315,96 +302,140 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
               </div>
             </div>
 
-            <h3 className="subhead">Doutrina de emprego · repartição percentual</h3>
-            <p className="panel-lead small">
-              Todas as vertentes são praticadas; a percentagem diz qual pesa mais neste trimestre. Forças e doutrina
-              devem combinar-se — a coerência do conjunto vale até +25% de eficácia (ou −20%, se falhar).
-            </p>
-            <div className="mix-list">
-              {DOCTRINE_AXES.map((axis) => (
-                <div className="mix-row" key={axis}>
-                  <div className="mix-info">
-                    <span className="mix-name">{DOCTRINE_LABELS[axis]}</span>
-                    <span className="mix-hint">{DOCTRINE_BLURBS[axis]}</span>
-                    <span className="alloc-bar" aria-hidden="true">
-                      <i style={{ width: `${orders.doutrina[axis]}%` }} />
-                    </span>
-                  </div>
-                  <div className="stepper" role="group" aria-label={DOCTRINE_LABELS[axis]}>
-                    <button
-                      type="button"
-                      className="stepper-btn"
-                      onClick={() => {
-                        sfx('tick');
-                        adjustDoctrine(axis, -10);
-                      }}
-                      disabled={orders.doutrina[axis] <= 0}
-                      aria-label={`Diminuir ${DOCTRINE_LABELS[axis]}`}
-                    >
-                      −
-                    </button>
-                    <span className="stepper-value" data-doctrine={axis}>
-                      {orders.doutrina[axis]}%
-                    </span>
-                    <button
-                      type="button"
-                      className="stepper-btn"
-                      onClick={() => {
-                        sfx('tick');
-                        adjustDoctrine(axis, 10);
-                      }}
-                      disabled={orders.doutrina[axis] >= 100}
-                      aria-label={`Aumentar ${DOCTRINE_LABELS[axis]}`}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              ))}
+            <div className="finetune-bar">
+              <div className="finetune-copy">
+                <p className="finetune-default">{t('wr.defaultMixNote')}</p>
+                {fineTuneOpen && <p className="panel-lead small">{t('wr.finetuneLead')}</p>}
+              </div>
+              <button
+                type="button"
+                className="btn-secondary finetune-toggle"
+                aria-expanded={fineTuneOpen}
+                aria-controls="warroom-finetune"
+                data-testid="warroom-finetune-toggle"
+                onClick={() => {
+                  sfx('tick');
+                  setFineTuneOpen((open) => !open);
+                }}
+              >
+                {t('wr.finetuneToggle')}
+              </button>
             </div>
 
-            <h3 className="subhead">Ramos das Forças Armadas · repartição percentual</h3>
-            <div className="mix-list">
-              {BRANCH_KEYS.map((b) => (
-                <div className="mix-row" key={b}>
-                  <div className="mix-info">
-                    <span className="mix-name">{BRANCH_LABELS[b]}</span>
-                    <span className="mix-hint">{BRANCH_BLURBS[b]}</span>
-                    <span className="alloc-bar" aria-hidden="true">
-                      <i style={{ width: `${orders.ramos[b]}%` }} />
-                    </span>
+            <div id="warroom-finetune" className="mix-region">
+              <h3 className="subhead">Doutrina de emprego · repartição percentual</h3>
+              <p className="panel-lead small">
+                Todas as vertentes são praticadas; a percentagem diz qual pesa mais neste trimestre. Forças e doutrina
+                devem combinar-se — a coerência do conjunto vale até +25% de eficácia (ou −20%, se falhar).
+              </p>
+              <div className="mix-list">
+                {DOCTRINE_AXES.map((axis) => (
+                  <div className="mix-row" key={axis}>
+                    <div className="mix-info">
+                      <div className="mix-head">
+                        <span className="mix-name">{DOCTRINE_LABELS[axis]}</span>
+                        <span className="mix-value" data-doctrine={axis}>
+                          {orders.doutrina[axis]}%
+                        </span>
+                      </div>
+                      <span className="mix-hint">{DOCTRINE_BLURBS[axis]}</span>
+                      <span className="alloc-bar" aria-hidden="true">
+                        <i style={{ width: `${orders.doutrina[axis]}%` }} />
+                      </span>
+                      {fineTuneOpen && (
+                        <label className="mix-slider" htmlFor={`doctrine-slider-${axis}`}>
+                          <span className="sr-only">{`${DOCTRINE_LABELS[axis]} — ${t('wr.sliderSuffix')}`}</span>
+                          <input
+                            id={`doctrine-slider-${axis}`}
+                            type="range"
+                            min={0}
+                            max={100}
+                            step={5}
+                            value={orders.doutrina[axis]}
+                            aria-valuetext={`${orders.doutrina[axis]}%`}
+                            data-doctrine-slider={axis}
+                            onChange={(e) => {
+                              sfx('tick');
+                              setDoctrine(axis, Number(e.target.value));
+                            }}
+                          />
+                        </label>
+                      )}
+                    </div>
                   </div>
-                  <div className="stepper" role="group" aria-label={BRANCH_LABELS[b]}>
-                    <button
-                      type="button"
-                      className="stepper-btn"
-                      onClick={() => {
-                        sfx('tick');
-                        adjustRamos(b, -10);
-                      }}
-                      disabled={orders.ramos[b] <= 0}
-                      aria-label={`Diminuir ${BRANCH_LABELS[b]}`}
-                    >
-                      −
-                    </button>
-                    <span className="stepper-value" data-branch={b}>
-                      {orders.ramos[b]}%
-                    </span>
-                    <button
-                      type="button"
-                      className="stepper-btn"
-                      onClick={() => {
-                        sfx('tick');
-                        adjustRamos(b, 10);
-                      }}
-                      disabled={orders.ramos[b] >= 100}
-                      aria-label={`Aumentar ${BRANCH_LABELS[b]}`}
-                    >
-                      +
-                    </button>
-                  </div>
+                ))}
+              </div>
+              {fineTuneOpen && (
+                <div className="finetune-actions">
+                  <button
+                    type="button"
+                    className="btn-secondary finetune-reset"
+                    aria-label={`${t('wr.resetDefault')} — ${t('wr.resetDoctrine')}`}
+                    data-testid="doctrine-reset"
+                    onClick={() => {
+                      sfx('choose');
+                      resetDoctrine();
+                    }}
+                  >
+                    {t('wr.resetDefault')}
+                  </button>
                 </div>
-              ))}
+              )}
+
+              <h3 className="subhead">Ramos das Forças Armadas · repartição percentual</h3>
+              <div className="mix-list">
+                {BRANCH_KEYS.map((b) => (
+                  <div className="mix-row" key={b}>
+                    <div className="mix-info">
+                      <div className="mix-head">
+                        <span className="mix-name">{BRANCH_LABELS[b]}</span>
+                        <span className="mix-value" data-branch={b}>
+                          {orders.ramos[b]}%
+                        </span>
+                      </div>
+                      <span className="mix-hint">{BRANCH_BLURBS[b]}</span>
+                      <span className="alloc-bar" aria-hidden="true">
+                        <i style={{ width: `${orders.ramos[b]}%` }} />
+                      </span>
+                      {fineTuneOpen && (
+                        <label className="mix-slider" htmlFor={`branch-slider-${b}`}>
+                          <span className="sr-only">{`${BRANCH_LABELS[b]} — ${t('wr.sliderSuffix')}`}</span>
+                          <input
+                            id={`branch-slider-${b}`}
+                            type="range"
+                            min={0}
+                            max={100}
+                            step={5}
+                            value={orders.ramos[b]}
+                            aria-valuetext={`${orders.ramos[b]}%`}
+                            data-branch-slider={b}
+                            onChange={(e) => {
+                              sfx('tick');
+                              setRamos(b, Number(e.target.value));
+                            }}
+                          />
+                        </label>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {fineTuneOpen && (
+                <div className="finetune-actions">
+                  <button
+                    type="button"
+                    className="btn-secondary finetune-reset"
+                    aria-label={`${t('wr.resetDefault')} — ${t('wr.resetBranches')}`}
+                    data-testid="branch-reset"
+                    onClick={() => {
+                      sfx('choose');
+                      resetRamos();
+                    }}
+                  >
+                    {t('wr.resetDefault')}
+                  </button>
+                </div>
+              )}
             </div>
             <p className={`fit-line ${fit >= 0.75 ? 'is-good' : 'is-bad'}`}>
               Coerência entre ramos e doutrina: <strong>{fitLabel}</strong> ({(fit * 100).toFixed(0)}%) · Exército: ocupação;

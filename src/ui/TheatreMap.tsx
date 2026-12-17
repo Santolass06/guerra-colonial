@@ -1,20 +1,29 @@
+import { useId } from 'react';
 import type { TheatreMapDef } from '../sim/theatre';
 
 interface TheatreMapProps {
   map: TheatreMapDef;
   highlightPoints: string[];
   highlightRoutes: string[];
+  variant?: 'inline' | 'expanded';
+  testId?: string;
 }
 
-export function TheatreMap({ map, highlightPoints, highlightRoutes }: TheatreMapProps) {
+export function TheatreMap({ map, highlightPoints, highlightRoutes, variant = 'inline', testId }: TheatreMapProps) {
   const activePoints = new Set(highlightPoints);
   const activeRoutes = new Set(highlightRoutes);
   const byId = new Map(map.points.map((p) => [p.id, p]));
+  const rawId = useId();
+  const markerId = `theatre-arrow-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
   return (
-    <figure className="theatre-map" data-testid="theatre-map" aria-hidden="true">
+    <figure
+      className={`theatre-map ${variant === 'expanded' ? 'theatre-map-expanded' : ''}`.trim()}
+      data-testid={testId ?? 'theatre-map'}
+      aria-hidden="true"
+    >
       <svg viewBox={map.viewBox} className="theatre-map-svg" focusable="false">
         <defs>
-          <marker id="theatre-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <marker id={markerId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" className="theatre-arrow-head" />
           </marker>
         </defs>
@@ -35,7 +44,7 @@ export function TheatreMap({ map, highlightPoints, highlightRoutes }: TheatreMap
                 key={rt.id}
                 points={pts}
                 className={`theatre-route theatre-route-${rt.kind} ${active ? 'is-active' : ''}`}
-                markerEnd={active ? 'url(#theatre-arrow)' : undefined}
+                markerEnd={active ? `url(#${markerId})` : undefined}
               />
             );
           })}

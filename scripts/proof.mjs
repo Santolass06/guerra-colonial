@@ -64,6 +64,27 @@ async function main() {
     if (m.sw > m.iw || m.sx !== 0) overflow.push({ name, ...m });
   };
 
+  const setRange = async (locator, value) => {
+    await locator.focus();
+    await page.keyboard.press(value <= 50 ? 'Home' : 'End');
+    const key = value <= 50 ? 'ArrowRight' : 'ArrowLeft';
+    const presses = Math.round(Math.min(value, 100 - value) / 5);
+    for (let i = 0; i < presses; i++) await page.keyboard.press(key);
+    await page.waitForTimeout(50);
+  };
+
+  const readWarRoomMix = async () =>
+    page.evaluate(() => ({
+      ramos: Object.fromEntries(
+        [...document.querySelectorAll('[data-branch]')].map((el) => [el.getAttribute('data-branch'), el.textContent.trim()]),
+      ),
+      doutrina: Object.fromEntries(
+        [...document.querySelectorAll('[data-doctrine]')].map((el) => [el.getAttribute('data-doctrine'), el.textContent.trim()]),
+      ),
+      fit: document.querySelector('.fit-line')?.textContent ?? '',
+      reserves: document.querySelector('[data-testid="reserves-after"]')?.textContent ?? '',
+    }));
+
   const picks = {
     p_santa_maria: 'silencio',
     t0_cassanje: 'inspeccao',
@@ -754,7 +775,98 @@ async function main() {
       await page.waitForSelector('.theatre-screen');
       await page.waitForTimeout(350);
       const title = await page.locator('.theatre-screen .section-title').innerText();
+      const zoomAtCue = (await page.locator('[data-testid="theatre-zoom-readout"]').innerText()).trim();
+      if (zoomAtCue !== '100%') throw new Error('theatre zoom did not start/reset at 100% on cue: ' + zoomAtCue);
       if (photoName && guard === 0) await shot(photoName);
+      if (photoName === '71f-scene-viriato' && guard === 0) {
+        const zoomReadout = page.locator('[data-testid="theatre-zoom-readout"]');
+        const zoomOutBtn = page.locator('[data-testid="theatre-zoom-out"]');
+        const zoomInBtn = page.locator('[data-testid="theatre-zoom-in"]');
+        const zoomResetBtn = page.locator('[data-testid="theatre-zoom-reset"]');
+        const expandBtn = page.locator('[data-testid="theatre-map-expand"]');
+        if ((await zoomReadout.innerText()).trim() !== '100%') throw new Error('theatre zoom initial readout not 100%');
+        if (!(await zoomOutBtn.isDisabled()) || !(await zoomResetBtn.isDisabled()) || (await zoomInBtn.isDisabled())) {
+          throw new Error('theatre zoom initial button states wrong');
+        }
+        await zoomInBtn.click();
+        await zoomInBtn.click();
+        await page.waitForTimeout(150);
+        if ((await zoomReadout.innerText()).trim() !== '150%') {
+          throw new Error('theatre zoom-in did not reach 150%: ' + (await zoomReadout.innerText()));
+        }
+        const zoomState = await page.evaluate(() => {
+          const scroller = document.querySelector('[data-testid="theatre-map-scroll"]');
+          const inner = document.querySelector('.theatre-map-zoom');
+          const map = document.querySelector('[data-testid="theatre-map"]');
+          return {
+            overflowX: scroller ? getComputedStyle(scroller).overflowX : '',
+            scrollable: scroller ? scroller.scrollWidth > scroller.clientWidth + 1 : false,
+            innerWidth: inner?.getBoundingClientRect().width ?? 0,
+            scrollerWidth: scroller?.getBoundingClientRect().width ?? 0,
+            pageOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+            ariaHidden: map?.getAttribute('aria-hidden') ?? '',
+            svg: Boolean(map?.querySelector('svg')),
+            tabIndex: scroller?.getAttribute('tabindex') ?? '',
+            hint: document.querySelector('[data-testid="theatre-map-scroll-hint"]')?.textContent?.trim() ?? '',
+          };
+        });
+        if (
+          zoomState.overflowX !== 'auto' || !zoomState.scrollable || zoomState.innerWidth <= zoomState.scrollerWidth ||
+          zoomState.pageOverflow || zoomState.ariaHidden !== 'true' || !zoomState.svg || zoomState.tabIndex !== '0' ||
+          !zoomState.hint
+        ) {
+          throw new Error('theatre map zoom container failed: ' + JSON.stringify(zoomState));
+        }
+        await page.waitForTimeout(120);
+        await shot('71a-theatre-map-zoom');
+        await expandBtn.focus();
+        await expandBtn.click();
+        await page.waitForSelector('[data-testid="theatre-map-dialog"]');
+        await page.waitForTimeout(220);
+        const mapDialog = await page.evaluate(() => {
+          const dialog = document.querySelector('[data-testid="theatre-map-dialog"]');
+          const r = dialog?.getBoundingClientRect();
+          return {
+            role: dialog?.getAttribute('role') ?? '',
+            ariaModal: dialog?.getAttribute('aria-modal') ?? '',
+            heading: document.getElementById(dialog?.getAttribute('aria-labelledby') ?? '')?.textContent?.trim() ?? '',
+            hasExpandedMap: Boolean(dialog?.querySelector('[data-testid="theatre-map-expanded"] svg')),
+            activePoints: dialog?.querySelectorAll('[data-testid="theatre-map-expanded"] .theatre-point.is-active').length ?? 0,
+            activeRoutes: dialog?.querySelectorAll('[data-testid="theatre-map-expanded"] .theatre-route.is-active').length ?? 0,
+            legendItems: dialog?.querySelectorAll('.theatre-legend-list li').length ?? 0,
+            closeButton: Boolean(dialog?.querySelector('[data-testid="theatre-map-close"]')),
+            fits: Boolean(r && r.left >= -1 && r.right <= window.innerWidth + 1 && r.top >= -1 && r.bottom <= window.innerHeight + 1),
+            bodyOverflow: document.body.style.overflow,
+          };
+        });
+        if (
+          mapDialog.role !== 'dialog' || mapDialog.ariaModal !== 'true' || !mapDialog.heading ||
+          !mapDialog.hasExpandedMap || mapDialog.activePoints < 1 || mapDialog.legendItems < 1 ||
+          !mapDialog.closeButton || !mapDialog.fits || mapDialog.bodyOverflow !== 'hidden'
+        ) {
+          throw new Error('theatre map expand dialog failed: ' + JSON.stringify(mapDialog));
+        }
+        await shot('71a-theatre-map-expanded');
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('[data-testid="theatre-map-dialog"]', { state: 'detached' });
+        await page.waitForTimeout(120);
+        const expandFocus = await page.evaluate(() => ({
+          testid: document.activeElement?.getAttribute('data-testid') ?? '',
+          bodyOverflow: document.body.style.overflow,
+        }));
+        if (expandFocus.testid !== 'theatre-map-expand' || expandFocus.bodyOverflow !== '') {
+          throw new Error('theatre map dialog Escape/focus restore failed: ' + JSON.stringify(expandFocus));
+        }
+        await zoomResetBtn.click();
+        await page.waitForTimeout(100);
+        if ((await zoomReadout.innerText()).trim() !== '100%' || !(await zoomResetBtn.isDisabled())) {
+          throw new Error('theatre zoom reset failed');
+        }
+        await zoomInBtn.click();
+        await page.waitForTimeout(80);
+        if ((await zoomReadout.innerText()).trim() !== '125%') throw new Error('theatre zoom 125% step failed');
+        log.push('theatre map zoom/expand ok: 100->150% internal scroll, expand dialog with legend, Escape restores focus, reset 100%, 125% left to verify cue-change reset');
+      }
       const timeline = await page.locator('[data-testid="theatre-timeline"]').innerText();
       if (timeline.trim().length < 20) throw new Error('theatre timeline missing for ' + title);
       let beats = 0;
@@ -826,6 +938,110 @@ async function main() {
       if (wrLayout.sub.includes('operações')) throw new Error('turn-0 copy mentions operations when none are available: ' + wrLayout.sub);
       log.push('warroom clarity ok: budget above requests/sticky, resolve counter, live warnings, meters group');
       await shot('08-warroom-requests');
+      // Default allocation (50/30/20) plus optional fine-tune sliders: collapsed by default,
+      // expand to ignore one doctrine (0%) and reach 50/50/0, test branch zeroing, then reset/collapse.
+      const mixBefore = await readWarRoomMix();
+      const fineTuneBefore = await page.evaluate(() => {
+        const toggle = document.querySelector('[data-testid="warroom-finetune-toggle"]');
+        return {
+          presets: document.querySelectorAll('[data-preset]').length,
+          presetRow: document.querySelectorAll('[data-testid="warroom-presets"]').length,
+          toggleExpanded: toggle?.getAttribute('aria-expanded') ?? '',
+          controls: toggle?.getAttribute('aria-controls') ?? '',
+          controlsExists: Boolean(document.getElementById(toggle?.getAttribute('aria-controls') ?? '')),
+          sliders: document.querySelectorAll('[data-doctrine-slider], [data-branch-slider]').length,
+        };
+      });
+      if (
+        fineTuneBefore.presets !== 0 || fineTuneBefore.presetRow !== 0 ||
+        fineTuneBefore.toggleExpanded !== 'false' || !fineTuneBefore.controlsExists || fineTuneBefore.sliders !== 0 ||
+        mixBefore.ramos.exercito !== '50%' || mixBefore.ramos.forcaAerea !== '30%' || mixBefore.ramos.fuzileiros !== '20%' ||
+        mixBefore.doutrina.mobilidade !== '50%' || mixBefore.doutrina.ocupacao !== '30%' || mixBefore.doutrina.psicossocial !== '20%'
+      ) {
+        throw new Error('warroom default mix/fine-tune initial state wrong: ' + JSON.stringify({ fineTuneBefore, mixBefore }));
+      }
+      await page.locator('[data-testid="warroom-finetune-toggle"]').click();
+      await page.waitForTimeout(120);
+      const fineTuneOpen = await page.evaluate(() => {
+        const toggle = document.querySelector('[data-testid="warroom-finetune-toggle"]');
+        const sliders = [...document.querySelectorAll('[data-doctrine-slider], [data-branch-slider]')];
+        return {
+          expanded: toggle?.getAttribute('aria-expanded') ?? '',
+          toggleText: toggle?.textContent?.trim() ?? '',
+          doctrineSliders: document.querySelectorAll('[data-doctrine-slider]').length,
+          branchSliders: document.querySelectorAll('[data-branch-slider]').length,
+          sliders: sliders.map((el) => ({
+            id: el.getAttribute('data-doctrine-slider') ?? el.getAttribute('data-branch-slider'),
+            min: el.getAttribute('min'),
+            max: el.getAttribute('max'),
+            step: el.getAttribute('step'),
+            value: el.value,
+            label: (el.labels?.[0]?.textContent ?? el.getAttribute('aria-label') ?? '').trim(),
+          })),
+          doctrineReset: Boolean(document.querySelector('[data-testid="doctrine-reset"]')),
+          branchReset: Boolean(document.querySelector('[data-testid="branch-reset"]')),
+        };
+      });
+      if (
+        fineTuneOpen.expanded !== 'true' || fineTuneOpen.doctrineSliders !== 3 || fineTuneOpen.branchSliders !== 3 ||
+        !fineTuneOpen.doctrineReset || !fineTuneOpen.branchReset ||
+        fineTuneOpen.sliders.some((sl) => sl.min !== '0' || sl.max !== '100' || sl.step !== '5' || !sl.label || !sl.id) ||
+        !fineTuneOpen.sliders.some((sl) => sl.id === 'mobilidade' && sl.value === '50') ||
+        !fineTuneOpen.sliders.some((sl) => sl.id === 'ocupacao' && sl.value === '30') ||
+        !fineTuneOpen.sliders.some((sl) => sl.id === 'psicossocial' && sl.value === '20')
+      ) {
+        throw new Error('warroom fine-tune did not open with 6 labelled sliders: ' + JSON.stringify(fineTuneOpen));
+      }
+      const reservesBeforeFineTune = mixBefore.reserves;
+      await setRange(page.locator('[data-doctrine-slider="psicossocial"]'), 0);
+      const ignoredDoctrine = await readWarRoomMix();
+      if (
+        ignoredDoctrine.doutrina.mobilidade !== '60%' || ignoredDoctrine.doutrina.ocupacao !== '40%' ||
+        ignoredDoctrine.doutrina.psicossocial !== '0%'
+      ) {
+        throw new Error('warroom fine-tune ignore doctrine failed: ' + JSON.stringify(ignoredDoctrine.doutrina));
+      }
+      await setRange(page.locator('[data-doctrine-slider="mobilidade"]'), 50);
+      const splitDoctrine = await readWarRoomMix();
+      const splitTotal = Object.values(splitDoctrine.doutrina).reduce((sum, v) => sum + parseInt(v, 10), 0);
+      if (
+        splitDoctrine.doutrina.mobilidade !== '50%' || splitDoctrine.doutrina.ocupacao !== '50%' ||
+        splitDoctrine.doutrina.psicossocial !== '0%' || splitTotal !== 100
+      ) {
+        throw new Error('warroom fine-tune 50/50/0 failed: ' + JSON.stringify(splitDoctrine.doutrina));
+      }
+      await setRange(page.locator('[data-branch-slider="fuzileiros"]'), 0);
+      const shiftedBranches = await readWarRoomMix();
+      if (
+        shiftedBranches.ramos.exercito !== '60%' || shiftedBranches.ramos.forcaAerea !== '40%' ||
+        shiftedBranches.ramos.fuzileiros !== '0%' || shiftedBranches.reserves !== reservesBeforeFineTune
+      ) {
+        throw new Error('warroom fine-tune branch slider failed: ' + JSON.stringify(shiftedBranches));
+      }
+      await page.waitForTimeout(160);
+      await shot('08d-warroom-finetune');
+      await page.locator('[data-testid="doctrine-reset"]').click();
+      await page.locator('[data-testid="branch-reset"]').click();
+      await page.waitForTimeout(100);
+      const fineTuneReset = await readWarRoomMix();
+      if (
+        fineTuneReset.ramos.exercito !== '50%' || fineTuneReset.ramos.forcaAerea !== '30%' || fineTuneReset.ramos.fuzileiros !== '20%' ||
+        fineTuneReset.doutrina.mobilidade !== '50%' || fineTuneReset.doutrina.ocupacao !== '30%' ||
+        fineTuneReset.doutrina.psicossocial !== '20%' || fineTuneReset.reserves !== reservesBeforeFineTune ||
+        !fineTuneReset.fit.includes('Coerência')
+      ) {
+        throw new Error('warroom fine-tune reset failed: ' + JSON.stringify(fineTuneReset));
+      }
+      await page.locator('[data-testid="warroom-finetune-toggle"]').click();
+      await page.waitForTimeout(100);
+      const fineTuneClosed = await page.evaluate(() => ({
+        expanded: document.querySelector('[data-testid="warroom-finetune-toggle"]')?.getAttribute('aria-expanded') ?? '',
+        sliders: document.querySelectorAll('[data-doctrine-slider], [data-branch-slider]').length,
+      }));
+      if (fineTuneClosed.expanded !== 'false' || fineTuneClosed.sliders !== 0) {
+        throw new Error('warroom fine-tune did not collapse: ' + JSON.stringify(fineTuneClosed));
+      }
+      log.push('warroom fine-tune ok: default 50/30/20, 6 labelled sliders, ignore doctrine 0% -> 60/40/0 -> 50/50/0, branch 60/40/0, resets + collapse');
       // Archive opened from a term link mid-WarRoom restores focus to that term trigger.
       const warTerm = page.locator('.warroom-screen .term-link').first();
       if ((await warTerm.count()) > 0) {
@@ -851,8 +1067,13 @@ async function main() {
       const optEn = await page.locator('[data-request-card="req_estrada"] .request-option').first().innerText();
       if (!optEn.includes('Grant the 225 thousand contos')) throw new Error('turn-0 request option not in English: ' + optEn.slice(0, 80));
       const warEnText = await page.locator('.warroom-screen').innerText();
-      if (!warEnText.includes('Reserved funds available') || !warEnText.includes('Requests answered') || !warEnText.includes('requests still unanswered')) {
-        throw new Error('EN warroom budget labels missing');
+      const warEnTextLower = warEnText.toLowerCase();
+      if (
+        !warEnText.includes('Reserved funds available') || !warEnText.includes('Requests answered') ||
+        !warEnText.includes('requests still unanswered') || !warEnTextLower.includes('default allocation: 50% / 30% / 20%') ||
+        !warEnTextLower.includes('fine-tune')
+      ) {
+        throw new Error('EN warroom budget/fine-tune labels missing');
       }
       await shot('08b-warroom-requests-en');
       await page.getByRole('button', { name: 'Settings' }).click();
@@ -952,10 +1173,26 @@ async function main() {
       await op.click();
     }
     if (turn === 7) {
-      await page.getByRole('button', { name: 'Aumentar Ocupação e controlo' }).click();
-      await page.waitForTimeout(90);
-      await page.getByRole('button', { name: 'Aumentar Ocupação e controlo' }).click();
-      await page.waitForTimeout(90);
+      // Reach the historical occupation mix via fine-tune sliders: Ocupação 50 / Mobilidade 30 / Psicossocial 20.
+      const fineTuneToggle = page.locator('[data-testid="warroom-finetune-toggle"]');
+      await fineTuneToggle.click();
+      if ((await fineTuneToggle.getAttribute('aria-expanded')) !== 'true') throw new Error('turn-7 fine-tune did not open');
+      // Keyboard fine-tune on Mobilidade: 50 -> 45 -> 40 -> 35 -> 30 rebalances to 30/50/20.
+      const mobilitySlider = page.locator('[data-doctrine-slider="mobilidade"]');
+      await mobilitySlider.focus();
+      for (let i = 0; i < 4; i++) {
+        await page.keyboard.press('ArrowLeft');
+        await page.waitForTimeout(50);
+      }
+      const doctrine7 = await page.evaluate(() =>
+        Object.fromEntries([...document.querySelectorAll('[data-doctrine]')].map((el) => [el.getAttribute('data-doctrine'), el.textContent.trim()])),
+      );
+      if (doctrine7.mobilidade !== '30%' || doctrine7.ocupacao !== '50%' || doctrine7.psicossocial !== '20%') {
+        throw new Error('turn-7 fine-tune did not reach 30/50/20: ' + JSON.stringify(doctrine7));
+      }
+      await fineTuneToggle.click();
+      if ((await fineTuneToggle.getAttribute('aria-expanded')) !== 'false') throw new Error('turn-7 fine-tune did not collapse');
+      log.push('turn-7 fine-tune ok: Ocupação 50 / Mobilidade 30 / Psicossocial 20, fine-tune collapsed before resolving');
       const op = page.locator('[data-op="op_aldeamentos"]');
       if (!(await op.isEnabled())) throw new Error('op_aldeamentos unavailable in 1963 II');
       await op.click();
@@ -1164,11 +1401,94 @@ async function main() {
   await page.getByRole('button', { name: 'Continuar', exact: true }).click();
   await page.waitForSelector('.briefing-screen');
   log.push('menu -> continuar resumes briefing ok');
+  // Toggleable decisions journal alongside the briefing: opens as a complementary side rail on wide
+  // desktop, shows current standings and past decisions/impacts after turn 1, closes again from the TopBar.
+  const journalToggle = page.locator('[data-testid="journal-toggle"]');
+  if ((await journalToggle.count()) !== 1 || (await journalToggle.getAttribute('aria-expanded')) !== 'false' || (await page.locator('[data-testid="journal-panel"]').count()) !== 0) {
+    throw new Error('journal toggle initial state missing');
+  }
+  await journalToggle.click();
+  await page.waitForSelector('[data-testid="journal-panel"]');
+  await page.waitForTimeout(250);
+  await shot('13b-journal-open');
+  const journalInfo = await page.evaluate(() => {
+    const p = document.querySelector('[data-testid="journal-panel"]');
+    const pr = p?.getBoundingClientRect();
+    const mr = document.querySelector('main')?.getBoundingClientRect();
+    const text = p?.textContent ?? '';
+    return {
+      role: p?.getAttribute('role') ?? '',
+      ariaModal: p?.getAttribute('aria-modal') ?? '',
+      position: p ? getComputedStyle(p).position : '',
+      sideBySide: Boolean(pr && mr && mr.right <= pr.left + 1),
+      overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      turns: [...(p?.querySelectorAll('[data-journal-turn]') ?? [])].map((el) => el.getAttribute('data-journal-turn')),
+      scenes: p?.querySelectorAll('[data-journal-scene]').length ?? 0,
+      requests: p?.querySelectorAll('[data-journal-request]').length ?? 0,
+      deltas: p?.querySelectorAll('[data-journal-delta]').length ?? 0,
+      meters: p?.querySelectorAll('[data-journal-meter]').length ?? 0,
+      theatres: p?.querySelectorAll('[data-journal-theatre]').length ?? 0,
+      sentiments: p?.querySelectorAll('[data-journal-sentiment]').length ?? 0,
+      textOk: text.includes('Diário de decisões') && text.includes('Situação actual') && text.includes('Decisões anteriores'),
+      expanded: document.querySelector('[data-testid="journal-toggle"]')?.getAttribute('aria-expanded') ?? '',
+    };
+  });
+  if (
+    journalInfo.role !== 'complementary' || journalInfo.ariaModal !== '' || journalInfo.position !== 'sticky' ||
+    !journalInfo.sideBySide || journalInfo.overflow || journalInfo.expanded !== 'true' ||
+    journalInfo.turns.length < 2 || journalInfo.scenes < 4 || journalInfo.requests < 4 || journalInfo.deltas < 1 ||
+    journalInfo.meters !== 6 || journalInfo.theatres !== 3 || journalInfo.sentiments !== 6 || !journalInfo.textOk
+  ) {
+    throw new Error('journal open/side rail/content failed: ' + JSON.stringify(journalInfo));
+  }
+  await journalToggle.click();
+  await page.waitForSelector('[data-testid="journal-panel"]', { state: 'detached' });
+  await page.waitForTimeout(80);
+  const journalClosed = await page.evaluate(() => ({
+    expanded: document.querySelector('[data-testid="journal-toggle"]')?.getAttribute('aria-expanded'),
+    focus: document.activeElement?.getAttribute('data-testid'),
+    panel: Boolean(document.querySelector('[data-testid="journal-panel"]')),
+  }));
+  if (journalClosed.expanded !== 'false' || journalClosed.focus !== 'journal-toggle' || journalClosed.panel) {
+    throw new Error('journal close failed: ' + JSON.stringify(journalClosed));
+  }
+  log.push('journal toggle ok: complementary side rail, standings 6/3/6, turns ' + JSON.stringify(journalInfo.turns) + ', scenes ' + journalInfo.scenes + ', requests ' + journalInfo.requests + ', deltas ' + journalInfo.deltas + '; hides again');
   // Archive (fixed size, tabs, cross-links)
   await page.getByRole('button', { name: 'Arquivo' }).first().click();
   await page.waitForSelector('.archive-modal');
   await page.waitForTimeout(350);
   await shot('12-archive');
+  // Archive portrait zoom: keyboard Enter opens the nested lightbox, Escape closes only the lightbox
+  // and restores focus to the portrait trigger inside the still-open Archive.
+  const archivePortrait = page.locator('.archive-entry [data-testid="portrait-zoom"]');
+  if ((await archivePortrait.count()) !== 1) throw new Error('archive portrait zoom trigger missing');
+  await archivePortrait.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('[data-testid="photo-lightbox"]');
+  const portraitLb = await page.evaluate(() => {
+    const dlg = document.querySelector('[data-testid="photo-lightbox"]');
+    return {
+      role: dlg?.getAttribute('role') ?? '',
+      title: dlg?.querySelector('.lightbox-title')?.textContent ?? '',
+      credit: dlg?.querySelector('.lightbox-credit')?.textContent ?? '',
+      links: dlg?.querySelectorAll('.credit-links a').length ?? 0,
+      closeLabel: dlg?.querySelector('[data-testid="photo-lightbox-close"]')?.getAttribute('aria-label') ?? '',
+    };
+  });
+  if (portraitLb.role !== 'dialog' || portraitLb.title.length < 3 || !portraitLb.credit.startsWith('Fotografia:') || portraitLb.links < 1 || portraitLb.closeLabel !== 'Fechar imagem') {
+    throw new Error('archive portrait lightbox failed: ' + JSON.stringify(portraitLb));
+  }
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="photo-lightbox"]', { state: 'detached' });
+  await page.waitForTimeout(80);
+  const portraitRestore = await page.evaluate(() => ({
+    focus: document.activeElement?.getAttribute('data-testid'),
+    archiveOpen: Boolean(document.querySelector('.archive-modal')),
+  }));
+  if (portraitRestore.focus !== 'portrait-zoom' || !portraitRestore.archiveOpen) {
+    throw new Error('archive portrait lightbox focus/nesting failed: ' + JSON.stringify(portraitRestore));
+  }
+  log.push('archive portrait lightbox ok: ' + portraitLb.title + ' (' + portraitLb.links + ' credit link), Escape restores focus, Archive stays open');
   await page.locator('.archive-tab').nth(2).click();
   await page.waitForTimeout(250);
   await shot('12b-archive-timeline');
@@ -1197,6 +1517,52 @@ async function main() {
   await page.waitForTimeout(250);
   await shot('12c-archive-place-photo');
   log.push('place photo ok: ' + placeCaption.replace(/\s+/g, ' ').trim());
+  // Place photo click-to-zoom: full uncropped image, name, credit, source/licence links and change note.
+  await page.locator('[data-testid="place-zoom"]').click();
+  await page.waitForSelector('[data-testid="photo-lightbox"]');
+  await page.waitForFunction(() => {
+    const img = document.querySelector('[data-testid="photo-lightbox-img"]');
+    return img && img.complete && img.naturalWidth > 0;
+  });
+  await page.waitForTimeout(200);
+  const placeLb = await page.evaluate(() => {
+    const dlg = document.querySelector('[data-testid="photo-lightbox"]');
+    const img = dlg?.querySelector('[data-testid="photo-lightbox-img"]');
+    const r = img?.getBoundingClientRect();
+    return {
+      role: dlg?.getAttribute('role') ?? '',
+      ariaModal: dlg?.getAttribute('aria-modal') ?? '',
+      title: dlg?.querySelector('.lightbox-title')?.textContent ?? '',
+      credit: dlg?.querySelector('.lightbox-credit')?.textContent ?? '',
+      links: [...(dlg?.querySelectorAll('.credit-links a') ?? [])].map((a) => a.getAttribute('href')),
+      change: dlg?.querySelector('.credit-change')?.textContent ?? '',
+      fit: img ? getComputedStyle(img).objectFit : '',
+      aspectOk: Boolean(img && r && r.height > 0 && img.naturalHeight > 0 && Math.abs(r.width / r.height - img.naturalWidth / img.naturalHeight) < 0.02),
+      vw: window.innerWidth,
+      vh: window.innerHeight,
+      rect: r ? { l: r.left, t: r.top, r: r.right, b: r.bottom } : null,
+    };
+  });
+  if (
+    placeLb.role !== 'dialog' || placeLb.ariaModal !== 'true' || !placeLb.title.includes('Lisboa') ||
+    !placeLb.credit.includes('Fotografia:') || placeLb.links.length !== 2 || placeLb.change.length === 0 ||
+    placeLb.fit !== 'contain' || !placeLb.aspectOk || !placeLb.rect ||
+    placeLb.rect.l < -1 || placeLb.rect.r > placeLb.vw + 1 || placeLb.rect.t < -1 || placeLb.rect.b > placeLb.vh + 1
+  ) {
+    throw new Error('place photo lightbox failed: ' + JSON.stringify(placeLb));
+  }
+  await shot('12d-archive-photo-lightbox');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="photo-lightbox"]', { state: 'detached' });
+  await page.waitForTimeout(80);
+  const placeLbRestore = await page.evaluate(() => ({
+    focus: document.activeElement?.getAttribute('data-testid'),
+    archiveOpen: Boolean(document.querySelector('.archive-modal')),
+  }));
+  if (placeLbRestore.focus !== 'place-zoom' || !placeLbRestore.archiveOpen) {
+    throw new Error('place photo lightbox focus/nesting failed: ' + JSON.stringify(placeLbRestore));
+  }
+  log.push('place photo lightbox ok: uncropped ' + placeLb.title + ', credit + source/licence links + change note, Escape restores focus');
   // Second place photo: Moçambique entry carries the Maputo photo with credit.
   await page.locator('.archive-item').filter({ has: page.locator('strong', { hasText: 'Moçambique' }) }).first().click();
   await page.waitForFunction(() => {
@@ -1798,6 +2164,31 @@ async function main() {
   await mpage.waitForTimeout(400);
   await mpage.screenshot({ path: `${OUT}/19-mobile-warroom-132.png`, fullPage: false });
   await checkMobile('warroom@132%');
+  await mpage.locator('[data-testid="warroom-finetune-toggle"]').scrollIntoViewIfNeeded();
+  await mpage.locator('[data-testid="warroom-finetune-toggle"]').click();
+  await mpage.waitForTimeout(150);
+  await checkMobile('warroom-finetune@132%');
+  const mobileFineTune = await mpage.evaluate(() => {
+    const sliders = [...document.querySelectorAll('[data-doctrine-slider], [data-branch-slider]')];
+    const toggle = document.querySelector('[data-testid="warroom-finetune-toggle"]');
+    return {
+      expanded: toggle?.getAttribute('aria-expanded') ?? '',
+      sliders: sliders.length,
+      clipped: sliders.filter((s) => {
+        const r = s.getBoundingClientRect();
+        return r.right > window.innerWidth + 1 || r.left < -1;
+      }).length,
+      toggleHeight: toggle?.getBoundingClientRect().height ?? 0,
+    };
+  });
+  if (mobileFineTune.expanded !== 'true' || mobileFineTune.sliders !== 6 || mobileFineTune.clipped !== 0 || mobileFineTune.toggleHeight < 44) {
+    throw new Error('mobile fine-tune controls failed: ' + JSON.stringify(mobileFineTune));
+  }
+  await mpage.screenshot({ path: `${OUT}/19d-mobile-warroom-finetune-132.png`, fullPage: false });
+  await mpage.locator('[data-testid="warroom-finetune-toggle"]').click();
+  await mpage.waitForTimeout(100);
+  shots.push(`${OUT}/19d-mobile-warroom-finetune-132.png`);
+  log.push('mobile 390x844 @132% warroom fine-tune ok: 6 sliders in viewport, 44px toggle, no overflow');
   const mobileTop = await mpage.evaluate(() => {
     const bar = document.querySelector('.topbar');
     const r = bar?.getBoundingClientRect();
@@ -1811,11 +2202,58 @@ async function main() {
     };
   });
   if (mobileTop.height > 260) throw new Error('mobile topbar not compact at 390@132%: ' + JSON.stringify(mobileTop));
-  if (mobileTop.buttons !== 5 || mobileTop.minButtonHeight < 44 || !mobileTop.skipLink || mobileTop.chips !== 7) {
+  if (mobileTop.buttons !== 6 || mobileTop.minButtonHeight < 44 || !mobileTop.skipLink || mobileTop.chips !== 7) {
     throw new Error('mobile topbar controls/touch targets missing: ' + JSON.stringify(mobileTop));
   }
   log.push('mobile 390x844 @132% topbar compact ok: ' + JSON.stringify(mobileTop));
-  shots.push(`${OUT}/17-mobile-start.png`, `${OUT}/17b-mobile-credits-132.png`, `${OUT}/18-mobile-scene.png`, `${OUT}/19-mobile-warroom-132.png`);
+  // Journal on mobile: fixed overlay drawer with dialog semantics, in-viewport panel, scroll lock,
+  // Escape close and focus restored to the TopBar toggle.
+  await mpage.locator('[data-testid="journal-toggle"]').scrollIntoViewIfNeeded();
+  await mpage.locator('[data-testid="journal-toggle"]').click();
+  await mpage.waitForSelector('[data-testid="journal-panel"]');
+  await mpage.waitForTimeout(250);
+  await checkMobile('journal@132%');
+  const mobileJournal = await mpage.evaluate(() => {
+    const p = document.querySelector('[data-testid="journal-panel"]');
+    const r = p?.getBoundingClientRect();
+    return {
+      role: p?.getAttribute('role') ?? '',
+      ariaModal: p?.getAttribute('aria-modal') ?? '',
+      rect: r ? { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width } : null,
+      vw: window.innerWidth,
+      vh: window.innerHeight,
+      focusClose: document.activeElement?.getAttribute('data-testid') ?? '',
+      bodyOverflow: document.body.style.overflow,
+      backdrop: Boolean(document.querySelector('.journal-backdrop')),
+      meters: p?.querySelectorAll('[data-journal-meter]').length ?? 0,
+      theatres: p?.querySelectorAll('[data-journal-theatre]').length ?? 0,
+      sentiments: p?.querySelectorAll('[data-journal-sentiment]').length ?? 0,
+      text: p?.textContent?.includes('Diário de decisões') ?? false,
+    };
+  });
+  if (
+    mobileJournal.role !== 'dialog' || mobileJournal.ariaModal !== 'true' || !mobileJournal.rect ||
+    mobileJournal.rect.l < -1 || mobileJournal.rect.r > mobileJournal.vw + 1 || mobileJournal.rect.t !== 0 || mobileJournal.rect.b > mobileJournal.vh + 1 ||
+    mobileJournal.focusClose !== 'journal-close' || mobileJournal.bodyOverflow !== 'hidden' || !mobileJournal.backdrop ||
+    mobileJournal.meters !== 6 || mobileJournal.theatres !== 3 || mobileJournal.sentiments !== 6 || !mobileJournal.text
+  ) {
+    throw new Error('mobile journal overlay failed: ' + JSON.stringify(mobileJournal));
+  }
+  await mpage.screenshot({ path: `${OUT}/19c-mobile-journal-132.png` });
+  await mpage.keyboard.press('Escape');
+  await mpage.waitForSelector('[data-testid="journal-panel"]', { state: 'detached' });
+  await mpage.waitForTimeout(100);
+  const mobileJournalClosed = await mpage.evaluate(() => ({
+    focus: document.activeElement?.getAttribute('data-testid') ?? '',
+    expanded: document.querySelector('[data-testid="journal-toggle"]')?.getAttribute('aria-expanded') ?? '',
+    bodyOverflow: document.body.style.overflow,
+    backdrop: Boolean(document.querySelector('.journal-backdrop')),
+  }));
+  if (mobileJournalClosed.focus !== 'journal-toggle' || mobileJournalClosed.expanded !== 'false' || mobileJournalClosed.bodyOverflow !== '' || mobileJournalClosed.backdrop) {
+    throw new Error('mobile journal close failed: ' + JSON.stringify(mobileJournalClosed));
+  }
+  log.push('mobile 390x844 @132% journal overlay ok: dialog semantics, fits viewport, scroll lock, Escape restores focus to toggle');
+  shots.push(`${OUT}/17-mobile-start.png`, `${OUT}/17b-mobile-credits-132.png`, `${OUT}/18-mobile-scene.png`, `${OUT}/19-mobile-warroom-132.png`, `${OUT}/19c-mobile-journal-132.png`);
   log.push('mobile 390x844 @132% overflow events: ' + JSON.stringify(mobileOverflow));
   if (mobileOverflow.length) overflow.push(...mobileOverflow);
   // U6: mobile WarRoom at 200% text — request options wrap without clipping and no horizontal overflow.

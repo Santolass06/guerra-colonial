@@ -3,10 +3,17 @@ import type { GameState, SceneBlock } from '../sim/types';
 import { theatreMapFor, theatreProfileFor } from '../content/era1961/theatre';
 import { isExposureBand, outcomeTextFor, progressLineFor, sceneBlocksFor } from '../sim/theatre';
 import { SPEAKER_PORTRAITS } from '../content/era1961/portraits';
-import { useI18n } from '../i18n';
+import { useI18n, type I18nKey } from '../i18n';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { TheatreMap } from './TheatreMap';
+import { Modal } from './Modal';
+import {
+  THEATRE_ZOOM_DEFAULT,
+  atMaxTheatreZoom,
+  atMinTheatreZoom,
+  stepTheatreZoom,
+} from './theatreZoom';
 
 interface TheatreViewProps {
   state: GameState;
@@ -55,14 +62,24 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
   const cue = state.theatreQueue[0];
   const [revealed, setRevealed] = useState(1);
   const [verified, setVerified] = useState(false);
+  const [zoom, setZoom] = useState(THEATRE_ZOOM_DEFAULT);
+  const [expanded, setExpanded] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const verifyRef = useRef<HTMLHeadingElement>(null);
+  const mapScrollRef = useRef<HTMLDivElement>(null);
+  const expandTriggerRef = useRef<HTMLButtonElement>(null);
 
   const cueKey = cue ? `${cue.opId}:${cue.sceneId}:${cue.phaseIndex}` : '';
   useEffect(() => {
     setRevealed(1);
     setVerified(false);
+    setZoom(THEATRE_ZOOM_DEFAULT);
+    setExpanded(false);
+    if (mapScrollRef.current) {
+      mapScrollRef.current.scrollLeft = 0;
+      mapScrollRef.current.scrollTop = 0;
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
     h1Ref.current?.focus({ preventScroll: true });
   }, [cueKey]);
@@ -109,6 +126,17 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
     setRevealed(total);
     setVerified(true);
   };
+  const zoomBy = (direction: 1 | -1) => setZoom((current) => stepTheatreZoom(current, direction));
+  const resetZoom = () => {
+    setZoom(THEATRE_ZOOM_DEFAULT);
+    if (mapScrollRef.current) {
+      mapScrollRef.current.scrollLeft = 0;
+      mapScrollRef.current.scrollTop = 0;
+    }
+  };
+  const revealedPoints = map.points.filter((pt) => activePoints.includes(pt.id));
+  const revealedRoutes = map.routes.filter((rt) => activeRoutes.includes(rt.id));
+  const mapPointById = new Map(map.points.map((pt) => [pt.id, pt]));
 
   const statusText = verified ? `${t('th.verify')}. ${t('th.gradeResult')}: ${gradeLabel}` : '';
 
@@ -130,7 +158,80 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
 
       <div className="theatre-grid">
         <div className="theatre-map-col">
-          <TheatreMap map={map} highlightPoints={activePoints} highlightRoutes={activeRoutes} />
+          <div className="theatre-map-shell" data-zoom={zoom}>
+            <div className="theatre-map-toolbar" role="group" aria-label={t('th.mapControls')}>
+              <button
+                type="button"
+                className="map-tool-btn"
+                onClick={() => zoomBy(-1)}
+                disabled={atMinTheatreZoom(zoom)}
+                aria-label={t('th.zoomOut')}
+                data-testid="theatre-zoom-out"
+              >
+                −
+              </button>
+              <span
+                className="theatre-zoom-readout"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                data-testid="theatre-zoom-readout"
+              >
+                {zoom}%
+              </span>
+              <button
+                type="button"
+                className="map-tool-btn"
+                onClick={() => zoomBy(1)}
+                disabled={atMaxTheatreZoom(zoom)}
+                aria-label={t('th.zoomIn')}
+                data-testid="theatre-zoom-in"
+              >
+                +
+              </button>
+              <button
+                type="button"
+                className="map-tool-btn map-tool-reset"
+                onClick={resetZoom}
+                disabled={zoom === THEATRE_ZOOM_DEFAULT}
+                aria-label={t('th.zoomResetAria')}
+                data-testid="theatre-zoom-reset"
+              >
+                {t('th.zoomReset')}
+              </button>
+              <button
+                ref={expandTriggerRef}
+                type="button"
+                className="map-tool-btn map-tool-expand"
+                onClick={() => {
+                  expandTriggerRef.current?.focus();
+                  setExpanded(true);
+                }}
+                aria-haspopup="dialog"
+                aria-label={t('th.mapExpandAria')}
+                data-testid="theatre-map-expand"
+              >
+                {t('th.mapExpand')}
+              </button>
+            </div>
+            <div
+              ref={mapScrollRef}
+              className={`theatre-map-scroll ${zoom > THEATRE_ZOOM_DEFAULT ? 'is-zoomed' : ''}`}
+              role="region"
+              aria-label={t('th.mapRegion')}
+              tabIndex={zoom > THEATRE_ZOOM_DEFAULT ? 0 : undefined}
+              data-testid="theatre-map-scroll"
+            >
+              <div className="theatre-map-zoom" style={{ width: `${zoom}%` }}>
+                <TheatreMap map={map} highlightPoints={activePoints} highlightRoutes={activeRoutes} />
+              </div>
+            </div>
+          </div>
+          {zoom > THEATRE_ZOOM_DEFAULT && (
+            <p className="theatre-map-scroll-hint" data-testid="theatre-map-scroll-hint">
+              {t('th.mapScrollHint')}
+            </p>
+          )}
           <p className="theatre-map-caption">{t('th.mapSchematic')}</p>
           <nav className="theatre-rail" aria-label={t('th.timeline')}>
             <ol className="theatre-phases">
@@ -224,6 +325,79 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
           )}
         </article>
       </div>
+      {expanded && (
+        <Modal
+          labelledBy="theatre-map-dialog-title"
+          onClose={() => setExpanded(false)}
+          className="theatre-map-modal"
+          backdropClassName="theatre-map-backdrop"
+          testId="theatre-map-dialog"
+        >
+          <header className="theatre-map-modal-head">
+            <div>
+              <p className="section-eyebrow">
+                {t('th.mapExpandedEyebrow')} · {scene.title}
+              </p>
+              <h2 id="theatre-map-dialog-title" className="theatre-map-modal-title">
+                {map.title}
+              </h2>
+            </div>
+            <button
+              type="button"
+              className="btn-ghost-dark theatre-map-close"
+              onClick={() => setExpanded(false)}
+              data-testid="theatre-map-close"
+            >
+              {t('th.mapClose')}
+            </button>
+          </header>
+          <div className="theatre-map-modal-body">
+            <div className="theatre-map-modal-canvas">
+              <TheatreMap
+                map={map}
+                highlightPoints={activePoints}
+                highlightRoutes={activeRoutes}
+                variant="expanded"
+                testId="theatre-map-expanded"
+              />
+            </div>
+            <section className="theatre-legend" aria-label={t('th.mapLegend')}>
+              <h3>{t('th.mapLegend')}</h3>
+              <div className="theatre-legend-grid">
+                <div>
+                  <h4>{t('th.mapLegendPoints')}</h4>
+                  <ul className="theatre-legend-list">
+                    {revealedPoints.map((pt) => (
+                      <li key={pt.id}>
+                        <span className={`legend-dot legend-point-${pt.kind}`} aria-hidden="true" />
+                        {pt.label}
+                        <small> · {t(`th.pointKind.${pt.kind}` as I18nKey)}</small>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h4>{t('th.mapLegendRoutes')}</h4>
+                  <ul className="theatre-legend-list">
+                    {revealedRoutes.map((rt) => {
+                      const from = mapPointById.get(rt.from)?.label ?? rt.from;
+                      const to = mapPointById.get(rt.to)?.label ?? rt.to;
+                      return (
+                        <li key={rt.id}>
+                          <span className={`legend-line legend-route-${rt.kind}`} aria-hidden="true" />
+                          {from} → {to}
+                          <small> · {t(`th.routeKind.${rt.kind}` as I18nKey)}</small>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
+              <p className="theatre-legend-note">{t('th.mapLegendNote')}</p>
+            </section>
+          </div>
+        </Modal>
+      )}
     </main>
   );
 }

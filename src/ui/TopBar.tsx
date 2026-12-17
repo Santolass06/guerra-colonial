@@ -4,9 +4,12 @@ import { TURN_INFO } from '../content/era1961/briefings';
 import { PREC_START_TURN } from '../sim/engine';
 import { useI18n, type I18nKey } from '../i18n';
 import { chapterInLang, periodInLang } from './turnLabels';
+import { JOURNAL_PANEL_ID } from './journalData';
 
 interface TopBarProps {
   state: GameState;
+  journalOpen: boolean;
+  onToggleJournal: () => void;
   onOpenArchive: () => void;
   onOpenSettings: () => void;
   onOpenHelp: () => void;
@@ -20,7 +23,16 @@ function meterTone(v: number): string {
   return 'is-mid';
 }
 
-export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSave, onMenu }: TopBarProps) {
+export function TopBar({
+  state,
+  journalOpen,
+  onToggleJournal,
+  onOpenArchive,
+  onOpenSettings,
+  onOpenHelp,
+  onSave,
+  onMenu,
+}: TopBarProps) {
   const { lang, t } = useI18n();
   const isPrologue = state.turn < 0;
   const info = TURN_INFO[Math.min(Math.max(state.turn, 0), TURN_INFO.length - 1)];
@@ -109,6 +121,18 @@ export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSav
             {t('tb.guided')}
           </span>
         )}
+        <button
+          type="button"
+          className="btn-ghost journal-toggle"
+          onClick={onToggleJournal}
+          aria-expanded={journalOpen}
+          aria-controls={JOURNAL_PANEL_ID}
+          aria-label={t('tb.journalAria')}
+          title={t('tb.journalAria')}
+          data-testid="journal-toggle"
+        >
+          {t('tb.journal')}
+        </button>
         <button type="button" className="btn-ghost" onClick={onSave} title={lang === 'en' ? 'Save progress' : 'Guardar progresso'}>
           {t('tb.save')}
         </button>

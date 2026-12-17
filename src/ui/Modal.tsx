@@ -1,35 +1,46 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const MODAL_STACK: symbol[] = [];
 
 interface ModalProps {
   labelledBy: string;
   onClose: () => void;
   children: ReactNode;
   className?: string;
+  backdropClassName?: string;
   testId?: string;
 }
 
 /**
  * Accessible modal shell: role=dialog, aria-modal, focus trap, Escape to close,
- * body scroll lock, focus restored to the trigger on unmount.
+ * body scroll lock, focus restored to the trigger on unmount. Rendered in a portal so
+ * fixed positioning is never trapped by animated ancestors; only the topmost nested
+ * modal reacts to Escape and Tab.
  */
-export function Modal({ labelledBy, onClose, children, className, testId }: ModalProps) {
+export function Modal({ labelledBy, onClose, children, className, backdropClassName, testId }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const tokenRef = useRef<symbol>(Symbol('modal'));
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
   useEffect(() => {
+    const token = tokenRef.current;
     const dialog = dialogRef.current;
     const previous = document.activeElement as HTMLElement | null;
     const prevBodyOverflow = document.body.style.overflow;
     const prevHtmlOverflow = document.documentElement.style.overflow;
+    MODAL_STACK.push(token);
+    const isTop = () => MODAL_STACK[MODAL_STACK.length - 1] === token;
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
     dialog?.focus({ preventScroll: true });
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (!isTop()) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
@@ -61,17 +72,20 @@ export function Modal({ labelledBy, onClose, children, className, testId }: Moda
     document.addEventListener('keydown', onKeyDown, true);
     return () => {
       document.removeEventListener('keydown', onKeyDown, true);
+      const idx = MODAL_STACK.indexOf(token);
+      if (idx !== -1) MODAL_STACK.splice(idx, 1);
       document.body.style.overflow = prevBodyOverflow;
       document.documentElement.style.overflow = prevHtmlOverflow;
       if (previous?.isConnected) previous.focus({ preventScroll: true });
     };
   }, []);
 
-  return (
+  const backdropClass = `modal-backdrop ${backdropClassName ?? ''}`.trim();
+  return createPortal(
     <div
-      className="modal-backdrop"
+      className={backdropClass}
       onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget && MODAL_STACK[MODAL_STACK.length - 1] === tokenRef.current) onClose();
       }}
     >
       <div
@@ -85,6 +99,7 @@ export function Modal({ labelledBy, onClose, children, className, testId }: Moda
       >
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
