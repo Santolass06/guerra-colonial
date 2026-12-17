@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { CODEX, type CodexEntry } from '../content/era1961/codex';
+import { codexInLang } from '../content/era1961/enCodex';
 import { CODEX_PORTRAITS } from '../content/era1961/portraits';
 import { CODEX_PLACES, PLACES } from '../content/era1961/places';
 import { Modal } from './Modal';
@@ -21,8 +22,10 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
   const [selectedId, setSelectedId] = useState<string>(initial?.id ?? CODEX[0].id);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const items = CODEX.filter((c) => c.category === category);
-  const selected = CODEX.find((c) => c.id === selectedId) ?? items[0];
+  const items = CODEX.filter((c) => c.category === category).map((c) => codexInLang(c, lang).entry);
+  const rawSelected = CODEX.find((c) => c.id === selectedId) ?? CODEX.find((c) => c.category === category);
+  const selectedLoc = rawSelected ? codexInLang(rawSelected, lang) : undefined;
+  const selected = selectedLoc?.entry;
   const portraitKey = selected ? CODEX_PORTRAITS[selected.id] : undefined;
   const place = selected ? PLACES[CODEX_PLACES[selected.id] ?? ''] : undefined;
 
@@ -65,7 +68,7 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
           {lang === 'en' ? 'Close ✕' : 'Fechar ✕'}
         </button>
       </div>
-      <div className="archive-tabs" role="tablist" aria-label="Categorias do arquivo">
+      <div className="archive-tabs" role="tablist" aria-label={t('arc.tabsLabel')}>
         {CATEGORIES.map((c, i) => (
           <button
             key={c}
@@ -86,7 +89,7 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
           </button>
         ))}
       </div>
-      {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('arc.enNote')}</p>}
+      {lang === 'en' && selectedLoc && !selectedLoc.translated && <p className="i18n-note" data-testid="en-note">{t('arc.enNote')}</p>}
       <div className="archive-body" id="archive-panel" role="tabpanel" aria-labelledby={`archive-tab-${CATEGORIES.indexOf(category)}`}>
         <nav className="archive-list" aria-label={t('arc.list')}>
           {items.map((it) => (
@@ -118,7 +121,7 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
             ))}
             {selected.media && selected.media.length > 0 && (
               <div className="media-credit" data-testid="media-credit">
-                <p className="media-credit-title">Fontes externas creditadas</p>
+                <p className="media-credit-title">{t('arc.sources')}</p>
                 {selected.media.map((m) => (
                   <p key={m.url} className="media-credit-item">
                     <a href={m.url} target="_blank" rel="noopener noreferrer">
@@ -139,7 +142,7 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
             )}
             {selected.fiction && (
               <p className="archive-fiction">
-                <strong>Ficção / história alternativa:</strong> {selected.fiction}
+                <strong>{t('arc.fiction')}</strong> {selected.fiction}
               </p>
             )}
           </article>

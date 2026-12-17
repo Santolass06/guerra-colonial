@@ -4,17 +4,21 @@ import { ERA1961_SENTIMENTS, driftEra1961Sentiments } from '../content/era1961/s
 import { PREC_ALT_SCENES } from '../content/era1974/altEvents';
 import { ERA1974_SENTIMENTS, driftEra1974Sentiments } from '../content/era1974/sentiments';
 import { computePrecEndingId } from '../content/era1974/endings';
+import { applyFlagsResolvingPrecConflicts } from '../content/era1974/flags';
 import { precReportNarrative, precReportPress, precReportWarnings } from '../content/era1974/reports';
 import { OPERATIONS, MAX_OPERATIONS, operationBlockedReason } from '../content/era1961/operations';
 import { theatreProfileFor } from '../content/era1961/theatre';
 import {
   isOperationExposed,
   exposureRiskFor,
+  exposureRoll,
   opContextFromState,
+  outcomeTextFor,
   phaseOutcomeEffects,
   planIsHistorical,
   planSecretCost,
   planTreasuryCost,
+  progressLineFor,
   scoreOperation,
   validateOperationPlan,
 } from './theatre';
@@ -186,7 +190,7 @@ export function applyEffect(state: GameState, effect?: Effect): GameState {
     }
   }
   const flags = { ...state.flags };
-  if (effect.flags) Object.assign(flags, effect.flags);
+  if (effect.flags) applyFlagsResolvingPrecConflicts(flags, effect.flags);
   if (effect.flagAdd) {
     for (const [k, v] of Object.entries(effect.flagAdd)) {
       const cur = typeof flags[k] === 'number' ? (flags[k] as number) : 0;
@@ -386,7 +390,7 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
       if (opId === 'op_tridente') {
         warnings.push('A retirada da maior parte das forças de Tridente deixou as ilhas de Como outra vez expostas ao regresso do PAIGC.');
       }
-      notes.push(`Teatro de Operações — ${profile.name}: ${phase.title}. ${phase.progress[prog.grade]}`);
+      notes.push(`Teatro de Operações — ${profile.name}: ${phase.title}. ${progressLineFor(profile, phase, prog.grade, prog.exposed)}`);
     }
   }
   s = { ...s, operationProgress: progress };
@@ -405,8 +409,10 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
     );
     const scored = scoreOperation(profile, plan, ctx);
     const risk = exposureRiskFor(profile, plan);
-    const exposed = isOperationExposed(profile, plan, scored.grade, risk);
+    const roll = exposureRoll(state.rngSeed, state.turn, opId, plan);
+    const exposed = isOperationExposed(profile, plan, scored.grade, risk, roll);
     const outcome = profile.outcomes[scored.grade];
+    const outcomeText = outcomeTextFor(profile, scored.grade, exposed);
     s = applyEffect(s, outcome.effects);
     if (exposed && profile.exposure) s = applyEffect(s, profile.exposure.effects);
     if (plan.funding === 'colonos') {
@@ -440,18 +446,30 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
     if (profile.secrecy === 'secreta') {
       notes.push(`Comunicado oficial — ${profile.name}: ${profile.coverStory ?? 'sem comentários.'}`);
       if (exposed) {
-        notes.push(`${profile.name}: ${outcome.outcome} A operação foi exposta; a imprensa estrangeira fala de Conacri e a ONU prepara-se para actuar.`);
+        notes.push(`${profile.name}: ${outcomeText} A operação foi exposta; a imprensa estrangeira fala de Conacri e a ONU prepara-se para actuar.`);
       } else {
-        notes.push(`${profile.name}: ${outcome.outcome} A cobertura aguentou-se; não há crédito público nem condenação imediata.`);
+        notes.push(`${profile.name}: ${outcomeText} A cobertura aguentou-se; não há crédito público.`);
       }
     } else {
-      notes.push(`Teatro de Operações — ${profile.name}: ${outcome.title}. ${outcome.outcome}${alternateHistory ? ' [História alternativa]' : ''}`);
+      notes.push(`Teatro de Operações — ${profile.name}: ${outcome.title}. ${outcomeText}${alternateHistory ? ' [História alternativa]' : ''}`);
     }
     if (outcome.press && profile.secrecy !== 'secreta') {
       press.push({ paper: 'A Hora Nova', line: outcome.press });
     }
-    if (exposed && opId === 'op_mar_verde') {
-      warnings.push('Mar Verde libertou 26 prisioneiros, mas Sékou Touré sobreviveu e Cabral não estava em Conacri: a OUA e a ONU condenam Portugal (Internacional −1,2).');
+    if (opId === 'op_mar_verde' && scored.grade !== 'falha') {
+      if (exposed) {
+        warnings.push(
+          scored.grade === 'excepcional'
+            ? 'Mar Verde derrubou Sékou Touré (história alternativa): uma junta guineense pede negociações, mas a operação foi exposta e a OUA e a ONU condenam Portugal.'
+            : 'Mar Verde libertou 26 prisioneiros, mas Sékou Touré sobreviveu e Cabral não estava em Conacri: a OUA e a ONU condenam Portugal (Internacional −1,2).',
+        );
+      } else {
+        warnings.push(
+          scored.grade === 'excepcional'
+            ? 'Mar Verde derrubou Sékou Touré (história alternativa): uma junta guineense pede negociações; a cobertura aguentou-se e não há crédito público.'
+            : 'Mar Verde libertou 26 prisioneiros e a cobertura aguentou-se: não há crédito público nem campanha internacional contra Portugal.',
+        );
+      }
     }
     if (scored.grade === 'falha' && profile.secrecy !== 'publica') {
       warnings.push(`${profile.name} falhou: ${outcome.outcome}`);

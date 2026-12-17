@@ -15,16 +15,21 @@ import { THEATRE_PROFILES, theatreMapFor, theatreProfileFor } from '../src/conte
 import {
   OP_GRADES,
   exposureRiskFor,
+  exposureRoll,
   gradeFromScore,
   isExposureBand,
   isOperationExposed,
+  outcomeTextFor,
   planIsHistorical,
   planSecretCost,
   planTreasuryCost,
+  progressLineFor,
+  sceneBlocksFor,
   scoreOperation,
   validateOperationPlan,
   type OpContext,
 } from '../src/sim/theatre';
+import { getEnding } from '../src/content/era1961/endings';
 import { isValidGameState, safeParseSave } from '../src/sim/persist';
 import type { GameState, OperationPlan, Orders } from '../src/sim/types';
 
@@ -41,6 +46,18 @@ function ordersFor(state: GameState, opId: string | null, plan?: OperationPlan):
   o.operacoes = opId ? [opId] : [];
   if (opId && plan) o.opPlans = { [opId]: plan };
   return o;
+}
+
+function seedWithRoll(
+  opId: string,
+  plan: OperationPlan,
+  predicate: (roll: number) => boolean,
+  turn = 25,
+): number {
+  for (let seed = 1; seed < 200000; seed++) {
+    if (predicate(exposureRoll(seed, turn, opId, plan))) return seed;
+  }
+  throw new Error('no seed found for exposure roll');
 }
 
 function referenceCtx(profile: (typeof THEATRE_PROFILES)[string]): OpContext {
@@ -129,7 +146,7 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
       },
       {
         profile: tridente,
-        plan: { funding: 'colonos', commander: 'louro', intel: 'minima' },
+        plan: { funding: 'colonos', commander: 'louro', intel: 'normal' },
         ctx: base,
         grade: 'parcial',
       },
@@ -262,6 +279,9 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(narrative).toContain('Vinte e seis prisioneiros');
     expect(res.report.warnings.some((w) => w.includes('Mar Verde libertou 26 prisioneiros'))).toBe(true);
     expect(res.report.press.some((x) => x.line.includes('MAR VERDE'))).toBe(false);
+    const exposedSeed = getEnding('abril', res.state).seeds.join(' ');
+    expect(exposedSeed).toContain('Mar Verde libertou 26 prisioneiros');
+    expect(exposedSeed).toContain('OUA e a ONU a condenar Portugal');
     expect(res.state.theatreQueue).toEqual([{ opId: 'op_mar_verde', sceneId: 'marverde_assalto', phaseIndex: 0 }]);
     expect(isValidGameState(res.state)).toBe(true);
 
@@ -355,22 +375,48 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(validateOrders(stateLowInt, ordersFor(stateLowInt, 'op_mar_verde', estrangeiroPlan)).join(' ')).toContain('Internacional');
   });
 
-  it('computes exposure risk and exposure status for secret operations', () => {
+  it('computes exposure risk and rolls exposure as a seeded risk for secret operations', () => {
     const marVerde = theatreProfileFor('op_mar_verde')!;
+    const tridente = theatreProfileFor('op_tridente')!;
     const histRisk = exposureRiskFor(marVerde, marVerde.historicalPlan);
     expect(histRisk).toBe(57);
     expect(isExposureBand(histRisk)).toBe('elevado');
-    expect(isOperationExposed(marVerde, marVerde.historicalPlan, 'historico', histRisk)).toBe(true);
+    expect(isOperationExposed(marVerde, marVerde.historicalPlan, 'historico', histRisk, 0.99)).toBe(true);
     const better: OperationPlan = { funding: 'reservados', commander: 'calvao', intel: 'reforcada', cover: 'negacao' };
     const betterRisk = exposureRiskFor(marVerde, better);
     expect(betterRisk).toBeLessThan(50);
     expect(isExposureBand(betterRisk)).toBe('moderado');
-    expect(isOperationExposed(marVerde, better, 'sucesso', betterRisk)).toBe(false);
-    expect(isOperationExposed(marVerde, better, 'falha', betterRisk)).toBe(true);
-    expect(isOperationExposed(theatreProfileFor('op_tridente')!, theatreProfileFor('op_tridente')!.historicalPlan, 'falha', 0)).toBe(false);
+    expect(isOperationExposed(marVerde, better, 'sucesso', betterRisk, 0.1)).toBe(true);
+    expect(isOperationExposed(marVerde, better, 'sucesso', betterRisk, 0.9)).toBe(false);
+    expect(isOperationExposed(marVerde, better, 'sucesso', 39, 0.39)).toBe(false);
+    expect(isOperationExposed(marVerde, better, 'sucesso', 39, 0.389)).toBe(true);
+    expect(isOperationExposed(marVerde, better, 'falha', betterRisk, 0.9)).toBe(true);
+    expect(isOperationExposed(tridente, tridente.historicalPlan, 'falha', 0, 0)).toBe(false);
+    const rollA = exposureRoll(1961, 25, 'op_mar_verde', better);
+    expect(rollA).toBeGreaterThanOrEqual(0);
+    expect(rollA).toBeLessThan(1);
+    expect(exposureRoll(1961, 25, 'op_mar_verde', better)).toBe(rollA);
+    expect(exposureRoll(1961, 25, 'op_mar_verde', { ...better, cover: 'comercial' })).not.toBe(rollA);
+    expect(exposureRoll(1962, 25, 'op_mar_verde', better)).not.toBe(rollA);
     expect(planTreasuryCost(220, marVerde, marVerde.historicalPlan)).toBe(77);
     expect(planSecretCost(220, marVerde, marVerde.historicalPlan)).toBe(143);
-    expect(planTreasuryCost(170, theatreProfileFor('op_tridente')!, { funding: 'requisicao', commander: 'cavaleiro', intel: 'normal' })).toBe(0);
+    expect(planTreasuryCost(170, tridente, { funding: 'requisicao', commander: 'cavaleiro', intel: 'normal' })).toBe(0);
+  });
+
+  it('keeps Tridente free funding clearly weaker than the paid ordinary budget across all commander and intel choices', () => {
+    const tridente = theatreProfileFor('op_tridente')!;
+    const base = referenceCtx(tridente);
+    for (const commander of tridente.commanders.map((c) => c.id)) {
+      for (const intel of ['minima', 'normal', 'reforcada'] as const) {
+        const paid = scoreOperation(tridente, { funding: 'orcamento', commander, intel }, base);
+        const colonos = scoreOperation(tridente, { funding: 'colonos', commander, intel }, base);
+        const requisicao = scoreOperation(tridente, { funding: 'requisicao', commander, intel }, base);
+        expect(colonos.score).toBeLessThanOrEqual(paid.score - 10);
+        expect(requisicao.score).toBeLessThanOrEqual(paid.score - 10);
+        expect(colonos.grade).not.toBe(paid.grade);
+        expect(requisicao.grade).not.toBe(paid.grade);
+      }
+    }
   });
 
   it('validates and migrates saves with theatre state', () => {
@@ -417,5 +463,165 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     };
     expect(isValidGameState(badProgress)).toBe(false);
     expect(isValidGameState({ ...state, phase: 'theatre', turn: 9, theatreQueue: [] })).toBe(false);
+  });
+  it('keeps the hidden Mar Verde path cover-held across report, warnings, verification, phase 2 and epilogue', () => {
+    const marVerde = theatreProfileFor('op_mar_verde')!;
+    const plan: OperationPlan = { funding: 'reservados', commander: 'calvao', intel: 'reforcada', cover: 'negacao' };
+    const risk = exposureRiskFor(marVerde, plan);
+    expect(risk).toBe(39);
+    const seed = seedWithRoll('op_mar_verde', plan, (roll) => roll * 100 >= risk);
+    const state = { ...stateAt(25), rngSeed: seed };
+    const res = resolveTurn(state, ordersFor(state, 'op_mar_verde', plan));
+    const p = res.state.operationProgress.op_mar_verde;
+    expect(p.grade).toBe('sucesso');
+    expect(p.exposed).toBe(false);
+    expect(res.state.flags.marVerdeExposto).toBeUndefined();
+    const banned = /expost|condena|Resolução 290|OUA|ONU/i;
+    const launchLines = res.report.narrative.filter((l) => l.includes('Mar Verde'));
+    expect(launchLines.length).toBeGreaterThan(0);
+    for (const line of launchLines) expect(line).not.toMatch(banned);
+    expect(launchLines.join(' ')).toContain('cobertura aguentou-se');
+    expect(launchLines.join(' ')).toContain('não há crédito público');
+    const launchWarnings = res.report.warnings.join(' ');
+    expect(launchWarnings).toContain('cobertura aguentou-se');
+    expect(launchWarnings).not.toMatch(banned);
+    expect(res.report.press.some((x) => x.line.includes('MAR VERDE'))).toBe(false);
+
+    const phase0 = marVerde.phases[0];
+    const progress0 = progressLineFor(marVerde, phase0, p.grade, p.exposed);
+    expect(progress0).toContain('cobertura aguentou-se');
+    expect(progress0).not.toMatch(banned);
+    const outcome0 = outcomeTextFor(marVerde, p.grade, p.exposed);
+    expect(outcome0).toContain('cobertura aguentou-se');
+    expect(outcome0).not.toMatch(banned);
+    expect(outcomeTextFor(marVerde, p.grade, true)).toContain('exposta e condenada');
+    const ecoBlocks = sceneBlocksFor(marVerde, marVerde.scenes.marverde_eco, false);
+    expect(ecoBlocks).toBe(marVerde.scenes.marverde_eco.hiddenBlocks);
+    const ecoText = ecoBlocks.map((b) => b.text).join(' ');
+    expect(ecoText).toContain('negação');
+    expect(ecoText).not.toMatch(banned);
+    expect(sceneBlocksFor(marVerde, marVerde.scenes.marverde_eco, true)).toBe(marVerde.scenes.marverde_eco.blocks);
+
+    const theatre = afterReport(res.state);
+    expect(theatre.phase).toBe('theatre');
+    expect(isValidGameState(theatre)).toBe(true);
+    const briefing26 = nextTheatreCue(theatre);
+    const s26 = { ...briefing26, phase: 'warroom' as const };
+    const res26 = resolveTurn(s26, ordersFor(s26, null));
+    const p26 = res26.state.operationProgress.op_mar_verde;
+    expect(p26.status).toBe('concluida');
+    expect(res26.state.theatreQueue).toEqual([{ opId: 'op_mar_verde', sceneId: 'marverde_eco', phaseIndex: 1 }]);
+    const phase2Lines = res26.report.narrative.filter((l) => l.includes('Mar Verde') || l.includes('O que se soube'));
+    expect(phase2Lines.length).toBeGreaterThan(0);
+    for (const line of phase2Lines) expect(line).not.toMatch(banned);
+    expect(phase2Lines.join(' ')).toContain('cobertura aguentou-se');
+    const progress1 = progressLineFor(marVerde, marVerde.phases[1], p26.grade, p26.exposed);
+    expect(progress1).toContain('cobertura aguentou-se');
+    expect(progress1).not.toMatch(banned);
+
+    const hiddenSeed = getEnding('abril', res26.state).seeds.join(' ');
+    expect(hiddenSeed).toContain('cobertura aguentou-se');
+    expect(hiddenSeed).not.toMatch(banned);
+    expect(getEnding('abril', { ...res26.state, flags: { ...res26.state.flags, marVerdeExposto: true } }).seeds.join(' ')).toContain(
+      'OUA e a ONU a condenar Portugal',
+    );
+  });
+
+  it('makes the excepcional Mar Verde warning and seed name Touré’s overthrow in exposed and hidden paths', () => {
+    const marVerde = theatreProfileFor('op_mar_verde')!;
+    const plan: OperationPlan = { funding: 'estrangeiro', commander: 'calvao', intel: 'reforcada', cover: 'negacao' };
+    const risk = exposureRiskFor(marVerde, plan);
+    expect(risk).toBe(52);
+    const exposedSeed = seedWithRoll('op_mar_verde', plan, (roll) => roll * 100 < risk);
+    const hiddenSeed = seedWithRoll('op_mar_verde', plan, (roll) => roll * 100 >= risk);
+    const bannedHidden = /expost|condena|Resolução 290|OUA|ONU/i;
+    for (const [seed, exposed] of [
+      [exposedSeed, true],
+      [hiddenSeed, false],
+    ] as const) {
+      const state = { ...stateAt(25), rngSeed: seed };
+      const res = resolveTurn(state, ordersFor(state, 'op_mar_verde', plan));
+      const p = res.state.operationProgress.op_mar_verde;
+      expect(p.grade).toBe('excepcional');
+      expect(p.exposed).toBe(exposed);
+      expect(res.state.flags.marVerdeExcepcional).toBe(true);
+      const warnings = res.report.warnings.join(' ');
+      expect(warnings).toContain('Touré');
+      expect(warnings).toMatch(/derrub/i);
+      expect(warnings).not.toMatch(/sobreviveu/i);
+      const narrative = res.report.narrative.join(' ');
+      expect(narrative).not.toMatch(/sobreviveu/i);
+      const endingSeed = getEnding('abril', res.state).seeds.join(' ');
+      expect(endingSeed).toMatch(/derrub/i);
+      expect(endingSeed).not.toMatch(/sobreviveu/i);
+      if (exposed) {
+        expect(res.state.flags.marVerdeExposto).toBe(true);
+        expect(warnings).toMatch(/exposta/i);
+      } else {
+        expect(res.state.flags.marVerdeExposto).toBeUndefined();
+        expect(warnings).toContain('cobertura aguentou-se');
+        expect(warnings).not.toMatch(bannedHidden);
+        expect(endingSeed).toContain('cobertura aguentou-se');
+        expect(endingSeed).not.toMatch(bannedHidden);
+      }
+    }
+  });
+
+  it('does not claim 26 prisoners freed when Mar Verde fails', () => {
+    const marVerde = theatreProfileFor('op_mar_verde')!;
+    const base = stateAt(25);
+    const weak: GameState = {
+      ...base,
+      meters: { ...base.meters, internacional: 10 },
+      theatres: {
+        ...base.theatres,
+        guine: { ...base.theatres.guine, controlo: 30, guerrilha: 70, apoio: 10 },
+      },
+    };
+    const plan: OperationPlan = { funding: 'reservados', commander: 'comando_fuzileiros', intel: 'minima', cover: 'comercial' };
+    const res = resolveTurn(weak, ordersFor(weak, 'op_mar_verde', plan));
+    const p = res.state.operationProgress.op_mar_verde;
+    expect(p.grade).toBe('falha');
+    expect(p.exposed).toBe(true);
+    expect(res.state.flags.marVerdeFalhou).toBe(true);
+    const warnings = res.report.warnings.join(' ');
+    expect(warnings).toMatch(/não são libertados/i);
+    expect(warnings).not.toContain('libertou 26');
+    expect(warnings).not.toMatch(/Os 26 prisioneiros são libertados/);
+    const launchLines = res.report.narrative.filter((l) => l.includes('Operação Mar Verde')).join(' ');
+    expect(launchLines).toMatch(/não são libertados/i);
+    expect(launchLines).not.toContain('libertou 26');
+    const endingSeed = getEnding('abril', res.state).seeds.join(' ');
+    expect(endingSeed).toContain('não foram libertados');
+    expect(endingSeed).not.toContain('libertou 26');
+    expect(progressLineFor(marVerde, marVerde.phases[0], 'falha', p.exposed)).toMatch(/não foram libertados/i);
+    expect(outcomeTextFor(marVerde, 'falha', p.exposed)).toMatch(/não são libertados/i);
+  });
+
+  it('accepts legitimate theatre saves and rejects malformed theatre saves', () => {
+    const state = stateAt(9);
+    const res = resolveTurn(state, ordersFor(state, 'op_tridente'));
+    const theatre = afterReport(res.state);
+    expect(theatre.phase).toBe('theatre');
+    expect(theatre.theatreQueue).toHaveLength(1);
+    expect(isValidGameState(theatre)).toBe(true);
+    const round = safeParseSave(JSON.stringify(theatre));
+    expect(round.corrupt).toBe(false);
+    expect(round.state).toEqual(theatre);
+    expect(isValidGameState({ ...theatre, operationProgress: {} })).toBe(false);
+    expect(isValidGameState({ ...theatre, theatreQueue: [{ ...theatre.theatreQueue[0], sceneId: 'does_not_exist' }] })).toBe(false);
+    expect(isValidGameState({ ...theatre, theatreQueue: [] })).toBe(false);
+    expect(isValidGameState({ ...theatre, theatreQueue: [{ ...theatre.theatreQueue[0], phaseIndex: 1 }] })).toBe(false);
+    expect(isValidGameState({ ...theatre, theatreQueue: [{ ...theatre.theatreQueue[0], opId: 'op_unknown' }] })).toBe(false);
+    expect(
+      isValidGameState({
+        ...theatre,
+        operationProgress: { op_tridente: { ...theatre.operationProgress.op_tridente, phaseIndex: 3 } },
+      }),
+    ).toBe(false);
+    const noProgress = { ...theatre, operationProgress: {} };
+    expect(noProgress.phase).toBe('theatre');
+    expect(noProgress.theatreQueue).toHaveLength(1);
+    expect(safeParseSave(JSON.stringify(noProgress)).corrupt).toBe(true);
   });
 });

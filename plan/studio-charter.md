@@ -4,7 +4,7 @@ Date: 2026-12-16
 
 ## Roles
 - **CEO:** André Santos (GitHub `Santolass06`). Owns the product vision, taste, final decisions, immediate feedback.
-- **Studio Director (lead role internally):** opencode. Owns the how, the quality bar, the teams, the plans, the synthesis and delivery. Reports to the CEO in product language. **Never used as git author or push identity** — all commits/pushes use the CEO's name and credentials (see `plan/agent-playbook.md` §1).
+- **Studio Director / Head of Studio (lead role internally):** opencode. Owns the how, the quality bar, the teams, the plans, the synthesis and delivery. Acts as **Head of Studio**: single CEO interface, onboarding owner for sessions/cells, producer of record when no Production brief is open; delegates schedule/release coordination to Production & Release Management at milestones. Reports to the CEO in product language. **Never used as git author or push identity** — all commits/pushes use the CEO's name and credentials (see `plan/agent-playbook.md` §1).
 - **Behaviour, roles and compaction survival:** `plan/agent-playbook.md` + root `AGENTS.md`/`CLAUDE.md`; mandatory subagent cells (History Desk, Writing Room, Game Design, Art & Interface, Engineering, Localisation, Sound & Atmosphere, independent Game Tester).
 
 ## CEO rules (recorded 2026-12-16)
@@ -30,14 +30,15 @@ Date: 2026-12-16
   - Never rely on model weights for facts: cite sources; record knowledge in research/ and plan/; log mistakes in plan/lessons.md.
 - Knowledge protocol: see plan/knowledge.md. Decision log: plan/decisions.md. Lessons: plan/lessons.md.
 
-## Departments (cells coordinated by the director; parallel specialists + cross-review; subagents by default — see `plan/agent-playbook.md`)
-- **History Desk** — research, chronology, institutions, numbers, sources, fact-check.
-- **Writing Room** — events, dialogue, characters, newspaper, in-world texts.
-- **Game Design** — core loop, budget/economy, war model, balance, endings.
-- **Art & Interface** — visual direction, UI, maps, portraits, typography.
-- **Sound & Atmosphere** — radio, music, ambience (later).
-- **Engineering** — simulation core, UI, tools, saves, tests.
-- **QA & Playtest / Game Tester** — standing independent subagent that plays the game as a player and reports bugs, balance issues, ending/choice coverage; plus proof, legibility, accessibility, regression, historical verification.
+## Departments (cells coordinated by the Lead / Head of Studio; full mandates, files and never-touch boundaries in `plan/agent-playbook.md` §3; research basis and org rationale in `research/drafts/2026-12-17-game-studio-departments.md`)
+
+- **Delivery & assurance:** Production & Release Management (schedule, gates, release checklist, packaging/signing/storefront readiness); Verification & Planning (independent audit + gated plan); Game Tester (QA & Playtest + metrics baseline); Exhaustive Hypothesis Tester (all decisions/hypotheses); UX & Accessibility (review-only manual a11y checklist, onboarding/clarity/legibility); Legal, Publishing & Licensing (rights/credits register, credits, privacy/EULA position, age ratings).
+- **Product craft:** History Desk; Writing Room; Game Design; Art & Interface (UI, maps, original SVG illustrations); Sound & Atmosphere (procedural audio now, recording supervision later); Localisation & LQA; Engineering (sim, UI wiring, tests, tools/DevOps/CI).
+- **Research/Assets:** free-licence photos/audio candidates, credited manifests, provenance (feeds History Desk, Art & Interface and Legal).
+- **Later, trigger-based:** Marketing & Community (store page, trailer, devlogs, community); Customer Support (folded from first public release).
+- **Not staffed as cells:** HR/Recruiting/Operations, IT, LiveOps, separate Publishing/BD/Finance/Data cells (CEO and Lead handle; Legal cell prepares drafts); UX research with real players is outside the AI studio (CEO/external testers).
+
+**Governance:** one owner per artefact directory; author ≠ approver; review-only cells (Verification & Planning, Exhaustive Hypothesis Tester, Game Tester, UX & Accessibility, Legal, Publishing & Licensing) never edit product code, tests or product docs; cells never commit/push; all commits use the CEO identity.
 
 ## Deliverables in order
 1. **Product Bible v0** — vision, pillars, quality bar, seat/era map, editorial stance, tone. For CEO approval.

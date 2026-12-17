@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { GameState, SceneBlock } from '../sim/types';
 import { theatreMapFor, theatreProfileFor } from '../content/era1961/theatre';
-import { isExposureBand } from '../sim/theatre';
+import { isExposureBand, outcomeTextFor, progressLineFor, sceneBlocksFor } from '../sim/theatre';
 import { SPEAKER_PORTRAITS } from '../content/era1961/portraits';
 import { useI18n } from '../i18n';
 import { Portrait } from './Portrait';
@@ -74,7 +74,9 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
   if (!scene || !phase || !map) return null;
 
   const outcome = profile.outcomes[progress.grade];
-  const blocks = scene.blocks;
+  const outcomeText = outcomeTextFor(profile, progress.grade, progress.exposed);
+  const progressLine = progressLineFor(profile, phase, progress.grade, progress.exposed);
+  const blocks = sceneBlocksFor(profile, scene, progress.exposed);
   const total = blocks.length;
   const shown = blocks.slice(0, Math.max(1, revealed));
   const ratio = Math.max(1, revealed) / total;
@@ -142,7 +144,7 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
                   <span>
                     {ph.points.map((pid) => map.points.find((p) => p.id === pid)?.label ?? pid).join(' · ')}
                   </span>
-                  {i === cue.phaseIndex && <p>{ph.progress[progress.grade]}</p>}
+                  {i === cue.phaseIndex && <p>{progressLineFor(profile, ph, progress.grade, progress.exposed)}</p>}
                 </li>
               ))}
             </ol>
@@ -160,7 +162,7 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
             <section className="theatre-verification" data-testid="theatre-verification">
               <h2 className="panel-title">{t('th.verify')}</h2>
               <p className="theatre-progress-line" data-testid="theatre-progress-line">
-                <strong>{t('th.progress')}:</strong> {phase.progress[progress.grade]}
+                <strong>{t('th.progress')}:</strong> {progressLine}
               </p>
               <p className="theatre-grade-row">
                 <span className="theatre-grade" data-grade={progress.grade}>
@@ -173,7 +175,7 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
                 )}
               </p>
               <p className="theatre-outcome">
-                <strong>{outcome.title}.</strong> {outcome.outcome}
+                <strong>{outcome.title}.</strong> {outcomeText}
               </p>
               {profile.secrecy === 'secreta' && (
                 <div className="theatre-secret">

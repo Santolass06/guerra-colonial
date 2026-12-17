@@ -1,4 +1,5 @@
 import { PORTRAITS } from '../content/era1961/portraits';
+import { useI18n } from '../i18n';
 
 interface PortraitProps {
   id: string;
@@ -12,12 +13,29 @@ interface PortraitProps {
  * illustrations (fictional characters or real people without a free photo) never do.
  */
 export function Portrait({ id, size = 'md', showName = false, className }: PortraitProps) {
+  const { lang } = useI18n();
   const p = PORTRAITS[id];
   if (!p) return null;
+  const art = Boolean(p.illustration);
+  const alt =
+    lang === 'en'
+      ? art
+        ? `Illustration of ${p.name}`
+        : `Portrait of ${p.name}`
+      : art
+        ? `Ilustração de ${p.name}`
+        : `Retrato de ${p.name}`;
+  const illustrationLabel = p.fictional
+    ? lang === 'en'
+      ? 'Fictional character · illustration'
+      : 'Personagem ficcional · ilustração'
+    : lang === 'en'
+      ? 'Illustration'
+      : 'Ilustração';
   return (
     <figure className={`portrait portrait-${size} ${className ?? ''}`} data-portrait={id}>
       {p.src ? (
-        <img src={p.src} alt={`Retrato de ${p.name}`} loading="lazy" />
+        <img src={p.src} alt={alt} loading="lazy" className={art ? 'portrait-art' : undefined} />
       ) : (
         <span
           className="portrait-illustration"
@@ -43,10 +61,10 @@ export function Portrait({ id, size = 'md', showName = false, className }: Portr
       )}
       <figcaption>
         {showName && <span className="portrait-name">{p.name}</span>}
-        {p.src && p.credit ? (
+        {p.credit ? (
           <span className="portrait-credit">{p.credit}</span>
         ) : (
-          <span className="portrait-credit portrait-illustration-label">{p.fictional ? 'Personagem ficcional · ilustração' : 'Ilustração'}</span>
+          <span className="portrait-credit portrait-illustration-label">{illustrationLabel}</span>
         )}
       </figcaption>
     </figure>

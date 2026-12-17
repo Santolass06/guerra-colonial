@@ -4,6 +4,7 @@ import { SCENES } from '../content/era1961/scenes';
 import { ALT_SCENES } from '../content/era1961/altEvents';
 import { ERA1961_SENTIMENTS } from '../content/era1961/sentiments';
 import { PREC_ALT_SCENES } from '../content/era1974/altEvents';
+import { theatreProfileFor } from '../content/era1961/theatre';
 import { ERA1974_SENTIMENTS } from '../content/era1974/sentiments';
 
 const PHASES: Phase[] = ['start', 'prologue', 'scene', 'briefing', 'warroom', 'report', 'theatre', 'epilogue'];
@@ -150,14 +151,17 @@ export function isValidGameState(v: unknown): v is GameState {
   if (!isValidInbox(v.inbox)) return false;
   if (!isFiniteNumber(v.secretFunds) || v.secretFunds < 0 || v.secretFunds > 400) return false;
   if (!isRecord(v.operationProgress)) return false;
-  for (const p of Object.values(v.operationProgress)) {
+  for (const [key, p] of Object.entries(v.operationProgress)) {
     if (!isRecord(p)) return false;
-    if (typeof p.opId !== 'string' || !isValidPlan(p.plan)) return false;
+    if (typeof p.opId !== 'string' || key !== p.opId || !isValidPlan(p.plan)) return false;
+    const profile = theatreProfileFor(p.opId);
+    if (!profile) return false;
     if (!Number.isInteger(p.startedTurn) || !Number.isInteger(p.resolvedTurn)) return false;
     if (!isFiniteNumber(p.score)) return false;
     if (typeof p.grade !== 'string' || !GRADES.includes(p.grade)) return false;
     if (typeof p.alternateHistory !== 'boolean' || typeof p.exposed !== 'boolean') return false;
     if (!Number.isInteger(p.phaseIndex) || (p.phaseIndex as number) < 0) return false;
+    if ((p.phaseIndex as number) > profile.phases.length) return false;
     if (p.status !== 'emCurso' && p.status !== 'concluida') return false;
     if (!isFiniteNumber(p.exposureRisk) || p.exposureRisk < 0 || p.exposureRisk > 100) return false;
     if (p.coverStory !== undefined && typeof p.coverStory !== 'string') return false;
@@ -165,6 +169,14 @@ export function isValidGameState(v: unknown): v is GameState {
   if (!Array.isArray(v.theatreQueue)) return false;
   for (const cue of v.theatreQueue) {
     if (!isRecord(cue) || typeof cue.opId !== 'string' || typeof cue.sceneId !== 'string' || !Number.isInteger(cue.phaseIndex)) return false;
+    const profile = theatreProfileFor(cue.opId);
+    if (!profile) return false;
+    const progress = (v.operationProgress as Record<string, unknown>)[cue.opId];
+    if (!isRecord(progress)) return false;
+    const scene = profile.scenes[cue.sceneId];
+    if (!scene || scene.opId !== cue.opId) return false;
+    if (scene.phaseIndex !== cue.phaseIndex) return false;
+    if (profile.phases[cue.phaseIndex as number]?.sceneId !== cue.sceneId) return false;
   }
 
   // Referential integrity for the interactive phases.

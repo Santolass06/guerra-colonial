@@ -72,6 +72,12 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         sucesso: '26 prisioneiros libertados e a sede do PAIGC e lanchas destruídas; Touré sobreviveu e Cabral estava ausente; a operação foi exposta e condenada.',
         excepcional: 'História alternativa: Touré é deposto e uma junta guineense pede negociações; o PAIGC perde Conacri como base segura.',
       },
+      progressHidden: {
+        parcial: 'Vinte e seis prisioneiros foram libertados, mas com perdas pesadas e instalações do PAIGC intactas; Touré sobreviveu, Cabral estava fora do País e a cobertura aguentou-se sem crédito público.',
+        historico: '26 prisioneiros libertados (incl. Lobato); Touré sobreviveu; Cabral estava ausente; MiGs inoperantes; rádio não calada; retirada às 04:30 com 3 mortos e 9 feridos portugueses; a cobertura aguentou-se sem crédito público.',
+        sucesso: '26 prisioneiros libertados e a sede do PAIGC e lanchas destruídas; Touré sobreviveu e Cabral estava ausente; a cobertura aguentou-se e não há crédito público.',
+        excepcional: 'História alternativa: Touré é deposto e uma junta guineense pede negociações; o PAIGC perde Conacri como base segura; a cobertura aguentou-se e não há crédito público.',
+      },
     },
     {
       id: 'marverde_eco',
@@ -86,6 +92,12 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         historico: 'A 8 de Dezembro, a Resolução 290 do Conselho de Segurança condena Portugal (11–0–4); a OUA condena em Lagos a 11; Lisboa mantém a negação e não reclama crédito público; a Guiné lança uma grande purga.',
         sucesso: 'A operação é exposta: Resolução 290, OUA e imprensa internacional condenam Portugal; Lisboa nega e não obtém qualquer crédito público.',
         excepcional: 'História alternativa: com Conacri em convulsão, a ONU e a OUA dividem-se; a URSS e Cuba exigem uma resposta e o risco de guerra regional sobe.',
+      },
+      progressHidden: {
+        parcial: 'A cobertura aguentou-se: Lisboa mantém a negação, não há crédito público nem resolução em Nova Iorque; em Conacri, a Guiné lança uma purga e acusa Portugal sem provas.',
+        historico: 'A cobertura aguentou-se: Lisboa mantém a negação, não há crédito público nem resolução em Nova Iorque; em Conacri, a Guiné lança uma grande purga.',
+        sucesso: 'A cobertura aguentou-se: Lisboa mantém a negação, não há resolução em Nova Iorque nem crédito público; a imprensa internacional não confirma a autoria portuguesa.',
+        excepcional: 'História alternativa: a cobertura aguentou-se e não há crédito público; com Conacri em convulsão, a URSS e Cuba exigem uma resposta e o risco de guerra regional sobe.',
       },
     },
   ],
@@ -106,6 +118,8 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       title: 'Metade do objectivo',
       outcome:
         'Os 26 prisioneiros são libertados, mas a força sofre perdas pesadas e as instalações do PAIGC ficam intactas. Touré sobrevive e Cabral está fora do País; a operação é exposta e condenada.',
+      outcomeHidden:
+        'Os 26 prisioneiros são libertados, mas a força sofre perdas pesadas e as instalações do PAIGC ficam intactas. Touré sobrevive e Cabral está fora do País; a cobertura aguentou-se e não há crédito público.',
       effects: {
         guine: { controlo: 0.4, guerrilha: -0.1 },
         meters: { internacional: -0.6 },
@@ -117,6 +131,8 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       title: 'Conacri, 22 de novembro de 1970',
       outcome:
         'Vinte e seis prisioneiros portugueses são libertados, incluindo o sargento-piloto António Lobato. Sékou Touré sobrevive, Amílcar Cabral está ausente, os MiG não levantam, a rádio não é calada e não há levantamento popular. A força retira-se às 04:30 com 3 mortos e 9 feridos.',
+      outcomeHidden:
+        'Vinte e seis prisioneiros portugueses são libertados, incluindo o sargento-piloto António Lobato. Sékou Touré sobrevive, Amílcar Cabral está ausente, os MiG não levantam, a rádio não é calada e não há levantamento popular. A força retira-se às 04:30 com 3 mortos e 9 feridos; a cobertura aguentou-se e não há crédito público.',
       effects: {
         guine: { controlo: 0.8, guerrilha: -0.3 },
         flags: { marVerdeFeito: true },
@@ -127,6 +143,8 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       title: 'Conacri: golpe falhado, dano maior',
       outcome:
         'Os 26 prisioneiros são libertados e a sede do PAIGC e lanchas são destruídas. Touré sobrevive e Cabral está ausente, mas a rede do PAIGC em Conacri sai abalada. A operação é exposta e condenada.',
+      outcomeHidden:
+        'Os 26 prisioneiros são libertados e a sede do PAIGC e lanchas são destruídas. Touré sobrevive e Cabral está ausente, mas a rede do PAIGC em Conacri sai abalada; a cobertura aguentou-se e não há crédito público.',
       effects: {
         guine: { controlo: 1.6, guerrilha: -0.9 },
         meters: { internacional: -0.6 },
@@ -138,6 +156,8 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       title: 'Conacri muda de regime',
       outcome:
         'História alternativa: com a informação reforçada e o apoio estrangeiro, o assalto derruba Sékou Touré e uma junta guineense pede negociações. O PAIGC perde Conacri como base segura; a URSS e Cuba falam de guerra regional e a ONU entra em crise.',
+      outcomeHidden:
+        'História alternativa: com a informação reforçada e o apoio estrangeiro, o assalto derruba Sékou Touré e uma junta guineense pede negociações. O PAIGC perde Conacri como base segura; a cobertura aguentou-se e não há crédito público; a URSS e Cuba falam de guerra regional.',
       effects: {
         guine: { controlo: 3.0, guerrilha: -2.4 },
         meters: { internacional: -1.3, exercito: 0.5 },
@@ -214,6 +234,22 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         {
           kind: 'narrator',
           text: 'Em Lisboa, a cobertura oficial aguenta: não há crédito público para a operação, nem para os fuzileiros que lá estiveram. Lá fora, a condenação é clara; em Conacri, a base do PAIGC fica abalada mas não destruída. O que se passou naquela noite só anos mais tarde começará a ser escrito com o nome que teve: Mar Verde.',
+        },
+      ],
+      hiddenBlocks: [
+        {
+          kind: 'narrator',
+          text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: dezenas de executados e centenas de sentenças, incluindo sentenças à revelia contra exilados. As acusações guineenses não encontram eco internacional: em Nova Iorque e em Lagos, a negação de Lisboa aguenta-se sem resolução nem campanha contra Portugal.',
+        },
+        {
+          kind: 'speech',
+          speaker: 'Delegado português',
+          role: 'Representação de Portugal na ONU · personagem ficcional',
+          text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português rejeita as acusações de um regime que prende e mata os seus próprios cidadãos.',
+        },
+        {
+          kind: 'narrator',
+          text: 'Em Lisboa, a cobertura oficial aguenta: não há crédito público para a operação, nem para os fuzileiros que lá estiveram. Em Conacri, a base do PAIGC fica abalada mas não destruída; em Nova Iorque, a delegação portuguesa mantém a negação e não há qualquer campanha contra Lisboa. O que se passou naquela noite só anos mais tarde começará a ser escrito com o nome que teve: Mar Verde.',
         },
       ],
     },

@@ -253,7 +253,23 @@ export function getEnding(id: EndingId, state: GameState): EndingDef {
   if (f.maroscaExposta || f.maroscaFeita) extra.push('Wiriyamu fica na memória do mundo como o nome que Portugal nunca soube ter: a represália de Tete pesa mais do que qualquer vitória.');
   if (f.planoSenghorAceite && legacyId !== 'acordo') extra.push('O plano de Senghor continua em cima da mesa por cumprir.');
   if (f.noGordioFeito) extra.push('Nó Górdio foi apresentado como vitória em 1970: as bases estavam vazias e a FRELIMO reapareceu em Tete.');
-  if (f.marVerdeFeito) extra.push('Mar Verde libertou 26 prisioneiros e deixou Touré no poder, com a OUA e a ONU a condenar Portugal.');
+  if (f.marVerdeFeito) {
+    if (f.marVerdeFalhou) {
+      extra.push('Mar Verde falhou em Conacri: os 26 prisioneiros não foram libertados e Lisboa ficou sem cobertura.');
+    } else if (f.marVerdeExposto) {
+      extra.push(
+        f.marVerdeExcepcional
+          ? 'Mar Verde derrubou Sékou Touré (história alternativa), mas a operação foi exposta e a OUA e a ONU condenaram Portugal.'
+          : 'Mar Verde libertou 26 prisioneiros e deixou Touré no poder, com a OUA e a ONU a condenar Portugal.',
+      );
+    } else {
+      extra.push(
+        f.marVerdeExcepcional
+          ? 'Mar Verde derrubou Sékou Touré (história alternativa) e a cobertura aguentou-se: não há crédito público para a operação.'
+          : 'Mar Verde libertou 26 prisioneiros e deixou Touré no poder; a cobertura aguentou-se e não há crédito público para a operação.',
+      );
+    }
+  }
   if (f.sucessor1968) extra.push('O sucessor nomeado por Américo Tomás em 1968 governou até ao fim — e entra na História com o peso que esse tempo lhe der.');
   return { ...def, paragraphs, seeds: [...def.seeds, ...extra] };
 }

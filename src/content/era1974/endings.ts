@@ -128,6 +128,7 @@ export function computePrecEndingId(state: GameState): PrecEndingId {
   if (
     f.precCoroaAceita === true ||
     f.precPresidenteForte === true ||
+    f.precTutelaMilitar === true ||
     (f.precSpinolaForte === true && f.precSpinolaCaiu !== true && !noke)
   ) {
     return 'presidencialismo-spinolista';

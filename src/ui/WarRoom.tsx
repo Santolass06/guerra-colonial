@@ -40,6 +40,7 @@ import {
   planSecretCost,
   planTreasuryCost,
   scoreOperation,
+  validateOperationPlan,
 } from '../sim/theatre';
 import type { FundingSource, IntelLevel, OperationPlan } from '../sim/types';
 
@@ -50,6 +51,15 @@ interface WarRoomProps {
 }
 
 const MAX_CONTINGENTE = 30;
+
+const PLAN_ERROR_KEYS: Record<string, I18nKey> = {
+  'Fonte de recursos não permitida para esta operação': 'th.planError.funding',
+  'Comandante inválido': 'th.planError.commander',
+  'Nível de informação inválido': 'th.planError.intel',
+  'Operação secreta exige uma cobertura válida': 'th.planError.cover',
+  'Fundos reservados insuficientes': 'th.planError.reservados',
+  'Apoio estrangeiro indisponível com Internacional abaixo de 35': 'th.planError.estrangeiro',
+};
 
 function fmt(n: number): string {
   return Math.round(n).toLocaleString('pt-PT');
@@ -79,6 +89,10 @@ function adjustMix<K extends string>(rec: Record<K, number>, keys: readonly K[],
 
 export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
   const { lang, t } = useI18n();
+  const planErrorLabel = (reason: string): string => {
+    const key = PLAN_ERROR_KEYS[reason];
+    return key ? t(key) : reason;
+  };
   const [orders, setOrders] = useState<Orders>(() => emptyOrders());
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
@@ -457,11 +471,21 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
               );
               const scored = scoreOperation(profile, plan, ctx);
               const forecastKey: I18nKey =
-                scored.score >= 63 ? 'th.forecast.solid' : scored.score >= 40 ? 'th.forecast.uncertain' : 'th.forecast.weak';
+                scored.grade === 'sucesso' || scored.grade === 'excepcional'
+                  ? 'th.forecast.solid'
+                  : scored.grade === 'historico'
+                    ? 'th.forecast.uncertain'
+                    : 'th.forecast.weak';
               const risk = exposureRiskFor(profile, plan);
               const riskKey = `th.risk.${isExposureBand(risk)}` as I18nKey;
               const treasury = planTreasuryCost(op.cost, profile, plan);
               const secret = planSecretCost(op.cost, profile, plan);
+              const validation = {
+                secretFunds: state.secretFunds,
+                internacional: state.meters.internacional,
+                opCost: op.cost,
+              };
+              const planError = validateOperationPlan(profile, plan, validation);
               return (
                 <div className="op-plan-panel" data-plan-panel={opId} key={opId}>
                   <h4 className="op-plan-title">
@@ -477,22 +501,33 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                   <div className="plan-group">
                     <span className="plan-group-label">{t('th.funding')}</span>
                     <div className="plan-options">
-                      {profile.fundingAllowed.map((f) => (
-                        <button
-                          key={f}
-                          type="button"
-                          className={`plan-option ${plan.funding === f ? 'is-selected' : ''}`}
-                          aria-pressed={plan.funding === f}
-                          data-plan-funding={f}
-                          onClick={() => {
-                            sfx('tick');
-                            setPlan(opId, { funding: f as FundingSource });
-                          }}
-                        >
-                          {t(`th.funding.${f}` as I18nKey)}
-                          <small>{t(`th.fundingNote.${f}` as I18nKey)}</small>
-                        </button>
-                      ))}
+                      {profile.fundingAllowed.map((f) => {
+                        const reason = validateOperationPlan(
+                          profile,
+                          { ...plan, funding: f as FundingSource },
+                          validation,
+                        );
+                        return (
+                          <button
+                            key={f}
+                            type="button"
+                            className={`plan-option ${plan.funding === f ? 'is-selected' : ''}`}
+                            aria-pressed={plan.funding === f}
+                            data-plan-funding={f}
+                            disabled={reason !== null}
+                            onClick={() => {
+                              sfx('tick');
+                              setPlan(opId, { funding: f as FundingSource });
+                            }}
+                          >
+                            {t(`th.funding.${f}` as I18nKey)}
+                            <small>
+                              {t(`th.fundingNote.${f}` as I18nKey)}
+                              {reason ? ` · ${t('th.optionUnavailable')}: ${planErrorLabel(reason)}` : ''}
+                            </small>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                   <div className="plan-group">
@@ -541,27 +576,46 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                     <div className="plan-group">
                       <span className="plan-group-label">{t('th.cover')}</span>
                       <div className="plan-options">
-                        {profile.exposure.coverOptions.map((c) => (
-                          <button
-                            key={c.id}
-                            type="button"
-                            className={`plan-option ${plan.cover === c.id ? 'is-selected' : ''}`}
-                            aria-pressed={plan.cover === c.id}
-                            data-plan-cover={c.id}
-                            onClick={() => {
-                              sfx('tick');
-                              setPlan(opId, { cover: c.id });
-                            }}
-                          >
-                            {c.label}
-                            <small>{c.note}</small>
-                          </button>
-                        ))}
+                        {profile.exposure.coverOptions.map((c) => {
+                          const reason = validateOperationPlan(profile, { ...plan, cover: c.id }, validation);
+                          return (
+                            <button
+                              key={c.id}
+                              type="button"
+                              className={`plan-option ${plan.cover === c.id ? 'is-selected' : ''}`}
+                              aria-pressed={plan.cover === c.id}
+                              data-plan-cover={c.id}
+                              disabled={reason !== null}
+                              onClick={() => {
+                                sfx('tick');
+                                setPlan(opId, { cover: c.id });
+                              }}
+                            >
+                              {c.label}
+                              <small>
+                                {c.note}
+                                {reason ? ` · ${t('th.optionUnavailable')}: ${planErrorLabel(reason)}` : ''}
+                              </small>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
+                  {planError && (
+                    <p className="warn-line op-plan-error" data-testid="plan-error" data-plan-error={opId}>
+                      {t('th.planError')}: {planErrorLabel(planError)}
+                    </p>
+                  )}
                   <p className="plan-summary">
-                    <strong>{t('th.forecast')}:</strong> {t(forecastKey)} · <strong>{t('th.risk')}:</strong> {t(riskKey)} ·{' '}
+                    <strong>{t('th.forecast')}:</strong> {t(forecastKey)}
+                    {profile.secrecy === 'secreta' && (
+                      <>
+                        {' · '}
+                        <strong>{t('th.risk')}:</strong> {t(riskKey)}
+                      </>
+                    )}
+                    {' · '}
                     <strong>{t('th.treasuryCost')}:</strong> {treasury}
                     {secret > 0 ? ` · ${t('th.secretFunds')}: ${secret}` : ''}
                   </p>

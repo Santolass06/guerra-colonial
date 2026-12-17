@@ -88,6 +88,7 @@ export default function App() {
   const toastTimer = useRef<number | null>(null);
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
   const lastAdvanceRef = useRef(-Infinity);
+  const lastTheatreRef = useRef(-Infinity);
   const lastCouncilRef = useRef(-Infinity);
   const tr = (key: I18nKey) => translate(settings.lang, key);
 
@@ -327,8 +328,8 @@ export default function App() {
 
   const onNextTheatre = useCallback(() => {
     const now = performance.now();
-    if (now - lastAdvanceRef.current < 450) return;
-    lastAdvanceRef.current = now;
+    if (now - lastTheatreRef.current < 450) return;
+    lastTheatreRef.current = now;
     sfx('page');
     setState((prev) => {
       const next = nextTheatreCue(prev);

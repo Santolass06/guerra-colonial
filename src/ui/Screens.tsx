@@ -6,7 +6,7 @@ import { bondStats } from '../content/era1961/relations';
 import { ERA1961_SENTIMENTS } from '../content/era1961/sentiments';
 import { ERA1974_SENTIMENTS } from '../content/era1974/sentiments';
 import { SENTIMENT_BANDS, sentimentBand } from '../sim/sentiments';
-import { isExposureBand } from '../sim/theatre';
+import { isExposureBand, progressLineFor } from '../sim/theatre';
 import { theatreProfileFor } from '../content/era1961/theatre';
 import { PREC_START_TURN } from '../sim/engine';
 import { PREC_ENDING_IDS } from '../content/era1974/endings';
@@ -303,7 +303,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
                   const profile = theatreProfileFor(prog.opId);
                   if (!profile) return null;
                   const phase = profile.phases[Math.max(0, Math.min(prog.phaseIndex - 1, profile.phases.length - 1))];
-                  const line = phase ? phase.progress[prog.grade] : '';
+                  const line = phase ? progressLineFor(profile, phase, prog.grade, prog.exposed) : '';
                   const riskKey = `th.risk.${isExposureBand(prog.exposureRisk)}` as I18nKey;
                   return (
                     <div className="theatre-op-row" key={prog.opId} data-theatre-op={prog.opId}>

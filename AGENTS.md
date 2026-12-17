@@ -13,8 +13,8 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 - `src/sim/`: headless deterministic engine (turns 0–34, feelings/sentiments, persistence, prec resolution).
 - `src/content/era1961/`, `src/content/era1974/`: PT narrative (scenes, requests, briefings, endings, codex, alt events).
 - `src/ui/`, `src/i18n.tsx`, `src/audio/`: React UI (incl. `PrecCouncil.tsx`), PT/EN dictionary, procedural audio.
-- `tests/`: Vitest (12 suites, incl. `prec`, `i18n-prec`, `sentiments`, `agent-docs`); `scripts/proof.mjs`: Playwright proof; `scripts/a11y-audit.mjs`.
-- `plan/`: context, playbook, lessons, decisions, charter, designs; `research/`: history, QA, sources; `proof/`: screenshots + `summary.json`.
+- `tests/`: Vitest (17 suites, incl. `prec`, `i18n-prec`, `i18n-scenes`, `i18n-codex`, `sentiments`, `theatre`, `agent-docs`); `scripts/proof.mjs`: Playwright proof; `scripts/a11y-audit.mjs`.
+- `plan/`: context, playbook, lessons, decisions, charter, designs, verification plans, release/publishing docs; `research/`: history, QA, sources, drafts, ux, ops, assets; `proof/`: screenshots + `summary.json`.
 
 ## Commands
 
@@ -25,11 +25,11 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 
 ## Non-negotiable rules
 
-1. **Roles and subagents:** delegate by default (`plan/agent-playbook.md`). Use the standing cells — Verification & Planning, Exhaustive Hypothesis Tester, Game Tester, History Desk, Writing Room, Game Design, Art & Interface, Engineering, Localisation, Sound & Atmosphere, Research/Assets. The **Lead** coordinates, reviews, integrates and verifies; does not do everything alone. Subagents never commit/push or edit product code unless assigned. Parallelise non-overlapping work; never poll.
+1. **Roles and subagents:** delegate by default (`plan/agent-playbook.md` §3). Standing cells — Production & Release Management, Verification & Planning, Exhaustive Hypothesis Tester, Game Tester, UX & Accessibility, Legal, Publishing & Licensing, History Desk, Writing Room, Game Design, Art & Interface, Engineering, Localisation & LQA, Sound & Atmosphere, Research/Assets. Later (trigger-based): Marketing & Community; Customer Support. The **Lead** (Studio Director / Head of Studio) owns the CEO interface, onboarding, coordination, integration and verification; does not do everything alone. Subagents never commit/push or edit product code unless assigned. Parallelise non-overlapping work; never poll.
 2. **CEO:** André Santos (GitHub `Santolass06`). Talk to him in European Portuguese pre-AO90; short product briefings with evidence, decisions taken alone, current state and next step. Never sign commits or docs as “Studio Director”.
 3. **Push identity:** commits and pushes use `André Santos <152297920+Santolass06@users.noreply.github.com>` via repo-local git config and `gh` auth `Santolass06`; remote `git@github.com:Santolass06/guerra-colonial.git` (public).
 4. **Language:** repo docs/code in English; product text in PT pre-1990; no post-AO90 spellings anywhere in `src` (`tests/orthography.test.ts`). EN is per-item with fallback and visible notice. Never mention Suzerain/HOI4 in product copy.
-5. **History:** research, never memory; cite sources; both sides seriously; flag fiction/alternate history. Real photos need photographer credit; fictional/illustrated none. RTP: credited outbound links only, no media without a written licence.
+5. **History & media:** research, never memory; cite sources; both sides seriously; flag fiction/alternate history. Real photos need photographer credit; fictional/illustrated none (original SVG illustrations where no free photo). Media policy D16 free-first: no paid RTP licence/quote, no RTP media embeds; credited outbound links only; freely licensed PD/CC media with credit from other sources are welcome.
 6. **Evidence gate before commit:** `npm run check` + `npm run proof` (if gameplay/UI/content changed), update docs (`README.md`, `plan/CONTEXT.md`, `plan/lessons.md`), commit and push with the CEO identity, report the commit hash and results.
-7. **One home per fact:** state → `plan/CONTEXT.md`; mistakes → `plan/lessons.md`; decisions → `plan/decisions.md`; behaviour/roles → `plan/agent-playbook.md`; designs → `plan/*.md`.
+7. **One home per fact:** state → `plan/CONTEXT.md`; mistakes → `plan/lessons.md`; decisions → `plan/decisions.md`; behaviour/roles → `plan/agent-playbook.md`; designs → `plan/*.md`; schedules/release → `plan/release-*.md`; licences/credits → `research/sources/` + `plan/publishing-*.md`; UX/a11y reviews → `research/ux/`.
 8. **Quality bar:** `plan/quality-bar.md`; ask the CEO only about blocking product/taste/budget/licence decisions — otherwise decide, record and continue.

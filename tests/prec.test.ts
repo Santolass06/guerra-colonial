@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   afterReport,
   advanceScene,
+  applyEffect,
   chooseOption,
   createInitialState,
   currentScene,
@@ -109,6 +110,33 @@ const PREC_ANSWERS: Record<string, string> = {
   req_prec_constituicao: 'compromisso',
   req_prec_presidencia: 'eleicoes',
 };
+
+function playPrecPeriod(
+  state: GameState,
+  scenePicks: Record<string, string>,
+  requestPicks: Record<string, string>,
+): GameState {
+  let s = enterScenes(state, state.turn);
+  let guard = 0;
+  while (s.phase === 'scene') {
+    const scene = currentScene(s);
+    if (!scene) throw new Error('scene phase without scene');
+    const pick = scenePicks[scene.id] ?? scene.choices[0].id;
+    expect(scene.choices.some((c) => c.id === pick), `unknown pick ${scene.id}:${pick}`).toBe(true);
+    s = chooseOption(s, pick);
+    s = advanceScene(s);
+    if (++guard > 20) throw new Error('stuck in PREC scenes');
+  }
+  expect(s.phase).toBe('warroom');
+  const o = emptyOrders();
+  for (const req of requestsForTurn(state.turn)) {
+    const pick = requestPicks[req.id] ?? req.options[0].id;
+    expect(req.options.some((x) => x.id === pick), `unknown answer ${req.id}:${pick}`).toBe(true);
+    o.answers[req.id] = pick;
+  }
+  expect(validateOrders(s, o)).toEqual([]);
+  return resolveTurn(s, o).state;
+}
 
 function playPrec(state30: GameState): GameState {
   let s = state30;
@@ -470,5 +498,179 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     expect(isValidGameState({ ...s, sentiments: { ...s.sentiments, comunistas: 101 } })).toBe(false);
     expect(isValidGameState({ ...s, turn: 35 })).toBe(false);
     expect(SCENES.some((x) => x.id === 'p_santa_maria' && x.turn === -1)).toBe(true);
+  });
+  it('resolves contradictory PREC flag families last-choice-wins without clearing same-side synonyms', () => {
+    const apply = (initial: Record<string, boolean>, incoming: Record<string, boolean>) =>
+      applyEffect({ ...precState(34), flags: { precAtivo: true, precChegada: 'abril', ...initial } }, { flags: incoming }).flags;
+    let f = apply({ precConstituicaoCompromisso: true }, { precConstituicaoConservadora: true });
+    expect(f.precConstituicaoCompromisso).toBeUndefined();
+    expect(f.precConstituicaoConservadora).toBe(true);
+    f = apply({ precConstituicaoConservadora: true }, { precConstituicaoRevolucionaria: true });
+    expect(f.precConstituicaoConservadora).toBeUndefined();
+    expect(f.precConstituicaoRevolucionaria).toBe(true);
+    f = apply({ precCamposRetornados: true }, { precAcolhimentoRetornados: true, precIntegracaoRetornados: true });
+    expect(f.precCamposRetornados).toBeUndefined();
+    expect(f.precAcolhimentoRetornados).toBe(true);
+    expect(f.precIntegracaoRetornados).toBe(true);
+    f = apply(
+      { precIntegracaoRetornados: true, precAcolhimentoRetornados: true },
+      { precCamposRetornados: true },
+    );
+    expect(f.precIntegracaoRetornados).toBeUndefined();
+    expect(f.precAcolhimentoRetornados).toBeUndefined();
+    expect(f.precCamposRetornados).toBe(true);
+    f = apply({ precGovernoPS: true, precRespeitarEleicoes: true }, { precPoderPartilhado: true, precPartilhaPoder: true });
+    expect(f.precGovernoPS).toBeUndefined();
+    expect(f.precRespeitarEleicoes).toBeUndefined();
+    expect(f.precPoderPartilhado).toBe(true);
+    expect(f.precPartilhaPoder).toBe(true);
+    f = apply({ precPoderPartilhado: true, precPartilhaPoder: true }, { precFrentePopular: true });
+    expect(f.precPoderPartilhado).toBeUndefined();
+    expect(f.precPartilhaPoder).toBeUndefined();
+    expect(f.precFrentePopular).toBe(true);
+    f = apply({ precEleicoes1976: true }, { precTutelaMilitar: true });
+    expect(f.precEleicoes1976).toBeUndefined();
+    expect(f.precTutelaMilitar).toBe(true);
+    f = apply({ precTutelaMilitar: true }, { precPresidenteForte: true });
+    expect(f.precTutelaMilitar).toBeUndefined();
+    expect(f.precPresidenteForte).toBe(true);
+    f = apply({ precFirmezaDemocratica: true, precLegalidadeDemocratica: true }, { precEstadoEmergencia: true });
+    expect(f.precFirmezaDemocratica).toBeUndefined();
+    expect(f.precLegalidadeDemocratica).toBeUndefined();
+    expect(f.precEstadoEmergencia).toBe(true);
+    f = apply({ precEstadoSitio: true }, { precEstadoEmergencia: true });
+    expect(f.precEstadoSitio).toBe(true);
+    expect(f.precEstadoEmergencia).toBe(true);
+    f = apply({ precEstadoSitio: true, precEstadoEmergencia: true }, { precMobilizacaoEsquerda: true });
+    expect(f.precEstadoSitio).toBeUndefined();
+    expect(f.precEstadoEmergencia).toBeUndefined();
+    expect(f.precMobilizacaoEsquerda).toBe(true);
+    f = apply({ precProtecaoIgreja: true }, { precPactoNorte: true });
+    expect(f.precProtecaoIgreja).toBeUndefined();
+    expect(f.precPactoNorte).toBe(true);
+    f = apply({ precProtecaoIgreja: true, precPactoNorte: true }, { precRepressaoNorte: true });
+    expect(f.precProtecaoIgreja).toBeUndefined();
+    expect(f.precPactoNorte).toBeUndefined();
+    expect(f.precRepressaoNorte).toBe(true);
+    f = apply({ precNoveVitoria: true }, { precNoveNegociado: true });
+    expect(f.precNoveVitoria).toBeUndefined();
+    expect(f.precNoveNegociado).toBe(true);
+    f = apply({ precNoveNegociado: true }, { precRadicaisVitoria: true });
+    expect(f.precNoveNegociado).toBeUndefined();
+    expect(f.precRadicaisVitoria).toBe(true);
+    f = apply({ precSpinolaForte: true }, { precSpinolaCaiu: true });
+    expect(f.precSpinolaForte).toBeUndefined();
+    expect(f.precSpinolaCaiu).toBe(true);
+    f = apply({ precSpinolaCaiu: true }, { precCostaGomes: true });
+    expect(f.precSpinolaCaiu).toBeUndefined();
+    expect(f.precCostaGomes).toBe(true);
+    f = apply({ precNacionalizacao: true }, { prec11MarModerado: true });
+    expect(f.precNacionalizacao).toBeUndefined();
+    expect(f.prec11MarModerado).toBe(true);
+    f = apply({ precNacionalizacao: true, prec11MarModerado: true }, { precCopconForte: true });
+    expect(f.precNacionalizacao).toBeUndefined();
+    expect(f.prec11MarModerado).toBeUndefined();
+    expect(f.precCopconForte).toBe(true);
+  });
+
+  it('lets the later PREC scene or request choice win and keeps report and ending narrative in agreement', () => {
+    const retornados = playPrecPeriod(
+      precState(32),
+      { p32_descolonizacao: 'integrar' },
+      { req_prec_retornados: 'campos' },
+    );
+    expect(retornados.flags.precCamposRetornados).toBe(true);
+    expect(retornados.flags.precIntegracaoRetornados).toBeUndefined();
+    expect(retornados.flags.precAcolhimentoRetornados).toBeUndefined();
+    const retornadosReport = retornados.reports[retornados.reports.length - 1].narrative.join(' ');
+    expect(retornadosReport).toContain('centros de triagem e campos temporários');
+    expect(retornadosReport).not.toContain('centros de acolhimento');
+    const retornadosSeeds = getPrecEnding('democracia1976', retornados).seeds.join(' ');
+    expect(retornadosSeeds).toContain('campos temporários');
+    expect(retornadosSeeds).not.toContain('plano nacional');
+
+    const governo = playPrecPeriod(
+      precState(32),
+      { p32_constituinte: 'partilhar_poder' },
+      { req_prec_resultados: 'governar_ps' },
+    );
+    expect(governo.flags.precGovernoPS).toBe(true);
+    expect(governo.flags.precRespeitarEleicoes).toBe(true);
+    expect(governo.flags.precPoderPartilhado).toBeUndefined();
+    expect(governo.flags.precPartilhaPoder).toBeUndefined();
+    const governoReport = governo.reports[governo.reports.length - 1].narrative.join(' ');
+    expect(governoReport).toContain('resultado das urnas foi respeitado');
+    expect(governoReport).not.toContain('partilhou o poder');
+
+    const governoInverso = playPrecPeriod(
+      precState(32),
+      { p32_constituinte: 'respeitar_urnas' },
+      { req_prec_resultados: 'partilhar' },
+    );
+    expect(governoInverso.flags.precPartilhaPoder).toBe(true);
+    expect(governoInverso.flags.precPoderPartilhado).toBeUndefined();
+    expect(governoInverso.flags.precGovernoPS).toBeUndefined();
+    expect(governoInverso.flags.precRespeitarEleicoes).toBeUndefined();
+    const governoInversoReport = governoInverso.reports[governoInverso.reports.length - 1].narrative.join(' ');
+    expect(governoInversoReport).toContain('Governo partilhou o poder');
+    expect(governoInversoReport).not.toContain('resultado das urnas foi respeitado');
+
+    const verao = playPrecPeriod(
+      precState(33),
+      { p33_verao_quente: 'defender_legalidade' },
+      { req_prec_verao: 'mobilizar' },
+    );
+    expect(verao.flags.precMobilizacaoEsquerda).toBe(true);
+    expect(verao.flags.precFirmezaDemocratica).toBeUndefined();
+    expect(verao.flags.precLegalidadeDemocratica).toBeUndefined();
+    const veraoReport = verao.reports[verao.reports.length - 1].narrative.join(' ');
+    expect(veraoReport).toContain('Trabalhadores e milícias de esquerda mobilizaram-se');
+    expect(veraoReport).not.toContain('defendeu a legalidade democrática');
+
+    const emergencia = playPrecPeriod(
+      precState(33),
+      { p33_verao_quente: 'estado_sitio' },
+      { req_prec_verao: 'emergencia' },
+    );
+    expect(emergencia.flags.precEstadoSitio).toBe(true);
+    expect(emergencia.flags.precEstadoEmergencia).toBe(true);
+    expect(emergencia.reports[emergencia.reports.length - 1].narrative.join(' ')).toContain(
+      'estado de emergência e as tropas ocuparam o Norte',
+    );
+
+    const constituicao = playPrecPeriod(
+      precState(34),
+      { p34_constituicao: 'constituicao_revolucionaria' },
+      { req_prec_constituicao: 'revisao' },
+    );
+    expect(constituicao.flags.precConstituicaoConservadora).toBe(true);
+    expect(constituicao.flags.precConstituicaoRevolucionaria).toBeUndefined();
+    expect(computePrecEndingId(constituicao)).toBe('ordem-conservadora');
+    const constituicaoReport = constituicao.reports[constituicao.reports.length - 1].narrative.join(' ');
+    expect(constituicaoReport).toContain('revisão conservadora');
+    expect(constituicaoReport).not.toContain('transição para o socialismo');
+
+    const presidencia = playPrecPeriod(
+      precState(34),
+      { p34_eleicoes_1976: 'tutela_militar' },
+      { req_prec_presidencia: 'eleicoes' },
+    );
+    expect(presidencia.flags.precEleicoes1976).toBe(true);
+    expect(presidencia.flags.precTutelaMilitar).toBeUndefined();
+    const presidenciaReport = presidencia.reports[presidencia.reports.length - 1].narrative.join(' ');
+    expect(presidenciaReport).toContain('votou nas primeiras legislativas livres em cinquenta anos');
+    expect(presidenciaReport).not.toContain('democracia nasce de fachada');
+
+    const tutela = playPrecPeriod(
+      precState(34),
+      { p34_eleicoes_1976: 'eleicoes_1976' },
+      { req_prec_presidencia: 'tutela' },
+    );
+    expect(tutela.flags.precTutelaMilitar).toBe(true);
+    expect(tutela.flags.precEleicoes1976).toBeUndefined();
+    expect(computePrecEndingId(tutela)).toBe('presidencialismo-spinolista');
+    const tutelaReport = tutela.reports[tutela.reports.length - 1].narrative.join(' ');
+    expect(tutelaReport).toContain('democracia nasce de fachada');
+    expect(tutelaReport).not.toContain('votou nas primeiras legislativas livres em cinquenta anos');
   });
 });

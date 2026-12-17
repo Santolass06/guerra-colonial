@@ -1,9 +1,11 @@
 export interface PortraitDef {
   id: string;
   name: string;
-  /** Path to a freely licensed historical photograph (with credit) — or undefined for illustrations. */
+  /** Path to a freely licensed historical photograph (with credit) or an original illustration (illustration: true, no photographer credit). */
   src?: string;
   credit?: string;
+  /** True for original illustrated portraits (SVG): no photographer credit; captions read Ilustração / Personagem ficcional · ilustração. */
+  illustration?: boolean;
   /** Monogram for illustrated portraits (fictional characters, or real people without a free photo). */
   initials: string;
   tone: string;
@@ -80,15 +82,64 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     tone: '#2e3d3a',
   },
   // Illustrations only (no photographer credit)
-  moniz: { id: 'moniz', name: 'Júlio Botelho Moniz', initials: 'BM', tone: '#4b3a2a' },
-  nogueira: { id: 'nogueira', name: 'Alberto Franco Nogueira', initials: 'FN', tone: '#2f3f4a' },
-  caetano: { id: 'caetano', name: 'Marcelo Caetano', initials: 'MC', tone: '#3a3a36' },
-  vassalo: { id: 'vassalo', name: 'Manuel Vassalo e Silva', initials: 'VS', tone: '#3f3a2c' },
-  liborio: { id: 'liborio', name: 'General Monteiro Libório', initials: 'ML', tone: '#3a4034' },
+  moniz: {
+    id: 'moniz',
+    name: 'Júlio Botelho Moniz',
+    src: '/portraits/moniz.jpg',
+    credit: 'Fotografia: autor desconhecido · domínio público',
+    initials: 'BM',
+    tone: '#4b3a2a',
+  },
+  nogueira: {
+    id: 'nogueira',
+    name: 'Alberto Franco Nogueira',
+    src: '/portraits/nogueira.jpg',
+    credit: 'Fotografia: Harry Pot / Anefo · CC0',
+    initials: 'FN',
+    tone: '#2f3f4a',
+  },
+  caetano: {
+    id: 'caetano',
+    name: 'Marcelo Caetano',
+    src: '/portraits/caetano.jpg',
+    credit: 'Fotografia: Anefo / Nationaal Archief · CC0',
+    initials: 'MC',
+    tone: '#3a3a36',
+  },
+  vassalo: {
+    id: 'vassalo',
+    name: 'Manuel Vassalo e Silva',
+    src: '/portraits/vassalo.jpg',
+    credit: 'Fotografia: autor desconhecido · domínio público',
+    initials: 'VS',
+    tone: '#3f3a2c',
+  },
+  liborio: {
+    id: 'liborio',
+    name: 'General Monteiro Libório',
+    src: '/portraits/liborio.jpg',
+    credit: 'Fotografia: autor desconhecido · domínio público',
+    initials: 'ML',
+    tone: '#3a4034',
+  },
   lopesalves: { id: 'lopesalves', name: 'Vasco Lopes Alves', initials: 'LA', tone: '#2f3c4a' },
   colonos: { id: 'colonos', name: 'Associações de colonos', initials: 'AC', tone: '#5a3a2a' },
-  tavares: { id: 'tavares', name: 'Álvaro da Silva Tavares', initials: 'ST', tone: '#3a4234' },
-  deslandes: { id: 'deslandes', name: 'Venâncio Deslandes', initials: 'VD', tone: '#333f36' },
+  tavares: {
+    id: 'tavares',
+    name: 'Álvaro da Silva Tavares',
+    src: '/portraits/tavares.jpg',
+    credit: 'Fotografia: autor desconhecido · domínio público',
+    initials: 'ST',
+    tone: '#3a4234',
+  },
+  deslandes: {
+    id: 'deslandes',
+    name: 'Venâncio Deslandes',
+    src: '/portraits/deslandes.jpg',
+    credit: 'Fotografia: autor desconhecido · domínio público',
+    initials: 'VD',
+    tone: '#333f36',
+  },
   mendes: { id: 'mendes', name: 'Capitão Álvaro Mendes', initials: 'AM', tone: '#3f3a2c', fictional: true },
   mbala: { id: 'mbala', name: 'Dr. Joaquim Mbala', initials: 'JM', tone: '#3c3a2a', fictional: true },
   padre: { id: 'padre', name: 'Padre Manuel Torres', initials: 'MT', tone: '#3b3b46', fictional: true },
@@ -96,8 +147,22 @@ export const PORTRAITS: Record<string, PortraitDef> = {
   aida: { id: 'aida', name: 'D. Aida Ramalho', initials: 'AR', tone: '#4d3340', fictional: true },
   lobo: { id: 'lobo', name: 'Dr. Armando Lobo', initials: 'AL', tone: '#2f3742', fictional: true },
   silvino: { id: 'silvino', name: 'Silvino Silvério Marques', initials: 'SM', tone: '#35413b' },
-  schulz: { id: 'schulz', name: 'Arnaldo Schulz', initials: 'AS', tone: '#33403a' },
-  spinola: { id: 'spinola', name: 'António de Spínola', initials: 'ES', tone: '#3a4034' },
+  schulz: {
+    id: 'schulz',
+    name: 'Arnaldo Schulz',
+    src: '/portraits/schulz.jpg',
+    credit: 'Fotografia: Manuel Alves de San Payo · domínio público',
+    initials: 'AS',
+    tone: '#33403a',
+  },
+  spinola: {
+    id: 'spinola',
+    name: 'António de Spínola',
+    src: '/portraits/spinola.jpg',
+    credit: 'Fotografia: autor desconhecido · domínio público',
+    initials: 'ES',
+    tone: '#3a4034',
+  },
   rebocho: { id: 'rebocho', name: 'Camilo Rebocho Vaz', initials: 'RV', tone: '#3c3a32' },
   almeida: { id: 'almeida', name: 'José Augusto da Costa Almeida', initials: 'CA', tone: '#3a3a45' },
   amelia: { id: 'amelia', name: 'D. Amélia Mucavele', initials: 'AM', tone: '#4a3a2e', fictional: true },
@@ -119,11 +184,39 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     tone: '#5a2f2a',
     fictional: true,
   },
-  costagomes: { id: 'costagomes', name: 'Francisco da Costa Gomes', initials: 'CG', tone: '#32413b' },
-  soares: { id: 'soares', name: 'Mário Soares', initials: 'MS', tone: '#3b3a46' },
+  costagomes: {
+    id: 'costagomes',
+    name: 'Francisco da Costa Gomes',
+    src: '/portraits/costagomes.jpg',
+    credit: 'Fotografia: autor desconhecido · domínio público',
+    initials: 'CG',
+    tone: '#32413b',
+  },
+  soares: {
+    id: 'soares',
+    name: 'Mário Soares',
+    src: '/portraits/soares.jpg',
+    credit: 'Fotografia: Claude Truong-Ngoc · CC BY-SA 3.0',
+    initials: 'MS',
+    tone: '#3b3a46',
+  },
   goncalves: { id: 'goncalves', name: 'Vasco Gonçalves', initials: 'VG', tone: '#3a4234' },
-  otelo: { id: 'otelo', name: 'Otelo Saraiva de Carvalho', initials: 'OS', tone: '#423a32' },
-  eanes: { id: 'eanes', name: 'António Ramalho Eanes', initials: 'RE', tone: '#333f36' },
+  otelo: {
+    id: 'otelo',
+    name: 'Otelo Saraiva de Carvalho',
+    src: '/portraits/otelo.jpg',
+    credit: 'Fotografia: Manuelvbotelho · CC BY-SA 4.0',
+    initials: 'OS',
+    tone: '#423a32',
+  },
+  eanes: {
+    id: 'eanes',
+    name: 'António Ramalho Eanes',
+    src: '/portraits/eanes.jpg',
+    credit: 'Fotografia: White House Photographic Collection · domínio público',
+    initials: 'RE',
+    tone: '#333f36',
+  },
   retornados: {
     id: 'retornados',
     name: 'Comissão Nacional dos Retornados',
@@ -132,8 +225,22 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     fictional: true,
   },
   cavaleiro: { id: 'cavaleiro', name: 'Fernando Cavaleiro', initials: 'FC', tone: '#3a4034' },
-  calvao: { id: 'calvao', name: 'Alpoim Calvão', initials: 'AC', tone: '#34404a' },
-  kaulza: { id: 'kaulza', name: 'Kaúlza de Arriaga', initials: 'KA', tone: '#3a3a32' },
+  calvao: {
+    id: 'calvao',
+    name: 'Alpoim Calvão',
+    src: '/portraits/calvao.jpg',
+    credit: 'Fotografia: autor desconhecido · domínio público',
+    initials: 'AC',
+    tone: '#34404a',
+  },
+  kaulza: {
+    id: 'kaulza',
+    name: 'Kaúlza de Arriaga',
+    src: '/portraits/kaulza.jpg',
+    credit: 'Fotografia: autor desconhecido · domínio público',
+    initials: 'KA',
+    tone: '#3a3a32',
+  },
 };
 
 /** Speaker name (as written in scene blocks) → portrait id. */

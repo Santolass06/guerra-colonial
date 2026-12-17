@@ -13,6 +13,7 @@ import type {
   TheatreState,
 } from './types';
 import { mixFit } from './types';
+import { hashSeed, mulberry32 } from './rng';
 
 export const OP_GRADES: OpGrade[] = ['falha', 'parcial', 'historico', 'sucesso', 'excepcional'];
 
@@ -54,6 +55,7 @@ export interface OperationSceneDef {
   highlightPoints: string[];
   highlightRoutes: string[];
   blocks: SceneBlock[];
+  hiddenBlocks?: SceneBlock[];
   coverStory?: string;
 }
 
@@ -65,6 +67,7 @@ export interface OperationPhaseDef {
   routes: string[];
   sceneId: string;
   progress: Record<OpGrade, string>;
+  progressHidden?: Partial<Record<OpGrade, string>>;
   effects?: Effect;
   effectsByGrade?: Partial<Record<OpGrade, Effect>>;
 }
@@ -73,6 +76,7 @@ export interface OperationOutcomeDef {
   grade: OpGrade;
   title: string;
   outcome: string;
+  outcomeHidden?: string;
   effects?: Effect;
   press?: string;
 }
@@ -201,9 +205,9 @@ export function planIsHistorical(profile: OperationProfile, plan: OperationPlan)
 const FUNDING_SCORE: Record<FundingSource, number> = {
   orcamento: 0,
   reservados: 0,
-  colonos: -2,
+  colonos: -14,
   estrangeiro: 12,
-  requisicao: -4,
+  requisicao: -18,
 };
 
 const INTEL_SCORE: Record<IntelLevel, number> = {
@@ -236,11 +240,21 @@ export function isExposureBand(risk: number): 'baixo' | 'moderado' | 'elevado' |
   return 'critico';
 }
 
-export function isOperationExposed(profile: OperationProfile, plan: OperationPlan, grade: OpGrade, risk: number): boolean {
+export function exposureRoll(seed: number, turn: number, opId: string, plan: OperationPlan): number {
+  return mulberry32(hashSeed(seed, turn, opId, plan.funding, plan.commander, plan.intel, plan.cover ?? ''))();
+}
+
+export function isOperationExposed(
+  profile: OperationProfile,
+  plan: OperationPlan,
+  grade: OpGrade,
+  risk: number,
+  roll: number,
+): boolean {
   if (profile.secrecy !== 'secreta') return false;
   if (grade === 'falha') return true;
   if (planIsHistorical(profile, plan)) return true;
-  return risk >= 50;
+  return roll * 100 < risk;
 }
 
 function applyGates(profile: OperationProfile, plan: OperationPlan, grade: OpGrade): OpGrade {
@@ -307,5 +321,26 @@ export function validateOperationPlan(
 
 export function phaseOutcomeEffects(phase: OperationPhaseDef, grade: OpGrade): Effect | undefined {
   return phase.effectsByGrade?.[grade] ?? phase.effects;
+}
+
+export function progressLineFor(
+  profile: OperationProfile,
+  phase: OperationPhaseDef,
+  grade: OpGrade,
+  exposed: boolean,
+): string {
+  if (profile.secrecy === 'secreta' && !exposed) return phase.progressHidden?.[grade] ?? phase.progress[grade];
+  return phase.progress[grade];
+}
+
+export function outcomeTextFor(profile: OperationProfile, grade: OpGrade, exposed: boolean): string {
+  const outcome = profile.outcomes[grade];
+  if (profile.secrecy === 'secreta' && !exposed) return outcome.outcomeHidden ?? outcome.outcome;
+  return outcome.outcome;
+}
+
+export function sceneBlocksFor(profile: OperationProfile, scene: OperationSceneDef, exposed: boolean): SceneBlock[] {
+  if (profile.secrecy === 'secreta' && !exposed && scene.hiddenBlocks) return scene.hiddenBlocks;
+  return scene.blocks;
 }
 

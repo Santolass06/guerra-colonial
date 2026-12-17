@@ -1,3 +1,5 @@
+> **Status (2026-12-17, CEO decision D16):** free-first media policy — no paid RTP quote request and no RTP media embeds. Kept as research record only; the game keeps credited outbound links to RTP pages and uses freely licensed material (PD/CC with credit) from other sources where possible.
+
 # RTP clip shortlist & licence-quote request draft
 
 **Date:** 2026-12-17. **Desk:** Research/History Desk. **Status:** public catalogue research and draft only; no RTP permission exists and no RTP media may be used until a written licence is signed. **Companion memo:** `research/sources/2026-12-16-rtp-licensing.md`.

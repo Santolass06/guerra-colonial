@@ -2579,6 +2579,10 @@ html {
   filter: none;
 }
 
+.portrait img.portrait-art {
+  filter: none;
+}
+
 .portrait-sm { width: 72px; }
 .portrait-md { width: 112px; }
 .portrait-lg { width: 148px; }

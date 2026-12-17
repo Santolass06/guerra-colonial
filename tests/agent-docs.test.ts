@@ -17,10 +17,50 @@ describe('agent operating docs (compaction survival)', () => {
       'Game Tester',
       'Verification & Planning',
       'Exhaustive Hypothesis Tester',
+      'Production & Release Management',
+      'Legal, Publishing & Licensing',
+      'UX & Accessibility',
+      'Localisation & LQA',
+      'Head of Studio',
+      'Marketing & Community',
       'André Santos',
       'Santolass06',
     ]) {
       expect(agents, `AGENTS.md missing ${needle}`).toContain(needle);
+    }
+  });
+
+  it('maps every standard studio function to a cell, a later trigger or an explicit not-applicable decision', () => {
+    const playbook = readFileSync('plan/agent-playbook.md', 'utf8');
+    const rows = playbook.split('\n').filter((l) => l.startsWith('| **'));
+    for (const cell of [
+      'Production & Release Management',
+      'Legal, Publishing & Licensing',
+      'Verification & Planning Agent',
+      'Exhaustive Hypothesis Tester',
+      'Game Tester',
+      'UX & Accessibility',
+      'History Desk',
+      'Writing Room',
+      'Game Design',
+      'Art & Interface',
+      'Engineering',
+      'Localisation & LQA',
+      'Sound & Atmosphere',
+      'Research/Assets',
+    ]) {
+      expect(rows.some((r) => r.includes(`**${cell}`)), `playbook table missing cell ${cell}`).toBe(true);
+    }
+    const artRow = rows.find((r) => r.includes('**Art & Interface**'))!;
+    expect(artRow).not.toContain('src/audio/');
+    const locRow = rows.find((r) => r.includes('**Localisation & LQA**'))!;
+    expect(locRow).toContain('LQA');
+    for (const needle of ['Marketing & Community', 'Customer Support', 'HR/Recruiting/Operations', 'IT', 'LiveOps']) {
+      expect(playbook, `playbook later/N-A section missing ${needle}`).toContain(needle);
+    }
+    const charter = readFileSync('plan/studio-charter.md', 'utf8');
+    for (const needle of ['Head of Studio', 'Production & Release Management', 'Legal, Publishing & Licensing', 'UX & Accessibility', 'Localisation & LQA', 'author ≠ approver']) {
+      expect(charter, `charter missing ${needle}`).toContain(needle);
     }
   });
 
