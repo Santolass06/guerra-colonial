@@ -491,11 +491,13 @@ export function EpilogueScreen({
                 <span className="mini-bar"><i style={{ width: `${state.meters[k]}%` }} /></span>
               </div>
             ))}
-            <div className="epilogue-meter">
-              <span>{t('ep.treasury')}</span>
-              <strong>{Math.round(state.reservas).toLocaleString('pt-PT')}</strong>
-              <span className="mini-bar"><i style={{ width: `${Math.max(4, Math.min(100, (state.reservas / 4000) * 100))}%` }} /></span>
-            </div>
+            {!isPrecEnding && (
+              <div className="epilogue-meter">
+                <span>{t('ep.treasury')}</span>
+                <strong>{Math.round(state.reservas).toLocaleString('pt-PT')}</strong>
+                <span className="mini-bar"><i style={{ width: `${Math.max(4, Math.min(100, (state.reservas / 4000) * 100))}%` }} /></span>
+              </div>
+            )}
           </div>
           <div className="epilogue-casualties">
             <div>

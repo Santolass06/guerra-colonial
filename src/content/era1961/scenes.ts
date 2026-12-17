@@ -2370,7 +2370,7 @@ export const SCENES: SceneDef[] = [
       {
         id: 'negociar',
         label: 'Aceitar o plano de Senghor: abrir negociações com o PAIGC sobre autonomia e independência.',
-        effects: { flags: { negociacao1972: true }, meters: { internacional: 1.2, opiniao: 0.5, autoridade: -0.5, exercito: -0.3 } },
+        effects: { flags: { negociacao1972: true, planoSenghorAceite: true }, meters: { internacional: 1.2, opiniao: 0.5, autoridade: -0.5, exercito: -0.3 } },
         outcome:
           'Portugal aceita sentar-se com o PAIGC por interposta pessoa de Senghor. As conversas são lentas e sinuosas; a ala dura fala de traição, os aliados respiram. Pela primeira vez, a guerra pode acabar numa mesa, não numa revolução.',
       },

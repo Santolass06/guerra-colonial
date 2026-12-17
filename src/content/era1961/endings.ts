@@ -24,12 +24,10 @@ export function coupRisk(state: GameState): number {
   if (m.internacional < 25) risk += 5;
   if (f.maroscaExposta) risk += 3;
   if (state.turn >= 0) {
-    if (state.theatres.angola.controlo <= 20 || state.theatres.angola.guerrilha >= 80) risk += 8;
-    if (state.turn >= 6 && (state.theatres.guine.controlo <= 25 || state.theatres.guine.guerrilha >= 80)) risk += 4;
-    if (state.turn >= 11 && (state.theatres.mocambique.controlo <= 25 || state.theatres.mocambique.guerrilha >= 80)) risk += 4;
+    if (state.theatres.angola.controlo <= 15 || state.theatres.angola.guerrilha >= 85) risk += 6;
+    if (state.turn >= 6 && (state.theatres.guine.controlo <= 20 || state.theatres.guine.guerrilha >= 85)) risk += 2;
+    if (state.turn >= 11 && (state.theatres.mocambique.controlo <= 20 || state.theatres.mocambique.guerrilha >= 85)) risk += 2;
   }
-  if (state.reservas < -500) risk += 4;
-  if (state.reservas < -2000) risk += 4;
   return Math.max(0, Math.min(100, Math.round(risk)));
 }
 
@@ -73,6 +71,22 @@ export function reformScore(state: GameState): number {
     (f.carreiraMilitar1973 ? 1 : 0) +
     (f.finalAcordo ? 1 : 0)
   );
+}
+
+/** Positive request answers that build a reform mandate (part of reformScore, counted separately). */
+export function reformRequestScore(state: GameState): number {
+  const f = state.flags;
+  return [
+    f.req_escola_sim,
+    f.req_estudantes_sim,
+    f.req_professores_sim,
+    f.req_professores_1964,
+    f.req_escolas_1965,
+    f.req_bolsas_1966,
+    f.req_professora_chai,
+    f.req_professores_colocados,
+    f.req_escolas_1968,
+  ].filter((v) => v === true).length;
 }
 
 export function hardScore(state: GameState): number {
@@ -123,13 +137,15 @@ export function computeEndingId(state: GameState): LegacyEndingId {
   const risk = coupRisk(state);
   const reform = reformScore(state);
   const hard = hardScore(state);
+  // «A Democracia Conquistada» needs reforms delivered through the requests, not only scene stances.
+  const hasReformMandate = reform >= 16 && reformRequestScore(state) >= 2;
   if (f.finalResistir) {
     if (risk >= 55 || hard < 6) return 'junta';
     return 'punho';
   }
   if (f.finalEleicoes) {
     if (risk >= 60) return 'junta';
-    if (reform >= 16) return 'democracia';
+    if (hasReformMandate) return 'democracia';
     return 'abril';
   }
   if (f.finalAcordo) {
@@ -140,7 +156,7 @@ export function computeEndingId(state: GameState): LegacyEndingId {
   }
   if (f.finalEntrega) return 'abril';
   if (risk >= 60) return 'junta';
-  if (reform >= 16) return 'democracia';
+  if (hasReformMandate) return 'democracia';
   return 'abril';
 }
 

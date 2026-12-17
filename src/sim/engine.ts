@@ -59,6 +59,11 @@ export function baseNet(state: Pick<GameState, 'flags'>): number {
   return BASE_NET + (state.flags.impostoTransaccoes === true ? 120 : 0);
 }
 
+/** Quarterly upkeep of the Angola contingent; larger armies become progressively more expensive. */
+export function troopUpkeepCost(tropas: number): number {
+  return tropas * TROOP_UPKEEP;
+}
+
 export function emptyOrders(): Orders {
   return {
     answers: {},
@@ -329,7 +334,7 @@ export function estimatedReservesAfter(state: GameState, orders: Orders): number
     baseNet(state) -
     requestCommitment(orders) -
     orders.contingente * CONTINGENTE_UNIT_COST -
-    tropasAfter * TROOP_UPKEEP -
+    troopUpkeepCost(tropasAfter) -
     operationCosts(orders)
   );
 }
@@ -501,6 +506,9 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   const angolaOps = ops.filter((o) => (o.theatre ?? 'angola') === 'angola');
   const guineOps = ops.filter((o) => o.theatre === 'guine');
   const mozOps = ops.filter((o) => o.theatre === 'mocambique');
+  for (const op of ops) {
+    if (op.flag && !theatreProfileFor(op.id)) flags[op.flag] = true;
+  }
 
   const war = resolveAngolaWar({
     tropas: ang.tropas,
@@ -543,6 +551,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   meters.internacional +=
     -0.9 + (flags.alfabetizacao ? 0.3 : 0) + (flags.autonomiaAceite ? 0.3 : 0) - (war.civisMortos > 2400 ? 0.8 : 0);
   meters.ordem += 0.2 - (ops.length > 0 ? 0.2 : 0);
+  if (flags.africanizacao === true) meters.exercito += 0.15;
   meters.autoridade += war.controloDelta * 0.25;
   meters.opiniao += war.guerrilhaDelta < 0 ? 0.3 : -0.2;
   if (state.turn >= 6) meters.internacional -= 0.2;
@@ -597,14 +606,17 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     baseNet(working) -
     committed -
     orders.contingente * CONTINGENTE_UNIT_COST -
-    ang.tropas * TROOP_UPKEEP -
+    troopUpkeepCost(ang.tropas) -
     operationCosts(orders);
   const secretFundsAfter = clamp((working.secretFunds ?? 180) + 35 - operationSecretCosts(orders), 0, 400);
   const warnings: string[] = [...pendingWarnings];
   if (reservasAfter < 0) {
-    meters.economia -= 6;
-    meters.autoridade -= 2;
-    warnings.push('As reservas do Tesouro ficaram negativas: o Governo teve de recorrer a crédito e a cortes.');
+    const over = Math.min(8, 4 + Math.abs(reservasAfter) / 3000);
+    meters.economia -= over;
+    meters.autoridade -= over * 0.3;
+    warnings.push(
+      `As reservas do Tesouro ficaram negativas (${Math.round(reservasAfter)} milhares de contos): crédito caro, cortes e perda de autoridade (Economia −${over.toFixed(1)}, Autoridade −${(over * 0.3).toFixed(1)}).`,
+    );
   }
   if (war.civisMortos > 2400) {
     warnings.push('Os relatórios de baixas civis são pesados: a imagem externa de Portugal ressente-se (Internacional −0,8).');

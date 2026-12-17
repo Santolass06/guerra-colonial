@@ -354,7 +354,6 @@ export const PREC_SCENES: SceneDef[] = [
         id: 'integrar',
         label: 'Plano nacional de acolhimento e integração.',
         effects: {
-          reservas: -100,
           meters: { economia: -2, opiniao: 1 },
           sentiments: { retornados: 6, catolicos: 2, comunistas: -1 },
           flags: { precIntegracaoRetornados: true },

@@ -133,13 +133,15 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
                   </li>
                 );
               })}
-              <li className="indicator-row indicator-reserves">
-                <span className="ind-label">Reservas do Tesouro</span>
-                <span className="ind-value ind-wide">{Math.round(state.reservas).toLocaleString('pt-PT')}</span>
-                <span className={`ind-delta ${state.reservas - report.before.reservas >= 0 ? 'pos' : 'neg'}`}>
-                  {signed(state.reservas - report.before.reservas)}
-                </span>
-              </li>
+              {!isPrec && (
+                <li className="indicator-row indicator-reserves">
+                  <span className="ind-label">Reservas do Tesouro</span>
+                  <span className="ind-value ind-wide">{Math.round(state.reservas).toLocaleString('pt-PT')}</span>
+                  <span className={`ind-delta ${state.reservas - report.before.reservas >= 0 ? 'pos' : 'neg'}`}>
+                    {signed(state.reservas - report.before.reservas)}
+                  </span>
+                </li>
+              )}
             </ul>
           </section>
 

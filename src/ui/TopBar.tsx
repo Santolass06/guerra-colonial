@@ -44,16 +44,18 @@ export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSav
 
       {!isPrologue && (
         <div className="topbar-meters" aria-label="Indicadores nacionais">
-          <div
-            className="chip chip-treasury"
-            role="group"
-            aria-label={`Tesouro: ${Math.round(state.reservas).toLocaleString('pt-PT')} milhares de contos`}
-            title="Reservas do Tesouro (milhares de contos)"
-          >
-            <span className="chip-label" aria-hidden="true">Tesouro</span>
-            <span className="chip-value" aria-hidden="true">{Math.round(state.reservas).toLocaleString('pt-PT')}</span>
-            <span className="chip-sub" aria-hidden="true">milhares de contos</span>
-          </div>
+          {state.turn < PREC_START_TURN && (
+            <div
+              className="chip chip-treasury"
+              role="group"
+              aria-label={`Tesouro: ${Math.round(state.reservas).toLocaleString('pt-PT')} milhares de contos`}
+              title="Reservas do Tesouro (milhares de contos)"
+            >
+              <span className="chip-label" aria-hidden="true">Tesouro</span>
+              <span className="chip-value" aria-hidden="true">{Math.round(state.reservas).toLocaleString('pt-PT')}</span>
+              <span className="chip-sub" aria-hidden="true">milhares de contos</span>
+            </div>
+          )}
           {METER_KEYS.map((k: MeterKey) => (
             <div
               key={k}

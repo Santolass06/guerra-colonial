@@ -425,9 +425,12 @@ describe('Livro VI — PREC (1974–76) integration', () => {
       const viaGet = getEnding(id, { ...base, flags: { ...base.flags, precCoroaAceita: true } });
       expect(viaGet.title.length).toBeGreaterThan(5);
       expect(getPrecEnding(id, base).paragraphs.length).toBeGreaterThanOrEqual(2);
-      const en = endingInLang(getEnding(id, base), id, 'en');
-      expect(en.translated, `missing EN ending ${id}`).toBe(true);
-      expect(en.ending.title.length).toBeGreaterThan(5);
+      const clean = endingInLang(getEnding(id, { ...base, flags: { precAtivo: true } }), id, 'en');
+      expect(clean.translated, `missing EN ending ${id}`).toBe(true);
+      expect(clean.ending.title.length).toBeGreaterThan(5);
+      const withExtra = endingInLang(getEnding(id, base), id, 'en');
+      expect(withExtra.ending.seeds.length).toBeGreaterThan(clean.ending.seeds.length);
+      expect(withExtra.translated).toBe(false);
     }
   });
 

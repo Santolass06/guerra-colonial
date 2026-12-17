@@ -125,6 +125,21 @@ async function playScenesToWarroom(maxGuard = 400) {
   }
   return false;
 }
+async function nextTheatreRobust(record) {
+  await page.locator('[data-action="next-theatre"]').click();
+  const t0 = Date.now();
+  try {
+    await page.waitForFunction(() => !document.querySelector('.app-theatre'), null, { timeout: 400 });
+    if (record) record.nextTheatreMs = Date.now() - t0;
+    return false;
+  } catch {
+    if (record) record.nextTheatreDroppedAfterDebounce = true;
+    await page.locator('[data-action="next-theatre"]').click();
+    await page.waitForFunction(() => !document.querySelector('.app-theatre'), null, { timeout: 3000 });
+    if (record) record.nextTheatreMs = Date.now() - t0;
+    return true;
+  }
+}
 async function openSettings() {
   await page.locator('.topbar-actions button').filter({ hasText: /Definições|Settings/ }).click();
   await page.waitForSelector('[data-testid="settings-modal"]');
@@ -283,7 +298,8 @@ try {
   await page.waitForSelector('[data-testid="theatre-verification"]');
   t.theatreP2Skipped = await readTheatre();
   await shot('tri-08-theatre-p2-verified');
-  await page.locator('[data-action="next-theatre"]').click();
+  t.debounceP2 = {};
+  await nextTheatreRobust(t.debounceP2);
   await waitPhase('briefing');
   t.briefingT11 = await page.evaluate(() => ({
     h1: document.querySelector('main h1')?.textContent,
@@ -381,7 +397,8 @@ try {
   await page.waitForSelector('[data-testid="theatre-verification"]');
   m.theatreP2Verified = await readTheatre();
   await shot('mv-08-theatre-p2-verified');
-  await page.locator('[data-action="next-theatre"]').click();
+  m.debounceP2 = {};
+  await nextTheatreRobust(m.debounceP2);
   await waitPhase('briefing');
   m.briefingT27 = await page.evaluate(() => ({
     h1: document.querySelector('main h1')?.textContent,
@@ -404,6 +421,11 @@ try {
   b.afterEstrangeiro = await planState();
   b.estrangeiroDisabledAttr = await page.locator('[data-plan-funding="estrangeiro"]').isDisabled();
   await shot('blocked-estrangeiro');
+  await answerFirst();
+  b.afterEstrangeiroAnswered = await planState();
+  b.estrangeiroPlanErrorVisibleInPanel = b.afterEstrangeiroAnswered.panelHasWarn;
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await shot('blocked-estrangeiro-bottom');
   // scroll position of warning vs panel
   b.warnRect = await page.evaluate(() => {
     const w = document.querySelector('.warroom-actions .warn-line');

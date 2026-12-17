@@ -210,19 +210,27 @@ describe('simulation core', () => {
       t29_abril: 'eleicoes',
     };
     const reformOrders = (turn: number, s: GameState): Orders => {
-      if (turn === 0) return orders({ doutrina: 'movel', contingente: 15 });
-      if (turn === 1) {
-        return orders({ doutrina: 'movel', contingente: 10, operacao: s.theatres.angola.tropas + 10 >= 12 ? 'op_norte' : null });
-      }
-      if (turn === 4) {
-        return orders({ doutrina: 'ocupacao', contingente: 10, operacao: s.theatres.angola.tropas + 10 >= 20 ? 'op_fronteira' : null });
-      }
-      return orders({ doutrina: 'ocupacao', contingente: 10 });
+      let o: Orders;
+      if (turn === 0) o = orders({ doutrina: 'movel', contingente: 15 });
+      else if (turn === 1) {
+        o = orders({ doutrina: 'movel', contingente: 10, operacao: s.theatres.angola.tropas + 10 >= 12 ? 'op_norte' : null });
+      } else if (turn === 4) {
+        o = orders({ doutrina: 'ocupacao', contingente: 10, operacao: s.theatres.angola.tropas + 10 >= 20 ? 'op_fronteira' : null });
+      } else o = orders({ doutrina: 'ocupacao', contingente: 10 });
+      for (const req of requestsForTurn(turn)) o.answers[req.id] = req.options[0].id;
+      return o;
     };
     const { state } = playFull(picks, reformOrders);
     console.log('reform', state.meters, 'risk', coupRisk(state), 'ending', state.endingId, 'reservas', state.reservas);
     expect(state.flags.precChegada).toBe('democracia');
     expect(PREC_ENDING_IDS).toContain(state.endingId);
+    // Refusing every request leaves no reform mandate: the same scene picks arrive at 25 April, not at «Democracia Conquistada».
+    const refused = playFull(picks, (turn, s) => {
+      const o = reformOrders(turn, s);
+      o.answers = {};
+      return o;
+    }).state;
+    expect(refused.flags.precChegada).toBe('abril');
   });
 
   it('reaches the iron fist ending with a hardline record', () => {

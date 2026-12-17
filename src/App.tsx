@@ -559,17 +559,15 @@ export default function App() {
       {confirmNewOpen && (
         <Modal labelledBy="confirm-title" onClose={() => setConfirmNewOpen(false)} testId="confirm-modal">
           <h2 className="archive-title" id="confirm-title">
-            Começar um novo governo?
+            {tr('cf.title')}
           </h2>
-          <p className="settings-note">
-            O progresso guardado será perdido: o novo prólogo substitui a partida em curso. As definições mantêm-se.
-          </p>
+          <p className="settings-note">{tr('cf.note')}</p>
           <div className="confirm-actions">
             <button type="button" className="btn-secondary" onClick={() => setConfirmNewOpen(false)}>
-              Cancelar
+              {tr('cf.cancel')}
             </button>
             <button type="button" className="btn-primary" onClick={doNewGame} data-testid="confirm-new-game">
-              Começar de novo
+              {tr('cf.start')}
             </button>
           </div>
         </Modal>

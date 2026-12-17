@@ -314,7 +314,6 @@ export const PREC_REQUESTS: RequestDef[] = [
         label: 'Plano nacional de acolhimento e integração',
         cost: 0,
         effects: {
-          reservas: -150,
           meters: { economia: -2, opiniao: 1 },
           sentiments: { retornados: 5, catolicos: 2, comunistas: -1 },
           flags: { precAcolhimentoRetornados: true, precIntegracaoRetornados: true },

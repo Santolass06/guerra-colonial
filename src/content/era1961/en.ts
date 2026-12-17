@@ -1290,7 +1290,18 @@ export function requirementTextInLang(op: OperationDef, lang: Lang, base: (op: O
 export function endingInLang(def: EndingDef, id: EndingId, lang: Lang): { ending: EndingDef; translated: boolean } {
   if (lang === 'en' && EN_ENDINGS[id]) {
     const en = EN_ENDINGS[id];
-    return { ending: { ...def, kicker: en.kicker, title: en.title, paragraphs: en.paragraphs, seeds: en.seeds }, translated: true };
+    const extraParagraphs = def.paragraphs.slice(en.paragraphs.length);
+    const extraSeeds = def.seeds.slice(en.seeds.length);
+    return {
+      ending: {
+        ...def,
+        kicker: en.kicker,
+        title: en.title,
+        paragraphs: [...en.paragraphs, ...extraParagraphs],
+        seeds: [...en.seeds, ...extraSeeds],
+      },
+      translated: extraParagraphs.length === 0 && extraSeeds.length === 0,
+    };
   }
   return { ending: def, translated: lang === 'pt' };
 }

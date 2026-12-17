@@ -69,6 +69,10 @@ const STRINGS: Record<string, Entry> = {
   'set.restart': { pt: 'Recomeçar do prólogo', en: 'Restart from the prologue' },
   'set.note': { pt: 'O progresso é guardado automaticamente neste navegador. Atalhos: Esc fecha janelas; M liga ou desliga o som. A música é original e gerada em tempo real pelo próprio jogo.', en: 'Progress is saved automatically in this browser. Shortcuts: Esc closes dialogs; M mutes or unmutes sound. The score is original and generated live by the game.' },
   'set.close': { pt: 'Fechar', en: 'Close' },
+  'cf.title': { pt: 'Começar um novo governo?', en: 'Start a new government?' },
+  'cf.note': { pt: 'O progresso guardado será perdido: o novo prólogo substitui a partida em curso. As definições mantêm-se.', en: 'Saved progress will be lost: the new prologue replaces the current game. Settings are kept.' },
+  'cf.cancel': { pt: 'Cancelar', en: 'Cancel' },
+  'cf.start': { pt: 'Começar de novo', en: 'Start again' },
 
   'help.title': { pt: 'Como ler o gabinete', en: 'How to read the cabinet' },
   'help.meters': { pt: 'Indicadores nacionais (0–100)', en: 'National indicators (0–100)' },

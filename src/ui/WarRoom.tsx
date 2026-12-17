@@ -17,11 +17,11 @@ import {
   CONTINGENTE_STEP,
   CONTINGENTE_UNIT_COST,
   PERCENT_STEP,
-  TROOP_UPKEEP,
   emptyOrders,
   estimatedReservesAfter,
   operationCosts,
   requestCommitment,
+  troopUpkeepCost,
   validateOrders,
 } from '../sim/engine';
 import { MAX_OPERATIONS, OPERATIONS, operationBlockedReason, requirementText } from '../content/era1961/operations';
@@ -140,7 +140,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
 
   const opCostSum = operationCosts(orders);
   const contingenteCost = orders.contingente * CONTINGENTE_UNIT_COST;
-  const upkeep = tropasAfter * TROOP_UPKEEP;
+  const upkeep = troopUpkeepCost(tropasAfter);
 
   return (
     <main id="main-content" tabIndex={-1} className="warroom-screen">
@@ -225,7 +225,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
               <div><dt>{t('wr.net')}{state.flags.impostoTransaccoes === true ? t('wr.netIT') : ''}</dt><dd className="pos">+{fmt(baseNet(state))}</dd></div>
               <div><dt>Pedidos respondidos ({answeredCount})</dt><dd className="neg">−{fmt(committed)}</dd></div>
               <div><dt>Novo contingente ({orders.contingente} mil homens × {CONTINGENTE_UNIT_COST})</dt><dd className="neg">−{fmt(contingenteCost)}</dd></div>
-              <div><dt>Manutenção das tropas em Angola ({tropasAfter} mil × {TROOP_UPKEEP})</dt><dd className="neg">−{fmt(upkeep)}</dd></div>
+              <div><dt>Manutenção das tropas em Angola ({tropasAfter} mil, progressiva)</dt><dd className="neg">−{fmt(upkeep)}</dd></div>
               {opCostSum > 0 && <div><dt>Operações autorizadas ({orders.operacoes.length})</dt><dd className="neg">−{fmt(opCostSum)}</dd></div>}
               <div className={`budget-total ${reservesAfter < 0 ? 'is-negative' : ''}`}>
                 <dt>{t('wr.resAfter')}</dt>
@@ -256,8 +256,8 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                 <h3>Contingente a enviar este trimestre</h3>
                 <p>
                   Tropas em Angola: <strong>{ang.tropas} mil</strong> → <strong>{tropasAfter} mil</strong>. Cada mil
-                  homens custa {CONTINGENTE_UNIT_COST} milhares de contos no envio e {TROOP_UPKEEP} por trimestre de
-                  manutenção.
+                  homens custa {CONTINGENTE_UNIT_COST} milhares de contos no envio e manutenção trimestral progressiva
+                  (mais cara acima de 40 mil homens).
                 </p>
               </div>
               <div className="stepper stepper-big" role="group" aria-label="Contingente">
