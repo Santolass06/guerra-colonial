@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<title>1961 · O Ano Horrível — media</title>
+<title>Quinto Império — História de Semi-Ficção Portuguesa — media</title>
 <style>
 @font-face { font-family: 'Playfair Display'; font-weight: 700; font-style: normal; src: url('../../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Playfair Display'; font-weight: 900; font-style: normal; src: url('../../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2') format('woff2'); }
@@ -46,27 +46,21 @@ body { font-family: 'EB Garamond', Georgia, serif; -webkit-font-smoothing: antia
 
 .cover-inner { position: absolute; left: 88px; top: 0; width: 784px; height: 800px; display: flex; flex-direction: column; justify-content: center; padding-bottom: 34px; }
 
-.eyebrow { display: flex; align-items: center; gap: 14px; color: var(--gold-soft); font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 25px; letter-spacing: .28em; line-height: 1; text-transform: uppercase; }
+.eyebrow { display: flex; align-items: center; gap: 14px; color: var(--gold-soft); font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 25px; letter-spacing: .28em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
 .eyebrow .rule { width: 34px; height: 1.5px; background: linear-gradient(90deg, rgba(217,192,138,.2), var(--gold-soft)); }
 .eyebrow .dia { width: 7px; height: 7px; background: var(--gold-soft); transform: rotate(45deg); }
 
-.year {
-  font-family: 'Playfair Display', serif; font-weight: 900; font-size: 252px; line-height: .86;
-  letter-spacing: -.012em; margin: 16px 0 0 -12px; padding-bottom: 6px;
-  background: linear-gradient(177deg, #f9eccd 0%, #ead5a4 36%, #cfa65f 72%, #b1863f 100%);
+.title-lockup {
+  font-family: 'Playfair Display', serif; font-weight: 900; font-size: 172px; line-height: .98;
+  letter-spacing: -.014em; margin: 0 0 0 -10px; padding: 8px 0 6px;
+  background: linear-gradient(177deg, #f9eccd 0%, #eedcb2 34%, #d7b16d 70%, #be944b 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 5px 1px rgba(5, 12, 9, .6)) drop-shadow(0 0 30px rgba(217, 192, 138, .14));
   width: max-content;
 }
+.title-line { display: block; width: max-content; white-space: nowrap; }
 
-.title-fit { width: 100%; white-space: nowrap; }
-.title {
-  display: inline-block; white-space: nowrap; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 86px;
-  line-height: .98; letter-spacing: .004em; color: #f8efdb; margin-top: 6px;
-  text-shadow: 0 3px 0 rgba(4, 10, 8, .42), 0 0 34px rgba(217, 192, 138, .10);
-}
-
-.ornament { display: flex; align-items: center; gap: 14px; margin: 24px 0 20px; width: 100%; }
+.ornament { display: flex; align-items: center; gap: 14px; margin: 20px 0 18px; width: 100%; }
 .ornament .line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(217,192,138,.65), rgba(217,192,138,.28)); }
 .ornament .line:last-child { background: linear-gradient(90deg, rgba(217,192,138,.28), rgba(217,192,138,.65)); }
 .ornament .dia { width: 9px; height: 9px; background: var(--gold-soft); transform: rotate(45deg); box-shadow: 0 0 0 4px rgba(217,192,138,.12); }
@@ -320,9 +314,8 @@ body { font-family: 'EB Garamond', Georgia, serif; -webkit-font-smoothing: antia
   <!-- LEFT COVER -->
   <div class="cover">
     <div class="cover-inner">
-      <div class="eyebrow"><span class="rule"></span><span class="dia"></span><span data-i="eyebrow"></span></div>
-      <div class="year">1961</div>
-      <div class="title-fit" data-fit="784" data-max="88"><span class="title" data-i="title"></span></div>
+      <div class="eyebrow"><span class="rule"></span><span class="dia"></span><span class="eyebrow-text" data-i="eyebrow"></span></div>
+      <div class="title-lockup" data-fit-lines="784" data-max="182"><span class="title-line" data-i="title1"></span><span class="title-line" data-i="title2"></span></div>
       <div class="ornament"><span class="line"></span><span class="pip"></span><span class="dia"></span><span class="pip"></span><span class="line"></span></div>
       <div class="subtitle" data-i="subtitleHtml"></div>
       <div class="tagline"><span data-i="tag1"></span><span class="em" data-i="tag2"></span></div>
@@ -339,8 +332,9 @@ body { font-family: 'EB Garamond', Georgia, serif; -webkit-font-smoothing: antia
 <script>
 const DATA = {
   pt: {
-    eyebrow: 'UM JOGO DE ESTRATÉGIA NARRATIVA',
-    title: 'O ANO HORRÍVEL',
+    eyebrow: 'HISTÓRIA DE SEMI-FICÇÃO PORTUGUESA',
+    title1: 'QUINTO',
+    title2: 'IMPÉRIO',
     subtitleHtml: 'LIVROS I–VI <span class="dot">·</span> 1961–1976',
     tag1: 'A Guerra Colonial e o PREC.',
     tag2: 'Cada decisão deixa marca.',
@@ -362,8 +356,9 @@ const DATA = {
     stamp: 'RESERVADO', stampSize: 35, stampLS: 5,
   },
   en: {
-    eyebrow: 'A NARRATIVE STRATEGY GAME',
-    title: 'THE DREADFUL YEAR',
+    eyebrow: 'A SEMI-FICTIONAL HISTORY OF PORTUGAL',
+    title1: 'QUINTO',
+    title2: 'IMPÉRIO',
     subtitleHtml: 'BOOKS I–VI <span class="dot">·</span> 1961–1976',
     tag1: 'The Colonial War and the PREC.',
     tag2: 'Every decision leaves a mark.',
@@ -416,6 +411,24 @@ function fitAll() {
     const w = el.getBoundingClientRect().width;
     if (w > maxW) el.style.fontSize = (maxS * maxW / w).toFixed(2) + 'px';
   });
+  document.querySelectorAll('[data-fit-lines]').forEach(wrap => {
+    const lines = [...wrap.querySelectorAll('.title-line')];
+    const maxW = Number(wrap.dataset.fitLines), maxS = Number(wrap.dataset.max);
+    lines.forEach(l => { l.style.fontSize = maxS + 'px'; });
+    const widest = Math.max(...lines.map(l => l.getBoundingClientRect().width));
+    const size = widest > maxW ? maxS * maxW / widest : maxS;
+    lines.forEach(l => { l.style.fontSize = size.toFixed(2) + 'px'; });
+  });
+  const eyebrow = document.querySelector('.eyebrow');
+  const ebText = eyebrow.querySelector('.eyebrow-text');
+  ebText.style.fontSize = '25px';
+  const ebRule = eyebrow.querySelector('.rule').getBoundingClientRect().width;
+  const ebDia = eyebrow.querySelector('.dia').getBoundingClientRect().width;
+  const ebAvail = eyebrow.clientWidth - ebRule - ebDia - 28;
+  const ebWidth = ebText.getBoundingClientRect().width;
+  if (ebWidth > ebAvail) {
+    ebText.style.fontSize = (25 * ebAvail / ebWidth).toFixed(2) + 'px';
+  }
   const role = document.querySelector('.index-card .role');
   role.style.fontSize = '12.6px';
   const roleTarget = role.clientWidth - 8;

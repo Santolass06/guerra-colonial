@@ -1,8 +1,11 @@
-// Renders the README / social media hero images from docs/media/src/hero.html.
+// Renders the README / social media hero images for
+// "Quinto Império — História de Semi-Ficção Portuguesa" from docs/media/src/hero.html.
 // Usage (from repo root): node docs/media/src/render-hero.mjs
-// Requires a Chromium binary (set CHROME_PATH or use the cached Playwright Chromium).
-// Outputs 1600x800 hero.png, 1600x800 hero-en.png and 1280x640 social-preview.png;
-// then quantise with ImageMagick if size matters:
+// Requires a Chromium binary (set CHROME_PATH or use the cached Playwright Chromium);
+// launched with --no-sandbox.
+// Outputs 1600x800 hero.png (PT), 1600x800 hero-en.png (EN) and 1280x640
+// social-preview.png (PT hero scaled with CSS zoom); then quantise to 256-colour
+// palette PNGs (run for each of the three files, e.g.):
 //   magick docs/media/hero.png -strip +dither -colors 256 -define png:compression-level=9 docs/media/hero.png
 import { chromium } from 'playwright';
 import { existsSync, mkdirSync } from 'node:fs';
