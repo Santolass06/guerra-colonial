@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { deleteSlot, getActiveSlot } from '../sim/persist';
 
 interface Props {
   children: ReactNode;
@@ -10,7 +11,7 @@ interface State {
 
 /**
  * Last line of defence: a render error never leaves the player on a blank page.
- * Offers a clean restart (clears the saved game) and keeps the rest of storage intact.
+ * Offers a clean restart (quarantines the active slot) and keeps the rest of storage intact.
  */
 export class ErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false };
@@ -25,7 +26,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   private reset = (): void => {
     try {
-      localStorage.removeItem('guerra-colonial-save-v1');
+      deleteSlot(getActiveSlot());
     } catch {
       /* ignore */
     }

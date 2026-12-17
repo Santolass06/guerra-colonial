@@ -12,7 +12,19 @@ import {
   PREC_START_TURN,
   nextTheatreCue,
 } from './sim/engine';
-import { safeParseSave } from './sim/persist';
+import {
+  getActiveSlot,
+  getGuidedSummary,
+  loadGuided,
+  loadSlot,
+  readSlot,
+  setActiveSlot as persistActiveSlot,
+  writeGuided,
+  writeSlot,
+  type CampaignSlotId,
+  type LoadGuidedResult,
+  type LoadSlotResult,
+} from './sim/persist';
 import { TURN_INFO } from './content/era1961/briefings';
 import { getEnding, type EndingId } from './content/era1961/endings';
 import {
@@ -37,6 +49,7 @@ import { TheatreView } from './ui/TheatreView';
 import { theatreProfileFor } from './content/era1961/theatre';
 import { ReportView } from './ui/ReportView';
 import { Modal } from './ui/Modal';
+import { SavesModal } from './ui/SavesModal';
 import { I18nProvider, translate, type I18nKey, type Lang } from './i18n';
 import { FONT_SCALE_DEFAULT, atMaxFontScale, atMinFontScale, clampFontScale, stepFontScale } from './ui/textScale';
 import { endingInLang, sceneInLang } from './content/era1961/en';
@@ -44,8 +57,6 @@ import { periodInLang, shortInLang } from './ui/turnLabels';
 import { initTelemetry, track } from './devTelemetry';
 import { requestsForTurn } from './content/era1961/requests';
 
-const SAVE_KEY = 'guerra-colonial-save-v1';
-const GUIDED_SAVE_KEY = 'guerra-colonial-guided-v1';
 const SETTINGS_KEY = 'guerra-colonial-settings-v1';
 
 interface Settings {
@@ -74,12 +85,17 @@ function loadSettings(): Settings {
   }
 }
 
-function readSave(key: string): { state: GameState | null; corrupt: boolean } {
-  try {
-    return safeParseSave(localStorage.getItem(key));
-  } catch {
-    return { state: null, corrupt: false };
-  }
+function bootNoticeKeys(campaign: LoadSlotResult, guided: LoadGuidedResult): I18nKey[] {
+  const keys: I18nKey[] = [];
+  const add = (key: I18nKey) => {
+    if (!keys.includes(key)) keys.push(key);
+  };
+  const results = [campaign, guided];
+  if (results.some((r) => r.status === 'future')) add('st.notice.future');
+  if (results.some((r) => r.status === 'corrupt' || r.quarantined === true)) add('st.notice.corrupt');
+  if (results.some((r) => r.recoveredFromBackup === true)) add('st.notice.recovered');
+  if (results.some((r) => r.status === 'migrated')) add('st.notice.migrated');
+  return keys;
 }
 
 
@@ -92,14 +108,21 @@ function roundTelemetry<T extends Record<string, number>>(values: T): T {
 }
 
 export default function App() {
-  const [boot] = useState(() => ({
-    campaign: readSave(SAVE_KEY),
-    guided: readSave(GUIDED_SAVE_KEY),
-  }));
+  const [boot] = useState(() => {
+    const activeSlot = getActiveSlot();
+    return {
+      activeSlot,
+      campaign: loadSlot(activeSlot),
+      guided: loadGuided(),
+    };
+  });
   const [state, setState] = useState<GameState>(() => createInitialState(1961));
-  const [saved, setSaved] = useState<GameState | null>(boot.campaign.state);
-  const [guidedSaved, setGuidedSaved] = useState<GameState | null>(boot.guided.state);
-  const [saveNotice, setSaveNotice] = useState<boolean>(boot.campaign.corrupt || boot.guided.corrupt);
+  const [saved, setSaved] = useState<GameState | null>(boot.campaign.state ?? null);
+  const [guidedSaved, setGuidedSaved] = useState<GameState | null>(boot.guided.state ?? null);
+  const [saveNotice, setSaveNotice] = useState<I18nKey[]>(() => bootNoticeKeys(boot.campaign, boot.guided));
+  const [activeSlot, setActiveSlotState] = useState<CampaignSlotId>(boot.activeSlot);
+  const activeSlotRef = useRef<CampaignSlotId>(boot.activeSlot);
+  const [savesOpen, setSavesOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [journalOpen, setJournalOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -121,29 +144,14 @@ export default function App() {
   const telemetryPhaseStartRef = useRef<{ turn: number; phase: string; t: number }>({ turn: 0, phase: 'start', t: Date.now() });
   const telemetrySettingsRef = useRef<Settings | null>(null);
   const telemetryInitRef = useRef(false);
-
-  useEffect(() => {
-    try {
-      if (boot.campaign.corrupt) localStorage.removeItem(SAVE_KEY);
-      if (boot.guided.corrupt) localStorage.removeItem(GUIDED_SAVE_KEY);
-    } catch {
-      /* ignore */
-    }
-  }, [boot]);
+  activeSlotRef.current = activeSlot;
 
   const persist = useCallback((next: GameState) => {
-    try {
-      if (next.phase !== 'start') {
-        if (next.guided) {
-          localStorage.setItem(GUIDED_SAVE_KEY, JSON.stringify(next));
-          setGuidedSaved(next);
-        } else {
-          localStorage.setItem(SAVE_KEY, JSON.stringify(next));
-          setSaved(next);
-        }
-      }
-    } catch {
-      /* storage not available: keep playing in memory */
+    if (next.phase === 'start') return;
+    if (next.guided) {
+      if (writeGuided(next)) setGuidedSaved(next);
+    } else if (writeSlot(activeSlotRef.current, next)) {
+      setSaved(next);
     }
   }, []);
 
@@ -180,7 +188,7 @@ export default function App() {
       userAgent: navigator.userAgent,
       campaignSave: Boolean(boot.campaign.state),
       guidedSave: Boolean(boot.guided.state),
-      corruptSaveNotice: boot.campaign.corrupt || boot.guided.corrupt,
+      corruptSaveNotice: boot.campaign.status === 'corrupt' || boot.guided.status === 'corrupt',
     });
   }, [boot, settings]);
 
@@ -378,7 +386,7 @@ export default function App() {
     if (atMenu) track('menu_open');
   }, [atMenu]);
 
-  const overlayOpen = archiveOpen || settingsOpen || confirmNew !== null || helpOpen || creditsOpen;
+  const overlayOpen = savesOpen || archiveOpen || settingsOpen || confirmNew !== null || helpOpen || creditsOpen;
 
   // Music director: one cue per phase, tension layer from state, duck under scenes and overlays.
   useEffect(() => {
@@ -459,73 +467,72 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const doNewGame = useCallback(() => {
-    track('new_campaign_start');
-    audioDirector.unlock();
-    sfx('click');
-    try {
-      localStorage.removeItem(SAVE_KEY);
-    } catch {
-      /* ignore */
-    }
-    const fresh = startPrologue(createInitialState(1961));
-    setSaved(null);
+  const closeStartOverlays = useCallback(() => {
     setAtMenu(false);
     setArchiveOpen(false);
     setJournalOpen(false);
     setSettingsOpen(false);
+    setSavesOpen(false);
     setConfirmNew(null);
     setHelpOpen(false);
     setCreditsOpen(false);
-    setSaveNotice(false);
+  }, []);
+
+  const setActiveSlot = useCallback((slot: CampaignSlotId) => {
+    activeSlotRef.current = slot;
+    setActiveSlotState(slot);
+    persistActiveSlot(slot);
+  }, []);
+
+  const doNewGame = useCallback(() => {
+    track('new_campaign_start');
+    audioDirector.unlock();
+    sfx('click');
+    const fresh = startPrologue(createInitialState(1961));
+    setSaved(null);
+    closeStartOverlays();
+    setSaveNotice([]);
     setState(fresh);
     persist(fresh);
-  }, [persist]);
+  }, [persist, closeStartOverlays]);
 
   const doNewGuided = useCallback(() => {
     track('new_guided_start');
     audioDirector.unlock();
     sfx('click');
-    try {
-      localStorage.removeItem(GUIDED_SAVE_KEY);
-    } catch {
-      /* ignore */
-    }
     const fresh: GameState = { ...startPrologue(createInitialState(1961)), guided: true };
     setGuidedSaved(null);
-    setAtMenu(false);
-    setArchiveOpen(false);
-    setJournalOpen(false);
-    setSettingsOpen(false);
-    setConfirmNew(null);
-    setHelpOpen(false);
-    setCreditsOpen(false);
-    setSaveNotice(false);
+    closeStartOverlays();
+    setSaveNotice([]);
     setState(fresh);
     persist(fresh);
-  }, [persist]);
+  }, [persist, closeStartOverlays]);
 
   const startGuided = useCallback(() => {
     track(guidedSaved ? 'continue_guided' : 'new_guided_start');
     audioDirector.unlock();
     sfx('click');
     if (guidedSaved) {
-      setAtMenu(false);
-      setArchiveOpen(false);
-      setJournalOpen(false);
-      setSettingsOpen(false);
-      setConfirmNew(null);
-      setHelpOpen(false);
-      setCreditsOpen(false);
+      closeStartOverlays();
+      setSaveNotice([]);
       setState(guidedSaved);
       return;
     }
+    if (getGuidedSummary().status !== 'empty') {
+      sfx('modal');
+      setConfirmNew('guided');
+      return;
+    }
     doNewGuided();
-  }, [guidedSaved, doNewGuided]);
+  }, [guidedSaved, doNewGuided, closeStartOverlays]);
 
   const requestNewGame = useCallback(() => {
     audioDirector.unlock();
-    if (saved || (state.phase !== 'start' && !state.guided)) {
+    const occupied =
+      saved !== null ||
+      readSlot(activeSlotRef.current).status !== 'empty' ||
+      (state.phase !== 'start' && !state.guided);
+    if (occupied) {
       sfx('modal');
       setConfirmNew('campaign');
     } else {
@@ -538,8 +545,75 @@ export default function App() {
     audioDirector.unlock();
     sfx('click');
     setAtMenu(false);
-    if (saved) setState(saved);
-  }, [saved]);
+    const active = loadSlot(activeSlotRef.current);
+    if (active.state) {
+      setSaved(active.state);
+      setSavesOpen(false);
+      setSaveNotice([]);
+      setState(active.state);
+    }
+  }, []);
+
+  const openSaves = useCallback(() => {
+    audioDirector.unlock();
+    sfx('modal');
+    setSavesOpen(true);
+  }, []);
+
+  const loadCampaignFromSaves = useCallback(
+    (slot: CampaignSlotId, next: GameState) => {
+      track('continue_campaign');
+      audioDirector.unlock();
+      sfx('click');
+      setActiveSlot(slot);
+      setSaved(next);
+      closeStartOverlays();
+      setSaveNotice([]);
+      setState(next);
+    },
+    [closeStartOverlays, setActiveSlot],
+  );
+
+  const newCampaignInSlot = useCallback(
+    (slot: CampaignSlotId) => {
+      track('new_campaign_start');
+      audioDirector.unlock();
+      sfx('click');
+      setActiveSlot(slot);
+      const fresh = startPrologue(createInitialState(1961));
+      setSaved(null);
+      closeStartOverlays();
+      setSaveNotice([]);
+      setState(fresh);
+      if (writeSlot(slot, fresh)) setSaved(fresh);
+    },
+    [closeStartOverlays, setActiveSlot],
+  );
+
+  const campaignSlotDeleted = useCallback((slot: CampaignSlotId) => {
+    if (slot === activeSlotRef.current) setSaved(null);
+  }, []);
+
+  const campaignSlotImported = useCallback((slot: CampaignSlotId, next: GameState) => {
+    if (slot === activeSlotRef.current) setSaved(next);
+  }, []);
+
+  const loadGuidedFromSaves = useCallback(
+    (next: GameState) => {
+      track('continue_guided');
+      audioDirector.unlock();
+      sfx('click');
+      setGuidedSaved(next);
+      closeStartOverlays();
+      setSaveNotice([]);
+      setState(next);
+    },
+    [closeStartOverlays],
+  );
+
+  const guidedChanged = useCallback((next: GameState | null) => {
+    setGuidedSaved(next);
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setSaveToast(msg);
@@ -563,6 +637,7 @@ export default function App() {
     setArchiveOpen(false);
     setJournalOpen(false);
     setSettingsOpen(false);
+    setSavesOpen(false);
     setHelpOpen(false);
     setCreditsOpen(false);
     setConfirmNew(null);
@@ -677,6 +752,18 @@ export default function App() {
 
   const overlays = (
     <>
+      {savesOpen && (
+        <SavesModal
+          activeSlot={activeSlot}
+          onClose={() => setSavesOpen(false)}
+          onLoadCampaign={loadCampaignFromSaves}
+          onNewCampaign={newCampaignInSlot}
+          onCampaignDeleted={campaignSlotDeleted}
+          onCampaignImported={campaignSlotImported}
+          onLoadGuided={loadGuidedFromSaves}
+          onGuidedChanged={guidedChanged}
+        />
+      )}
       {archiveOpen && <Archive onClose={() => setArchiveOpen(false)} initialEntryId={archiveTarget} />}
       {creditsOpen && <Credits onClose={() => setCreditsOpen(false)} />}
       {settingsOpen && (
@@ -940,10 +1027,11 @@ export default function App() {
         <StartScreen
           hasSave={saved !== null}
           hasGuidedSave={guidedSaved !== null}
-          saveNotice={saveNotice}
+          saveNotices={saveNotice}
           onNew={requestNewGame}
           onContinue={continueGame}
           onGuided={startGuided}
+          onOpenSaves={openSaves}
           onOpenArchive={() => openArchive(null)}
           onOpenSettings={openSettings}
           onOpenHelp={openHelp}

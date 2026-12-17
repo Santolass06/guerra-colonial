@@ -160,17 +160,59 @@ async function main() {
   };
 
   await page.goto(BASE_URL, { waitUntil: 'networkidle' });
-  // QA proof: a corrupt/legacy save must not crash the app; it is discarded with a notice.
-  await page.evaluate(() => {
+  // QA proof: a corrupt/legacy save must not crash the app; it is quarantined (never deleted) with a notice.
+  const corruptRaw = JSON.stringify({ version: 1, phase: 'report', reports: [], turn: 0 });
+  await page.evaluate((raw) => {
     localStorage.clear();
-    localStorage.setItem('guerra-colonial-save-v1', JSON.stringify({ version: 1, phase: 'report', reports: [], turn: 0 }));
-  });
+    localStorage.setItem('guerra-colonial-save-v1', raw);
+  }, corruptRaw);
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('.start-screen');
   const notice = await page.locator('.start-notice').count();
   if (notice !== 1) throw new Error('corrupt save notice not shown');
+  const corruptCheck = await page.evaluate(() => ({
+    primary: localStorage.getItem('guerra-colonial-save-v1'),
+    quarantine: localStorage.getItem('quinto-imperio-quarantine-v1'),
+    noticeText: document.querySelector('.start-notice')?.textContent ?? '',
+  }));
+  if (corruptCheck.primary !== corruptRaw) throw new Error('corrupt save raw was deleted on boot');
+  if (!corruptCheck.quarantine) throw new Error('corrupt save was not copied to quarantine');
+  const quarantined = JSON.parse(corruptCheck.quarantine);
+  if (!Array.isArray(quarantined) || !quarantined.some((entry) => entry.raw === corruptRaw && entry.key === 'guerra-colonial-save-v1')) {
+    throw new Error('quarantine entry missing corrupt raw: ' + corruptCheck.quarantine);
+  }
+  if (!corruptCheck.noticeText.toLowerCase().includes('quarentena')) throw new Error('corrupt notice does not mention quarantine: ' + corruptCheck.noticeText);
   await page.waitForTimeout(500);
   await shot('00-corrupt-save-recovered');
+  // Clearing quarantine must stay cleared in the same session: listing slots is read-only and must not
+  // re-quarantine the corrupt primary raw (which remains untouched until an explicit delete/overwrite).
+  await page.locator('[data-testid="open-saves"]').click();
+  await page.waitForSelector('[data-testid="saves-modal"]');
+  await page.waitForTimeout(150);
+  const beforeClear = await page.evaluate(() => ({
+    sections: document.querySelectorAll('[data-testid="saves-quarantine"]').length,
+    loadDisabled: document.querySelector('[data-testid="slot-slot1-load"]')?.disabled ?? false,
+  }));
+  if (beforeClear.sections !== 1 || !beforeClear.loadDisabled) {
+    throw new Error('corrupt slot/quarantine preconditions failed: ' + JSON.stringify(beforeClear));
+  }
+  await page.locator('[data-testid="quarantine-clear"]').click();
+  await page.waitForSelector('[data-testid="saves-confirm-modal"]');
+  await page.locator('[data-testid="saves-confirm-ok"]').click();
+  await page.waitForSelector('[data-testid="saves-confirm-modal"]', { state: 'detached' });
+  await page.waitForTimeout(150);
+  const afterClear = await page.evaluate(() => ({
+    quarantine: localStorage.getItem('quinto-imperio-quarantine-v1'),
+    sections: document.querySelectorAll('[data-testid="saves-quarantine"]').length,
+    feedback: document.querySelector('[data-testid="saves-feedback"]')?.textContent ?? '',
+    primary: localStorage.getItem('guerra-colonial-save-v1'),
+  }));
+  if (afterClear.quarantine !== null || afterClear.sections !== 0 || afterClear.primary !== corruptRaw || !afterClear.feedback.toLowerCase().includes('quarentena')) {
+    throw new Error('quarantine clear did not stay clear: ' + JSON.stringify(afterClear));
+  }
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="saves-modal"]', { state: 'detached' });
+  log.push('quarantine clear stays clear while corrupt primary raw remains untouched');
   await page.evaluate(() => localStorage.clear());
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('.start-screen');
@@ -292,7 +334,10 @@ async function main() {
     guided: localStorage.getItem('guerra-colonial-guided-v1'),
   }));
   if (guidedKeys.campaign !== null) throw new Error('guided mode wrote the campaign save key');
-  if (!guidedKeys.guided || JSON.parse(guidedKeys.guided).guided !== true) throw new Error('guided save missing guided flag');
+  if (!guidedKeys.guided) throw new Error('guided save missing');
+  const guidedParsed = JSON.parse(guidedKeys.guided);
+  const guidedState = guidedParsed?.state ?? guidedParsed;
+  if (guidedState.guided !== true) throw new Error('guided save missing guided flag');
   await page.getByRole('button', { name: 'Abrir o gabinete' }).click();
   await page.waitForSelector('.scene-card');
   await page.waitForTimeout(300);
@@ -1401,6 +1446,13 @@ async function main() {
   await page.getByRole('button', { name: 'Continuar', exact: true }).click();
   await page.waitForSelector('.briefing-screen');
   log.push('menu -> continuar resumes briefing ok');
+  const savedTurn2 = await page.evaluate(() => localStorage.getItem('guerra-colonial-save-v1'));
+  if (!savedTurn2) throw new Error('missing turn-2 save for multi-slot proof');
+  const turn2Parsed = JSON.parse(savedTurn2);
+  const turn2State = turn2Parsed?.state ?? turn2Parsed;
+  if (turn2State.turn !== 2 || turn2State.phase !== 'briefing') {
+    throw new Error('unexpected turn-2 save for multi-slot proof: ' + JSON.stringify({ turn: turn2State.turn, phase: turn2State.phase }));
+  }
   // Toggleable decisions journal alongside the briefing: opens as a complementary side rail on wide
   // desktop, shows current standings and past decisions/impacts after turn 1, closes again from the TopBar.
   const journalToggle = page.locator('[data-testid="journal-toggle"]');
@@ -1687,7 +1739,8 @@ async function main() {
   const saveKey = 'guerra-colonial-save-v1';
   const savedBeforeAlt = await page.evaluate((k) => localStorage.getItem(k), saveKey);
   if (!savedBeforeAlt) throw new Error('no save found for alternative-event proof');
-  const mutated = JSON.parse(savedBeforeAlt);
+  const altSavedParsed = JSON.parse(savedBeforeAlt);
+  const mutated = altSavedParsed?.state ?? altSavedParsed;
   mutated.sentiments.monarquicos = 70;
   mutated.meters.autoridade = 35;
   await page.evaluate(({ k, v }) => localStorage.setItem(k, v), { k: saveKey, v: JSON.stringify(mutated) });
@@ -1947,7 +2000,8 @@ async function main() {
   const saveKeyPrec = 'guerra-colonial-save-v1';
   const savedBeforePrecAlt = await page.evaluate((k) => localStorage.getItem(k), saveKeyPrec);
   if (!savedBeforePrecAlt) throw new Error('no save found for PREC alternative-event proof');
-  const mutatedPrec = JSON.parse(savedBeforePrecAlt);
+  const precAltParsed = JSON.parse(savedBeforePrecAlt);
+  const mutatedPrec = precAltParsed?.state ?? precAltParsed;
   mutatedPrec.sentiments.comunistas = 70;
   mutatedPrec.sentiments.monarquicos = 15;
   mutatedPrec.sentiments.conservadores = 30;
@@ -2079,6 +2133,145 @@ async function main() {
   await page.waitForSelector('.epilogue-screen');
   log.push('autosave reload -> continuar -> epilogue ok');
 
+  // Multiple save slots + Saves modal: 3 slot cards, active badge, summaries, export/import controls,
+  // Escape/focus restore, load slot 2 (turn 2 briefing), delete slot 2 with confirm, switch back to slot 1.
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page.waitForSelector('.start-screen');
+  await page.evaluate((raw) => localStorage.setItem('guerra-colonial-save-slot-2', raw), savedTurn2);
+  const openSaves = page.locator('[data-testid="open-saves"]');
+  if ((await openSaves.count()) !== 1) throw new Error('Saves button missing on start screen');
+  await openSaves.focus();
+  await openSaves.click();
+  await page.waitForSelector('[data-testid="saves-modal"]');
+  await page.waitForTimeout(250);
+  const savesInfo = await page.evaluate(() => {
+    const d = document.querySelector('[data-testid="saves-modal"]');
+    const id = d?.getAttribute('aria-labelledby') ?? '';
+    const slot1 = document.querySelector('[data-testid="slot-slot1"]')?.textContent ?? '';
+    const slot2 = document.querySelector('[data-testid="slot-slot2"]')?.textContent ?? '';
+    const slot3 = document.querySelector('[data-testid="slot-slot3"]')?.textContent ?? '';
+    return {
+      role: d?.getAttribute('role') ?? '',
+      ariaModal: d?.getAttribute('aria-modal') ?? '',
+      labelResolves: Boolean(id && document.getElementById(id)),
+      focusInside: Boolean(document.activeElement?.closest('[role="dialog"]')),
+      cards: document.querySelectorAll('[data-testid="saves-modal"] .save-slots .save-slot').length,
+      exports: document.querySelectorAll('[data-testid="saves-modal"] [data-testid^="slot-slot"][data-testid$="-export"]').length,
+      imports: document.querySelectorAll('[data-testid="saves-modal"] [data-testid^="slot-slot"][data-testid$="-import"]').length,
+      files: document.querySelectorAll('[data-testid="saves-modal"] input[type="file"]').length,
+      guidedSection: document.querySelectorAll('[data-testid="slot-guided"]').length,
+      slot1,
+      slot2,
+      slot3,
+    };
+  });
+  if (savesInfo.role !== 'dialog' || savesInfo.ariaModal !== 'true' || !savesInfo.labelResolves || !savesInfo.focusInside) {
+    throw new Error('saves modal semantics missing: ' + JSON.stringify(savesInfo));
+  }
+  if (savesInfo.cards !== 3 || savesInfo.exports !== 3 || savesInfo.imports !== 3 || savesInfo.files < 3 || savesInfo.guidedSection !== 1) {
+    throw new Error('saves modal controls missing: ' + JSON.stringify(savesInfo));
+  }
+  if (!savesInfo.slot1.includes('Activa') || !savesInfo.slot1.includes('Epílogo') || !savesInfo.slot1.includes(endingTitle.trim())) {
+    throw new Error('saves slot 1 epilogue summary incomplete: ' + savesInfo.slot1.replace(/\s+/g, ' ').slice(0, 200));
+  }
+  if (!savesInfo.slot2.includes('O Ano Horrível · III') || !savesInfo.slot2.includes('Abertura do trimestre')) {
+    throw new Error('saves slot 2 summary incomplete: ' + savesInfo.slot2.replace(/\s+/g, ' ').slice(0, 200));
+  }
+  if (!savesInfo.slot3.includes('Vazia')) throw new Error('saves slot 3 should be empty: ' + savesInfo.slot3.replace(/\s+/g, ' '));
+  await shot('16d-saves-modal');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="saves-modal"]', { state: 'detached' });
+  await page.waitForTimeout(100);
+  const savesFocus = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
+  if (savesFocus !== 'open-saves') throw new Error('saves modal focus not restored to trigger: ' + savesFocus);
+  await openSaves.click();
+  await page.waitForSelector('[data-testid="saves-modal"]');
+  await page.locator('[data-testid="slot-slot2-load"]').click();
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(350);
+  const slot2Loaded = await page.evaluate(() => ({
+    active: localStorage.getItem('guerra-colonial-active-slot'),
+    chapter: document.querySelector('.topbar-chapter')?.textContent?.trim() ?? '',
+    modal: Boolean(document.querySelector('[data-testid="saves-modal"]')),
+  }));
+  if (slot2Loaded.active !== 'slot2' || !slot2Loaded.chapter.includes('O Ano Horrível · III') || slot2Loaded.modal) {
+    throw new Error('slot 2 load failed: ' + JSON.stringify(slot2Loaded));
+  }
+  await shot('16e-saves-slot2-loaded');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page.waitForSelector('.start-screen');
+  await openSaves.click();
+  await page.waitForSelector('[data-testid="saves-modal"]');
+  const slot2Active = (await page.locator('[data-testid="slot-slot2"]').textContent()) ?? '';
+  if (!slot2Active.includes('Activa')) throw new Error('slot 2 active badge missing after load');
+  await page.locator('[data-testid="slot-slot2-delete"]').click();
+  await page.waitForSelector('[data-testid="saves-confirm-modal"]');
+  await page.locator('[data-testid="saves-confirm-ok"]').click();
+  await page.waitForSelector('[data-testid="saves-confirm-modal"]', { state: 'detached' });
+  await page.waitForTimeout(150);
+  const afterDelete = await page.evaluate((savedRaw) => ({
+    primary: localStorage.getItem('guerra-colonial-save-slot-2'),
+    backup: localStorage.getItem('guerra-colonial-save-slot-2-backup'),
+    quarantine: localStorage.getItem('quinto-imperio-quarantine-v1'),
+    feedback: document.querySelector('[data-testid="saves-feedback"]')?.textContent ?? '',
+    slot2: document.querySelector('[data-testid="slot-slot2"]')?.textContent ?? '',
+    savedRaw,
+  }), savedTurn2);
+  if (afterDelete.primary !== null || afterDelete.backup !== null) throw new Error('deleted slot 2 keys still present');
+  if (!afterDelete.quarantine || !afterDelete.quarantine.includes('guerra-colonial-save-slot-2')) {
+    throw new Error('deleted slot 2 raw was not copied to quarantine');
+  }
+  if (!afterDelete.slot2.includes('Vazia') || !afterDelete.feedback.toLowerCase().includes('apagada')) {
+    throw new Error('slot 2 delete feedback/state missing: ' + JSON.stringify({ feedback: afterDelete.feedback, slot2: afterDelete.slot2.slice(0, 120) }));
+  }
+  await page.locator('[data-testid="slot-slot1-load"]').click();
+  await page.waitForSelector('.epilogue-screen');
+  await page.waitForTimeout(300);
+  const slot1Back = await page.evaluate(() => ({
+    active: localStorage.getItem('guerra-colonial-active-slot'),
+    title: document.querySelector('.epilogue-title')?.textContent?.trim() ?? '',
+    modal: Boolean(document.querySelector('[data-testid="saves-modal"]')),
+  }));
+  if (slot1Back.active !== 'slot1' || slot1Back.modal || !slot1Back.title.includes(endingTitle.trim())) {
+    throw new Error('switch back to slot 1 failed: ' + JSON.stringify(slot1Back));
+  }
+  log.push('saves modal ok: 3 slots, summaries, export/import controls, Escape+focus restore, slot2 load, delete+quarantine, switch back to slot1');
+  // Non-active corrupt slot with a valid backup: the Saves modal enables Load, recovers from backup and repairs primary.
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await page.waitForSelector('.start-screen');
+  await page.evaluate((raw) => {
+    localStorage.setItem('guerra-colonial-save-slot-3', '{broken-slot3');
+    localStorage.setItem('guerra-colonial-save-slot-3-backup', raw);
+  }, savedTurn2);
+  await openSaves.click();
+  await page.waitForSelector('[data-testid="saves-modal"]');
+  await page.waitForTimeout(150);
+  const slot3Backup = await page.evaluate(() => ({
+    text: document.querySelector('[data-testid="slot-slot3"]')?.textContent ?? '',
+    loadDisabled: document.querySelector('[data-testid="slot-slot3-load"]')?.disabled ?? true,
+  }));
+  if (!slot3Backup.text.includes('Cópia de segurança disponível') || slot3Backup.loadDisabled) {
+    throw new Error('corrupt slot with valid backup should be loadable: ' + JSON.stringify(slot3Backup));
+  }
+  await page.locator('[data-testid="slot-slot3-load"]').click();
+  await page.waitForSelector('.briefing-screen');
+  await page.waitForTimeout(300);
+  const slot3Recovered = await page.evaluate(() => {
+    const parsed = JSON.parse(localStorage.getItem('guerra-colonial-save-slot-3') ?? 'null');
+    const st = parsed?.state ?? parsed;
+    return {
+      active: localStorage.getItem('guerra-colonial-active-slot'),
+      envelope: parsed?.envelopeVersion ?? null,
+      turn: st?.turn ?? null,
+      phase: st?.phase ?? null,
+      modal: Boolean(document.querySelector('[data-testid="saves-modal"]')),
+    };
+  });
+  if (slot3Recovered.active !== 'slot3' || slot3Recovered.envelope !== 1 || slot3Recovered.turn !== 2 || slot3Recovered.phase !== 'briefing' || slot3Recovered.modal) {
+    throw new Error('non-active backup recovery failed: ' + JSON.stringify(slot3Recovered));
+  }
+  log.push('non-active corrupt slot with valid backup loads from backup and repairs primary');
+
   // Mobile proof at 390x844 with 132% text scale: start -> scene -> war room, checking overflow at each step.
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'pt-PT', deviceScaleFactor: 2 });
   const mpage = await mobile.newPage();
@@ -2097,6 +2290,36 @@ async function main() {
   await mpage.waitForTimeout(700);
   await mpage.screenshot({ path: `${OUT}/17-mobile-start.png` });
   await checkMobile('start');
+  // Saves modal on mobile 390x844 @132%: fits viewport, 3 cards, no horizontal overflow.
+  await mpage.locator('[data-testid="open-saves"]').click();
+  await mpage.waitForSelector('[data-testid="saves-modal"]');
+  await mpage.waitForTimeout(300);
+  await checkMobile('saves@132%');
+  const mobileSaves = await mpage.evaluate(() => {
+    const d = document.querySelector('[data-testid="saves-modal"]');
+    const r = d?.getBoundingClientRect();
+    return {
+      modal: r ? { left: r.left, right: r.right, width: r.width, height: r.height } : null,
+      vw: window.innerWidth,
+      vh: window.innerHeight,
+      scrollW: d?.scrollWidth ?? 0,
+      clientW: d?.clientWidth ?? 0,
+      cards: document.querySelectorAll('[data-testid="saves-modal"] .save-slots .save-slot').length,
+    };
+  });
+  if (
+    !mobileSaves.modal ||
+    mobileSaves.modal.left < -1 ||
+    mobileSaves.modal.right > mobileSaves.vw + 1 ||
+    mobileSaves.modal.height > mobileSaves.vh ||
+    mobileSaves.scrollW > mobileSaves.clientW + 1 ||
+    mobileSaves.cards !== 3
+  ) {
+    throw new Error('mobile saves modal does not fit viewport: ' + JSON.stringify(mobileSaves));
+  }
+  await mpage.screenshot({ path: `${OUT}/17c-mobile-saves-132.png` });
+  await mpage.keyboard.press('Escape');
+  await mpage.waitForSelector('[data-testid="saves-modal"]', { state: 'detached' });
   // Credits modal on mobile 390x844 @132%: readable, scrollable, no horizontal overflow.
   await mpage.locator('[data-testid="open-credits"]').click();
   await mpage.waitForSelector('[data-testid="credits-modal"]');
@@ -2253,7 +2476,7 @@ async function main() {
     throw new Error('mobile journal close failed: ' + JSON.stringify(mobileJournalClosed));
   }
   log.push('mobile 390x844 @132% journal overlay ok: dialog semantics, fits viewport, scroll lock, Escape restores focus to toggle');
-  shots.push(`${OUT}/17-mobile-start.png`, `${OUT}/17b-mobile-credits-132.png`, `${OUT}/18-mobile-scene.png`, `${OUT}/19-mobile-warroom-132.png`, `${OUT}/19c-mobile-journal-132.png`);
+  shots.push(`${OUT}/17-mobile-start.png`, `${OUT}/17c-mobile-saves-132.png`, `${OUT}/17b-mobile-credits-132.png`, `${OUT}/18-mobile-scene.png`, `${OUT}/19-mobile-warroom-132.png`, `${OUT}/19c-mobile-journal-132.png`);
   log.push('mobile 390x844 @132% overflow events: ' + JSON.stringify(mobileOverflow));
   if (mobileOverflow.length) overflow.push(...mobileOverflow);
   // U6: mobile WarRoom at 200% text — request options wrap without clipping and no horizontal overflow.

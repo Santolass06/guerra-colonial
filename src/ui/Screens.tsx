@@ -20,10 +20,11 @@ import { chapterInLang, periodInLang } from './turnLabels';
 interface StartProps {
   hasSave: boolean;
   hasGuidedSave?: boolean;
-  saveNotice?: boolean;
+  saveNotices?: I18nKey[];
   onNew: () => void;
   onContinue: () => void;
   onGuided: () => void;
+  onOpenSaves: () => void;
   onOpenArchive: () => void;
   onOpenSettings: () => void;
   onOpenHelp?: () => void;
@@ -33,10 +34,11 @@ interface StartProps {
 export function StartScreen({
   hasSave,
   hasGuidedSave,
-  saveNotice,
+  saveNotices,
   onNew,
   onContinue,
   onGuided,
+  onOpenSaves,
   onOpenArchive,
   onOpenSettings,
   onOpenHelp,
@@ -72,6 +74,14 @@ export function StartScreen({
           )}
           <button
             type="button"
+            className="btn-quiet btn-large"
+            onClick={onOpenSaves}
+            data-testid="open-saves"
+          >
+            {t('st.saves')}
+          </button>
+          <button
+            type="button"
             className="btn-secondary btn-large start-guided"
             onClick={onGuided}
             data-testid="start-guided"
@@ -100,9 +110,9 @@ export function StartScreen({
           </button>
         </div>
 
-        {saveNotice && (
+        {saveNotices && saveNotices.length > 0 && (
           <p className="start-notice" role="status">
-            {t('st.notice')}
+            {saveNotices.map((key) => t(key)).join(' ')}
           </p>
         )}
 

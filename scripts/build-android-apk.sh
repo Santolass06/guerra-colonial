@@ -140,8 +140,8 @@ if [ ! -d node_modules ]; then
   npm ci
 fi
 
-echo "==> Frontend build (npm run build)"
-npm run build
+echo "==> Frontend build (npm run build, dev telemetry disabled)"
+env -u VITE_TELEMETRY npm run build
 
 if [ ! -d src-tauri/gen/android ]; then
   echo "==> Generating Tauri Android project (src-tauri/gen/android)"

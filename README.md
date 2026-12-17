@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/Santolass06/guerra-colonial/actions/workflows/ci.yml/badge.svg)](https://github.com/Santolass06/guerra-colonial/actions/workflows/ci.yml)
 [![Playable demo](https://img.shields.io/badge/%E2%96%B6%20demo-play%20in%20browser-243b31)](https://santolass06.github.io/guerra-colonial/)
-![Tests](https://img.shields.io/badge/tests-188%20passing%20%C2%B7%2024%20suites-3f6a4a)
+![Tests](https://img.shields.io/badge/tests-219%20passing%20%C2%B7%2025%20suites-3f6a4a)
 ![Languages](https://img.shields.io/badge/PT%20pre--1990%20%C2%B7%20EN-bilingual-8a6d2f)
 ![Desktop](https://img.shields.io/badge/desktop-Tauri%20v2-4b3a2a)
 
@@ -54,7 +54,8 @@ The whole game is in **Portuguese before the 1990 orthographic agreement**, with
 | **O Arquivo** | 93 codex entries on people, institutions, places and events, with auto-linked terms and **44 portraits**: 18 freely licensed historical photographs with credits and 26 original SVG illustrations in a house engraving style (fictional characters and figures without a free photo). |
 | **English localisation** | Interface, 35 briefings, 75 requests (217 options + delayed letters), 10 endings, 4 successors, 14 operation cards, all 91 scene scripts and all 93 archive entries. Fallback is always announced. |
 | **Accessibility** | Automated Playwright audit (0 failures / 11 checks: landmarks, headings, names, AA contrast, visible focus, skip link, modal focus trap, reduced motion, 200% text reflow), keyboard play, 132% text scale and 390×844@132% mobile support. |
-| **Atmosphere & persistence** | Original procedural score and SFX in Web Audio (mute, music/effects volume, reduced sound), autosave with corruption recovery, separate guided save, Tauri v2 desktop wrapper. |
+| **Atmosphere & persistence** | Original procedural score and SFX in Web Audio (mute, music/effects volume, reduced sound), Tauri v2 desktop wrapper. **Three campaign save slots** plus a separate guided save, opened from the start-screen **Jogos guardados / Saved games** screen: automatic last-valid backup, corrupt-save quarantine (never deleted), backup recovery, future-version refusal without touching data, JSON export/import, versioned saves with sequential migrations. |
+| **Reading & controls** | Click any portrait or place photograph to enlarge it in a lightbox with credit and licence; toggle the **Diário de decisões** panel showing standings, past choices and their effects; in the WarRoom keep the default 50/30/20 allocation or open **Ajustar finamente** sliders (any doctrine may be zeroed; percentages always sum 100, with reset); zoom the Theatre de Operações map 100–200% or open it enlarged with its legend. |
 
 ### Screens
 
@@ -87,11 +88,11 @@ npm run preview    # serve dist/ at http://127.0.0.1:4173
 ```bash
 npm run check      # typecheck + ESLint 0 warnings + Vitest + build + a11y audit
 npm run proof      # full Playwright playthrough: screenshots + proof/summary.json
-npm test           # Vitest only (24 suites, 188 tests)
+npm test           # Vitest only (25 suites, 219 tests)
 npm run desktop:build   # Tauri v2 desktop bundle (Rust toolchain required)
 ```
 
-The Playwright proof plays the campaign turn by turn in the browser — 35 turns, 83 scenes (81 scripted + 2 alternative events on this run), 14 operations, PREC, epilogue, guided mode, language switch, modals, autosave reload and mobile 390×844@132% — and fails on any console error or horizontal overflow. The latest run is recorded in [`proof/summary.json`](proof/summary.json), with screenshots in [`proof/`](proof/).
+The Playwright proof plays the campaign turn by turn in the browser — 35 turns, 83 scenes (81 scripted + 2 alternative events on this run), 14 operations, PREC, epilogue, guided mode, language switch, modals, save recovery (corrupt quarantine, backup fallback, future-version refusal), the three-slot Saved games screen (load, delete, switch), autosave reload, photo lightbox, toggleable journal, fine-tune sliders, theatre map zoom/expand and mobile 390×844 at 132% and 200% — and fails on any console error or horizontal overflow. The latest run is recorded in [`proof/summary.json`](proof/summary.json), with screenshots in [`proof/`](proof/).
 
 **Quality & planning docs:** [`plan/quality-bar.md`](plan/quality-bar.md) · [`plan/verification-plan-2026-12-17.md`](plan/verification-plan-2026-12-17.md) · [`research/qa/`](research/qa/) (independent Game Tester Parts I–IV and exhaustive hypothesis testing) · [`research/ux/`](research/ux/) (UX & accessibility review) · [`research/history/`](research/history/) (dossiers and verification passes).
 
@@ -99,7 +100,7 @@ The Playwright proof plays the campaign turn by turn in the browser — 35 turns
 
 ## Under the hood
 
-- **Engine:** deterministic, DOM-free TypeScript simulation (`src/sim/`) — 35-turn state machine, statistical three-theatre war model, historical sentiments layer, theatre operations scoring and seeded exposure rolls, PREC resolution, save validation and migration.
+- **Engine:** deterministic, DOM-free TypeScript simulation (`src/sim/`) — 35-turn state machine, statistical three-theatre war model, historical sentiments layer, theatre operations scoring and seeded exposure rolls, PREC resolution, versioned save envelopes, migration chain, slot/backup/quarantine persistence (see [`plan/save-versioning.md`](plan/save-versioning.md)).
 - **Content:** authored Portuguese data modules (`src/content/era1961/`, `src/content/era1974/`, `src/content/era1961/theatre/`) plus the English layer (`en.ts`, `enCodex.ts`) and the audited guided policy (`guided.ts`).
 - **UI:** React 19 + Vite, hand-written CSS in the game's paper-and-ink palette, original SVG maps, playable fonts (Barlow Condensed, EB Garamond, Playfair Display, Special Elite).
 - **Desktop:** Tauri v2 wrapper in `src-tauri/`.
@@ -111,7 +112,7 @@ src/ui/          screens, modals, maps, portraits, guided council
 src/audio/       procedural Web Audio score and effects
 src-tauri/       Tauri v2 desktop shell
 scripts/         proof.mjs, a11y-audit.mjs, QA harnesses
-tests/           Vitest (24 suites, 188 tests)
+tests/           Vitest (25 suites, 219 tests)
 plan/            context, playbook, decisions, designs, verification, release docs
 research/        history dossiers, QA reports, UX review, sources, media manifests
 proof/           Playwright screenshots and summary.json
