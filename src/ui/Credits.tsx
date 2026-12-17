@@ -114,6 +114,47 @@ export function Credits({ onClose }: { onClose: () => void }) {
           <p>{copy.illustrationsArt}</p>
         </section>
 
+        <section aria-labelledby="credits-maps" data-testid="credits-natural-earth">
+          <h3 id="credits-maps">
+            {lang === 'en' ? 'Operations map cartography' : 'Cartografia dos mapas de operações'}
+          </h3>
+          {lang === 'en' ? (
+            <>
+              <p>
+                The six maps of the Theatre of Operations are original staff-map style schematics drawn for the game. In
+                five of them — Angola Norte, Guiné, Ilhas de Como, Cabo Delgado and Tete–Zambeze — coastlines, borders,
+                main rivers and reservoirs derive from public-domain Natural Earth 1:10m data, simplified and projected by{' '}
+                <code>scripts/build-theatre-maps.mjs</code>. The Conacri inset is a hand-drawn original schematic. No maps
+                were copied and none claims survey precision or a scale bar.
+              </p>
+              <ul className="credits-list">
+                <li>
+                  <strong>Natural Earth</strong> — public-domain cartographic data (1:10m coastline, countries, borders,
+                  rivers and lakes), <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">naturalearthdata.com ↗</a>.
+                  See <code>research/assets/geo/README.md</code> and THIRD-PARTY-NOTICES.md.
+                </li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <p>
+                Os seis mapas do Teatro de Operações são esquemas originais em estilo de carta de estado-maior, desenhados
+                para o jogo. Em cinco deles — Angola Norte, Guiné, Ilhas de Como, Cabo Delgado e Tete–Zambeze — a linha de
+                costa, as fronteiras, os rios principais e as albufeiras derivam de dados de domínio público do Natural
+                Earth 1:10m, simplificados e projectados por <code>scripts/build-theatre-maps.mjs</code>. O mapa de Conacri
+                é um esquema original desenhado à mão. Não há mapas copiados nem escalas de precisão topográfica.
+              </p>
+              <ul className="credits-list">
+                <li>
+                  <strong>Natural Earth</strong> — dados cartográficos de domínio público (1:10m: linha de costa, países,
+                  fronteiras, rios e lagos), <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">naturalearthdata.com ↗</a>.
+                  Ver <code>research/assets/geo/README.md</code> e THIRD-PARTY-NOTICES.md.
+                </li>
+              </ul>
+            </>
+          )}
+        </section>
+
         <section aria-labelledby="credits-places">
           <h3 id="credits-places">{copy.placesHeading}</h3>
           <p>{copy.placesIntro}</p>

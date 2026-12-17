@@ -6,7 +6,7 @@ import { SPEAKER_PORTRAITS } from '../content/era1961/portraits';
 import { useI18n, type I18nKey } from '../i18n';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
-import { TheatreMap } from './TheatreMap';
+import { THEATRE_MAP_COPY, TheatreMap } from './TheatreMap';
 import { Modal } from './Modal';
 import {
   THEATRE_ZOOM_DEFAULT,
@@ -137,6 +137,10 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
   const revealedPoints = map.points.filter((pt) => activePoints.includes(pt.id));
   const revealedRoutes = map.routes.filter((rt) => activeRoutes.includes(rt.id));
   const mapPointById = new Map(map.points.map((pt) => [pt.id, pt]));
+  const mapCopy = THEATRE_MAP_COPY[lang === 'en' ? 'en' : 'pt'];
+  const mapLang = lang === 'en' ? 'en' : 'pt';
+  const sceneCallouts = scene.callouts ?? [];
+  const situationText = (mapLang === 'en' ? phase.situationEn ?? phase.situationPt : phase.situationPt) ?? '';
 
   const statusText = verified ? `${t('th.verify')}. ${t('th.gradeResult')}: ${gradeLabel}` : '';
 
@@ -223,9 +227,35 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
               data-testid="theatre-map-scroll"
             >
               <div className="theatre-map-zoom" style={{ width: `${zoom}%` }}>
-                <TheatreMap map={map} highlightPoints={activePoints} highlightRoutes={activeRoutes} />
+                <TheatreMap
+                  map={map}
+                  highlightPoints={activePoints}
+                  highlightRoutes={activeRoutes}
+                  callouts={sceneCallouts}
+                  dateLabel={scene.dateLabel}
+                  lang={mapLang}
+                />
               </div>
             </div>
+          </div>
+          {situationText && (
+            <aside className="theatre-situation" data-testid="theatre-situation">
+              <p className="theatre-situation-label">{mapCopy.situationLabel}</p>
+              <p className="theatre-situation-text">{situationText}</p>
+            </aside>
+          )}
+          <div className="theatre-mobile-legend" data-testid="theatre-mobile-legend">
+            <p className="theatre-mobile-legend-label">{mapCopy.activePoints}</p>
+            <ul className="theatre-mobile-pin-list">
+              {map.points.map((pt, idx) =>
+                activePoints.includes(pt.id) ? (
+                  <li key={pt.id}>
+                    <span className="theatre-pin-badge">{idx + 1}</span>
+                    {pt.label}
+                  </li>
+                ) : null,
+              )}
+            </ul>
           </div>
           {zoom > THEATRE_ZOOM_DEFAULT && (
             <p className="theatre-map-scroll-hint" data-testid="theatre-map-scroll-hint">
@@ -252,17 +282,36 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
           <section className="theatre-timeline" data-testid="theatre-timeline" aria-label={t('th.timeline')}>
             <h2>{t('th.timeline')}</h2>
             <ol>
-              {profile.phases.map((ph, i) => (
-                <li key={ph.id} data-timeline-phase={ph.id}>
-                  <strong>
-                    {t('th.phase')} {i + 1} · {ph.title}
-                  </strong>
-                  <span>
-                    {ph.points.map((pid) => map.points.find((p) => p.id === pid)?.label ?? pid).join(' · ')}
-                  </span>
-                  {i === cue.phaseIndex && <p>{progressLineFor(profile, ph, progress.grade, progress.exposed)}</p>}
-                </li>
-              ))}
+              {profile.phases.map((ph, i) => {
+                const phScene = profile.scenes[ph.sceneId];
+                const phCallouts = phScene?.callouts ?? [];
+                const phSituation = mapLang === 'en' ? ph.situationEn ?? ph.situationPt : ph.situationPt;
+                return (
+                  <li key={ph.id} data-timeline-phase={ph.id}>
+                    <strong>
+                      {t('th.phase')} {i + 1} · {ph.title}
+                    </strong>
+                    <span>
+                      {ph.points.map((pid) => map.points.find((p) => p.id === pid)?.label ?? pid).join(' · ')}
+                    </span>
+                    {phSituation && <p className="theatre-timeline-situation">{phSituation}</p>}
+                    {i === cue.phaseIndex && <p>{progressLineFor(profile, ph, progress.grade, progress.exposed)}</p>}
+                    {phCallouts.length > 0 && (
+                      <ul className="theatre-timeline-callouts">
+                        {phCallouts.map((c, ci) => (
+                          <li key={ci}>
+                            <span className={`theatre-callout-kind kind-${c.kind}`}>{mapCopy.kind[c.kind]}</span>{' '}
+                            {mapLang === 'en' ? c.textEn : c.textPt}
+                            <small className="theatre-callout-source">
+                              {mapCopy.sourcePrefix}: {c.sourceRef}
+                            </small>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
           </section>
         </div>
@@ -357,6 +406,9 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
                 map={map}
                 highlightPoints={activePoints}
                 highlightRoutes={activeRoutes}
+                callouts={sceneCallouts}
+                dateLabel={scene.dateLabel}
+                lang={mapLang}
                 variant="expanded"
                 testId="theatre-map-expanded"
               />
@@ -393,6 +445,22 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
                   </ul>
                 </div>
               </div>
+              {sceneCallouts.length > 0 && (
+                <div className="theatre-legend-callouts" data-testid="theatre-legend-callouts">
+                  <h4>{mapCopy.calloutsHeading}</h4>
+                  <ul className="theatre-legend-list">
+                    {sceneCallouts.map((c, ci) => (
+                      <li key={ci}>
+                        <span className={`theatre-callout-kind kind-${c.kind}`}>{mapCopy.kind[c.kind]}</span>{' '}
+                        {mapLang === 'en' ? c.textEn : c.textPt}
+                        <small className="theatre-callout-source">
+                          {mapCopy.sourcePrefix}: {c.sourceRef}
+                        </small>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <p className="theatre-legend-note">{t('th.mapLegendNote')}</p>
             </section>
           </div>

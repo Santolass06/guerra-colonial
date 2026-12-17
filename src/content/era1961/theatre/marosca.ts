@@ -75,6 +75,8 @@ export const MAROSCA_PROFILE: OperationProfile = {
       points: ['tete', 'wiriyamu', 'chawola', 'joawo'],
       routes: ['r_marosca_tete_wiriyamu', 'r_marosca_tete_chawola', 'r_marosca_tete_joawo'],
       sceneId: 'marosca_represalia',
+      situationPt: 'Na madrugada de 16 de Dezembro de 1972, a 6.ª Companhia de Comandos é helitransportada de Tete para Wiriyamu, Chawola e Joawo, à procura do comandante da FRELIMO Raimundo.',
+      situationEn: 'At dawn on 16 December 1972, the 6th Commando Company is helicoptered from Tete to Wiriyamu, Chawola and Joawo, searching for FRELIMO commander Raimundo.',
       progress: {
         falha: 'A acção falhou antes de atingir as povoações: Raimundo não estava lá e não houve massacre, mas a operação foi imediatamente exposta e o encobrimento não se aguentou.',
         parcial: 'A acção atingiu apenas uma das povoações e não encontrou Raimundo; o número de vítimas é menor (63 mortos segundo o futuro inquérito), mas o encobrimento começa a rachar antes do tempo.',
@@ -90,6 +92,8 @@ export const MAROSCA_PROFILE: OperationProfile = {
       points: ['tete', 'wiriyamu', 'chawola', 'joawo'],
       routes: [],
       sceneId: 'marosca_exposicao',
+      situationPt: 'Em Londres, a 10 de Julho de 1973, The Times publica as denúncias dos missionários de Burgos sobre Wiriyamu, dias antes da visita de Caetano; Lisboa nega e fala de campanha de descrédito.',
+      situationEn: 'In London, on 10 July 1973, The Times publishes the Burgos missionaries’ reports on Wiriyamu, days before Caetano’s visit; Lisbon denies it and speaks of a smear campaign.',
       progress: {
         falha: 'A exposição é imediata: a acção falhada entra nos relatórios e na imprensa estrangeira; não há crédito público nem cobertura possível.',
         parcial: 'O inquérito interno abre mais cedo e fala de 63 mortos; a 10 de Julho de 1973, The Times publica as denúncias dos missionários. A cobertura oficial cai lá fora e o Internacional recua 1,2.',
@@ -165,6 +169,22 @@ export const MAROSCA_PROFILE: OperationProfile = {
       dateLabel: '16 de dezembro de 1972',
       title: 'Marosca — a madrugada de Tete',
       mapId: 'tete_zambeze',
+      callouts: [
+        {
+          pointId: 'wiriyamu',
+          kind: 'data',
+          textPt: '16 de Dezembro de 1972: três povoações atacadas sem guerrilheiros nem armas; o 1.º relatório fala de 20 guerrilheiros mortos.',
+          textEn: '16 December 1972: three villages attacked with no guerrillas or weapons; the first report claims 20 guerrillas killed.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.14',
+        },
+        {
+          routeId: 'r_marosca_tete_wiriyamu',
+          kind: 'efectivo',
+          textPt: 'Cem a cento e vinte homens da 6.ª Companhia de Comandos, sob alferes interino; missão: capturar ou eliminar Raimundo.',
+          textEn: '100–120 men of the 6th Commando Company under an acting second lieutenant; mission: capture or eliminate Raimundo.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.14',
+        },
+      ],
       highlightPoints: ['tete', 'wiriyamu', 'chawola', 'joawo'],
       highlightRoutes: ['r_marosca_tete_wiriyamu', 'r_marosca_tete_chawola', 'r_marosca_tete_joawo'],
       coverStory: 'Sem comunicado público: uma acção de limpeza em Tete teria abatido 20 guerrilheiros da FRELIMO; o Governo não comenta.',
@@ -200,6 +220,22 @@ export const MAROSCA_PROFILE: OperationProfile = {
       dateLabel: '10 de julho de 1973 — 22 de novembro de 1974',
       title: 'Marosca — o que se soube em Londres',
       mapId: 'tete_zambeze',
+      callouts: [
+        {
+          pointId: 'tete',
+          kind: 'fonte',
+          textPt: '10 de Julho de 1973: The Times publica as denúncias dos missionários; a Câmara dos Comuns debate o caso de urgência.',
+          textEn: '10 July 1973: The Times publishes the missionaries’ reports; the House of Commons debates the case urgently.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.14',
+        },
+        {
+          pointId: 'chawola',
+          kind: 'data',
+          textPt: 'A 12 de Dezembro de 1973 a ONU cria uma comissão de inquérito; o relatório de 1974 conclui que houve atrocidades e ninguém é julgado.',
+          textEn: 'On 12 December 1973 the UN creates a commission of inquiry; its 1974 report finds atrocities and no one is tried.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.14',
+        },
+      ],
       highlightPoints: ['tete', 'wiriyamu', 'chawola', 'joawo'],
       highlightRoutes: [],
       coverStory: 'Sem comunicado público: uma acção de limpeza em Tete teria abatido 20 guerrilheiros da FRELIMO; o Governo não comenta.',

@@ -59,6 +59,8 @@ export const VIRIATO_PROFILE: OperationProfile = {
         'r_v149_onzo_nambuangongo',
       ],
       sceneId: 'viriato_colunas',
+      situationPt: 'Três colunas saem de Caxito, Úcua e Ambriz em direcção a Nambuangongo, com a aviação e os pára-quedistas a bater o Dembos e a estrada do café por reabrir.',
+      situationEn: 'Three columns set out from Caxito, Úcua and Ambriz towards Nambuangongo, with aircraft and paratroopers striking the Dembos and the coffee road still to be reopened.',
       progress: {
         falha: 'As três colunas foram retidas entre Quicabo e Quissacala; Nambuangongo fica fora de alcance e as baixas portuguesas sobem nas estradas do Dembos.',
         parcial: 'O BCaç 96 chegou a Nambuangongo, mas os eixos laterais ficaram pelo caminho e o Dembos continua por limpar; a estrada do café não reabriu.',
@@ -79,6 +81,8 @@ export const VIRIATO_PROFILE: OperationProfile = {
         'r_v_caiongo_nambuangongo',
       ],
       sceneId: 'viriato_proclamacao',
+      situationPt: 'Nambuangongo recebe guarnição e engenheiros; a Esmeralda limpa Pedra Verde, os pára-quedistas ocupam Sacandica e Caiongo cai antes da proclamação de 7 de Outubro.',
+      situationEn: 'Nambuangongo receives a garrison and engineers; Operation Esmeralda clears Pedra Verde, paratroopers occupy Sacandica and Caiongo falls before the 7 October proclamation.',
       progress: {
         falha: 'Sem Nambuangongo segura, as operações arrastaram-se para além de Outubro; a proclamação não veio e a UPA mantém bases no Dembos.',
         parcial: 'Pedra Verde e Sacandica foram limpas, mas Caiongo resistiu; a proclamação de 7 de Outubro soou a vitória incompleta e a UPA refez-se no Congo.',
@@ -157,6 +161,22 @@ export const VIRIATO_PROFILE: OperationProfile = {
       dateLabel: '10 de julho — 9 de agosto de 1961',
       title: 'Viriato — as colunas para Nambuangongo',
       mapId: 'angola_norte',
+      callouts: [
+        {
+          pointId: 'luanda',
+          kind: 'efectivo',
+          textPt: 'Cerca de 1 100 a 1 300 homens, com artilharia, engenheiros e aviação; F-84G e PV-2 batem o Dembos desde 1 de Julho.',
+          textEn: 'About 1,100–1,300 men with artillery, engineers and aircraft; F-84G and PV-2 aircraft strike the Dembos from 1 July.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.1',
+        },
+        {
+          pointId: 'caxito',
+          kind: 'data',
+          textPt: 'O BCaç 114 sobe de Caxito; a 15 de Julho trava em Quicabo e não passa de Quissacala.',
+          textEn: 'BCaç 114 advances from Caxito; on 15 July it is checked at Quicabo and gets no further than Quissacala.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.1',
+        },
+      ],
       highlightPoints: ['luanda', 'caxito', 'quissacala', 'ucua', 'quitexe', 'mucondo', 'ambriz', 'zala', 'onzo', 'nambuangongo'],
       highlightRoutes: [
         'r_v96_ucua_quitexe',
@@ -203,6 +223,22 @@ export const VIRIATO_PROFILE: OperationProfile = {
       dateLabel: '11 de agosto — 7 de outubro de 1961',
       title: 'Viriato — a proclamação e o balanço',
       mapId: 'angola_norte',
+      callouts: [
+        {
+          pointId: 'nambuangongo',
+          kind: 'data',
+          textPt: 'A 9 de Agosto o BCaç 96 entra em Nambuangongo e encontra a povoação deserta; a bandeira é hasteada na igreja.',
+          textEn: 'On 9 August BCaç 96 enters Nambuangongo and finds the village deserted; the flag is raised on the church.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.1',
+        },
+        {
+          pointId: 'pedra_verde',
+          kind: 'data',
+          textPt: 'Esmeralda, em Setembro: o maciço de Pedra Verde é limpo por infantaria, pára-quedistas, artilharia e aviação.',
+          textEn: 'Esmeralda, in September: the Pedra Verde massif is cleared by infantry, paratroopers, artillery and aircraft.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.1',
+        },
+      ],
       highlightPoints: ['nambuangongo', 'quipedro', 'pedra_verde', 'sacandica', 'caiongo'],
       highlightRoutes: [
         'r_v_air_luanda_quipedro',

@@ -21,6 +21,8 @@ export const AFRICANIZACAO_PROFILE: OperationProfile = {
       points: ['luanda', 'carmona', 'negage', 'malanje'],
       routes: ['r_africanizacao_recrutamento', 'r_africanizacao_instrucao', 'r_africanizacao_norte'],
       sceneId: 'africanizacao_recrutamento',
+      situationPt: 'Companhias de caçadores locais, milícias e batalhões incorporam soldados da terra, instruídos em português e colocados às ordens de oficiais portugueses.',
+      situationEn: 'Local light-infantry companies, militias and battalions incorporate soldiers from the land, drilled in Portuguese and placed under Portuguese officers.',
       progress: {
         falha: 'Os recrutadores voltam com as mãos vazias: as sanzalas escondem os homens válidos, as deserções multiplicam-se e as companhias locais ficam por formar.',
         parcial: 'Alguns distritos entregam recrutas, mas a instrução em português arrasta-se, faltam fardas e soldos e metade dos homens desaparece nas primeiras semanas.',
@@ -34,6 +36,8 @@ export const AFRICANIZACAO_PROFILE: OperationProfile = {
       points: ['carmona', 'negage', 'malanje', 'nova_lisboa', 'sa_bandeira'],
       routes: ['r_africanizacao_sul', 'r_africanizacao_sul2', 'r_africanizacao_auxiliares'],
       sceneId: 'africanizacao_unidades',
+      situationPt: 'Em 1967 cerca de 13 000 dos quase 50 000 homens em Angola são africanos; companhias locais, GE, TE, Fiéis, Leais e Flechas fazem quadrícula, informação e batidas.',
+      situationEn: 'In 1967 some 13,000 of nearly 50,000 men in Angola are African; local companies, GE, TE, Fiéis, Leais and Flechas carry out area control, intelligence and sweeps.',
       progress: {
         falha: 'As unidades auxiliares e as Flechas actuam sem controlo e voltam-se contra as povoações; o medo e a deserção crescem e o recrutamento local perde credibilidade.',
         parcial: 'As unidades locais e auxiliares dão guias e informação, mas a desigualdade de soldo, os abusos das Flechas e a desconfiança das sanzalas limitam o apoio ganho.',
@@ -85,6 +89,22 @@ export const AFRICANIZACAO_PROFILE: OperationProfile = {
     africanizacao_recrutamento: {
       id: 'africanizacao_recrutamento', opId: 'op_africanizacao', phaseIndex: 0, kind: 'lancamento',
       eyebrow: 'Angola · Luanda, Carmona, Negage e Malanje', dateLabel: '1966', title: 'Africanização — recrutar e instruir', mapId: 'angola_norte',
+      callouts: [
+        {
+          routeId: 'r_africanizacao_recrutamento',
+          kind: 'data',
+          textPt: 'O Imposto sobre as Transações (1966) financia a guerra e cobre cerca de 10% das despesas extraordinárias nesse ano.',
+          textEn: 'The Transactions Tax (1966) funds the war and covers about 10% of extraordinary overseas spending that year.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.10',
+        },
+        {
+          pointId: 'negage',
+          kind: 'efectivo',
+          textPt: 'Em 1966 nascem as Flechas, guias e rastreadores da PIDE que actuam como força auxiliar no Norte e no Leste.',
+          textEn: 'In 1966 the Flechas are created as PIDE guides and trackers, serving as an auxiliary force in the North and East.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.10',
+        },
+      ],
       highlightPoints: ['luanda', 'carmona', 'negage', 'malanje'],
       highlightRoutes: ['r_africanizacao_recrutamento', 'r_africanizacao_instrucao', 'r_africanizacao_norte'],
       blocks: [
@@ -99,6 +119,22 @@ export const AFRICANIZACAO_PROFILE: OperationProfile = {
     africanizacao_unidades: {
       id: 'africanizacao_unidades', opId: 'op_africanizacao', phaseIndex: 1, kind: 'fase',
       eyebrow: 'Angola · Carmona, Malanje, Nova Lisboa e Sá da Bandeira', dateLabel: '1966–1968', title: 'Africanização — unidades especiais e custos', mapId: 'angola_norte',
+      callouts: [
+        {
+          pointId: 'nova_lisboa',
+          kind: 'efectivo',
+          textPt: 'No fim da guerra seriam 27 900 efectivos locais, 42% do Exército em Angola, além de cerca de 10 000 auxiliares.',
+          textEn: 'By war’s end there would be 27,900 local effectives, 42% of the Army in Angola, plus some 10,000 auxiliaries.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.10',
+        },
+        {
+          pointId: 'carmona',
+          kind: 'fonte',
+          textPt: 'O soldo desigual, as barreiras de promoção e a violência das Flechas pesam no apoio das populações.',
+          textEn: 'Unequal pay, promotion barriers and the violence of the Flechas weigh on popular support.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.10',
+        },
+      ],
       highlightPoints: ['carmona', 'negage', 'malanje', 'nova_lisboa', 'sa_bandeira'],
       highlightRoutes: ['r_africanizacao_sul', 'r_africanizacao_sul2', 'r_africanizacao_auxiliares'],
       blocks: [

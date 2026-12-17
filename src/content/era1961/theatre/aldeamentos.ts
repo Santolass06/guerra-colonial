@@ -53,6 +53,8 @@ export const ALDEAMENTOS_PROFILE: OperationProfile = {
       points: ['sanzala_dembos', 'sanzala_uige', 'sanzala_congo', 'carmona'],
       routes: ['r_aldeamentos_concentracao'],
       sceneId: 'aldeamentos_construcao',
+      situationPt: 'Famílias das sanzalas são concentradas junto das guarnições e das estradas, em aldeamentos com arame, um portão vigiado e milícias locais.',
+      situationEn: 'Families from the sanzalas are concentrated near garrisons and roads in aldeamentos with wire fences, a single guarded gate and local militias.',
       progress: {
         falha: 'Os aldeamentos não chegam a abrir: as famílias fogem para a mata, os sítios não têm água e as obras param.',
         parcial: 'Alguns aldeamentos abrem junto às guarnições, mas metade das famílias recusa-se a mudar ou deserta nas primeiras semanas.',
@@ -68,6 +70,8 @@ export const ALDEAMENTOS_PROFILE: OperationProfile = {
       points: ['sanzala_dembos', 'sanzala_uige', 'sanzala_congo'],
       routes: ['r_aldeamentos_colheitas'],
       sceneId: 'aldeamentos_colheitas',
+      situationPt: 'O milho cresce nos campos novos, mas as famílias vivem entre a protecção da guarnição e a vigilância do portão; a UPA/FNLA ataca os aldeamentos mais isolados.',
+      situationEn: 'Maize grows in the new fields, but families live between garrison protection and the gate’s watch; the UPA/FNLA attacks the most isolated aldeamentos.',
       progress: {
         falha: 'As primeiras colheitas perdem-se para a seca, a fome e os ataques da UPA/FNLA; os aldeamentos esvaziam-se e a guerrilha recruta entre os descontentes.',
         parcial: 'As colheitas chegam para alimentar alguns aldeamentos, mas a fome e o abandono minam a confiança; a UPA/FNLA ataca os mais isolados.',
@@ -156,6 +160,22 @@ export const ALDEAMENTOS_PROFILE: OperationProfile = {
       dateLabel: '1962',
       title: 'Aldeamentos — concentrar para proteger',
       mapId: 'angola_norte',
+      callouts: [
+        {
+          pointId: 'sanzala_dembos',
+          kind: 'efectivo',
+          textPt: 'Entre 1961 e 1964 são criados cerca de 130 aldeamentos no Norte, pensados para até dois mil habitantes cada.',
+          textEn: 'Between 1961 and 1964 some 130 aldeamentos are built in the North, planned for up to two thousand people each.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.5',
+        },
+        {
+          pointId: 'carmona',
+          kind: 'fonte',
+          textPt: 'Os planos Centauro Grande (1962) e Marfim Negro (1963) enquadram o reordenamento; a remoção forçada não tem base legal.',
+          textEn: 'The Centauro Grande (1962) and Marfim Negro (1963) plans frame reordering; forced removal has no legal basis.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.5',
+        },
+      ],
       highlightPoints: ['sanzala_dembos', 'sanzala_uige', 'sanzala_congo', 'carmona'],
       highlightRoutes: ['r_aldeamentos_concentracao'],
       blocks: [
@@ -194,6 +214,22 @@ export const ALDEAMENTOS_PROFILE: OperationProfile = {
       dateLabel: '1963',
       title: 'Aldeamentos — as colheitas',
       mapId: 'angola_norte',
+      callouts: [
+        {
+          pointId: 'sanzala_uige',
+          kind: 'terreno',
+          textPt: 'As primeiras colheitas não resolvem a fome e o abandono; famílias fogem para a mata ou para o Congo.',
+          textEn: 'The first harvests do not solve hunger and abandonment; families flee into the bush or to the Congo.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.5',
+        },
+        {
+          routeId: 'r_aldeamentos_colheitas',
+          kind: 'fonte',
+          textPt: 'Parte dos aldeados passa informação à guerrilha; o programa estende-se para Leste nos anos seguintes.',
+          textEn: 'Some of the aldeados pass information to the guerrillas; the programme extends eastwards in later years.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.5',
+        },
+      ],
       highlightPoints: ['sanzala_dembos', 'sanzala_uige', 'sanzala_congo'],
       highlightRoutes: ['r_aldeamentos_colheitas'],
       blocks: [

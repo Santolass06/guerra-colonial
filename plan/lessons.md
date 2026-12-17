@@ -30,3 +30,4 @@
 ## Open watch-items
 - Never present remembered facts (history, tools, studios) as verified; go to sources.
 - Keep docs in English per the interview rule; talk to the CEO in Portuguese.
+| 2026-12-18 | Adding the map launcher to the read-only guided council broke proof's invariant that the council exposes a single button (Continue CTA). | New utility action was added to a guarded read-only surface without updating the guard selector to distinguish utility controls from decision controls. | Proof updated to count decision buttons excluding `[data-testid="open-strategic-map"]` and separately assert the map launcher exists; keep read-only guards explicit about allowed utility affordances. |

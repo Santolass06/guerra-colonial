@@ -10,6 +10,7 @@ import { useI18n } from '../i18n';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { sfx } from '../audio';
+import { MapLauncher } from './StrategicMap';
 
 interface PrecCouncilProps {
   state: GameState;
@@ -67,6 +68,7 @@ export function PrecCouncil({ state, onConfirm, onOpenTerm }: PrecCouncilProps) 
         <p className="section-sub">
           {info.period} · {t('wr.precLead')}
         </p>
+        <MapLauncher state={state} />
       </div>
 
       <div className="warroom-grid">

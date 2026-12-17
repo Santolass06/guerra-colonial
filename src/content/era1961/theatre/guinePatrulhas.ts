@@ -21,6 +21,8 @@ export const GUINE_PATRULHAS_PROFILE: OperationProfile = {
       points: ['bissau', 'tite', 'bambadinca', 'bolama', 'buba', 'catio', 'cacine'],
       routes: ['r_patrulhas_bissau_tite', 'r_patrulhas_tite_bambadinca', 'r_patrulhas_bolama_buba', 'r_patrulhas_catio_cacine'],
       sceneId: 'guine_rios',
+      situationPt: 'Depois do ataque do PAIGC a Tite, a 23 de Janeiro, as lanchas da Esquadrilha da Guiné e os fuzileiros do DFE 2 patrulham o Geba, o Corubal e a costa de Catió–Cacine.',
+      situationEn: 'After the PAIGC attack on Tite on 23 January, Guinea Squadron launches and DFE 2 marines patrol the Geba, the Corubal and the Catió–Cacine coast.',
       progress: {
         falha: 'As lanchas ficam nas docas por falta de combustível e de escolta; o PAIGC atravessa os rios do Sul e ataca Tite sem encontrar patrulhas.',
         parcial: 'Algumas lanchas patrulham o Geba e a costa de Catió, mas as bolanhas do Cacine e do Corubal ficam por cobrir e o PAIGC passa de noite.',
@@ -34,6 +36,8 @@ export const GUINE_PATRULHAS_PROFILE: OperationProfile = {
       points: ['bissau', 'cacheu', 'farim', 'bolama', 'buba', 'catio', 'cacine'],
       routes: ['r_patrulhas_bissau_cacheu', 'r_patrulhas_cacheu_farim', 'r_patrulhas_bissau_bolama', 'r_patrulhas_buba_catio'],
       sceneId: 'guine_bolanhas',
+      situationPt: 'Em Maio as patrulhas sobem o Cacheu até Farim e vigiam as bolanhas na colheita; as canoas do PAIGC continuam a passar de noite pelos canais.',
+      situationEn: 'In May the patrols push up the Cacheu to Farim and watch the rice flats at harvest; PAIGC canoes still slip through the channels at night.',
       progress: {
         falha: 'As patrulhas das bolanhas dispersam-se e os fuzileiros são emboscados nos canais; o PAIGC volta a usar livremente o Cacheu e o Geba.',
         parcial: 'As lanchas patrulham o Cacheu e o Geba durante o dia, mas à noite as canoas do PAIGC continuam a passar e as bolanhas ficam por vigiar.',
@@ -85,6 +89,22 @@ export const GUINE_PATRULHAS_PROFILE: OperationProfile = {
     guine_rios: {
       id: 'guine_rios', opId: 'op_guine_patrulhas', phaseIndex: 0, kind: 'lancamento',
       eyebrow: 'Guiné · Rios do Sul', dateLabel: '1963', title: 'Patrulhas — os rios do Sul', mapId: 'guine',
+      callouts: [
+        {
+          pointId: 'tite',
+          kind: 'data',
+          textPt: 'A 23 de Janeiro de 1963 o PAIGC ataca Tite; as lanchas passam a escoltar comboios entre Bissau, Bolama, Buba, Catió e Cacine.',
+          textEn: 'On 23 January 1963 the PAIGC attacks Tite; launches begin escorting convoys between Bissau, Bolama, Buba, Catió and Cacine.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.6',
+        },
+        {
+          routeId: 'r_patrulhas_catio_cacine',
+          kind: 'terreno',
+          textPt: 'Rios, canais e bolanhas de arroz: as lanchas são pequenas e poucas para milhares de quilómetros quadrados de mangais.',
+          textEn: 'Rivers, channels and rice flats: the launches are small and few for thousands of square kilometres of mangroves.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.6',
+        },
+      ],
       highlightPoints: ['bissau', 'tite', 'bambadinca', 'bolama', 'buba', 'catio', 'cacine'],
       highlightRoutes: ['r_patrulhas_bissau_tite', 'r_patrulhas_tite_bambadinca', 'r_patrulhas_bolama_buba', 'r_patrulhas_catio_cacine'],
       blocks: [
@@ -98,6 +118,22 @@ export const GUINE_PATRULHAS_PROFILE: OperationProfile = {
     guine_bolanhas: {
       id: 'guine_bolanhas', opId: 'op_guine_patrulhas', phaseIndex: 1, kind: 'fase',
       eyebrow: 'Guiné · Cacheu, Geba e bolanhas', dateLabel: '1963–1964', title: 'Patrulhas — as bolanhas e o Cacheu', mapId: 'guine',
+      callouts: [
+        {
+          pointId: 'catio',
+          kind: 'data',
+          textPt: 'Em Setembro e Novembro, os DFE 2 e 8 lançam Trevo, Seta e Lima em Darsalame e a bandeira volta a ser erguida.',
+          textEn: 'In September and November, DFE 2 and 8 launch Trevo, Seta and Lima around Darsalame and the flag is raised again.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.6',
+        },
+        {
+          pointId: 'farim',
+          kind: 'terreno',
+          textPt: 'As marés limitam a navegação; a fronteira sul continua aberta e as canoas do PAIGC passam de noite.',
+          textEn: 'Tides limit navigation; the southern border stays open and PAIGC canoes slip through at night.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.6',
+        },
+      ],
       highlightPoints: ['bissau', 'cacheu', 'farim', 'bolama', 'buba', 'catio', 'cacine'],
       highlightRoutes: ['r_patrulhas_bissau_cacheu', 'r_patrulhas_cacheu_farim', 'r_patrulhas_bissau_bolama', 'r_patrulhas_buba_catio'],
       blocks: [

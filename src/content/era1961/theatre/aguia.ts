@@ -50,6 +50,8 @@ export const AGUIA_PROFILE: OperationProfile = {
       points: ['mueda', 'nangololo', 'miteda', 'gungunhana'],
       routes: ['r_mueda_gungunhana', 'r_mueda_moz', 'r_mueda_nampula'],
       sceneId: 'aguia_varredura',
+      situationPt: 'O Agrupamento 23 sai de Mueda e varre o planalto dos Macondes em quatro fases — Águia Branca, Amarela, d’Ouro e Vermelha — entre o Rovuma e o Messalo.',
+      situationEn: 'Agrupamento 23 pushes out of Mueda and sweeps the Maconde plateau in four phases — Águia Branca, Amarela, d’Ouro and Vermelha — between the Rovuma and the Messalo.',
       progress: {
         falha: 'As colunas foram emboscadas e retiraram-se do planalto; a FRELIMO mantém as bases e a população.',
         parcial: 'As colunas atingiram alguns objectivos, mas as emboscadas e as minas travaram a varredura.',
@@ -65,6 +67,8 @@ export const AGUIA_PROFILE: OperationProfile = {
       points: ['mueda', 'nangololo', 'miteda'],
       routes: ['r_mueda_gungunhana'],
       sceneId: 'aguia_planalto',
+      situationPt: 'As colunas regressam às bases e ficam os postos; nas picadas os sapadores levantam minas e as escoltas passam a sair de dia, em coluna fechada.',
+      situationEn: 'The columns return to base and the posts remain; sappers lift mines from the tracks and escorts begin moving by day in closed column.',
       progress: {
         falha: 'O planalto ficou aberto à FRELIMO; os postos isolados vivem de reabastecimento aéreo.',
         parcial: 'Os postos aguentam, mas as colunas de reabastecimento são emboscadas nas picadas.',
@@ -134,6 +138,22 @@ export const AGUIA_PROFILE: OperationProfile = {
       dateLabel: '2 de julho — 6 de setembro de 1965',
       title: 'Águia — a varredura do planalto',
       mapId: 'cabo_delgado',
+      callouts: [
+        {
+          pointId: 'mueda',
+          kind: 'efectivo',
+          textPt: 'Agrupamento 23: BCaç 558, BCaç de Nampula, bateria de 8,8 cm e aviação, entre 2 de Julho e 6 de Setembro de 1965.',
+          textEn: 'Agrupamento 23: BCaç 558, BCaç de Nampula, an 8.8 cm battery and aircraft, between 2 July and 6 September 1965.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.8',
+        },
+        {
+          pointId: 'gungunhana',
+          kind: 'terreno',
+          textPt: 'A FRELIMO dispersa-se e deixa minas nas picadas; a maior parte da população do planalto fica fora do controlo.',
+          textEn: 'FRELIMO disperses and leaves mines on the tracks; most of the plateau population stays outside government control.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.8',
+        },
+      ],
       highlightPoints: ['mueda', 'nangololo', 'miteda', 'gungunhana'],
       highlightRoutes: ['r_mueda_gungunhana', 'r_mueda_moz', 'r_mueda_nampula'],
       blocks: [
@@ -166,6 +186,22 @@ export const AGUIA_PROFILE: OperationProfile = {
       dateLabel: 'Setembro de 1965',
       title: 'Águia — o planalto depois',
       mapId: 'cabo_delgado',
+      callouts: [
+        {
+          pointId: 'nangololo',
+          kind: 'fonte',
+          textPt: 'Os postos de Mueda, Nangololo, Diaca, Mocímboa do Rovuma e Nangade mantêm-se; a FRELIMO refugia-se na Tanzânia.',
+          textEn: 'The posts of Mueda, Nangololo, Diaca, Mocímboa do Rovuma and Nangade hold; FRELIMO takes refuge in Tanzania.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.8',
+        },
+        {
+          routeId: 'r_mueda_gungunhana',
+          kind: 'terreno',
+          textPt: 'O planalto continua fronteira aberta para a Tanzânia: a vitória é feita de postos e picadas minadas, e custa todos os dias.',
+          textEn: 'The plateau remains an open frontier towards Tanzania: victory is made of posts and mined tracks, and costs every day.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.8',
+        },
+      ],
       highlightPoints: ['mueda', 'nangololo', 'miteda'],
       highlightRoutes: ['r_mueda_gungunhana'],
       blocks: [

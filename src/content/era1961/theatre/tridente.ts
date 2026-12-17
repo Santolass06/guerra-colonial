@@ -50,6 +50,8 @@ export const TRIDENTE_PROFILE: OperationProfile = {
       points: ['catio', 'caiar', 'como', 'catungo'],
       routes: ['r_catio_caiar', 'r_catio_como', 'r_como_catungo'],
       sceneId: 'tridente_lancamento',
+      situationPt: 'As lanchas e os fuzileiros saem de Catió para tomar as ilhas de Caiar, Como e Catungo; a aviação e a fragata Nuno Tristão apoiam o desembarque.',
+      situationEn: 'Landing craft and marines set out from Catió to take the islands of Caiar, Como and Catungo, with air support and the frigate Nuno Tristão offshore.',
       progress: {
         falha: 'As lanchas desviaram-se das praias; a operação foi abortada com perdas e o PAIGC mantém as ilhas.',
         parcial: 'Caiar foi tomada, mas Como resistiu; a força ficou semanas a meio caminho.',
@@ -65,6 +67,8 @@ export const TRIDENTE_PROFILE: OperationProfile = {
       points: ['cachil', 'como'],
       routes: ['r_como_cachil'],
       sceneId: 'tridente_retirada',
+      situationPt: 'O grosso do BCav 490 reembarca; uma companhia fica em Cachil, enquanto o PAIGC observa as praias vazias do outro lado do canal.',
+      situationEn: 'The bulk of BCav 490 re-embarks; one company stays at Cachil while the PAIGC watches the empty beaches across the channel.',
       progress: {
         falha: 'Sem base sólida, a retirada foi confusa; o PAIGC voltou ainda mais depressa.',
         parcial: 'Cachil aguentou pouco tempo; o PAIGC regressou às ilhas meses depois.',
@@ -139,6 +143,22 @@ export const TRIDENTE_PROFILE: OperationProfile = {
       dateLabel: '14–20 de janeiro de 1964',
       title: 'Tridente — o desembarque',
       mapId: 'guine_como',
+      callouts: [
+        {
+          pointId: 'como',
+          kind: 'terreno',
+          textPt: 'Ilhas de estuário entre mangais e bolanhas: Caiar cai primeiro, Como resiste semanas e Catungo é varrida no fim.',
+          textEn: 'Estuary islands of mangroves and rice flats: Caiar falls first, Como holds for weeks and Catungo is swept last.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.7',
+        },
+        {
+          routeId: 'r_catio_como',
+          kind: 'efectivo',
+          textPt: 'Cerca de 1 100 homens: BCav 490, fuzileiros DFE, pára-quedistas, artilharia e aviação; 851 missões aéreas em 71 dias.',
+          textEn: 'About 1,100 men: BCav 490, DFE marines, paratroopers, artillery and aircraft; 851 air missions over 71 days.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.7',
+        },
+      ],
       highlightPoints: ['catio', 'caiar', 'como', 'catungo'],
       highlightRoutes: ['r_catio_caiar', 'r_catio_como', 'r_como_catungo'],
       blocks: [
@@ -179,6 +199,22 @@ export const TRIDENTE_PROFILE: OperationProfile = {
       dateLabel: 'Março–Abril de 1964',
       title: 'Tridente — Cachil e a retirada',
       mapId: 'guine_como',
+      callouts: [
+        {
+          pointId: 'cachil',
+          kind: 'baixas',
+          textPt: 'Balanço de 71 dias: 9 mortos e 47 feridos portugueses; fica uma companhia em Cachil, com morteiros e pouca água doce.',
+          textEn: 'After 71 days: 9 dead and 47 wounded Portuguese; one company stays at Cachil with mortars and little fresh water.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.7',
+        },
+        {
+          pointId: 'como',
+          kind: 'data',
+          textPt: 'Março–Abril de 1964: retirada do grosso; o PAIGC regressa por infiltração às ilhas e ameaça Catió e Bedanda.',
+          textEn: 'March–April 1964: the bulk withdraws; the PAIGC infiltrates back into the islands and threatens Catió and Bedanda.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.7',
+        },
+      ],
       highlightPoints: ['cachil', 'como', 'catio'],
       highlightRoutes: ['r_como_cachil'],
       blocks: [

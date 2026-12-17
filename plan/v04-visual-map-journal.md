@@ -1,6 +1,6 @@
 # V04 — Mapa estratégico interactivo, barra lateral densa e Diário
 
-Status: implementation-ready design dossier (2026-12-18) · Game Design + Art & Interface + History Desk cell. No product code, tests or docs touched other than this file.
+Status: V1 and V2 implemented 2026-12-18 (see `CHANGELOG.md`, `plan/CONTEXT.md`; V3 not started — optional CEO-gated spike). Originally an implementation-ready design dossier (2026-12-18) · Game Design + Art & Interface + History Desk cell.
 Responds to: `research/qa/2026-12-18-external-playtest-feedback.md` #5, #6, #8, #9 (and #10 as a boundary), CEO direction, `research/ux/2026-12-17-ux-a11y-review.md` (U1–U10).
 Baseline: `9a0ed41` (+ parallel working-tree edits): 14 operations all have theatre profiles on 6 base maps (`src/content/era1961/theatre/maps.ts`); topbar + single-column screens (`briefing-grid`, `warroom-grid`, `report-grid`, `theatre-grid`) inside `max-width: 1240px/1280px`; no rail; no journal in HEAD.
 **Not yet / never here:** random events (D22: only post-1976 if ever built; deterministic sentiment alt events stay); other seats or eras (D17/D18: no mode teasers — #10 is copy clarification); province-level simulation beyond the separately gated V3; new runtime dependencies (D5); paid or embedded RTP media (D16); fake provincial precision anywhere.

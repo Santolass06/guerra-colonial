@@ -50,6 +50,8 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
       points: ['mueda', 'nangololo', 'miteda', 'gungunhana', 'base_moz', 'nampula'],
       routes: ['r_mueda_gungunhana', 'r_mueda_moz', 'r_mueda_nampula'],
       sceneId: 'nogordio_cerco',
+      situationPt: 'Mais de oito mil homens fecham um cordão de cerca de cento e quarenta quilómetros no planalto dos Macondes e avançam sobre as bases A Gungunhana, B Moçambique e C Nampula.',
+      situationEn: 'More than eight thousand men close a cordon of some hundred and forty kilometres across the Maconde plateau and advance on bases A Gungunhana, B Moçambique and C Nampula.',
       progress: {
         falha: 'O cerco desfez-se nas emboscadas e nas minas; as colunas retiraram-se sem tomar os objectivos e as perdas portuguesas foram pesadas.',
         parcial: 'Alguns objectivos foram tomados, mas o cordão rompeu-se e a FRELIMO escapou com parte das forças.',
@@ -65,6 +67,8 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
       points: ['mueda', 'tete'],
       routes: ['r_planalto_tete'],
       sceneId: 'nogordio_tete',
+      situationPt: 'As bases do planalto continuam vazias; a FRELIMO evita a batalha, conserva quadros e transfere o esforço para Tete e para o sul, ameaçando o corredor do Zambeze.',
+      situationEn: 'The plateau bases stay empty; FRELIMO avoids battle, keeps its cadres and shifts its effort to Tete and the south, threatening the Zambezi corridor.',
       progress: {
         falha: 'Com o planalto aberto, a FRELIMO mantém-se no Norte e reforça a frente de Tete sem pressão.',
         parcial: 'Os postos do planalto aguentam, mas a FRELIMO reaparece nas picadas e transfere quadros para Tete.',
@@ -134,6 +138,22 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
       dateLabel: '1 de julho — 6 de agosto de 1970',
       title: 'Nó Górdio — o cerco',
       mapId: 'cabo_delgado',
+      callouts: [
+        {
+          pointId: 'gungunhana',
+          kind: 'data',
+          textPt: '6 de Julho de 1970: Gungunhana e Moçambique são tomadas abandonadas; a 15, os fuzileiros chegam a Nampula vazia.',
+          textEn: '6 July 1970: Gungunhana and Moçambique are taken abandoned; on the 15th, marines reach an empty Nampula.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.13',
+        },
+        {
+          pointId: 'mueda',
+          kind: 'efectivo',
+          textPt: 'Mais de 8 000 homens, com comandos, pára-quedistas, fuzileiros, caçadores, artilharia, cavalaria, engenheiros e aviação.',
+          textEn: 'More than 8,000 men: commandos, paratroopers, marines, light infantry, artillery, cavalry, engineers and aircraft.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.13',
+        },
+      ],
       highlightPoints: ['mueda', 'nangololo', 'miteda', 'gungunhana', 'base_moz', 'nampula'],
       highlightRoutes: ['r_mueda_gungunhana', 'r_mueda_moz', 'r_mueda_nampula'],
       blocks: [
@@ -173,6 +193,22 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
       dateLabel: '1970–1971',
       title: 'Nó Górdio — a FRELIMO desloca-se para Tete',
       mapId: 'cabo_delgado',
+      callouts: [
+        {
+          routeId: 'r_planalto_tete',
+          kind: 'data',
+          textPt: '1970–71: a FRELIMO recusa a batalha, dispersa-se e desloca o esforço para Tete e para o sul; o êxito dura uma estação.',
+          textEn: '1970–71: FRELIMO refuses battle, disperses and shifts its effort to Tete and the south; the success lasts a season.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.13',
+        },
+        {
+          pointId: 'tete',
+          kind: 'fonte',
+          textPt: 'Ministro do Ultramar: «êxito momentâneo»; críticos: cercou-se um vazio e empurrou-se a FRELIMO para Tete.',
+          textEn: 'Overseas Minister: “momentary success”; critics: an empty space was encircled and FRELIMO pushed into Tete.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.13',
+        },
+      ],
       highlightPoints: ['mueda', 'tete'],
       highlightRoutes: ['r_planalto_tete'],
       blocks: [

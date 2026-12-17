@@ -1,5 +1,8 @@
+import { useMemo } from 'react';
 import type { GameState, TurnReport } from '../sim/types';
 import { METER_KEYS } from '../sim/types';
+import { deriveStrategicMap } from '../sim/strategicMap';
+import { MapLauncher, mapBandLabel, THEATRE_IDS, theatreDisplayName } from './StrategicMap';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { computeEndingId } from '../content/era1961/endings';
 import { LAST_TURN, LEGACY_LAST_TURN, PREC_START_TURN } from '../sim/engine';
@@ -37,6 +40,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
         ? `Advance to ${nextShort} →`
         : `Avançar para ${nextShort} →`;
   const w = report.war;
+  const mapModel = useMemo(() => deriveStrategicMap(state), [state]);
 
   return (
     <main id="main-content" tabIndex={-1} className="report-screen">
@@ -45,6 +49,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
         <h1 className="section-title">{isPrec ? t('rp.titlePrec') : t('rp.title')}</h1>
         {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('rp.enNote')}</p>}
         <p className="section-sub">{periodInLang(report.periodLabel, lang)}</p>
+        <MapLauncher state={state} />
       </div>
 
       <div className="report-grid">
@@ -156,6 +161,87 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section
+            className="panel report-map-panel"
+            aria-label={t('rp.mapWhat')}
+            data-testid="report-map-panel"
+          >
+            <h2 className="panel-title">{t('rp.mapWhat')}</h2>
+            <div className="report-map-theatres">
+              {THEATRE_IDS.map((id) => {
+                const view = mapModel.theatres[id];
+                const theatre = state.theatres[id];
+                return (
+                  <div className="report-map-theatre" key={id} data-report-map-theatre={id}>
+                    <h3>
+                      {theatreDisplayName(id, lang)}
+                      {!view.frontOpen && (
+                        <span className="report-map-closed">{t('map.frontClosed')}</span>
+                      )}
+                    </h3>
+                    <dl className="report-map-rows">
+                      <div className="report-map-row">
+                        <dt>{t('br.controlo')}</dt>
+                        <dd>
+                          {Math.round(theatre.controlo)}%{' '}
+                          <span className="report-map-band">
+                            {mapBandLabel('estado', view.presence.band, lang)}
+                          </span>
+                          {id === 'angola' && !isPrec && (
+                            <span className={`report-map-delta ${w.controloDelta >= 0 ? 'is-pos' : 'is-neg'}`}>
+                              {signed(w.controloDelta)}
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                      <div className="report-map-row">
+                        <dt>{t('br.guerrilha')}</dt>
+                        <dd>
+                          {view.frontOpen ? (
+                            <>
+                              {Math.round(theatre.guerrilha)}{' '}
+                              <span className="report-map-band">
+                                {mapBandLabel('guerrilha', view.insurgent.band, lang)}
+                              </span>
+                            </>
+                          ) : (
+                            <span className="report-map-band">{t('map.frontClosed')}</span>
+                          )}
+                          {id === 'angola' && !isPrec && (
+                            <span className={`report-map-delta ${w.guerrilhaDelta <= 0 ? 'is-pos' : 'is-neg'}`}>
+                              {signed(w.guerrilhaDelta)}
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                      <div className="report-map-row">
+                        <dt>{t('br.apoio')}</dt>
+                        <dd>
+                          {Math.round(theatre.apoio)}{' '}
+                          <span className="report-map-band">
+                            {mapBandLabel('apoio', view.support.band, lang)}
+                          </span>
+                          {id === 'angola' && !isPrec && (
+                            <span className={`report-map-delta ${w.apoioDelta >= 0 ? 'is-pos' : 'is-neg'}`}>
+                              {signed(w.apoioDelta)}
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                    </dl>
+                    {view.coerced && (
+                      <p className="map-coercion">
+                        <span className="coercion-bars" aria-hidden="true" />
+                        <span>{t('map.coercion')}</span>
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            {!isPrec && <p className="report-map-note">{t('rp.mapNote')}</p>}
           </section>
         </aside>
       </div>

@@ -24,6 +24,12 @@ export interface TheatreMapPoint {
   y: number;
   label: string;
   kind: 'ponto' | 'objectivo' | 'base' | 'desembarque';
+  labelDx?: number;
+  labelDy?: number;
+  labelAnchor?: 'start' | 'middle' | 'end';
+  labelPriority?: 1 | 2 | 3;
+  lon?: number;
+  lat?: number;
 }
 
 export interface TheatreMapRoute {
@@ -35,13 +41,49 @@ export interface TheatreMapRoute {
   via?: { x: number; y: number }[];
 }
 
+export type TheatreMapShapeKind =
+  | 'terra'
+  | 'costa'
+  | 'lago'
+  | 'rio'
+  | 'fronteira'
+  | 'planalto'
+  | 'relevo'
+  | 'mangal'
+  | 'estrada';
+
+export interface TheatreMapAnnotation {
+  x: number;
+  y: number;
+  text: string;
+  kind?: 'agua' | 'regiao' | 'relevo' | 'rio' | 'pais';
+  rotate?: number;
+  anchor?: 'start' | 'middle' | 'end';
+  size?: 'sm' | 'md';
+}
+
+export type TheatreMapCorner = 'tl' | 'tr' | 'bl' | 'br';
+
 export interface TheatreMapDef {
   id: string;
   title: string;
   viewBox: string;
-  shapes: { d: string; kind: 'costa' | 'rio' | 'fronteira' | 'planalto' }[];
+  shapes: { id?: string; d: string; kind: TheatreMapShapeKind }[];
   points: TheatreMapPoint[];
   routes: TheatreMapRoute[];
+  cartouche?: { title: string; subtitle?: string; note?: string };
+  annotations?: TheatreMapAnnotation[];
+  inset?: { x: number; y: number; w: number; h: number; label: string };
+  layout?: { cartouche?: TheatreMapCorner; stamp?: TheatreMapCorner };
+}
+
+export interface OperationCallout {
+  pointId?: string;
+  routeId?: string;
+  kind: 'terreno' | 'efectivo' | 'baixas' | 'data' | 'fonte';
+  textPt: string;
+  textEn: string;
+  sourceRef: string;
 }
 
 export interface OperationSceneDef {
@@ -55,6 +97,7 @@ export interface OperationSceneDef {
   mapId: string;
   highlightPoints: string[];
   highlightRoutes: string[];
+  callouts?: OperationCallout[];
   blocks: SceneBlock[];
   blocksByGrade?: Partial<Record<OpGrade, SceneBlock[]>>;
   hiddenBlocks?: SceneBlock[];
@@ -69,6 +112,8 @@ export interface OperationPhaseDef {
   points: string[];
   routes: string[];
   sceneId: string;
+  situationPt?: string;
+  situationEn?: string;
   progress: Record<OpGrade, string>;
   progressHidden?: Partial<Record<OpGrade, string>>;
   effects?: Effect;

@@ -43,6 +43,8 @@ import {
   validateOperationPlan,
 } from '../sim/theatre';
 import type { FundingSource, IntelLevel, OperationPlan } from '../sim/types';
+import { deriveStrategicMap } from '../sim/strategicMap';
+import { MapLauncher, mapBandLabel, THEATRE_IDS, theatreDisplayName } from './StrategicMap';
 
 interface WarRoomProps {
   state: GameState;
@@ -75,6 +77,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
   const [fineTuneOpen, setFineTuneOpen] = useState(false);
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
+  const mapModel = useMemo(() => deriveStrategicMap(state), [state]);
   const turnRequests = useMemo(() => requestsForTurn(state.turn), [state.turn]);
   const displayRequests = useMemo(() => turnRequests.map((raw) => ({ raw, ...requestInLang(raw, lang) })), [turnRequests, lang]);
   const answeredCount = turnRequests.filter((r) => Boolean(orders.answers[r.id])).length;
@@ -161,6 +164,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
         <p className="section-sub">
           {info.period} · {opsThisTurn.length > 0 ? t('wr.subOps') : t('wr.subNoOps')}
         </p>
+        <MapLauncher state={state} />
       </div>
 
       <div className="warroom-grid">
@@ -250,6 +254,71 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
         </div>
 
         <div className="warroom-col">
+          <section
+            className="panel theatres-summary-panel"
+            aria-label={t('wr.theatresAria')}
+            data-testid="warroom-theatres-summary"
+          >
+            <h2 className="panel-title">{t('wr.theatresTitle')}</h2>
+            <div className="theatres-summary-list">
+              {THEATRE_IDS.map((id) => {
+                const view = mapModel.theatres[id];
+                const theatre = state.theatres[id];
+                return (
+                  <div
+                    className="theatres-summary-row"
+                    key={id}
+                    data-summary-theatre={id}
+                    data-closed={view.frontOpen ? 'false' : 'true'}
+                  >
+                    <h3>{theatreDisplayName(id, lang)}</h3>
+                    <dl className="theatres-summary-grid">
+                      <div>
+                        <dt>{t('br.controlo')}</dt>
+                        <dd>
+                          <span className="theatres-summary-value">{Math.round(theatre.controlo)}%</span>
+                          <span className="theatres-summary-band">
+                            {mapBandLabel('estado', view.presence.band, lang)}
+                          </span>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>{t('br.guerrilha')}</dt>
+                        <dd>
+                          {view.frontOpen ? (
+                            <>
+                              <span className="theatres-summary-value">{Math.round(theatre.guerrilha)}</span>
+                              <span className="theatres-summary-band">
+                                {mapBandLabel('guerrilha', view.insurgent.band, lang)}
+                              </span>
+                            </>
+                          ) : (
+                            <span className="theatres-summary-band">{t('map.frontClosed')}</span>
+                          )}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>{t('br.apoio')}</dt>
+                        <dd>
+                          <span className="theatres-summary-value">{Math.round(theatre.apoio)}</span>
+                          <span className="theatres-summary-band">
+                            {mapBandLabel('apoio', view.support.band, lang)}
+                          </span>
+                        </dd>
+                      </div>
+                    </dl>
+                    {view.coerced && (
+                      <p className="map-coercion">
+                        <span className="coercion-bars" aria-hidden="true" />
+                        <span>{t('map.coercion')}</span>
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
           <section className="panel angola-panel" aria-label={t('wr.angola')}>
             <header className="panel-head">
               <h2 className="panel-title">{t('wr.angola')}</h2>

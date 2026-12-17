@@ -44,6 +44,8 @@ export const GRIFO_PROFILE: OperationProfile = {
       points: ['mejo', 'guileje', 'emboscada', 'tenhege'],
       routes: ['r_grifo_mejo_emboscada', 'r_grifo_emboscada_tenhege'],
       sceneId: 'grifo_emboscada',
+      situationPt: 'Antes do amanhecer, um pelotão da AB2 sai de Mejo e monta uma emboscada no corredor do Guileje, junto ao Rio Tenhege; o grupo do PAIGC aproxima-se perto das 10:00.',
+      situationEn: 'Before dawn a platoon of AB2 leaves Mejo and sets an ambush in the Guileje corridor near the Tenhege river; the PAIGC group approaches around 10:00.',
       progress: {
         falha: 'O grupo do PAIGC detectou a emboscada cedo e abriu fogo primeiro; o pelotão foi cercado e retirou-se com o capitão morto e vários feridos, sem abater mais do que um guerrilheiro.',
         parcial: 'A emboscada foi montada tarde e mal coberta; dois guerrilheiros foram abatidos, mas o PAIGC reagiu e obrigou o pelotão a retirar-se com o capitão gravemente ferido.',
@@ -59,6 +61,8 @@ export const GRIFO_PROFILE: OperationProfile = {
       points: ['bissau', 'mejo', 'guileje', 'tenhege'],
       routes: ['r_grifo_tenhege_mejo'],
       sceneId: 'grifo_consequencias',
+      situationPt: 'O pelotão regressa a Mejo com o corpo do capitão e os feridos; em Bissau o comando faz o balanço sem comunicado público e sem crédito político.',
+      situationEn: 'The platoon returns to Mejo with the captain’s body and the wounded; in Bissau the command takes stock with no public statement and no political credit.',
       progress: {
         falha: 'A retirada sob fogo deixou o corredor do Guileje exposto: o PAIGC reaparece nas picadas e a pressão sobre Mejo aumenta nas semanas seguintes.',
         parcial: 'O pelotão volta a Mejo com baixas; a emboscada não altera o equilíbrio no corredor e o PAIGC continua a infiltrar-se pelo Rio Tenhege.',
@@ -140,6 +144,22 @@ export const GRIFO_PROFILE: OperationProfile = {
       dateLabel: '28 de abril de 1966',
       title: 'Grifo — a emboscada do Guileje',
       mapId: 'guine',
+      callouts: [
+        {
+          pointId: 'emboscada',
+          kind: 'data',
+          textPt: '28 de Abril de 1966: a emboscada é detectada; sob fogo de metralhadoras, o capitão Tinoco de Faria morre ao meio-dia.',
+          textEn: '28 April 1966: the ambush is spotted; under heavy machine-gun fire, Captain Tinoco de Faria dies around midday.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.9',
+        },
+        {
+          routeId: 'r_grifo_emboscada_tenhege',
+          kind: 'terreno',
+          textPt: 'Retirada sob fogo até Mejo, emboscada no Tenhege; a AB2 não era o BCP 12, criado em Outubro de 1966.',
+          textEn: 'Fighting retreat to Mejo, ambushed again at the Tenhege; AB2 was not BCP 12, created in October 1966.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.9',
+        },
+      ],
       highlightPoints: ['mejo', 'guileje', 'emboscada', 'tenhege'],
       highlightRoutes: ['r_grifo_mejo_emboscada', 'r_grifo_emboscada_tenhege'],
       blocks: [
@@ -176,6 +196,22 @@ export const GRIFO_PROFILE: OperationProfile = {
       dateLabel: 'abril — dezembro de 1966',
       title: 'Grifo — o que ficou do Guileje',
       mapId: 'guine',
+      callouts: [
+        {
+          pointId: 'mejo',
+          kind: 'baixas',
+          textPt: 'Um oficial português morto e três guerrilheiros abatidos; nenhum terreno ganho e nenhum crédito político.',
+          textEn: 'One Portuguese officer and three guerrillas killed; no ground gained and no political credit.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.9',
+        },
+        {
+          pointId: 'bissau',
+          kind: 'data',
+          textPt: 'A 20 de Outubro de 1966 é criado o Batalhão de Caçadores Pára-quedistas n.º 12, que chega à Guiné em Dezembro.',
+          textEn: 'On 20 October 1966 the 12th Paratroop Light Infantry Battalion is created and reaches Guinea in December.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.9',
+        },
+      ],
       highlightPoints: ['bissau', 'mejo', 'guileje', 'tenhege'],
       highlightRoutes: ['r_grifo_tenhege_mejo'],
       blocks: [

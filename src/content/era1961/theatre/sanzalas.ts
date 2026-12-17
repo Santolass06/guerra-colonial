@@ -51,6 +51,8 @@ export const SANZALAS_PROFILE: OperationProfile = {
       points: ['luanda', 'caxito', 'sanzala_dembos', 'sanzala_uige', 'carmona'],
       routes: ['r_sanzalas_equipas'],
       sceneId: 'sanzalas_equipas',
+      situationPt: 'Equipas cívico-militares percorrem as sanzalas dos Dembos, do Uíge e da fronteira com panfletos, rádio e «acção de presença», entre a desconfiança e o medo da UPA.',
+      situationEn: 'Civic-military teams tour the sanzalas of the Dembos, Uíge and border with leaflets, radio and a “show of presence”, amid suspicion and fear of the UPA.',
       progress: {
         falha: 'As equipas não chegam às sanzalas: estradas cortadas, guias que não aparecem e panfletos queimados antes de alguém os ler. A propaganda cai no vazio entre as guarnições.',
         parcial: 'Algumas equipas instalam-se junto às guarnições, mas as sanzalas mais afastadas continuam fechadas e desconfiadas; o contacto fica por metade.',
@@ -66,6 +68,8 @@ export const SANZALAS_PROFILE: OperationProfile = {
       points: ['sanzala_dembos', 'sanzala_uige', 'sanzala_congo', 'carmona'],
       routes: ['r_sanzalas_escolas'],
       sceneId: 'sanzalas_escolas',
+      situationPt: 'Junto das guarnições abrem escolas e postos de saúde e a administração distribui o «cartão-abstracção»; a guerrilha continua a passar à noite nas sanzalas.',
+      situationEn: 'Schools and health posts open beside the garrisons and the administration issues the “abstraction card”; guerrillas still pass through the sanzalas at night.',
       progress: {
         falha: 'As escolas fecham e o cartão-abstracção é recusado em quase todas as sanzalas; a hostilidade cresce e a guerrilha recruta entre os descontentes.',
         parcial: 'Abrem algumas escolas e postos de saúde, mas o cartão-abstracção é visto como vigilância e a adesão das sanzalas fica pela metade.',
@@ -142,6 +146,22 @@ export const SANZALAS_PROFILE: OperationProfile = {
       dateLabel: '1961',
       title: 'Sanzalas — as equipas chegam ao Norte',
       mapId: 'angola_norte',
+      callouts: [
+        {
+          pointId: 'sanzala_dembos',
+          kind: 'terreno',
+          textPt: 'Sanzalas dispersas pela mata; a campanha representa 1961–62, não uma operação única datada.',
+          textEn: 'Sanzalas scattered through the bush; the campaign represents 1961–62, not one dated operation.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.2',
+        },
+        {
+          routeId: 'r_sanzalas_equipas',
+          kind: 'efectivo',
+          textPt: 'Equipas cívico-militares, autoridades, professores e pessoal de saúde, com cobertura da Força Aérea.',
+          textEn: 'Civic-military teams, authorities, teachers and health staff, with Air Force cover.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.2',
+        },
+      ],
       highlightPoints: ['luanda', 'caxito', 'sanzala_dembos', 'sanzala_uige', 'carmona'],
       highlightRoutes: ['r_sanzalas_equipas'],
       blocks: [
@@ -180,6 +200,22 @@ export const SANZALAS_PROFILE: OperationProfile = {
       dateLabel: '1961–1962',
       title: 'Sanzalas — escolas e cartão-abstracção',
       mapId: 'angola_norte',
+      callouts: [
+        {
+          pointId: 'sanzala_uige',
+          kind: 'fonte',
+          textPt: 'A «conquista e adesão das populações» só é codificada em Fevereiro de 1963, em «O Exército na Guerra Subversiva».',
+          textEn: '“Conquest and adherence of the population” is only codified in February 1963, in “O Exército na Guerra Subversiva”.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.2',
+        },
+        {
+          routeId: 'r_sanzalas_escolas',
+          kind: 'terreno',
+          textPt: 'O «cartão-abstracção» liga cada família à sanzala e ao posto; a acção psicológica anda de mãos dadas com a vigilância.',
+          textEn: 'The “abstraction card” ties each family to the sanzala and the post; psychological action goes with surveillance.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.2',
+        },
+      ],
       highlightPoints: ['sanzala_dembos', 'sanzala_uige', 'sanzala_congo', 'carmona'],
       highlightRoutes: ['r_sanzalas_escolas'],
       blocks: [

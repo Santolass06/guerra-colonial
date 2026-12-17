@@ -16,6 +16,7 @@ import { RichText } from './RichText';
 import { METER_KEYS } from '../sim/types';
 import { useI18n, type I18nKey } from '../i18n';
 import { chapterInLang, periodInLang } from './turnLabels';
+import { MapLauncher } from './StrategicMap';
 
 interface StartProps {
   hasSave: boolean;
@@ -217,6 +218,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
             {t('br.head')}: <strong>{headName}</strong> · {t('br.succ')}
           </p>
         )}
+        <MapLauncher state={state} />
       </div>
 
       <div className="briefing-grid">

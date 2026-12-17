@@ -6,6 +6,7 @@ import { OPERATIONS } from '../content/era1961/operations';
 import { opInLang, requestInLang } from '../content/era1961/en';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { useI18n } from '../i18n';
+import { MapLauncher } from './StrategicMap';
 
 interface GuidedCouncilProps {
   state: GameState;
@@ -54,6 +55,7 @@ export function GuidedCouncil({ state, onConfirm }: GuidedCouncilProps) {
         <p className="guided-note" role="note" data-testid="guided-council-note">
           {t('gd.note')}
         </p>
+        <MapLauncher state={state} />
       </div>
 
       <div className="guided-council-grid">

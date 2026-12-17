@@ -51,6 +51,8 @@ export const FRONTEIRA_PROFILE: OperationProfile = {
       points: ['noqui', 'maquela', 'cuimba', 'mbonzokongo', 'sacandica', 'tomboco'],
       routes: ['r_fronteira_posts', 'r_fronteira_patrulhas'],
       sceneId: 'fronteira_postos',
+      situationPt: 'Depois da reocupação de 1961, os postos de Noqui, Maquela, Cuimba e São Salvador voltam a ter bandeira; as guarnições patrulham picadas e vaus, sem homens para um cordão contínuo.',
+      situationEn: 'After the 1961 reoccupation, the posts of Noqui, Maquela, Cuimba and São Salvador fly the flag again; the garrisons patrol tracks and fords, without enough men for a continuous cordon.',
       progress: {
         falha: 'Os postos ficam isolados e as patrulhas não saem das guarnições; a infiltração passa entre eles sem ser notada.',
         parcial: 'Alguns postos são reforçados e uma ou outra coluna é interceptada, mas a fronteira continua aberta em quase toda a linha.',
@@ -66,6 +68,8 @@ export const FRONTEIRA_PROFILE: OperationProfile = {
       points: ['carmona', 'negage', 'maquela', 'cuimba', 'mbonzokongo', 'noqui'],
       routes: ['r_fronteira_interdicao'],
       sceneId: 'fronteira_interdicao',
+      situationPt: 'A interdição faz-se a pé, com emboscadas nas picadas e controlo de vaus; as colunas que passam deixam armas e panfletos às sanzalas do interior.',
+      situationEn: 'Interdiction is carried out on foot, with ambushes on tracks and control of fords; columns that get through leave weapons and leaflets in the inland sanzalas.',
       progress: {
         falha: 'A interdição não se traduz em resultados: as colunas da UPA/FNLA contornam os postos e reabastecem as bases no interior.',
         parcial: 'A pressão sobre os corredores reduz algumas infiltrações, mas o contrabando de armas e os refugiados continuam a cruzar a fronteira.',
@@ -154,6 +158,22 @@ export const FRONTEIRA_PROFILE: OperationProfile = {
       dateLabel: '1962',
       title: 'Fronteira — os postos',
       mapId: 'angola_norte',
+      callouts: [
+        {
+          pointId: 'noqui',
+          kind: 'terreno',
+          textPt: 'Fronteira com o Congo: rios, picadas e mata; a «barragem da fronteira Norte» é estudada mas nunca montada.',
+          textEn: 'Congo border: rivers, tracks and bush; the “Northern border dam” is studied but never set up.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.4',
+        },
+        {
+          routeId: 'r_fronteira_posts',
+          kind: 'efectivo',
+          textPt: 'Guarnições da fronteira, como o BCaç 92, vivem de reabastecimentos irregulares e de guias locais.',
+          textEn: 'Border garrisons such as BCaç 92 depend on irregular supplies and local guides.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.4',
+        },
+      ],
       highlightPoints: ['noqui', 'maquela', 'cuimba', 'mbonzokongo', 'sacandica', 'tomboco'],
       highlightRoutes: ['r_fronteira_posts', 'r_fronteira_patrulhas'],
       blocks: [
@@ -192,6 +212,22 @@ export const FRONTEIRA_PROFILE: OperationProfile = {
       dateLabel: '1962',
       title: 'Fronteira — a interdição',
       mapId: 'angola_norte',
+      callouts: [
+        {
+          pointId: 'carmona',
+          kind: 'data',
+          textPt: 'Em 1963 nasce a UTCI, de pára-quedistas e rastreadores; a barragem contínua da fronteira ficou no papel.',
+          textEn: 'In 1963 the UTCI is created, paratroopers and trackers; the continuous border barrier stayed on paper.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.4',
+        },
+        {
+          routeId: 'r_fronteira_interdicao',
+          kind: 'terreno',
+          textPt: 'As patrulhas queimam colheitas e cabanas para negar comida à guerrilha; milhares fogem para o Congo ou para o mato.',
+          textEn: 'Patrols burn crops and huts to deny food to the guerrillas; thousands flee to the Congo or the bush.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.4',
+        },
+      ],
       highlightPoints: ['carmona', 'negage', 'maquela', 'cuimba', 'mbonzokongo', 'noqui'],
       highlightRoutes: ['r_fronteira_interdicao'],
       blocks: [

@@ -38,6 +38,7 @@ import {
 } from './audio';
 import { TopBar } from './ui/TopBar';
 import { Journal } from './ui/Journal';
+import { ViewRail } from './ui/ViewRail';
 import { Archive } from './ui/Archive';
 import { Credits } from './ui/Credits';
 import { BriefingScreen, EpilogueScreen, PrologueIntro, StartScreen } from './ui/Screens';
@@ -166,6 +167,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.style.setProperty('--font-scale', String(settings.fontScale));
     document.documentElement.lang = settings.lang === 'en' ? 'en' : 'pt-PT';
+    document.body.dataset.textScale = settings.fontScale >= 1.25 ? 'large' : 'normal';
     document.body.classList.toggle('reduce-motion', settings.reduceMotion);
     audioDirector.setSettings(settings.audio);
     try {
@@ -1042,9 +1044,12 @@ export default function App() {
     );
   }
 
+  const railVisible =
+    !journalOpen && (state.phase === 'briefing' || state.phase === 'warroom' || state.phase === 'report');
+
   return (
     <I18nProvider lang={settings.lang}>
-    <div className={`app app-${state.phase}${journalOpen ? ' app-with-journal' : ''}`}>
+    <div className={`app app-${state.phase}${journalOpen ? ' app-with-journal' : ''}${railVisible ? ' app-with-rail' : ''}`}>
       <a className="skip-link" href="#main-content">
         {tr('a11y.skip')}
       </a>
@@ -1096,6 +1101,7 @@ export default function App() {
           onOpenCredits={openCredits}
         />
       )}
+      {railVisible && <ViewRail state={state} onOpenJournal={() => setJournalOpen(true)} />}
       {journalOpen && <Journal state={state} onClose={() => setJournalOpen(false)} />}
       {overlays}
       {saveToast && (

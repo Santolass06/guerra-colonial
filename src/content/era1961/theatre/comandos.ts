@@ -51,6 +51,8 @@ export const COMANDOS_PROFILE: OperationProfile = {
       points: ['luanda', 'ambriz', 'acampamento'],
       routes: ['r_comandos_mar', 'r_comandos_assalto'],
       sceneId: 'comandos_assalto',
+      situationPt: 'Lanchas e botes do DFE 1 aproximam-se de noite da costa perto de Ambriz; os fuzileiros sobem a mata em silêncio até ao acampamento da UPA no interior.',
+      situationEn: 'DFE 1 launches and boats approach the coast near Ambriz at night; the marines move silently through the bush towards the UPA camp inland.',
       progress: {
         falha: 'O desembarque é detectado e o acampamento está vazio; os fuzileiros retiram-se sob fogo sem material nem prisioneiros.',
         parcial: 'O acampamento é atingido, mas a UPA reage a tempo e parte dos homens escapa pela mata com armas e documentos.',
@@ -66,6 +68,8 @@ export const COMANDOS_PROFILE: OperationProfile = {
       points: ['acampamento', 'zala', 'onzo'],
       routes: ['r_comandos_batida', 'r_comandos_emboscada'],
       sceneId: 'comandos_batida',
+      situationPt: 'Nos dias seguintes, fuzileiros e guarnições vizinhas batem picadas e vias de fuga; a UPA dispersa-se na mata e volta a instalar-se mais longe, sem comunicado público.',
+      situationEn: 'In the following days marines and neighbouring garrisons sweep tracks and escape routes; the UPA scatters into the bush and re-establishes further away, with no public statement.',
       progress: {
         falha: 'Sem guias nem reforços, a batida perde-se na mata; a UPA reocupa o acampamento dias depois e a operação não deixa rasto.',
         parcial: 'A batida encontra pegadas e algum material abandonado, mas os guerrilheiros já atravessaram a fronteira ou refugiaram-se nas sanzalas.',
@@ -143,6 +147,22 @@ export const COMANDOS_PROFILE: OperationProfile = {
       dateLabel: '1961–1962',
       title: 'Fuzileiros — o golpe de mão',
       mapId: 'angola_norte',
+      callouts: [
+        {
+          pointId: 'acampamento',
+          kind: 'terreno',
+          textPt: 'Acampamento da UPA no interior, junto de sanzalas: os relatórios portugueses falam de baixas civis inevitáveis.',
+          textEn: 'UPA camp inland, close to sanzalas: Portuguese reports mention civilian casualties that could not be avoided.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.3',
+        },
+        {
+          routeId: 'r_comandos_mar',
+          kind: 'data',
+          textPt: 'O DFE 1 é criado a 13 de Outubro de 1961 e chega a Luanda a 10 de Novembro; em 1961–62 não há ainda «Comandos».',
+          textEn: 'DFE 1 is created on 13 October 1961 and reaches Luanda on 10 November; in 1961–62 there are no “Comandos” yet.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.3',
+        },
+      ],
       highlightPoints: ['luanda', 'ambriz', 'acampamento'],
       highlightRoutes: ['r_comandos_mar', 'r_comandos_assalto'],
       blocks: [
@@ -181,6 +201,22 @@ export const COMANDOS_PROFILE: OperationProfile = {
       dateLabel: '1962',
       title: 'Fuzileiros — a batida',
       mapId: 'angola_norte',
+      callouts: [
+        {
+          routeId: 'r_comandos_batida',
+          kind: 'data',
+          textPt: 'O Centro de Instrução de Zemba (1962) é embrião das forças especiais; «Comandos» só surge em 1963, com o CI 25, na Quibala.',
+          textEn: 'Zemba Instruction Centre (1962), forerunner of special forces; “Comandos” only appears in 1963, with CI 25 at Quibala.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.3',
+        },
+        {
+          pointId: 'onzo',
+          kind: 'terreno',
+          textPt: 'Emboscadas nas vias de fuga apanham grupos isolados e recuperam armas; o golpe de mão não decide a guerra.',
+          textEn: 'Ambushes on escape routes catch isolated groups and recover weapons; the raid does not decide the war.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.3',
+        },
+      ],
       highlightPoints: ['acampamento', 'zala', 'onzo'],
       highlightRoutes: ['r_comandos_batida', 'r_comandos_emboscada'],
       blocks: [

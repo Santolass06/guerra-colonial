@@ -65,6 +65,8 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       points: ['soga', 'desembarque', 'porto', 'paigc', 'radio', 'aeroporto'],
       routes: ['r_soga_desembarque', 'r_desembarque_porto', 'r_desembarque_paigc', 'r_paigc_radio', 'r_radio_aeroporto'],
       sceneId: 'marverde_assalto',
+      situationPt: 'Da Ilha de Soga, lanchas e barcos de desembarque aproximam-se de Conacri; às 01:30 os fuzileiros entram na cidade, entre a sede do PAIGC, o porto, a rádio e o aeroporto.',
+      situationEn: 'From Soga Island, landing craft and boats close in on Conakry; at 01:30 the marines enter the city, moving on PAIGC headquarters, the port, the radio station and the airport.',
       progress: {
         falha: 'A força foi repelida na praia e em Conacri; os prisioneiros não foram libertados e houve perdas graves.',
         parcial: 'Vinte e seis prisioneiros foram libertados, mas com perdas pesadas e instalações do PAIGC intactas; Touré sobreviveu e Cabral estava fora do País.',
@@ -86,6 +88,8 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       points: ['paigc', 'radio', 'desembarque'],
       routes: ['r_desembarque_paigc'],
       sceneId: 'marverde_eco',
+      situationPt: 'Em Conacri, a missão especial da ONU recolhe testemunhos enquanto Lisboa mantém a negação; a 8 de Dezembro, o Conselho de Segurança vota a Resolução 290.',
+      situationEn: 'In Conakry a UN special mission gathers testimony while Lisbon keeps up its denial; on 8 December the Security Council votes on Resolution 290.',
       progress: {
         falha: 'A falha expôs tudo: o Conselho de Segurança condena Portugal e a OUA segue em Lagos.',
         parcial: 'A notícia da operação espalha-se; Lisboa nega, mas a missão especial da ONU recolhe testemunhos em Conacri.',
@@ -173,6 +177,22 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       dateLabel: 'Conacri, 01:30',
       title: 'Mar Verde — a noite de Conacri',
       mapId: 'conakry',
+      callouts: [
+        {
+          pointId: 'soga',
+          kind: 'efectivo',
+          textPt: 'Cerca de 400 homens partem da Ilha de Soga para libertar 26 prisioneiros em Conacri: DFE 21, comandos e exilados da FNLG.',
+          textEn: 'About 400 men sail from Soga Island to free 26 prisoners in Conakry: DFE 21, commandos and FNLG exiles.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §5.2',
+        },
+        {
+          pointId: 'paigc',
+          kind: 'data',
+          textPt: 'Noite de 21–22 de Novembro de 1970: a sede do PAIGC e casas vizinhas são atacadas e lanchas são destruídas no porto.',
+          textEn: 'Night of 21–22 November 1970: PAIGC headquarters and neighbouring houses are attacked and boats destroyed in the port.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §5.4',
+        },
+      ],
       highlightPoints: ['soga', 'desembarque', 'porto', 'paigc', 'radio', 'aeroporto'],
       highlightRoutes: ['r_soga_desembarque', 'r_desembarque_porto', 'r_desembarque_paigc', 'r_paigc_radio', 'r_radio_aeroporto'],
       coverStory:
@@ -352,6 +372,22 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       dateLabel: 'Dezembro de 1970 — 1971',
       title: 'Mar Verde — o que se soube',
       mapId: 'conakry',
+      callouts: [
+        {
+          pointId: 'radio',
+          kind: 'fonte',
+          textPt: 'Resolução 290 do Conselho de Segurança (8 de Dezembro de 1970, 11–0–4) e condenação da OUA em Lagos a 11 de Dezembro.',
+          textEn: 'UN Security Council Resolution 290 (8 December 1970, 11–0–4) and OAU condemnation in Lagos on 11 December.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §5.8',
+        },
+        {
+          pointId: 'desembarque',
+          kind: 'fonte',
+          textPt: 'Lisboa nega qualquer envolvimento e não reclama crédito público; em Conacri, o regime lança uma grande purga.',
+          textEn: 'Lisbon denies any involvement and claims no public credit; in Conakry the regime launches a wide purge.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §5.7',
+        },
+      ],
       highlightPoints: ['paigc', 'radio', 'desembarque'],
       highlightRoutes: ['r_desembarque_paigc'],
       coverStory:

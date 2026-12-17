@@ -399,7 +399,8 @@ async function main() {
   await page.waitForTimeout(350);
   const guidedCouncil = page.locator('[data-testid="guided-council"]');
   if ((await guidedCouncil.locator('.request-option').count()) !== 0) throw new Error('guided council shows request options');
-  if ((await guidedCouncil.locator('button').count()) !== 1) throw new Error('guided council must expose a single Continue CTA');
+  if ((await guidedCouncil.locator('button:not([data-testid="open-strategic-map"])').count()) !== 1) throw new Error('guided council must expose a single Continue CTA');
+  if ((await guidedCouncil.locator('[data-testid="open-strategic-map"]').count()) !== 1) throw new Error('guided council strategic map launcher missing');
   if ((await guidedCouncil.locator('input, select, textarea').count()) !== 0) throw new Error('guided council must be read-only');
   const guidedCouncilText = (await guidedCouncil.innerText()).toLowerCase();
   for (const expected of [
@@ -822,6 +823,26 @@ async function main() {
       const title = await page.locator('.theatre-screen .section-title').innerText();
       const zoomAtCue = (await page.locator('[data-testid="theatre-zoom-readout"]').innerText()).trim();
       if (zoomAtCue !== '100%') throw new Error('theatre zoom did not start/reset at 100% on cue: ' + zoomAtCue);
+      const theatreCue = await page.evaluate(() => {
+        const screen = document.querySelector('.theatre-screen');
+        const map = screen?.querySelector('[data-testid="theatre-map"]');
+        const timeline = screen?.querySelector('[data-testid="theatre-timeline"]');
+        return {
+          situation: screen?.querySelector('[data-testid="theatre-situation"]')?.textContent?.trim() ?? '',
+          callouts: map?.querySelectorAll('.theatre-callout').length ?? 0,
+          timelineCallouts: timeline?.querySelectorAll('.theatre-timeline-callouts li').length ?? 0,
+          sourceRef: timeline?.querySelector('.theatre-callout-source')?.textContent?.trim() ?? '',
+          cartouche: map?.querySelectorAll('.theatre-cartouche').length ?? 0,
+          frame: map?.querySelectorAll('.theatre-frame').length ?? 0,
+          key: map?.querySelectorAll('.theatre-key').length ?? 0,
+        };
+      });
+      if (
+        !theatreCue.situation || theatreCue.callouts < 1 || theatreCue.timelineCallouts < 1 ||
+        !theatreCue.sourceRef || theatreCue.cartouche !== 1 || theatreCue.frame !== 1 || theatreCue.key !== 1
+      ) {
+        throw new Error('theatre V2 map/detail failed on ' + title + ': ' + JSON.stringify(theatreCue));
+      }
       if (photoName && guard === 0) await shot(photoName);
       if (photoName === '71f-scene-viriato' && guard === 0) {
         const zoomReadout = page.locator('[data-testid="theatre-zoom-readout"]');
@@ -879,6 +900,9 @@ async function main() {
             activePoints: dialog?.querySelectorAll('[data-testid="theatre-map-expanded"] .theatre-point.is-active').length ?? 0,
             activeRoutes: dialog?.querySelectorAll('[data-testid="theatre-map-expanded"] .theatre-route.is-active').length ?? 0,
             legendItems: dialog?.querySelectorAll('.theatre-legend-list li').length ?? 0,
+            calloutBoxes: dialog?.querySelectorAll('[data-testid="theatre-map-expanded"] .theatre-callout').length ?? 0,
+            legendCallouts: dialog?.querySelectorAll('[data-testid="theatre-legend-callouts"] li').length ?? 0,
+            cartouche: dialog?.querySelectorAll('[data-testid="theatre-map-expanded"] .theatre-cartouche').length ?? 0,
             closeButton: Boolean(dialog?.querySelector('[data-testid="theatre-map-close"]')),
             fits: Boolean(r && r.left >= -1 && r.right <= window.innerWidth + 1 && r.top >= -1 && r.bottom <= window.innerHeight + 1),
             bodyOverflow: document.body.style.overflow,
@@ -887,6 +911,7 @@ async function main() {
         if (
           mapDialog.role !== 'dialog' || mapDialog.ariaModal !== 'true' || !mapDialog.heading ||
           !mapDialog.hasExpandedMap || mapDialog.activePoints < 1 || mapDialog.legendItems < 1 ||
+          mapDialog.calloutBoxes < 1 || mapDialog.legendCallouts < 1 || mapDialog.cartouche !== 1 ||
           !mapDialog.closeButton || !mapDialog.fits || mapDialog.bodyOverflow !== 'hidden'
         ) {
           throw new Error('theatre map expand dialog failed: ' + JSON.stringify(mapDialog));
@@ -1453,6 +1478,139 @@ async function main() {
   if (turn2State.turn !== 2 || turn2State.phase !== 'briefing') {
     throw new Error('unexpected turn-2 save for multi-slot proof: ' + JSON.stringify({ turn: turn2State.turn, phase: turn2State.phase }));
   }
+  // V1 persistent right rail (Diário · Mapa · Situação) + interactive strategic map layers and expanded modal.
+  const railInitial = await page.evaluate(() => {
+    const r = document.querySelector('[data-testid="view-rail"]');
+    const main = document.querySelector('main');
+    const rr = r?.getBoundingClientRect();
+    const mr = main?.getBoundingClientRect();
+    return {
+      position: r ? getComputedStyle(r).position : '',
+      sideBySide: Boolean(rr && mr && mr.right <= rr.left + 1),
+      tabs: [...document.querySelectorAll('.rail-tabs [role="tab"]')].map((el) => el.getAttribute('data-testid')),
+      selected: document.querySelector('[data-testid="rail-tab-diario"]')?.getAttribute('aria-selected') ?? '',
+      panel: Boolean(document.querySelector('[data-testid="rail-panel-diario"]')),
+      quarter: Boolean(document.querySelector('[data-testid="rail-panel-diario"] [data-rail-quarter]')),
+      openJournal: Boolean(document.querySelector('[data-testid="rail-open-journal"]')),
+      textScale: document.body.dataset.textScale ?? '',
+      overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+    };
+  });
+  if (
+    railInitial.position !== 'sticky' || !railInitial.sideBySide || railInitial.tabs.length !== 3 ||
+    railInitial.selected !== 'true' || !railInitial.panel || !railInitial.quarter || !railInitial.openJournal ||
+    railInitial.textScale !== 'normal' || railInitial.overflow
+  ) {
+    throw new Error('view rail initial state failed: ' + JSON.stringify(railInitial));
+  }
+  await page.locator('[data-testid="rail-tab-diario"]').focus();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForSelector('[data-testid="rail-panel-mapa"]');
+  await page.waitForTimeout(150);
+  const railMap = await page.evaluate(() => ({
+    focus: document.activeElement?.getAttribute('data-testid') ?? '',
+    selected: document.querySelector('[data-testid="rail-tab-mapa"]')?.getAttribute('aria-selected') ?? '',
+    map: Boolean(document.querySelector('[data-testid="rail-strategic-map"]')),
+    layers: document.querySelectorAll('[data-testid^="rail-map-layer-"]').length,
+    pressed: document.querySelector('[data-testid="rail-map-layer-estado"]')?.getAttribute('aria-pressed') ?? '',
+    cards: document.querySelectorAll('[data-testid="rail-strategic-map"] .map-card').length,
+    openCards: document.querySelectorAll('[data-testid="rail-strategic-map"] .map-card[data-front-open="true"]').length,
+    closedCards: document.querySelectorAll('[data-testid="rail-strategic-map"] .map-card[data-front-open="false"]').length,
+    status: document.querySelector('[data-testid="rail-map-status"]')?.textContent?.trim() ?? '',
+  }));
+  if (
+    railMap.focus !== 'rail-tab-mapa' || railMap.selected !== 'true' || !railMap.map || railMap.layers !== 4 ||
+    railMap.pressed !== 'true' || railMap.cards !== 4 || railMap.openCards !== 1 || railMap.closedCards !== 2 || !railMap.status
+  ) {
+    throw new Error('rail strategic map failed: ' + JSON.stringify(railMap));
+  }
+  await page.locator('[data-testid="rail-map-layer-apoio"]').click();
+  await page.waitForTimeout(100);
+  const railApoio = await page.evaluate(() => ({
+    pressed: document.querySelector('[data-testid="rail-map-layer-apoio"]')?.getAttribute('aria-pressed') ?? '',
+    estadoPressed: document.querySelector('[data-testid="rail-map-layer-estado"]')?.getAttribute('aria-pressed') ?? '',
+    status: document.querySelector('[data-testid="rail-map-status"]')?.textContent?.trim() ?? '',
+    angolaBand: document.querySelector('[data-testid="rail-strategic-map"] .map-card[data-map-theatre="angola"]')?.getAttribute('data-band') ?? '',
+  }));
+  if (railApoio.pressed !== 'true' || railApoio.estadoPressed !== 'false' || !railApoio.status.includes('Apoio') || !railApoio.status.includes('Angola') || !railApoio.angolaBand) {
+    throw new Error('rail map layer switch failed: ' + JSON.stringify(railApoio));
+  }
+  await page.locator('[data-testid="rail-map-layer-decisoes"]').click();
+  await page.waitForTimeout(100);
+  const railDecisoes = await page.evaluate(() => ({
+    pressed: document.querySelector('[data-testid="rail-map-layer-decisoes"]')?.getAttribute('aria-pressed') ?? '',
+    markers: document.querySelectorAll('[data-testid="rail-strategic-map"] .map-marker').length,
+    glyphs: document.querySelectorAll('[data-testid="rail-strategic-map"] .map-glyph').length,
+  }));
+  if (railDecisoes.pressed !== 'true' || railDecisoes.markers < 1 || railDecisoes.glyphs < 1) {
+    throw new Error('rail decisions layer failed: ' + JSON.stringify(railDecisoes));
+  }
+  await shot('13a-rail-map');
+  await page.locator('[data-testid="rail-open-map"]').focus();
+  await page.locator('[data-testid="rail-open-map"]').click();
+  await page.waitForSelector('[data-testid="strategic-map-modal"]');
+  await page.waitForTimeout(200);
+  const strategicModal = await page.evaluate(() => {
+    const m = document.querySelector('[data-testid="strategic-map-modal"]');
+    const r = m?.getBoundingClientRect();
+    const labelId = m?.getAttribute('aria-labelledby') ?? '';
+    return {
+      role: m?.getAttribute('role') ?? '',
+      ariaModal: m?.getAttribute('aria-modal') ?? '',
+      heading: document.getElementById(labelId)?.textContent?.trim() ?? '',
+      focusOnHeading: document.activeElement?.id === labelId,
+      cards: m?.querySelectorAll('.map-card').length ?? 0,
+      map: Boolean(m?.querySelector('[data-testid="modal-strategic-map"]')),
+      layers: m?.querySelectorAll('[data-testid^="modal-map-layer-"]').length ?? 0,
+      legendRows: m?.querySelectorAll('[data-testid="modal-map-legend"] .map-legend-row').length ?? 0,
+      legendCats: m?.querySelectorAll('[data-testid="modal-map-legend"] .map-legend-cat').length ?? 0,
+      textAlt: Boolean(m?.querySelector('details[open][data-testid="modal-map-text-alt"]')),
+      fits: Boolean(r && r.left >= -1 && r.right <= window.innerWidth + 1 && r.top >= -1 && r.bottom <= window.innerHeight + 1),
+      bodyOverflow: document.body.style.overflow,
+    };
+  });
+  if (
+    strategicModal.role !== 'dialog' || strategicModal.ariaModal !== 'true' || !strategicModal.heading ||
+    !strategicModal.focusOnHeading || strategicModal.cards !== 4 || !strategicModal.map || strategicModal.layers !== 4 ||
+    strategicModal.legendRows !== 9 || strategicModal.legendCats !== 8 || !strategicModal.textAlt ||
+    !strategicModal.fits || strategicModal.bodyOverflow !== 'hidden'
+  ) {
+    throw new Error('strategic map modal failed: ' + JSON.stringify(strategicModal));
+  }
+  await page.locator('[data-testid="modal-map-layer-guerrilha"]').click();
+  await page.waitForTimeout(100);
+  const modalLayer = await page.evaluate(() => ({
+    pressed: document.querySelector('[data-testid="modal-map-layer-guerrilha"]')?.getAttribute('aria-pressed') ?? '',
+    status: document.querySelector('[data-testid="modal-map-status"]')?.textContent?.trim() ?? '',
+    textAlt: document.querySelector('details[open][data-testid="modal-map-text-alt"]')?.textContent ?? '',
+  }));
+  if (modalLayer.pressed !== 'true' || !modalLayer.status.includes('Guerrilha') || !modalLayer.textAlt.includes('Angola') || !modalLayer.textAlt.includes('Lisboa')) {
+    throw new Error('strategic map modal layer/text alternative failed: ' + JSON.stringify(modalLayer));
+  }
+  await shot('13a2-strategic-map-modal');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="strategic-map-modal"]', { state: 'detached' });
+  await page.waitForTimeout(120);
+  const mapFocus = await page.evaluate(() => ({
+    testid: document.activeElement?.getAttribute('data-testid') ?? '',
+    bodyOverflow: document.body.style.overflow,
+  }));
+  if (mapFocus.testid !== 'rail-open-map' || mapFocus.bodyOverflow !== '') {
+    throw new Error('strategic map modal Escape/focus restore failed: ' + JSON.stringify(mapFocus));
+  }
+  await page.locator('[data-testid="rail-tab-situacao"]').click();
+  await page.waitForSelector('[data-testid="rail-panel-situacao"]');
+  const railSituacao = await page.evaluate(() => ({
+    meters: document.querySelectorAll('[data-testid="rail-panel-situacao"] [data-rail-meter]').length,
+    theatres: document.querySelectorAll('[data-testid="rail-panel-situacao"] [data-rail-theatre]').length,
+    sentiments: document.querySelectorAll('[data-testid="rail-panel-situacao"] [data-rail-sentiment]').length,
+  }));
+  if (railSituacao.meters !== 6 || railSituacao.theatres !== 3 || railSituacao.sentiments !== 6) {
+    throw new Error('rail situation tab failed: ' + JSON.stringify(railSituacao));
+  }
+  await page.locator('[data-testid="rail-tab-diario"]').click();
+  await page.waitForSelector('[data-testid="rail-panel-diario"]');
+  log.push('view rail ok: sticky side-by-side, keyboard tabs, map layers (4 cards, 1 open/2 closed), coercion/layer status, modal 2x2 + legend 9/8 + text alternative + Escape/focus; situation 6/3/6');
   // Toggleable decisions journal alongside the briefing: opens as a complementary side rail on wide
   // desktop, shows current standings and past decisions/impacts after turn 1, closes again from the TopBar.
   const journalToggle = page.locator('[data-testid="journal-toggle"]');
@@ -2412,6 +2570,48 @@ async function main() {
   await mpage.waitForTimeout(100);
   shots.push(`${OUT}/19d-mobile-warroom-finetune-132.png`);
   log.push('mobile 390x844 @132% warroom fine-tune ok: 6 sliders in viewport, 44px toggle, no overflow');
+  // Mobile/tablet strategic map access: rail is hidden, launcher opens the expanded map inside the viewport.
+  const mobileRailHidden = await mpage.evaluate(() => {
+    const r = document.querySelector('[data-testid="view-rail"]');
+    return { present: Boolean(r), display: r ? getComputedStyle(r).display : 'absent', textScale: document.body.dataset.textScale ?? '' };
+  });
+  if (mobileRailHidden.display !== 'none' || mobileRailHidden.textScale !== 'large') {
+    throw new Error('mobile rail should be hidden at 132% text: ' + JSON.stringify(mobileRailHidden));
+  }
+  const mobileMapLauncher = mpage.locator('[data-testid="open-strategic-map"]');
+  if ((await mobileMapLauncher.count()) !== 1) throw new Error('mobile strategic map launcher missing');
+  await mobileMapLauncher.scrollIntoViewIfNeeded();
+  await mobileMapLauncher.click();
+  await mpage.waitForSelector('[data-testid="strategic-map-modal"]');
+  await mpage.waitForTimeout(250);
+  await checkMobile('strategic-map@132%');
+  const mobileMap = await mpage.evaluate(() => {
+    const m = document.querySelector('[data-testid="strategic-map-modal"]');
+    const r = m?.getBoundingClientRect();
+    return {
+      cards: m?.querySelectorAll('.map-card').length ?? 0,
+      textAlt: Boolean(m?.querySelector('details[open][data-testid="modal-map-text-alt"]')),
+      fits: Boolean(r && r.left >= -1 && r.right <= window.innerWidth + 1 && r.top >= -1 && r.bottom <= window.innerHeight + 1),
+      scrollW: m?.scrollWidth ?? 0,
+      clientW: m?.clientWidth ?? 0,
+    };
+  });
+  if (mobileMap.cards !== 4 || !mobileMap.textAlt || !mobileMap.fits || mobileMap.scrollW > mobileMap.clientW + 1) {
+    throw new Error('mobile strategic map modal failed: ' + JSON.stringify(mobileMap));
+  }
+  await mpage.screenshot({ path: `${OUT}/19e-mobile-map-132.png` });
+  await mpage.keyboard.press('Escape');
+  await mpage.waitForSelector('[data-testid="strategic-map-modal"]', { state: 'detached' });
+  await mpage.waitForTimeout(100);
+  const mobileMapFocus = await mpage.evaluate(() => ({
+    testid: document.activeElement?.getAttribute('data-testid') ?? '',
+    bodyOverflow: document.body.style.overflow,
+  }));
+  if (mobileMapFocus.testid !== 'open-strategic-map' || mobileMapFocus.bodyOverflow !== '') {
+    throw new Error('mobile map Escape/focus restore failed: ' + JSON.stringify(mobileMapFocus));
+  }
+  shots.push(`${OUT}/19e-mobile-map-132.png`);
+  log.push('mobile 390x844 @132% rail hidden, map launcher opens 4-card modal with text alternative, Escape restores focus, no overflow');
   const mobileTop = await mpage.evaluate(() => {
     const bar = document.querySelector('.topbar');
     const r = bar?.getBoundingClientRect();

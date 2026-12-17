@@ -21,6 +21,8 @@ export const TETE_PROFILE: OperationProfile = {
       points: ['tete', 'fingoe', 'bene', 'furancungo', 'songo'],
       routes: ['r_tete_sector_f_quartel', 'r_tete_sector_f_bene', 'r_tete_sector_f_furancungo', 'r_tete_sector_f_songo'],
       sceneId: 'tete_quartel',
+      situationPt: 'Em Novembro de 1967 nasce o Sector F, com quartel-general em Tete e quatro sub-sectores — Tete, Fingoé, Bene e Furancungo — para guarnecer as aproximações da Zâmbia, do Malawi e da Rodésia.',
+      situationEn: 'In November 1967 Sector F is created, with headquarters in Tete and four sub-sectors — Tete, Fingoé, Bene and Furancungo — to garrison the approaches from Zambia, Malawi and Rhodesia.',
       progress: {
         falha: 'O Sector F instala-se tarde e mal: faltam homens, estradas e ligação entre Tete, Fingoé, Bene e Furancungo, e as guarnições ficam isoladas antes de Março de 1968.',
         parcial: 'O quartel-general de Tete e alguns postos ficam prontos, mas os sub-sectores de Fingoé, Bene e Furancungo ficam incompletos e as estradas por acabar quando a FRELIMO abre a frente.',
@@ -34,6 +36,8 @@ export const TETE_PROFILE: OperationProfile = {
       points: ['chofombo', 'furancungo', 'zobue', 'tete', 'songo', 'zambia_arrow', 'malawi_arrow'],
       routes: ['r_tete_frelimo_zambia', 'r_tete_frelimo_chofombo_furancungo', 'r_tete_frelimo_malawi_zobue', 'r_tete_frelimo_zobue_tete', 'r_tete_resposta_capoche'],
       sceneId: 'tete_frente',
+      situationPt: 'A 8 de Março de 1968 a FRELIMO abre a frente de Tete em Chimuala, Cassuende e no vale do Capoche, com bases em Chofombo e Furancungo ligadas à Zâmbia e à Tanzânia.',
+      situationEn: 'On 8 March 1968 FRELIMO opens the Tete front at Chimuala, Cassuende and the Capoche valley, with bases at Chofombo and Furancungo linked to Zambia and Tanzania.',
       progress: {
         falha: 'A FRELIMO abre a frente a 8 de Março de 1968 e toma a iniciativa no Capoche e em Furancungo; as colunas portuguesas perdem postos e as estradas ficam cortadas.',
         parcial: 'A FRELIMO abre a frente de Tete em Março de 1968 e instala-se em Chofombo e Furancungo; as guarnições portuguesas aguentam Tete e as estradas principais, mas a infiltração pela Zâmbia e pelo Malawi continua.',
@@ -85,6 +89,22 @@ export const TETE_PROFILE: OperationProfile = {
     tete_quartel: {
       id: 'tete_quartel', opId: 'op_tete', phaseIndex: 0, kind: 'lancamento',
       eyebrow: 'Moçambique · Tete, Fingoé, Bene e Furancungo', dateLabel: '1967', title: 'Sector F — o quartel de Tete', mapId: 'tete_zambeze',
+      callouts: [
+        {
+          pointId: 'tete',
+          kind: 'data',
+          textPt: 'Novembro de 1967 (8 de Novembro numa cronologia; «final do ano» noutra): o Sector F instala quartel-general em Tete.',
+          textEn: 'November 1967 (8 November in one chronology; “end of the year” in another): Sector F sets up headquarters in Tete.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.11',
+        },
+        {
+          pointId: 'songo',
+          kind: 'data',
+          textPt: 'Cahora Bassa ainda é projecto: contrato da Zamco em 1968, acordo com a África do Sul em 1969 e construção só em 1969.',
+          textEn: 'Cahora Bassa is still a project: Zamco contract in 1968, South Africa agreement in 1969, construction only from 1969.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.11',
+        },
+      ],
       highlightPoints: ['tete', 'fingoe', 'bene', 'furancungo', 'songo'],
       highlightRoutes: ['r_tete_sector_f_quartel', 'r_tete_sector_f_bene', 'r_tete_sector_f_furancungo', 'r_tete_sector_f_songo'],
       blocks: [
@@ -98,6 +118,22 @@ export const TETE_PROFILE: OperationProfile = {
     tete_frente: {
       id: 'tete_frente', opId: 'op_tete', phaseIndex: 1, kind: 'fase',
       eyebrow: 'Moçambique · Capoche, Furancungo, Zóbuè e Zambeze', dateLabel: '1968', title: 'Sector F — a frente de Tete abre-se', mapId: 'tete_zambeze',
+      callouts: [
+        {
+          pointId: 'chofombo',
+          kind: 'data',
+          textPt: '8 de Março de 1968: ataques da FRELIMO no Capoche, Chimuala e Cassuende; o Sector F responde com patrulhas e colunas.',
+          textEn: '8 March 1968: FRELIMO attacks at Capoche, Chimuala and Cassuande; Sector F replies with patrols and columns.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.11',
+        },
+        {
+          pointId: 'zobue',
+          kind: 'fonte',
+          textPt: 'A infiltração pela Zâmbia e pelo Malawi continua; em Março, Mondlane diz que a FRELIMO não deixará o Zambeze em paz.',
+          textEn: 'Infiltration from Zambia and Malawi continues; in March, Mondlane says FRELIMO will not leave the Zambezi in peace.',
+          sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.11',
+        },
+      ],
       highlightPoints: ['chofombo', 'furancungo', 'zobue', 'tete', 'songo', 'zambia_arrow', 'malawi_arrow'],
       highlightRoutes: ['r_tete_frelimo_zambia', 'r_tete_frelimo_chofombo_furancungo', 'r_tete_frelimo_malawi_zobue', 'r_tete_frelimo_zobue_tete', 'r_tete_resposta_capoche'],
       blocks: [

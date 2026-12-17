@@ -1,5 +1,5 @@
 {
-  "shots": 320,
+  "shots": 323,
   "scenes": 83,
   "altEvents": [
     "Os colonos levantados",
@@ -7,7 +7,7 @@
   ],
   "log": [
     "quarantine clear stays clear while corrupt primary raw remains untouched",
-    "credits modal ok: 18 portraits + 5 places, 40 external links, bundled notices 200/40074b, focus trap/Escape/restore",
+    "credits modal ok: 18 portraits + 5 places, 40 external links, bundled notices 200/41717b, focus trap/Escape/restore",
     "start modal focus restore ok: Settings, Help, Credits; Help reachable from start",
     "guided mode ok: separate start button, no choices, historical decision badge, guided briefing, read-only council, report and guided-only resume",
     "credits modal EN ok",
@@ -43,6 +43,7 @@
     "in-game credits modal reachable from Help without leaving the run",
     "save toast ok: PROGRESSO GUARDADO",
     "menu -> continuar resumes briefing ok",
+    "view rail ok: sticky side-by-side, keyboard tabs, map layers (4 cards, 1 open/2 closed), coercion/layer status, modal 2x2 + legend 9/8 + text alternative + Escape/focus; situation 6/3/6",
     "journal toggle ok: complementary side rail, standings 6/3/6, turns [\"1\",\"0\",\"-1\"], scenes 9, requests 9, deltas 13; hides again",
     "archive portrait lightbox ok: António de Oliveira Salazar (1 credit link), Escape restores focus, Archive stays open",
     "place photo ok: Lisboa — Praça do Comércio e Baixa · Fotografia: Deensel · CC BY 2.0 · vista actual fonte ↗ licença ↗ redimensionada",
@@ -215,6 +216,7 @@
     "saves modal ok: 3 slots, summaries, export/import controls, Escape+focus restore, slot2 load, delete+quarantine, switch back to slot1",
     "non-active corrupt slot with valid backup loads from backup and repairs primary",
     "mobile 390x844 @132% warroom fine-tune ok: 6 sliders in viewport, 44px toggle, no overflow",
+    "mobile 390x844 @132% rail hidden, map launcher opens 4-card modal with text alternative, Escape restores focus, no overflow",
     "mobile 390x844 @132% topbar compact ok: {\"height\":231.015625,\"buttons\":6,\"minButtonHeight\":44,\"skipLink\":true,\"chips\":7}",
     "mobile 390x844 @132% journal overlay ok: dialog semantics, fits viewport, scroll lock, Escape restores focus to toggle",
     "mobile 390x844 @132% overflow events: []",

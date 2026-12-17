@@ -1,0 +1,627 @@
+/* ---------- Theatre of Operations: staff-map v2 (imported by TheatreMap.tsx) ---------- */
+
+figure.theatre-map {
+  margin: 0;
+  background: #e9dcc2;
+  border: 2px solid #6b5a42;
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+figure.theatre-map.theatre-map-expanded {
+  width: min(780px, 100%);
+  margin-inline: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+figure.theatre-map.theatre-map-expanded figcaption {
+  display: none;
+}
+
+.theatre-map-modal-body > * {
+  flex: 0 0 auto;
+}
+
+figure.theatre-map .theatre-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #cfdbe0;
+}
+
+figure.theatre-map figcaption {
+  padding: 0.45rem 0.7rem;
+  background: #e9dcc2;
+  color: #4b4032;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-top: 1px solid rgba(75, 64, 50, 0.35);
+}
+
+.theatre-map .theatre-sea {
+  fill: #cfdbe0;
+}
+
+/* shoreline hatching: three fine concentric strokes outside the coast */
+.theatre-map .theatre-coast-halo {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.theatre-map .halo-outer { stroke: #9cb4bf; stroke-width: 17; }
+.theatre-map .halo-outer-gap { stroke: #cfdbe0; stroke-width: 15; }
+.theatre-map .halo-mid { stroke: #9cb4bf; stroke-width: 12; }
+.theatre-map .halo-mid-gap { stroke: #cfdbe0; stroke-width: 10.4; }
+.theatre-map .halo-inner { stroke: #9cb4bf; stroke-width: 8; }
+.theatre-map .halo-inner-gap { stroke: #cfdbe0; stroke-width: 6.4; }
+
+.theatre-map .theatre-hatch-line {
+  stroke: #8b7657;
+  stroke-width: 1.2;
+  opacity: 0.42;
+}
+.theatre-map .theatre-stipple-dot {
+  fill: #4f7186;
+  opacity: 0.38;
+}
+
+.theatre-map .theatre-shape {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.theatre-map .theatre-shape-terra {
+  fill: #f2e8d4;
+  fill-rule: evenodd;
+  stroke: none;
+}
+.theatre-map .theatre-shape-lago {
+  fill: #bdd1da;
+  stroke: #4f7186;
+  stroke-width: 1.7;
+}
+.theatre-map .theatre-shape-costa {
+  fill: none;
+  stroke: #3d4a44;
+  stroke-width: 1.8;
+}
+.theatre-map .theatre-shape-rio {
+  fill: none;
+  stroke: #4f7186;
+  stroke-width: 2.5;
+}
+.theatre-map .theatre-shape-fronteira {
+  fill: none;
+  stroke: #6b5f50;
+  stroke-width: 1.9;
+  stroke-dasharray: 11 4 2.5 4;
+}
+.theatre-map .theatre-shape-planalto {
+  fill: none;
+  stroke: #8b7657;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+}
+.theatre-map .theatre-shape-mangal {
+  fill: none;
+  stroke: none;
+}
+.theatre-map .theatre-shape-relevo {
+  fill: none;
+  stroke: #8b7657;
+  stroke-width: 1.5;
+  opacity: 0.85;
+}
+.theatre-map .theatre-shape-estrada {
+  fill: none;
+  stroke: #7d6d56;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+/* physical / political annotations */
+.theatre-map .theatre-annotation {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  fill: #4f5b57;
+  stroke: rgba(242, 232, 212, 0.82);
+  stroke-width: 4px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.theatre-map .theatre-annotation.is-sm { font-size: 17.5px; }
+.theatre-map .theatre-annotation.is-md { font-size: 22px; }
+.theatre-map .theatre-annotation.theatre-annotation-pais {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 27px;
+  letter-spacing: 0.26em;
+  fill: #7a6a55;
+  opacity: 0.82;
+  stroke-width: 3px;
+}
+.theatre-map .theatre-annotation.theatre-annotation-agua,
+.theatre-map .theatre-annotation.theatre-annotation-rio {
+  fill: #43677d;
+}
+.theatre-map .theatre-annotation.theatre-annotation-relevo {
+  fill: #6e5b41;
+  font-style: normal;
+}
+
+/* inset frames (Conacri amplification, southern extension) */
+.theatre-map .theatre-inset-bg {
+  fill: #f2e8d4;
+  stroke: none;
+}
+.theatre-map .theatre-inset-frame {
+  fill: none;
+  stroke: #4b4032;
+  stroke-width: 2;
+}
+.theatre-map .theatre-inset-label {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  fill: #5b5346;
+}
+
+/* routes: kind-coded dash, oxblood on active, arrowheads on active */
+.theatre-map .theatre-route {
+  fill: none;
+  stroke: #7d6f5d;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.58;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease;
+}
+.theatre-map .theatre-route-rio { stroke-dasharray: 12 6; }
+.theatre-map .theatre-route-mar { stroke-dasharray: 20 9; }
+.theatre-map .theatre-route-ar { stroke-dasharray: 2 8; }
+.theatre-map .theatre-route-info { stroke-dasharray: 3 5; }
+.theatre-map .theatre-route.is-active {
+  stroke: #7c2d23;
+  stroke-width: 3.8;
+  opacity: 1;
+  animation: none;
+}
+.theatre-map .theatre-route.is-active.theatre-route-terra {
+  stroke-dasharray: none;
+}
+.theatre-map .theatre-route.is-active.theatre-route-rio {
+  animation: theatreMapDash 1.8s linear infinite;
+}
+.theatre-map .theatre-route.is-active.theatre-route-mar {
+  animation: theatreMapDash 2.6s linear infinite;
+}
+.theatre-map .theatre-route.is-active.theatre-route-ar {
+  animation: theatreMapDash 1.4s linear infinite;
+}
+.theatre-map .theatre-route.is-active.theatre-route-info {
+  animation: theatreMapDash 1.4s linear infinite;
+}
+.theatre-map .theatre-arrow-head {
+  fill: #7c2d23;
+}
+@keyframes theatreMapDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* points: base square, objective diamond, landing triangle, point circle */
+.theatre-map .theatre-point .theatre-point-symbol {
+  fill: #fbf3e2;
+  stroke: #3f382d;
+  stroke-width: 2.2;
+  animation: none;
+}
+.theatre-map .theatre-point.theatre-point-objectivo .theatre-point-symbol {
+  stroke-width: 2.4;
+}
+.theatre-map .theatre-point .theatre-point-core {
+  fill: #3f382d;
+  stroke: none;
+  animation: none;
+}
+.theatre-map .theatre-point .theatre-point-halo {
+  fill: rgba(124, 45, 35, 0.12);
+  stroke: #7c2d23;
+  stroke-width: 1.6;
+  animation: none;
+}
+.theatre-map .theatre-point.is-active .theatre-point-symbol {
+  fill: #7c2d23;
+  stroke: #4f1a14;
+  stroke-width: 2.4;
+  animation: none;
+}
+.theatre-map .theatre-point.is-active .theatre-point-core {
+  fill: #fff4dc;
+  stroke: none;
+  animation: none;
+}
+.theatre-map .theatre-point.is-active .theatre-point-halo {
+  fill: rgba(124, 45, 35, 0.12);
+  stroke: #7c2d23;
+  stroke-width: 1.6;
+  animation: none;
+}
+
+.theatre-map .theatre-point-label {
+  font-family: var(--serif);
+  font-weight: 600;
+  fill: #241f19;
+  stroke: #f2e8d4;
+  stroke-width: 5px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+.theatre-map .theatre-point-label.priority-1 {
+  font-size: 25px;
+  font-weight: 700;
+  fill: #1f1a14;
+}
+.theatre-map .theatre-point-label.priority-2 {
+  font-size: 23px;
+}
+.theatre-map .theatre-point-label.priority-3 {
+  font-size: 21px;
+  fill: #3b3429;
+  stroke-width: 4.5px;
+}
+.theatre-map .theatre-point-label.is-active {
+  fill: #5a1f18;
+}
+
+.theatre-map .theatre-mobile-pin {
+  display: none;
+}
+.theatre-map .theatre-mobile-pin-bg {
+  fill: #7c2d23;
+  stroke: #fff4dc;
+  stroke-width: 3;
+}
+.theatre-map .theatre-mobile-pin-num {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 30px;
+  fill: #fff4dc;
+}
+
+/* stamped callouts with leader lines */
+.theatre-map .theatre-callout-leader {
+  stroke: #7c2d23;
+  stroke-width: 2;
+  fill: none;
+}
+.theatre-map .theatre-callout-anchor {
+  fill: #fbf2df;
+  stroke: #7c2d23;
+  stroke-width: 2.2;
+}
+.theatre-map .theatre-callout-bg {
+  fill: #fbf2df;
+  opacity: 0.96;
+  stroke: none;
+}
+.theatre-map .theatre-callout-frame {
+  fill: none;
+  stroke: #7c2d23;
+  stroke-width: 1.6;
+}
+.theatre-map .theatre-callout-badge {
+  fill: #7c2d23;
+  stroke: none;
+}
+.theatre-map .theatre-callout-num {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 16px;
+  fill: #fff4dc;
+}
+.theatre-map .theatre-callout-kind-label {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: 0.14em;
+  fill: #7c2d23;
+}
+.theatre-map .theatre-callout-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19.5px;
+  fill: #2b241c;
+}
+
+/* cartouche with symbol key */
+.theatre-map .theatre-cartouche-bg {
+  fill: #f8eed7;
+  opacity: 0.97;
+  stroke: #3f382d;
+  stroke-width: 1.6;
+}
+.theatre-map .theatre-cartouche-frame {
+  fill: none;
+  stroke: #3f382d;
+  stroke-width: 0.9;
+}
+.theatre-map .theatre-cartouche-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 19px;
+  fill: #241f19;
+  letter-spacing: 0.005em;
+}
+.theatre-map .theatre-cartouche-sub {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  fill: #5b5346;
+}
+.theatre-map .theatre-cartouche-note {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15.5px;
+  fill: #6a5d4c;
+}
+.theatre-map .theatre-cartouche-rule {
+  stroke: #3f382d;
+  stroke-width: 0.9;
+  opacity: 0.6;
+}
+.theatre-map .theatre-cartouche-key-title {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  fill: #5b5346;
+}
+.theatre-map .theatre-key-symbol {
+  fill: #fbf3e2;
+  stroke: #3f382d;
+  stroke-width: 1.8;
+}
+.theatre-map .theatre-key-label {
+  font-family: var(--serif);
+  font-size: 17px;
+  fill: #2b241c;
+}
+.theatre-map .theatre-key-route {
+  fill: none;
+  stroke: #7c2d23;
+  stroke-width: 3;
+}
+.theatre-map .key-route-rio { stroke-dasharray: 7 4; }
+.theatre-map .key-route-mar { stroke-dasharray: 11 5; }
+.theatre-map .key-route-ar { stroke-dasharray: 1.5 4; stroke-linecap: round; }
+.theatre-map .key-route-terra { stroke-dasharray: none; }
+
+/* date stamp */
+.theatre-map .theatre-stamp-bg {
+  fill: rgba(248, 238, 215, 0.92);
+  stroke: #7c2d23;
+  stroke-width: 2.4;
+}
+.theatre-map .theatre-stamp-frame {
+  fill: none;
+  stroke: #7c2d23;
+  stroke-width: 0.9;
+}
+.theatre-map .theatre-stamp-text {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  fill: #7c2d23;
+}
+
+/* double-rule neatline frame */
+.theatre-map .theatre-frame-outer {
+  fill: none;
+  stroke: #3a3329;
+  stroke-width: 2.4;
+}
+.theatre-map .theatre-frame-inner {
+  fill: none;
+  stroke: #3a3329;
+  stroke-width: 0.9;
+}
+
+/* ---------- TheatreView additions: situation, callouts, mobile legend ---------- */
+
+.theatre-situation {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  background: var(--paper-light, #f7f0e0);
+  border: 1px solid #cdbfa4;
+  border-left: 4px solid #7c2d23;
+  border-radius: 2px;
+  color: var(--ink, #1f1b16);
+}
+
+.theatre-situation-label {
+  margin: 0 0 0.15rem;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c2d23;
+}
+
+.theatre-situation-text {
+  margin: 0;
+  max-width: 68ch;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.theatre-mobile-legend {
+  display: none;
+}
+
+.theatre-mobile-pin-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
+.theatre-mobile-pin-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  color: #2b241c;
+}
+
+.theatre-pin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.25rem;
+  border-radius: 50%;
+  background: #7c2d23;
+  color: #fff4dc;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.theatre-timeline-callouts {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.theatre-timeline-callouts li {
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #2b241c;
+}
+
+.theatre-timeline-callouts .theatre-callout-kind,
+.theatre-legend-callouts .theatre-callout-kind {
+  display: inline-block;
+}
+
+.theatre-callout-kind {
+  display: inline-block;
+  margin-right: 0.3rem;
+  padding: 0 0.3rem;
+  border: 1px solid rgba(124, 45, 35, 0.45);
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c2d23;
+}
+
+.theatre-callout-source {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #6a5d4c;
+  overflow-wrap: anywhere;
+}
+
+.theatre-legend-callouts {
+  margin-top: 0.65rem;
+}
+
+.theatre-legend-callouts .theatre-legend-list li {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.theatre-legend-callouts .theatre-callout-kind {
+  color: var(--gold-soft, #d9c08a);
+  border-color: rgba(217, 192, 138, 0.5);
+}
+
+.theatre-legend-callouts .theatre-callout-source {
+  color: #b7ad98;
+  margin-top: 0.1rem;
+}
+
+/* ---------- reduced motion: static final frame ---------- */
+
+body.reduce-motion .theatre-map .theatre-route.is-active,
+body.reduce-motion .theatre-map .theatre-point.is-active .theatre-point-halo,
+body.reduce-motion .theatre-map .theatre-point.is-active .theatre-point-symbol {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theatre-map .theatre-route.is-active,
+  .theatre-map .theatre-point.is-active .theatre-point-halo,
+  .theatre-map .theatre-point.is-active .theatre-point-symbol {
+    animation: none !important;
+  }
+}
+
+/* ---------- 390px mobile: numbered pins, hide small labels, caption legend ---------- */
+
+@media (max-width: 760px) {
+  .theatre-map-inline .theatre-mobile-pin {
+    display: block;
+  }
+  .theatre-map-inline .theatre-point-label,
+  .theatre-map-inline .theatre-annotation,
+  .theatre-map-inline .theatre-callout-layer,
+  .theatre-map-inline .theatre-cartouche,
+  .theatre-map-inline .theatre-stamp {
+    display: none;
+  }
+  .theatre-mobile-legend {
+    display: block;
+    margin: 0;
+    padding: 0.45rem 0.55rem;
+    background: #f8eed7;
+    border: 1px solid #c9b999;
+    border-radius: 2px;
+  }
+  .theatre-mobile-legend-label {
+    margin: 0 0 0.3rem;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7c2d23;
+  }
+}
