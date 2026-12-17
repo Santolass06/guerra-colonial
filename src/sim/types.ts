@@ -190,6 +190,7 @@ export interface OperationProgress {
   exposed: boolean;
   exposureRisk: number;
   coverStory?: string;
+  leakedAtTurn?: number;
 }
 
 export interface TheatreCue {
@@ -283,7 +284,7 @@ export interface GameState {
   requests: Record<string, string>;
   /** Letters received as delayed consequences of earlier requests. */
   inbox: InboxItem[];
-  /** Theatre operations with a pilot profile (Tridente, Mar Verde): progress and grades. */
+  /** Theatre operations with a profile: progress and grades. */
   operationProgress: Record<string, OperationProgress>;
   /** Off-budget reserve for secret operations (0–400 thousand contos). */
   secretFunds: number;

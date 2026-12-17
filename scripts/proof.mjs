@@ -478,7 +478,7 @@ async function main() {
     req_prec_constituicao: 'compromisso',
     req_prec_presidencia: 'eleicoes',
   };
-  const resolveTheatre = async (photoName) => {
+  const resolveTheatre = async (photoName, expectations = []) => {
     let guard = 0;
     while ((await page.locator('.theatre-screen').count()) > 0) {
       await page.waitForSelector('.theatre-screen');
@@ -498,6 +498,14 @@ async function main() {
       const verify = await page.locator('[data-testid="theatre-verification"]').innerText();
       if (!verify.includes('Verificação da fase') || !verify.includes('Progresso verificado')) {
         throw new Error('theatre verification incomplete: ' + verify.slice(0, 120));
+      }
+      if (guard === 0) {
+        const screenText = `${title}\n${timeline}\n${verify}`;
+        for (const expected of expectations) {
+          if (!screenText.includes(expected)) {
+            throw new Error(`theatre screen missing "${expected}" for ${title}: ${screenText.replace(/\s+/g, ' ').slice(0, 220)}`);
+          }
+        }
       }
       if (photoName && guard === 0) await shot(photoName.replace(/-scene-/, '-theatre-verify-'));
       log.push(`theatre: ${title} (${beats} beats) -> ${verify.replace(/\s+/g, ' ').slice(0, 170)}`);
@@ -548,7 +556,17 @@ async function main() {
     for (let i = 0; i < cont; i++) await page.getByRole('button', { name: 'Aumentar contingente' }).click();
     if (turn === 1) {
       const op = page.locator('[data-op="op_norte"]');
-      if (await op.isEnabled()) await op.click();
+      if (!(await op.isEnabled())) throw new Error('op_norte unavailable in 1961 II');
+      await op.click();
+      await page.waitForSelector('[data-plan-panel="op_norte"]');
+      const viriatoPlan = await page.locator('[data-plan-panel="op_norte"]').innerText();
+      if (!viriatoPlan.includes('Plano da operação') || !viriatoPlan.includes('Previsão')) {
+        throw new Error('Viriato plan panel incomplete: ' + viriatoPlan.slice(0, 140));
+      }
+      if (viriatoPlan.includes('Operação secreta')) throw new Error('Viriato public plan panel shows secret warning');
+      await page.waitForTimeout(200);
+      await shot('08c-plan-viriato');
+      log.push('Viriato plan panel ok: public funding/command/intel forecast');
     }
     if (turn === 4) {
       const op = page.locator('[data-op="op_fronteira"]');
@@ -595,6 +613,17 @@ async function main() {
       const g = page.locator('[data-op="op_grifo"]');
       if (!(await g.isEnabled())) throw new Error('op_grifo unavailable in 1966 I');
       await g.click();
+      await page.waitForSelector('[data-plan-panel="op_grifo"]');
+      const grifoPlan = await page.locator('[data-plan-panel="op_grifo"]').innerText();
+      if (!grifoPlan.includes('Plano da operação') || !grifoPlan.includes('Previsão')) {
+        throw new Error('Grifo plan panel incomplete: ' + grifoPlan.slice(0, 140));
+      }
+      if (grifoPlan.includes('Operação secreta') || grifoPlan.includes('Risco de exposição')) {
+        throw new Error('Grifo discreet plan panel should not show secrecy/cover section');
+      }
+      await page.waitForTimeout(150);
+      await shot('08g-plan-grifo');
+      log.push('Grifo plan panel ok: discreet operation without cover/risk block');
       await page.waitForTimeout(80);
       const a = page.locator('[data-op="op_africanizacao"]');
       if (!(await a.isEnabled())) throw new Error('op_africanizacao unavailable in 1966 I');
@@ -627,6 +656,38 @@ async function main() {
       const m = page.locator('[data-op="op_marosca"]');
       if (!(await m.isEnabled())) throw new Error('op_marosca unavailable in 1972');
       await m.click();
+      await page.waitForSelector('[data-plan-panel="op_marosca"]');
+      const maroscaPlan = await page.locator('[data-plan-panel="op_marosca"]').innerText();
+      if (
+        !maroscaPlan.includes('Operação secreta') ||
+        !maroscaPlan.includes('Risco de exposição') ||
+        !maroscaPlan.includes('Sem comunicado público')
+      ) {
+        throw new Error('Marosca secret plan panel incomplete: ' + maroscaPlan.slice(0, 160));
+      }
+      const summary = page.locator('[data-plan-panel="op_marosca"] .plan-summary');
+      const summaryBefore = await summary.innerText();
+      if (!summaryBefore.includes('Risco de exposição: Elevado')) {
+        throw new Error('Marosca historical plan risk band is not Elevado: ' + summaryBefore);
+      }
+      await page.waitForTimeout(150);
+      await shot('08h-plan-marosca');
+      await page.locator('[data-plan-panel="op_marosca"] [data-plan-cover="rotina"]').click();
+      await page.waitForTimeout(150);
+      const summaryRoutine = await summary.innerText();
+      if (!summaryRoutine.includes('Risco de exposição: Crítico')) {
+        throw new Error('Marosca routine cover did not raise risk to Crítico: ' + summaryRoutine);
+      }
+      await shot('08h2-plan-marosca-risco');
+      await page.locator('[data-plan-panel="op_marosca"] [data-plan-cover="sem_comunicado"]').click();
+      await page.waitForTimeout(150);
+      const summaryRestored = await summary.innerText();
+      if (!summaryRestored.includes('Risco de exposição: Elevado')) {
+        throw new Error('Marosca historical cover did not restore risk band: ' + summaryRestored);
+      }
+      const pressedCover = await page.locator('[data-plan-panel="op_marosca"] [data-plan-cover="sem_comunicado"]').getAttribute('aria-pressed');
+      if (pressedCover !== 'true') throw new Error('Marosca historical cover not restored');
+      log.push('Marosca secret plan panel ok: cover toggle Elevado <-> Crítico, historical plan restored');
     }
     await page.waitForTimeout(300);
     await shot(`09-warroom-filled-t${turn}`);
@@ -667,6 +728,7 @@ async function main() {
   await resolveScene();
   await resolveScene('25-scene-cafe-dr-antero');
   await ordersForTurn(1);
+  await resolveTheatre('71f-scene-viriato', ['Viriato — as colunas para Nambuangongo', 'Nambuangongo']);
 
   // Turn 2 (also help, save, menu and archive proofs at briefing)
   await page.waitForSelector('.briefing-screen');
@@ -736,6 +798,7 @@ async function main() {
   await resolveScene();
   await resolveScene('26-scene-cadeira-a-mesa');
   await ordersForTurn(2);
+  await resolveTheatre('71g-scene-viriato-proclamacao', ['Viriato — a proclamação e o balanço', '7 de Outubro']);
 
   // Turn 3 (three scenes: estudantes, o que o Norte pede, reformas)
   await page.waitForSelector('.briefing-screen');
@@ -900,6 +963,7 @@ async function main() {
   await resolveScene('51-scene-tchocue');
   await resolveScene('52-scene-sao-bento-77');
   await ordersForTurn(15);
+  await resolveTheatre('71h-scene-grifo', ['Grifo — a emboscada do Guileje', 'Tinoco de Faria', 'crédito político']);
 
   // Turn 16 (1966 II — Tropas da terra)
   await page.waitForSelector('.briefing-screen');
@@ -911,6 +975,7 @@ async function main() {
   await resolveScene();
   await resolveScene();
   await ordersForTurn(16);
+  await resolveTheatre('71i-scene-grifo-consequencias', ['Grifo — o que ficou do Guileje']);
 
   // Turn 17 (1966 III — Resolução 226)
   await page.waitForSelector('.briefing-screen');
@@ -1007,16 +1072,27 @@ async function main() {
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene();
   await ordersForTurn(27);
+  await resolveTheatre('71j-scene-marosca', ['Marosca — a madrugada de Tete', 'Cobertura mantida', 'Elevado']);
 
   // Turn 28 (1973 — O Cerco)
   await page.waitForSelector('.briefing-screen');
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene();
   await ordersForTurn(28);
+  await resolveTheatre('71k-scene-marosca-exposicao', ['Marosca — o que se soube em Londres', 'Operação exposta', 'The Times']);
 
   // Turn 29 (1974 — O 25 de Abril)
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
+  const theatreCard29 = await page.locator('[data-testid="theatre-card"]').innerText();
+  if (
+    !theatreCard29.includes('Operação Marosca') ||
+    !/exposta/i.test(theatreCard29) ||
+    !theatreCard29.includes('Progresso verificado')
+  ) {
+    throw new Error('Marosca theatre card incomplete at turn 29: ' + theatreCard29.replace(/\s+/g, ' ').slice(0, 180));
+  }
+  log.push('Marosca theatre card at turn 29 ok: exposed, verified progress');
   await shot('63-briefing-1974');
   await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
   await resolveScene('64-scene-25-de-abril');

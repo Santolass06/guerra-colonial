@@ -9,6 +9,7 @@ import {
   emptyOrders,
   enterScenes,
   estimatedReservesAfter,
+  nextTheatreCue,
   resolveTurn,
   startPrologue,
   validateOrders,
@@ -95,6 +96,7 @@ function playFull(
     expect(validateOrders(s, o)).toEqual([]);
     const res = resolveTurn(s, o);
     s = afterReport(res.state);
+    while (s.phase === 'theatre') s = nextTheatreCue(s);
   }
   return { state: s, scenesSeen };
 }
@@ -360,6 +362,7 @@ describe('simulation core', () => {
         s = runScenes(s, {});
         const o = withAnswers(s, historicalOrders(t, s));
         s = afterReport(resolveTurn(s, o).state);
+        while (s.phase === 'theatre') s = nextTheatreCue(s);
       }
       expect(s.phase).toBe('briefing');
       expect(s.turn).toBe(6);
@@ -397,6 +400,7 @@ describe('simulation core', () => {
         expect(s.phase).toBe('warroom');
         const o = withAnswers(s, historicalOrders(t, s));
         s = afterReport(resolveTurn(s, o).state);
+        while (s.phase === 'theatre') s = nextTheatreCue(s);
       }
       expect(s.phase).toBe('briefing');
       expect(s.turn).toBe(13);

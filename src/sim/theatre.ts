@@ -9,6 +9,7 @@ import type {
   OperationPlan,
   Orders,
   SceneBlock,
+  TheatreCue,
   TheatreId,
   TheatreState,
 } from './types';
@@ -120,6 +121,8 @@ export interface OperationProfile {
   exposure?: OperationExposure;
   coverStory?: string;
   scenes: Record<string, OperationSceneDef>;
+  leakTurn?: number;
+  leakGrades?: OpGrade[];
 }
 
 export interface OpContext {
@@ -255,6 +258,32 @@ export function isOperationExposed(
   if (grade === 'falha') return true;
   if (planIsHistorical(profile, plan)) return true;
   return roll * 100 < risk;
+}
+
+export function isLeakProfile(profile: OperationProfile): boolean {
+  return profile.leakTurn !== undefined;
+}
+
+export function leakGradesFor(profile: OperationProfile): OpGrade[] {
+  return profile.leakGrades ?? ['historico', 'parcial'];
+}
+
+export function initialExposureFor(
+  profile: OperationProfile,
+  plan: OperationPlan,
+  grade: OpGrade,
+  risk: number,
+  roll: number,
+): boolean {
+  if (!isLeakProfile(profile)) return isOperationExposed(profile, plan, grade, risk, roll);
+  return grade === 'falha' || (leakGradesFor(profile).includes(grade) && isExposureBand(risk) === 'critico');
+}
+
+export function exposureCueFor(profile: OperationProfile, opId: string): TheatreCue | undefined {
+  if (!profile.exposure) return undefined;
+  const phaseIndex = profile.phases.findIndex((phase) => profile.scenes[phase.sceneId]?.kind === 'exposicao');
+  if (phaseIndex < 0) return undefined;
+  return { opId, sceneId: profile.phases[phaseIndex].sceneId, phaseIndex };
 }
 
 function applyGates(profile: OperationProfile, plan: OperationPlan, grade: OpGrade): OpGrade {

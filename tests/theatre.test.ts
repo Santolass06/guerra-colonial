@@ -17,8 +17,11 @@ import {
   exposureRiskFor,
   exposureRoll,
   gradeFromScore,
+  initialExposureFor,
   isExposureBand,
+  isLeakProfile,
   isOperationExposed,
+  leakGradesFor,
   outcomeTextFor,
   planIsHistorical,
   planSecretCost,
@@ -73,9 +76,25 @@ function referenceCtx(profile: (typeof THEATRE_PROFILES)[string]): OpContext {
 }
 
 describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
-  it('authors complete profiles, maps, phases, scenes and five outcomes for both pilots', () => {
-    expect(Object.keys(THEATRE_PROFILES).sort()).toEqual(['op_aguia', 'op_mar_verde', 'op_no_gordio', 'op_tridente']);
-    for (const opId of ['op_tridente', 'op_mar_verde', 'op_aguia', 'op_no_gordio']) {
+  it('authors complete profiles, maps, phases, scenes and five outcomes for every operation', () => {
+    expect(Object.keys(THEATRE_PROFILES).sort()).toEqual([
+      'op_aguia',
+      'op_grifo',
+      'op_mar_verde',
+      'op_marosca',
+      'op_no_gordio',
+      'op_norte',
+      'op_tridente',
+    ]);
+    for (const opId of [
+      'op_tridente',
+      'op_mar_verde',
+      'op_aguia',
+      'op_no_gordio',
+      'op_norte',
+      'op_grifo',
+      'op_marosca',
+    ]) {
       const profile = theatreProfileFor(opId)!;
       expect(profile).toBeDefined();
       expect(OPERATIONS.some((o) => o.id === opId)).toBe(true);
@@ -88,15 +107,16 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
         expect(profile.outcomes[grade].outcome.length).toBeGreaterThan(40);
         expect(profile.outcomes[grade].grade).toBe(grade);
       }
-      for (const phase of profile.phases) {
+      profile.phases.forEach((phase, index) => {
         const scene = profile.scenes[phase.sceneId];
         expect(scene, `missing scene ${phase.sceneId}`).toBeDefined();
         expect(scene.mapId).toBe(map.id);
+        expect(scene.phaseIndex).toBe(index);
         expect(scene.blocks.length).toBeGreaterThanOrEqual(3);
         for (const pt of scene.highlightPoints) expect(map.points.some((p) => p.id === pt)).toBe(true);
         for (const rt of scene.highlightRoutes) expect(map.routes.some((r) => r.id === rt)).toBe(true);
         for (const grade of OP_GRADES) expect(phase.progress[grade].length).toBeGreaterThan(20);
-      }
+      });
       expect(validateOperationPlan(profile, profile.historicalPlan, { secretFunds: 400, internacional: 60, opCost: 200 })).toBeNull();
       expect(planIsHistorical(profile, profile.historicalPlan)).toBe(true);
       const scored = scoreOperation(profile, profile.historicalPlan, referenceCtx(profile));
@@ -106,6 +126,15 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(theatreProfileFor('op_tridente')!.secrecy).toBe('publica');
     expect(theatreProfileFor('op_mar_verde')!.secrecy).toBe('secreta');
     expect(theatreProfileFor('op_mar_verde')!.exposure?.coverOptions.length).toBeGreaterThanOrEqual(2);
+    expect(theatreProfileFor('op_norte')!.secrecy).toBe('publica');
+    expect(theatreProfileFor('op_grifo')!.secrecy).toBe('discreta');
+    const marosca = theatreProfileFor('op_marosca')!;
+    expect(marosca.secrecy).toBe('secreta');
+    expect(isLeakProfile(marosca)).toBe(true);
+    expect(marosca.leakTurn).toBe(28);
+    expect(leakGradesFor(marosca)).toEqual(['historico', 'parcial']);
+    expect(marosca.exposure?.coverOptions.map((c) => c.id).sort()).toEqual(['negacao', 'rotina', 'sem_comunicado']);
+    expect(isLeakProfile(theatreProfileFor('op_mar_verde')!)).toBe(false);
   });
 
   it('grades operations deterministically and keeps all five grades reachable for both pilots', () => {
@@ -120,6 +149,9 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
 
     const tridente = theatreProfileFor('op_tridente')!;
     const marVerde = theatreProfileFor('op_mar_verde')!;
+    const viriato = theatreProfileFor('op_norte')!;
+    const grifo = theatreProfileFor('op_grifo')!;
+    const marosca = theatreProfileFor('op_marosca')!;
     const base = referenceCtx(tridente);
     const low = (p: typeof tridente): OpContext => ({
       ...referenceCtx(p),
@@ -198,6 +230,96 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
         ctx: referenceCtx(marVerde),
         grade: 'excepcional',
       },
+      {
+        profile: viriato,
+        plan: { funding: 'requisicao', commander: 'oliveira', intel: 'minima' },
+        ctx: low(viriato),
+        grade: 'falha',
+      },
+      {
+        profile: viriato,
+        plan: { funding: 'colonos', commander: 'oliveira', intel: 'normal' },
+        ctx: referenceCtx(viriato),
+        grade: 'parcial',
+      },
+      {
+        profile: viriato,
+        plan: viriato.historicalPlan,
+        ctx: referenceCtx(viriato),
+        grade: 'historico',
+      },
+      {
+        profile: viriato,
+        plan: { funding: 'orcamento', commander: 'deslandes', intel: 'reforcada' },
+        ctx: referenceCtx(viriato),
+        grade: 'sucesso',
+      },
+      {
+        profile: viriato,
+        plan: { funding: 'orcamento', commander: 'macanita', intel: 'reforcada' },
+        ctx: high(viriato),
+        grade: 'excepcional',
+      },
+      {
+        profile: grifo,
+        plan: { funding: 'requisicao', commander: 'comando_ab2', intel: 'minima' },
+        ctx: low(grifo),
+        grade: 'falha',
+      },
+      {
+        profile: grifo,
+        plan: { funding: 'colonos', commander: 'comando_ab2', intel: 'normal' },
+        ctx: referenceCtx(grifo),
+        grade: 'parcial',
+      },
+      {
+        profile: grifo,
+        plan: grifo.historicalPlan,
+        ctx: referenceCtx(grifo),
+        grade: 'historico',
+      },
+      {
+        profile: grifo,
+        plan: { funding: 'orcamento', commander: 'tinoco', intel: 'reforcada' },
+        ctx: referenceCtx(grifo),
+        grade: 'sucesso',
+      },
+      {
+        profile: grifo,
+        plan: { funding: 'orcamento', commander: 'tinoco', intel: 'reforcada' },
+        ctx: high(grifo),
+        grade: 'excepcional',
+      },
+      {
+        profile: marosca,
+        plan: { funding: 'reservados', commander: 'comando_zot', intel: 'minima', cover: 'rotina' },
+        ctx: low(marosca),
+        grade: 'falha',
+      },
+      {
+        profile: marosca,
+        plan: { funding: 'reservados', commander: 'comando_zot', intel: 'minima', cover: 'rotina' },
+        ctx: referenceCtx(marosca),
+        grade: 'parcial',
+      },
+      {
+        profile: marosca,
+        plan: marosca.historicalPlan,
+        ctx: referenceCtx(marosca),
+        grade: 'historico',
+      },
+      {
+        profile: marosca,
+        plan: { funding: 'reservados', commander: 'videira', intel: 'reforcada', cover: 'sem_comunicado' },
+        ctx: referenceCtx(marosca),
+        grade: 'sucesso',
+      },
+      {
+        profile: marosca,
+        plan: { funding: 'reservados', commander: 'videira', intel: 'reforcada', cover: 'sem_comunicado' },
+        ctx: high(marosca),
+        grade: 'excepcional',
+      },
     ];
     for (const c of cases) {
       const res = scoreOperation(c.profile, c.plan, c.ctx);
@@ -211,6 +333,36 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     );
     expect(gated.score).toBeGreaterThan(82);
     expect(gated.grade).toBe('sucesso');
+    // Marosca's exceptional also needs reinforced intel and a top commander with strong funding.
+    const forcedCtx = (p: typeof marosca): OpContext => ({
+      ...referenceCtx(p),
+      controlo: 300,
+      guerrilha: -100,
+      apoio: 300,
+      internacional: 300,
+      fit: 3,
+    });
+    const normalIntel = scoreOperation(
+      marosca,
+      { funding: 'reservados', commander: 'videira', intel: 'normal', cover: 'sem_comunicado' },
+      forcedCtx(marosca),
+    );
+    expect(normalIntel.score).toBeGreaterThan(82);
+    expect(normalIntel.grade).toBe('sucesso');
+    const weakCommand = scoreOperation(
+      marosca,
+      { funding: 'reservados', commander: 'comando_zot', intel: 'reforcada', cover: 'sem_comunicado' },
+      forcedCtx(marosca),
+    );
+    expect(weakCommand.score).toBeGreaterThan(82);
+    expect(weakCommand.grade).toBe('sucesso');
+    const weakFunding = scoreOperation(
+      marosca,
+      { funding: 'orcamento', commander: 'videira', intel: 'reforcada', cover: 'sem_comunicado' },
+      forcedCtx(marosca),
+    );
+    expect(weakFunding.score).toBeGreaterThan(82);
+    expect(weakFunding.grade).toBe('sucesso');
   });
 
   it('runs Tridente as a public multi-phase operation with historical baseline, alternate grades and next-turn withdrawal cue', () => {
@@ -333,6 +485,338 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     const r26 = resolveTurn(s26, ordersFor(s26, null));
     expect(r26.state.theatreQueue).toEqual([{ opId: 'op_no_gordio', sceneId: 'nogordio_tete', phaseIndex: 1 }]);
     expect(r26.state.operationProgress.op_no_gordio.status).toBe('concluida');
+  });
+
+  it('runs Viriato as a public two-phase operation without duplicating the legacy Angola war baseline', () => {
+    const state = stateAt(1);
+    const viriatoOrders = { ...ordersFor(state, 'op_norte'), contingente: 10 };
+    const baselineOrders = { ...ordersFor(state, null), contingente: 10 };
+    expect(validateOrders(state, viriatoOrders)).toEqual([]);
+    expect(operationCosts(viriatoOrders)).toBe(180);
+    const base = resolveTurn(state, baselineOrders);
+    const res = resolveTurn(state, viriatoOrders);
+    const p = res.state.operationProgress.op_norte;
+    expect(p.grade).toBe('historico');
+    expect(p.alternateHistory).toBe(false);
+    expect(p.exposed).toBe(false);
+    expect(p.status).toBe('emCurso');
+    expect(p.phaseIndex).toBe(1);
+    expect(res.state.flags.viriatoFeita).toBe(true);
+    expect(res.state.flags.viriatoProclamada).toBeUndefined();
+    expect(res.report.narrative.join(' ')).toContain('Teatro de Operações — Operação Viriato');
+    expect(res.report.warnings.some((w) => w.includes('entre 150 e 300 mil deslocados'))).toBe(true);
+    expect(res.report.press.some((x) => x.line.includes('VIRIATO'))).toBe(true);
+    expect(res.state.reservas).toBe(base.state.reservas - 180);
+    expect(res.report.war.civisMortos).toBeGreaterThan(base.report.war.civisMortos);
+    expect(res.report.war.guerrilhaMortos).toBeGreaterThan(base.report.war.guerrilhaMortos);
+    expect(res.state.theatres.angola.controlo).toBeGreaterThan(base.state.theatres.angola.controlo);
+    expect(theatreProfileFor('op_norte')!.outcomes.historico.effects).toEqual({ flags: { viriatoFeita: true } });
+    expect(res.state.theatreQueue).toEqual([{ opId: 'op_norte', sceneId: 'viriato_colunas', phaseIndex: 0 }]);
+    expect(isValidGameState(res.state)).toBe(true);
+
+    const theatre = afterReport(res.state);
+    expect(theatre.phase).toBe('theatre');
+    expect(isValidGameState(theatre)).toBe(true);
+    const briefing2 = nextTheatreCue(theatre);
+    expect(briefing2.phase).toBe('briefing');
+    expect(briefing2.turn).toBe(2);
+
+    const s2 = { ...briefing2, phase: 'warroom' as const };
+    const base2 = resolveTurn({ ...s2, operationProgress: {} }, ordersFor(s2, null)).state;
+    const res2 = resolveTurn(s2, ordersFor(s2, null));
+    expect(res2.state.flags.viriatoProclamada).toBe(true);
+    expect(res2.state.operationProgress.op_norte.status).toBe('concluida');
+    expect(res2.state.operationProgress.op_norte.phaseIndex).toBe(2);
+    expect(res2.state.theatreQueue).toEqual([{ opId: 'op_norte', sceneId: 'viriato_proclamacao', phaseIndex: 1 }]);
+    expect(res2.report.narrative.join(' ')).toContain('A proclamação e o balanço');
+    expect(res2.state.meters).toEqual(base2.meters);
+    expect(res2.state.theatres).toEqual(base2.theatres);
+    expect(res2.state.reservas).toBe(base2.reservas);
+    expect(nextTheatreCue(afterReport(res2.state)).phase).toBe('briefing');
+    expect(nextTheatreCue(afterReport(res2.state)).turn).toBe(3);
+  });
+
+  it('runs Grifo as a discreet two-phase operation with the historical ambush baseline and human-cost warning', () => {
+    const state = stateAt(15);
+    const base = resolveTurn(state, ordersFor(state, null)).state;
+    const orders = ordersFor(state, 'op_grifo');
+    expect(validateOrders(state, orders)).toEqual([]);
+    expect(operationCosts(orders)).toBe(70);
+    const res = resolveTurn(state, orders);
+    const p = res.state.operationProgress.op_grifo;
+    expect(p.grade).toBe('historico');
+    expect(p.alternateHistory).toBe(false);
+    expect(p.exposed).toBe(false);
+    expect(p.exposureRisk).toBe(0);
+    expect(p.status).toBe('emCurso');
+    expect(p.phaseIndex).toBe(1);
+    expect(res.state.flags.grifoFeito).toBe(true);
+    expect(res.state.theatres.guine.controlo).toBeCloseTo(base.theatres.guine.controlo + 0.6, 5);
+    expect(res.state.theatres.guine.guerrilha).toBeCloseTo(
+      base.theatres.guine.guerrilha - 0.9 - 0.6 * 0.012,
+      4,
+    );
+    expect(res.report.press.some((x) => /Grifo/i.test(x.line))).toBe(false);
+    const warnings = res.report.warnings.join(' ');
+    expect(warnings).toContain('Tinoco de Faria');
+    expect(warnings).toContain('sem crédito político');
+    expect(res.report.narrative.join(' ')).toContain('Teatro de Operações — Operação Grifo');
+    expect(res.state.theatreQueue).toEqual([{ opId: 'op_grifo', sceneId: 'grifo_emboscada', phaseIndex: 0 }]);
+    expect(isValidGameState(res.state)).toBe(true);
+
+    const b16 = nextTheatreCue(afterReport(res.state));
+    expect(b16.phase).toBe('briefing');
+    expect(b16.turn).toBe(16);
+    const s16 = { ...b16, phase: 'warroom' as const };
+    const base16 = resolveTurn({ ...s16, operationProgress: {} }, ordersFor(s16, null)).state;
+    const res16 = resolveTurn(s16, ordersFor(s16, null));
+    expect(res16.state.operationProgress.op_grifo.status).toBe('concluida');
+    expect(res16.state.operationProgress.op_grifo.phaseIndex).toBe(2);
+    expect(res16.state.theatreQueue).toEqual([{ opId: 'op_grifo', sceneId: 'grifo_consequencias', phaseIndex: 1 }]);
+    expect(res16.state.theatres).toEqual(base16.theatres);
+    expect(res16.state.meters).toEqual(base16.meters);
+    expect(nextTheatreCue(afterReport(res16.state)).phase).toBe('briefing');
+
+    const grifo = theatreProfileFor('op_grifo')!;
+    const forcing = (p: typeof grifo): OpContext => ({
+      ...referenceCtx(p),
+      controlo: 300,
+      guerrilha: -100,
+      apoio: 300,
+      internacional: 300,
+      fit: 3,
+    });
+    const minima = scoreOperation(grifo, { funding: 'orcamento', commander: 'tinoco', intel: 'minima' }, forcing(grifo));
+    expect(minima.score).toBeGreaterThan(82);
+    expect(minima.grade).toBe('sucesso');
+    const requisicao = scoreOperation(grifo, { funding: 'requisicao', commander: 'tinoco', intel: 'reforcada' }, forcing(grifo));
+    expect(requisicao.score).toBeGreaterThan(82);
+    expect(requisicao.grade).toBe('sucesso');
+  });
+
+  it('runs Marosca with the delayed turn-28 leak, early critical exposure, alternate-clean grades and no public credit', () => {
+    const marosca = theatreProfileFor('op_marosca')!;
+    const state = stateAt(27);
+    const baseline = resolveTurn(state, ordersFor(state, null)).state;
+    const orders = ordersFor(state, 'op_marosca');
+    expect(validateOrders(state, orders)).toEqual([]);
+    expect(operationCosts(orders)).toBe(35);
+    expect(operationSecretCosts(orders)).toBe(65);
+    const res = resolveTurn(state, orders);
+    const p = res.state.operationProgress.op_marosca;
+    expect(p.grade).toBe('historico');
+    expect(p.alternateHistory).toBe(false);
+    expect(p.exposed).toBe(false);
+    expect(p.leakedAtTurn).toBeUndefined();
+    expect(p.exposureRisk).toBe(74);
+    expect(p.phaseIndex).toBe(1);
+    expect(p.status).toBe('emCurso');
+    expect(res.state.flags.maroscaFeita).toBe(true);
+    expect(res.state.flags.maroscaSegredo).toBe(true);
+    expect(res.state.flags.maroscaExposta).toBeUndefined();
+    expect(res.state.flags.escandaloWiriyamu).toBeUndefined();
+    expect(res.state.flags.bodeExpiatorio).toBeUndefined();
+    expect(res.state.theatres.mocambique.controlo).toBeCloseTo(baseline.theatres.mocambique.controlo + 0.8, 5);
+    expect(res.state.theatres.mocambique.apoio).toBeCloseTo(baseline.theatres.mocambique.apoio - 1.5, 5);
+    expect(res.state.meters.internacional).toBeCloseTo(baseline.meters.internacional, 5);
+    const narrative27 = res.report.narrative.join(' ');
+    expect(narrative27).toContain('Comunicado oficial — Operação Marosca');
+    expect(narrative27).toContain(marosca.coverStory!);
+    expect(res.report.press.some((x) => /Marosca|Wiriyamu/i.test(x.line))).toBe(false);
+    expect(res.state.theatreQueue).toEqual([{ opId: 'op_marosca', sceneId: 'marosca_represalia', phaseIndex: 0 }]);
+    expect(isValidGameState(res.state)).toBe(true);
+    expect(getEnding('abril', res.state).seeds.join(' ')).toContain('Wiriyamu fica na memória');
+
+    const briefing28 = nextTheatreCue(afterReport(res.state));
+    expect(briefing28.phase).toBe('briefing');
+    expect(briefing28.turn).toBe(28);
+    const s28 = { ...briefing28, phase: 'warroom' as const };
+    const skipLeak = {
+      ...s28,
+      operationProgress: {
+        ...s28.operationProgress,
+        op_marosca: { ...s28.operationProgress.op_marosca, status: 'concluida' as const, phaseIndex: 2 },
+      },
+    };
+    const base28 = resolveTurn(skipLeak, ordersFor(skipLeak, null)).state;
+    const res28 = resolveTurn(s28, ordersFor(s28, null));
+    const p28 = res28.state.operationProgress.op_marosca;
+    expect(p28.exposed).toBe(true);
+    expect(p28.leakedAtTurn).toBe(28);
+    expect(p28.status).toBe('concluida');
+    expect(p28.phaseIndex).toBe(2);
+    expect(p28.grade).toBe('historico');
+    expect(res28.state.flags.maroscaExposta).toBe(true);
+    expect(res28.state.flags.maroscaSegredo).toBe(false);
+    expect(res28.state.flags.escandaloWiriyamu).toBe(true);
+    expect(res28.state.flags.bodeExpiatorio).toBe(true);
+    expect(res28.state.meters.internacional).toBeCloseTo(base28.meters.internacional - 1.2, 5);
+    expect(res28.state.theatreQueue).toEqual([{ opId: 'op_marosca', sceneId: 'marosca_exposicao', phaseIndex: 1 }]);
+    expect(res28.report.warnings.some((w) => w.includes('Tete em Dezembro de 1972'))).toBe(true);
+    expect(res28.report.warnings.some((w) => w.includes('(Internacional −1,2)'))).toBe(true);
+    const narrative28 = res28.report.narrative.join(' ');
+    expect(narrative28).not.toContain('imprensa estrangeira fala de Conacri');
+    expect(res28.report.narrative.filter((l) => l.includes('Marosca')).join(' ')).not.toContain('Conacri');
+    expect(narrative28).toContain('A exposição e o inquérito');
+    expect(isValidGameState(res28.state)).toBe(true);
+    const theatre28 = afterReport(res28.state);
+    expect(theatre28.phase).toBe('theatre');
+    expect(isValidGameState(theatre28)).toBe(true);
+    expect(
+      isValidGameState({
+        ...theatre28,
+        theatreQueue: [{ opId: 'op_marosca', sceneId: 'marosca_exposicao', phaseIndex: 0 }],
+      }),
+    ).toBe(false);
+    expect(
+      isValidGameState({
+        ...theatre28,
+        theatreQueue: [{ opId: 'op_marosca', sceneId: 'marosca_represalia', phaseIndex: 1 }],
+      }),
+    ).toBe(false);
+    expect(nextTheatreCue(theatre28).phase).toBe('briefing');
+    expect(nextTheatreCue(theatre28).turn).toBe(29);
+
+    const reenter = {
+      ...res28.state,
+      phase: 'warroom' as const,
+      theatreQueue: [],
+      operationProgress: {
+        op_marosca: { ...res28.state.operationProgress.op_marosca, status: 'emCurso' as const },
+      },
+    };
+    const rAgain = resolveTurn(reenter, ordersFor(reenter, null));
+    const rNone = resolveTurn({ ...reenter, operationProgress: {} }, ordersFor(reenter, null));
+    expect(rAgain.state.meters.internacional).toBeCloseTo(rNone.state.meters.internacional, 5);
+    expect(rAgain.state.operationProgress.op_marosca.status).toBe('concluida');
+    expect(rAgain.state.operationProgress.op_marosca.leakedAtTurn).toBe(28);
+    expect(rAgain.state.theatreQueue).toHaveLength(0);
+    expect(rAgain.state.flags.maroscaExposta).toBe(true);
+
+    const weak: GameState = {
+      ...stateAt(27),
+      meters: { ...stateAt(27).meters, internacional: 5 },
+      theatres: {
+        ...stateAt(27).theatres,
+        mocambique: { ...stateAt(27).theatres.mocambique, controlo: 20, guerrilha: 80, apoio: 10 },
+      },
+    };
+    const failPlan: OperationPlan = { funding: 'reservados', commander: 'comando_zot', intel: 'minima', cover: 'rotina' };
+    const fail = resolveTurn(weak, ordersFor(weak, 'op_marosca', failPlan));
+    const pf = fail.state.operationProgress.op_marosca;
+    expect(pf.grade).toBe('falha');
+    expect(pf.exposed).toBe(true);
+    expect(pf.leakedAtTurn).toBe(27);
+    expect(pf.phaseIndex).toBe(2);
+    expect(pf.status).toBe('concluida');
+    expect(fail.state.flags.maroscaFalhou).toBe(true);
+    expect(fail.state.flags.maroscaExposta).toBe(true);
+    expect(fail.state.flags.maroscaSegredo).toBe(false);
+    expect(fail.state.theatreQueue).toEqual([
+      { opId: 'op_marosca', sceneId: 'marosca_represalia', phaseIndex: 0 },
+      { opId: 'op_marosca', sceneId: 'marosca_exposicao', phaseIndex: 1 },
+    ]);
+    expect(fail.report.narrative.join(' ')).not.toContain('Conacri');
+    expect(fail.report.press.some((x) => /Marosca|Wiriyamu/i.test(x.line))).toBe(false);
+    expect(isValidGameState(fail.state)).toBe(true);
+    let failNext = afterReport(fail.state);
+    expect(failNext.phase).toBe('theatre');
+    failNext = nextTheatreCue(failNext);
+    expect(failNext.phase).toBe('theatre');
+    failNext = nextTheatreCue(failNext);
+    expect(failNext.phase).toBe('briefing');
+    expect(failNext.turn).toBe(28);
+    const failS28 = { ...failNext, phase: 'warroom' as const };
+    const failBase = { ...failS28, operationProgress: {} };
+    const fail28 = resolveTurn(failS28, ordersFor(failS28, null));
+    const failBase28 = resolveTurn(failBase, ordersFor(failBase, null));
+    expect(fail28.state.operationProgress.op_marosca.exposed).toBe(true);
+    expect(fail28.state.operationProgress.op_marosca.leakedAtTurn).toBe(27);
+    expect(fail28.state.theatreQueue).toHaveLength(0);
+    expect(fail28.state.meters.internacional).toBeCloseTo(failBase28.state.meters.internacional, 5);
+
+    for (const plan of [
+      { ...marosca.historicalPlan, funding: 'orcamento' as const },
+      { ...marosca.historicalPlan, intel: 'minima' as const },
+      { ...marosca.historicalPlan, cover: 'rotina' },
+    ]) {
+      const risk = exposureRiskFor(marosca, plan);
+      expect(isExposureBand(risk)).toBe('critico');
+      const early = resolveTurn(state, ordersFor(state, 'op_marosca', plan));
+      const pe = early.state.operationProgress.op_marosca;
+      expect(pe.grade).toBe('historico');
+      expect(pe.exposed).toBe(true);
+      expect(pe.leakedAtTurn).toBe(27);
+      expect(early.state.flags.maroscaExposta).toBe(true);
+      expect(early.state.theatreQueue).toHaveLength(2);
+      expect(early.state.theatreQueue[1]).toEqual({ opId: 'op_marosca', sceneId: 'marosca_exposicao', phaseIndex: 1 });
+    }
+    const negacaoPlan: OperationPlan = { ...marosca.historicalPlan, cover: 'negacao' };
+    expect(exposureRiskFor(marosca, negacaoPlan)).toBe(66);
+    expect(isExposureBand(66)).toBe('elevado');
+    expect(initialExposureFor(marosca, negacaoPlan, 'historico', 66, 0.001)).toBe(false);
+    expect(initialExposureFor(marosca, negacaoPlan, 'parcial', 74, 0.001)).toBe(false);
+    expect(initialExposureFor(marosca, negacaoPlan, 'parcial', 75, 0.001)).toBe(true);
+    const negacao = resolveTurn(state, ordersFor(state, 'op_marosca', negacaoPlan));
+    expect(negacao.state.operationProgress.op_marosca.grade).toBe('historico');
+    expect(negacao.state.operationProgress.op_marosca.exposed).toBe(false);
+    expect(negacao.state.operationProgress.op_marosca.leakedAtTurn).toBeUndefined();
+    expect(negacao.state.theatreQueue).toEqual([{ opId: 'op_marosca', sceneId: 'marosca_represalia', phaseIndex: 0 }]);
+
+    const cleanPlan: OperationPlan = { funding: 'reservados', commander: 'videira', intel: 'reforcada', cover: 'sem_comunicado' };
+    const clean = resolveTurn(state, ordersFor(state, 'op_marosca', cleanPlan));
+    const pc = clean.state.operationProgress.op_marosca;
+    expect(pc.grade).toBe('sucesso');
+    expect(pc.alternateHistory).toBe(true);
+    expect(pc.exposed).toBe(false);
+    expect(pc.leakedAtTurn).toBeUndefined();
+    expect(pc.phaseIndex).toBe(2);
+    expect(pc.status).toBe('concluida');
+    expect(clean.state.flags.maroscaFeita).toBe(true);
+    expect(clean.state.flags.maroscaLimpa).toBe(true);
+    expect(clean.state.flags.maroscaExposta).toBeUndefined();
+    expect(clean.state.flags.escandaloWiriyamu).toBeUndefined();
+    expect(clean.state.theatreQueue).toEqual([{ opId: 'op_marosca', sceneId: 'marosca_represalia', phaseIndex: 0 }]);
+    expect(clean.report.press.some((x) => /Marosca|Wiriyamu/i.test(x.line))).toBe(false);
+    expect(clean.state.meters.internacional).toBeCloseTo(baseline.meters.internacional, 5);
+    expect(getEnding('abril', clean.state).seeds.join(' ')).not.toContain('Wiriyamu fica na memória');
+    expect(isValidGameState(clean.state)).toBe(true);
+    const clean28Brief = nextTheatreCue(afterReport(clean.state));
+    expect(clean28Brief.phase).toBe('briefing');
+    expect(clean28Brief.turn).toBe(28);
+    const cleanS28 = { ...clean28Brief, phase: 'warroom' as const };
+    const cleanBase28 = resolveTurn({ ...cleanS28, operationProgress: {} }, ordersFor(cleanS28, null)).state;
+    const clean28 = resolveTurn(cleanS28, ordersFor(cleanS28, null));
+    expect(clean28.state.theatreQueue).toHaveLength(0);
+    expect(clean28.state.flags.maroscaExposta).toBeUndefined();
+    expect(clean28.state.meters.internacional).toBeCloseTo(cleanBase28.meters.internacional, 5);
+
+    const highState: GameState = {
+      ...stateAt(27),
+      meters: { ...stateAt(27).meters, internacional: 100 },
+      theatres: {
+        ...stateAt(27).theatres,
+        mocambique: { ...stateAt(27).theatres.mocambique, controlo: 98, guerrilha: 4, apoio: 100 },
+      },
+    };
+    const highOrders = ordersFor(highState, 'op_marosca', cleanPlan);
+    highOrders.ramos = { exercito: 0, forcaAerea: 0, fuzileiros: 100 };
+    highOrders.doutrina = { mobilidade: 100, ocupacao: 0, psicossocial: 0 };
+    expect(validateOrders(highState, highOrders)).toEqual([]);
+    const exc = resolveTurn(highState, highOrders);
+    const pexc = exc.state.operationProgress.op_marosca;
+    expect(pexc.grade).toBe('excepcional');
+    expect(pexc.alternateHistory).toBe(true);
+    expect(pexc.exposed).toBe(false);
+    expect(pexc.status).toBe('concluida');
+    expect(pexc.phaseIndex).toBe(2);
+    expect(exc.state.flags.maroscaLimpa).toBe(true);
+    expect(exc.state.flags.maroscaExcepcional).toBe(true);
+    expect(exc.state.flags.maroscaExposta).toBeUndefined();
+    expect(exc.state.theatreQueue).toHaveLength(1);
+    expect(exc.state.theatreQueue[0].sceneId).toBe('marosca_represalia');
+    expect(exc.report.narrative.join(' ')).not.toContain('História alternativa]');
+    expect(getEnding('abril', exc.state).seeds.join(' ')).not.toContain('Wiriyamu fica na memória');
   });
 
   it('applies funding trade-offs, alternate-history flags and plan validation', () => {

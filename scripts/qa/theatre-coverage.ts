@@ -8,8 +8,8 @@ import { OPERATIONS, MAX_OPERATIONS } from '../../src/content/era1961/operations
 import { requestsForTurn } from '../../src/content/era1961/requests';
 import { THEATRE_PROFILES, theatreProfileFor } from '../../src/content/era1961/theatre';
 import {
-  OP_GRADES, exposureRiskFor, gradeFromScore, isExposureBand, isOperationExposed,
-  planIsHistorical, planSecretCost, planTreasuryCost, scoreOperation, opContextFromState,
+  OP_GRADES, exposureRiskFor, exposureRoll, gradeFromScore, initialExposureFor, isExposureBand, isLeakProfile, isOperationExposed,
+  leakGradesFor, planIsHistorical, planSecretCost, planTreasuryCost, scoreOperation, opContextFromState,
   validateOperationPlan, type OpContext, type OperationProfile,
 } from '../../src/sim/theatre';
 import { REFORM_PICKS, MODERATE_PREC_ANSWERS, MODERATE_PREC_PICKS } from './profiles';
@@ -62,7 +62,9 @@ for (const profile of Object.values(THEATRE_PROFILES)) {
     check(err === null, `${profile.opId} plan ${JSON.stringify(plan)} unexpectedly invalid: ${err}`);
     const scored = scoreOperation(profile, plan, baseCtx(profile));
     const risk = exposureRiskFor(profile, plan);
-    const exp = isOperationExposed(profile, plan, scored.grade, risk);
+    const exp = isLeakProfile(profile)
+      ? initialExposureFor(profile, plan, scored.grade, risk, 0.5)
+      : isOperationExposed(profile, plan, scored.grade, risk, 0.5);
     const treasury = planTreasuryCost(op.cost, profile, plan);
     const secret = planSecretCost(op.cost, profile, plan);
     grades[scored.grade] = (grades[scored.grade] ?? 0) + 1;
@@ -79,20 +81,32 @@ for (const profile of Object.values(THEATRE_PROFILES)) {
     check(Math.abs(sum - scored.score) <= 0.6, `${profile.opId}: score lines sum ${sum} != score ${scored.score}`);
     // sanity: non-secret never exposed
     if (profile.secrecy !== 'secreta') check(exp === false, `${profile.opId}: public op exposed?!`);
-    // sanity: risk < 50 non-historical never exposed (even excepcional)
-    if (risk < 50 && !planIsHistorical(profile, plan)) check(exp === false || scored.grade === 'falha', `${profile.opId}: exposed with risk ${risk} grade ${scored.grade}`);
-    if (risk >= 50 && profile.secrecy === 'secreta' && scored.grade !== 'falha') check(exp === true, `${profile.opId}: risk ${risk} not exposed`);
+    if (isLeakProfile(profile)) {
+      const expectedEarly = scored.grade === 'falha' || (leakGradesFor(profile).includes(scored.grade) && risk >= 75);
+      check(exp === expectedEarly, `${profile.opId}: leak launch exposure ${exp} != ${expectedEarly} (grade ${scored.grade}, risk ${risk})`);
+    } else if (profile.secrecy === 'secreta') {
+      // sanity: risk < 50 non-historical never exposed (even excepcional)
+      if (risk < 50 && !planIsHistorical(profile, plan)) check(exp === false || scored.grade === 'falha', `${profile.opId}: exposed with risk ${risk} grade ${scored.grade}`);
+      if (risk > 50 && scored.grade !== 'falha') check(exp === true, `${profile.opId}: risk ${risk} not exposed`);
+    }
   }
   console.log(`\n${profile.opId} (${profile.secrecy}, ${profile.fundingAllowed.join('/')}, ${plans.length} plans baseline)`);
   console.log('  grades:', grades, '| reachable:', OP_GRADES.filter((g) => grades[g]));
   console.log('  exposure:', exposures, 'bands:', bands, '| score range', minScore, '..', maxScore);
+  if (profile.leakTurn !== undefined) console.log('  leakTurn:', profile.leakTurn, 'leakGrades:', leakGradesFor(profile).join('/'));
   console.log('  costs:', [...costSet].join(' ; '));
   for (const g of OP_GRADES) {
     const sample = plans
       .map((p) => ({ p, s: scoreOperation(profile, p, baseCtx(profile)) }))
       .filter((x) => x.s.grade === g)
       .sort((a, b) => b.s.score - a.s.score)[0];
-    if (sample) console.log(`  grade ${g}: e.g. ${sample.p.funding}/${sample.p.commander}/${sample.p.intel}${sample.p.cover ? '/' + sample.p.cover : ''} score=${sample.s.score} risk=${exposureRiskFor(profile, sample.p)} exposed=${isOperationExposed(profile, sample.p, g, exposureRiskFor(profile, sample.p))}`);
+    if (sample) {
+      const sampleRisk = exposureRiskFor(profile, sample.p);
+      const sampleExp = isLeakProfile(profile)
+        ? initialExposureFor(profile, sample.p, g, sampleRisk, 0.5)
+        : isOperationExposed(profile, sample.p, g, sampleRisk, 0.5);
+      console.log(`  grade ${g}: e.g. ${sample.p.funding}/${sample.p.commander}/${sample.p.intel}${sample.p.cover ? '/' + sample.p.cover : ''} score=${sample.s.score} risk=${sampleRisk} exposed=${sampleExp}`);
+    }
   }
   console.log('  historical plan:', JSON.stringify(profile.historicalPlan), 'score=', scoreOperation(profile, profile.historicalPlan, baseCtx(profile)));
 }
@@ -223,7 +237,7 @@ function runPilot(opId: string, launchTurn: number, plan: OperationPlan, extraOr
   const prog0 = s.operationProgress[opId];
   const score = scoreOperation(profile, plan, opContextFromState({ turn: s0.turn, theatres: s0.theatres, meters: s0.meters, flags: s0.flags }, o, profile.theatre));
   const risk = exposureRiskFor(profile, plan);
-  const exposed = isOperationExposed(profile, plan, score.grade, risk);
+  const exposed = isOperationExposed(profile, plan, score.grade, risk, exposureRoll(s0.rngSeed, s0.turn, opId, plan));
   const expTreasury = planTreasuryCost(op.cost, profile, plan);
   const expSecret = planSecretCost(op.cost, profile, plan);
   check(prog0.grade === score.grade, `${opId}: progress grade ${prog0.grade} != ${score.grade}`);
@@ -276,8 +290,8 @@ function runPilot(opId: string, launchTurn: number, plan: OperationPlan, extraOr
   let s2 = roundTrip(res2.state, `${opId} report@${nextTurn}`);
   // report warnings
   if (opId === 'op_tridente') check(res2.report.warnings.some((w) => w.includes('retirada da maior parte das forças de Tridente')), 'tridente: withdrawal warning missing at phase2');
-  if (opId === 'op_mar_verde' && exposed) check(res.report.warnings.some((w) => w.includes('Mar Verde libertou 26 prisioneiros')), 'mar verde: exposure warning missing');
-  if (opId === 'op_mar_verde' && !exposed) check(!res.report.warnings.some((w) => w.includes('Mar Verde libertou 26 prisioneiros')), 'mar verde hidden: exposure warning shown');
+  if (opId === 'op_mar_verde' && exposed) check(res.report.warnings.some((w) => w.includes('Mar Verde libertou 26 prisioneiros') || w.includes('Mar Verde derrubou Sékou Touré')), 'mar verde: exposure warning missing');
+  if (opId === 'op_mar_verde' && !exposed) check(!res.report.warnings.some((w) => /expost|condena|Resolução 290|OUA|ONU/i.test(w)), 'mar verde hidden: exposure warning shown');
   let th2 = afterReport(s2);
   check(th2.phase === 'theatre', `${opId}: afterReport phase2 expected theatre got ${th2.phase}`);
   th2 = roundTrip(th2, `${opId} theatre phase2`);
@@ -287,7 +301,10 @@ function runPilot(opId: string, launchTurn: number, plan: OperationPlan, extraOr
   // ending seeds after Mar Verde
   const end = getEnding('abril', { ...nxt, flags: { ...nxt.flags, precChegada: 'abril' } } as GameState);
   if (opId === 'op_mar_verde') {
-    check(end.seeds.some((x) => x.includes('Mar Verde libertou 26 prisioneiros')), 'mar verde ending seed missing');
+    const seedText = end.seeds.join(' ');
+    if (score.grade === 'excepcional') check(seedText.includes('derrubou Sékou Touré'), 'mar verde excepcional ending seed missing');
+    else check(seedText.includes('Mar Verde libertou 26 prisioneiros'), 'mar verde ending seed missing');
+    if (!exposed) check(seedText.includes('cobertura aguentou-se'), 'mar verde hidden ending seed missing cover held');
   }
   return {
     opId, plan: `${plan.funding}/${plan.commander}/${plan.intel}${plan.cover ? '/' + plan.cover : ''}`,

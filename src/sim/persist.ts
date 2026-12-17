@@ -165,6 +165,7 @@ export function isValidGameState(v: unknown): v is GameState {
     if (p.status !== 'emCurso' && p.status !== 'concluida') return false;
     if (!isFiniteNumber(p.exposureRisk) || p.exposureRisk < 0 || p.exposureRisk > 100) return false;
     if (p.coverStory !== undefined && typeof p.coverStory !== 'string') return false;
+    if (p.leakedAtTurn !== undefined && (!Number.isInteger(p.leakedAtTurn) || (p.leakedAtTurn as number) < 0)) return false;
   }
   if (!Array.isArray(v.theatreQueue)) return false;
   for (const cue of v.theatreQueue) {

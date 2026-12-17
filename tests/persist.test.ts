@@ -76,6 +76,36 @@ describe('save validation (persist)', () => {
     expect(safeParseSave(null)).toEqual({ state: null, corrupt: false });
   });
 
+  it('validates optional leakedAtTurn in operation progress', () => {
+    const base = playTo('report');
+    const progress = {
+      opId: 'op_marosca',
+      plan: { funding: 'reservados', commander: 'videira', intel: 'normal', cover: 'sem_comunicado' },
+      startedTurn: 27,
+      resolvedTurn: 28,
+      score: 50,
+      grade: 'historico',
+      alternateHistory: false,
+      phaseIndex: 2,
+      status: 'concluida',
+      exposed: true,
+      exposureRisk: 74,
+      leakedAtTurn: 28,
+    };
+    const lastReport = base.reports[base.reports.length - 1];
+    const valid = {
+      ...base,
+      turn: 28,
+      reports: [...base.reports.slice(0, -1), { ...lastReport, turn: 28 }],
+      operationProgress: { op_marosca: progress },
+    };
+    expect(isValidGameState(valid)).toBe(true);
+    expect(isValidGameState({ ...valid, operationProgress: { op_marosca: { ...progress, leakedAtTurn: -1 } } })).toBe(false);
+    expect(isValidGameState({ ...valid, operationProgress: { op_marosca: { ...progress, leakedAtTurn: 28.5 } } })).toBe(false);
+    expect(isValidGameState({ ...valid, operationProgress: { op_marosca: { ...progress, leakedAtTurn: '28' } } })).toBe(false);
+    expect(isValidGameState({ ...valid, operationProgress: { op_marosca: { ...progress, leakedAtTurn: undefined } } })).toBe(true);
+  });
+
   it('accepts a completed epilogue save and rejects unknown endings', () => {
     let s = createInitialState();
     s = enterScenes(s, -1);

@@ -250,7 +250,7 @@ export function getEnding(id: EndingId, state: GameState): EndingDef {
     }
   }
   const extra: string[] = [];
-  if (f.maroscaExposta || f.maroscaFeita) extra.push('Wiriyamu fica na memória do mundo como o nome que Portugal nunca soube ter: a represália de Tete pesa mais do que qualquer vitória.');
+  if (f.maroscaExposta || (f.maroscaFeita && !f.maroscaLimpa)) extra.push('Wiriyamu fica na memória do mundo como o nome que Portugal nunca soube ter: a represália de Tete pesa mais do que qualquer vitória.');
   if (f.planoSenghorAceite && legacyId !== 'acordo') extra.push('O plano de Senghor continua em cima da mesa por cumprir.');
   if (f.noGordioFeito) extra.push('Nó Górdio foi apresentado como vitória em 1970: as bases estavam vazias e a FRELIMO reapareceu em Tete.');
   if (f.marVerdeFeito) {

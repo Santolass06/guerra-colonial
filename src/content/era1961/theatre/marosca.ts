@@ -1,0 +1,230 @@
+import type { OperationProfile } from '../../../sim/theatre';
+
+export const MAROSCA_PROFILE: OperationProfile = {
+  opId: 'op_marosca',
+  name: 'Operação Marosca',
+  theatre: 'mocambique',
+  secrecy: 'secreta',
+  mapId: 'tete_zambeze',
+  fundingAllowed: ['reservados', 'orcamento'],
+  commanders: [
+    {
+      id: 'videira',
+      name: 'Coronel Armindo Videira',
+      role: 'Comando da Zona Operacional de Tete · ZOT',
+      branch: 'exercito',
+      fit: 0.86,
+      note: 'Comandante histórico da ZOT em Dezembro de 1972; não ordenou nem executou a acção. Foi afastado em Agosto de 1973 por «negligência investigadora». O encobrimento e a fuga de informação pesam sobre o comando.',
+    },
+    {
+      id: 'comando_zot',
+      name: 'Comando do Sector F / ZOT',
+      role: 'Cadeia de comando · Tete',
+      branch: 'exercito',
+      fit: 0.7,
+      note: 'Comando colectivo sem rosto: menos protecção política e maior risco de fuga de informação.',
+    },
+  ],
+  historicalPlan: { funding: 'reservados', commander: 'videira', intel: 'normal', cover: 'sem_comunicado' },
+  baselineTurn: 27,
+  leakTurn: 28,
+  leakGrades: ['historico', 'parcial'],
+  reference: { controlo: 82, guerrilha: 18, apoio: 54, internacional: 38, fit: 1.09 },
+  coverStory:
+    'Sem comunicado público: uma acção de limpeza em Tete teria abatido 20 guerrilheiros da FRELIMO; o Governo não comenta e não há registo de baixas civis.',
+  exposure: {
+    baseRisk: 82,
+    coverOptions: [
+      {
+        id: 'sem_comunicado',
+        label: 'Sem comunicado público: 20 guerrilheiros mortos',
+        note: 'A versão histórica: um relatório interno fala de 20 guerrilheiros abatidos, sem armas nem prisioneiros; nada é publicado.',
+        riskDelta: 0,
+        scoreDelta: 0,
+      },
+      {
+        id: 'rotina',
+        label: 'Acção de rotina: patrulha e bombardeamento às machambas',
+        note: 'Uma história de rotina não explica helicópteros, três povoações e missionários no local; o risco de fuga sobe.',
+        riskDelta: 10,
+        scoreDelta: -2,
+      },
+      {
+        id: 'negacao',
+        label: 'Negação total: Lisboa e Tete recusam comentar',
+        note: 'O silêncio compra tempo e baixa o risco imediato, mas transforma o encobrimento na notícia quando o caso rebentar.',
+        riskDelta: -8,
+        scoreDelta: -4,
+      },
+    ],
+    effects: {
+      meters: { internacional: -1.2 },
+      flags: {
+        maroscaExposta: true,
+        maroscaSegredo: false,
+        escandaloWiriyamu: true,
+        bodeExpiatorio: true,
+      },
+    },
+  },
+  phases: [
+    {
+      id: 'marosca_represalia',
+      title: 'A madrugada de 16 de Dezembro',
+      turnOffset: 0,
+      points: ['tete', 'wiriyamu', 'chawola', 'joawo'],
+      routes: ['r_marosca_tete_wiriyamu', 'r_marosca_tete_chawola', 'r_marosca_tete_joawo'],
+      sceneId: 'marosca_represalia',
+      progress: {
+        falha: 'A acção falhou antes de atingir as povoações: Raimundo não estava lá e não houve massacre, mas a operação foi imediatamente exposta e o encobrimento não se aguentou.',
+        parcial: 'A acção atingiu apenas uma das povoações e não encontrou Raimundo; o número de vítimas é menor (63 mortos segundo o futuro inquérito), mas o encobrimento começa a rachar antes do tempo.',
+        historico: 'A 16 de Dezembro de 1972, a 6.ª Companhia de Comandos atacou Wiriyamu, Chawola e Joawo; não havia guerrilheiros nem armas. O primeiro relatório fala de 20 guerrilheiros mortos; as estimativas de vítimas civis variam entre 63 e cerca de 400. A cobertura oficial mantém-se em Lisboa.',
+        sucesso: 'História alternativa: a informação era boa e a acção foi cirúrgica — Raimundo foi capturado num acampamento da FRELIMO, sem baixas civis nas povoações vizinhas. A operação fica secreta e não chega à imprensa.',
+        excepcional: 'História alternativa: Raimundo é capturado vivo, com mapas e documentação da FRELIMO em Tete, sem um único civil morto. A rede da FRELIMO no distrito fica desarticulada e nada transparece para a imprensa.',
+      },
+    },
+    {
+      id: 'marosca_exposicao',
+      title: 'A exposição e o inquérito',
+      turnOffset: 1,
+      points: ['tete', 'wiriyamu', 'chawola', 'joawo'],
+      routes: [],
+      sceneId: 'marosca_exposicao',
+      progress: {
+        falha: 'A exposição é imediata: a acção falhada entra nos relatórios e na imprensa estrangeira; não há crédito público nem cobertura possível.',
+        parcial: 'O inquérito interno abre mais cedo e fala de 63 mortos; a 10 de Julho de 1973, The Times publica as denúncias dos missionários. A cobertura oficial cai lá fora e o Internacional recua 1,2.',
+        historico: 'A 10 de Julho de 1973, The Times publica «Portuguese massacre reported by priests» (cerca de 400 mortos), dias antes da visita de Caetano a Londres. O escândalo de Wiriyamu domina a imprensa internacional; a ONU cria uma comissão de inquérito em Dezembro; nenhum responsável é julgado. Internacional −1,2.',
+        sucesso: 'A acção não chega à imprensa: não há massacre, não há The Times, não há comissão da ONU. A cobertura mantém-se e o crédito político é nulo.',
+        excepcional: 'Sem rasto público: a captura de Raimundo nunca é reivindicada nem investigada; a cobertura mantém-se até ao fim e o regime não paga qualquer preço internacional.',
+      },
+    },
+  ],
+  outcomes: {
+    falha: {
+      grade: 'falha',
+      title: 'Marosca falhada: acção exposta',
+      outcome:
+        'História alternativa: a acção é detectada antes de atingir as povoações ou reduz-se a um incidente sem alvo. Raimundo não é encontrado e não há massacre, mas a operação é imediatamente exposta; o comando de Tete e o Exército pagam o escândalo e a cobertura oficial não se aguenta.',
+      effects: {
+        mocambique: { controlo: -0.5, apoio: -0.8 },
+        meters: { exercito: -0.8, autoridade: -0.5 },
+        flags: { maroscaFeita: true, maroscaFalhou: true },
+      },
+    },
+    parcial: {
+      grade: 'parcial',
+      title: 'Marosca parcial: uma povoação, 63 mortos',
+      outcome:
+        'História alternativa: a acção atinge apenas uma das povoações e não encontra Raimundo. O número de vítimas é menor — 63 mortos, segundo o inquérito português — mas o encobrimento racha mais cedo e o caso chega à imprensa estrangeira em Julho de 1973. O ganho local é mínimo e o preço internacional mantém-se.',
+      effects: {
+        mocambique: { controlo: 0.2, apoio: -1.0 },
+        meters: { exercito: -0.4, autoridade: -0.3 },
+        flags: { maroscaFeita: true, maroscaSegredo: true },
+      },
+    },
+    historico: {
+      grade: 'historico',
+      title: 'Marosca: Wiriyamu e o encobrimento',
+      outcome:
+        'A 16 de Dezembro de 1972, a 6.ª Companhia de Comandos ataca Wiriyamu, Chawola e Joawo à procura de Raimundo. Não encontra guerrilheiros nem armas: os habitantes das três povoações são mortos e o primeiro relatório fala de 20 guerrilheiros abatidos. As estimativas de vítimas variam entre 63 (inquérito português) e cerca de 400 (missionários); Dhada identifica 385 vítimas nomeadas. O encobrimento dura até 10 de Julho de 1973, quando The Times publica as denúncias dos missionários, dias antes da visita de Caetano a Londres. Em Dezembro, a ONU cria uma comissão de inquérito; ninguém é julgado. A operação é secreta: não há crédito público e o escândalo internacional chega em 1973 (Internacional −1,2).',
+      effects: {
+        mocambique: { controlo: 0.8, apoio: -1.5 },
+        flags: { maroscaFeita: true, maroscaSegredo: true },
+      },
+    },
+    sucesso: {
+      grade: 'sucesso',
+      title: 'Marosca: Raimundo capturado sem massacre',
+      outcome:
+        'História alternativa: a informação da PIDE/DGS estava certa e a acção foi cirúrgica. Raimundo é capturado num acampamento da FRELIMO, sem baixas civis em Wiriyamu, Chawola ou Joawo. A operação nunca vem a público: sem comunicado, sem escândalo, sem crédito político. A FRELIMO perde um comandante no distrito, mas a guerra em Tete continua.',
+      effects: {
+        mocambique: { controlo: 0.5, guerrilha: -0.5 },
+        meters: { exercito: 0.3 },
+        flags: { maroscaFeita: true, maroscaLimpa: true },
+      },
+    },
+    excepcional: {
+      grade: 'excepcional',
+      title: 'Marosca: a rede de Tete desarticulada',
+      outcome:
+        'História alternativa: Raimundo é capturado vivo, com mapas, contactos e documentação da FRELIMO em Tete, e nenhum civil é morto. A rede da FRELIMO no distrito fica desarticulada e a cobertura mantém-se intacta: nada chega à imprensa, nada é reivindicado, nenhum crédito público é pedido. Uma vitória secreta que a História não conheceu.',
+      effects: {
+        mocambique: { controlo: 0.9, guerrilha: -0.9, apoio: 0.1 },
+        meters: { exercito: 0.5 },
+        flags: { maroscaFeita: true, maroscaLimpa: true, maroscaExcepcional: true },
+      },
+    },
+  },
+  scenes: {
+    marosca_represalia: {
+      id: 'marosca_represalia',
+      opId: 'op_marosca',
+      phaseIndex: 0,
+      kind: 'lancamento',
+      eyebrow: 'Moçambique · Tete',
+      dateLabel: '16 de dezembro de 1972',
+      title: 'Marosca — a madrugada de Tete',
+      mapId: 'tete_zambeze',
+      highlightPoints: ['tete', 'wiriyamu', 'chawola', 'joawo'],
+      highlightRoutes: ['r_marosca_tete_wiriyamu', 'r_marosca_tete_chawola', 'r_marosca_tete_joawo'],
+      coverStory: 'Sem comunicado público: uma acção de limpeza em Tete teria abatido 20 guerrilheiros da FRELIMO; o Governo não comenta.',
+      blocks: [
+        {
+          kind: 'narrator',
+          text: '16 de Dezembro de 1972, madrugada. A Zona Operacional de Tete lança uma acção de helicóptero contra três povoações a sul da cidade — Wiriyamu, Chawola e Joawo — depois de informações da PIDE/DGS de que o comandante da FRELIMO Raimundo passaria ali a noite. A missão é confiada à 6.ª Companhia de Comandos, cem a cento e vinte homens sob um alferes miliciano interino. O objectivo escrito é capturar ou eliminar Raimundo e cerca de trezentos guerrilheiros.',
+        },
+        {
+          kind: 'report',
+          text: 'Relatório inicial da operação (16 de Dezembro de 1972) — síntese: «20 guerrilheiros mortos»; sem armas apreendidas, sem prisioneiros e sem referência a baixas civis.',
+        },
+        {
+          kind: 'narrator',
+          text: 'Não há guerrilheiros nem armas nas povoações. Os habitantes de Wiriyamu, Chawola e Joawo — homens, mulheres e crianças desarmados — são mortos. O número exacto nunca será estabelecido: o inquérito português falará de 63 mortos; a Cruz Vermelha de cerca de 150; missionários e jornalistas estrangeiros de cerca de 400; o historiador Mustafah Dhada identifica 385 vítimas nomeadas, de 216 famílias.',
+        },
+        {
+          kind: 'document',
+          text: 'Memorando da delegação da PIDE/DGS em Tete (2 de Janeiro de 1973, síntese): «cerca de 100 civis mortos»; assunto reservado, sem comunicação ao exterior.',
+        },
+        {
+          kind: 'narrator',
+          text: 'Os missionários de Burgos recolhem em Tete o testemunho dos sobreviventes — um deles tratado no seu hospital — e fazem-no chegar ao bispo de Tete. Nos meses seguintes, os inquéritos sucedem-se: uma investigação guiada pela PIDE/DGS não encontra corpos; o inquérito do comandante-chefe Kaúlza de Arriaga, concluído em Maio de 1973, fala de 63 mortos e de um «incidente infeliz e corrente na guerra», sem culpados. Em Lisboa nada é publicado: a versão oficial continua a ser a de uma acção de limpeza contra guerrilheiros.',
+        },
+      ],
+    },
+    marosca_exposicao: {
+      id: 'marosca_exposicao',
+      opId: 'op_marosca',
+      phaseIndex: 1,
+      kind: 'exposicao',
+      eyebrow: 'Londres · Tete · Nova Iorque',
+      dateLabel: '10 de julho de 1973 — 22 de novembro de 1974',
+      title: 'Marosca — o que se soube em Londres',
+      mapId: 'tete_zambeze',
+      highlightPoints: ['tete', 'wiriyamu', 'chawola', 'joawo'],
+      highlightRoutes: [],
+      coverStory: 'Sem comunicado público: uma acção de limpeza em Tete teria abatido 20 guerrilheiros da FRELIMO; o Governo não comenta.',
+      blocks: [
+        {
+          kind: 'document',
+          text: 'The Times (Londres), 10 de Julho de 1973, primeira página: «Portuguese massacre reported by priests». Adrian Hastings, com base nos relatos dos missionários de Burgos, noticia cerca de 400 mortos em Wiriyamu, Chawola e Joawo. As estimativas variam entre 63 (inquérito português) e cerca de 400; Dhada identifica 385 vítimas nomeadas, de 216 famílias. No mesmo dia, a Câmara dos Comuns debate o caso de urgência.',
+        },
+        {
+          kind: 'narrator',
+          text: 'Faltam dias para a visita oficial de Marcelo Caetano a Londres, de 16 a 19 de Julho. A imprensa britânica, americana e europeia dá o caso em primeira página; em Londres há manifestações em frente à embaixada portuguesa. Lisboa nega e fala de campanha de descrédito; as autoridades chegam a encenar uma visita a um local alternativo, «Williamo», para jornalistas.',
+        },
+        {
+          kind: 'document',
+          text: 'Telegrama da embaixada de Portugal em Londres (síntese): «A imprensa britânica dá grande destaque às acusações de massacre em Tete. A visita do Presidente do Conselho fica marcada por protestos e por perguntas sobre Wiriyamu.»',
+        },
+        {
+          kind: 'narrator',
+          text: 'Em Agosto de 1973, o Ministério da Defesa admite «actos reprováveis» de alguns soldados; um novo inquérito é ordenado e fica inconclusivo. O coronel Armindo Videira, comandante da ZOT, é afastado por «negligência investigadora», e Kaúlza de Arriaga é exonerado. A 12 de Dezembro, a Assembleia-Geral da ONU aprova a Resolução 3114 (XXVIII) e cria uma comissão de inquérito de cinco países; o relatório, de 22 de Novembro de 1974, conclui que houve atrocidades em Chawola, Joawo e Wiriyamu, por forças de cujo comportamento o Governo colonial era responsável. Portugal não coopera e ninguém é julgado.',
+        },
+        {
+          kind: 'narrator',
+          text: 'A cobertura oficial aguentou em Lisboa, mas caiu lá fora. Wiriyamu torna-se, em poucos meses, o nome que o Estado português nunca conseguirá apagar; nenhum responsável chega a ser julgado.',
+        },
+      ],
+    },
+  },
+};

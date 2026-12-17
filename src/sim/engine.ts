@@ -9,9 +9,12 @@ import { precReportNarrative, precReportPress, precReportWarnings } from '../con
 import { OPERATIONS, MAX_OPERATIONS, operationBlockedReason } from '../content/era1961/operations';
 import { theatreProfileFor } from '../content/era1961/theatre';
 import {
-  isOperationExposed,
+  exposureCueFor,
   exposureRiskFor,
   exposureRoll,
+  initialExposureFor,
+  isLeakProfile,
+  leakGradesFor,
   opContextFromState,
   outcomeTextFor,
   phaseOutcomeEffects,
@@ -370,12 +373,43 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
   const press: { paper: string; line: string }[] = [];
   const warnings: string[] = [];
 
-  // Advance pending phases of pilot operations launched in earlier turns.
+  // Advance pending phases of theatre operations launched in earlier turns.
   const progress: GameState['operationProgress'] = { ...s.operationProgress };
   for (const [opId, prog] of Object.entries(progress)) {
     if (prog.status !== 'emCurso') continue;
     const profile = theatreProfileFor(opId);
     if (!profile) continue;
+    if (isLeakProfile(profile)) {
+      const leakGrades = leakGradesFor(profile);
+      if (!leakGrades.includes(prog.grade)) {
+        progress[opId] = { ...prog, phaseIndex: profile.phases.length, status: 'concluida' };
+        continue;
+      }
+      if (prog.leakedAtTurn !== undefined || prog.exposed) {
+        progress[opId] = { ...prog, phaseIndex: profile.phases.length, status: 'concluida' };
+        continue;
+      }
+      if (s.turn >= (profile.leakTurn as number)) {
+        s = applyEffect(s, profile.exposure?.effects);
+        const exposureCue = exposureCueFor(profile, opId);
+        if (exposureCue) cues.push(exposureCue);
+        progress[opId] = {
+          ...prog,
+          exposed: true,
+          leakedAtTurn: s.turn,
+          phaseIndex: profile.phases.length,
+          status: 'concluida',
+        };
+        warnings.push(
+          'O que se passou em Tete em Dezembro de 1972 começa a circular em cartas de missionários: a imprensa estrangeira prepara-se para publicar (Internacional −1,2).',
+        );
+        const leakPhase = profile.phases[exposureCue?.phaseIndex ?? profile.phases.length - 1];
+        if (leakPhase) {
+          notes.push(`Teatro de Operações — ${profile.name}: ${leakPhase.title}. ${progressLineFor(profile, leakPhase, prog.grade, true)}`);
+        }
+      }
+      continue;
+    }
     const phase = profile.phases[prog.phaseIndex];
     if (!phase) {
       progress[opId] = { ...prog, status: 'concluida' };
@@ -410,11 +444,12 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
     const scored = scoreOperation(profile, plan, ctx);
     const risk = exposureRiskFor(profile, plan);
     const roll = exposureRoll(state.rngSeed, state.turn, opId, plan);
-    const exposed = isOperationExposed(profile, plan, scored.grade, risk, roll);
+    const leakProfile = isLeakProfile(profile);
+    const immediateExposed = initialExposureFor(profile, plan, scored.grade, risk, roll);
     const outcome = profile.outcomes[scored.grade];
-    const outcomeText = outcomeTextFor(profile, scored.grade, exposed);
+    const outcomeText = outcomeTextFor(profile, scored.grade, immediateExposed);
     s = applyEffect(s, outcome.effects);
-    if (exposed && profile.exposure) s = applyEffect(s, profile.exposure.effects);
+    if (immediateExposed && profile.exposure) s = applyEffect(s, profile.exposure.effects);
     if (plan.funding === 'colonos') {
       s = applyEffect(s, { sentiments: { africanistas: 4 }, flags: { colonosAgradecidos: true } });
     } else if (plan.funding === 'estrangeiro') {
@@ -427,6 +462,8 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
     const alternateHistory = !(planIsHistorical(profile, plan) && scored.grade === 'historico');
     const phase0 = profile.phases[0];
     const scene0 = phase0 ? profile.scenes[phase0.sceneId] : undefined;
+    const noLeakGrade = leakProfile && !leakGradesFor(profile).includes(scored.grade);
+    const concludedAtLaunch = leakProfile ? immediateExposed || noLeakGrade : profile.phases.length <= 1;
     const prog = {
       opId,
       plan,
@@ -435,18 +472,23 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
       score: scored.score,
       grade: scored.grade,
       alternateHistory,
-      phaseIndex: 1,
-      status: profile.phases.length <= 1 ? ('concluida' as const) : ('emCurso' as const),
-      exposed,
+      phaseIndex: leakProfile && concludedAtLaunch ? profile.phases.length : 1,
+      status: concludedAtLaunch ? ('concluida' as const) : ('emCurso' as const),
+      exposed: immediateExposed,
       exposureRisk: risk,
       coverStory: profile.coverStory,
+      ...(leakProfile && immediateExposed ? { leakedAtTurn: s.turn } : {}),
     };
     s = { ...s, operationProgress: { ...s.operationProgress, [opId]: prog } };
     if (scene0) cues.push({ opId, sceneId: scene0.id, phaseIndex: 0 });
+    if (leakProfile && immediateExposed) {
+      const exposureCue = exposureCueFor(profile, opId);
+      if (exposureCue) cues.push(exposureCue);
+    }
     if (profile.secrecy === 'secreta') {
       notes.push(`Comunicado oficial — ${profile.name}: ${profile.coverStory ?? 'sem comentários.'}`);
-      if (exposed) {
-        notes.push(`${profile.name}: ${outcomeText} A operação foi exposta; a imprensa estrangeira fala de Conacri e a ONU prepara-se para actuar.`);
+      if (immediateExposed) {
+        notes.push(`${profile.name}: ${outcomeText} A operação foi exposta; a imprensa estrangeira e a ONU preparam-se para actuar.`);
       } else {
         notes.push(`${profile.name}: ${outcomeText} A cobertura aguentou-se; não há crédito público.`);
       }
@@ -457,7 +499,7 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
       press.push({ paper: 'A Hora Nova', line: outcome.press });
     }
     if (opId === 'op_mar_verde' && scored.grade !== 'falha') {
-      if (exposed) {
+      if (immediateExposed) {
         warnings.push(
           scored.grade === 'excepcional'
             ? 'Mar Verde derrubou Sékou Touré (história alternativa): uma junta guineense pede negociações, mas a operação foi exposta e a OUA e a ONU condenam Portugal.'
@@ -470,6 +512,12 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
             : 'Mar Verde libertou 26 prisioneiros e a cobertura aguentou-se: não há crédito público nem campanha internacional contra Portugal.',
         );
       }
+    }
+    if (opId === 'op_norte' && scored.grade !== 'falha') {
+      warnings.push('Viriato reocupou Nambuangongo, mas a povoação foi encontrada deserta: napalm e operações no Dembos deixaram entre 150 e 300 mil deslocados e as baixas civis nunca foram contadas.');
+    }
+    if (opId === 'op_grifo' && scored.grade === 'historico') {
+      warnings.push('Operação Grifo: a emboscada no corredor do Guileje foi dura — o capitão Luís Tinoco de Faria morreu e três guerrilheiros foram abatidos; sem crédito político.');
     }
     if (scored.grade === 'falha' && profile.secrecy !== 'publica') {
       warnings.push(`${profile.name} falhou: ${outcome.outcome}`);
@@ -580,11 +628,6 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   const guineActive = state.turn >= 6;
   if (guineActive) {
     const navio = guineOps.some((o) => o.id === 'op_guine_patrulhas');
-    const grifo = guineOps.some((o) => o.id === 'op_grifo');
-    if (grifo) {
-      gu.controlo = clamp(gu.controlo + 0.6, 8, 98);
-      gu.guerrilha = clamp(gu.guerrilha - 0.9, 4, 100);
-    }
     gu.guerrilha = clamp(gu.guerrilha + 1.8 - (navio ? 1.4 : 0) + (100 - gu.controlo) * 0.012, 4, 100);
     gu.controlo = clamp(gu.controlo + (navio ? 2.2 : 0) - (gu.guerrilha > 24 ? 0.9 : 0.4), 8, 98);
     gu.apoio = clamp(gu.apoio + (navio ? 0.6 : 0) - 0.4, 4, 100);
@@ -596,13 +639,6 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   if (mozActive) {
     const aguia = mozOps.some((o) => o.id === 'op_aguia');
     const tete = mozOps.some((o) => o.id === 'op_tete');
-    const marosca = mozOps.some((o) => o.id === 'op_marosca');
-    if (marosca) {
-      mo.controlo = clamp(mo.controlo + 0.8, 8, 98);
-      mo.apoio = clamp(mo.apoio - 1.5, 4, 100);
-      flags.maroscaFeita = true;
-      flags.maroscaSegredo = true;
-    }
     if (tete) {
       mo.controlo = clamp(mo.controlo + 0.9, 8, 98);
       mo.apoio = clamp(mo.apoio + 0.3, 4, 100);
@@ -614,11 +650,6 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     mo.apoio = clamp(mo.apoio - 0.5, 4, 100);
   }
 
-  if (flags.maroscaSegredo === true && state.turn >= 28) {
-    flags.maroscaSegredo = false;
-    flags.maroscaExposta = true;
-    meters.internacional -= 1.2;
-  }
   const reservasAfter =
     working.reservas +
     baseNet(working) -
@@ -651,9 +682,6 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   }
   if (mozActive && mo.controlo < 74) {
     warnings.push('Em Moçambique, o controlo do Norte recua: a FRELIMO entra pelo Rovuma e pelo Niassa e a população do planalto dos Macondes afasta-se (controlo ' + Math.round(mo.controlo) + '%).');
-  }
-  if (flags.maroscaExposta === true && state.turn === 28) {
-    warnings.push('O que se passou em Tete em Dezembro de 1972 começa a circular em cartas de missionários: a imprensa estrangeira prepara-se para publicar (Internacional −1,2).');
   }
   const priv = privateStats(working);
   if (priv.saude >= 70) {
