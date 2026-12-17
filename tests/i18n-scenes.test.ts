@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { EN_SCENES, sceneInLang } from '../src/content/era1961/en';
 import { SCENES } from '../src/content/era1961/scenes';
+import { ALT_SCENES } from '../src/content/era1961/altEvents';
+import { PREC_ALT_SCENES } from '../src/content/era1974/altEvents';
 
 const LEGACY_IDS = [
   't0_cassanje',
@@ -536,6 +538,161 @@ describe('i18n private-life scenes (turns 12–23, 1965–68)', () => {
   it('keeps block, choice and interlude parity for all twelve scenes and translates them through sceneInLang', () => {
     for (const id of PRIVATE_T12_T23_IDS) {
       const scene = SCENES.find((s) => s.id === id)!;
+      const en = EN_SCENES[id];
+      expect(en, `missing EN scene ${id}`).toBeDefined();
+      const e = en;
+
+      expect(e.title.trim().length, `${id} title`).toBeGreaterThan(3);
+      expect(e.title, `${id} title differs from PT`).not.toBe(scene.title);
+      expect(e.dateLabel.trim().length, `${id} dateLabel`).toBeGreaterThan(3);
+      expect(e.eyebrow?.trim().length ?? 0, `${id} eyebrow`).toBeGreaterThan(3);
+      expect(e.blocks, `${id} blocks length`).toHaveLength(scene.blocks.length);
+      e.blocks.forEach((block, i) => {
+        nonEmpty(block, `${id} block ${i}`);
+        expect(block.trim().length, `${id} block ${i}`).toBeGreaterThan(20);
+        expect(block, `${id} block ${i} differs from PT`).not.toBe(scene.blocks[i].text);
+      });
+
+      expect(Object.keys(e.choices).sort(), `${id} choice keys`).toEqual(
+        scene.choices.map((c) => c.id).sort(),
+      );
+      for (const choice of scene.choices) {
+        const ec = e.choices[choice.id];
+        expect(ec, `${id}:${choice.id} choice`).toBeDefined();
+        nonEmpty(ec.label, `${id}:${choice.id} label`);
+        nonEmpty(ec.outcome, `${id}:${choice.id} outcome`);
+        expect(ec.label.trim().length, `${id}:${choice.id} label`).toBeGreaterThan(10);
+        expect(ec.label, `${id}:${choice.id} label differs from PT`).not.toBe(choice.label);
+        expect(ec.outcome.trim().length, `${id}:${choice.id} outcome`).toBeGreaterThan(40);
+        expect(ec.outcome, `${id}:${choice.id} outcome differs from PT`).not.toBe(choice.outcome);
+      }
+
+      expect(!!e.interlude, `${id} interlude`).toBe(!!scene.daysLater);
+      if (e.interlude) {
+        nonEmpty(e.interlude.days, `${id} interlude days`);
+        nonEmpty(e.interlude.line, `${id} interlude line`);
+      }
+
+      const enLoc = sceneInLang(scene, 'en');
+      expect(enLoc.translated, `${id} sceneInLang en`).toBe(true);
+      expect(enLoc.scene.title).toBe(e.title);
+      expect(enLoc.scene.title).not.toBe(scene.title);
+      expect(enLoc.scene.eyebrow).toBe(e.eyebrow);
+      expect(enLoc.scene.dateLabel).toBe(e.dateLabel);
+      expect(enLoc.scene.blocks).toHaveLength(scene.blocks.length);
+      expect(enLoc.scene.blocks.map((b) => b.text)).toEqual(e.blocks);
+      expect(enLoc.scene.choices.map((c) => c.label)).toEqual(
+        scene.choices.map((c) => e.choices[c.id].label),
+      );
+      expect(enLoc.scene.choices.map((c) => c.outcome)).toEqual(
+        scene.choices.map((c) => e.choices[c.id].outcome),
+      );
+      expect(enLoc.interlude).toEqual(e.interlude);
+
+      const ptLoc = sceneInLang(scene, 'pt');
+      expect(ptLoc.translated, `${id} sceneInLang pt`).toBe(true);
+      expect(ptLoc.scene).toEqual(scene);
+    }
+  });
+});
+
+const ALT_SCENE_IDS = [
+  'alt_causa_do_rei',
+  'alt_greve_do_tejo',
+  'alt_igreja_na_rua',
+  'alt_colonos_levantados',
+  'alt_frente_democratica',
+  'alt_liga_da_nacao',
+] as const;
+
+describe('i18n alternative-event scenes (1961–74, ALT_SCENES)', () => {
+  it('defines EN_SCENES for all six alternative scenes', () => {
+    for (const id of ALT_SCENE_IDS) {
+      expect(EN_SCENES[id], `missing EN_SCENES.${id}`).toBeDefined();
+      expect(ALT_SCENES.find((s) => s.id === id), `missing PT alt scene ${id}`).toBeDefined();
+    }
+    expect(EN_SCENES['__untranslated__']).toBeUndefined();
+  });
+
+  it('keeps block, choice and interlude parity for all six alternative scenes and translates them through sceneInLang', () => {
+    for (const id of ALT_SCENE_IDS) {
+      const scene = ALT_SCENES.find((s) => s.id === id)!;
+      const en = EN_SCENES[id];
+      expect(en, `missing EN scene ${id}`).toBeDefined();
+      const e = en;
+
+      expect(e.title.trim().length, `${id} title`).toBeGreaterThan(3);
+      expect(e.title, `${id} title differs from PT`).not.toBe(scene.title);
+      expect(e.dateLabel.trim().length, `${id} dateLabel`).toBeGreaterThan(3);
+      expect(e.eyebrow?.trim().length ?? 0, `${id} eyebrow`).toBeGreaterThan(3);
+      expect(e.blocks, `${id} blocks length`).toHaveLength(scene.blocks.length);
+      e.blocks.forEach((block, i) => {
+        nonEmpty(block, `${id} block ${i}`);
+        expect(block.trim().length, `${id} block ${i}`).toBeGreaterThan(20);
+        expect(block, `${id} block ${i} differs from PT`).not.toBe(scene.blocks[i].text);
+      });
+
+      expect(Object.keys(e.choices).sort(), `${id} choice keys`).toEqual(
+        scene.choices.map((c) => c.id).sort(),
+      );
+      for (const choice of scene.choices) {
+        const ec = e.choices[choice.id];
+        expect(ec, `${id}:${choice.id} choice`).toBeDefined();
+        nonEmpty(ec.label, `${id}:${choice.id} label`);
+        nonEmpty(ec.outcome, `${id}:${choice.id} outcome`);
+        expect(ec.label.trim().length, `${id}:${choice.id} label`).toBeGreaterThan(10);
+        expect(ec.label, `${id}:${choice.id} label differs from PT`).not.toBe(choice.label);
+        expect(ec.outcome.trim().length, `${id}:${choice.id} outcome`).toBeGreaterThan(40);
+        expect(ec.outcome, `${id}:${choice.id} outcome differs from PT`).not.toBe(choice.outcome);
+      }
+
+      expect(!!e.interlude, `${id} interlude`).toBe(!!scene.daysLater);
+      if (e.interlude) {
+        nonEmpty(e.interlude.days, `${id} interlude days`);
+        nonEmpty(e.interlude.line, `${id} interlude line`);
+      }
+
+      const enLoc = sceneInLang(scene, 'en');
+      expect(enLoc.translated, `${id} sceneInLang en`).toBe(true);
+      expect(enLoc.scene.title).toBe(e.title);
+      expect(enLoc.scene.title).not.toBe(scene.title);
+      expect(enLoc.scene.eyebrow).toBe(e.eyebrow);
+      expect(enLoc.scene.dateLabel).toBe(e.dateLabel);
+      expect(enLoc.scene.blocks).toHaveLength(scene.blocks.length);
+      expect(enLoc.scene.blocks.map((b) => b.text)).toEqual(e.blocks);
+      expect(enLoc.scene.choices.map((c) => c.label)).toEqual(
+        scene.choices.map((c) => e.choices[c.id].label),
+      );
+      expect(enLoc.scene.choices.map((c) => c.outcome)).toEqual(
+        scene.choices.map((c) => e.choices[c.id].outcome),
+      );
+      expect(enLoc.interlude).toEqual(e.interlude);
+
+      const ptLoc = sceneInLang(scene, 'pt');
+      expect(ptLoc.translated, `${id} sceneInLang pt`).toBe(true);
+      expect(ptLoc.scene).toEqual(scene);
+    }
+  });
+});
+
+const PREC_ALT_SCENE_IDS = [
+  'prec_restauracao',
+  'prec_ordem_conservadora',
+  'prec_republica_popular',
+  'prec_guerra_civil',
+] as const;
+
+describe('i18n PREC alternative-event scenes (PREC_ALT_SCENES)', () => {
+  it('defines EN_SCENES for all four alternative scenes', () => {
+    for (const id of PREC_ALT_SCENE_IDS) {
+      expect(EN_SCENES[id], `missing EN_SCENES.${id}`).toBeDefined();
+      expect(PREC_ALT_SCENES.find((s) => s.id === id), `missing PT PREC alt scene ${id}`).toBeDefined();
+    }
+  });
+
+  it('keeps block, choice and interlude parity for all four alternative scenes and translates them through sceneInLang', () => {
+    for (const id of PREC_ALT_SCENE_IDS) {
+      const scene = PREC_ALT_SCENES.find((s) => s.id === id)!;
       const en = EN_SCENES[id];
       expect(en, `missing EN scene ${id}`).toBeDefined();
       const e = en;

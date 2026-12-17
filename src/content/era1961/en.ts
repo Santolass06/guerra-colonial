@@ -3149,6 +3149,326 @@ export const EN_SCENES: Record<string, EnScene> = {
       line: 'Mr President, D. Emília asked whether you would like her to read you the newspaper again.',
     },
   },
+  alt_causa_do_rei: {
+    title: 'The King’s Cause',
+    eyebrow: 'Alternative event · Lisbon',
+    dateLabel: 'A drawing room in Lapa, at nightfall',
+    blocks: [
+      'The crisis of authority has given new life to an old cause. In a mansion in Lapa, monarchists of several generations — old Integralists, landowners, a judge of the Council, a professor of law — meet far from the newspapers. They are not many, but they have money, friends in the press and ears in some barracks. They say the Republic no longer knows how to govern itself and that only the Crown can give the country back a legitimate arbiter.',
+      'They speak of the claimant of the House of Braganza, of restoring the monarchy by peaceful means and of a word the country has not heard since 1910: restoration. A former deputy of the National Union and a retired officer exchange glances; they know part of the Government tolerates them and another part despises them.',
+      'Mr President of the Council, we have not come to ask for posts: we have come to offer a way out. The Republic that governs us no longer believes in itself. A King restores legitimacy to the country without a shot. Give us a hearing and the King’s Cause places itself at the service of order.',
+      'The cabinet is divided. Tolerating the King’s Cause gives it a public square and a press; promising a national consultation opens a box nobody knows how to shut; ordering the PIDE to close the mansion humiliates an old right that still thinks itself useful.',
+    ],
+    choices: {
+      tolerar: {
+        label: 'Tolerate the King’s Cause and let it meet in public.',
+        outcome:
+          'The King’s Cause holds a congress in Lisbon and Oporto, with wide press coverage. The country discovers that the Crown has a voice again. Republicans and democrats mobilise against what they call a “restorationist adventure”; in the officers’ messes, some smile and others are indignant. The monarchical question is placed on the table — and it is not the Government that will be able to take it off again.',
+      },
+      consultar: {
+        label: 'Promise a national consultation on restoring the monarchy.',
+        outcome:
+          'The Government announces that it will study “the free pronouncement of the Nation on the form of the State”. Monarchists celebrate; the republican and socialist opposition denounces a manoeuvre to postpone real elections; foreign chancelleries ask for explanations. The consultation is never actually scheduled, but as long as the promise exists, every political battle becomes like disputing a plebiscite on the question of the regime.',
+      },
+      reprimir: {
+        label: 'Order the PIDE to shut down the King’s Cause and arrest the organisers.',
+        outcome:
+          'The PIDE enters the mansion before midnight: arrests, seized papers, an official note that speaks of a “seditious association”. The King’s Cause returns to clandestinity and to drawing rooms; some officers who had cherished it feel the blow as an affront. The Government has shown it does not tremble before an absent King — and is left more alone among those who call themselves its friends.',
+      },
+    },
+    interlude: {
+      days: 'A week later',
+      line: 'Mr President, the dispatches have already gone out. What happened these days is in the report I leave on your desk.',
+    },
+  },
+  alt_greve_do_tejo: {
+    title: 'The strike that stopped the Tagus',
+    eyebrow: 'Alternative event · Lisbon',
+    dateLabel: 'Before dawn, in the shipyards and on the transport network',
+    blocks: [
+      'At dawn, the quays of Lisbon are silent. From Alcântara to Xabregas, crane operators, dockers and tram workers stop work; in Barreiro, the industrial belt joins them. No party claims the strike: it is the clandestine committees, the banned unions, the students handing out leaflets at factory gates who speak. They demand pay rises, the right to strike and trade-union freedom.',
+      '“Workers of Lisbon: we are not asking for charity, we are asking for what we create with our own hands. The Tagus is ours. Nobody goes back to work until the Government answers.” — leaflet of the strike committees',
+      'At noon, the city holds its breath. The PIDE assures everyone it is all the work of the PCP; the Minister of the Economy looks at the trade balance and the idle warehouses; the Army waits for orders. The strike has no single face — and that is what makes it hard to arrest.',
+      'In the office, the telephones do not stop ringing. Civil governors ask for instructions, foreign broadcasters seek news, and every hour that passes without an answer is read in the factories as a sign of weakness. The Government must choose: it can send in the Army, receive the workers, or wait for exhaustion to do the work that politics does not.',
+    ],
+    choices: {
+      reprimir: {
+        label: 'Occupy the shipyards with the Army and arrest the pickets.',
+        outcome:
+          'Soldiers occupy the quays, the pickets are dispersed and two hundred men are detained. Within a few days the shipyards are back at work under watch. The strike is over; the clandestine networks have learned what they already suspected — that the Government answers with troops — and leaflets begin to circulate from hand to hand in the factories. The city does not forget the silence of the quays.',
+      },
+      negociar: {
+        label: 'Receive the pickets and negotiate pay rises and the right to strike.',
+        outcome:
+          'The Government receives a committee of workers with no party flags and signs an agreement: pay rises, the right of assembly and an end to reprisals. It is the first time an illegal strike ends in a signed piece of paper. The press speaks of “new times”; employers and the hardest officers speak of capitulation. The country has realised that the street also knows how to win.',
+      },
+      esperar: {
+        label: 'Let the strike run its course and negotiate with time.',
+        outcome:
+          'The strike lasts eleven days. The workers wring partial gains from it, but exhaustion and lack of money eventually break it. The economy pays the bill; the Government avoids bloodshed and is left with the image of a power that does not know how to decide. In the factories, nobody forgets that there were eleven days when Lisbon stopped.',
+      },
+    },
+    interlude: {
+      days: 'Two weeks later',
+      line: 'Mr President, the dispatches have already gone out. What happened these days is in the report I leave on your desk.',
+    },
+  },
+  alt_igreja_na_rua: {
+    title: 'The Church in the street',
+    eyebrow: 'Alternative event · Oporto',
+    dateLabel: 'Peace procession, after Mass at the cathedral',
+    blocks: [
+      'After Mass at Oporto Cathedral, thousands of people take to the streets. They carry no party flags or portraits of politicians: mothers of soldiers, parish young people, workers and a few priests in black cassocks walk in silence with white handkerchiefs. A document is read from the pulpit and handed out: it calls for “the peace that is possible, the end of censorship and respect for the consciences of Christians”.',
+      'In Lisbon, other parish priests sign it. The PIDE takes note; the hierarchy is divided between those who want to preserve the alliance with the State and those who can no longer bear to see the Church silent. In Rome, the nunciature watches. The regime discovers that its oldest ally has just learned to walk the streets without asking permission.',
+      'At the door of the office, the Minister of the Interior asks whether this is a procession or a demonstration. Nobody knows how to answer. What is known is that the police cannot arrest thousands of people with white handkerchiefs without the whole world seeing — and that the Government can no longer count on the Church as it once did.',
+      'We have not come to do politics. We have come to say that Christ does not order killing in the name of the Fatherland. If that is subversion, then the Gospel is subversive.',
+    ],
+    choices: {
+      dialogar: {
+        label: 'Receive a delegation of Catholics and promise to review censorship of the Catholic press.',
+        outcome:
+          'The Government receives priests and laypeople and promises to end prior censorship of Catholic newspapers. The hierarchy calms tempers; the procession’s document is now quoted from every pulpit as a recognised voice. Nationalists accuse the Government of weakness; young Catholics discover that they too are a civic force.',
+      },
+      proibir: {
+        label: 'Ban the procession and escort churches with police.',
+        outcome:
+          'Police surround the cathedral and block the procession from leaving. Priests read the document inside the church; photographs of officers at church doors go round the world. The hierarchy protests in writing, Catholics feel the affront and the conflict between Church and State hardens. The Government may have won the street for a day; it has lost pulpits for many years.',
+      },
+      tolerar: {
+        label: 'Let the procession pass in silence.',
+        outcome:
+          'The procession moves through the streets of Oporto without a single minister commenting. The bishops thank the Government for its prudence; the PIDE files away names. The image of thousands of Catholics in the street against the war remains in the foreign press — and in the memory of those who were there.',
+      },
+    },
+    interlude: {
+      days: 'A week later',
+      line: 'Mr President, the dispatches have already gone out. What happened these days is in the report I leave on your desk.',
+    },
+  },
+  alt_colonos_levantados: {
+    title: 'The settlers rise',
+    eyebrow: 'Alternative event · Luanda',
+    dateLabel: 'Settlers’ assembly, in the hall of the Commercial Association',
+    blocks: [
+      'In Luanda and Nova Lisboa, settlers’ associations and the province’s newspapers call emergency assemblies. There is talk of treason: they say Lisbon is preparing to hand the provinces over to the “terrorists”; that it was the settlers who raised that land with their own hands; that they accept neither autonomy nor negotiations. A Settlers’ Junta is formed — merchants, farmers, former officials — announcing a march and civil disobedience until Lisbon “gives guarantees”.',
+      'In the hall, a few uniformed officials and officers of the garrison watch in silence. The Governor telegraphs Lisbon: there are settlers demanding “a government of the province” and others speaking of a march on the capital. The Army watches, waiting to learn which side order is on.',
+      'In Lisbon, the telegram passes from hand to hand. It is known that the province cannot be governed against the settlers, but also that the Government’s word cannot be contradicted in public. And yet, if the settlers win, who is left to govern Angola and Mozambique?',
+      'As long as one settler stands, Angola will not be surrendered. It is not Lisbon that decides whether we stay or leave: it is the blood we have put into this soil.',
+    ],
+    choices: {
+      firme: {
+        label: 'Reassert the Government’s authority and arrest the ringleaders.',
+        outcome:
+          'The PIDE and the Army detain the Junta’s leaders and cancel the march. The settlers go back to their business grumbling; the Luanda press is forced to publish the official note. The officers who attended the assembly did not like what they saw — or what they did. But Lisbon’s authority has remained intact, for now.',
+      },
+      negociar: {
+        label: 'Negotiate with the settlers: promise them representation and protection of their property.',
+        outcome:
+          'A mediator sent from Lisbon promises seats on the provincial councils and guarantees for property. The settlers cancel the march, but hand over a “Charter of Luanda” with conditions. It seems the country is now governed with the permission of those who call themselves threatened; reforms are put on hold and, in the courts and the shops, everyone takes note of who is in charge in the province.',
+      },
+      ceder: {
+        label: 'Suspend autonomy and declare that the Overseas territories remain Portuguese.',
+        outcome:
+          'Lisbon backs down. Autonomy is suspended “pending further study” and the Government reaffirms that the Overseas territories are Portugal. The settlers applaud standing; the foreign press speaks of a Government that bends to pressure from settlers armed with newspapers. The word given in Lisbon lies in tatters — and across the border, the movements celebrate proof that Lisbon only yields when it is afraid.',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, the dispatches have already gone out. What happened these days is in the report I leave on your desk.',
+    },
+  },
+  alt_frente_democratica: {
+    title: 'The Democratic Front',
+    eyebrow: 'Alternative event · Lisbon',
+    dateLabel: 'Hall of the Commercial Association, a Sunday afternoon',
+    blocks: [
+      'In a hall in Lisbon, representatives of the republican opposition, progressive Catholics, socialists, independent monarchists and students approve a common document: “Programme for Democracy”. They demand free elections, freedom of expression and association, amnesty for political prisoners, autonomy for the provinces and a negotiated peace. They call it the Democratic Front.',
+      'The PIDE takes notes at the door; the press is divided between silence and innuendo; in foreign chancelleries, someone writes a report. For the first time in many years, the opposition speaks almost with a single voice — and the Government knows that one common voice is harder to divide than ten separate ones.',
+      'In the corridors of the office, some speak of opening negotiations with the Front to split it; others of detaining it before it grows. The President of the Republic asks for information; the Army, for calm. One thing is certain: if the Democratic Front leaves that room with a common programme, Portuguese politics will never be the same again.',
+      'We are not asking for the country to fall: we are asking for the country to be able to choose. If this Government believes in the nation it claims to defend, let it speak freely.',
+    ],
+    choices: {
+      legalizar: {
+        label: 'Tolerate the Democratic Front and open negotiations with the opposition.',
+        outcome:
+          'The hall fills up; the Front holds rallies and the Government opens “talks” with a committee of notables. Some restrictions on the press are lifted, the oldest prisoners are released. The hardliners of the Army and the National Union speak of capitulation. Abroad, Portugal begins to be seen differently — and inside the country, the Front becomes living proof that civil society also makes history.',
+      },
+      dialogar: {
+        label: 'Receive a delegation from the Front and promise to study the programme.',
+        outcome:
+          'The Government receives the delegation, hears the programme and promises to “study it carefully”. There are no arrests or fundamental changes, but the opposition leaves the meeting with what it lacked most: respectability. The time gained by the Government is also time gained by the Front, which sets up committees and begins to look like an alternative government waiting for its hour.',
+      },
+      reprimir: {
+        label: 'Detain the leaders and shut down the Democratic Front.',
+        outcome:
+          'The PIDE detains the leaders and closes the hall. The Front goes underground and its programme begins to circulate on typewritten sheets; students and workers respond with partial strikes and protests. The foreign press speaks of repression. Moderates lose ground and the most radical gain it — and the Government is left with an opposition it can no longer listen to, but can no longer ignore either.',
+      },
+    },
+    interlude: {
+      days: 'A week later',
+      line: 'Mr President, the dispatches have already gone out. What happened these days is in the report I leave on your desk.',
+    },
+  },
+  alt_liga_da_nacao: {
+    title: 'The League of the Nation',
+    eyebrow: 'Alternative event · Coimbra',
+    dateLabel: 'League of the Nation march, from the university square to the centre',
+    blocks: [
+      'A new movement appears in Coimbra and spreads to Lisbon: the League of the Nation, led by former Integralists, young nationalists and discontented officers, promises to “defend the Overseas territories and the soul of Portugal” against the “surrenderists” who, they say, govern in Lisbon. The green shirts and the marches recall older times. They demand the resignation of the reformers, an end to any negotiation and a “renewed Estado Novo”.',
+      'Some members of the National Union finance their posters; uniformed officers watch the parades from afar. They are not yet illegal. Their presence in the street puts pressure on the Government and fills the moderate right with silence, unsure whether to fight them or use them.',
+      'The League grows to the rhythm of the reforms the Government announces — and every reform that retreats is a victory it claims as its own. To let it march is to recognise that the street also belongs to the enemies of opening; to ban it is to risk having part of its own base against it. The Government will have to choose what to do with this right that no longer asks permission.',
+      'They have given us a country on its knees and call it progress. We say: not an inch of land, not a crumb of sovereignty. All of Portugal, or nothing.',
+    ],
+    choices: {
+      proibir: {
+        label: 'Dissolve the League of the Nation and arrest the organisers.',
+        outcome:
+          'The police close the headquarters and detain the main leaders. There are protests in Coimbra and some officers complain under their breath. The Government reasserts its authority — and sends a clear signal to the nationalist fringes that the street is not theirs. The League’s networks, however, do not disappear: they merely change house and name.',
+      },
+      tolerar: {
+        label: 'Tolerate the League of the Nation and let it march.',
+        outcome:
+          'The League marches down Lisbon’s Baixa at parade step, to cries of “All of Portugal”. The Government watches without intervening. In the universities and working-class neighbourhoods there are clashes between League youths and left-wing students; the foreign press speaks of a regime that no longer controls its own extremists. With each passing day, the Government looks smaller than the street.',
+      },
+      canalizar: {
+        label: 'Channel the League into the National Union and promise firmness in the Overseas territories.',
+        outcome:
+          'The Government integrates the League’s leaders into the National Union youth and receives them at the Ministry. In return, it reaffirms sovereignty over the Overseas territories and promises a “firm hand” against subversion. The reformist wing feels the brakes; the settlers, relief; the nationalists, that the State has recognised their worth. The League stops marching against the Government: it now marches beside it.',
+      },
+    },
+    interlude: {
+      days: 'Two weeks later',
+      line: 'Mr President, the dispatches have already gone out. What happened these days is in the report I leave on your desk.',
+    },
+  },
+  prec_restauracao: {
+    title: 'The Crown as a way out',
+    eyebrow: 'Alternative event · Lisbon',
+    dateLabel: 'Hall of a mansion in Lapa, a night of crisis',
+    blocks: [
+      'With the country divided between the revolution of the streets and the barracks, an unusual delegation knocks at the door of São Bento: monarchists of several generations, former Integralists, notables and two retired officers. They say neither the Republic of parties nor military dictatorship can give Portugal stability. They propose a “solution from above”: a King as national arbiter or, if the Crown frightens people too much, a soldier-President with exceptional powers.',
+      'The memory of 1910 still divides the country, but fear of civil war weighs more than the old quarrel between monarchists and republicans. The conservatives promise support in the chambers and barracks; the monarchists guarantee money and press. The left and the republican parties have already announced demonstrations for the next day.',
+      'Mr President, we have not come to restore the past: we have come to prevent the abyss. A King or a strong President gives the country back an arbiter nobody disputes. Without that, in a month Portugal will be at war with itself.',
+      'The cabinet is divided. Accepting monarchical restoration means breaking with the Republic of 1910 and with the left; choosing a strong presidency means keeping the republican façade with a power above the parties; refusing means betting on democratic legality — and facing those who control the streets and some military units.',
+    ],
+    choices: {
+      restauracao: {
+        label: 'Accept the restoration of the monarchy as an authority of national arbitration.',
+        outcome:
+          'The Government announces the opening of talks to restore the monarchy, “as guarantor of national unity”. Monarchists celebrate; the republican parties denounce an institutional coup d’État; the moderate barracks accept the solution as the lesser evil. Within a few days, Portugal ceases to be a republic — without anyone having voted for it.',
+      },
+      presidencia_forte: {
+        label: 'Accept a strong Presidency, republican and military, above the parties.',
+        outcome:
+          'The cabinet drafts a constitutional reform giving the President powers to dismiss governments, dissolve assemblies and legislate by decree. The republican form is kept; power concentrates in Belém. Conservatives applaud, the left speaks of a “republican monarchy” and the country enters a path of stability without freedom.',
+      },
+      republica_legal: {
+        label: 'Reject the solution from above and reaffirm the democratic Republic.',
+        outcome:
+          'The Government receives the delegation and answers with the Constitution in hand: there will be no King and no strong President without a popular vote. The monarchists withdraw offended; the conservatives accuse the Government of naivety; the left and the republicans breathe again. Portuguese democracy wins an important battle — and keeps losing streets to those who do not believe in it.',
+      },
+    },
+    interlude: {
+      days: 'A week later',
+      line: 'Mr President, the dispatches have already gone out. What happened these days is in the report I leave on your desk.',
+    },
+  },
+  prec_ordem_conservadora: {
+    title: 'The March of the Silent Majority',
+    eyebrow: 'Alternative event · Braga',
+    dateLabel: 'March of the silent majority, between the cathedral and the centre',
+    blocks: [
+      'After Mass, Braga fills with people from all over the North: Catholic families, retornados from Angola and Mozambique, small traders, farmers, young people with white handkerchiefs. It is not a party that summons them: it is the parishes, the retornados’ associations and the local councils. They demand “order, bread and respect for Christian Portugal” — and an end to occupations, revolutionary commissions and anti-clerical campaigns.',
+      'At the head of the march, mayors and priests hand over a memorandum: they demand a Government of national unity to put an end to the “revolutionary chaos”, protect property and guarantee religious freedoms. Some groups shout slogans against the PCP and the MFA; the police and the Guard watch. In Lisbon, the moderate barracks ask whether this is not the “silent majority” that was missing.',
+      'Mr President, we have not come to ask for dictatorship: we have come to ask for order. The people of the North want to work, pray and live in peace. If the Government does not give them that, there will be those who promise it to them — and it will not be with democratic scruples.',
+      'The Government can support the “silent majority” and govern to its right, defend democratic legality and protect the threatened left, or negotiate a pact of social peace in the North with bishops and mayors.',
+    ],
+    choices: {
+      ordem_restaurada: {
+        label: 'Support the march and govern with the silent majority.',
+        outcome:
+          'The Government aligns with the “silent majority”: it suspends occupations, reviews the workers’ commissions and promises order. The North applauds; the radical left and the PCP speak of a reactionary coup and mobilise the factories. Portugal enters a spiral of confrontation between a conservative Government and a left that no longer believes in the ballot box.',
+      },
+      legalidade_norte: {
+        label: 'Defend democratic legality and protect all parties.',
+        outcome:
+          'The Government recognises the right to demonstrate, but refuses the ultimatum and orders the protection of left-wing headquarters against attacks. The moderate bishops support restraint; the most radicalised groups in the North consider themselves betrayed. Democracy withstands the pressure — but parishes and barracks begin to look on Lisbon as an enemy.',
+      },
+      pacto_norte_alt: {
+        label: 'Negotiate a pact of social peace in the North with bishops and mayors.',
+        outcome:
+          'The Government receives a delegation of bishops, mayors and retornados’ associations and signs a pact: the parishes condemn violence, the Government suspends collective accusations and creates employment programmes in the North. The march dissolves without incident. Not everyone is satisfied, but for now the country avoids a war between the North and Lisbon.',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, the dispatches have already gone out. What happened these days is in the report I leave on your desk.',
+    },
+  },
+  prec_republica_popular: {
+    title: 'All Power to the Workers',
+    eyebrow: 'Alternative event · Lisbon',
+    dateLabel: 'Plenary of the workers’ commissions, in the shipyards',
+    blocks: [
+      'In the shipyards of the South Bank, delegates of workers’ commissions, COPCON soldiers, PCP militants and members of the far left approve a motion already circulating throughout the country: “All power to the workers’ commissions and to the revolutionary MFA”. They say elections and the Constituent Assembly are bourgeois institutions; that the revolution will only win if power passes from the ballot box to the workplaces and the barracks.',
+      'It is not a classic military coup: it is a movement from below, rooted in the factories, the neighbourhoods and Army units. The moderate parties, the Church and the retornados watch in dread; Western chancelleries already speak of a “second Cuba”. The Government must decide whether to ride this movement, contain it or turn it into a new regime.',
+      'Mr President, for fifty years they told us that politics was for the doctors. Now that we know how to read, we want to decide. The factories are ours, the land belongs to those who work it, and power must be where the work is.',
+      'The Government chooses between approving popular power, containing the radicals or negotiating a compromise that recognises social gains without handing the State over to the commissions.',
+    ],
+    choices: {
+      poder_popular: {
+        label: 'Approve popular power and subordinate elections to the commissions.',
+        outcome:
+          'The Government recognises the workers’ commissions as the basis of power and postpones elections until “after the victory of the revolution”. The revolutionary left celebrates in ecstasy; the moderate parties and the Church are silenced or go underground. Portugal enters an experience of popular democracy that no Western country recognises — and which does not yet know whether it will last.',
+      },
+      conter_radicais: {
+        label: 'Contain the radicals: recognise social gains within the law.',
+        outcome:
+          'The Government keeps the nationalisations and workers’ rights, but subjects the commissions to the law and guarantees elections. The most radical commissions speak of betrayal; the moderate parties and the officers of the Group of the Nine breathe again. The revolution continues within the democratic framework — for now.',
+      },
+      acordo_trabalhadores: {
+        label: 'Negotiate a social pact with the commissions and the parties.',
+        outcome:
+          'The Government summons the commissions, the unions and the parties to a social pact table: wages, employment, agrarian reform with compensation and confirmation of the elections. Neither the radicals nor the right are satisfied, but the country gains a truce and a possible Constitution.',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, the dispatches have already gone out. What happened these days is in the report I leave on your desk.',
+    },
+  },
+  prec_guerra_civil: {
+    title: 'The Divided Country',
+    eyebrow: 'Alternative event · Roads of the North',
+    dateLabel: 'November 1975 · barricades and halted trains',
+    blocks: [
+      'The country divides into maps nobody drew. In the North and Centre, armed anti-communist groups control roads and small towns, receive support from landowners and part of the clergy, and attack buses and left-wing headquarters. In Lisbon and the Alentejo, workers’ commissions and left-wing militias occupy factories, search cars and detain “reactionaries”. Between the two, the Guard and the Army split into units that no longer all obey the same command.',
+      'These are no longer merely attacks attributed to clandestine networks such as the ELP or the MDLP: they are open clashes, hostages, halted trains, towns on the brink of declaring themselves autonomous. The Government receives contradictory reports: in Braga, mayors ask for protection against “the communists”; in Setúbal, commissions demand weapons against “the fascists”. The country is heading for civil war unless someone stops the spiral.',
+      '“There is no monopoly of the State’s force in several municipalities of the North and Centre. Armed groups of opposite sign challenge one another on national roads; the civilian population is between two fires. A situation liable to degenerate into widespread armed conflict in the coming weeks.” — confidential report',
+      'The Government can propose a Government of national unity that disarms both sides, decree martial law and crush one of the camps by force, or recognise the power of the commissions and the popular militias. Each path saves one part of the country and loses the other.',
+    ],
+    choices: {
+      unidade_nacional: {
+        label: 'Form a Government of national unity and disarm the armed groups.',
+        outcome:
+          'The Government brings PS, PPD, CDS, PCP and moderate officers together in an emergency pact: surrender of weapons, local truces, an Army presence on the roads and a common minimum programme until the elections. It is not a perfect peace: there are arrests, suspicions and groups that do not hand over their weapons. But the train between Lisbon and Oporto runs again — and the country narrowly avoids civil war.',
+      },
+      lei_marcial: {
+        label: 'Decree martial law and crush the armed groups and the militias.',
+        outcome:
+          'The Army, under the command of moderate officers, occupies the roads and disarms both sides. The left-wing militias are dissolved, the commissions occupied and the anti-communist groups pursued — when not integrated as auxiliaries of order. Violence falls, but the country remains under a state of siege and democracy is postponed: order has won by force, not by law.',
+      },
+      autogestao: {
+        label: 'Recognise the power of the commissions and the popular militias against reaction.',
+        outcome:
+          'The Government arms the commissions, legalises the popular militias and launches an offensive against the anti-communist networks of the North. Oporto and Braga are surrounded by militias; there is fighting in several cities. The left speaks of victory; the country enters a spiral of violence very close to civil war — and neither side seems able to stop it.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, the dispatches have already gone out. What happened these days is in the report I leave on your desk.',
+    },
+  },
 };
 
 export const EN_OPERATIONS: Record<string, { name: string; blurb: string; note: string }> = {
