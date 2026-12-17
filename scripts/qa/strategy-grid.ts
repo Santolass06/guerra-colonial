@@ -1,6 +1,7 @@
 import { runProfile, type Profile } from './engine-runner';
 import { REFORM_PICKS, HARDLINE_PICKS } from './profiles';
 import { computeSuccessor, coupRisk } from '../../src/content/era1961/endings';
+import { MAX_TROPAS_ANGOLA } from '../../src/sim/engine';
 
 const sceneSets: Record<string, { picks: Record<string, string>; defaultPick?: 'first' | 'last' }> = {
   reform: { picks: REFORM_PICKS },
@@ -18,7 +19,7 @@ const warPlans: Record<string, Pick<Profile, 'contingente' | 'ops'>> = {
   passive: { contingente: () => 0, ops: 'none' },
   modest: { contingente: (t) => (t === 0 ? 15 : t === 1 ? 5 : 0), ops: 'none' },
   'modest+ops': { contingente: (t) => (t === 0 ? 15 : t === 1 ? 5 : 0), ops: 'historical' },
-  'max-exhaust': { contingente: () => 30, ops: 'all' },
+  'max-exhaust': { contingente: (_t, s) => Math.max(0, Math.min(15, Math.floor((MAX_TROPAS_ANGOLA - s.theatres.angola.tropas) / 5) * 5)), ops: 'all' },
 };
 
 const rows: string[] = [];

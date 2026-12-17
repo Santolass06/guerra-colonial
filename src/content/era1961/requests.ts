@@ -63,16 +63,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral de Angola',
     portrait: 'tavares',
     title: 'A picada entre Uíge e Sanza Pombo',
-    summary: '150 milhares de contos para abrir a picada Uíge–Sanza Pombo e guarnecer doze sanzalas.',
+    summary: '225 milhares de contos para abrir a picada Uíge–Sanza Pombo e guarnecer doze sanzalas.',
     letter: [
-      'Senhor Presidente, o Norte está cortado por falta de estradas. A UPA chega a Sanza Pombo numa noite; a minha coluna leva duas semanas. Peço 150 milhares de contos para abrir sessenta quilómetros de picada entre Uíge e Sanza Pombo, com pontões e doze sanzalas guarnecidas.',
+      'Senhor Presidente, o Norte está cortado por falta de estradas. A UPA chega a Sanza Pombo numa noite; a minha coluna leva duas semanas. Peço 225 milhares de contos para abrir sessenta quilómetros de picada entre Uíge e Sanza Pombo, com pontões e doze sanzalas guarnecidas.',
       'Não lhe prometo que resolve a guerra. Prometo-lhe que, quando a coluna chegar, já lá não encontra cinza.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 150 milhares de contos',
-        cost: 150,
+        label: 'Conceder os 225 milhares de contos',
+        cost: 225,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 2.5, equipamento: 3 }, meters: { autoridade: 1 } },
@@ -90,8 +90,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 75 milhares',
-        cost: 75,
+        label: 'Conceder em parte — 115 milhares',
+        cost: 115,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 1, equipamento: 1.5 } },
@@ -136,16 +136,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Comandante das forças em Angola',
     portrait: 'liborio',
     title: 'Helicópteros e aviação de transporte',
-    summary: '120 milhares de contos para helicópteros e aviões de transporte no Norte.',
+    summary: '180 milhares de contos para helicópteros e aviões de transporte no Norte.',
     letter: [
-      'Senhor Presidente, os meus soldados vão a pé e os feridos voltam às costas dos camaradas. Peço 120 milhares de contos para helicópteros e aviões de transporte: uma hora de voo vale uma semana de coluna.',
+      'Senhor Presidente, os meus soldados vão a pé e os feridos voltam às costas dos camaradas. Peço 180 milhares de contos para helicópteros e aviões de transporte: uma hora de voo vale uma semana de coluna.',
       'Com aviação, chego às sanzalas atacadas no mesmo dia. Sem ela, chego para enterrar os mortos.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 120 milhares de contos',
-        cost: 120,
+        label: 'Conceder os 180 milhares de contos',
+        cost: 180,
         consequence: {
           delay: 2,
           effects: { angola: { equipamento: 6, guerrilha: -2 }, meters: { exercito: 1 } },
@@ -163,8 +163,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 60 milhares',
-        cost: 60,
+        label: 'Conceder em parte — 90 milhares',
+        cost: 90,
         consequence: {
           delay: 2,
           effects: { angola: { equipamento: 2.5, guerrilha: -1 } },
@@ -174,7 +174,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Comandante das forças em Angola',
             portrait: 'liborio',
             paragraphs: [
-              'Senhor Presidente, com 60 milhares comprei dois aviões de transporte e aluguei uma pista. Servem para levar mantimentos e ordens; não servem para tirar feridos do mato.',
+              'Senhor Presidente, com 90 milhares comprei dois aviões de transporte e aluguei uma pista. Servem para levar mantimentos e ordens; não servem para tirar feridos do mato.',
               'Ficámos com metade do que pedi. Também ficámos com metade das ilusões.',
             ],
           },
@@ -209,16 +209,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Missionário no Norte de Angola',
     portrait: 'padre',
     title: 'Telhados e medicamentos para três missões',
-    summary: '70 milhares de contos para telhados, medicamentos e protecção das missões do Norte.',
+    summary: '105 milhares de contos para telhados, medicamentos e protecção das missões do Norte.',
     letter: [
       'Senhor Presidente, tenho três missões no Norte, entre Uíge e o Congo. Faltam telhas, quinino e leite em pó; e faltam homens que garantam que as sanzalas vizinhas não são queimadas por ninguém — nem por uns, nem pelos outros.',
-      'Peço 70 milhares de contos. Não é caridade: é a única presença do Estado que aquela gente vê há anos.',
+      'Peço 105 milhares de contos. Não é caridade: é a única presença do Estado que aquela gente vê há anos.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 70 milhares de contos',
-        cost: 70,
+        label: 'Conceder os 105 milhares de contos',
+        cost: 105,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 1.5 }, meters: { internacional: 0.5 } },
@@ -236,8 +236,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 35 milhares',
-        cost: 35,
+        label: 'Conceder em parte — 55 milhares',
+        cost: 55,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 0.5 } },
@@ -247,7 +247,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Missionário no Norte de Angola',
             portrait: 'padre',
             paragraphs: [
-              'Senhor Presidente, 35 milhares deram para telhar duas missões e comprar metade do quinino que pedi. A terceira missão continua com o telhado de palha e as crianças com febre.',
+              'Senhor Presidente, 55 milhares deram para telhar duas missões e comprar metade do quinino que pedi. A terceira missão continua com o telhado de palha e as crianças com febre.',
               'Fico grato pelo que veio. Deus e o senhor saberão o que fazer com o que faltou.',
             ],
           },
@@ -282,16 +282,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professor primário em Malanje',
     portrait: 'mbala',
     title: 'Uma escola em Malanje',
-    summary: '45 milhares de contos para abrir uma escola primária em Malanje e pagar a quatro professores.',
+    summary: '70 milhares de contos para abrir uma escola primária em Malanje e pagar a quatro professores.',
     letter: [
-      'Senhor Presidente, sou professor em Malanje e tenho quarenta e cinco crianças à porta de uma sala que não existe. Peço 45 milhares de contos: um telhado, bancos, livros e o ordenado de quatro professores.',
+      'Senhor Presidente, sou professor em Malanje e tenho quarenta e cinco crianças à porta de uma sala que não existe. Peço 70 milhares de contos: um telhado, bancos, livros e o ordenado de quatro professores.',
       'Há quem lhe diga que ensinar é perigoso. Eu digo-lhe o contrário: é a única coisa que ainda não está do lado de lá.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 45 milhares de contos',
-        cost: 45,
+        label: 'Conceder os 70 milhares de contos',
+        cost: 70,
         effects: { flags: { req_escola_sim: true } },
         consequence: {
           delay: 2,
@@ -301,8 +301,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 25 milhares',
-        cost: 25,
+        label: 'Conceder em parte — 40 milhares',
+        cost: 40,
         consequence: {
           delay: 2,
           effects: { angola: { apoio: 0.8 } },
@@ -312,7 +312,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Professor primário em Malanje',
             portrait: 'mbala',
             paragraphs: [
-              'Senhor Presidente, com 25 milhares abri uma sala com vinte alunos e um professor. Os outros vinte e cinco ficaram à porta.',
+              'Senhor Presidente, com 40 milhares abri uma sala com vinte alunos e um professor. Os outros vinte e cinco ficaram à porta.',
               'É melhor do que nada. Mas não me peça para lhe dizer que é uma escola.',
             ],
           },
@@ -338,16 +338,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Agricultor português no Uíge',
     portrait: 'anacleto',
     title: 'Armas para as milícias do Norte',
-    summary: '70 milhares de contos para armas e munições das milícias de autodefesa do Uíge.',
+    summary: '105 milhares de contos para armas e munições das milícias de autodefesa do Uíge.',
     letter: [
-      'Senhor Presidente, sou lavrador no Uíge, ex-sargento do Exército. Quando a UPA caiu sobre as fazendas, os homens do Norte defenderam-se com caçadeiras e catanas. Peço 70 milhares de contos para armas e munições para as milícias de autodefesa.',
+      'Senhor Presidente, sou lavrador no Uíge, ex-sargento do Exército. Quando a UPA caiu sobre as fazendas, os homens do Norte defenderam-se com caçadeiras e catanas. Peço 105 milhares de contos para armas e munições para as milícias de autodefesa.',
       'Não lhe peço que nos mande soldados — já vi que não chegam a tempo. Peço-lhe que nos deixe defender o que é nosso.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 70 milhares de contos',
-        cost: 70,
+        label: 'Conceder os 105 milhares de contos',
+        cost: 105,
         effects: { flags: { req_milicias_sim: true } },
         consequence: {
           delay: 1,
@@ -366,8 +366,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 35 milhares',
-        cost: 35,
+        label: 'Conceder em parte — 55 milhares',
+        cost: 55,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 0.5, apoio: -0.5 }, meters: { internacional: -0.5 } },
@@ -377,7 +377,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Agricultor português no Uíge',
             portrait: 'anacleto',
             paragraphs: [
-              'Senhor Presidente, 35 milhares deram para armas velhas e para metade das munições que pedi. Os colonos agradecem, mas não esquecem que foram os primeiros a ser atacados.',
+              'Senhor Presidente, 55 milhares deram para armas velhas e para metade das munições que pedi. Os colonos agradecem, mas não esquecem que foram os primeiros a ser atacados.',
               'Ficamos com o que nos mandou. Oxalá não tenha de lhe escrever outra vez a dizer que não bastou.',
             ],
           },
@@ -412,16 +412,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Inspector da PIDE',
     portrait: 'lobo',
     title: 'Rede de informadores em Luanda e no Norte',
-    summary: '50 milhares de contos para uma rede de informadores e postos de escuta em Luanda e no Norte.',
+    summary: '75 milhares de contos para uma rede de informadores e postos de escuta em Luanda e no Norte.',
     letter: [
-      'Senhor Presidente, a polícia política sabe hoje menos do que os inimigos. Peço 50 milhares de contos para montar uma rede de informadores em Luanda e no Norte, com postos de escuta nas estações e nos cais.',
+      'Senhor Presidente, a polícia política sabe hoje menos do que os inimigos. Peço 75 milhares de contos para montar uma rede de informadores em Luanda e no Norte, com postos de escuta nas estações e nos cais.',
       'Sem informação, só nos resta prender depois do estrago feito. Com ela, podemos prender antes.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 50 milhares de contos',
-        cost: 50,
+        label: 'Conceder os 75 milhares de contos',
+        cost: 75,
         effects: { flags: { req_pide_sim: true } },
         consequence: {
           delay: 1,
@@ -440,8 +440,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 25 milhares',
-        cost: 25,
+        label: 'Conceder em parte — 40 milhares',
+        cost: 40,
         consequence: {
           delay: 1,
           effects: { meters: { ordem: 1.2, opiniao: -0.4 } },
@@ -451,7 +451,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Inspector da PIDE',
             portrait: 'lobo',
             paragraphs: [
-              'Senhor Presidente, com 25 milhares montei informadores em Luanda; no Norte, continuamos às cegas. Chegaram-nos rumores de uma reunião nos Dembos, mas ninguém a viu.',
+              'Senhor Presidente, com 40 milhares montei informadores em Luanda; no Norte, continuamos às cegas. Chegaram-nos rumores de uma reunião nos Dembos, mas ninguém a viu.',
               'A ordem cresce devagar, como tudo o que se compra a metade do preço.',
             ],
           },
@@ -543,16 +543,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Comandante das forças em Angola',
     portrait: 'liborio',
     title: 'Guias e soldados angolanos',
-    summary: '60 milhares de contos para recrutar guias e soldados angolanos para as colunas do Norte.',
+    summary: '90 milhares de contos para recrutar guias e soldados angolanos para as colunas do Norte.',
     letter: [
-      'Senhor Presidente, os soldados da metrópole não conhecem estas picadas nem estas línguas. Peço 60 milhares de contos para recrutar guias e soldados angolanos: homens que sabem onde estão as sanzalas e por onde se atravessam os rios.',
+      'Senhor Presidente, os soldados da metrópole não conhecem estas picadas nem estas línguas. Peço 90 milhares de contos para recrutar guias e soldados angolanos: homens que sabem onde estão as sanzalas e por onde se atravessam os rios.',
       'Com eles, as colunas andam depressa e erram menos. Sem eles, andamos às cegas — e pagamos com vidas.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 60 milhares de contos',
-        cost: 60,
+        label: 'Conceder os 90 milhares de contos',
+        cost: 90,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 2, equipamento: 1 }, meters: { exercito: 0.5 } },
@@ -570,8 +570,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 30 milhares',
-        cost: 30,
+        label: 'Conceder em parte — 45 milhares',
+        cost: 45,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 0.8, equipamento: 0.4 } },
@@ -581,7 +581,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Comandante das forças em Angola',
             portrait: 'liborio',
             paragraphs: [
-              'Senhor Presidente, com 30 milhares alistei guias para metade das colunas. Essas andam depressa; as outras continuam a andar às cegas, e uma delas perdeu um dia inteiro num cruzamento de picadas.',
+              'Senhor Presidente, com 45 milhares alistei guias para metade das colunas. Essas andam depressa; as outras continuam a andar às cegas, e uma delas perdeu um dia inteiro num cruzamento de picadas.',
               'Fizemos o que os escudos deram. A outra metade do Norte continua à espera de olhos.',
             ],
           },
@@ -616,16 +616,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Missionário no Norte de Angola',
     portrait: 'padre',
     title: 'Mantimentos para os refugiados do Norte',
-    summary: '80 milhares de contos para mantimentos, cobertores e medicamentos a famílias fugidas das sanzalas.',
+    summary: '120 milhares de contos para mantimentos, cobertores e medicamentos a famílias fugidas das sanzalas.',
     letter: [
-      'Senhor Presidente, há milhares de pessoas fugidas das sanzalas do Norte, acampadas à volta de Luanda e de Uíge, sem telhado nem comida. As chuvas começam dentro de semanas. Peço 80 milhares de contos para mantimentos, cobertores e medicamentos.',
+      'Senhor Presidente, há milhares de pessoas fugidas das sanzalas do Norte, acampadas à volta de Luanda e de Uíge, sem telhado nem comida. As chuvas começam dentro de semanas. Peço 120 milhares de contos para mantimentos, cobertores e medicamentos.',
       'Não lhe peço para salvar a guerra. Peço-lhe para salvar esta estação das chuvas.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 80 milhares de contos',
-        cost: 80,
+        label: 'Conceder os 120 milhares de contos',
+        cost: 120,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 1.5 }, meters: { internacional: 0.5, opiniao: 0.5 } },
@@ -643,8 +643,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 40 milhares',
-        cost: 40,
+        label: 'Conceder em parte — 60 milhares',
+        cost: 60,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 0.6 }, meters: { opiniao: 0.2 } },
@@ -654,7 +654,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Missionário no Norte de Angola',
             portrait: 'padre',
             paragraphs: [
-              'Senhor Presidente, 40 milhares deram para telhar dois acampamentos e comprar metade dos cobertores. Nas filas à porta, ficaram as mulheres com filhos pequenos e os velhos sem família.',
+              'Senhor Presidente, 60 milhares deram para telhar dois acampamentos e comprar metade dos cobertores. Nas filas à porta, ficaram as mulheres com filhos pequenos e os velhos sem família.',
               'Fico grato pelo que veio. Não lhe escondo o que faltou.',
             ],
           },
@@ -691,16 +691,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral e Comandante-Chefe de Angola',
     portrait: 'deslandes',
     title: 'Postos médicos e escolas no Norte',
-    summary: '100 milhares de contos para quatro postos médicos e escolas rurais nas zonas reconquistadas do Norte.',
+    summary: '150 milhares de contos para quatro postos médicos e escolas rurais nas zonas reconquistadas do Norte.',
     letter: [
-      'Senhor Presidente, reconquistámos povoações, mas o Estado ainda não entrou nelas: não há médico, não há escola, não há quem registe um nascimento. Peço 100 milhares de contos para quatro postos médicos e escolas rurais no Norte.',
+      'Senhor Presidente, reconquistámos povoações, mas o Estado ainda não entrou nelas: não há médico, não há escola, não há quem registe um nascimento. Peço 150 milhares de contos para quatro postos médicos e escolas rurais no Norte.',
       'Uma povoação com médico e escola é uma povoação que não volta a chamar a UPA.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 100 milhares de contos',
-        cost: 100,
+        label: 'Conceder os 150 milhares de contos',
+        cost: 150,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 2, controlo: 1 }, meters: { internacional: 0.5 } },
@@ -718,8 +718,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 50 milhares',
-        cost: 50,
+        label: 'Conceder em parte — 75 milhares',
+        cost: 75,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 0.9, controlo: 0.4 } },
@@ -729,7 +729,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Governador-Geral e Comandante-Chefe de Angola',
             portrait: 'deslandes',
             paragraphs: [
-              'Senhor Presidente, com 50 milhares abri um posto médico em Uíge e deixei as escolas para melhor ocasião. As consultas enchem-se; as crianças continuam sem aula.',
+              'Senhor Presidente, com 75 milhares abri um posto médico em Uíge e deixei as escolas para melhor ocasião. As consultas enchem-se; as crianças continuam sem aula.',
               'Foi metade do que pedi. Também é metade do que o Norte precisa.',
             ],
           },
@@ -764,16 +764,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professor primário em Malanje',
     portrait: 'mbala',
     title: 'Livros e lanternas para as escolas',
-    summary: '35 milhares de contos para livros, lanternas e material escolar em Malanje.',
+    summary: '55 milhares de contos para livros, lanternas e material escolar em Malanje.',
     letter: [
       'Senhor Presidente, escrevo de novo de Malanje. As escolas que existem precisam de livros, de giz e de lanternas para estudar à noite; e há quem queira abrir uma segunda sala.',
-      'Peço 35 milhares de contos. Não para mim: para as crianças que ainda têm de partilhar um livro entre cinco.',
+      'Peço 55 milhares de contos. Não para mim: para as crianças que ainda têm de partilhar um livro entre cinco.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 35 milhares de contos',
-        cost: 35,
+        label: 'Conceder os 55 milhares de contos',
+        cost: 55,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 1 }, meters: { economia: 0.3 } },
@@ -791,8 +791,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 20 milhares',
-        cost: 20,
+        label: 'Conceder em parte — 30 milhares',
+        cost: 30,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 0.4 } },
@@ -802,7 +802,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Professor primário em Malanje',
             portrait: 'mbala',
             paragraphs: [
-              'Senhor Presidente, 20 milhares deram para comprar doze livros e seis lanternas. Um livro para cada três alunos; à noite, estuda-se por turnos.',
+              'Senhor Presidente, 30 milhares deram para comprar doze livros e seis lanternas. Um livro para cada três alunos; à noite, estuda-se por turnos.',
               'É pouco, e é nosso. Obrigado por não se ter esquecido de Malanje.',
             ],
           },
@@ -839,16 +839,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Agricultor português no Uíge',
     portrait: 'anacleto',
     title: 'Estradas para escoar a produção do Norte',
-    summary: '90 milhares de contos para reparar pontes e estradas nas zonas de colonização do Uíge.',
+    summary: '135 milhares de contos para reparar pontes e estradas nas zonas de colonização do Uíge.',
     letter: [
-      'Senhor Presidente, as fazendas que ficaram de pé têm café e algodão para escoar, mas as pontes foram rebentadas e os camiões não passam. Peço 90 milhares de contos para reparar pontes e estradas no Uíge.',
+      'Senhor Presidente, as fazendas que ficaram de pé têm café e algodão para escoar, mas as pontes foram rebentadas e os camiões não passam. Peço 135 milhares de contos para reparar pontes e estradas no Uíge.',
       'Quem tem terra e estrada tem razão para ficar. Quem não tem, vende e vai-se.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 90 milhares de contos',
-        cost: 90,
+        label: 'Conceder os 135 milhares de contos',
+        cost: 135,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 1.5 }, meters: { economia: 0.8, autoridade: 0.5 } },
@@ -866,8 +866,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 45 milhares',
-        cost: 45,
+        label: 'Conceder em parte — 70 milhares',
+        cost: 70,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 0.5 }, meters: { economia: 0.3 } },
@@ -877,7 +877,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Agricultor português no Uíge',
             portrait: 'anacleto',
             paragraphs: [
-              'Senhor Presidente, 45 milhares deram para compor uma ponte e meia estrada. O café chega ao porto com duas semanas de atraso e metade fica por escoar.',
+              'Senhor Presidente, 70 milhares deram para compor uma ponte e meia estrada. O café chega ao porto com duas semanas de atraso e metade fica por escoar.',
               'Melhor do que nada, dizem os colonos. Mas ainda há famílias a fazer as malas.',
             ],
           },
@@ -968,16 +968,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral e Comandante-Chefe de Angola',
     portrait: 'deslandes',
     title: 'Camiões e estradas para o Leste',
-    summary: '110 milhares de contos para estradas e camiões que liguem o Norte ao Leste de Angola.',
+    summary: '165 milhares de contos para estradas e camiões que liguem o Norte ao Leste de Angola.',
     letter: [
-      'Senhor Presidente, a guerrilha muda-se para o Leste e nós continuamos com as estradas do Norte. Peço 110 milhares de contos para abrir caminho e comprar camiões para o Leste.',
+      'Senhor Presidente, a guerrilha muda-se para o Leste e nós continuamos com as estradas do Norte. Peço 165 milhares de contos para abrir caminho e comprar camiões para o Leste.',
       'Quem chega primeiro fica com o terreno. Quem chega depois encontra a bandeira do inimigo.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 110 milhares de contos',
-        cost: 110,
+        label: 'Conceder os 165 milhares de contos',
+        cost: 165,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 2, equipamento: 2 } },
@@ -995,8 +995,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 55 milhares',
-        cost: 55,
+        label: 'Conceder em parte — 85 milhares',
+        cost: 85,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 0.8, equipamento: 0.8 } },
@@ -1006,7 +1006,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Governador-Geral e Comandante-Chefe de Angola',
             portrait: 'deslandes',
             paragraphs: [
-              'Senhor Presidente, 55 milhares compraram quatro camiões e abriram metade do caminho para o Leste. A outra metade continua por abrir, e a guerrilha já lá chegou primeiro.',
+              'Senhor Presidente, 85 milhares compraram quatro camiões e abriram metade do caminho para o Leste. A outra metade continua por abrir, e a guerrilha já lá chegou primeiro.',
               'Ficámos com a iniciativa em metade do terreno.',
             ],
           },
@@ -1041,16 +1041,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Missionário no Norte de Angola',
     portrait: 'padre',
     title: 'Uma enfermaria para o Norte',
-    summary: '60 milhares de contos para uma enfermaria e uma escola de enfermeiras em Uíge.',
+    summary: '90 milhares de contos para uma enfermaria e uma escola de enfermeiras em Uíge.',
     letter: [
-      'Senhor Presidente, as missões do Norte enchem-se de doentes que não têm onde ser tratados. Peço 60 milhares de contos para uma enfermaria em Uíge e para ensinar raparigas da terra a tratar dos seus.',
+      'Senhor Presidente, as missões do Norte enchem-se de doentes que não têm onde ser tratados. Peço 90 milhares de contos para uma enfermaria em Uíge e para ensinar raparigas da terra a tratar dos seus.',
       'Não lhe peço médicos: peço-lhe gente da terra, que fique quando nós nos formos.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 60 milhares de contos',
-        cost: 60,
+        label: 'Conceder os 90 milhares de contos',
+        cost: 90,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 1.5 }, meters: { internacional: 0.4 } },
@@ -1097,22 +1097,22 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral e Comandante-Chefe de Angola',
     portrait: 'deslandes',
     title: 'Meios para o Inverno no Leste',
-    summary: '90 milhares de contos para munições, mantimentos e evacuações antes da estação das chuvas.',
+    summary: '135 milhares de contos para munições, mantimentos e evacuações antes da estação das chuvas.',
     letter: [
-      'Senhor Presidente, antes das chuvas tenho de abastecer os postos do Leste e evacuar os feridos. Peço 90 milhares de contos para munições, mantimentos e transporte.',
+      'Senhor Presidente, antes das chuvas tenho de abastecer os postos do Leste e evacuar os feridos. Peço 135 milhares de contos para munições, mantimentos e transporte.',
       'Se o Inverno nos apanhar sem isto, os postos aguentam-se — os homens, não sei.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 90 milhares de contos',
-        cost: 90,
+        label: 'Conceder os 135 milhares de contos',
+        cost: 135,
         effects: { angola: { equipamento: 3, controlo: 1 } },
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 45 milhares',
-        cost: 45,
+        label: 'Conceder em parte — 70 milhares',
+        cost: 70,
         effects: { angola: { equipamento: 1.2 } },
       },
       {
@@ -1160,16 +1160,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral da Guiné',
     portrait: 'vasco',
     title: 'Baterias e guarnições para o sul da Guiné',
-    summary: '80 milhares de contos para baterias, guarnições e lanchas no sul da Guiné, depois do ataque a Tite.',
+    summary: '120 milhares de contos para baterias, guarnições e lanchas no sul da Guiné, depois do ataque a Tite.',
     letter: [
       'Senhor Presidente, o PAIGC atacou o quartel de Tite a 23 de Janeiro e a Guiné passou a ter uma guerra dentro de casa. As bases deles estão em Conacri, a poucos dias de marcha; as nossas guarnições do sul são postos de palha.',
-      'Peço 80 milhares de contos para baterias, guarnições em Bissau, Bolama e Catió e duas lanchas para patrulhar os rios e as bolanhas. Sem isto, a província é um alvo estreito e sem defesa.',
+      'Peço 120 milhares de contos para baterias, guarnições em Bissau, Bolama e Catió e duas lanchas para patrulhar os rios e as bolanhas. Sem isto, a província é um alvo estreito e sem defesa.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 80 milhares de contos',
-        cost: 80,
+        label: 'Conceder os 120 milhares de contos',
+        cost: 120,
         consequence: {
           delay: 1,
           effects: { guine: { controlo: 3, guerrilha: -1.5, apoio: 1 }, meters: { exercito: 0.4, internacional: 0.2 } },
@@ -1187,8 +1187,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 40 milhares',
-        cost: 40,
+        label: 'Conceder em parte — 60 milhares',
+        cost: 60,
         consequence: {
           delay: 1,
           effects: { guine: { controlo: 1.2, guerrilha: -0.5 }, meters: { exercito: 0.2 } },
@@ -1198,7 +1198,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Governador-Geral da Guiné',
             portrait: 'vasco',
             paragraphs: [
-              'Senhor Presidente, 40 milhares deram para reforçar Bissau e Bolama e comprar uma lancha. Catió continua com o mesmo pelotão de sempre, e as bolanhas do sul abertas a quem conhece os trilhos.',
+              'Senhor Presidente, 60 milhares deram para reforçar Bissau e Bolama e comprar uma lancha. Catió continua com o mesmo pelotão de sempre, e as bolanhas do sul abertas a quem conhece os trilhos.',
               'Fizemos o que os escudos permitiram. A outra metade da província continua à espera.',
             ],
           },
@@ -1233,16 +1233,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Oficial do Exército em Angola',
     portrait: 'mendes',
     title: 'Licenças e rotação para os oficiais do Norte',
-    summary: '50 milhares de contos para licenças, substituições e descanso dos oficiais que estão no mato desde 1961.',
+    summary: '75 milhares de contos para licenças, substituições e descanso dos oficiais que estão no mato desde 1961.',
     letter: [
       'Senhor Presidente, escrevo-lhe do Norte de Angola, onde muitos de nós não vemos a família desde 1961. Há Capitães que já perderam dois Invernos e duas licenças; os que aguentam, fazem-no por teimosia.',
-      'Peço 50 milhares de contos para pagar licenças, substituições e o descanso dos oficiais do quadro no Norte. Um homem cansado dá ordens piores do que um homem novo.',
+      'Peço 75 milhares de contos para pagar licenças, substituições e o descanso dos oficiais do quadro no Norte. Um homem cansado dá ordens piores do que um homem novo.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 50 milhares de contos',
-        cost: 50,
+        label: 'Conceder os 75 milhares de contos',
+        cost: 75,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 0.8, apoio: 0.4 }, meters: { exercito: 0.5 } },
@@ -1260,8 +1260,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 25 milhares',
-        cost: 25,
+        label: 'Conceder em parte — 40 milhares',
+        cost: 40,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 0.3 }, meters: { exercito: 0.2 } },
@@ -1271,7 +1271,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Oficial do Exército em Angola',
             portrait: 'mendes',
             paragraphs: [
-              'Senhor Presidente, 25 milhares deram para metade das licenças. Os mais antigos foram os primeiros; os outros ficaram a contar os meses num papel de parede.',
+              'Senhor Presidente, 40 milhares deram para metade das licenças. Os mais antigos foram os primeiros; os outros ficaram a contar os meses num papel de parede.',
               'Já é alguma coisa. Neste momento, nesta guerra, «alguma coisa» é o que se leva para casa.',
             ],
           },
@@ -1308,16 +1308,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral de Angola',
     portrait: 'silvino',
     title: 'Aldeamentos e campos no Norte',
-    summary: '110 milhares de contos para aldeamentos junto às guarnições, campos de cultivo e estradas de acesso no Norte.',
+    summary: '165 milhares de contos para aldeamentos junto às guarnições, campos de cultivo e estradas de acesso no Norte.',
     letter: [
-      'Senhor Presidente, no Norte reconquistámos povoações, mas as sanzalas continuam espalhadas pelo mato, longe das guarnições e perto da guerrilha. Peço 110 milhares de contos para aldeamentos junto às estradas, com campos de cultivo e poços.',
+      'Senhor Presidente, no Norte reconquistámos povoações, mas as sanzalas continuam espalhadas pelo mato, longe das guarnições e perto da guerrilha. Peço 165 milhares de contos para aldeamentos junto às estradas, com campos de cultivo e poços.',
       'Quem vive à vista da guarnição não alimenta a UPA de noite. Quem vive longe, alimenta quem lá chegar primeiro.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 110 milhares de contos',
-        cost: 110,
+        label: 'Conceder os 165 milhares de contos',
+        cost: 165,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 2, controlo: 1.2 }, meters: { autoridade: 0.3 } },
@@ -1335,8 +1335,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 55 milhares',
-        cost: 55,
+        label: 'Conceder em parte — 85 milhares',
+        cost: 85,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 0.8, controlo: 0.5 } },
@@ -1346,7 +1346,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Governador-Geral de Angola',
             portrait: 'silvino',
             paragraphs: [
-              'Senhor Presidente, 55 milhares deram para abrir dois aldeamentos e melhorar a estrada de um terceiro. Metade das sanzalas continua onde estava, à mercê de quem passa de noite.',
+              'Senhor Presidente, 85 milhares deram para abrir dois aldeamentos e melhorar a estrada de um terceiro. Metade das sanzalas continua onde estava, à mercê de quem passa de noite.',
               'A obra é lenta e cara; sem dinheiro, é apenas lenta.',
             ],
           },
@@ -1381,16 +1381,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professor primário em Malanje',
     portrait: 'mbala',
     title: 'Uma escola de professores em Malanje',
-    summary: '40 milhares de contos para formar professores da terra em Malanje — escolas primárias para o interior.',
+    summary: '60 milhares de contos para formar professores da terra em Malanje — escolas primárias para o interior.',
     letter: [
-      'Senhor Presidente, as escolas de Malanje têm alunos e não têm professores: os que vêm da metrópole não querem ficar, e os que são da terra não têm onde aprender a ensinar. Peço 40 milhares de contos para abrir um curso de professores primários em Malanje.',
+      'Senhor Presidente, as escolas de Malanje têm alunos e não têm professores: os que vêm da metrópole não querem ficar, e os que são da terra não têm onde aprender a ensinar. Peço 60 milhares de contos para abrir um curso de professores primários em Malanje.',
       'Cada professor que sair daqui ensina cinquenta crianças da sua língua e da sua terra. Não lhe peço caridade: peço-lhe gente que fique.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 40 milhares de contos',
-        cost: 40,
+        label: 'Conceder os 60 milhares de contos',
+        cost: 60,
         effects: { flags: { req_professores_sim: true } },
         consequence: {
           delay: 1,
@@ -1409,8 +1409,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 20 milhares',
-        cost: 20,
+        label: 'Conceder em parte — 30 milhares',
+        cost: 30,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 0.4 } },
@@ -1420,7 +1420,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Professor primário em Malanje',
             portrait: 'mbala',
             paragraphs: [
-              'Senhor Presidente, 20 milhares deram para dezasseis alunos e uma sala com telhado de zinco. Os outros dezasseis que se apresentaram voltaram para casa à espera de melhor sorte.',
+              'Senhor Presidente, 30 milhares deram para dezasseis alunos e uma sala com telhado de zinco. Os outros dezasseis que se apresentaram voltaram para casa à espera de melhor sorte.',
               'É pouco, e é nosso. Obrigado por não se ter esquecido de Malanje.',
             ],
           },
@@ -1520,16 +1520,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Oficial do Exército em Angola',
     portrait: 'mendes',
     title: 'Uma enfermaria de campanha no Leste',
-    summary: '55 milhares de contos para uma equipa cirúrgica e evacuações rápidas no Leste de Angola.',
+    summary: '85 milhares de contos para uma equipa cirúrgica e evacuações rápidas no Leste de Angola.',
     letter: [
-      'Senhor Presidente, no Leste, um ferido leva dois dias a chegar a um médico — quando chega. Peço 55 milhares de contos para uma enfermaria de campanha com um cirurgião, material de sutura e um avião de evacuação.',
+      'Senhor Presidente, no Leste, um ferido leva dois dias a chegar a um médico — quando chega. Peço 85 milhares de contos para uma enfermaria de campanha com um cirurgião, material de sutura e um avião de evacuação.',
       'Não lhe peço para acabar com a guerra. Peço-lhe para não deixar morrer em cima de uma maca quem podia viver.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 55 milhares de contos',
-        cost: 55,
+        label: 'Conceder os 85 milhares de contos',
+        cost: 85,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 0.4 }, meters: { exercito: 0.5, opiniao: 0.4 } },
@@ -1547,8 +1547,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 25 milhares',
-        cost: 25,
+        label: 'Conceder em parte — 40 milhares',
+        cost: 40,
         consequence: {
           delay: 1,
           effects: { meters: { exercito: 0.2 } },
@@ -1558,7 +1558,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Oficial do Exército em Angola',
             portrait: 'mendes',
             paragraphs: [
-              'Senhor Presidente, 25 milhares deram para camas, ligaduras e um enfermeiro. O cirurgião ficou em Luanda, à espera de transporte.',
+              'Senhor Presidente, 40 milhares deram para camas, ligaduras e um enfermeiro. O cirurgião ficou em Luanda, à espera de transporte.',
               'Fazemos o que podemos com o que temos. Neste momento, isso quer dizer atar feridas e rezar para que a evacuação chegue a tempo.',
             ],
           },
@@ -1593,16 +1593,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professor primário em Malanje',
     portrait: 'mbala',
     title: 'Livros e cadernos para o curso de professores',
-    summary: '30 milhares de contos para livros, cadernos e material para o curso de professores de Malanje.',
+    summary: '45 milhares de contos para livros, cadernos e material para o curso de professores de Malanje.',
     letter: [
-      'Senhor Presidente, o curso de professores de Malanje continua de pé, mas os alunos partilham três manuais e escrevem em cadernos usados. Peço 30 milhares de contos para livros, cadernos e giz.',
+      'Senhor Presidente, o curso de professores de Malanje continua de pé, mas os alunos partilham três manuais e escrevem em cadernos usados. Peço 45 milhares de contos para livros, cadernos e giz.',
       'Não lhe peço edifícios: peço o que se põe nas mãos de quem quer aprender a ensinar.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 30 milhares de contos',
-        cost: 30,
+        label: 'Conceder os 45 milhares de contos',
+        cost: 45,
         effects: { flags: { req_professores_1964: true } },
         consequence: {
           delay: 1,
@@ -1621,8 +1621,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 15 milhares',
-        cost: 15,
+        label: 'Conceder em parte — 25 milhares',
+        cost: 25,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 0.3 } },
@@ -1632,7 +1632,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Professor primário em Malanje',
             portrait: 'mbala',
             paragraphs: [
-              'Senhor Presidente, 15 milhares deram para um livro para cada dois alunos e giz até ao fim do ano. Estudar ainda se faz em voz alta, aos pares.',
+              'Senhor Presidente, 25 milhares deram para um livro para cada dois alunos e giz até ao fim do ano. Estudar ainda se faz em voz alta, aos pares.',
               'Não acento a falta de nada; apenas lhe digo que os meus alunos continuam a escrever em papel dobrado.',
             ],
           },
@@ -1669,16 +1669,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral e Comandante-Chefe da Guiné',
     portrait: 'schulz',
     title: 'Arroz, estradas e guarnições para a quadrícula',
-    summary: '90 milhares de contos para guarnições, estradas, arroz e poços nas tabancas do sul da Guiné.',
+    summary: '135 milhares de contos para guarnições, estradas, arroz e poços nas tabancas do sul da Guiné.',
     letter: [
-      'Senhor Presidente, a quadrícula exige presença e a presença exige pão: sem estradas, arroz e poços, as guarnições ficam ilhadas e as populações vão-se embora. Peço 90 milhares de contos para abrir estradas, guarnecer tabancas e comprar sementes e arroz.',
+      'Senhor Presidente, a quadrícula exige presença e a presença exige pão: sem estradas, arroz e poços, as guarnições ficam ilhadas e as populações vão-se embora. Peço 135 milhares de contos para abrir estradas, guarnecer tabancas e comprar sementes e arroz.',
       'Cada tabanca que fica do nosso lado é uma tabanca que o PAIGC não pode usar de noite.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 90 milhares de contos',
-        cost: 90,
+        label: 'Conceder os 135 milhares de contos',
+        cost: 135,
         consequence: {
           delay: 1,
           effects: { guine: { controlo: 2, apoio: 1.2, guerrilha: -0.5 }, meters: { exercito: 0.2 } },
@@ -1696,8 +1696,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 45 milhares',
-        cost: 45,
+        label: 'Conceder em parte — 70 milhares',
+        cost: 70,
         consequence: {
           delay: 1,
           effects: { guine: { controlo: 0.8, apoio: 0.4 } },
@@ -1707,7 +1707,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Governador-Geral e Comandante-Chefe da Guiné',
             portrait: 'schulz',
             paragraphs: [
-              'Senhor Presidente, 45 milhares deram para abrir uma estrada e reforçar três guarnições. As tabancas do centro continuam à espera.',
+              'Senhor Presidente, 70 milhares deram para abrir uma estrada e reforçar três guarnições. As tabancas do centro continuam à espera.',
               'Fiz o que os escudos permitiram. Nunca me ouvirá dizer que é suficiente.',
             ],
           },
@@ -1742,16 +1742,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral de Angola',
     portrait: 'silvino',
     title: 'Estradas e escolas no Leste de Angola',
-    summary: '100 milhares de contos para abrir estradas e escolas no Leste, antes que a guerrilha chegue primeiro.',
+    summary: '150 milhares de contos para abrir estradas e escolas no Leste, antes que a guerrilha chegue primeiro.',
     letter: [
-      'Senhor Presidente, no Leste de Angola há estradas de areia que acabam a meio e escolas que ainda não começaram. A FNLA e o MPLA já lá entraram; se não chegarmos com estradas e escolas, chegam eles com bandeiras. Peço 100 milhares de contos.',
+      'Senhor Presidente, no Leste de Angola há estradas de areia que acabam a meio e escolas que ainda não começaram. A FNLA e o MPLA já lá entraram; se não chegarmos com estradas e escolas, chegam eles com bandeiras. Peço 150 milhares de contos.',
       'Quem abre uma estrada antes da guerrilha não precisa de a conquistar depois.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 100 milhares de contos',
-        cost: 100,
+        label: 'Conceder os 150 milhares de contos',
+        cost: 150,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 1.2, apoio: 1.2 }, meters: { economia: 0.4 } },
@@ -1769,8 +1769,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 50 milhares',
-        cost: 50,
+        label: 'Conceder em parte — 75 milhares',
+        cost: 75,
         consequence: {
           delay: 1,
           effects: { angola: { controlo: 0.5, apoio: 0.5 }, meters: { economia: 0.2 } },
@@ -1780,7 +1780,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Governador-Geral de Angola',
             portrait: 'silvino',
             paragraphs: [
-              'Senhor Presidente, 50 milhares deram para prolongar a estrada e abrir uma escola. A outra povoação continua à espera de telhado.',
+              'Senhor Presidente, 75 milhares deram para prolongar a estrada e abrir uma escola. A outra povoação continua à espera de telhado.',
               'É meio caminho. No Leste, meio caminho é melhor do que nenhum — mas ainda se vê o mato dos dois lados.',
             ],
           },
@@ -1817,16 +1817,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral de Moçambique',
     portrait: 'almeida',
     title: 'Guarnições e estradas no Norte de Moçambique',
-    summary: '90 milhares de contos para guarnições, estradas e telhados em Cabo Delgado e no Niassa.',
+    summary: '135 milhares de contos para guarnições, estradas e telhados em Cabo Delgado e no Niassa.',
     letter: [
-      'Senhor Presidente, a FRELIMO abriu a terceira frente e o Norte está à mostra: postos com dez homens, estradas que acabam no mato, povoações sem telhado. Peço 90 milhares de contos para guarnecer Cabo Delgado e o Niassa e abrir estradas para o planalto.',
+      'Senhor Presidente, a FRELIMO abriu a terceira frente e o Norte está à mostra: postos com dez homens, estradas que acabam no mato, povoações sem telhado. Peço 135 milhares de contos para guarnecer Cabo Delgado e o Niassa e abrir estradas para o planalto.',
       'Se a estrada chegar antes da FRELIMO, o planalto fica nosso. Se chegar depois, fica deles.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 90 milhares de contos',
-        cost: 90,
+        label: 'Conceder os 135 milhares de contos',
+        cost: 135,
         consequence: {
           delay: 1,
           effects: { mocambique: { controlo: 2.5, guerrilha: -1, apoio: 0.8 }, meters: { exercito: 0.2 } },
@@ -1844,8 +1844,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 45 milhares',
-        cost: 45,
+        label: 'Conceder em parte — 70 milhares',
+        cost: 70,
         consequence: {
           delay: 1,
           effects: { mocambique: { controlo: 1, guerrilha: -0.4 } },
@@ -1855,7 +1855,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Governador-Geral de Moçambique',
             portrait: 'almeida',
             paragraphs: [
-              'Senhor Presidente, 45 milhares deram para reforçar metade das guarnições e prolongar a estrada até ao primeiro planalto. O Niassa ficou como estava.',
+              'Senhor Presidente, 70 milhares deram para reforçar metade das guarnições e prolongar a estrada até ao primeiro planalto. O Niassa ficou como estava.',
               'Fizemos o que deu. A FRELIMO também sabe contar os escudos que lá chegam.',
             ],
           },
@@ -1875,7 +1875,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             portrait: 'almeida',
             paragraphs: [
               'Senhor Presidente, sem reforços nem estradas, os postos do Norte continuam à mostra. A FRELIMO atacou duas povoações em Cabo Delgado e instalou-se no planalto dos Macondes.',
-              'A província aguenta. Mas cada mês que passa custa mais caro do que os 90 milhares que pedi.',
+              'A província aguenta. Mas cada mês que passa custa mais caro do que os 135 milhares que pedi.',
             ],
           },
         },
@@ -1890,16 +1890,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Mãe de um universitário convocado',
     portrait: 'aida',
     title: 'O comboio dos feridos',
-    summary: '40 milhares de contos para transportar feridos de África a casa dos pais, para o Natal.',
+    summary: '60 milhares de contos para transportar feridos de África a casa dos pais, para o Natal.',
     letter: [
-      'Senhor Presidente, soube que há feridos da Guiné e de Moçambique que passam o Natal no hospital de Bissau e de Lourenço Marques, longe das mães. Peço 40 milhares de contos para os trazer de barco e comboio a casa dos pais, os que puderem viajar.',
+      'Senhor Presidente, soube que há feridos da Guiné e de Moçambique que passam o Natal no hospital de Bissau e de Lourenço Marques, longe das mães. Peço 60 milhares de contos para os trazer de barco e comboio a casa dos pais, os que puderem viajar.',
       'O meu Manuel está bem, tanto quanto se pode estar em Angola. Outras mães não têm essa sorte; ao menos que tenham os filhos à mesa.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 40 milhares de contos',
-        cost: 40,
+        label: 'Conceder os 60 milhares de contos',
+        cost: 60,
         consequence: {
           delay: 1,
           effects: { meters: { opiniao: 1.2, exercito: 0.4 } },
@@ -1917,8 +1917,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 20 milhares',
-        cost: 20,
+        label: 'Conceder em parte — 30 milhares',
+        cost: 30,
         consequence: {
           delay: 1,
           effects: { meters: { opiniao: 0.5 } },
@@ -1928,7 +1928,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Mãe de um universitário convocado',
             portrait: 'aida',
             paragraphs: [
-              'Senhor Presidente, 20 milhares deram para trazer sessenta feridos a casa e para os das ilhas que ficaram a ver a terra ao longe.',
+              'Senhor Presidente, 30 milhares deram para trazer sessenta feridos a casa e para os das ilhas que ficaram a ver a terra ao longe.',
               'Já é muito para quem veio. Pouco para quem ficou.',
             ],
           },
@@ -1965,16 +1965,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Inspector da PIDE',
     portrait: 'lobo',
     title: 'Informadores sobre a oposição no estrangeiro',
-    summary: '60 milhares de contos para uma rede de informadores em Paris, Madrid e no Rio de Janeiro, depois da morte de Delgado.',
+    summary: '90 milhares de contos para uma rede de informadores em Paris, Madrid e no Rio de Janeiro, depois da morte de Delgado.',
     letter: [
-      'Senhor Presidente, depois de Olivença, a oposição vai redobrar a propaganda no estrangeiro e todos os olhos estarão postos em nós. Peço 60 milhares de contos para pagar informadores em Paris, Madrid e no Rio de Janeiro e para escutar as reuniões dos exilados.',
+      'Senhor Presidente, depois de Olivença, a oposição vai redobrar a propaganda no estrangeiro e todos os olhos estarão postos em nós. Peço 90 milhares de contos para pagar informadores em Paris, Madrid e no Rio de Janeiro e para escutar as reuniões dos exilados.',
       'Não lhe peço para prender ninguém: peço-lhe para saber primeiro o que eles vão dizer.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 60 milhares de contos',
-        cost: 60,
+        label: 'Conceder os 90 milhares de contos',
+        cost: 90,
         effects: { flags: { req_pide_1965: true } },
         consequence: {
           delay: 1,
@@ -1993,8 +1993,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 30 milhares',
-        cost: 30,
+        label: 'Conceder em parte — 45 milhares',
+        cost: 45,
         consequence: {
           delay: 1,
           effects: { meters: { autoridade: 0.2, internacional: -0.3, opiniao: -0.2 } },
@@ -2004,7 +2004,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Inspector da PIDE',
             portrait: 'lobo',
             paragraphs: [
-              'Senhor Presidente, 30 milhares deram para informadores em Paris e Madrid; no Rio de Janeiro, só um correspondente de ocasião.',
+              'Senhor Presidente, 45 milhares deram para informadores em Paris e Madrid; no Rio de Janeiro, só um correspondente de ocasião.',
               'Fazemos o que se pode. A oposição continua a falar; nós continuamos a ouvir uma parte.',
             ],
           },
@@ -2039,16 +2039,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Missionário no Norte de Angola',
     portrait: 'padre',
     title: 'Escolas e missões ameaçadas no Norte',
-    summary: '55 milhares de contos para escolas, medicamentos e telhados em três missões do Uíge.',
+    summary: '85 milhares de contos para escolas, medicamentos e telhados em três missões do Uíge.',
     letter: [
-      'Senhor Presidente, três missões do Norte receberam ameaças e duas escolas anexas foram fechadas. As famílias continuam a mandar os filhos, mas faltam telhados, quinino e livros. Peço 55 milhares de contos.',
+      'Senhor Presidente, três missões do Norte receberam ameaças e duas escolas anexas foram fechadas. As famílias continuam a mandar os filhos, mas faltam telhados, quinino e livros. Peço 85 milhares de contos.',
       'Não lhe peço protecção armada: peço escolas abertas e medicamentos. Uma escola aberta é mais difícil de queimar do que uma bandeira.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 55 milhares de contos',
-        cost: 55,
+        label: 'Conceder os 85 milhares de contos',
+        cost: 85,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 1.1 }, meters: { internacional: 0.3 } },
@@ -2066,8 +2066,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 25 milhares',
-        cost: 25,
+        label: 'Conceder em parte — 40 milhares',
+        cost: 40,
         consequence: {
           delay: 1,
           effects: { angola: { apoio: 0.5 } },
@@ -2077,7 +2077,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Missionário no Norte de Angola',
             portrait: 'padre',
             paragraphs: [
-              'Senhor Presidente, 25 milhares deram para reabrir duas escolas e comprar medicamentos para uma missão. A terceira continua de portas fechadas.',
+              'Senhor Presidente, 40 milhares deram para reabrir duas escolas e comprar medicamentos para uma missão. A terceira continua de portas fechadas.',
               'Fico-lhe grato pelo que veio. Não lhe escondo o que faltou.',
             ],
           },
@@ -2114,16 +2114,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral de Moçambique',
     portrait: 'almeida',
     title: 'Saúde e alimentos para o planalto dos Macondes',
-    summary: '70 milhares de contos para mantimentos, postos de saúde e administradores no planalto dos Macondes.',
+    summary: '105 milhares de contos para mantimentos, postos de saúde e administradores no planalto dos Macondes.',
     letter: [
-      'Senhor Presidente, depois da Águia, o planalto dos Macondes ficou sem gente: as povoações fugiram para o mato e para a Tanzânia. Peço 70 milhares de contos para mantimentos, postos de saúde e administradores que levem o Estado atrás da tropa.',
+      'Senhor Presidente, depois da Águia, o planalto dos Macondes ficou sem gente: as povoações fugiram para o mato e para a Tanzânia. Peço 105 milhares de contos para mantimentos, postos de saúde e administradores que levem o Estado atrás da tropa.',
       'Sem povo, o planalto é só mato. E no mato manda quem lá está.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 70 milhares de contos',
-        cost: 70,
+        label: 'Conceder os 105 milhares de contos',
+        cost: 105,
         consequence: {
           delay: 1,
           effects: { mocambique: { controlo: 0.8, apoio: 1.2, guerrilha: -0.2 }, meters: { internacional: 0.2 } },
@@ -2141,8 +2141,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 35 milhares',
-        cost: 35,
+        label: 'Conceder em parte — 55 milhares',
+        cost: 55,
         consequence: {
           delay: 1,
           effects: { mocambique: { apoio: 0.5, controlo: 0.3 } },
@@ -2152,7 +2152,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Governador-Geral de Moçambique',
             portrait: 'almeida',
             paragraphs: [
-              'Senhor Presidente, 35 milhares deram para manter os postos de saúde e distribuir mantimentos a metade das povoações. A outra metade continua no mato.',
+              'Senhor Presidente, 55 milhares deram para manter os postos de saúde e distribuir mantimentos a metade das povoações. A outra metade continua no mato.',
               'O planalto está mais perto do Estado do que há três meses; ainda está longe de ser uma província tranquila.',
             ],
           },
@@ -2187,16 +2187,16 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professora primária em Cabo Delgado',
     portrait: 'amelia',
     title: 'Uma escola em Chai',
-    summary: '35 milhares de contos para reabrir a escola de Chai com telhado, livros e uma segunda professora.',
+    summary: '55 milhares de contos para reabrir a escola de Chai com telhado, livros e uma segunda professora.',
     letter: [
-      'Senhor Presidente, sou professora em Chai, onde a guerra começou. A escola perdeu o telhado e metade das crianças; as que ficaram sentam-se no chão à sombra da mangueira. Peço 35 milhares de contos para telhado, livros, carteiras e para pagar a uma segunda professora.',
+      'Senhor Presidente, sou professora em Chai, onde a guerra começou. A escola perdeu o telhado e metade das crianças; as que ficaram sentam-se no chão à sombra da mangueira. Peço 55 milhares de contos para telhado, livros, carteiras e para pagar a uma segunda professora.',
       'Não lhe peço armas nem discursos. Peço-lhe uma sala com telhado para cinquenta crianças que ainda querem aprender a ler.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 35 milhares de contos',
-        cost: 35,
+        label: 'Conceder os 55 milhares de contos',
+        cost: 55,
         effects: { flags: { req_escolas_1965: true } },
         consequence: {
           delay: 1,
@@ -2215,8 +2215,8 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 18 milhares',
-        cost: 18,
+        label: 'Conceder em parte — 25 milhares',
+        cost: 25,
         consequence: {
           delay: 1,
           effects: { mocambique: { apoio: 0.4 } },
@@ -2226,7 +2226,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             role: 'Professora primária em Cabo Delgado',
             portrait: 'amelia',
             paragraphs: [
-              'Senhor Presidente, 18 milhares deram para pôr telhado em metade da escola e comprar vinte carteiras. As outras crianças continuam sentadas no chão.',
+              'Senhor Presidente, 25 milhares deram para pôr telhado em metade da escola e comprar vinte carteiras. As outras crianças continuam sentadas no chão.',
               'Já não chove dentro da sala. É pouco, e é nosso. Obrigada por se ter lembrado de Chai.',
             ],
           },
@@ -2297,22 +2297,22 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Oficial do Exército em Angola',
     portrait: 'mendes',
     title: 'O Natal dos oficiais no Leste',
-    summary: '45 milhares de contos para rotações e licenças de Natal dos oficiais no Leste de Angola.',
+    summary: '70 milhares de contos para rotações e licenças de Natal dos oficiais no Leste de Angola.',
     letter: [
-      'Senhor Presidente, no Leste, os oficiais que não foram de licença em 1965 pedem para passar o Natal em casa. Peço 45 milhares de contos para rotações, passagens e rações para os que ficam.',
+      'Senhor Presidente, no Leste, os oficiais que não foram de licença em 1965 pedem para passar o Natal em casa. Peço 70 milhares de contos para rotações, passagens e rações para os que ficam.',
       'Não é muito: é um Natal. Mas, para quem está no mato há dois anos, um Natal em casa vale por uma promoção.',
     ],
     options: [
       {
         id: 'sim',
-        label: 'Conceder os 45 milhares de contos',
-        cost: 45,
+        label: 'Conceder os 70 milhares de contos',
+        cost: 70,
         effects: { meters: { exercito: 0.5, opiniao: 0.4 }, angola: { controlo: 0.2 } },
       },
       {
         id: 'parcial',
-        label: 'Conceder em parte — 25 milhares',
-        cost: 25,
+        label: 'Conceder em parte — 40 milhares',
+        cost: 40,
         effects: { meters: { exercito: 0.2 } },
       },
       {
@@ -2332,14 +2332,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Oficial do Exército em Angola',
     portrait: 'mendes',
     title: 'O Leste e a UNITA',
-    summary: '60 milhares de contos para estradas, guias e guarnições no Leste de Angola, antes que a UNITA se enraíze.',
+    summary: '90 milhares de contos para estradas, guias e guarnições no Leste de Angola, antes que a UNITA se enraíze.',
     letter: [
-      'Senhor Presidente, no Leste corre o nome de Savimbi e da UNITA. Ainda é um grupo pequeno, mas conhece o mato e fala a língua das povoações. Peço 60 milhares de contos para estradas, guias e guarnições no Moxico.',
+      'Senhor Presidente, no Leste corre o nome de Savimbi e da UNITA. Ainda é um grupo pequeno, mas conhece o mato e fala a língua das povoações. Peço 90 milhares de contos para estradas, guias e guarnições no Moxico.',
       'Quem chega primeiro com estrada e administração não precisa de conquistar a povoação depois.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 60 milhares de contos', cost: 60, consequence: { delay: 1, effects: { angola: { controlo: 0.8, apoio: 0.5 }, meters: { exercito: 0.3 } }, letter: { title: 'O Leste tem estradas e guias', from: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', paragraphs: ['Senhor Presidente, as estradas chegaram a três povoações do Moxico e os guias da terra alistaram-se. A UNITA já não entra sem ser vista.', 'Ainda há mato para todos. Mas o Estado chegou primeiro a algumas sanzalas.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 30 milhares', cost: 30, consequence: { delay: 1, effects: { angola: { controlo: 0.3, apoio: 0.2 } }, letter: { title: 'Metade das estradas do Leste', from: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', paragraphs: ['Senhor Presidente, 30 milhares deram para uma picada e dois guias. A outra metade do Leste continua à espera.', 'A UNITA também sabe contar os escudos que chegam.'] } } },
+      { id: 'sim', label: 'Conceder os 90 milhares de contos', cost: 90, consequence: { delay: 1, effects: { angola: { controlo: 0.8, apoio: 0.5 }, meters: { exercito: 0.3 } }, letter: { title: 'O Leste tem estradas e guias', from: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', paragraphs: ['Senhor Presidente, as estradas chegaram a três povoações do Moxico e os guias da terra alistaram-se. A UNITA já não entra sem ser vista.', 'Ainda há mato para todos. Mas o Estado chegou primeiro a algumas sanzalas.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 45 milhares', cost: 45, consequence: { delay: 1, effects: { angola: { controlo: 0.3, apoio: 0.2 } }, letter: { title: 'Metade das estradas do Leste', from: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', paragraphs: ['Senhor Presidente, 45 milhares deram para uma picada e dois guias. A outra metade do Leste continua à espera.', 'A UNITA também sabe contar os escudos que chegam.'] } } },
       { id: 'nao', label: 'Recusar — a UNITA é uma cisão entre inimigos', cost: 0, consequence: { delay: 1, effects: { angola: { controlo: -0.6, apoio: -0.4 } }, letter: { title: 'A UNITA instalou-se nas povoações', from: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', paragraphs: ['Senhor Presidente, sem estradas nem guias, a UNITA instalou-se em três povoações do Moxico e abriu escola própria.', 'Os homens perguntam-me por que razão não vamos lá. Respondo que ordens são ordens; eles encolhem os ombros.'] } } },
     ],
   },
@@ -2351,14 +2351,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professor primário em Malanje',
     portrait: 'mbala',
     title: 'Bolsas para os alunos do curso de professores',
-    summary: '35 milhares de contos para bolsas de estudo e transportes dos alunos do curso de Malanje.',
+    summary: '55 milhares de contos para bolsas de estudo e transportes dos alunos do curso de Malanje.',
     letter: [
-      'Senhor Presidente, os alunos do curso de professores vêm de sanzalas a dez e vinte quilómetros e muitos deixam de vir por não terem com que comer nem onde dormir. Peço 35 milhares de contos para bolsas e transportes.',
+      'Senhor Presidente, os alunos do curso de professores vêm de sanzalas a dez e vinte quilómetros e muitos deixam de vir por não terem com que comer nem onde dormir. Peço 55 milhares de contos para bolsas e transportes.',
       'Um bom professor numa sanzala vale mais do que um batalhão — e custa menos.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 35 milhares de contos', cost: 35, effects: { flags: { req_bolsas_1966: true } }, consequence: { delay: 1, effects: { angola: { apoio: 0.7 }, meters: { economia: 0.2 } }, letter: { title: 'Os alunos já não faltam às aulas', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, com as bolsas e o transporte, os trinta e dois alunos vieram todos. Há quem traga o almoço embrulhado em folha de bananeira.', 'Para o ano serão professores nas suas próprias terras.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 18 milhares', cost: 18, consequence: { delay: 1, effects: { angola: { apoio: 0.3 } }, letter: { title: 'Metade das bolsas', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, 18 milhares deram para bolsas a metade dos alunos. Os outros continuam a fazer a estrada a pé, quando podem.', 'É pouco, e é nosso. Obrigado.'] } } },
+      { id: 'sim', label: 'Conceder os 55 milhares de contos', cost: 55, effects: { flags: { req_bolsas_1966: true } }, consequence: { delay: 1, effects: { angola: { apoio: 0.7 }, meters: { economia: 0.2 } }, letter: { title: 'Os alunos já não faltam às aulas', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, com as bolsas e o transporte, os trinta e dois alunos vieram todos. Há quem traga o almoço embrulhado em folha de bananeira.', 'Para o ano serão professores nas suas próprias terras.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 25 milhares', cost: 25, consequence: { delay: 1, effects: { angola: { apoio: 0.3 } }, letter: { title: 'Metade das bolsas', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, 25 milhares deram para bolsas a metade dos alunos. Os outros continuam a fazer a estrada a pé, quando podem.', 'É pouco, e é nosso. Obrigado.'] } } },
       { id: 'nao', label: 'Recusar — cada um que estude como puder', cost: 0, consequence: { delay: 1, effects: { angola: { apoio: -0.3 } }, letter: { title: 'Os alunos faltam às aulas', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, sem bolsas nem transporte, metade dos alunos faltou. Dois desistiram para trabalhar nas machambas.', 'Continuo a ensinar os que vêm. E continuo a escrever-lhe.'] } } },
     ],
   },
@@ -2372,14 +2372,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral e Comandante-Chefe da Guiné',
     portrait: 'schulz',
     title: 'Tropas locais e milícias de tabanca na Guiné',
-    summary: '85 milhares de contos para armar e pagar milícias de tabanca e soldados locais na Guiné.',
+    summary: '130 milhares de contos para armar e pagar milícias de tabanca e soldados locais na Guiné.',
     letter: [
-      'Senhor Presidente, as guarnições são poucas para tantas tabancas. Peço 85 milhares de contos para armar e pagar milícias de tabanca e recrutar soldados locais que conheçam as bolanhas.',
+      'Senhor Presidente, as guarnições são poucas para tantas tabancas. Peço 130 milhares de contos para armar e pagar milícias de tabanca e recrutar soldados locais que conheçam as bolanhas.',
       'Quem defende a sua própria terra não precisa de esperar por Lisboa.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 85 milhares de contos', cost: 85, consequence: { delay: 1, effects: { guine: { controlo: 1.6, apoio: 0.8, guerrilha: -0.4 }, meters: { exercito: 0.3 } }, letter: { title: 'As milícias de tabanca estão de pé', from: 'Brigadeiro Arnaldo Schulz', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'schulz', paragraphs: ['Senhor Presidente, as milícias de tabanca receberam espingardas e soldo. Conhecem os trilhos e avisam a guarnição antes de o PAIGC chegar.', 'Em duas tabancas, os guerrilheiros foram recebidos à pedrada. Isso não se compra em Lisboa; paga-se em confiança.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 40 milhares', cost: 40, consequence: { delay: 1, effects: { guine: { controlo: 0.7, apoio: 0.3 } }, letter: { title: 'Milícias em metade das tabancas', from: 'Brigadeiro Arnaldo Schulz', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'schulz', paragraphs: ['Senhor Presidente, 40 milhares armaram metade das tabancas previstas. As outras continuam entregues a si próprias.', 'Fizemos o que deu. A quadrícula continua a faltar-lhe gente.'] } } },
+      { id: 'sim', label: 'Conceder os 130 milhares de contos', cost: 130, consequence: { delay: 1, effects: { guine: { controlo: 1.6, apoio: 0.8, guerrilha: -0.4 }, meters: { exercito: 0.3 } }, letter: { title: 'As milícias de tabanca estão de pé', from: 'Brigadeiro Arnaldo Schulz', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'schulz', paragraphs: ['Senhor Presidente, as milícias de tabanca receberam espingardas e soldo. Conhecem os trilhos e avisam a guarnição antes de o PAIGC chegar.', 'Em duas tabancas, os guerrilheiros foram recebidos à pedrada. Isso não se compra em Lisboa; paga-se em confiança.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 60 milhares', cost: 60, consequence: { delay: 1, effects: { guine: { controlo: 0.7, apoio: 0.3 } }, letter: { title: 'Milícias em metade das tabancas', from: 'Brigadeiro Arnaldo Schulz', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'schulz', paragraphs: ['Senhor Presidente, 60 milhares armaram metade das tabancas previstas. As outras continuam entregues a si próprias.', 'Fizemos o que deu. A quadrícula continua a faltar-lhe gente.'] } } },
       { id: 'nao', label: 'Recusar — não se armam civis na Guiné', cost: 0, consequence: { delay: 1, effects: { guine: { controlo: -1, apoio: -0.6 }, meters: { exercito: -0.3 } }, letter: { title: 'As tabancas continuam sem defesa', from: 'Brigadeiro Arnaldo Schulz', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'schulz', paragraphs: ['Senhor Presidente, sem milícias nem soldados locais, as tabancas continuam sem defesa. Duas passaram a pagar ao PAIGC para não serem atacadas.', 'Cumpri a sua ordem. Registo o que custa.'] } } },
     ],
   },
@@ -2430,14 +2430,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral de Angola',
     portrait: 'rebocho',
     title: 'Os primeiros dias em Luanda',
-    summary: '80 milhares de contos para estradas, escolas e administração nas zonas do Leste e do Moxico.',
+    summary: '120 milhares de contos para estradas, escolas e administração nas zonas do Leste e do Moxico.',
     letter: [
-      'Senhor Presidente, tomei posse em Luanda e percorri o Leste. Há povoações sem administrador, sem escola e sem estrada; a UNITA chega primeiro com promessas. Peço 80 milhares de contos para estradas, escolas e chefes administrativos.',
+      'Senhor Presidente, tomei posse em Luanda e percorri o Leste. Há povoações sem administrador, sem escola e sem estrada; a UNITA chega primeiro com promessas. Peço 120 milhares de contos para estradas, escolas e chefes administrativos.',
       'Angola não se governa de Luanda. Governa-se onde está o povo — e o povo do Leste está longe de tudo.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 80 milhares de contos', cost: 80, consequence: { delay: 1, effects: { angola: { controlo: 1.2, apoio: 0.8 }, meters: { economia: 0.2 } }, letter: { title: 'O Leste ganhou administradores e escolas', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, o Leste tem agora administradores, professores e duas estradas novas. A UNITA começa a queixar-se de que as povoações já não lhe abrem as portas.', 'Ainda há muito por fazer. Mas o Estado já lá está.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 40 milhares', cost: 40, consequence: { delay: 1, effects: { angola: { controlo: 0.5, apoio: 0.3 } }, letter: { title: 'Metade do plano para o Leste', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, 40 milhares deram para abrir uma estrada e nomear quatro administradores. As escolas ficaram para o ano.', 'Fizemos o que os escudos deram.'] } } },
+      { id: 'sim', label: 'Conceder os 120 milhares de contos', cost: 120, consequence: { delay: 1, effects: { angola: { controlo: 1.2, apoio: 0.8 }, meters: { economia: 0.2 } }, letter: { title: 'O Leste ganhou administradores e escolas', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, o Leste tem agora administradores, professores e duas estradas novas. A UNITA começa a queixar-se de que as povoações já não lhe abrem as portas.', 'Ainda há muito por fazer. Mas o Estado já lá está.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 60 milhares', cost: 60, consequence: { delay: 1, effects: { angola: { controlo: 0.5, apoio: 0.3 } }, letter: { title: 'Metade do plano para o Leste', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, 60 milhares deram para abrir uma estrada e nomear quatro administradores. As escolas ficaram para o ano.', 'Fizemos o que os escudos deram.'] } } },
       { id: 'nao', label: 'Recusar — Luanda basta para governar Angola', cost: 0, consequence: { delay: 1, effects: { angola: { controlo: -0.7, apoio: -0.4 } }, letter: { title: 'O Leste continua por governar', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, sem verbas, o Leste continua por governar. A UNITA abriu escola em duas povoações onde o Estado não chegou.', 'Cumpri a sua ordem. Registo apenas que o vazio também governa.'] } } },
     ],
   },
@@ -2451,14 +2451,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral de Angola',
     portrait: 'rebocho',
     title: 'Estradas e aldeamentos no Leste de Angola',
-    summary: '95 milhares de contos para estradas, poços e aldeamentos no Leste e no Moxico.',
+    summary: '145 milhares de contos para estradas, poços e aldeamentos no Leste e no Moxico.',
     letter: [
-      'Senhor Presidente, o Leste é uma província do tamanho de França com três estradas de areia. Peço 95 milhares de contos para estradas, poços e aldeamentos que liguem as povoações às guarnições e ao mercado.',
+      'Senhor Presidente, o Leste é uma província do tamanho de França com três estradas de areia. Peço 145 milhares de contos para estradas, poços e aldeamentos que liguem as povoações às guarnições e ao mercado.',
       'A guerrilha vive da distância. Encurte-se a distância e a guerrilha fica sem casa.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 95 milhares de contos', cost: 95, consequence: { delay: 1, effects: { angola: { controlo: 1, apoio: 1 } }, letter: { title: 'O Leste está mais perto', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, as estradas e os poços mudaram o Leste. As povoações vendem milho às guarnições e mandam os filhos à escola.', 'A UNITA continua no mato, mas já não é a única a prometer futuro.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 48 milhares', cost: 48, consequence: { delay: 1, effects: { angola: { controlo: 0.4, apoio: 0.4 } }, letter: { title: 'Metade das estradas do Leste', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, 48 milhares deram para abrir uma estrada e três poços. Metade das povoações continua longe de tudo.', 'É um começo.'] } } },
+      { id: 'sim', label: 'Conceder os 145 milhares de contos', cost: 145, consequence: { delay: 1, effects: { angola: { controlo: 1, apoio: 1 } }, letter: { title: 'O Leste está mais perto', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, as estradas e os poços mudaram o Leste. As povoações vendem milho às guarnições e mandam os filhos à escola.', 'A UNITA continua no mato, mas já não é a única a prometer futuro.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 70 milhares', cost: 70, consequence: { delay: 1, effects: { angola: { controlo: 0.4, apoio: 0.4 } }, letter: { title: 'Metade das estradas do Leste', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, 70 milhares deram para abrir uma estrada e três poços. Metade das povoações continua longe de tudo.', 'É um começo.'] } } },
       { id: 'nao', label: 'Recusar — não há verbas para o Leste', cost: 0, consequence: { delay: 1, effects: { angola: { controlo: -0.6, apoio: -0.5 } }, letter: { title: 'O Leste continua longe', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, sem verbas, o Leste continua longe de tudo. A UNITA agradece a distância.', 'Cumpri a sua ordem.'] } } },
     ],
   },
@@ -2470,14 +2470,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Missionário no Norte de Angola',
     portrait: 'padre',
     title: 'Escolas e dispensários no Norte',
-    summary: '50 milhares de contos para duas escolas e um dispensário em missões do Norte de Angola.',
+    summary: '75 milhares de contos para duas escolas e um dispensário em missões do Norte de Angola.',
     letter: [
-      'Senhor Presidente, no Norte, as missões continuam a fazer o trabalho que o Estado não chega a fazer: escolas, dispensários, partos. Peço 50 milhares de contos para duas escolas e um dispensário.',
+      'Senhor Presidente, no Norte, as missões continuam a fazer o trabalho que o Estado não chega a fazer: escolas, dispensários, partos. Peço 75 milhares de contos para duas escolas e um dispensário.',
       'Ninguém aqui pergunta de que lado está quem chega doente.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 50 milhares de contos', cost: 50, consequence: { delay: 1, effects: { angola: { apoio: 0.9 }, meters: { internacional: 0.2 } }, letter: { title: 'O dispensário do Norte abriu', from: 'Padre Manuel Torres', role: 'Missionário no Norte de Angola', portrait: 'padre', paragraphs: ['Senhor Presidente, o dispensário abriu e as duas escolas têm telhado. No primeiro mês, o padre-médico atendeu cento e oitenta pessoas.', 'A guerra continua lá fora. Aqui dentro, há quinino e cadernos.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 25 milhares', cost: 25, consequence: { delay: 1, effects: { angola: { apoio: 0.4 } }, letter: { title: 'Uma escola e meio dispensário', from: 'Padre Manuel Torres', role: 'Missionário no Norte de Angola', portrait: 'padre', paragraphs: ['Senhor Presidente, 25 milhares deram para uma escola e medicamentos para metade do dispensário.', 'Fico grato pelo que veio.'] } } },
+      { id: 'sim', label: 'Conceder os 75 milhares de contos', cost: 75, consequence: { delay: 1, effects: { angola: { apoio: 0.9 }, meters: { internacional: 0.2 } }, letter: { title: 'O dispensário do Norte abriu', from: 'Padre Manuel Torres', role: 'Missionário no Norte de Angola', portrait: 'padre', paragraphs: ['Senhor Presidente, o dispensário abriu e as duas escolas têm telhado. No primeiro mês, o padre-médico atendeu cento e oitenta pessoas.', 'A guerra continua lá fora. Aqui dentro, há quinino e cadernos.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 40 milhares', cost: 40, consequence: { delay: 1, effects: { angola: { apoio: 0.4 } }, letter: { title: 'Uma escola e meio dispensário', from: 'Padre Manuel Torres', role: 'Missionário no Norte de Angola', portrait: 'padre', paragraphs: ['Senhor Presidente, 40 milhares deram para uma escola e medicamentos para metade do dispensário.', 'Fico grato pelo que veio.'] } } },
       { id: 'nao', label: 'Recusar — as missões que se governem', cost: 0, consequence: { delay: 1, effects: { angola: { apoio: -0.4 } }, letter: { title: 'As missões continuam sem verbas', from: 'Padre Manuel Torres', role: 'Missionário no Norte de Angola', portrait: 'padre', paragraphs: ['Senhor Presidente, sem verbas, as escolas do Norte continuam com telhado de palha e o dispensário sem medicamentos.', 'Continuo a escrever-lhe.'] } } },
     ],
   },
@@ -2491,14 +2491,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Inspector da PIDE',
     portrait: 'lobo',
     title: 'Rede de informadores em Moçambique',
-    summary: '55 milhares de contos para informadores e infiltrados da PIDE no Norte de Moçambique e na Tanzânia.',
+    summary: '85 milhares de contos para informadores e infiltrados da PIDE no Norte de Moçambique e na Tanzânia.',
     letter: [
-      'Senhor Presidente, em Moçambique somos fortes nas cidades e cegos no mato. Peço 55 milhares de contos para informadores em Cabo Delgado, no Niassa e junto dos campos da FRELIMO na Tanzânia.',
+      'Senhor Presidente, em Moçambique somos fortes nas cidades e cegos no mato. Peço 85 milhares de contos para informadores em Cabo Delgado, no Niassa e junto dos campos da FRELIMO na Tanzânia.',
       'Prender em Lisboa é fácil. O que interessa é saber quem entra pelo Rovuma antes de entrar.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 55 milhares de contos', cost: 55, consequence: { delay: 1, effects: { flags: { req_pide_1967: true }, mocambique: { controlo: 0.5 }, meters: { autoridade: 0.3, ordem: 0.3, internacional: -0.4, opiniao: -0.2 } }, letter: { title: 'A rede está montada no Norte', from: 'Dr. Armando Lobo', role: 'Inspector da PIDE', portrait: 'lobo', paragraphs: ['Senhor Presidente, a rede está montada em Cabo Delgado e no Niassa. Infiltrados nossos chegaram a campos da FRELIMO na Tanzânia.', 'Em Lisboa, a imprensa estrangeira fala de «redes de espionagem». Nós chamamos-lhe informação.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 28 milhares', cost: 28, consequence: { delay: 1, effects: { mocambique: { controlo: 0.2 }, meters: { autoridade: 0.1, internacional: -0.2 } }, letter: { title: 'Informadores em Cabo Delgado', from: 'Dr. Armando Lobo', role: 'Inspector da PIDE', portrait: 'lobo', paragraphs: ['Senhor Presidente, 28 milhares deram para informadores em Cabo Delgado. O Niassa e a Tanzânia continuam por cobrir.', 'Fazemos o que se pode.'] } } },
+      { id: 'sim', label: 'Conceder os 85 milhares de contos', cost: 85, consequence: { delay: 1, effects: { flags: { req_pide_1967: true }, mocambique: { controlo: 0.5 }, meters: { autoridade: 0.3, ordem: 0.3, internacional: -0.4, opiniao: -0.2 } }, letter: { title: 'A rede está montada no Norte', from: 'Dr. Armando Lobo', role: 'Inspector da PIDE', portrait: 'lobo', paragraphs: ['Senhor Presidente, a rede está montada em Cabo Delgado e no Niassa. Infiltrados nossos chegaram a campos da FRELIMO na Tanzânia.', 'Em Lisboa, a imprensa estrangeira fala de «redes de espionagem». Nós chamamos-lhe informação.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 40 milhares', cost: 40, consequence: { delay: 1, effects: { mocambique: { controlo: 0.2 }, meters: { autoridade: 0.1, internacional: -0.2 } }, letter: { title: 'Informadores em Cabo Delgado', from: 'Dr. Armando Lobo', role: 'Inspector da PIDE', portrait: 'lobo', paragraphs: ['Senhor Presidente, 40 milhares deram para informadores em Cabo Delgado. O Niassa e a Tanzânia continuam por cobrir.', 'Fazemos o que se pode.'] } } },
       { id: 'nao', label: 'Recusar — a PIDE já gasta demasiado', cost: 0, consequence: { delay: 1, effects: { meters: { internacional: 0.2 } }, letter: { title: 'A FRELIMO entra sem ser vista', from: 'Dr. Armando Lobo', role: 'Inspector da PIDE', portrait: 'lobo', paragraphs: ['Senhor Presidente, sem a rede, a FRELIMO entra pelo Rovuma e instala-se no planalto sem que a PIDE saiba.', 'Tomámos nota do que pudemos.'] } } },
     ],
   },
@@ -2510,14 +2510,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professora primária em Cabo Delgado',
     portrait: 'amelia',
     title: 'Uma segunda professora para Chai',
-    summary: '30 milhares de contos para pagar a uma segunda professora e comprar material escolar em Chai.',
+    summary: '45 milhares de contos para pagar a uma segunda professora e comprar material escolar em Chai.',
     letter: [
-      'Senhor Presidente, a escola de Chai tem sessenta crianças e uma professora. Peço 30 milhares de contos para pagar a uma segunda professora e comprar cadernos e giz.',
+      'Senhor Presidente, a escola de Chai tem sessenta crianças e uma professora. Peço 45 milhares de contos para pagar a uma segunda professora e comprar cadernos e giz.',
       'A guerra levou-nos o telhado; a escola devolveu-nos as crianças. Ajude-me a não as perder outra vez.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 30 milhares de contos', cost: 30, consequence: { delay: 1, effects: { flags: { req_professora_chai: true }, mocambique: { apoio: 0.7 }, meters: { economia: 0.1 } }, letter: { title: 'A escola de Chai tem duas professoras', from: 'D. Amélia Mucavele', role: 'Professora primária em Cabo Delgado', portrait: 'amelia', paragraphs: ['Senhor Presidente, somos duas professoras e sessenta crianças com cadernos novos. As mães já não têm de escolher entre a escola e o mato.', 'Obrigada, em nome de Chai.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 15 milhares', cost: 15, consequence: { delay: 1, effects: { mocambique: { apoio: 0.3 } }, letter: { title: 'Cadernos para metade das crianças', from: 'D. Amélia Mucavele', role: 'Professora primária em Cabo Delgado', portrait: 'amelia', paragraphs: ['Senhor Presidente, 15 milhares deram para cadernos para metade das crianças. A segunda professora continua por pagar.', 'É pouco, e é nosso.'] } } },
+      { id: 'sim', label: 'Conceder os 45 milhares de contos', cost: 45, consequence: { delay: 1, effects: { flags: { req_professora_chai: true }, mocambique: { apoio: 0.7 }, meters: { economia: 0.1 } }, letter: { title: 'A escola de Chai tem duas professoras', from: 'D. Amélia Mucavele', role: 'Professora primária em Cabo Delgado', portrait: 'amelia', paragraphs: ['Senhor Presidente, somos duas professoras e sessenta crianças com cadernos novos. As mães já não têm de escolher entre a escola e o mato.', 'Obrigada, em nome de Chai.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 25 milhares', cost: 25, consequence: { delay: 1, effects: { mocambique: { apoio: 0.3 } }, letter: { title: 'Cadernos para metade das crianças', from: 'D. Amélia Mucavele', role: 'Professora primária em Cabo Delgado', portrait: 'amelia', paragraphs: ['Senhor Presidente, 25 milhares deram para cadernos para metade das crianças. A segunda professora continua por pagar.', 'É pouco, e é nosso.'] } } },
       { id: 'nao', label: 'Recusar — não há verba para escolas em zona de guerra', cost: 0, consequence: { delay: 1, effects: { mocambique: { apoio: -0.3 } }, letter: { title: 'A escola de Chai continua sozinha', from: 'D. Amélia Mucavele', role: 'Professora primária em Cabo Delgado', portrait: 'amelia', paragraphs: ['Senhor Presidente, a escola continua com uma professora e sessenta crianças. Algumas já deixaram de vir.', 'Continuo a escrever-lhe.'] } } },
     ],
   },
@@ -2531,14 +2531,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral de Moçambique',
     portrait: 'almeida',
     title: 'Tete, Cahora Bassa e a estrada para o Niassa',
-    summary: '100 milhares de contos para o Sector F, estradas em Tete e protecção de Cahora Bassa.',
+    summary: '150 milhares de contos para o Sector F, estradas em Tete e protecção de Cahora Bassa.',
     letter: [
-      'Senhor Presidente, com o Sector F, Tete precisa de estradas, guarnições e engenheiros antes que a FRELIMO desça do Niassa. Peço 100 milhares de contos para o Sector F e para a estrada de Tete.',
+      'Senhor Presidente, com o Sector F, Tete precisa de estradas, guarnições e engenheiros antes que a FRELIMO desça do Niassa. Peço 150 milhares de contos para o Sector F e para a estrada de Tete.',
       'Tete é a porta do centro de Moçambique. Quem a fechar, fecha o País.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 100 milhares de contos', cost: 100, consequence: { delay: 1, effects: { mocambique: { controlo: 1.4, apoio: 0.5, guerrilha: -0.4 }, flags: { sectorF: true } }, letter: { title: 'O Sector F está operacional', from: 'José Augusto da Costa Almeida', role: 'Governador-Geral de Moçambique', portrait: 'almeida', paragraphs: ['Senhor Presidente, o Sector F tem estado-maior, engenheiros e guarnições nas estradas de Tete. A fronteira da Zâmbia está coberta.', 'A FRELIMO ainda não chegou ao Zambeze. Quando chegar, já lá estaremos.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 50 milhares', cost: 50, consequence: { delay: 1, effects: { mocambique: { controlo: 0.6, apoio: 0.2 } }, letter: { title: 'Meio Sector F', from: 'José Augusto da Costa Almeida', role: 'Governador-Geral de Moçambique', portrait: 'almeida', paragraphs: ['Senhor Presidente, 50 milhares deram para instalar o estado-maior do Sector F e abrir metade da estrada.', 'Tete está mais protegida; não inteiramente.'] } } },
+      { id: 'sim', label: 'Conceder os 150 milhares de contos', cost: 150, consequence: { delay: 1, effects: { mocambique: { controlo: 1.4, apoio: 0.5, guerrilha: -0.4 }, flags: { sectorF: true } }, letter: { title: 'O Sector F está operacional', from: 'José Augusto da Costa Almeida', role: 'Governador-Geral de Moçambique', portrait: 'almeida', paragraphs: ['Senhor Presidente, o Sector F tem estado-maior, engenheiros e guarnições nas estradas de Tete. A fronteira da Zâmbia está coberta.', 'A FRELIMO ainda não chegou ao Zambeze. Quando chegar, já lá estaremos.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 75 milhares', cost: 75, consequence: { delay: 1, effects: { mocambique: { controlo: 0.6, apoio: 0.2 } }, letter: { title: 'Meio Sector F', from: 'José Augusto da Costa Almeida', role: 'Governador-Geral de Moçambique', portrait: 'almeida', paragraphs: ['Senhor Presidente, 75 milhares deram para instalar o estado-maior do Sector F e abrir metade da estrada.', 'Tete está mais protegida; não inteiramente.'] } } },
       { id: 'nao', label: 'Recusar — Tete pode esperar', cost: 0, consequence: { delay: 1, effects: { mocambique: { controlo: -0.8 } }, letter: { title: 'Tete continua à espera', from: 'José Augusto da Costa Almeida', role: 'Governador-Geral de Moçambique', portrait: 'almeida', paragraphs: ['Senhor Presidente, sem verbas, o Sector F ficou no papel. Tete continua dependente de Nampula e a estrada por abrir.', 'Cumpri a sua ordem.'] } } },
     ],
   },
@@ -2550,14 +2550,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Mãe de um universitário convocado',
     portrait: 'aida',
     title: 'As cheias de Novembro',
-    summary: '60 milhares de contos para alojamento, roupas e medicamentos às vítimas das cheias de Lisboa.',
+    summary: '90 milhares de contos para alojamento, roupas e medicamentos às vítimas das cheias de Lisboa.',
     letter: [
-      'Senhor Presidente, vi as cheias de Lisboa pela janela e depois na rua, com as brigadas dos estudantes. Há famílias sem casa, sem roupa e sem os filhos. Peço 60 milhares de contos para alojamento, roupas e medicamentos.',
+      'Senhor Presidente, vi as cheias de Lisboa pela janela e depois na rua, com as brigadas dos estudantes. Há famílias sem casa, sem roupa e sem os filhos. Peço 90 milhares de contos para alojamento, roupas e medicamentos.',
       'O meu Manuel está em Angola; outros filhos estão debaixo da lama. Ajude-os.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 60 milhares de contos', cost: 60, consequence: { delay: 1, effects: { meters: { opiniao: 1, autoridade: 0.2, economia: 0.1 } }, letter: { title: 'As famílias das cheias têm telhado', from: 'D. Aida Ramalho', role: 'Mãe de um universitário convocado', portrait: 'aida', paragraphs: ['Senhor Presidente, as verbas chegaram antes do Natal. Há alojamento, roupas e medicamentos para os desalojados.', 'Em Lisboa, as brigadas de estudantes e o Governo trabalharam lado a lado. Foi a primeira vez em anos que ouvi dizer bem dos dois na mesma frase.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 30 milhares', cost: 30, consequence: { delay: 1, effects: { meters: { opiniao: 0.4, autoridade: 0.1 } }, letter: { title: 'Metade das famílias recebeu ajuda', from: 'D. Aida Ramalho', role: 'Mãe de um universitário convocado', portrait: 'aida', paragraphs: ['Senhor Presidente, 30 milhares deram para alojar metade das famílias. As outras continuam em casa de parentes e em pavilhões.', 'Já é muito para quem recebeu; pouco para quem ficou à espera.'] } } },
+      { id: 'sim', label: 'Conceder os 90 milhares de contos', cost: 90, consequence: { delay: 1, effects: { meters: { opiniao: 1, autoridade: 0.2, economia: 0.1 } }, letter: { title: 'As famílias das cheias têm telhado', from: 'D. Aida Ramalho', role: 'Mãe de um universitário convocado', portrait: 'aida', paragraphs: ['Senhor Presidente, as verbas chegaram antes do Natal. Há alojamento, roupas e medicamentos para os desalojados.', 'Em Lisboa, as brigadas de estudantes e o Governo trabalharam lado a lado. Foi a primeira vez em anos que ouvi dizer bem dos dois na mesma frase.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 45 milhares', cost: 45, consequence: { delay: 1, effects: { meters: { opiniao: 0.4, autoridade: 0.1 } }, letter: { title: 'Metade das famílias recebeu ajuda', from: 'D. Aida Ramalho', role: 'Mãe de um universitário convocado', portrait: 'aida', paragraphs: ['Senhor Presidente, 45 milhares deram para alojar metade das famílias. As outras continuam em casa de parentes e em pavilhões.', 'Já é muito para quem recebeu; pouco para quem ficou à espera.'] } } },
       { id: 'nao', label: 'Recusar — as cheias não são prioridade do Governo', cost: 0, consequence: { delay: 1, effects: { meters: { opiniao: -0.7 } }, letter: { title: 'As vítimas das cheias ficaram sem ajuda', from: 'D. Aida Ramalho', role: 'Mãe de um universitário convocado', portrait: 'aida', paragraphs: ['Senhor Presidente, sem verbas, as famílias das cheias ficaram entregues a si próprias e às brigadas dos estudantes.', 'Escrevo-lhe para lhe dizer o que vi. Não é política: é Lisboa.'] } } },
     ],
   },
@@ -2571,14 +2571,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral e Comandante-Chefe da Guiné',
     portrait: 'schulz',
     title: 'Os últimos meses de Schulz em Bissau',
-    summary: '70 milhares de contos para escolas, estradas e guarnições na Guiné antes da rendição do comando.',
+    summary: '105 milhares de contos para escolas, estradas e guarnições na Guiné antes da rendição do comando.',
     letter: [
-      'Senhor Presidente, o meu tempo em Bissau está a chegar ao fim. Antes de passar o comando, peço 70 milhares de contos para escolas, estradas e guarnições nas tabancas do sul.',
+      'Senhor Presidente, o meu tempo em Bissau está a chegar ao fim. Antes de passar o comando, peço 105 milhares de contos para escolas, estradas e guarnições nas tabancas do sul.',
       'Deixo a Guiné em guerra, mas com escolas abertas. É pouco para o que se perdeu; é muito para quem lá fica.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 70 milhares de contos', cost: 70, consequence: { delay: 1, effects: { guine: { controlo: 1.4, apoio: 0.8 }, meters: { exercito: 0.2 } }, letter: { title: 'Schulz entrega a Guiné com escolas abertas', from: 'Brigadeiro Arnaldo Schulz', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'schulz', paragraphs: ['Senhor Presidente, as escolas e as estradas ficaram feitas. Entrego a Guiné ao meu sucessor com as tabancas mais perto do Estado do que quando cheguei.', 'Deixo-lhe uma guerra por acabar e um povo que ainda não escolheu lado nenhum. Boa sorte a ambos.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 35 milhares', cost: 35, consequence: { delay: 1, effects: { guine: { controlo: 0.6, apoio: 0.3 } }, letter: { title: 'Metade das obras de Schulz', from: 'Brigadeiro Arnaldo Schulz', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'schulz', paragraphs: ['Senhor Presidente, 35 milhares deram para duas escolas e uma estrada.', 'Entrego o que há.'] } } },
+      { id: 'sim', label: 'Conceder os 105 milhares de contos', cost: 105, consequence: { delay: 1, effects: { guine: { controlo: 1.4, apoio: 0.8 }, meters: { exercito: 0.2 } }, letter: { title: 'Schulz entrega a Guiné com escolas abertas', from: 'Brigadeiro Arnaldo Schulz', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'schulz', paragraphs: ['Senhor Presidente, as escolas e as estradas ficaram feitas. Entrego a Guiné ao meu sucessor com as tabancas mais perto do Estado do que quando cheguei.', 'Deixo-lhe uma guerra por acabar e um povo que ainda não escolheu lado nenhum. Boa sorte a ambos.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 55 milhares', cost: 55, consequence: { delay: 1, effects: { guine: { controlo: 0.6, apoio: 0.3 } }, letter: { title: 'Metade das obras de Schulz', from: 'Brigadeiro Arnaldo Schulz', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'schulz', paragraphs: ['Senhor Presidente, 55 milhares deram para duas escolas e uma estrada.', 'Entrego o que há.'] } } },
       { id: 'nao', label: 'Recusar — o sucessor decidirá', cost: 0, consequence: { delay: 1, effects: { guine: { controlo: -0.5, apoio: -0.3 } }, letter: { title: 'Schulz entrega a Guiné sem obras novas', from: 'Brigadeiro Arnaldo Schulz', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'schulz', paragraphs: ['Senhor Presidente, sem verbas, entrego a Guiné como a recebi: em guerra e à espera.', 'Cumpri.'] } } },
     ],
   },
@@ -2590,14 +2590,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professor primário em Malanje',
     portrait: 'mbala',
     title: 'Os primeiros professores do curso de Malanje',
-    summary: '40 milhares de contos para colocar os primeiros diplomados do curso em escolas rurais.',
+    summary: '60 milhares de contos para colocar os primeiros diplomados do curso em escolas rurais.',
     letter: [
-      'Senhor Presidente, os primeiros alunos do curso de professores vão formar-se este ano. Peço 40 milhares de contos para os colocar em escolas rurais de Malanje, com ordenado e material.',
+      'Senhor Presidente, os primeiros alunos do curso de professores vão formar-se este ano. Peço 60 milhares de contos para os colocar em escolas rurais de Malanje, com ordenado e material.',
       'Não lhe peço para celebrar o curso: peço-lhe para lhe dar trabalho.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 40 milhares de contos', cost: 40, effects: { flags: { req_professores_colocados: true } }, consequence: { delay: 1, effects: { angola: { apoio: 0.9 }, meters: { economia: 0.2 } }, letter: { title: 'Os novos professores partiram para as sanzalas', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, os dezoito diplomados seguiram para escolas rurais de Malanje e do interior. Cada um leva uma carta minha e um caderno de planos.', 'Pela primeira vez, há professores que são da terra e que lá querem ficar.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 20 milhares', cost: 20, consequence: { delay: 1, effects: { angola: { apoio: 0.4 } }, letter: { title: 'Metade dos professores colocados', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, 20 milhares deram para colocar metade dos diplomados.', 'Os outros esperam por escolas com telhado.'] } } },
+      { id: 'sim', label: 'Conceder os 60 milhares de contos', cost: 60, effects: { flags: { req_professores_colocados: true } }, consequence: { delay: 1, effects: { angola: { apoio: 0.9 }, meters: { economia: 0.2 } }, letter: { title: 'Os novos professores partiram para as sanzalas', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, os dezoito diplomados seguiram para escolas rurais de Malanje e do interior. Cada um leva uma carta minha e um caderno de planos.', 'Pela primeira vez, há professores que são da terra e que lá querem ficar.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 30 milhares', cost: 30, consequence: { delay: 1, effects: { angola: { apoio: 0.4 } }, letter: { title: 'Metade dos professores colocados', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, 30 milhares deram para colocar metade dos diplomados.', 'Os outros esperam por escolas com telhado.'] } } },
       { id: 'nao', label: 'Recusar — não há lugares para os colocar', cost: 0, consequence: { delay: 1, effects: { angola: { apoio: -0.4 } }, letter: { title: 'Os novos professores ficaram em casa', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, sem lugares nem ordenados, os diplomados ficaram em casa ou foram para o Congo.', 'O curso fez o que podia.'] } } },
     ],
   },
@@ -2611,14 +2611,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral e Comandante-Chefe da Guiné',
     portrait: 'spinola',
     title: 'Ganhar as populações da Guiné',
-    summary: '90 milhares de contos para escolas, saúde, tropas locais e estradas na Guiné, com Spínola em Bissau.',
+    summary: '135 milhares de contos para escolas, saúde, tropas locais e estradas na Guiné, com Spínola em Bissau.',
     letter: [
-      'Senhor Presidente, cheguei a Bissau e vi a província com os meus olhos: há gente que ainda não escolheu lado nenhum. Peço 90 milhares de contos para escolas, postos de saúde, tropas locais e estradas.',
+      'Senhor Presidente, cheguei a Bissau e vi a província com os meus olhos: há gente que ainda não escolheu lado nenhum. Peço 135 milhares de contos para escolas, postos de saúde, tropas locais e estradas.',
       'A Guiné decide-se nas tabancas, não em Lisboa. Dê-me os meios e eu dou-lhe a província.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 90 milhares de contos', cost: 90, effects: { flags: { spinolaApoiado: true } }, consequence: { delay: 1, effects: { guine: { controlo: 1.5, apoio: 1.4, guerrilha: -0.3 }, meters: { exercito: 0.3 } }, letter: { title: 'Spínola ganha tabancas', from: 'Brigadeiro António de Spínola', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'spinola', paragraphs: ['Senhor Presidente, as escolas e os postos de saúde abriram; as tropas locais cresceram e as estradas chegaram a novas tabancas.', 'O PAIGC continua forte, mas já não é a única bandeira no interior. Peço-lhe tempo — e coragem para o que vier depois.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 45 milhares', cost: 45, consequence: { delay: 1, effects: { guine: { controlo: 0.7, apoio: 0.5 } }, letter: { title: 'Spínola avança com metade dos meios', from: 'Brigadeiro António de Spínola', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'spinola', paragraphs: ['Senhor Presidente, 45 milhares deram para abrir escolas em metade das tabancas previstas.', 'Faço o que posso com o que me dá.'] } } },
+      { id: 'sim', label: 'Conceder os 135 milhares de contos', cost: 135, effects: { flags: { spinolaApoiado: true } }, consequence: { delay: 1, effects: { guine: { controlo: 1.5, apoio: 1.4, guerrilha: -0.3 }, meters: { exercito: 0.3 } }, letter: { title: 'Spínola ganha tabancas', from: 'Brigadeiro António de Spínola', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'spinola', paragraphs: ['Senhor Presidente, as escolas e os postos de saúde abriram; as tropas locais cresceram e as estradas chegaram a novas tabancas.', 'O PAIGC continua forte, mas já não é a única bandeira no interior. Peço-lhe tempo — e coragem para o que vier depois.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 70 milhares', cost: 70, consequence: { delay: 1, effects: { guine: { controlo: 0.7, apoio: 0.5 } }, letter: { title: 'Spínola avança com metade dos meios', from: 'Brigadeiro António de Spínola', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'spinola', paragraphs: ['Senhor Presidente, 70 milhares deram para abrir escolas em metade das tabancas previstas.', 'Faço o que posso com o que me dá.'] } } },
       { id: 'nao', label: 'Recusar — a Guiné já tem meios suficientes', cost: 0, consequence: { delay: 1, effects: { guine: { controlo: -0.6, apoio: -0.5 } }, letter: { title: 'Spínola fica sem meios', from: 'Brigadeiro António de Spínola', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'spinola', paragraphs: ['Senhor Presidente, sem meios, o programa fica no papel. Continuo a fazer a guerra com o que há.', 'Registo a sua decisão.'] } } },
     ],
   },
@@ -2630,14 +2630,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral de Angola',
     portrait: 'rebocho',
     title: 'O Leste e a UNITA em 1968',
-    summary: '85 milhares de contos para estradas, escolas e administração no Leste de Angola.',
+    summary: '130 milhares de contos para estradas, escolas e administração no Leste de Angola.',
     letter: [
-      'Senhor Presidente, no Leste a UNITA já tem escola e promessa; nós temos estrada e administração em metade das povoações. Peço 85 milhares de contos para chegar à outra metade.',
+      'Senhor Presidente, no Leste a UNITA já tem escola e promessa; nós temos estrada e administração em metade das povoações. Peço 130 milhares de contos para chegar à outra metade.',
       'O Leste decide-se na escola e na estrada, não no arame farpado.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 85 milhares de contos', cost: 85, consequence: { delay: 1, effects: { angola: { controlo: 1, apoio: 0.8 } }, letter: { title: 'O Leste tem administração em toda a parte', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, as estradas e as escolas chegaram ao Moxico. A UNITA queixa-se de que as povoações já não lhe obedecem.', 'Angola é nossa por enquanto — e o enquanto depende destas coisas.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 42 milhares', cost: 42, consequence: { delay: 1, effects: { angola: { controlo: 0.4, apoio: 0.3 } }, letter: { title: 'Metade do Leste coberta', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, 42 milhares deram para mais duas estradas e uma escola.', 'O resto espera.'] } } },
+      { id: 'sim', label: 'Conceder os 130 milhares de contos', cost: 130, consequence: { delay: 1, effects: { angola: { controlo: 1, apoio: 0.8 } }, letter: { title: 'O Leste tem administração em toda a parte', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, as estradas e as escolas chegaram ao Moxico. A UNITA queixa-se de que as povoações já não lhe obedecem.', 'Angola é nossa por enquanto — e o enquanto depende destas coisas.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 65 milhares', cost: 65, consequence: { delay: 1, effects: { angola: { controlo: 0.4, apoio: 0.3 } }, letter: { title: 'Metade do Leste coberta', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, 65 milhares deram para mais duas estradas e uma escola.', 'O resto espera.'] } } },
       { id: 'nao', label: 'Recusar — o Leste já tem o suficiente', cost: 0, consequence: { delay: 1, effects: { angola: { controlo: -0.5, apoio: -0.4 } }, letter: { title: 'O Leste continua pela metade', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, sem verbas, o Leste continua pela metade. A UNITA agradece.', 'Cumpri.'] } } },
     ],
   },
@@ -2670,14 +2670,14 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professor primário em Malanje',
     portrait: 'mbala',
     title: 'Uma escola secundária em Malanje',
-    summary: '45 milhares de contos para abrir o primeiro liceu de Malanje, com salas, livros e professores.',
+    summary: '70 milhares de contos para abrir o primeiro liceu de Malanje, com salas, livros e professores.',
     letter: [
-      'Senhor Presidente, os alunos do curso de professores já ensinam nas sanzalas e pedem-me para continuarem os estudos. Em Malanje não há liceu. Peço 45 milhares de contos para abrir o primeiro.',
+      'Senhor Presidente, os alunos do curso de professores já ensinam nas sanzalas e pedem-me para continuarem os estudos. Em Malanje não há liceu. Peço 70 milhares de contos para abrir o primeiro.',
       'Um povo que aprende a ler não volta atrás. Ajude-nos a dar-lhe o segundo livro.',
     ],
     options: [
-      { id: 'sim', label: 'Conceder os 45 milhares de contos', cost: 45, effects: { flags: { req_escolas_1968: true }, angola: { apoio: 0.8 }, meters: { economia: 0.2 } } },
-      { id: 'parcial', label: 'Conceder em parte — 25 milhares', cost: 25, effects: { angola: { apoio: 0.4 } } },
+      { id: 'sim', label: 'Conceder os 70 milhares de contos', cost: 70, effects: { flags: { req_escolas_1968: true }, angola: { apoio: 0.8 }, meters: { economia: 0.2 } } },
+      { id: 'parcial', label: 'Conceder em parte — 40 milhares', cost: 40, effects: { angola: { apoio: 0.4 } } },
       { id: 'nao', label: 'Recusar — não há verba para um liceu', cost: 0, effects: { angola: { apoio: -0.4 } } },
     ],
   },
@@ -2690,11 +2690,11 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professor primário em Malanje',
     portrait: 'mbala',
     title: 'Escolas para o novo tempo',
-    summary: '35 milhares de contos para salas, livros e professores em Malanje, no primeiro ano do novo Governo.',
-    letter: ['Senhor Presidente do Conselho, o novo Governo fala de movimento. Em Malanje, o movimento que falta é uma sala com telhado e livros para as crianças que acabaram o curso de professores.', 'Peço 35 milhares de contos. Não lhe peço discursos: peço carteiras.'],
+    summary: '55 milhares de contos para salas, livros e professores em Malanje, no primeiro ano do novo Governo.',
+    letter: ['Senhor Presidente do Conselho, o novo Governo fala de movimento. Em Malanje, o movimento que falta é uma sala com telhado e livros para as crianças que acabaram o curso de professores.', 'Peço 55 milhares de contos. Não lhe peço discursos: peço carteiras.'],
     options: [
-      { id: 'sim', label: 'Conceder os 35 milhares de contos', cost: 35, consequence: { delay: 1, effects: { angola: { apoio: 0.8 }, meters: { economia: 0.2 } }, letter: { title: 'As escolas de Malanje abriram', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, as salas abriram com carteiras e livros novos. Sessenta crianças aprenderam a ler este ano.', 'Obrigado por se ter lembrado de Malanje.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 18 milhares', cost: 18, consequence: { delay: 1, effects: { angola: { apoio: 0.3 } }, letter: { title: 'Metade das carteiras', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, 18 milhares deram para metade das carteiras. As outras crianças continuam no chão.', 'É pouco, e é nosso.'] } } },
+      { id: 'sim', label: 'Conceder os 55 milhares de contos', cost: 55, consequence: { delay: 1, effects: { angola: { apoio: 0.8 }, meters: { economia: 0.2 } }, letter: { title: 'As escolas de Malanje abriram', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, as salas abriram com carteiras e livros novos. Sessenta crianças aprenderam a ler este ano.', 'Obrigado por se ter lembrado de Malanje.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 25 milhares', cost: 25, consequence: { delay: 1, effects: { angola: { apoio: 0.3 } }, letter: { title: 'Metade das carteiras', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, 25 milhares deram para metade das carteiras. As outras crianças continuam no chão.', 'É pouco, e é nosso.'] } } },
       { id: 'nao', label: 'Recusar — não há verba para escolas', cost: 0, consequence: { delay: 1, effects: { angola: { apoio: -0.3 } }, letter: { title: 'As salas não abriram', from: 'Dr. Joaquim Mbala', role: 'Professor primário em Malanje', portrait: 'mbala', paragraphs: ['Senhor Presidente, as salas não abriram. Continuo a dar aulas com os livros usados.', 'Continuo a escrever-lhe.'] } } },
     ],
   },
@@ -2706,11 +2706,11 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Oficial do Exército em Angola',
     portrait: 'mendes',
     title: 'Rotação e licenças em Angola',
-    summary: '55 milhares de contos para licenças, rotações e descanso dos oficiais no Leste de Angola.',
-    letter: ['Senhor Presidente do Conselho, os oficiais do Leste pedem licenças há dois anos. Peço 55 milhares de contos para rotações e descanso.', 'Um oficial descansado erra menos e obedece melhor.'],
+    summary: '85 milhares de contos para licenças, rotações e descanso dos oficiais no Leste de Angola.',
+    letter: ['Senhor Presidente do Conselho, os oficiais do Leste pedem licenças há dois anos. Peço 85 milhares de contos para rotações e descanso.', 'Um oficial descansado erra menos e obedece melhor.'],
     options: [
-      { id: 'sim', label: 'Conceder os 55 milhares de contos', cost: 55, consequence: { delay: 1, effects: { angola: { controlo: 0.5 }, meters: { exercito: 0.5 } }, letter: { title: 'Os oficiais foram de licença', from: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', paragraphs: ['Senhor Presidente, a primeira leva seguiu para Lisboa. Os que ficaram parecem outros.', 'Obrigado por se lembrar dos homens.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 28 milhares', cost: 28, consequence: { delay: 1, effects: { meters: { exercito: 0.2 } }, letter: { title: 'Metade das licenças', from: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', paragraphs: ['Senhor Presidente, 28 milhares deram para metade das licenças.', 'Já é alguma coisa.'] } } },
+      { id: 'sim', label: 'Conceder os 85 milhares de contos', cost: 85, consequence: { delay: 1, effects: { angola: { controlo: 0.5 }, meters: { exercito: 0.5 } }, letter: { title: 'Os oficiais foram de licença', from: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', paragraphs: ['Senhor Presidente, a primeira leva seguiu para Lisboa. Os que ficaram parecem outros.', 'Obrigado por se lembrar dos homens.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 40 milhares', cost: 40, consequence: { delay: 1, effects: { meters: { exercito: 0.2 } }, letter: { title: 'Metade das licenças', from: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', paragraphs: ['Senhor Presidente, 40 milhares deram para metade das licenças.', 'Já é alguma coisa.'] } } },
       { id: 'nao', label: 'Recusar — a guerra não espera por licenças', cost: 0, consequence: { delay: 1, effects: { meters: { exercito: -0.5 } }, letter: { title: 'Ninguém saiu do mato', from: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', paragraphs: ['Senhor Presidente, ninguém saiu do mato.', 'Continuamos a cumprir.'] } } },
     ],
   },
@@ -2724,11 +2724,11 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral e Comandante-Chefe da Guiné',
     portrait: 'spinola',
     title: 'Escolas e tropas locais na Guiné',
-    summary: '85 milhares de contos para escolas, saúde e tropas locais na Guiné, no ano de Mar Verde.',
-    letter: ['Senhor Presidente do Conselho, depois de Mar Verde, a Guiné precisa de uma política, não só de golpes. Peço 85 milhares de contos para escolas, postos de saúde e tropas locais.', 'Cada tabanca com escola é uma tabanca que não abre a porta ao PAIGC.'],
+    summary: '130 milhares de contos para escolas, saúde e tropas locais na Guiné, no ano de Mar Verde.',
+    letter: ['Senhor Presidente do Conselho, depois de Mar Verde, a Guiné precisa de uma política, não só de golpes. Peço 130 milhares de contos para escolas, postos de saúde e tropas locais.', 'Cada tabanca com escola é uma tabanca que não abre a porta ao PAIGC.'],
     options: [
-      { id: 'sim', label: 'Conceder os 85 milhares de contos', cost: 85, effects: { flags: { spinolaApoiado: true } }, consequence: { delay: 1, effects: { guine: { controlo: 1.2, apoio: 1.2 }, meters: { exercito: 0.2 } }, letter: { title: 'A Guiné tem escolas e tropas locais', from: 'Brigadeiro António de Spínola', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'spinola', paragraphs: ['Senhor Presidente, as escolas e os postos de saúde abriram em novas tabancas e as tropas locais cresceram.', 'O PAIGC continua forte, mas já não é a única bandeira no interior.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 42 milhares', cost: 42, consequence: { delay: 1, effects: { guine: { controlo: 0.5, apoio: 0.5 } }, letter: { title: 'Metade do programa da Guiné', from: 'Brigadeiro António de Spínola', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'spinola', paragraphs: ['Senhor Presidente, 42 milhares deram para metade das escolas e postos previstos.', 'Faço o que posso.'] } } },
+      { id: 'sim', label: 'Conceder os 130 milhares de contos', cost: 130, effects: { flags: { spinolaApoiado: true } }, consequence: { delay: 1, effects: { guine: { controlo: 1.2, apoio: 1.2 }, meters: { exercito: 0.2 } }, letter: { title: 'A Guiné tem escolas e tropas locais', from: 'Brigadeiro António de Spínola', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'spinola', paragraphs: ['Senhor Presidente, as escolas e os postos de saúde abriram em novas tabancas e as tropas locais cresceram.', 'O PAIGC continua forte, mas já não é a única bandeira no interior.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 65 milhares', cost: 65, consequence: { delay: 1, effects: { guine: { controlo: 0.5, apoio: 0.5 } }, letter: { title: 'Metade do programa da Guiné', from: 'Brigadeiro António de Spínola', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'spinola', paragraphs: ['Senhor Presidente, 65 milhares deram para metade das escolas e postos previstos.', 'Faço o que posso.'] } } },
       { id: 'nao', label: 'Recusar — a Guiné já consome demasiado', cost: 0, consequence: { delay: 1, effects: { guine: { controlo: -0.6, apoio: -0.4 } }, letter: { title: 'Spínola fica sem meios', from: 'Brigadeiro António de Spínola', role: 'Governador-Geral e Comandante-Chefe da Guiné', portrait: 'spinola', paragraphs: ['Senhor Presidente, sem meios, o programa fica no papel.', 'Registo a decisão.'] } } },
     ],
   },
@@ -2740,11 +2740,11 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Governador-Geral de Angola',
     portrait: 'rebocho',
     title: 'O Leste e a UNITA em 1970',
-    summary: '80 milhares de contos para estradas, escolas e administração no Leste de Angola.',
-    letter: ['Senhor Presidente do Conselho, no Leste a UNITA já abriu escolas e promete justiça; nós temos estradas em metade das povoações. Peço 80 milhares de contos para chegar à outra metade.', 'Quem tiver a escola e a estrada não precisa de ganhar a guerra no mato.'],
+    summary: '120 milhares de contos para estradas, escolas e administração no Leste de Angola.',
+    letter: ['Senhor Presidente do Conselho, no Leste a UNITA já abriu escolas e promete justiça; nós temos estradas em metade das povoações. Peço 120 milhares de contos para chegar à outra metade.', 'Quem tiver a escola e a estrada não precisa de ganhar a guerra no mato.'],
     options: [
-      { id: 'sim', label: 'Conceder os 80 milhares de contos', cost: 80, consequence: { delay: 1, effects: { angola: { controlo: 1, apoio: 0.8 } }, letter: { title: 'O Leste está mais perto do Estado', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, as estradas e as escolas chegaram ao Moxico.', 'A UNITA queixa-se de que as povoações já não lhe obedecem.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 40 milhares', cost: 40, consequence: { delay: 1, effects: { angola: { controlo: 0.4, apoio: 0.3 } }, letter: { title: 'Metade do Leste coberta', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, 40 milhares deram para duas estradas e uma escola.', 'O resto espera.'] } } },
+      { id: 'sim', label: 'Conceder os 120 milhares de contos', cost: 120, consequence: { delay: 1, effects: { angola: { controlo: 1, apoio: 0.8 } }, letter: { title: 'O Leste está mais perto do Estado', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, as estradas e as escolas chegaram ao Moxico.', 'A UNITA queixa-se de que as povoações já não lhe obedecem.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 60 milhares', cost: 60, consequence: { delay: 1, effects: { angola: { controlo: 0.4, apoio: 0.3 } }, letter: { title: 'Metade do Leste coberta', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, 60 milhares deram para duas estradas e uma escola.', 'O resto espera.'] } } },
       { id: 'nao', label: 'Recusar — o Leste pode esperar', cost: 0, consequence: { delay: 1, effects: { angola: { controlo: -0.5, apoio: -0.4 } }, letter: { title: 'O Leste continua pela metade', from: 'Camilo Rebocho Vaz', role: 'Governador-Geral de Angola', portrait: 'rebocho', paragraphs: ['Senhor Presidente, sem verbas, o Leste continua pela metade.', 'Cumpri.'] } } },
     ],
   },
@@ -2773,11 +2773,11 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Inspector da PIDE',
     portrait: 'lobo',
     title: 'Infiltrados nos sindicatos e nas universidades',
-    summary: '40 milhares de contos para informadores da PIDE nos meios estudantis e sindicais.',
-    letter: ['Senhor Presidente do Conselho, as universidades e os bancários voltaram a agitar-se. Peço 40 milhares de contos para informadores e escutas.', 'Mais vale saber hoje o que se prepara do que prender amanhã quem já saiu à rua.'],
+    summary: '60 milhares de contos para informadores da PIDE nos meios estudantis e sindicais.',
+    letter: ['Senhor Presidente do Conselho, as universidades e os bancários voltaram a agitar-se. Peço 60 milhares de contos para informadores e escutas.', 'Mais vale saber hoje o que se prepara do que prender amanhã quem já saiu à rua.'],
     options: [
-      { id: 'sim', label: 'Conceder os 40 milhares de contos', cost: 40, consequence: { delay: 1, effects: { flags: { req_pide_1971: true }, meters: { autoridade: 0.3, ordem: 0.3, internacional: -0.3, opiniao: -0.3 } }, letter: { title: 'A rede está na universidade e nos bancos', from: 'Dr. Armando Lobo', role: 'Inspector da PIDE', portrait: 'lobo', paragraphs: ['Senhor Presidente, a rede informou-nos de três reuniões antes de acabarem.', 'A imprensa estrangeira fala de policiamento das universidades.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 20 milhares', cost: 20, consequence: { delay: 1, effects: { meters: { autoridade: 0.1, internacional: -0.2 } }, letter: { title: 'Informadores em metade das faculdades', from: 'Dr. Armando Lobo', role: 'Inspector da PIDE', portrait: 'lobo', paragraphs: ['Senhor Presidente, 20 milhares deram para metade da rede.', 'Fazemos o que se pode.'] } } },
+      { id: 'sim', label: 'Conceder os 60 milhares de contos', cost: 60, consequence: { delay: 1, effects: { flags: { req_pide_1971: true }, meters: { autoridade: 0.3, ordem: 0.3, internacional: -0.3, opiniao: -0.3 } }, letter: { title: 'A rede está na universidade e nos bancos', from: 'Dr. Armando Lobo', role: 'Inspector da PIDE', portrait: 'lobo', paragraphs: ['Senhor Presidente, a rede informou-nos de três reuniões antes de acabarem.', 'A imprensa estrangeira fala de policiamento das universidades.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 30 milhares', cost: 30, consequence: { delay: 1, effects: { meters: { autoridade: 0.1, internacional: -0.2 } }, letter: { title: 'Informadores em metade das faculdades', from: 'Dr. Armando Lobo', role: 'Inspector da PIDE', portrait: 'lobo', paragraphs: ['Senhor Presidente, 30 milhares deram para metade da rede.', 'Fazemos o que se pode.'] } } },
       { id: 'nao', label: 'Recusar — a PIDE já tem meios suficientes', cost: 0, consequence: { delay: 1, effects: { meters: { internacional: 0.2, opiniao: 0.2 } }, letter: { title: 'Os estudantes falam sem ser ouvidos', from: 'Dr. Armando Lobo', role: 'Inspector da PIDE', portrait: 'lobo', paragraphs: ['Senhor Presidente, sem verbas, a rede ficou como estava.', 'Tomámos nota.'] } } },
     ],
   },
@@ -2807,11 +2807,11 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professora primária em Cabo Delgado',
     portrait: 'amelia',
     title: 'Escolas no planalto dos Macondes',
-    summary: '35 milhares de contos para reabrir escolas e pagar professores no planalto dos Macondes.',
-    letter: ['Senhor Presidente do Conselho, depois das grandes operações, as escolas do planalto ficaram sem telhado e sem professores. Peço 35 milhares de contos para as reabrir.', 'As crianças voltaram ao mato com as mães. A escola é a única coisa que as pode trazer de volta.'],
+    summary: '55 milhares de contos para reabrir escolas e pagar professores no planalto dos Macondes.',
+    letter: ['Senhor Presidente do Conselho, depois das grandes operações, as escolas do planalto ficaram sem telhado e sem professores. Peço 55 milhares de contos para as reabrir.', 'As crianças voltaram ao mato com as mães. A escola é a única coisa que as pode trazer de volta.'],
     options: [
-      { id: 'sim', label: 'Conceder os 35 milhares de contos', cost: 35, consequence: { delay: 1, effects: { mocambique: { apoio: 0.8 }, meters: { economia: 0.1 } }, letter: { title: 'As escolas do planalto reabriram', from: 'D. Amélia Mucavele', role: 'Professora primária em Cabo Delgado', portrait: 'amelia', paragraphs: ['Senhor Presidente, três escolas reabriram com telhado e professores.', 'Algumas famílias voltaram do mato.'] } } },
-      { id: 'parcial', label: 'Conceder em parte — 18 milhares', cost: 18, consequence: { delay: 1, effects: { mocambique: { apoio: 0.3 } }, letter: { title: 'Uma escola reabriu', from: 'D. Amélia Mucavele', role: 'Professora primária em Cabo Delgado', portrait: 'amelia', paragraphs: ['Senhor Presidente, 18 milhares deram para uma escola.', 'É pouco, e é nosso.'] } } },
+      { id: 'sim', label: 'Conceder os 55 milhares de contos', cost: 55, consequence: { delay: 1, effects: { mocambique: { apoio: 0.8 }, meters: { economia: 0.1 } }, letter: { title: 'As escolas do planalto reabriram', from: 'D. Amélia Mucavele', role: 'Professora primária em Cabo Delgado', portrait: 'amelia', paragraphs: ['Senhor Presidente, três escolas reabriram com telhado e professores.', 'Algumas famílias voltaram do mato.'] } } },
+      { id: 'parcial', label: 'Conceder em parte — 25 milhares', cost: 25, consequence: { delay: 1, effects: { mocambique: { apoio: 0.3 } }, letter: { title: 'Uma escola reabriu', from: 'D. Amélia Mucavele', role: 'Professora primária em Cabo Delgado', portrait: 'amelia', paragraphs: ['Senhor Presidente, 25 milhares deram para uma escola.', 'É pouco, e é nosso.'] } } },
       { id: 'nao', label: 'Recusar — não há verbas para o planalto', cost: 0, consequence: { delay: 1, effects: { mocambique: { apoio: -0.4 } }, letter: { title: 'As escolas continuam fechadas', from: 'D. Amélia Mucavele', role: 'Professora primária em Cabo Delgado', portrait: 'amelia', paragraphs: ['Senhor Presidente, as escolas continuam fechadas e as crianças no mato.', 'Continuo a escrever-lhe.'] } } },
     ],
   },
@@ -2840,11 +2840,11 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professor primário em Malanje',
     portrait: 'mbala',
     title: 'Livros e escolas para 1974',
-    summary: '40 milhares de contos para livros, carteiras e professores em Malanje.',
-    letter: ['Senhor Presidente do Conselho, para 1974 peço 40 milhares de contos para livros e professores. As escolas de Malanje têm listas de espera.', 'Se o novo tempo chegar, que encontre crianças que saibam ler.'],
+    summary: '60 milhares de contos para livros, carteiras e professores em Malanje.',
+    letter: ['Senhor Presidente do Conselho, para 1974 peço 60 milhares de contos para livros e professores. As escolas de Malanje têm listas de espera.', 'Se o novo tempo chegar, que encontre crianças que saibam ler.'],
     options: [
-      { id: 'sim', label: 'Conceder os 40 milhares de contos', cost: 40, effects: { flags: { req_escolas_1968: true }, angola: { apoio: 0.6 }, meters: { economia: 0.1 } } },
-      { id: 'parcial', label: 'Conceder em parte — 20 milhares', cost: 20, effects: { angola: { apoio: 0.3 } } },
+      { id: 'sim', label: 'Conceder os 60 milhares de contos', cost: 60, effects: { flags: { req_escolas_1968: true }, angola: { apoio: 0.6 }, meters: { economia: 0.1 } } },
+      { id: 'parcial', label: 'Conceder em parte — 30 milhares', cost: 30, effects: { angola: { apoio: 0.3 } } },
       { id: 'nao', label: 'Recusar — não há verba para livros', cost: 0, effects: { angola: { apoio: -0.3 } } },
     ],
   },
@@ -2858,11 +2858,11 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Oficial do Exército em Angola',
     portrait: 'mendes',
     title: 'O regresso dos soldados',
-    summary: '45 milhares de contos para preparar rotações e o regresso dos soldados de África.',
-    letter: ['Senhor Presidente do Conselho, se Abril chegou, os soldados querem voltar. Peço 45 milhares de contos para rotações, transportes e rações de viagem.', 'Deixe-nos voltar para casa. Já chega de esperar.'],
+    summary: '70 milhares de contos para preparar rotações e o regresso dos soldados de África.',
+    letter: ['Senhor Presidente do Conselho, se Abril chegou, os soldados querem voltar. Peço 70 milhares de contos para rotações, transportes e rações de viagem.', 'Deixe-nos voltar para casa. Já chega de esperar.'],
     options: [
-      { id: 'sim', label: 'Conceder os 45 milhares de contos', cost: 45, effects: { meters: { exercito: 0.5, opiniao: 0.4 }, angola: { controlo: 0.2 } } },
-      { id: 'parcial', label: 'Conceder em parte — 25 milhares', cost: 25, effects: { meters: { exercito: 0.2 } } },
+      { id: 'sim', label: 'Conceder os 70 milhares de contos', cost: 70, effects: { meters: { exercito: 0.5, opiniao: 0.4 }, angola: { controlo: 0.2 } } },
+      { id: 'parcial', label: 'Conceder em parte — 40 milhares', cost: 40, effects: { meters: { exercito: 0.2 } } },
       { id: 'nao', label: 'Recusar — a guerra ainda não acabou', cost: 0, effects: { meters: { exercito: -0.4, opiniao: -0.3 } } },
     ],
   },
@@ -2874,11 +2874,11 @@ const ERA1961_REQUESTS: RequestDef[] = [
     role: 'Professor primário em Malanje',
     portrait: 'mbala',
     title: 'Escolas para o novo tempo',
-    summary: '40 milhares de contos para livros, carteiras e professores em Malanje para o novo ano.',
-    letter: ['Senhor Presidente do Conselho, o novo tempo está à porta. Em Malanje, as escolas continuam sem carteiras e com listas de espera. Peço 40 milhares de contos.', 'O que se passar em Abril importa menos do que o que se ensinar depois.'],
+    summary: '60 milhares de contos para livros, carteiras e professores em Malanje para o novo ano.',
+    letter: ['Senhor Presidente do Conselho, o novo tempo está à porta. Em Malanje, as escolas continuam sem carteiras e com listas de espera. Peço 60 milhares de contos.', 'O que se passar em Abril importa menos do que o que se ensinar depois.'],
     options: [
-      { id: 'sim', label: 'Conceder os 40 milhares de contos', cost: 40, effects: { flags: { req_escolas_1968: true }, angola: { apoio: 0.6 }, meters: { opiniao: 0.2 } } },
-      { id: 'parcial', label: 'Conceder em parte — 20 milhares', cost: 20, effects: { angola: { apoio: 0.3 } } },
+      { id: 'sim', label: 'Conceder os 60 milhares de contos', cost: 60, effects: { flags: { req_escolas_1968: true }, angola: { apoio: 0.6 }, meters: { opiniao: 0.2 } } },
+      { id: 'parcial', label: 'Conceder em parte — 30 milhares', cost: 30, effects: { angola: { apoio: 0.3 } } },
       { id: 'nao', label: 'Recusar — o novo tempo decidirá', cost: 0, effects: { angola: { apoio: -0.3 } } },
     ],
   },

@@ -1,6 +1,18 @@
 
 import { runProfile, summarize, type Profile } from './engine-runner';
 
+export const REFORM_MANDATE_ANSWERS: Record<string, string> = {
+  req_escola: 'sim',
+  req_estudantes: 'sim',
+  req_mbala_professores: 'sim',
+  req_mbala_livros: 'sim',
+  req_amelia_escola: 'sim',
+  req_mbala_bolsas: 'sim',
+  req_amelia_1967: 'sim',
+  req_mbala_1968: 'sim',
+  req_mbala_escola_1968: 'sim',
+};
+
 export const REFORM_PICKS: Record<string, string> = {
   p_santa_maria: 'silencio',
   t0_cassanje: 'inspeccao',
@@ -150,11 +162,24 @@ export const MODERATE_PREC_ANSWERS: Record<string, string> = {
   req_prec_presidencia: 'eleicoes',
 };
 
+const steady = (target: number) => (_t: number, s: { theatres: { angola: { tropas: number } } }) => {
+  const need = target - s.theatres.angola.tropas;
+  return need <= 0 ? 0 : Math.max(0, Math.floor(Math.min(5, need, 60 - s.theatres.angola.tropas) / 5) * 5);
+};
+const OCC = {
+  ramos: { exercito: 100, forcaAerea: 0, fuzileiros: 0 },
+  doutrina: { mobilidade: 0, ocupacao: 100, psicossocial: 0 },
+};
+
 export const PREC_SCENARIOS: Record<string, { picks: Record<string, string>; answers: Record<string, string> }> = {
   'prec-moderado': { picks: {}, answers: {} },
   'prec-spinolista': {
-    picks: { p30_majoria_silencio: 'apoiar_spinola', p33_25_novembro: 'negociar_25' },
-    answers: {},
+    picks: {
+      p30_majoria_silencio: 'apoiar_spinola',
+      p33_25_novembro: 'negociar_25',
+      p34_eleicoes_1976: 'presidente_forte_1976',
+    },
+    answers: { req_prec_presidencia: 'presidente' },
   },
   'prec-ordem-conservadora': {
     picks: { p34_constituicao: 'constituicao_revisao' },
@@ -170,6 +195,7 @@ export const PREC_SCENARIOS: Record<string, { picks: Record<string, string>; ans
       p31_pacto_eleicoes: 'pacto_eleicoes',
       p32_descolonizacao: 'aquartelar',
       p33_verao_quente: 'mobilizar_esquerda',
+      p33_25_novembro: 'apoiar_radicais',
       prec_ordem_conservadora: 'ordem_restaurada',
     },
     answers: {
@@ -198,25 +224,50 @@ export function arrivalProfile(arrival: 'abril' | 'acordo' | 'democracia', precS
   return {
     name: `${arrival} -> ${precScenario}`,
     picks: { ...ARRIVAL_PICKS[arrival], ...MODERATE_PREC_PICKS, ...sc.picks },
-    answers: { ...MODERATE_PREC_ANSWERS, ...sc.answers },
+    answers: { ...REFORM_MANDATE_ANSWERS, ...MODERATE_PREC_ANSWERS, ...sc.answers },
     answerRule: 'cheapest',
+    contingente: (t) => (t === 0 ? 15 : t <= 4 ? 5 : 0),
+    ops: 'historical',
     stopAtReportTurn,
   };
 }
 
 export const PROFILES: Record<string, Profile> = {
-  'arrival:abril': { name: 'arrival:abril', picks: ARRIVAL_PICKS.abril, answerRule: 'cheapest' },
-  'arrival:acordo': { name: 'arrival:acordo', picks: ARRIVAL_PICKS.acordo, answerRule: 'cheapest' },
-  'arrival:democracia': { name: 'arrival:democracia', picks: ARRIVAL_PICKS.democracia, answerRule: 'cheapest' },
+  'arrival:abril': { ...arrivalProfile('abril'), name: 'arrival:abril' },
+  'arrival:acordo': { ...arrivalProfile('acordo'), name: 'arrival:acordo' },
+  'arrival:democracia': { ...arrivalProfile('democracia'), name: 'arrival:democracia' },
   'arrival:acordo-sem-contactos->abril': {
     name: 'arrival:acordo-sem-contactos->abril',
     picks: { ...REFORM_PICKS, t29_abril: 'acordo', t7_oua: 'contra_ofensiva', t11_chai: 'esperar', t27_senghor: 'recusar', t24_primavera: 'fechar' },
-    answers: { req_nogueira_1968: 'recusar', req_senghor_1972: 'recusar' },
+    answers: { ...REFORM_MANDATE_ANSWERS, req_nogueira_1968: 'recusar', req_senghor_1972: 'recusar' },
     answerRule: 'cheapest',
+    contingente: (t) => (t === 0 ? 15 : t <= 4 ? 5 : 0),
+    ops: 'historical',
   },
-  'legacy:punho': { name: 'legacy:punho', picks: HARDLINE_PICKS, answers: HARDLINE_ANSWERS, answerRule: 'cheapest' },
-  'legacy:junta-via-hard<6': { name: 'legacy:junta-via-hard<6', picks: { ...REFORM_PICKS, t29_abril: 'resistir' }, answerRule: 'cheapest' },
-  'legacy:junta-via-risk>=55': { name: 'legacy:junta-via-risk>=55', picks: { ...HARDLINE_PICKS, t0_abrilada: 'purga', t3_estudantes: 'reprimir' }, answers: HARDLINE_ANSWERS, answerRule: 'cheapest' },
+  'legacy:punho': {
+    name: 'legacy:punho',
+    picks: HARDLINE_PICKS,
+    answers: HARDLINE_ANSWERS,
+    answerRule: 'first',
+    contingente: steady(35),
+    ...OCC,
+  },
+  'legacy:junta-via-hard<6': {
+    name: 'legacy:junta-via-hard<6',
+    picks: { ...REFORM_PICKS, t29_abril: 'resistir' },
+    answers: REFORM_MANDATE_ANSWERS,
+    answerRule: 'cheapest',
+    contingente: (t) => (t === 0 ? 15 : t <= 4 ? 5 : 0),
+    ops: 'historical',
+  },
+  'legacy:junta-via-risk>=55': {
+    name: 'legacy:junta-via-risk>=55',
+    picks: { ...HARDLINE_PICKS, t0_abrilada: 'purga', t3_estudantes: 'reprimir' },
+    answers: HARDLINE_ANSWERS,
+    answerRule: 'cheapest',
+    contingente: steady(35),
+    ...OCC,
+  },
   'prec:democracia1976': arrivalProfile('democracia', 'prec-moderado'),
   'prec:presidencialismo-spinolista': arrivalProfile('democracia', 'prec-spinolista'),
   'prec:ordem-conservadora': arrivalProfile('democracia', 'prec-ordem-conservadora'),

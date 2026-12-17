@@ -155,6 +155,15 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
   const opCostSum = operationCosts(orders);
   const contingenteCost = orders.contingente * CONTINGENTE_UNIT_COST;
   const upkeep = troopUpkeepCost(tropasAfter);
+  const remainingCount = turnRequests.length - answeredCount;
+  const remainingLabel =
+    remainingCount === 0
+      ? t('wr.allAnswered')
+      : remainingCount === 1
+        ? t('wr.remainingOne')
+        : lang === 'en'
+          ? `${remainingCount} ${t('wr.remaining')}.`
+          : `Faltam ${remainingCount} ${t('wr.remaining')}.`;
 
   return (
     <main id="main-content" tabIndex={-1} className="warroom-screen">
@@ -163,14 +172,33 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
         <h1 className="section-title">{t('wr.title')}</h1>
         {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('wr.enNote')}</p>}
         <p className="section-sub">
-          {info.period} · Responda aos pedidos que chegaram ao gabinete, fixe o contingente, reparta o esforço entre
-          ramos e doutrina e decida as operações a autorizar.
+          {info.period} · {opsThisTurn.length > 0 ? t('wr.subOps') : t('wr.subNoOps')}
         </p>
       </div>
 
       <div className="warroom-grid">
         <div className="warroom-col">
-          <section className="panel requests-panel" aria-label="Pedidos do trimestre">
+          <section className="panel budget-panel" aria-label={t('wr.budgetAria')}>
+            <h2 className="panel-title">{t('wr.treasury')}</h2>
+            <dl className="budget-list">
+              <div><dt>{t('wr.resStart')}</dt><dd>{fmt(state.reservas)}</dd></div>
+              <div><dt>{t('wr.secretAvailable')}</dt><dd>{fmt(state.secretFunds)}</dd></div>
+              <div><dt>{t('wr.net')}{state.flags.impostoTransaccoes === true ? t('wr.netIT') : ''}</dt><dd className="pos">+{fmt(baseNet(state))}</dd></div>
+              <div><dt>{t('wr.budgetAnsweredLabel')} ({answeredCount})</dt><dd className="neg">−{fmt(committed)}</dd></div>
+              <div><dt>{t('wr.budgetContingenteLabel')} ({orders.contingente} {t('wr.thousandMen')} × {CONTINGENTE_UNIT_COST})</dt><dd className="neg">−{fmt(contingenteCost)}</dd></div>
+              <div><dt>{t('wr.budgetUpkeepLabel')} ({tropasAfter} {t('wr.thousandMenShort')}, {t('wr.progressive')})</dt><dd className="neg">−{fmt(upkeep)}</dd></div>
+              {opCostSum > 0 && <div><dt>{t('wr.budgetOpsLabel')} ({orders.operacoes.length})</dt><dd className="neg">−{fmt(opCostSum)}</dd></div>}
+              <div className={`budget-total ${reservesAfter < 0 ? 'is-negative' : ''}`}>
+                <dt>{t('wr.resAfter')}</dt>
+                <dd data-testid="reserves-after" aria-live="polite" aria-atomic="true">{fmt(reservesAfter)}</dd>
+              </div>
+            </dl>
+            {reservesAfter < 0 && (
+              <p className="warn-line" role="status" aria-live="polite">{t('wr.warnNegative')}</p>
+            )}
+          </section>
+
+          <section className="panel requests-panel" aria-label={t('wr.requests')}>
             <header className="panel-head">
               <h2 className="panel-title">{t('wr.requests')}</h2>
               <div className={`pool-counter ${answeredCount === turnRequests.length ? 'is-zero' : ''}`}>
@@ -180,10 +208,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                 </strong>
               </div>
             </header>
-            <p className="panel-lead">
-              Cada pedido tem um rosto e um preço. Conceder, conceder em parte ou recusar: o que decidir hoje só se verá
-              — para bem ou para mal — nos próximos meses, nas cartas e nas cenas que chegarem ao gabinete.
-            </p>
+            <p className="panel-lead">{t('wr.requestsLead')}</p>
             <div className="requests-list">
               {displayRequests.map(({ raw: req, request: rq, translated }) => {
                 const chosen = orders.answers[req.id];
@@ -207,62 +232,47 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                       ))}
                     </div>
                     <div className="request-options" role="group" aria-label={`${lang === 'en' ? 'Answer to request' : 'Resposta ao pedido'}: ${rq.title}`}>
-                      {rq.options.map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          className={`request-option ${chosen === opt.id ? 'is-selected' : ''}`}
-                          onClick={() => {
-                            sfx('choose');
-                            setAnswer(req.id, opt.id);
-                          }}
-                          aria-pressed={chosen === opt.id}
-                          data-request={req.id}
-                          data-option={opt.id}
-                        >
-                          <strong>{opt.label}</strong>
-                          <span>{opt.cost > 0 ? `${fmt(opt.cost)} ${lang === 'en' ? 'thousand contos' : 'milhares de contos'}` : lang === 'en' ? 'No direct cost' : 'Sem custo directo'}</span>
-                        </button>
-                      ))}
+                      {rq.options.map((opt) => {
+                        const duplicatedCost = opt.cost > 0 && opt.label.includes(String(opt.cost));
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            className={`request-option ${chosen === opt.id ? 'is-selected' : ''}`}
+                            onClick={() => {
+                              sfx('choose');
+                              setAnswer(req.id, opt.id);
+                            }}
+                            aria-pressed={chosen === opt.id}
+                            data-request={req.id}
+                            data-option={opt.id}
+                          >
+                            <strong>{opt.label}</strong>
+                            <span aria-hidden={duplicatedCost ? true : undefined}>
+                              {opt.cost > 0 ? `${fmt(opt.cost)} ${t('unit.thousandContos')}` : t('wr.noCost')}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </article>
                 );
               })}
             </div>
           </section>
-
-          <section className="panel budget-panel" aria-label="Resumo orçamental">
-            <h2 className="panel-title">{t('wr.treasury')}</h2>
-            <dl className="budget-list">
-              <div><dt>{t('wr.resStart')}</dt><dd>{fmt(state.reservas)}</dd></div>
-              <div><dt>{t('th.secretFunds')}</dt><dd>{fmt(state.secretFunds)}</dd></div>
-              <div><dt>{t('wr.net')}{state.flags.impostoTransaccoes === true ? t('wr.netIT') : ''}</dt><dd className="pos">+{fmt(baseNet(state))}</dd></div>
-              <div><dt>Pedidos respondidos ({answeredCount})</dt><dd className="neg">−{fmt(committed)}</dd></div>
-              <div><dt>Novo contingente ({orders.contingente} mil homens × {CONTINGENTE_UNIT_COST})</dt><dd className="neg">−{fmt(contingenteCost)}</dd></div>
-              <div><dt>Manutenção das tropas em Angola ({tropasAfter} mil, progressiva)</dt><dd className="neg">−{fmt(upkeep)}</dd></div>
-              {opCostSum > 0 && <div><dt>Operações autorizadas ({orders.operacoes.length})</dt><dd className="neg">−{fmt(opCostSum)}</dd></div>}
-              <div className={`budget-total ${reservesAfter < 0 ? 'is-negative' : ''}`}>
-                <dt>{t('wr.resAfter')}</dt>
-                <dd data-testid="reserves-after">{fmt(reservesAfter)}</dd>
-              </div>
-            </dl>
-            {reservesAfter < 0 && (
-              <p className="warn-line">As reservas ficariam negativas: o Tesouro recorrerá a crédito e a cortes (Economia −6, Autoridade −2).</p>
-            )}
-          </section>
         </div>
 
         <div className="warroom-col">
-          <section className="panel angola-panel" aria-label="Angola">
+          <section className="panel angola-panel" aria-label={t('wr.angola')}>
             <header className="panel-head">
               <h2 className="panel-title">{t('wr.angola')}</h2>
-              <span className="panel-tag">Teatro activo</span>
+              <span className="panel-tag">{t('wr.angolaTag')}</span>
             </header>
             <div className="theatre-stats">
-              <div><span>Controlo</span><strong>{Math.round(ang.controlo)}%</strong></div>
-              <div><span>Guerrilha</span><strong>{Math.round(ang.guerrilha)}</strong></div>
-              <div><span>Apoio</span><strong>{Math.round(ang.apoio)}</strong></div>
-              <div><span>Equipamento</span><strong>{Math.round(ang.equipamento)}</strong></div>
+              <div><span>{t('br.controlo')}</span><strong>{Math.round(ang.controlo)}%</strong></div>
+              <div><span>{t('br.guerrilha')}</span><strong>{Math.round(ang.guerrilha)}</strong></div>
+              <div><span>{t('br.apoio')}</span><strong>{Math.round(ang.apoio)}</strong></div>
+              <div><span>{t('wr.equipment')}</span><strong>{Math.round(ang.equipamento)}</strong></div>
             </div>
 
             <div className="contingente-row">
@@ -402,13 +412,10 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
             </p>
           </section>
 
-          <section className="panel ops-panel" aria-label="Operações">
+          <section className="panel ops-panel" aria-label={t('wr.ops')}>
             <h2 className="panel-title">{t('wr.ops')}</h2>
             {opsThisTurn.length === 0 ? (
-              <p className="panel-lead">
-                O Estado-Maior não apresenta operações de grande envergadura para este trimestre. A campanha segue a
-                doutrina escolhida.
-              </p>
+              <p className="panel-lead">{t('wr.opsNone')}</p>
             ) : (
               <div className="ops-list">
                 {opsThisTurn.map((op) => {
@@ -488,9 +495,9 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
               const planError = validateOperationPlan(profile, plan, validation);
               return (
                 <div className="op-plan-panel" data-plan-panel={opId} key={opId}>
-                  <h4 className="op-plan-title">
+                  <h3 className="op-plan-title">
                     {t('th.plan')} — {op.name}
-                  </h4>
+                  </h3>
                   {profile.secrecy === 'secreta' && (
                     <p className="op-plan-secrecy">
                       {lang === 'en'
@@ -499,8 +506,8 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                     </p>
                   )}
                   <div className="plan-group">
-                    <span className="plan-group-label">{t('th.funding')}</span>
-                    <div className="plan-options">
+                    <span className="plan-group-label" id={`plan-${opId}-funding-label`}>{t('th.funding')}</span>
+                    <div className="plan-options" role="group" aria-labelledby={`plan-${opId}-funding-label`}>
                       {profile.fundingAllowed.map((f) => {
                         const reason = validateOperationPlan(
                           profile,
@@ -531,8 +538,8 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                     </div>
                   </div>
                   <div className="plan-group">
-                    <span className="plan-group-label">{t('th.commander')}</span>
-                    <div className="plan-options">
+                    <span className="plan-group-label" id={`plan-${opId}-commander-label`}>{t('th.commander')}</span>
+                    <div className="plan-options" role="group" aria-labelledby={`plan-${opId}-commander-label`}>
                       {profile.commanders.map((c) => (
                         <button
                           key={c.id}
@@ -552,8 +559,8 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                     </div>
                   </div>
                   <div className="plan-group">
-                    <span className="plan-group-label">{t('th.intel')}</span>
-                    <div className="plan-options">
+                    <span className="plan-group-label" id={`plan-${opId}-intel-label`}>{t('th.intel')}</span>
+                    <div className="plan-options" role="group" aria-labelledby={`plan-${opId}-intel-label`}>
                       {(['minima', 'normal', 'reforcada'] as IntelLevel[]).map((level) => (
                         <button
                           key={level}
@@ -574,8 +581,8 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                   </div>
                   {profile.secrecy === 'secreta' && profile.exposure && (
                     <div className="plan-group">
-                      <span className="plan-group-label">{t('th.cover')}</span>
-                      <div className="plan-options">
+                      <span className="plan-group-label" id={`plan-${opId}-cover-label`}>{t('th.cover')}</span>
+                      <div className="plan-options" role="group" aria-labelledby={`plan-${opId}-cover-label`}>
                         {profile.exposure.coverOptions.map((c) => {
                           const reason = validateOperationPlan(profile, { ...plan, cover: c.id }, validation);
                           return (
@@ -616,19 +623,26 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                       </>
                     )}
                     {' · '}
-                    <strong>{t('th.treasuryCost')}:</strong> {treasury}
-                    {secret > 0 ? ` · ${t('th.secretFunds')}: ${secret}` : ''}
+                    <strong>{t('th.treasuryCost')}:</strong> {treasury} {t('unit.thousandContos')}
+                    {secret > 0 && (
+                      <>
+                        {' · '}
+                        <strong>{t('th.secretFunds')}:</strong> {secret} {t('unit.thousandContos')}
+                      </>
+                    )}
                   </p>
                 </div>
               );
             })}
             <p className="panel-foot">
-              {t(state.turn >= 11 ? 'wr.foot2' : state.turn >= 6 ? 'wr.foot1' : 'wr.foot0')} {t('wr.footMax')}
+              {t(state.turn >= 11 ? 'wr.foot2' : state.turn >= 6 ? 'wr.foot1' : 'wr.foot0')}
+              {opsThisTurn.length > 0 ? ` ${t('wr.footMax')}` : ''}
             </p>
           </section>
 
           <div className="warroom-actions">
-            {errors.length > 0 && <p className="warn-line">{errors[0]}</p>}
+            {errors.length > 0 && <p className="warn-line" role="status" aria-live="polite">{errors[0]}</p>}
+            <p className="resolve-status" data-testid="resolve-status" role="status" aria-live="polite">{remainingLabel}</p>
             <button
               type="button"
               className="btn-primary btn-large btn-wide"

@@ -63,7 +63,7 @@ export function Modal({ labelledBy, onClose, children, className, testId }: Moda
       document.removeEventListener('keydown', onKeyDown, true);
       document.body.style.overflow = prevBodyOverflow;
       document.documentElement.style.overflow = prevHtmlOverflow;
-      previous?.focus?.({ preventScroll: true });
+      if (previous?.isConnected) previous.focus({ preventScroll: true });
     };
   }, []);
 

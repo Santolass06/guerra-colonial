@@ -18,6 +18,7 @@ export const OPERATIONS: OperationDef[] = [
     extraCivDead: 850,
     extraGuerDead: 210,
     note: 'Disponível em 1961, com pelo menos 12 mil homens em Angola e Mobilidade ≥ 30%.',
+    flag: 'viriatoFeita',
     requires: { axis: { mobilidade: 30 } },
   },
   {
@@ -33,7 +34,7 @@ export const OPERATIONS: OperationDef[] = [
     extraGovDead: 10,
     extraCivDead: 80,
     extraGuerDead: 40,
-    flag: 'psicoSanzalas',
+    flag: 'sanzalasFeita',
     note: 'Disponível em 1961–62, com Acção Psicológica ≥ 35%. Apoio +2 e guerrilha mais lenta no trimestre seguinte.',
     requires: { axis: { psicossocial: 35 } },
   },
@@ -50,6 +51,7 @@ export const OPERATIONS: OperationDef[] = [
     extraGovDead: 30,
     extraCivDead: 60,
     extraGuerDead: 260,
+    flag: 'comandosFeito',
     note: 'Disponível em 1961–62, com pelo menos 18 mil homens e Fuzileiros ≥ 30%.',
     requires: { branch: { fuzileiros: 30 } },
   },
@@ -66,7 +68,7 @@ export const OPERATIONS: OperationDef[] = [
     extraGovDead: 40,
     extraCivDead: 250,
     extraGuerDead: 90,
-    flag: 'fronteiraInterditada',
+    flag: 'opFronteiraFeita',
     note: 'Disponível em 1962, com pelo menos 20 mil homens; só pode ser lançada uma vez. Reduz a recuperação da guerrilha no trimestre seguinte.',
   },
   {
@@ -100,6 +102,7 @@ export const OPERATIONS: OperationDef[] = [
     extraGovDead: 0,
     extraCivDead: 0,
     extraGuerDead: 0,
+    flag: 'guinePatrulhasFeita',
     note: 'Disponível em 1963. Faz recuar a guerrilha na Guiné e segura o controlo das bolanhas e dos rios.',
   },
   {
@@ -133,7 +136,7 @@ export const OPERATIONS: OperationDef[] = [
     extraCivDead: 0,
     extraGuerDead: 0,
     note: 'Disponível em 1965. Golpeia as bases da FRELIMO no planalto; a guerrilha evita a batalha e a população do planalto afasta-se.',
-    flag: 'aguia',
+    flag: 'aguiaFeita',
   },
   {
     id: 'op_grifo',
@@ -149,6 +152,7 @@ export const OPERATIONS: OperationDef[] = [
     extraGovDead: 0,
     extraCivDead: 0,
     extraGuerDead: 0,
+    flag: 'grifoFeito',
     note: 'Disponível em 1966. Emboscada dura no corredor de Guileje: a coluna é atingida, mas um capitão português morre e não há crédito político.',
   },
   {

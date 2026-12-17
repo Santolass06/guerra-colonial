@@ -235,6 +235,18 @@ async function main() {
   const creditsRestored = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
   if (creditsRestored !== 'open-credits') throw new Error('credits focus not restored to trigger: ' + creditsRestored);
   log.push(`credits modal ok: 18 portraits + 5 places, ${creditsInfo.photoLinks} external links, bundled notices ${noticesCheck.status}/${noticesCheck.len}b, focus trap/Escape/restore`);
+  // U4: closing Settings/Help from the start screen restores focus to the trigger (no jump to main h1).
+  for (const [trigger, modal] of [['start-settings', '[data-testid="settings-modal"]'], ['start-help', '[data-testid="help-modal"]']]) {
+    await page.locator(`[data-testid="${trigger}"]`).focus();
+    await page.locator(`[data-testid="${trigger}"]`).click();
+    await page.waitForSelector(modal);
+    await page.keyboard.press('Escape');
+    await page.waitForSelector(modal, { state: 'detached' });
+    await page.waitForTimeout(120);
+    const restoredTrigger = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
+    if (restoredTrigger !== trigger) throw new Error(`modal focus not restored to ${trigger}: ${restoredTrigger}`);
+  }
+  log.push('start modal focus restore ok: Settings, Help, Credits; Help reachable from start');
 
   // Guided mode ("A História Original"): separate button, no choices, historical decision badge,
   // guided briefing note, read-only GuidedCouncil, report, and resumption from its own save key.
@@ -270,9 +282,14 @@ async function main() {
   if ((await page.locator('.choice-btn').count()) !== 0) throw new Error('guided scene must not show choice buttons');
   await page.waitForSelector('[data-action="guided-choose"]');
   await page.waitForTimeout(250);
+  const guidedCtaFocus = await page.evaluate(() => document.activeElement?.getAttribute('data-action') ?? '');
+  if (guidedCtaFocus !== 'guided-choose') throw new Error('guided-choose CTA did not receive focus: ' + guidedCtaFocus);
   await shot('02c-guided-scene');
   await page.locator('[data-action="guided-choose"]').click();
   await page.waitForSelector('.interlude-card');
+  await page.waitForTimeout(60);
+  const guidedInterludeFocus = await page.evaluate(() => document.activeElement?.tagName ?? '');
+  if (guidedInterludeFocus !== 'H2') throw new Error('guided interlude heading not focused: ' + guidedInterludeFocus);
   const guidedBadgeInterlude = (await page.locator('[data-testid="guided-decision"]').innerText()).toLowerCase();
   if (!guidedBadgeInterlude.includes('decisão histórica') || !guidedBadgeInterlude.includes('silêncio')) {
     throw new Error('guided interlude badge missing historical decision: ' + guidedBadgeInterlude);
@@ -297,8 +314,14 @@ async function main() {
     }
     if ((await page.locator('.choice-btn').count()) !== 0) throw new Error('guided turn-0 scene shows choices');
     await page.waitForSelector('[data-action="guided-choose"]');
+    await page.waitForTimeout(50);
+    const guidedLoopFocus = await page.evaluate(() => document.activeElement?.getAttribute('data-action') ?? '');
+    if (guidedLoopFocus !== 'guided-choose') throw new Error('guided-choose CTA focus lost in guided loop: ' + guidedLoopFocus);
     await page.locator('[data-action="guided-choose"]').click();
     await page.waitForSelector('.interlude-card');
+    await page.waitForTimeout(50);
+    const guidedLoopInterlude = await page.evaluate(() => document.activeElement?.tagName ?? '');
+    if (guidedLoopInterlude !== 'H2') throw new Error('guided interlude heading not focused: ' + guidedLoopInterlude);
     await page.locator('[data-testid="guided-decision"]').waitFor();
     await page.locator('[data-action="interlude-continue"]').click();
     await page.waitForSelector('.outcome-panel');
@@ -316,7 +339,7 @@ async function main() {
   for (const expected of [
     'a história segue o seu curso',
     'a picada entre uíge e sanza pombo',
-    'conceder os 150 milhares de contos',
+    'conceder os 225 milhares de contos',
     'decisão histórica',
   ]) {
     if (!guidedCouncilText.includes(expected)) {
@@ -327,6 +350,10 @@ async function main() {
   await page.locator('[data-action="guided-resolve"]').click();
   await page.waitForSelector('.report-screen');
   await page.waitForTimeout(300);
+  const guidedResolveFocus = await page.evaluate(() => ({ tag: document.activeElement?.tagName, cls: String(document.activeElement?.className ?? '') }));
+  if (guidedResolveFocus.tag !== 'H1' || !guidedResolveFocus.cls.includes('section-title')) {
+    throw new Error('guided council resolution did not focus the report heading: ' + JSON.stringify(guidedResolveFocus));
+  }
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('.start-screen');
   const guidedResumeText = (await page.locator('[data-testid="start-guided"]').innerText()).toLowerCase();
@@ -393,6 +420,8 @@ async function main() {
   if (sceneEnTitle !== 'The missing liner') throw new Error('prologue scene did not switch to English: ' + sceneEnTitle);
   const sceneEnBeat = await page.locator('.beat').first().innerText();
   if (!sceneEnBeat.includes('telephone rings')) throw new Error('scene beat not in English: ' + sceneEnBeat.slice(0, 80));
+  const sceneEnDocTitle = await page.title();
+  if (!sceneEnDocTitle.includes('The missing liner')) throw new Error('EN document title not localized: ' + sceneEnDocTitle);
   if ((await page.locator('[data-testid="en-note"]').count()) !== 0) throw new Error('translated scene should not show fallback notice');
   await shot('02b-scene-santa-maria-en');
   await page.getByRole('button', { name: 'Settings' }).click();
@@ -438,9 +467,14 @@ async function main() {
   const finishCurrentScene = async (title, pick, photoName) => {
     if (photoName) await shot(photoName);
     const beatsBefore = await page.locator('.beat').count();
+    if ((await page.locator('.scene-blocks[aria-live="polite"]').count()) !== 1) throw new Error('scene beat live region missing in ' + title);
     await advanceBeats();
     const choicesVisible = await page.locator('.choice-btn').count();
     if (choicesVisible === 0) throw new Error('choices not visible after beats in ' + title);
+    const choiceFocus = await page.evaluate(() => ({ tag: document.activeElement?.tagName, cls: String(document.activeElement?.className ?? '') }));
+    if (choiceFocus.tag !== 'DIV' || !choiceFocus.cls.includes('choices')) {
+      throw new Error('focus did not move to the choices group after last beat in ' + title + ': ' + JSON.stringify(choiceFocus));
+    }
     // Term-linking proof: click a terminology link inside the scene and check the Archive opens on that entry.
     if (!termLinkTested && (await page.locator('.scene-card .term-link').count()) > 0) {
       termLinkTested = true;
@@ -453,10 +487,20 @@ async function main() {
       await shot('03c-term-link-archive');
       await page.keyboard.press('Escape');
       await page.waitForSelector('.archive-modal', { state: 'detached' });
+      await page.waitForTimeout(80);
+      const restoredTerm = await page.evaluate(() => (document.activeElement?.textContent ?? '').trim());
+      if (restoredTerm !== term.trim()) throw new Error('archive focus not restored to term link: ' + restoredTerm + ' vs ' + term);
     }
     await page.locator(`[data-choice="${pick}"]`).click();
     // Interlude "some days later" with the fictional aide, then the consequence.
     await page.waitForSelector('.interlude-card');
+    await page.waitForTimeout(60);
+    const interludeFocus = await page.evaluate(() => ({ tag: document.activeElement?.tagName, id: document.activeElement?.id }));
+    if (interludeFocus.tag !== 'H2' || interludeFocus.id !== 'interlude-heading') {
+      throw new Error('interlude heading not focused in ' + title + ': ' + JSON.stringify(interludeFocus));
+    }
+    const interludeStatus = await page.locator('.scene-screen > [role="status"]').innerText();
+    if (!interludeStatus.includes('Interlúdio')) throw new Error('interlude live announcement missing: ' + interludeStatus);
     if (photoName) {
       await page.waitForTimeout(300);
       await shot(photoName.replace(/^(\d+)-/, '$1a-interlude-'));
@@ -464,6 +508,13 @@ async function main() {
     const days = await page.locator('.interlude-days').innerText();
     await page.locator('[data-action="interlude-continue"]').click();
     await page.waitForSelector('.outcome-panel');
+    await page.waitForTimeout(60);
+    const outcomeFocus = await page.evaluate(() => ({ tag: document.activeElement?.tagName, id: document.activeElement?.id }));
+    if (outcomeFocus.tag !== 'H2' || outcomeFocus.id !== 'outcome-heading') {
+      throw new Error('outcome heading not focused in ' + title + ': ' + JSON.stringify(outcomeFocus));
+    }
+    const outcomeStatus = await page.locator('.scene-screen > [role="status"]').innerText();
+    if (!outcomeStatus.includes('Consequência')) throw new Error('outcome live announcement missing: ' + outcomeStatus);
     if (photoName) {
       await page.waitForTimeout(300);
       await shot(photoName.replace(/^(\d+)-/, '$1b-'));
@@ -588,6 +639,11 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(500);
   await shot('05-briefing-1961-I');
+  const briefCue = await page.locator('[data-testid="briefing-scene-cue"]').innerText();
+  if (!briefCue.includes('4 cenas')) throw new Error('briefing scene cue missing or wrong: ' + briefCue);
+  const briefCtaText = await page.locator('.briefing-cta button').innerText();
+  if (!briefCtaText.toLowerCase().includes('continuar o trimestre')) throw new Error('briefing CTA label not clarified: ' + briefCtaText);
+  log.push('briefing CTA + scene cue ok: ' + briefCue.replace(/\s+/g, ' '));
   // Turn-0 briefing is fully translated: switch to EN, check newspaper lead/memo, then back to PT.
   const leadPt = await page.locator('.newspaper-lead').innerText();
   await page.getByRole('button', { name: 'Definições' }).click();
@@ -597,6 +653,7 @@ async function main() {
   await page.keyboard.press('Escape');
   await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
   if ((await page.locator('.newspaper-lead').innerText()) !== 'THE SANTA MARIA IS STILL MISSING') throw new Error('turn-0 briefing lead not in English');
+  if (!(await page.locator('.briefing-screen h1').innerText()).includes('January — April 1961')) throw new Error('turn-0 briefing period not in English');
   if ((await page.locator('[data-testid="en-note"]').count()) !== 0) throw new Error('translated turn-0 briefing should not show fallback notice');
   const memoEn = await page.locator('.memo-subject').innerText();
   if (!memoEn.includes('Province of Angola')) throw new Error('turn-0 memo not in English: ' + memoEn);
@@ -701,13 +758,28 @@ async function main() {
       const timeline = await page.locator('[data-testid="theatre-timeline"]').innerText();
       if (timeline.trim().length < 20) throw new Error('theatre timeline missing for ' + title);
       let beats = 0;
-      while ((await page.locator('[data-action="theatre-next-beat"]').count()) > 0 && beats < 15) {
-        await page.locator('[data-action="theatre-next-beat"]').first().click();
-        await page.waitForTimeout(130);
-        beats++;
-        if (beats === 1 && photoName && guard === 0) await shot(photoName.replace(/-scene-/, '-theatre-beat-'));
+      if (guard === 1 && (await page.locator('[data-action="skip-theatre"]').count()) > 0) {
+        await page.locator('[data-action="skip-theatre"]').click();
+        log.push('theatre skip-to-verification exercised: ' + title);
+      } else {
+        while ((await page.locator('[data-action="theatre-next-beat"]').count()) > 0 && beats < 15) {
+          await page.locator('[data-action="theatre-next-beat"]').first().click();
+          await page.waitForTimeout(130);
+          beats++;
+          if (beats === 1 && photoName && guard === 0) await shot(photoName.replace(/-scene-/, '-theatre-beat-'));
+        }
       }
       await page.waitForSelector('[data-testid="theatre-verification"]');
+      await page.waitForTimeout(60);
+      const verifyFocus = await page.evaluate(() => {
+        const el = document.activeElement;
+        return { tag: el?.tagName ?? '', id: el?.id ?? '', inVerify: Boolean(el?.closest('[data-testid="theatre-verification"]')) };
+      });
+      if (verifyFocus.tag !== 'H2' || verifyFocus.id !== 'theatre-verify-heading' || !verifyFocus.inVerify) {
+        throw new Error('theatre verification heading not focused after ' + title + ': ' + JSON.stringify(verifyFocus));
+      }
+      const verifyStatus = await page.locator('.theatre-screen > [role="status"]').innerText();
+      if (!verifyStatus.includes('Verificação da fase')) throw new Error('theatre verification live announcement missing: ' + verifyStatus);
       const verify = await page.locator('[data-testid="theatre-verification"]').innerText();
       if (!verify.includes('Verificação da fase') || !verify.includes('Progresso verificado')) {
         throw new Error('theatre verification incomplete: ' + verify.slice(0, 120));
@@ -733,7 +805,40 @@ async function main() {
     await page.waitForSelector('.warroom-screen');
     await page.waitForTimeout(350);
     if (turn === 0) {
+      const wrLayout = await page.evaluate(() => {
+        const budget = document.querySelector('.budget-panel')?.getBoundingClientRect();
+        const requests = document.querySelector('.requests-panel')?.getBoundingClientRect();
+        return {
+          budgetBeforeRequests: Boolean(budget && requests && budget.top < requests.top),
+          budgetPosition: document.querySelector('.budget-panel') ? getComputedStyle(document.querySelector('.budget-panel')).position : '',
+          resolveStatus: document.querySelector('[data-testid="resolve-status"]')?.textContent ?? '',
+          reservesLive: document.querySelector('[data-testid="reserves-after"]')?.getAttribute('aria-live') ?? '',
+          warnLive: document.querySelector('.warroom-screen .warn-line')?.getAttribute('aria-live') ?? '',
+          metersRole: document.querySelector('.topbar-meters')?.getAttribute('role') ?? '',
+          metersLabel: document.querySelector('.topbar-meters')?.getAttribute('aria-label') ?? '',
+          sub: document.querySelector('.warroom-screen .section-sub')?.textContent ?? '',
+        };
+      });
+      if (!wrLayout.budgetBeforeRequests || wrLayout.budgetPosition !== 'sticky') throw new Error('budget panel not above requests/sticky: ' + JSON.stringify(wrLayout));
+      if (!/Faltam 7 pedidos/.test(wrLayout.resolveStatus)) throw new Error('remaining requests counter missing near Resolve: ' + wrLayout.resolveStatus);
+      if (wrLayout.reservesLive !== 'polite' || wrLayout.warnLive !== 'polite') throw new Error('budget validation live regions missing: ' + JSON.stringify(wrLayout));
+      if (wrLayout.metersRole !== 'group' || wrLayout.metersLabel !== 'Indicadores nacionais') throw new Error('topbar meters semantics missing: ' + JSON.stringify(wrLayout));
+      if (wrLayout.sub.includes('operações')) throw new Error('turn-0 copy mentions operations when none are available: ' + wrLayout.sub);
+      log.push('warroom clarity ok: budget above requests/sticky, resolve counter, live warnings, meters group');
       await shot('08-warroom-requests');
+      // Archive opened from a term link mid-WarRoom restores focus to that term trigger.
+      const warTerm = page.locator('.warroom-screen .term-link').first();
+      if ((await warTerm.count()) > 0) {
+        const warTermText = (await warTerm.innerText()).trim();
+        await warTerm.click();
+        await page.waitForSelector('.archive-modal');
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('.archive-modal', { state: 'detached' });
+        await page.waitForTimeout(80);
+        const restoredWarTerm = await page.evaluate(() => (document.activeElement?.textContent ?? '').trim());
+        if (restoredWarTerm !== warTermText) throw new Error('warroom archive focus not restored to term: ' + restoredWarTerm + ' vs ' + warTermText);
+        log.push('warroom term-link archive focus restore ok: ' + warTermText);
+      }
       // Turn-0 requests and options are translated: switch to EN, check the first card, then back to PT.
       await page.getByRole('button', { name: 'Definições' }).click();
       await page.waitForSelector('[data-testid="settings-modal"]');
@@ -744,7 +849,11 @@ async function main() {
       const reqTitleEn = await page.locator('[data-request-card="req_estrada"] .request-title').innerText();
       if (reqTitleEn !== 'The track between Uíge and Sanza Pombo') throw new Error('turn-0 request not in English: ' + reqTitleEn);
       const optEn = await page.locator('[data-request-card="req_estrada"] .request-option').first().innerText();
-      if (!optEn.includes('Grant the 150 thousand contos')) throw new Error('turn-0 request option not in English: ' + optEn.slice(0, 80));
+      if (!optEn.includes('Grant the 225 thousand contos')) throw new Error('turn-0 request option not in English: ' + optEn.slice(0, 80));
+      const warEnText = await page.locator('.warroom-screen').innerText();
+      if (!warEnText.includes('Reserved funds available') || !warEnText.includes('Requests answered') || !warEnText.includes('requests still unanswered')) {
+        throw new Error('EN warroom budget labels missing');
+      }
       await shot('08b-warroom-requests-en');
       await page.getByRole('button', { name: 'Settings' }).click();
       await page.waitForSelector('[data-testid="settings-modal"]');
@@ -754,6 +863,40 @@ async function main() {
       await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
       if (!(await page.locator('[data-request-card="req_estrada"] .request-title').innerText()).includes('picada')) throw new Error('request did not return to Portuguese');
       log.push('EN requests ok: turn-0 request title/option translated -> back to PT');
+      // U6: 200% in-app text scale on WarRoom — options wrap without clipping, topbar unpinned, no overflow.
+      await page.getByRole('button', { name: 'Definições' }).click();
+      await page.waitForSelector('[data-testid="settings-modal"]');
+      for (let i = 0; i < 8; i++) {
+        if (await page.locator('[data-testid="font-inc"]').isDisabled()) break;
+        await page.locator('[data-testid="font-inc"]').click();
+      }
+      const scaleAtMax = await page.locator('[data-testid="font-scale-value"]').innerText();
+      if (scaleAtMax !== '200%' || !(await page.locator('[data-testid="font-inc"]').isDisabled())) {
+        throw new Error('text scale did not reach 200% with disabled limit: ' + scaleAtMax);
+      }
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
+      await page.waitForTimeout(250);
+      const war200 = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        clippedOptions: [...document.querySelectorAll('.request-option')].filter((el) => el.scrollWidth > el.clientWidth + 1).length,
+        topbarPosition: getComputedStyle(document.querySelector('.topbar')).position,
+        scrollPadding: getComputedStyle(document.documentElement).scrollPaddingTop,
+        budgetPosition: getComputedStyle(document.querySelector('.budget-panel')).position,
+      }));
+      if (war200.overflow || war200.clippedOptions > 0 || war200.topbarPosition !== 'static' || war200.scrollPadding !== '0px' || war200.budgetPosition !== 'static') {
+        throw new Error('200% WarRoom reflow/topbar failed: ' + JSON.stringify(war200));
+      }
+      await shot('08s-warroom-200');
+      await page.getByRole('button', { name: 'Definições' }).click();
+      await page.waitForSelector('[data-testid="settings-modal"]');
+      await page.locator('[data-testid="font-reset"]').click();
+      if ((await page.locator('[data-testid="font-scale-value"]').innerText()) !== '100%' || !(await page.locator('[data-testid="font-reset"]').isDisabled())) {
+        throw new Error('text scale reset to 100% failed');
+      }
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
+      log.push('text scale 200% WarRoom + reset 100% ok: ' + JSON.stringify(war200));
     }
     // Answer every request of the quarter.
     const cards = page.locator('[data-request-card]');
@@ -778,9 +921,26 @@ async function main() {
         throw new Error('Viriato plan panel incomplete: ' + viriatoPlan.slice(0, 140));
       }
       if (viriatoPlan.includes('Operação secreta')) throw new Error('Viriato public plan panel shows secret warning');
+      if (!viriatoPlan.includes('Custo no Tesouro:') || !viriatoPlan.includes('milhares de contos')) {
+        throw new Error('Viriato plan summary units missing: ' + viriatoPlan.slice(-180));
+      }
+      const planSemantics = await page.evaluate(() => {
+        const panel = document.querySelector('[data-plan-panel="op_norte"]');
+        const title = panel?.querySelector('.op-plan-title');
+        const group = panel?.querySelector('.plan-options');
+        const labelId = group?.getAttribute('aria-labelledby') ?? '';
+        return {
+          titleTag: title?.tagName ?? '',
+          groupRole: group?.getAttribute('role') ?? '',
+          labelExists: Boolean(labelId && document.getElementById(labelId)),
+        };
+      });
+      if (planSemantics.titleTag !== 'H3' || planSemantics.groupRole !== 'group' || !planSemantics.labelExists) {
+        throw new Error('plan heading/group semantics missing: ' + JSON.stringify(planSemantics));
+      }
       await page.waitForTimeout(200);
       await shot('08c-plan-viriato');
-      log.push('Viriato plan panel ok: public funding/command/intel forecast');
+      log.push('Viriato plan panel ok: public funding/command/intel forecast, H3 title, labelled option group, summary units');
     }
     if (turn === 4) {
       const op = page.locator('[data-op="op_fronteira"]');
@@ -906,6 +1066,9 @@ async function main() {
       if (!summaryBefore.includes('Risco de exposição: Elevado')) {
         throw new Error('Marosca historical plan risk band is not Elevado: ' + summaryBefore);
       }
+      if (!summaryBefore.includes('Custo no Tesouro:') || !summaryBefore.includes('Fundos reservados:') || !summaryBefore.includes('milhares de contos')) {
+        throw new Error('Marosca plan summary units missing: ' + summaryBefore);
+      }
       await page.waitForTimeout(150);
       await shot('08h-plan-marosca');
       await page.locator('[data-plan-panel="op_marosca"] [data-plan-cover="rotina"]').click();
@@ -936,7 +1099,7 @@ async function main() {
   };
 
   // Turn 0
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene(); // Cassanje
   await resolveScene('06-scene-norte-angola'); // Norte
   await resolveScene('07-scene-abrilada'); // Abrilada
@@ -958,7 +1121,7 @@ async function main() {
   const bondRows = await page.locator('.bond-row').count();
   if (bondRows !== 4) throw new Error('expected 4 relationship bonds in briefing, got ' + bondRows);
   log.push('bonds at turn 1: ' + (await page.locator('.bond-row .bond-level').allInnerTexts()).join(', '));
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('11b-scene-gente-que-vem-de-longe');
   await resolveScene();
   await resolveScene();
@@ -976,6 +1139,9 @@ async function main() {
   await shot('12a-help');
   await page.getByRole('button', { name: 'Entendido' }).click();
   await page.waitForSelector('[data-testid="help-modal"]', { state: 'detached' });
+  await page.waitForTimeout(80);
+  const helpRestored = await page.evaluate(() => (document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent ?? '').trim());
+  if (!helpRestored.includes('Ajuda')) throw new Error('help focus not restored to trigger: ' + helpRestored);
   // In-game Credits access from Help: opens over the briefing without leaving the run.
   await page.getByRole('button', { name: 'Ajuda: como ler os indicadores' }).click();
   await page.waitForSelector('[data-testid="help-modal"]');
@@ -1051,7 +1217,7 @@ async function main() {
   if (!rtpCredit.includes('RTP')) throw new Error('RTP credit missing');
   log.push('RTP credited outbound link ok: ' + rtpLink);
   await page.getByRole('button', { name: 'Fechar arquivo' }).click();
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('13-scene-goa');
   await resolveScene('20-scene-o-que-se-semeou');
   await resolveScene();
@@ -1061,7 +1227,7 @@ async function main() {
 
   // Turn 3 (three scenes: estudantes, o que o Norte pede, reformas)
   await page.waitForSelector('.briefing-screen');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('14-scene-crise-academica');
   await resolveScene('21-scene-o-que-o-norte-pede');
   await resolveScene();
@@ -1070,7 +1236,7 @@ async function main() {
 
   // Turn 4 (four scenes: guerra, recepção no Palácio Foz, Notícias do Leste, Estudos Gerais)
   await page.waitForSelector('.briefing-screen');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await resolveScene('14c-scene-recepcao');
   await resolveScene('22-scene-noticias-do-leste');
@@ -1081,7 +1247,7 @@ async function main() {
 
   // Turn 5 (three scenes: Conselho Ultramarino, Moreira, Natal de 1962)
   await page.waitForSelector('.briefing-screen');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await resolveScene();
   await resolveScene('23-scene-natal-de-1962');
@@ -1094,7 +1260,7 @@ async function main() {
   await page.waitForTimeout(400);
   await shot('30-briefing-1963-I');
   if ((await page.locator('[data-testid="guine-card"]').count()) !== 1) throw new Error('missing Guinea situation card in 1963 I');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('31-scene-tite');
   await resolveScene('32-scene-sao-bento-74');
   await ordersForTurn(6);
@@ -1107,7 +1273,7 @@ async function main() {
   const letters7 = await page.locator('.inbox-letter').count();
   if (letters7 < 2) throw new Error('expected delayed 1963 letters at turn 7, got ' + letters7);
   log.push(`inbox letters at turn 7: ${letters7}`);
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('34-scene-voz-da-africa');
   await resolveScene('35-scene-nao-esta-para-venda');
   await resolveScene('36-scene-discussao-na-sala');
@@ -1122,7 +1288,7 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
   await shot('37-briefing-1963-III');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('38-scene-onze-de-dezembro');
   await resolveScene('39-scene-natal-1963');
   await ordersForTurn(8);
@@ -1132,7 +1298,7 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
   await shot('40-briefing-1964-I');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('41-scene-tridente');
   await resolveScene('42-scene-sao-bento-75');
   await ordersForTurn(9);
@@ -1163,7 +1329,7 @@ async function main() {
   await page.waitForSelector('.start-screen');
   await page.getByRole('button', { name: 'Continuar', exact: true }).click();
   await page.waitForSelector('.briefing-screen');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await page.waitForSelector('.scene-card');
   await page.waitForTimeout(400);
   const injectedAltTitle = await page.locator('.scene-title').innerText();
@@ -1176,7 +1342,7 @@ async function main() {
   await page.getByRole('button', { name: 'Continuar', exact: true }).click();
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(350);
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await resolveScene();
   await ordersForTurn(10);
@@ -1187,7 +1353,7 @@ async function main() {
   await page.waitForTimeout(400);
   await shot('43-briefing-1964-III');
   if ((await page.locator('[data-testid="mocambique-card"]').count()) !== 1) throw new Error('missing Mozambique situation card in 1964 III');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('44-scene-chai');
   await resolveScene();
   await ordersForTurn(11);
@@ -1196,7 +1362,7 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
   await shot('45-briefing-1965-I');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('46-scene-treze-de-fevereiro');
   await resolveScene();
   await resolveScene();
@@ -1208,7 +1374,7 @@ async function main() {
   const letters13 = await page.locator('.inbox-letter').count();
   if (letters13 < 2) throw new Error('expected delayed 1965 letters at turn 13, got ' + letters13);
   log.push(`inbox letters at turn 13: ${letters13}`);
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await resolveScene();
   await ordersForTurn(13);
@@ -1217,7 +1383,7 @@ async function main() {
   // Turn 14 (1965 III — UDI da Rodésia, Resolução 218)
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('47-scene-onze-de-novembro');
   await resolveScene();
   await ordersForTurn(14);
@@ -1227,7 +1393,7 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
   await shot('50-briefing-1966-I');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('51-scene-tchocue');
   await resolveScene('52-scene-sao-bento-77');
   await ordersForTurn(15);
@@ -1243,7 +1409,7 @@ async function main() {
   const letters16 = await page.locator('.inbox-letter').count();
   if (letters16 < 2) throw new Error('expected delayed 1966 letters at turn 16, got ' + letters16);
   log.push(`inbox letters at turn 16: ${letters16}`);
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await resolveScene();
   await ordersForTurn(16);
@@ -1255,21 +1421,21 @@ async function main() {
 
   // Turn 17 (1966 III — Resolução 226)
   await page.waitForSelector('.briefing-screen');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await resolveScene();
   await ordersForTurn(17);
 
   // Turn 18 (1967 I — Os que partem)
   await page.waitForSelector('.briefing-screen');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await resolveScene();
   await ordersForTurn(18);
 
   // Turn 19 (1967 II — A Igreja dividida)
   await page.waitForSelector('.briefing-screen');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await resolveScene();
   await ordersForTurn(19);
@@ -1278,7 +1444,7 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
   await shot('53-briefing-1967-III');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await resolveScene();
   await resolveScene();
@@ -1287,7 +1453,7 @@ async function main() {
 
   // Turn 21 (1968 I — private scene only)
   await page.waitForSelector('.briefing-screen');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await ordersForTurn(21);
   await resolveTheatre('71m-scene-tete-frente', ['Sector F — a frente de Tete abre-se', 'Chofombo', '8 de Março de 1968']);
@@ -1296,7 +1462,7 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
   await shot('54-briefing-1968-II');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await resolveScene();
   await resolveScene();
@@ -1306,7 +1472,7 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
   await shot('55-briefing-1968-III');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('56-scene-cadeira-vazia');
   await resolveScene();
   await ordersForTurn(23);
@@ -1318,7 +1484,7 @@ async function main() {
   const headGov = await page.locator('[data-testid="head-of-government"]').innerText();
   if (!headGov.includes('Presidente do Conselho')) throw new Error('missing head of government on 1969 briefing: ' + headGov);
   log.push('head of government 1969: ' + headGov.replace(/\s+/g, ' ').trim());
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('61-scene-primavera');
   await ordersForTurn(24);
 
@@ -1328,7 +1494,7 @@ async function main() {
   const letters25 = await page.locator('.inbox-letter').count();
   if (letters25 < 2) throw new Error('expected delayed 1969 letters at turn 25, got ' + letters25);
   log.push(`inbox letters at turn 25: ${letters25}`);
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await ordersForTurn(25);
   await resolveTheatre('72a-scene-mar-verde');
@@ -1340,21 +1506,21 @@ async function main() {
   if (!theatreCard26.includes('Operação Mar Verde') || !theatreCard26.includes('Progresso verificado')) {
     throw new Error('Mar Verde theatre card missing at turn 26: ' + theatreCard26.replace(/\s+/g, ' ').slice(0, 140));
   }
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await ordersForTurn(26);
   await resolveTheatre('72b-scene-mar-verde-eco');
 
   // Turn 27 (1972 — Plano de Senghor)
   await page.waitForSelector('.briefing-screen');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await ordersForTurn(27);
   await resolveTheatre('71j-scene-marosca', ['Marosca — a madrugada de Tete', 'Cobertura mantida', 'Elevado']);
 
   // Turn 28 (1973 — O Cerco)
   await page.waitForSelector('.briefing-screen');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await ordersForTurn(28);
   await resolveTheatre('71k-scene-marosca-exposicao', ['Marosca — o que se soube em Londres', 'Operação exposta', 'The Times']);
@@ -1372,7 +1538,7 @@ async function main() {
   }
   log.push('Marosca theatre card at turn 29 ok: exposed, verified progress');
   await shot('63-briefing-1974');
-  await page.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('64-scene-25-de-abril');
   await ordersForTurn(29);
 
@@ -1390,7 +1556,7 @@ async function main() {
   if ((await page.locator('[data-testid="private-card"]').count()) !== 0) throw new Error('private card should be hidden in PREC briefing');
   await shot('80-briefing-prec-1974');
   log.push('PREC briefing ok: ' + chapter30.replace(/\s+/g, ' ').trim() + ' · currents: ' + (await page.locator('[data-testid="sentiments-card"] .sentiment-row').count()));
-  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await page.getByRole('button', { name: /Continuar o período/ }).click();
   await resolveScene('81-scene-junta');
   await resolveScene();
   await ordersForTurn(30);
@@ -1402,7 +1568,7 @@ async function main() {
   if (precLetters31 < 2) throw new Error('expected delayed PREC letters at turn 31, got ' + precLetters31);
   log.push(`PREC inbox letters at turn 31: ${precLetters31}`);
   await shot('82-briefing-prec-1975-marco');
-  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await page.getByRole('button', { name: /Continuar o período/ }).click();
   await resolveScene('83-scene-onze-marco');
   await resolveScene();
   await ordersForTurn(31);
@@ -1429,7 +1595,7 @@ async function main() {
   await page.waitForSelector('.start-screen');
   await page.getByRole('button', { name: 'Continuar', exact: true }).click();
   await page.waitForSelector('.briefing-screen');
-  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await page.getByRole('button', { name: /Continuar o período/ }).click();
   await page.waitForSelector('.scene-card');
   await page.waitForTimeout(400);
   const injectedPrecAltTitle = await page.locator('.scene-title').innerText();
@@ -1445,7 +1611,7 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(400);
   await shot('85-briefing-prec-1975-abril');
-  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await page.getByRole('button', { name: /Continuar o período/ }).click();
   await resolveScene('86-scene-constituinte');
   await resolveScene();
   await ordersForTurn(32);
@@ -1454,7 +1620,7 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(450);
   await shot('87-briefing-prec-verao-quente');
-  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await page.getByRole('button', { name: /Continuar o período/ }).click();
   await resolveScene('88-scene-verao-quente');
   await resolveScene();
   await ordersForTurn(33);
@@ -1463,7 +1629,7 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(450);
   await shot('89-briefing-prec-1976');
-  await page.getByRole('button', { name: /Abrir o período revolucionário/ }).click();
+  await page.getByRole('button', { name: /Continuar o período/ }).click();
   await resolveScene('90-scene-constituicao');
   await resolveScene();
   await ordersForTurn(34);
@@ -1490,6 +1656,27 @@ async function main() {
   await page.waitForTimeout(250);
   const switchesNamed = await page.locator('[role="switch"][aria-label]').count();
   if (switchesNamed < 3) throw new Error('settings switches missing accessible names: ' + switchesNamed);
+  // U6: text scale ladder 90–200%, disabled limits and 100% reset.
+  await page.locator('[data-testid="font-dec"]').click();
+  if ((await page.locator('[data-testid="font-scale-value"]').innerText()) !== '90%' || !(await page.locator('[data-testid="font-dec"]').isDisabled())) {
+    throw new Error('text scale minimum 90% / disabled limit failed');
+  }
+  await page.locator('[data-testid="font-reset"]').click();
+  if ((await page.locator('[data-testid="font-scale-value"]').innerText()) !== '100%' || !(await page.locator('[data-testid="font-reset"]').isDisabled())) {
+    throw new Error('text scale 100% reset failed');
+  }
+  for (let i = 0; i < 8; i++) {
+    if (await page.locator('[data-testid="font-inc"]').isDisabled()) break;
+    await page.locator('[data-testid="font-inc"]').click();
+  }
+  if ((await page.locator('[data-testid="font-scale-value"]').innerText()) !== '200%' || !(await page.locator('[data-testid="font-inc"]').isDisabled())) {
+    throw new Error('text scale maximum 200% / disabled limit failed');
+  }
+  await page.locator('[data-testid="font-reset"]').click();
+  if ((await page.locator('[data-testid="font-scale-value"]').innerText()) !== '100%') throw new Error('text scale reset after 200% failed');
+  log.push('text scale controls ok: 90–200%, limits disabled, 100% reset');
+  await page.locator('#settings-title').scrollIntoViewIfNeeded();
+  await page.locator('[data-testid="lang-pt"]').focus();
   // Tab from the last focusable inside the dialog must wrap inside the dialog.
   for (let i = 0; i < 14; i++) await page.keyboard.press('Tab');
   const focusInside = await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'));
@@ -1497,8 +1684,26 @@ async function main() {
   await shot('16-settings');
   await page.keyboard.press('Escape');
   await page.waitForSelector('.settings-modal', { state: 'detached' });
+  await page.waitForTimeout(80);
   const focusRestored = await page.evaluate(() => (document.activeElement?.textContent ?? '').trim());
-  log.push('settings focus trap + escape ok; focus restored to: ' + focusRestored.slice(0, 40));
+  if (!focusRestored.includes('Definições')) throw new Error('settings focus not restored to trigger: ' + focusRestored);
+  log.push('settings focus trap + escape ok; focus restored to trigger: ' + focusRestored.slice(0, 40));
+  // U4: Restart confirm opened from Settings closes Settings first — single dialog, one Escape.
+  await page.getByRole('button', { name: 'Definições' }).click();
+  await page.waitForSelector('.settings-modal');
+  await page.getByRole('button', { name: 'Recomeçar do prólogo' }).click();
+  await page.waitForSelector('[data-testid="confirm-modal"]');
+  await page.waitForTimeout(80);
+  if ((await page.locator('[role="dialog"]').count()) !== 1 || (await page.locator('.settings-modal').count()) !== 0) {
+    throw new Error('restart confirm from settings nests dialogs');
+  }
+  await shot('16c-confirm-restart');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="confirm-modal"]', { state: 'detached' });
+  await page.waitForTimeout(80);
+  const confirmRestored = await page.evaluate(() => (document.activeElement?.textContent ?? '').trim());
+  if (!confirmRestored.includes('Definições')) throw new Error('restart confirm focus not restored to settings trigger: ' + confirmRestored);
+  log.push('restart confirm single-dialog + Escape + focus restore ok');
 
   // Persistence proof: reload -> start screen with Continue -> resume into epilogue
   await page.reload({ waitUntil: 'networkidle' });
@@ -1571,7 +1776,7 @@ async function main() {
   // turn 0 briefing -> 4 scenes (incl. private life) -> war room
   await mpage.waitForSelector('.briefing-screen');
   await checkMobile('briefing');
-  await mpage.getByRole('button', { name: /Abrir o Conselho de Ministros/ }).click();
+  await mpage.getByRole('button', { name: /Continuar o trimestre/ }).click();
   for (let i = 0; i < 4; i++) {
     await mpage.waitForSelector('.scene-card');
     await mpage.waitForTimeout(450);
@@ -1593,9 +1798,46 @@ async function main() {
   await mpage.waitForTimeout(400);
   await mpage.screenshot({ path: `${OUT}/19-mobile-warroom-132.png`, fullPage: false });
   await checkMobile('warroom@132%');
+  const mobileTop = await mpage.evaluate(() => {
+    const bar = document.querySelector('.topbar');
+    const r = bar?.getBoundingClientRect();
+    const buttons = [...document.querySelectorAll('.topbar-actions button')];
+    return {
+      height: r?.height ?? 0,
+      buttons: buttons.length,
+      minButtonHeight: buttons.length ? Math.min(...buttons.map((b) => b.getBoundingClientRect().height)) : 0,
+      skipLink: Boolean(document.querySelector('.skip-link')),
+      chips: document.querySelectorAll('.topbar-meters .chip').length,
+    };
+  });
+  if (mobileTop.height > 260) throw new Error('mobile topbar not compact at 390@132%: ' + JSON.stringify(mobileTop));
+  if (mobileTop.buttons !== 5 || mobileTop.minButtonHeight < 44 || !mobileTop.skipLink || mobileTop.chips !== 7) {
+    throw new Error('mobile topbar controls/touch targets missing: ' + JSON.stringify(mobileTop));
+  }
+  log.push('mobile 390x844 @132% topbar compact ok: ' + JSON.stringify(mobileTop));
   shots.push(`${OUT}/17-mobile-start.png`, `${OUT}/17b-mobile-credits-132.png`, `${OUT}/18-mobile-scene.png`, `${OUT}/19-mobile-warroom-132.png`);
   log.push('mobile 390x844 @132% overflow events: ' + JSON.stringify(mobileOverflow));
   if (mobileOverflow.length) overflow.push(...mobileOverflow);
+  // U6: mobile WarRoom at 200% text — request options wrap without clipping and no horizontal overflow.
+  const mobileSave = await mpage.evaluate(() => localStorage.getItem('guerra-colonial-save-v1'));
+  await mpage.evaluate((save) => {
+    localStorage.setItem('guerra-colonial-save-v1', save);
+    localStorage.setItem('guerra-colonial-settings-v1', JSON.stringify({ fontScale: 2, reduceMotion: false }));
+  }, mobileSave);
+  await mpage.reload({ waitUntil: 'networkidle' });
+  await mpage.waitForSelector('.start-screen');
+  await mpage.getByRole('button', { name: 'Continuar', exact: true }).click();
+  await mpage.waitForSelector('.warroom-screen');
+  await mpage.waitForTimeout(300);
+  const mobile200 = await mpage.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+    clippedOptions: [...document.querySelectorAll('.request-option')].filter((el) => el.scrollWidth > el.clientWidth + 1).length,
+    topbarPosition: getComputedStyle(document.querySelector('.topbar')).position,
+  }));
+  if (mobile200.overflow || mobile200.clippedOptions > 0) throw new Error('mobile 200% WarRoom overflow: ' + JSON.stringify(mobile200));
+  await mpage.screenshot({ path: `${OUT}/19b-mobile-warroom-200.png`, fullPage: false });
+  shots.push(`${OUT}/19b-mobile-warroom-200.png`);
+  log.push('mobile 390x844 @200% WarRoom reflow ok: ' + JSON.stringify(mobile200));
   await mobile.close();
 
   await browser.close();

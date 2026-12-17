@@ -5,7 +5,6 @@ import {
   chooseOption,
   createInitialState,
   currentScene,
-  emptyOrders,
   enterScenes,
   resolveTurn,
   startPrologue,
@@ -13,49 +12,15 @@ import {
   validateOrders,
   nextTheatreCue,
 } from '../src/sim/engine';
-import { METER_KEYS, BRANCH_KEYS, DOCTRINE_AXES, type GameState, type Orders } from '../src/sim/types';
-import { requestsForTurn } from '../src/content/era1961/requests';
-import { OPERATIONS, MAX_OPERATIONS, operationAvailable } from '../src/content/era1961/operations';
+import { METER_KEYS, type GameState, type Orders } from '../src/sim/types';
 import { mulberry32 } from '../src/sim/rng';
+import { randomOrdersFor } from '../scripts/qa/random-orders';
 
 function randomInt(rng: () => number, maxInclusive: number): number {
   return Math.floor(rng() * (maxInclusive + 1));
 }
 
-function randomShares(rng: () => number, keys: readonly string[]): Record<string, number> {
-  // random split in steps of 5 summing to 100
-  const cuts: number[] = [];
-  for (let i = 0; i < keys.length - 1; i++) cuts.push(randomInt(rng, 20));
-  cuts.sort((a, b) => a - b);
-  const parts: number[] = [];
-  let prev = 0;
-  for (const c of cuts) {
-    parts.push((c - prev) * 5);
-    prev = c;
-  }
-  parts.push((20 - prev) * 5);
-  const rec: Record<string, number> = {};
-  keys.forEach((k, i) => (rec[k] = parts[i]));
-  return rec;
-}
-
-function randomOrders(state: GameState, rng: () => number): Orders {
-  const o = emptyOrders();
-  for (const req of requestsForTurn(state.turn)) {
-    o.answers[req.id] = req.options[randomInt(rng, req.options.length - 1)].id;
-  }
-  o.contingente = randomInt(rng, 6) * 5;
-  o.ramos = randomShares(rng, BRANCH_KEYS) as Orders['ramos'];
-  o.doutrina = randomShares(rng, DOCTRINE_AXES) as Orders['doutrina'];
-  const tropas = state.theatres.angola.tropas + o.contingente;
-  const avail = OPERATIONS.filter((op) => operationAvailable(op, state.turn, tropas, state.flags, o));
-  const picks: string[] = [];
-  const max = Math.min(MAX_OPERATIONS, avail.length);
-  const want = max > 0 ? randomInt(rng, max) : 0;
-  for (let i = 0; i < want; i++) picks.push(avail[i].id);
-  o.operacoes = picks;
-  return o;
-}
+const ordersFor = (state: GameState, seed: number): Orders => randomOrdersFor(state, mulberry32(seed * 104729 + state.turn * 17 + 7), seed);
 
 function randomPlaythrough(seed: number): { state: GameState; pickLog: Record<string, string>; ordersLog: Orders[] } {
   const rng = mulberry32(seed * 7919 + 13);
@@ -77,8 +42,8 @@ function randomPlaythrough(seed: number): { state: GameState; pickLog: Record<st
       if (++guard > 30) throw new Error('stuck in scenes');
     }
     if (t >= 0) {
-      expect(validateOrders(s, randomOrders(s, rng))).toEqual([]);
-      const o = randomOrders(s, rng);
+      const o = ordersFor(s, seed);
+      expect(validateOrders(s, o)).toEqual([]);
       ordersLog.push(o);
       const res = resolveTurn(s, o);
       s = afterReport(res.state);
@@ -122,8 +87,20 @@ describe('balance and robustness across random playthroughs', () => {
     const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
     console.log('ending distribution (300 random runs):', endings);
     console.log('avg final Angola control:', avg(finalControl).toFixed(1), 'guerrilla:', avg(finalGuerrilla).toFixed(1));
-    // At least three ending families are reachable through random play; the rest are covered by scripted tests.
-    expect(Object.values(endings).filter((n) => n > 0).length).toBeGreaterThanOrEqual(3);
+    const families = [
+      'punho',
+      'junta',
+      'democracia1976',
+      'republica-popular',
+      'ordem-conservadora',
+      'guerra-civil',
+      'presidencialismo-spinolista',
+    ];
+    expect(Object.values(endings).filter((n) => n > 0).length).toBe(7);
+    for (const ending of families) {
+      expect(endings[ending] ?? 0, `family ${ending}`).toBeGreaterThanOrEqual(15);
+      expect(endings[ending] ?? 0, `family ${ending}`).toBeLessThanOrEqual(105);
+    }
   }, 30000);
 
   it('is deterministic for the same seed, scene picks and orders', () => {
@@ -148,7 +125,7 @@ describe('balance and robustness across random playthroughs', () => {
           s = advanceScene(s);
         }
         if (t >= 0) {
-          const o = randomOrders(s, rng);
+          const o = ordersFor(s, seed);
           const before = s.reservas;
           const res = resolveTurn(s, o);
           expect(res.report.before.reservas).toBe(before);

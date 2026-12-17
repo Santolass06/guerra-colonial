@@ -89,26 +89,60 @@ export const PREC_ENDINGS: Record<PrecEndingId, EndingDef> = {
   },
 };
 
-/**
- * Final PREC ending, computed from the flags and currents of Livro VI.
- * The five families match the history dossier: pluralist democracy (1976), people's republic,
- * restored conservative order, civil war and a strongman/monarchical presidency.
- */
-export function computePrecEndingId(state: GameState): PrecEndingId {
+export type PrecPath = PrecEndingId | 'open';
+
+/** Positive democratic settlement condition (constitution/elections/25 Nov/legacy legitimacy). */
+export function isPositiveDemocracySettlement(flags: GameState['flags']): boolean {
+  const noke = flags.precNoveVitoria === true;
+  const negociado = flags.precNoveNegociado === true;
+  const compromisso = flags.precConstituicaoCompromisso === true;
+  const constRev = flags.precConstituicaoRevolucionaria === true;
+  const constCons = flags.precConstituicaoConservadora === true;
+  const eleicoes1976 = flags.precEleicoes1976 === true;
+  const legitimidade = typeof flags.precLegitimidade === 'number' ? (flags.precLegitimidade as number) : 100;
+  return (
+    (noke || negociado) &&
+    eleicoes1976 &&
+    (compromisso || (!constRev && !constCons)) &&
+    flags.precTutelaMilitar !== true &&
+    flags.precPresidenteForte !== true &&
+    flags.precCoroaAceita !== true &&
+    flags.precGuerraPerdida !== true &&
+    flags.precCriseFinanceira !== true &&
+    legitimidade >= 55
+  );
+}
+
+function ruleFamily(state: GameState): PrecEndingId | null {
   const f = state.flags;
   const s = state.sentiments;
   const comunistas = s.comunistas ?? 44;
   const conservadores = s.conservadores ?? 38;
   const catolicos = s.catolicos ?? 55;
-  const retornados = s.retornados ?? 42;
 
   const noke = f.precNoveVitoria === true;
+  const negociado = f.precNoveNegociado === true;
   const unidade = f.precUnidadeNacional === true;
   const compromisso = f.precConstituicaoCompromisso === true;
+  const constRev = f.precConstituicaoRevolucionaria === true;
+  const constCons = f.precConstituicaoConservadora === true;
+  const eleicoes1976 = f.precEleicoes1976 === true;
+  const tutela = f.precTutelaMilitar === true;
+  const presidenteForte = f.precPresidenteForte === true;
+  const t34Settlement =
+    compromisso || constRev || constCons || eleicoes1976 || tutela || presidenteForte;
 
-  // 1. Civil war: armed polarisation that no institution contains.
+  // 1. Armed self-managed militias remain an armed-polarisation path even after a late vote.
+  if (f.precAutogestao === true && !unidade) return 'guerra-civil';
+
+  // 2. A positive, legitimate democratic settlement (constitution of compromise, free 1976
+  // elections, a won/negotiated 25 November, solvent Treasury and held fronts) supersedes
+  // earlier political pressure and lone martial law.
+  if (isPositiveDemocracySettlement(f)) return 'democracia1976';
+
+  // 3. Civil war: armed polarisation that no institution contains.
   const spiral =
-    f.precLeiMarcial === true ||
+    (f.precLeiMarcial === true && !t34Settlement) ||
     (f.precMobilizacaoEsquerda === true &&
       (f.precOrdemRestaurada === true || f.precApoioNorte === true) &&
       unidade !== true) ||
@@ -116,41 +150,92 @@ export function computePrecEndingId(state: GameState): PrecEndingId {
     (comunistas >= 64 && conservadores >= 58 && !noke && !unidade && !compromisso);
   if (spiral) return 'guerra-civil';
 
-  // 2. Restored conservative order.
+  // 4. Restored conservative order.
   if (
-    f.precConstituicaoConservadora === true ||
+    constCons ||
     (f.precOrdemRestaurada === true && !noke) ||
     (f.precProtecaoIgreja === true && catolicos >= 58 && !noke)
   ) {
     return 'ordem-conservadora';
   }
 
-  // 3. Strongman / monarchical presidency («solução de cima»): an explicit choice of a strong
+  // 5. Strongman / monarchical presidency («solução de cima»): an explicit choice of a strong
   // President at the end of the period is honoured even after a moderate 25 November victory.
   if (
     f.precCoroaAceita === true ||
-    f.precPresidenteForte === true ||
-    f.precTutelaMilitar === true ||
+    presidenteForte ||
+    tutela ||
     (f.precSpinolaForte === true && f.precSpinolaCaiu !== true && !noke)
   ) {
     return 'presidencialismo-spinolista';
   }
 
-  // 4. People's republic: explicit revolutionary constitution/people's power always counts;
+  // 6. People's republic: explicit revolutionary constitution/people's power always counts;
   // postponed elections count unless free elections or a compromise constitution later overrode them.
   if (
     f.precPoderPopular === true ||
     (f.precRadicaisVitoria === true && !noke) ||
-    f.precConstituicaoRevolucionaria === true ||
-    (f.precEleicoesAdiadas === true && !noke && f.precEleicoes1976 !== true && f.precConstituicaoCompromisso !== true) ||
-    (f.precAutogestao === true && comunistas >= 50 && !noke)
+    constRev ||
+    (f.precEleicoesAdiadas === true && !noke && !eleicoes1976 && !compromisso)
   ) {
     return 'republica-popular';
   }
+  void negociado;
+  return null;
+}
 
-  // 5. Historical path: pluralist democracy under the 1976 Constitution.
-  void retornados;
-  return 'democracia1976';
+/** Path as it stands before the final-period (turn 34) decisions: a locked family or 'open'. */
+export function precPathAt34(state: GameState): PrecPath {
+  return ruleFamily(state) ?? 'open';
+}
+
+/**
+ * Final PREC ending, computed from the flags and currents of Livro VI.
+ * A positive democratic settlement wins; a locked earlier path keeps its family; otherwise
+ * the strongest structural current decides, never an automatic democracy.
+ */
+export function computePrecEndingId(state: GameState): PrecEndingId {
+  const ruled = ruleFamily(state);
+  if (ruled) return ruled;
+  const s = state.sentiments;
+  const conservadores = s.conservadores ?? 38;
+  const catolicos = s.catolicos ?? 55;
+  const comunistas = s.comunistas ?? 44;
+  if (conservadores >= 50 || (catolicos >= 65 && conservadores >= 45)) return 'ordem-conservadora';
+  if (comunistas >= 50) return 'republica-popular';
+  return 'presidencialismo-spinolista';
+}
+
+/**
+ * Keep the final-period report, flags and ending coherent when earlier periods locked a path:
+ * unless a positive democratic settlement survives, final-period flags are aligned to the path.
+ */
+export function normalizePrecFinalFlags(flags: GameState['flags']): void {
+  const path = typeof flags.precCaminho === 'string' ? (flags.precCaminho as PrecPath) : null;
+  const baseGov = typeof flags.precBaseGov === 'string' ? (flags.precBaseGov as string) : '';
+  delete flags.precBaseGov;
+  if (!path || path === 'open') return;
+  if (path !== 'guerra-civil' && path !== 'presidencialismo-spinolista' && isPositiveDemocracySettlement(flags)) return;
+  if (path === 'guerra-civil') {
+    if (flags.precAutogestao !== true && isPositiveDemocracySettlement(flags)) return;
+  }
+  delete flags.precConstituicaoCompromisso;
+  delete flags.precConstituicaoRevolucionaria;
+  delete flags.precConstituicaoConservadora;
+  delete flags.precEleicoes1976;
+  delete flags.precTutelaMilitar;
+  delete flags.precPresidenteForte;
+  if (baseGov.includes('p')) flags.precPresidenteForte = true;
+  if (baseGov.includes('t')) flags.precTutelaMilitar = true;
+  if (path === 'ordem-conservadora') {
+    flags.precConstituicaoConservadora = true;
+    flags.precPresidenteForte = true;
+  } else if (path === 'presidencialismo-spinolista') {
+    flags.precConstituicaoCompromisso = true;
+    flags.precPresidenteForte = true;
+  } else if (path === 'republica-popular') {
+    flags.precConstituicaoRevolucionaria = true;
+  }
 }
 
 export function getPrecEnding(id: PrecEndingId, state: GameState): EndingDef {

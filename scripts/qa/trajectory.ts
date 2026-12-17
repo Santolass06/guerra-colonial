@@ -1,6 +1,7 @@
 import {
   advanceScene, afterReport, chooseOption, createInitialState, currentScene, emptyOrders,
-  enterScenes, resolveTurn, startPrologue, validateOrders, LAST_TURN, PREC_START_TURN,
+  enterScenes, resolveTurn, startPrologue, validateOrders, LAST_TURN, PREC_START_TURN, nextTheatreCue,
+  MAX_TROPAS_ANGOLA,
 } from '../../src/sim/engine';
 import { METER_KEYS, type GameState, type Orders } from '../../src/sim/types';
 import { requestsForTurn } from '../../src/content/era1961/requests';
@@ -59,6 +60,7 @@ function runProfile(profile: Profile, seed = 1961, verbose = false, maxTurn = LA
     const res = resolveTurn(s, o);
     const rep = res.report;
     s = afterReport(res.state);
+    while (s.phase === 'theatre') s = nextTheatreCue(s);
     rows.push({
       t, turnShort: rep.periodLabel, reservas: Math.round(s.reservas), neg: s.reservas < 0,
       meters: METER_KEYS.map(k => `${Math.round(before[k])}→${Math.round(s.meters[k])}`).join(' '),
@@ -108,9 +110,9 @@ const profiles: Profile[] = [
     },
   },
   {
-    name: 'D: all-grant + max contingent 30 + all affordable ops (first answers, 100% occupation/exercito)',
+    name: 'D: all-grant + max legal contingent (15/turn to 60k) + all affordable ops (first answers, 100% occupation/exercito)',
     order: (t, s) => {
-      const cont = 30;
+      const cont = Math.max(0, Math.min(15, Math.floor((MAX_TROPAS_ANGOLA - s.theatres.angola.tropas) / 5) * 5));
       const mk = mkOrders(s, { answers: baseAnswers(s, GRANT_FIRST), contingente: cont, doutrina: { mobilidade: 0, ocupacao: 100, psicossocial: 0 }, ramos: { exercito: 100, forcaAerea: 0, fuzileiros: 0 } });
       const tAfter = s.theatres.angola.tropas + cont;
       const ops: string[] = [];
@@ -129,10 +131,11 @@ const profiles: Profile[] = [
     },
   },
   {
-    name: 'F: cheapest requests + 15k contingent every turn + ops (occupation/exercito)',
+    name: 'F: cheapest requests + 15k contingent every turn (capped at 60k) + ops (occupation/exercito)',
     order: (t, s) => {
-      const mk = mkOrders(s, { answers: baseAnswers(s, CHEAPEST), contingente: 15, doutrina: { mobilidade: 0, ocupacao: 100, psicossocial: 0 }, ramos: { exercito: 100, forcaAerea: 0, fuzileiros: 0 } });
-      const tAfter = s.theatres.angola.tropas + 15;
+      const cont = Math.max(0, Math.min(15, Math.floor((MAX_TROPAS_ANGOLA - s.theatres.angola.tropas) / 5) * 5));
+      const mk = mkOrders(s, { answers: baseAnswers(s, CHEAPEST), contingente: cont, doutrina: { mobilidade: 0, ocupacao: 100, psicossocial: 0 }, ramos: { exercito: 100, forcaAerea: 0, fuzileiros: 0 } });
+      const tAfter = s.theatres.angola.tropas + cont;
       const ops: string[] = [];
       for (const op of OPERATIONS) if (operationAvailable(op, t, tAfter, s.flags, mk) && ops.length < 2) ops.push(op.id);
       return { ...mk, operacoes: ops };

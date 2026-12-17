@@ -28,6 +28,15 @@ export function PrecCouncil({ state, onConfirm, onOpenTerm }: PrecCouncilProps) 
   );
   const answeredCount = turnRequests.filter((r) => Boolean(orders.answers[r.id])).length;
   const errors = validateOrders(state, orders);
+  const remainingCount = turnRequests.length - answeredCount;
+  const remainingLabel =
+    remainingCount === 0
+      ? t('wr.allAnswered')
+      : remainingCount === 1
+        ? t('wr.remainingOne')
+        : lang === 'en'
+          ? `${remainingCount} ${t('wr.remaining')}.`
+          : `Faltam ${remainingCount} ${t('wr.remaining')}.`;
   const rows = ERA1974_SENTIMENTS.sentiments.map((def) => {
     const value = Math.round(state.sentiments[def.id] ?? def.start);
     const band = sentimentBand(value);
@@ -148,7 +157,8 @@ export function PrecCouncil({ state, onConfirm, onOpenTerm }: PrecCouncilProps) 
             </ul>
           </section>
           <div className="warroom-actions">
-            {errors.length > 0 && <p className="warn-line">{errors[0]}</p>}
+            {errors.length > 0 && <p className="warn-line" role="status" aria-live="polite">{errors[0]}</p>}
+            <p className="resolve-status" data-testid="resolve-status" role="status" aria-live="polite">{remainingLabel}</p>
             <button
               type="button"
               className="btn-primary btn-large btn-wide"

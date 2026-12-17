@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { GameState, SceneBlock } from '../sim/types';
 import { currentChoice, currentScene } from '../sim/engine';
 import { SPEAKER_PORTRAITS } from '../content/era1961/portraits';
 import { AIDES, DEFAULT_INTERLUDE, INTERLUDES } from '../content/era1961/interludes';
 import { GUIDED_SCENE_CHOICES } from '../content/guided';
 import { useI18n } from '../i18n';
-import { sceneInLang } from '../content/era1961/en';
+import { roleInLang, sceneInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 
@@ -17,6 +17,10 @@ interface SceneViewProps {
 }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+const AIDE_ROLE_EN: Record<string, string> = {
+  'Chefe de Gabinete': 'Chief of Staff',
+  'Secretária particular': 'Private secretary',
+};
 
 function Block({ block, onOpenTerm }: { block: SceneBlock; onOpenTerm: (id: string) => void }) {
   if (block.kind === 'speech') {
@@ -61,8 +65,16 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
   const [outcomeStep, setOutcomeStep] = useState(0);
   const topRef = useRef<HTMLDivElement>(null);
   const lastBlockRef = useRef<HTMLDivElement>(null);
+  const choicesRef = useRef<HTMLDivElement>(null);
+  const guidedRef = useRef<HTMLButtonElement>(null);
+  const interludeRef = useRef<HTMLHeadingElement>(null);
+  const outcomeRef = useRef<HTMLHeadingElement>(null);
 
   const sceneId = rawScene?.id ?? '';
+  const loc = rawScene ? sceneInLang(rawScene, lang) : null;
+  const blockCount = loc?.scene.blocks.length ?? 0;
+  const chosenId = choice?.id ?? null;
+
   useEffect(() => {
     setRevealed(1);
     setOutcomeStep(0);
@@ -73,17 +85,38 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
     if (state.chosenChoiceId) setOutcomeStep(0);
   }, [state.chosenChoiceId]);
 
-  useEffect(() => {
-    if (revealed > 1) lastBlockRef.current?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
-  }, [revealed]);
+  // Beat reveal: keep the reading position and announce the newest beat through the live container.
+  // When the last beat is revealed, move focus to choices or the guided CTA (never leave it on body).
+  useLayoutEffect(() => {
+    if (revealed <= 1) return;
+    lastBlockRef.current?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+    if (!rawScene) return;
+    if (revealed >= blockCount) {
+      if (guided) guidedRef.current?.focus({ preventScroll: true });
+      else choicesRef.current?.focus({ preventScroll: true });
+    }
+  }, [revealed, blockCount, guided, rawScene]);
 
-  if (!rawScene) return null;
-  const loc = sceneInLang(rawScene, lang);
+  // Interlude and outcome panels: focus their headings when they appear.
+  useLayoutEffect(() => {
+    if (!chosenId) return;
+    const target = outcomeStep === 0 ? interludeRef.current : outcomeRef.current;
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start', behavior: 'auto' });
+  }, [chosenId, outcomeStep]);
+
+  if (!rawScene || !loc) return null;
   const scene = loc.scene;
   const interludeEn = loc.interlude;
   const chosen = choice ? scene.choices.find((c) => c.id === choice.id) ?? choice : null;
   const guidedChoice =
     scene.choices.find((c) => c.id === GUIDED_SCENE_CHOICES[rawScene.id]) ?? scene.choices[0] ?? null;
+  const statusText = chosen
+    ? outcomeStep === 0
+      ? `${t('sc.interludeStatus')}: ${(scene.daysLater ?? interludeEn?.days ?? (INTERLUDES[scene.id] ?? DEFAULT_INTERLUDE).days)}`
+      : `${t('sc.outcomeStatus')}: ${scene.title}`
+    : '';
 
   // ----- Interlude "some days later" + consequence (not an automatic report) -----
   if (chosen) {
@@ -99,10 +132,11 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
     ) : null;
     return (
       <main id="main-content" tabIndex={-1} className="scene-screen" ref={topRef}>
+        <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">{statusText}</div>
         {lang === 'en' && !loc.translated && <p className="i18n-note" data-testid="en-note">{t('sc.enNote')}</p>}
         {outcomeStep === 0 ? (
-          <article className="interlude-card" key="interlude">
-            <p className="interlude-days">{days}</p>
+          <article className="interlude-card" key="interlude" aria-labelledby="interlude-heading">
+            <h2 className="interlude-days" id="interlude-heading" ref={interludeRef} tabIndex={-1}>{days}</h2>
             <div className="scene-ornament" aria-hidden="true">
               <span />
               <i>◆</i>
@@ -112,7 +146,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
               <Portrait id={who} size="lg" />
               <div className="interlude-text">
                 <p className="speech-speaker">{person.name}</p>
-                <p className="speech-role">{person.role}</p>
+                <p className="speech-role">{lang === 'en' ? AIDE_ROLE_EN[person.role] ?? roleInLang(person.role, lang) : person.role}</p>
                 {decisionLine}
                 <p className="interlude-line">«{chosen.aideLine ?? interLine}»</p>
                 <div className="interlude-actions">
@@ -129,10 +163,10 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
             </div>
           </article>
         ) : (
-          <article className="outcome-panel outcome-dramatic" role="status">
-            <p className="outcome-kicker">
+          <article className="outcome-panel outcome-dramatic" aria-labelledby="outcome-heading">
+            <h2 className="outcome-kicker" id="outcome-heading" ref={outcomeRef} tabIndex={-1}>
               {days} · {scene.title}
-            </p>
+            </h2>
             {decisionLine}
             <p className="outcome-text">
               <RichText text={chosen.outcome} onTerm={onOpenTerm} />
@@ -154,10 +188,16 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
 
   return (
     <main id="main-content" tabIndex={-1} className="scene-screen" ref={topRef}>
-        {lang === 'en' && !loc.translated && <p className="i18n-note" data-testid="en-note">{t('sc.enNote')}</p>}
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">{statusText}</div>
+      {lang === 'en' && !loc.translated && <p className="i18n-note" data-testid="en-note">{t('sc.enNote')}</p>}
       <article className="scene-card" key={scene.id}>
         <header className="scene-head">
-          <p className="scene-eyebrow">{scene.eyebrow ?? t('sc.defaultEyebrow')}</p>
+          <p className="scene-eyebrow">
+            {scene.eyebrow ?? t('sc.defaultEyebrow')}
+            {state.sceneQueue.length > 1
+              ? ` · ${t('sc.cueWord')} ${state.sceneIndex + 1} ${t('sc.of')} ${state.sceneQueue.length}`
+              : ''}
+          </p>
           <p className="scene-date">{scene.dateLabel}</p>
           <h1 className="scene-title">{scene.title}</h1>
           <div className="scene-ornament" aria-hidden="true">
@@ -167,7 +207,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
           </div>
         </header>
 
-        <div className="scene-blocks">
+        <div className="scene-blocks" aria-live="polite" aria-relevant="additions">
           {shown.map((b, i) => (
             <div key={i} ref={i === shown.length - 1 ? lastBlockRef : undefined} className="beat">
               <Block block={b} onOpenTerm={onOpenTerm} />
@@ -193,6 +233,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
           <div className="guided-scene-cta" data-testid="guided-scene-cta">
             <p className="guided-scene-note">{t('gd.sceneNote')}</p>
             <button
+              ref={guidedRef}
               type="button"
               className="btn-primary btn-large"
               onClick={() => onChoose(guidedChoice.id)}
@@ -205,7 +246,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
         )}
 
         {!hasMore && !guided && (
-          <div className="choices" role="group" aria-label={t('sc.choices')}>
+          <div className="choices" role="group" aria-label={t('sc.choices')} ref={choicesRef} tabIndex={-1}>
             <p className="choices-label">{t('sc.decision')}</p>
             {scene.choices.map((c, i) => (
               <button key={c.id} type="button" className="choice-btn" onClick={() => onChoose(c.id)} data-choice={c.id}>

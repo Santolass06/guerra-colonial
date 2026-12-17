@@ -251,7 +251,7 @@ export const CODEX: CodexEntry[] = [
     kicker: 'Movimento Popular de Libertação de Angola',
     aliases: ['MPLA'],
     paragraphs: [
-      'Fundado em 1956, com [[neto|Agostinho Neto]] entre as suas principais figuras, reivindica os ataques de 4 de fevereiro de 1961 em Luanda como o início da luta armada.',
+      'Fundado em 1956, com Agostinho Neto entre as suas principais figuras, reivindica os ataques de 4 de fevereiro de 1961 em Luanda como o início da luta armada.',
       'Em 1962 estava dividido e a reconstruir-se; tentava instalar-se nos Dembos e em Cabinda e mantinha redes em Luanda. A sua principal base externa era o Congo-Léopoldville.',
     ],
   },

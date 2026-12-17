@@ -135,7 +135,7 @@ export function precReportNarrative(
               : 'As eleições legislativas de 25 de Abril de 1976 e a eleição presidencial de Junho realizaram-se em liberdade; o País prepara-se para o primeiro Governo constitucional.',
       );
       out.push(
-        'Angola independente a 11 de Novembro de 1975, Timor-Leste proclamado a 28 de Novembro e invadido pela Indonésia a 7 de Dezembro, os retornados continuam a chegar. A descolonização terminou; o que se fará com as suas feridas ainda está por decidir.',
+        'Angola tornou-se independente a 11 de Novembro de 1975; Timor-Leste foi proclamado a 28 de Novembro e invadido pela Indonésia a 7 de Dezembro; os retornados continuam a chegar. A descolonização terminou; o que se fará com as suas feridas ainda está por decidir.',
       );
       break;
     default:

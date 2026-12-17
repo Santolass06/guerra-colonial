@@ -31,6 +31,8 @@ import {
   PREC_ENDINGS,
   computePrecEndingId,
   getPrecEnding,
+  normalizePrecFinalFlags,
+  precPathAt34,
   type PrecEndingId,
 } from '../src/content/era1974/endings';
 import { getEnding } from '../src/content/era1961/endings';
@@ -238,10 +240,15 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     expect(Object.keys(abril.sentiments).sort()).toEqual([...ERA1974_SENTIMENTS.sentiments.map((s) => s.id)].sort());
     expect(abril.sentiments.monarquicos).toBe(18);
     expect(abril.sentiments.catolicos).toBe(55);
-    expect(abril.sentiments.republicanos).toBe(46);
+    expect(abril.sentiments.republicanos).toBe(50);
     expect(abril.sentiments.comunistas).toBe(44);
     expect(abril.sentiments.conservadores).toBe(38);
     expect(abril.sentiments.retornados).toBe(42);
+    expect(abril.flags.precLegadoGuerra).toBe(0);
+    expect(abril.flags.precLegadoDivida).toBe(0);
+    expect(abril.flags.precLegitimidade).toBe(58);
+    expect(abril.flags.precTesouroSaudavel).toBe(true);
+    expect(abril.flags.precGuerraPerdida).toBeUndefined();
     expect(isValidGameState(abril)).toBe(true);
 
     const democracia = afterReport(
@@ -268,8 +275,10 @@ describe('Livro VI — PREC (1974–76) integration', () => {
       }),
     );
     expect(democracia.flags.precChegada).toBe('democracia');
-    expect(democracia.sentiments.republicanos).toBe(52);
+    expect(democracia.sentiments.republicanos).toBe(62);
     expect(democracia.sentiments.conservadores).toBe(38);
+    expect(democracia.flags.precLegitimidade).toBe(67);
+    expect(democracia.flags.precTesouroSaudavel).toBe(true);
 
     const punho = afterReport(
       legacyReportState({
@@ -441,7 +450,7 @@ describe('Livro VI — PREC (1974–76) integration', () => {
       };
       expect(computePrecEndingId(s), JSON.stringify(c.flags)).toBe(c.id);
     }
-    expect(computePrecEndingId(base)).toBe('democracia1976');
+    expect(computePrecEndingId(base)).toBe('presidencialismo-spinolista');
     expect(new Set(PREC_ENDING_IDS)).toEqual(
       new Set(['democracia1976', 'republica-popular', 'ordem-conservadora', 'guerra-civil', 'presidencialismo-spinolista']),
     );
@@ -856,7 +865,18 @@ describe('Livro VI — PREC (1974–76) integration', () => {
         precApoioNorte: true,
       },
     };
-    expect(computePrecEndingId(unity)).toBe('democracia1976');
+    expect(computePrecEndingId(unity)).not.toBe('guerra-civil');
+    expect(computePrecEndingId(unity)).toBe('presidencialismo-spinolista');
+    const unityPositive = {
+      ...unity,
+      flags: {
+        ...unity.flags,
+        precNoveVitoria: true,
+        precEleicoes1976: true,
+        precConstituicaoCompromisso: true,
+      },
+    };
+    expect(computePrecEndingId(unityPositive)).toBe('democracia1976');
     const unityWithOrder = {
       ...unity,
       flags: { ...unity.flags, precOrdemRestaurada: true },
@@ -875,6 +895,199 @@ describe('Livro VI — PREC (1974–76) integration', () => {
       ...protectedState,
       flags: { precAtivo: true, precChegada: 'abril', precRepressaoNorte: true },
     };
-    expect(computePrecEndingId(repressedState)).toBe('democracia1976');
+    expect(computePrecEndingId(repressedState)).toBe('presidencialismo-spinolista');
+  });
+
+  it('requires positive democratic choices and a legitimate legacy for democracia1976, otherwise falls back by currents', () => {
+    const withFlags = (
+      flags: Record<string, boolean | number | string>,
+      sentiments?: Record<string, number>,
+    ): GameState => {
+      const base = precState(34);
+      return { ...base, flags: { ...base.flags, ...flags }, sentiments: { ...base.sentiments, ...(sentiments ?? {}) } };
+    };
+    const positive = {
+      precNoveVitoria: true,
+      precConstituicaoCompromisso: true,
+      precEleicoes1976: true,
+    };
+    expect(computePrecEndingId(withFlags(positive))).toBe('democracia1976');
+    expect(computePrecEndingId(withFlags({ ...positive, precNoveNegociado: true, precNoveVitoria: false }))).toBe(
+      'democracia1976',
+    );
+    expect(computePrecEndingId(withFlags({ ...positive, precGuerraPerdida: true }))).not.toBe('democracia1976');
+    expect(computePrecEndingId(withFlags({ ...positive, precCriseFinanceira: true }))).not.toBe('democracia1976');
+    expect(computePrecEndingId(withFlags({ ...positive, precLegitimidade: 54 }))).not.toBe('democracia1976');
+    expect(computePrecEndingId(withFlags({ ...positive, precLegitimidade: 55 }))).toBe('democracia1976');
+    expect(
+      computePrecEndingId(withFlags({ precConstituicaoCompromisso: true, precEleicoes1976: true })),
+    ).not.toBe('democracia1976');
+    expect(computePrecEndingId(withFlags({ ...positive, precNoveVitoria: false }))).not.toBe('democracia1976');
+    expect(computePrecEndingId(withFlags({ ...positive, precEleicoes1976: false }))).not.toBe('democracia1976');
+    expect(
+      computePrecEndingId(
+        withFlags({ ...positive, precConstituicaoCompromisso: false, precConstituicaoRevolucionaria: true }),
+      ),
+    ).toBe('republica-popular');
+    expect(
+      computePrecEndingId(
+        withFlags({ ...positive, precConstituicaoCompromisso: false, precConstituicaoConservadora: true }),
+      ),
+    ).toBe('ordem-conservadora');
+    expect(
+      computePrecEndingId(
+        withFlags({
+          precConstituicaoCompromisso: true,
+          precEleicoes1976: true,
+          precTutelaMilitar: true,
+          precNoveVitoria: true,
+        }),
+      ),
+    ).toBe('presidencialismo-spinolista');
+
+    const base = precState(34);
+    expect(computePrecEndingId(base)).toBe('presidencialismo-spinolista');
+    expect(computePrecEndingId({ ...base, sentiments: { ...base.sentiments, conservadores: 50 } })).toBe(
+      'ordem-conservadora',
+    );
+    expect(
+      computePrecEndingId({
+        ...base,
+        sentiments: { ...base.sentiments, catolicos: 66, conservadores: 46, comunistas: 40 },
+      }),
+    ).toBe('ordem-conservadora');
+    expect(
+      computePrecEndingId({
+        ...base,
+        sentiments: { ...base.sentiments, conservadores: 30, catolicos: 40, comunistas: 50 },
+      }),
+    ).toBe('republica-popular');
+    expect(
+      computePrecEndingId({
+        ...base,
+        sentiments: { ...base.sentiments, conservadores: 30, catolicos: 40, comunistas: 30 },
+      }),
+    ).toBe('presidencialismo-spinolista');
+  });
+
+  it('resolves autogestao, martial law and locked-path settlement contradictions coherently', () => {
+    const base = precState(34);
+    const positive = { precNoveVitoria: true, precConstituicaoCompromisso: true, precEleicoes1976: true };
+    const flags = (extra: Record<string, boolean | number | string>) => ({
+      ...base,
+      flags: { ...base.flags, ...extra },
+    });
+    expect(computePrecEndingId(flags({ precAutogestao: true, ...positive }))).toBe('guerra-civil');
+    expect(computePrecEndingId(flags({ precLeiMarcial: true }))).toBe('guerra-civil');
+    expect(computePrecEndingId(flags({ precLeiMarcial: true, ...positive }))).toBe('democracia1976');
+    expect(
+      computePrecEndingId(flags({ precLeiMarcial: true, precConstituicaoConservadora: true, precEleicoes1976: true })),
+    ).toBe('ordem-conservadora');
+    expect(
+      computePrecEndingId(
+        flags({ precLeiMarcial: true, precConstituicaoRevolucionaria: true, precEleicoes1976: true }),
+      ),
+    ).toBe('republica-popular');
+    expect(computePrecEndingId(flags({ precLeiMarcial: true, precTutelaMilitar: true }))).toBe(
+      'presidencialismo-spinolista',
+    );
+
+    expect(
+      precPathAt34(flags({ precProtecaoIgreja: true, precOrdemRestaurada: true })),
+    ).toBe('ordem-conservadora');
+    const normalized: Record<string, boolean | number | string> = {
+      precAtivo: true,
+      precChegada: 'abril',
+      precCaminho: 'ordem-conservadora',
+      precProtecaoIgreja: true,
+      precConstituicaoCompromisso: true,
+      precEleicoes1976: true,
+    };
+    normalizePrecFinalFlags(normalized);
+    expect(normalized.precConstituicaoCompromisso).toBeUndefined();
+    expect(normalized.precEleicoes1976).toBeUndefined();
+    expect(normalized.precConstituicaoConservadora).toBe(true);
+    expect(computePrecEndingId({ ...base, flags: normalized })).toBe('ordem-conservadora');
+    const positiveLocked: Record<string, boolean | number | string> = {
+      precAtivo: true,
+      precChegada: 'abril',
+      precCaminho: 'ordem-conservadora',
+      precNoveVitoria: true,
+      precConstituicaoCompromisso: true,
+      precEleicoes1976: true,
+      precLegitimidade: 80,
+    };
+    normalizePrecFinalFlags(positiveLocked);
+    expect(positiveLocked.precConstituicaoCompromisso).toBe(true);
+    expect(positiveLocked.precEleicoes1976).toBe(true);
+    expect(computePrecEndingId({ ...base, flags: positiveLocked })).toBe('democracia1976');
+  });
+
+  it('keeps a recorded path coherent through the final period (no last-period flip on locked paths)', () => {
+    const locked = {
+      ...precState(34),
+      sentiments: { ...precState(34).sentiments, catolicos: 60 },
+      flags: { precAtivo: true, precChegada: 'abril', precProtecaoIgreja: true },
+    };
+    const swapped = playPrecPeriod(
+      locked,
+      { p34_constituicao: 'constituicao_revolucionaria' },
+      { req_prec_constituicao: 'revolucionaria' },
+    );
+    expect(swapped.flags.precCaminho).toBe('ordem-conservadora');
+    expect(swapped.flags.precConstituicaoConservadora).toBe(true);
+    expect(swapped.flags.precConstituicaoRevolucionaria).toBeUndefined();
+    expect(swapped.flags.precEleicoes1976).toBeUndefined();
+    expect(computePrecEndingId(swapped)).toBe('ordem-conservadora');
+    const reportText = swapped.reports[swapped.reports.length - 1].narrative.join(' ');
+    expect(reportText).toContain('revisão conservadora');
+    expect(reportText).not.toContain('transição para o socialismo');
+
+    const positive = playPrecPeriod(
+      { ...locked, flags: { ...locked.flags, precNoveVitoria: true, precLegitimidade: 80 } },
+      { p34_constituicao: 'constituicao_compromisso' },
+      { req_prec_constituicao: 'compromisso', req_prec_presidencia: 'eleicoes' },
+    );
+    expect(positive.flags.precConstituicaoCompromisso).toBe(true);
+    expect(positive.flags.precEleicoes1976).toBe(true);
+    expect(computePrecEndingId(positive)).toBe('democracia1976');
+  });
+
+  it('inherits war collapse, debt and a healthy treasury into PREC currents and flags', () => {
+    const initial = createInitialState();
+    const collapsed = afterReport(
+      legacyReportState({
+        flags: {},
+        theatres: {
+          ...initial.theatres,
+          angola: { ...initial.theatres.angola, controlo: 8, guerrilha: 100, apoio: 4 },
+        },
+      }),
+    );
+    expect(collapsed.flags.precGuerraPerdida).toBe(true);
+    expect(Number(collapsed.flags.precLegadoGuerra)).toBeGreaterThan(30);
+    expect(Number(collapsed.flags.precLegitimidade)).toBeLessThan(55);
+    expect(collapsed.sentiments.republicanos).toBeLessThan(50);
+    expect(collapsed.sentiments.conservadores).toBeGreaterThan(38);
+    expect(collapsed.sentiments.comunistas).toBeGreaterThan(44);
+
+    const bankrupt = afterReport(
+      legacyReportState({
+        flags: { finalEntrega: true, criseTesouro: true },
+        reservas: -5965,
+      }),
+    );
+    expect(bankrupt.flags.precChegada).toBe('abril');
+    expect(bankrupt.flags.precCriseFinanceira).toBe(true);
+    expect(Number(bankrupt.flags.precLegadoDivida)).toBe(100);
+    expect(Number(bankrupt.flags.precLegitimidade)).toBeLessThan(55);
+    expect(bankrupt.sentiments.conservadores).toBeGreaterThan(38);
+    expect(bankrupt.sentiments.comunistas).toBeGreaterThan(44);
+
+    const healthy = afterReport(legacyReportState({ flags: {}, reservas: 4000 }));
+    expect(healthy.flags.precTesouroSaudavel).toBe(true);
+    expect(healthy.flags.precGuerraPerdida).toBeUndefined();
+    expect(healthy.flags.precCriseFinanceira).toBeUndefined();
+    expect(Number(healthy.flags.precLegitimidade)).toBeGreaterThanOrEqual(55);
   });
 });

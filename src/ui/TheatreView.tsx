@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { GameState, SceneBlock } from '../sim/types';
 import { theatreMapFor, theatreProfileFor } from '../content/era1961/theatre';
 import { isExposureBand, outcomeTextFor, progressLineFor, sceneBlocksFor } from '../sim/theatre';
@@ -56,13 +56,25 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
   const [revealed, setRevealed] = useState(1);
   const [verified, setVerified] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
+  const h1Ref = useRef<HTMLHeadingElement>(null);
+  const verifyRef = useRef<HTMLHeadingElement>(null);
 
   const cueKey = cue ? `${cue.opId}:${cue.sceneId}:${cue.phaseIndex}` : '';
   useEffect(() => {
     setRevealed(1);
     setVerified(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
+    h1Ref.current?.focus({ preventScroll: true });
   }, [cueKey]);
+
+  // Verification panel: move focus to its heading when skip or the final beat opens it.
+  useLayoutEffect(() => {
+    if (!verified) return;
+    const target = verifyRef.current;
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start', behavior: 'auto' });
+  }, [verified]);
 
   if (!cue) return null;
   const profile = theatreProfileFor(cue.opId);
@@ -98,13 +110,16 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
     setVerified(true);
   };
 
+  const statusText = verified ? `${t('th.verify')}. ${t('th.gradeResult')}: ${gradeLabel}` : '';
+
   return (
     <main id="main-content" tabIndex={-1} className="theatre-screen" ref={topRef}>
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">{statusText}</div>
       <div className="briefing-heading">
         <p className="section-eyebrow">
           {t('th.eyebrow')} · {scene.eyebrow} · {t('th.phase')} {cue.phaseIndex + 1}/{profile.phases.length}
         </p>
-        <h1 className="section-title">{scene.title}</h1>
+        <h1 className="section-title" ref={h1Ref} tabIndex={-1}>{scene.title}</h1>
         {lang === 'en' && (
           <p className="i18n-note" data-testid="en-note">
             {t('th.enNote')}
@@ -152,15 +167,15 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
         </div>
 
         <article className="theatre-stage panel">
-          <div className="theatre-scene-blocks">
+          <div className="theatre-scene-blocks" aria-live="polite" aria-relevant="additions">
             {shown.map((b, i) => (
               <Block key={i} block={b} onOpenTerm={onOpenTerm} />
             ))}
           </div>
 
           {verified ? (
-            <section className="theatre-verification" data-testid="theatre-verification">
-              <h2 className="panel-title">{t('th.verify')}</h2>
+            <section className="theatre-verification" data-testid="theatre-verification" aria-labelledby="theatre-verify-heading">
+              <h2 className="panel-title" id="theatre-verify-heading" ref={verifyRef} tabIndex={-1}>{t('th.verify')}</h2>
               <p className="theatre-progress-line" data-testid="theatre-progress-line">
                 <strong>{t('th.progress')}:</strong> {progressLine}
               </p>

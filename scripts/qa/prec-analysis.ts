@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { runRandom } from './playthrough';
 import { runProfile } from './engine-runner';
 import { arrivalProfile, MODERATE_PREC_ANSWERS } from './profiles';
+import { randomOrdersFor } from './random-orders';
 import { computePrecEndingId } from '../../src/content/era1974/endings';
 
 const N = 300;
@@ -33,24 +34,41 @@ for (let seed = 1; seed <= N; seed++) {
     bandCounts[`${k}:${b}`] = (bandCounts[`${k}:${b}`] ?? 0) + 1;
   }
   // trigger classification (same order as computePrecEndingId)
+  const legit = typeof f.precLegitimidade === 'number' ? (f.precLegitimidade as number) : 100;
+  const constRev = f.precConstituicaoRevolucionaria === true;
+  const constCons = f.precConstituicaoConservadora === true;
+  const elei = f.precEleicoes1976 === true;
+  const tutela = f.precTutelaMilitar === true;
+  const presF = f.precPresidenteForte === true;
+  const negociado = f.precNoveNegociado === true;
+  const positive =
+    (noke || negociado) &&
+    elei &&
+    (compromisso || (!constRev && !constCons)) &&
+    !tutela &&
+    !presF &&
+    f.precCoroaAceita !== true &&
+    f.precGuerraPerdida !== true &&
+    f.precCriseFinanceira !== true &&
+    legit >= 55;
   let trig: string;
-  if (f.precLeiMarcial === true) trig = 'guerra:leiMarcial';
-  else if (f.precMobilizacaoEsquerda === true && (f.precOrdemRestaurada === true || f.precApoioNorte === true)) trig = 'guerra:mobilizacao+ordem/apoiO';
-  else if (f.precRadicaisVitoria === true && f.precOrdemRestaurada === true) trig = 'guerra:radicais+ordem';
-  else if (com >= 64 && con >= 58 && !noke && !unidade && !compromisso) trig = 'guerra:correntes';
-  else if (f.precConstituicaoConservadora === true) trig = 'ordem:constituicaoConservadora';
-  else if (f.precOrdemRestaurada === true && !noke) trig = 'ordem:ordemRestaurada';
-  else if (f.precPresidenteForte === true && con >= 58 && !noke) trig = 'ordem:presidenteForte+cons';
-  else if (f.precRepressaoNorte === true && f.precProtecaoIgreja === true && (sv.catolicos ?? 55) >= 58 && !noke) trig = 'ordem:repressao+protecao+cat';
-  else if (f.precCoroaAceita === true) trig = 'presidencial:coroa';
-  else if (f.precPresidenteForte === true && !noke) trig = 'presidencial:presidenteForte';
-  else if (f.precSpinolaForte === true && f.precSpinolaCaiu !== true && !noke) trig = 'presidencial:spinolaForte';
-  else if (f.precPoderPopular === true) trig = 'popular:poderPopular';
-  else if (f.precRadicaisVitoria === true && !noke) trig = 'popular:radicais';
-  else if (f.precConstituicaoRevolucionaria === true && com >= 52 && !noke) trig = 'popular:constRevolucionaria';
-  else if (f.precEleicoesAdiadas === true && com >= 52 && !noke) trig = 'popular:eleicoesAdiadas';
-  else if (f.precAutogestao === true && com >= 55 && !noke) trig = 'popular:autogestao';
-  else trig = 'democracia:default';
+  if (f.precAutogestao === true && f.precUnidadeNacional !== true) trig = 'guerra:autogestao';
+  else if (positive) trig = 'democracia:positive';
+  else if (
+    (f.precLeiMarcial === true && !(compromisso || constRev || constCons || elei || tutela || presF)) ||
+    (f.precMobilizacaoEsquerda === true && (f.precOrdemRestaurada === true || f.precApoioNorte === true) && unidade !== true) ||
+    (f.precRadicaisVitoria === true && f.precOrdemRestaurada === true && unidade !== true) ||
+    (com >= 64 && con >= 58 && !noke && !unidade && !compromisso)
+  ) trig = 'guerra:spiral';
+  else if (constCons || (f.precOrdemRestaurada === true && !noke) || (f.precProtecaoIgreja === true && (sv.catolicos ?? 55) >= 58 && !noke)) trig = 'ordem:conservadora';
+  else if (f.precCoroaAceita === true || presF || tutela || (f.precSpinolaForte === true && f.precSpinolaCaiu !== true && !noke)) trig = 'presidencial:forte';
+  else if (f.precPoderPopular === true || (f.precRadicaisVitoria === true && !noke) || constRev || (f.precEleicoesAdiadas === true && !noke && !elei && !compromisso)) trig = 'popular:republica';
+  else {
+    const cat = sv.catolicos ?? 55;
+    if (con >= 50 || (cat >= 65 && con >= 45)) trig = 'fallback:correntes->ordem';
+    else if (com >= 50) trig = 'fallback:correntes->popular';
+    else trig = 'fallback:correntes->presidencialismo';
+  }
   triggers[`${r.ending} <= ${trig}`] = (triggers[`${r.ending} <= ${trig}`] ?? 0) + 1;
   if (computePrecEndingId(s) !== r.ending) console.log('MISMATCH', seed);
 }
@@ -66,37 +84,12 @@ for (const [k, v] of Object.entries(bandCounts).sort()) console.log(`  ${k}: ${v
 // PREC final-period dominance: snapshot at start of turn 34 (before turn 34 decisions)
 import { advanceScene, afterReport, chooseOption, createInitialState, currentScene, emptyOrders, enterScenes, resolveTurn, startPrologue, LAST_TURN, nextTheatreCue } from '../../src/sim/engine';
 import { requestsForTurn } from '../../src/content/era1961/requests';
-import { OPERATIONS, operationAvailable } from '../../src/content/era1961/operations';
 import { mulberry32 } from '../../src/sim/rng';
-import type { GameState, Orders } from '../../src/sim/types';
+import type { GameState } from '../../src/sim/types';
 
 function randomPrecRunWithSnapshot(seed: number): { at34: string; final: string } {
   const rng = mulberry32(seed * 7919 + 13);
   const randomInt = (maxInclusive: number) => Math.floor(rng() * (maxInclusive + 1));
-  const randomShares = (keys: readonly string[]) => {
-    const cuts: number[] = [];
-    for (let i = 0; i < keys.length - 1; i++) cuts.push(randomInt(20));
-    cuts.sort((a, b) => a - b);
-    const parts: number[] = []; let prev = 0;
-    for (const c of cuts) { parts.push((c - prev) * 5); prev = c; }
-    parts.push((20 - prev) * 5);
-    const rec: Record<string, number> = {};
-    keys.forEach((k, i) => (rec[k] = parts[i]));
-    return rec;
-  };
-  const randomOrders = (s: GameState): Orders => {
-    const o = emptyOrders();
-    for (const req of requestsForTurn(s.turn)) o.answers[req.id] = req.options[randomInt(req.options.length - 1)].id;
-    o.contingente = randomInt(6) * 5;
-    o.ramos = randomShares(['exercito', 'forcaAerea', 'fuzileiros']) as Orders['ramos'];
-    o.doutrina = randomShares(['mobilidade', 'ocupacao', 'psicossocial']) as Orders['doutrina'];
-    const tropas = s.theatres.angola.tropas + o.contingente;
-    const avail = OPERATIONS.filter((op) => operationAvailable(op, s.turn, tropas, s.flags, o));
-    const max = Math.min(2, avail.length);
-    const want = max > 0 ? randomInt(max) : 0;
-    for (let i = 0; i < want; i++) o.operacoes.push(avail[i].id);
-    return o;
-  };
   let at34 = '';
   let s = startPrologue(createInitialState(seed));
   s = enterScenes(s, -1);
@@ -112,7 +105,7 @@ function randomPrecRunWithSnapshot(seed: number): { at34: string; final: string 
       s = advanceScene(s);
       if (++guard > 40) throw new Error('stuck');
     }
-    if (t >= 0) { s = afterReport(resolveTurn(s, randomOrders(s)).state); while (s.phase === 'theatre') s = nextTheatreCue(s); }
+    if (t >= 0) { s = afterReport(resolveTurn(s, randomOrdersFor(s, mulberry32(seed * 104729 + s.turn * 17 + 7), seed)).state); while (s.phase === 'theatre') s = nextTheatreCue(s); }
   }
   return { at34, final: s.endingId ?? 'NONE' };
 }

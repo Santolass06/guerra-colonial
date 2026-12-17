@@ -4,6 +4,7 @@ import { TURN_INFO } from '../content/era1961/briefings';
 import { computeEndingId } from '../content/era1961/endings';
 import { LAST_TURN, LEGACY_LAST_TURN, PREC_START_TURN } from '../sim/engine';
 import { useI18n, type I18nKey } from '../i18n';
+import { periodInLang } from './turnLabels';
 
 interface ReportViewProps {
   state: GameState;
@@ -40,10 +41,10 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
   return (
     <main id="main-content" tabIndex={-1} className="report-screen">
       <div className="briefing-heading">
-        <p className="section-eyebrow">{report.title}</p>
+        <p className="section-eyebrow">{lang === 'en' ? (isPrec ? t('rp.titlePrec') : t('rp.title')) : report.title}</p>
         <h1 className="section-title">{isPrec ? t('rp.titlePrec') : t('rp.title')}</h1>
         {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('rp.enNote')}</p>}
-        <p className="section-sub">{report.periodLabel}</p>
+        <p className="section-sub">{periodInLang(report.periodLabel, lang)}</p>
       </div>
 
       <div className="report-grid">
@@ -68,23 +69,23 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
             <h3 className="subhead">{t('rp.angolaEnd')}</h3>
             <div className="war-stats">
               <div>
-                <span>Controlo do Estado</span>
+                <span>{t('rp.controlo')}</span>
                 <strong>{Math.round(state.theatres.angola.controlo)}%</strong>
                 <em className={w.controloDelta >= 0 ? 'pos' : 'neg'}>{signed(w.controloDelta)}</em>
               </div>
               <div>
-                <span>Força da guerrilha</span>
+                <span>{t('rp.guerrilha')}</span>
                 <strong>{Math.round(state.theatres.angola.guerrilha)}</strong>
                 <em className={w.guerrilhaDelta <= 0 ? 'pos' : 'neg'}>{signed(w.guerrilhaDelta)}</em>
               </div>
               <div>
-                <span>Apoio das populações</span>
+                <span>{t('rp.apoio')}</span>
                 <strong>{Math.round(state.theatres.angola.apoio)}</strong>
                 <em className={w.apoioDelta >= 0 ? 'pos' : 'neg'}>{signed(w.apoioDelta)}</em>
               </div>
               <div>
-                <span>Tropas em Angola</span>
-                <strong>{state.theatres.angola.tropas} mil</strong>
+                <span>{t('rp.tropas')}</span>
+                <strong>{state.theatres.angola.tropas} {t('rp.troopsUnit')}</strong>
                 <em>&nbsp;</em>
               </div>
             </div>
@@ -96,22 +97,22 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
             <h3 className="subhead">{t('rp.humanCost')}</h3>
             <div className="cost-grid">
               <div>
-                <span>Militares portugueses mortos</span>
+                <span>{t('rp.milDead')}</span>
                 <strong>{w.militaresMortos.toLocaleString('pt-PT')}</strong>
               </div>
               <div>
-                <span>Civis mortos (estimativa)</span>
+                <span>{t('rp.civDead')}</span>
                 <strong>{w.civisMortos.toLocaleString('pt-PT')}</strong>
               </div>
               <div>
-                <span>Guerrilheiros mortos (estimativa)</span>
+                <span>{t('rp.guerDead')}</span>
                 <strong>{w.guerrilhaMortos.toLocaleString('pt-PT')}</strong>
               </div>
             </div>
             <p className="cost-total">
-              Desde janeiro de 1961: <strong>{state.casualties.militares.toLocaleString('pt-PT')}</strong> militares
-              portugueses mortos; <strong>{state.casualties.civis.toLocaleString('pt-PT')}</strong> civis mortos
-              (estimativa do modelo de jogo).
+              {t('rp.costTotalPrefix')} <strong>{state.casualties.militares.toLocaleString('pt-PT')}</strong>{' '}
+              {t('rp.militaryDeadLower')}; <strong>{state.casualties.civis.toLocaleString('pt-PT')}</strong>{' '}
+              {t('rp.civilianDeadLower')} ({t('rp.modelEstimate')}).
             </p>
           </div>
           )}
@@ -135,7 +136,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
               })}
               {!isPrec && (
                 <li className="indicator-row indicator-reserves">
-                  <span className="ind-label">Reservas do Tesouro</span>
+                  <span className="ind-label">{t('ep.treasury')}</span>
                   <span className="ind-value ind-wide">{Math.round(state.reservas).toLocaleString('pt-PT')}</span>
                   <span className={`ind-delta ${state.reservas - report.before.reservas >= 0 ? 'pos' : 'neg'}`}>
                     {signed(state.reservas - report.before.reservas)}

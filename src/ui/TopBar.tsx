@@ -1,7 +1,9 @@
+import { useLayoutEffect, useRef } from 'react';
 import { METER_KEYS, type GameState, type MeterKey } from '../sim/types';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { PREC_START_TURN } from '../sim/engine';
 import { useI18n, type I18nKey } from '../i18n';
+import { chapterInLang, periodInLang } from './turnLabels';
 
 interface TopBarProps {
   state: GameState;
@@ -22,11 +24,40 @@ export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSav
   const { lang, t } = useI18n();
   const isPrologue = state.turn < 0;
   const info = TURN_INFO[Math.min(Math.max(state.turn, 0), TURN_INFO.length - 1)];
-  const chapter = isPrologue ? 'Prólogo · janeiro de 1961' : info.chapter;
-  const period = isPrologue ? 'Lisboa' : info.period;
+  const chapter = isPrologue
+    ? lang === 'en'
+      ? 'Prologue · January 1961'
+      : 'Prólogo · janeiro de 1961'
+    : chapterInLang(info.chapter, lang);
+  const period = isPrologue ? (lang === 'en' ? 'Lisbon' : 'Lisboa') : periodInLang(info.period, lang);
+  const barRef = useRef<HTMLElement>(null);
+
+  // Keep scroll padding in sync with the real sticky header height; unpin it when it gets too tall
+  // (mobile already makes it static via CSS; high text scale would otherwise cover focused controls).
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const apply = () => {
+      const height = bar.getBoundingClientRect().height;
+      const narrow = window.matchMedia('(max-width: 1060px)').matches;
+      const unpinned = narrow || height > Math.min(240, window.innerHeight * 0.3);
+      document.documentElement.classList.toggle('topbar-unpinned', unpinned);
+      document.documentElement.style.setProperty('--topbar-height', unpinned ? '0px' : `${height}px`);
+    };
+    apply();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(apply) : null;
+    observer?.observe(bar);
+    window.addEventListener('resize', apply);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', apply);
+      document.documentElement.classList.remove('topbar-unpinned');
+      document.documentElement.style.removeProperty('--topbar-height');
+    };
+  }, []);
 
   return (
-    <header className="topbar" role="banner">
+    <header className="topbar" role="banner" ref={barRef}>
       <div className="topbar-office">
         <span className="seal" aria-hidden="true">
           <svg viewBox="0 0 40 40" width="36" height="36">
@@ -43,17 +74,17 @@ export function TopBar({ state, onOpenArchive, onOpenSettings, onOpenHelp, onSav
       </div>
 
       {!isPrologue && (
-        <div className="topbar-meters" aria-label="Indicadores nacionais">
+        <div className="topbar-meters" role="group" aria-label={t('tb.meters')}>
           {state.turn < PREC_START_TURN && (
             <div
               className="chip chip-treasury"
               role="group"
-              aria-label={`Tesouro: ${Math.round(state.reservas).toLocaleString('pt-PT')} milhares de contos`}
-              title="Reservas do Tesouro (milhares de contos)"
+              aria-label={`${t('m.treasury')}: ${Math.round(state.reservas).toLocaleString('pt-PT')} ${t('unit.thousandContos')}`}
+              title={t('tb.treasuryTitle')}
             >
-              <span className="chip-label" aria-hidden="true">Tesouro</span>
+              <span className="chip-label" aria-hidden="true">{t('m.treasury')}</span>
               <span className="chip-value" aria-hidden="true">{Math.round(state.reservas).toLocaleString('pt-PT')}</span>
-              <span className="chip-sub" aria-hidden="true">milhares de contos</span>
+              <span className="chip-sub" aria-hidden="true">{t('unit.thousandContos')}</span>
             </div>
           )}
           {METER_KEYS.map((k: MeterKey) => (

@@ -139,6 +139,7 @@ export function Credits({ onClose }: { onClose: () => void }) {
               href={noticesHref}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`${t('credits.noticesLink')} ${newTab}`}
               data-testid="credits-notices-link"
             >
               {t('credits.noticesLink')} ↗

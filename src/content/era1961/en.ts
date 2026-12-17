@@ -3857,14 +3857,14 @@ export interface EnRequest {
 export const EN_REQUESTS: Record<string, EnRequest> = {
   req_estrada: {
     title: 'The track between Uíge and Sanza Pombo',
-    summary: '150 thousand contos to open the Uíge–Sanza Pombo track and garrison twelve villages.',
+    summary: '225 thousand contos to open the Uíge–Sanza Pombo track and garrison twelve villages.',
     letter: [
-      'Mr President, the North is cut off for lack of roads. The UPA reaches Sanza Pombo in one night; my column takes two weeks. I ask for 150 thousand contos to open sixty kilometres of track between Uíge and Sanza Pombo, with bridges and twelve garrisoned villages.',
+      'Mr President, the North is cut off for lack of roads. The UPA reaches Sanza Pombo in one night; my column takes two weeks. I ask for 225 thousand contos to open sixty kilometres of track between Uíge and Sanza Pombo, with bridges and twelve garrisoned villages.',
       'I do not promise it will end the war. I promise that when the column arrives, it will find no ashes left.',
     ],
     options: {
       sim: {
-        label: 'Grant the 150 thousand contos',
+        label: 'Grant the 225 thousand contos',
         letterTitle: 'The Sanza Pombo track is open',
         letterParagraphs: [
           'Mr President, the track is open. Captain Mendes’s column went from Uíge to Sanza Pombo in three days, with water, ammunition and a full company.',
@@ -3872,7 +3872,7 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 75 thousand',
+        label: 'Grant in part — 115 thousand',
         letterTitle: 'The track goes halfway',
         letterParagraphs: [
           'Mr President, the first thirty kilometres are open. Beyond the river the track ends in the bush and the columns still lose a week going around.',
@@ -3891,14 +3891,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_helicopteros: {
     title: 'Helicopters and transport aircraft',
-    summary: '120 thousand contos for helicopters and transport planes in the North.',
+    summary: '180 thousand contos for helicopters and transport planes in the North.',
     letter: [
-      'Mr President, my soldiers walk and the wounded come back on their comrades’ backs. I ask for 120 thousand contos for helicopters and transport aircraft: one hour of flight is worth a week of column.',
+      'Mr President, my soldiers walk and the wounded come back on their comrades’ backs. I ask for 180 thousand contos for helicopters and transport aircraft: one hour of flight is worth a week of column.',
       'With aircraft I reach attacked villages the same day. Without them, I arrive in time to bury the dead.',
     ],
     options: {
       sim: {
-        label: 'Grant the 120 thousand contos',
+        label: 'Grant the 180 thousand contos',
         letterTitle: 'The first helicopters have arrived',
         letterParagraphs: [
           'Mr President, the first helicopters have begun flying in the North. The wounded reach Luanda in two hours, not four days; two attacked villages received help before nightfall.',
@@ -3906,10 +3906,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 60 thousand',
+        label: 'Grant in part — 90 thousand',
         letterTitle: 'Two planes and no helicopter',
         letterParagraphs: [
-          'Mr President, with 60 thousand I bought two transport aircraft and rented an airstrip. They carry supplies and orders; they cannot lift wounded out of the bush.',
+          'Mr President, with 90 thousand I bought two transport aircraft and rented an airstrip. They carry supplies and orders; they cannot lift wounded out of the bush.',
           'We kept half of what I asked for. We also kept half of the illusions.',
         ],
       },
@@ -3925,14 +3925,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_missoes: {
     title: 'Roofs and medicines for three missions',
-    summary: '70 thousand contos for roofs, medicines and protection for the missions of the North.',
+    summary: '105 thousand contos for roofs, medicines and protection for the missions of the North.',
     letter: [
       'Mr President, I have three missions in the North, between Uíge and the Congo. Roof tiles, quinine and powdered milk are lacking; and men are lacking to ensure the neighbouring villages are not burned by anyone — by either side.',
-      'I ask for 70 thousand contos. It is not charity: it is the only presence of the State those people have seen in years.',
+      'I ask for 105 thousand contos. It is not charity: it is the only presence of the State those people have seen in years.',
     ],
     options: {
       sim: {
-        label: 'Grant the 70 thousand contos',
+        label: 'Grant the 105 thousand contos',
         letterTitle: 'The missions held out',
         letterParagraphs: [
           'Mr President, the roofs are new and the quinine arrived in time. When the UPA men passed the Quibaxe mission, they found the villages full and nobody fled.',
@@ -3940,10 +3940,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 35 thousand',
+        label: 'Grant in part — 55 thousand',
         letterTitle: 'Enough for the roofs',
         letterParagraphs: [
-          'Mr President, 35 thousand roofed two missions and bought half the quinine I asked for. The third mission still has a thatched roof and the children still have fever.',
+          'Mr President, 55 thousand roofed two missions and bought half the quinine I asked for. The third mission still has a thatched roof and the children still have fever.',
           'I am grateful for what came. God and you will know what to do with what was missing.',
         ],
       },
@@ -3959,14 +3959,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_escola: {
     title: 'A school in Malanje',
-    summary: '45 thousand contos to open a primary school in Malanje and pay four teachers.',
+    summary: '70 thousand contos to open a primary school in Malanje and pay four teachers.',
     letter: [
-      'Mr President, I am a teacher in Malanje and I have forty-five children at the door of a classroom that does not exist. I ask for 45 thousand contos: a roof, benches, books and the salaries of four teachers.',
+      'Mr President, I am a teacher in Malanje and I have forty-five children at the door of a classroom that does not exist. I ask for 70 thousand contos: a roof, benches, books and the salaries of four teachers.',
       'Some tell you that teaching is dangerous. I say the opposite: it is the only thing that is not yet on the other side.',
     ],
     options: {
       sim: {
-        label: 'Grant the 45 thousand contos',
+        label: 'Grant the 70 thousand contos',
         letterTitle: 'The school in Malanje has opened',
         letterParagraphs: [
           'Mr President, I write to you from the new classroom in Malanje, with forty-five pupils seated on new wooden benches. You do not know me and I am not a man to thank governments — but I promised to write if the school opened.',
@@ -3974,10 +3974,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 25 thousand',
+        label: 'Grant in part — 40 thousand',
         letterTitle: 'A classroom with twenty pupils',
         letterParagraphs: [
-          'Mr President, with 25 thousand I opened one classroom with twenty pupils and one teacher. The other twenty-five stayed at the door.',
+          'Mr President, with 40 thousand I opened one classroom with twenty pupils and one teacher. The other twenty-five stayed at the door.',
           'Better than nothing. But do not ask me to tell you it is a school.',
         ],
       },
@@ -3993,14 +3993,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_milicias: {
     title: 'Weapons for the militias of the North',
-    summary: '70 thousand contos for weapons and ammunition for the self-defence militias of Uíge.',
+    summary: '105 thousand contos for weapons and ammunition for the self-defence militias of Uíge.',
     letter: [
-      'Mr President, I am a farmer in Uíge, a former Army sergeant. When the UPA fell on the farms, the men of the North defended themselves with shotguns and machetes. I ask for 70 thousand contos for weapons and ammunition for the self-defence militias.',
+      'Mr President, I am a farmer in Uíge, a former Army sergeant. When the UPA fell on the farms, the men of the North defended themselves with shotguns and machetes. I ask for 105 thousand contos for weapons and ammunition for the self-defence militias.',
       'I do not ask you to send soldiers — I have seen they do not arrive in time. I ask you to let us defend what is ours.',
     ],
     options: {
       sim: {
-        label: 'Grant the 70 thousand contos',
+        label: 'Grant the 105 thousand contos',
         letterTitle: 'The Uíge militias fought well',
         letterParagraphs: [
           'Mr President, the weapons arrived and the men of Uíge no longer run. Last week we drove off a UPA group near our farm.',
@@ -4008,10 +4008,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 35 thousand',
+        label: 'Grant in part — 55 thousand',
         letterTitle: 'Few weapons, many promises',
         letterParagraphs: [
-          'Mr President, 35 thousand bought old weapons and half the ammunition I asked for. The settlers are grateful, but they do not forget they were the first to be attacked.',
+          'Mr President, 55 thousand bought old weapons and half the ammunition I asked for. The settlers are grateful, but they do not forget they were the first to be attacked.',
           'We keep what you sent. I hope I do not have to write to you again to say it was not enough.',
         ],
       },
@@ -4027,14 +4027,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_pide: {
     title: 'Network of informers in Luanda and the North',
-    summary: '50 thousand contos for a network of informers and listening posts in Luanda and the North.',
+    summary: '75 thousand contos for a network of informers and listening posts in Luanda and the North.',
     letter: [
-      'Mr President, the political police knows less today than the enemy. I ask for 50 thousand contos to set up a network of informers in Luanda and the North, with listening posts at stations and docks.',
+      'Mr President, the political police knows less today than the enemy. I ask for 75 thousand contos to set up a network of informers in Luanda and the North, with listening posts at stations and docks.',
       'Without information, we can only arrest after the damage is done. With it, we can arrest before.',
     ],
     options: {
       sim: {
-        label: 'Grant the 50 thousand contos',
+        label: 'Grant the 75 thousand contos',
         letterTitle: 'The informer network is in place',
         letterParagraphs: [
           'Mr President, the network is in place. Last week we broke up a clandestine meeting in Luanda and detained forty-seven people; some had no case to answer, but all now know PIDE listens.',
@@ -4042,10 +4042,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 25 thousand',
+        label: 'Grant in part — 40 thousand',
         letterTitle: 'Informers only in Luanda',
         letterParagraphs: [
-          'Mr President, with 25 thousand I set up informers in Luanda; in the North we are still blind. Rumours reached us of a meeting in the Dembos, but nobody saw it.',
+          'Mr President, with 40 thousand I set up informers in Luanda; in the North we are still blind. Rumours reached us of a meeting in the Dembos, but nobody saw it.',
           'Order grows slowly, like everything bought at half price.',
         ],
       },
@@ -4087,14 +4087,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_guias: {
     title: 'Guides and Angolan soldiers',
-    summary: '60 thousand contos to recruit guides and Angolan soldiers for the columns in the North.',
+    summary: '90 thousand contos to recruit guides and Angolan soldiers for the columns in the North.',
     letter: [
-      'Mr President, soldiers from the metropole do not know these tracks or these languages. I ask for 60 thousand contos to recruit guides and Angolan soldiers: men who know where the villages are and where the rivers can be crossed.',
+      'Mr President, soldiers from the metropole do not know these tracks or these languages. I ask for 90 thousand contos to recruit guides and Angolan soldiers: men who know where the villages are and where the rivers can be crossed.',
       'With them, the columns move fast and make fewer mistakes. Without them, we walk blind — and pay with lives.',
     ],
     options: {
       sim: {
-        label: 'Grant the 60 thousand contos',
+        label: 'Grant the 90 thousand contos',
         letterTitle: 'The guides opened the tracks',
         letterParagraphs: [
           'Mr President, the guides and Angolan soldiers went with the columns. In two weeks, three tracks were crossed without a single casualty and two villages received help in time.',
@@ -4102,10 +4102,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 30 thousand',
+        label: 'Grant in part — 45 thousand',
         letterTitle: 'Guides for half the columns',
         letterParagraphs: [
-          'Mr President, with 30 thousand I enlisted guides for half the columns. Those move fast; the others still walk blind, and one lost a whole day at a crossing of tracks.',
+          'Mr President, with 45 thousand I enlisted guides for half the columns. Those move fast; the others still walk blind, and one lost a whole day at a crossing of tracks.',
           'We did what the escudos allowed. The other half of the North is still waiting for eyes.',
         ],
       },
@@ -4121,14 +4121,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_refugiados: {
     title: 'Supplies for the refugees of the North',
-    summary: '80 thousand contos for food, blankets and medicines for families who fled the villages.',
+    summary: '120 thousand contos for food, blankets and medicines for families who fled the villages.',
     letter: [
-      'Mr President, thousands of people have fled the villages of the North and are camped around Luanda and Uíge, without roofs or food. The rains begin in a few weeks. I ask for 80 thousand contos for food, blankets and medicines.',
+      'Mr President, thousands of people have fled the villages of the North and are camped around Luanda and Uíge, without roofs or food. The rains begin in a few weeks. I ask for 120 thousand contos for food, blankets and medicines.',
       'I do not ask you to save the war. I ask you to save this rainy season.',
     ],
     options: {
       sim: {
-        label: 'Grant the 80 thousand contos',
+        label: 'Grant the 120 thousand contos',
         letterTitle: 'The camps have roofs',
         letterParagraphs: [
           'Mr President, the blankets and maize arrived before the rains. In the camps of Uíge and Luanda there are now canvas roofs, latrines and one pot of soup per family.',
@@ -4136,10 +4136,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 40 thousand',
+        label: 'Grant in part — 60 thousand',
         letterTitle: 'Half the blankets',
         letterParagraphs: [
-          'Mr President, 40 thousand roofed two camps and bought half the blankets. In the queues at the gate were left the women with small children and the old without family.',
+          'Mr President, 60 thousand roofed two camps and bought half the blankets. In the queues at the gate were left the women with small children and the old without family.',
           'I am grateful for what came. I will not hide what was missing.',
         ],
       },
@@ -4155,14 +4155,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_deslandes_saude: {
     title: 'Medical posts and schools in the North',
-    summary: '100 thousand contos for four medical posts and rural schools in the recaptured areas of the North.',
+    summary: '150 thousand contos for four medical posts and rural schools in the recaptured areas of the North.',
     letter: [
-      'Mr President, we have recaptured villages, but the State has not yet entered them: there is no doctor, no school, nobody to register a birth. I ask for 100 thousand contos for four medical posts and rural schools in the North.',
+      'Mr President, we have recaptured villages, but the State has not yet entered them: there is no doctor, no school, nobody to register a birth. I ask for 150 thousand contos for four medical posts and rural schools in the North.',
       'A village with a doctor and a school is a village that will not call the UPA again.',
     ],
     options: {
       sim: {
-        label: 'Grant the 100 thousand contos',
+        label: 'Grant the 150 thousand contos',
         letterTitle: 'The Uíge medical post has opened',
         letterParagraphs: [
           'Mr President, the Uíge medical post has opened with a nurse, a midwife and two hundred consultations in its first month. Two rural schools began classes under new roofs.',
@@ -4170,10 +4170,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 50 thousand',
+        label: 'Grant in part — 75 thousand',
         letterTitle: 'One medical post, no school',
         letterParagraphs: [
-          'Mr President, with 50 thousand I opened a medical post in Uíge and left the schools for a better occasion. Consultations fill up; the children still have no classes.',
+          'Mr President, with 75 thousand I opened a medical post in Uíge and left the schools for a better occasion. Consultations fill up; the children still have no classes.',
           'It was half of what I asked for. It is also half of what the North needs.',
         ],
       },
@@ -4189,14 +4189,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_mbala_2: {
     title: 'Books and lanterns for the schools',
-    summary: '35 thousand contos for books, lanterns and school supplies in Malanje.',
+    summary: '55 thousand contos for books, lanterns and school supplies in Malanje.',
     letter: [
       'Mr President, I write again from Malanje. The existing schools need books, chalk and lanterns to study at night; and some want to open a second classroom.',
-      'I ask for 35 thousand contos. Not for me: for the children who still have to share one book between five.',
+      'I ask for 55 thousand contos. Not for me: for the children who still have to share one book between five.',
     ],
     options: {
       sim: {
-        label: 'Grant the 35 thousand contos',
+        label: 'Grant the 55 thousand contos',
         letterTitle: 'Books and lanterns in Malanje',
         letterParagraphs: [
           'Mr President, the books and lanterns have arrived. At night, Malanje now has thirty lit lanterns over thirty exercise books — and a second classroom with twenty-five more pupils.',
@@ -4204,10 +4204,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 20 thousand',
+        label: 'Grant in part — 30 thousand',
         letterTitle: 'One book for every three pupils',
         letterParagraphs: [
-          'Mr President, 20 thousand bought twelve books and six lanterns. One book for every three pupils; at night they study in turns.',
+          'Mr President, 30 thousand bought twelve books and six lanterns. One book for every three pupils; at night they study in turns.',
           'It is little, and it is ours. Thank you for not forgetting Malanje.',
         ],
       },
@@ -4223,14 +4223,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_colonos_estradas: {
     title: 'Roads to carry the North’s produce',
-    summary: '90 thousand contos to repair bridges and roads in the settler areas of Uíge.',
+    summary: '135 thousand contos to repair bridges and roads in the settler areas of Uíge.',
     letter: [
-      'Mr President, the farms still standing have coffee and cotton to carry out, but the bridges have been blown and lorries cannot pass. I ask for 90 thousand contos to repair bridges and roads in Uíge.',
+      'Mr President, the farms still standing have coffee and cotton to carry out, but the bridges have been blown and lorries cannot pass. I ask for 135 thousand contos to repair bridges and roads in Uíge.',
       'Whoever has land and a road has a reason to stay. Whoever does not, sells up and leaves.',
     ],
     options: {
       sim: {
-        label: 'Grant the 90 thousand contos',
+        label: 'Grant the 135 thousand contos',
         letterTitle: 'Uíge’s bridges are repaired',
         letterParagraphs: [
           'Mr President, the bridges are repaired and the lorries pass again. Uíge coffee went down to the port and eleven families who were about to board for Brazil stayed on their land.',
@@ -4238,10 +4238,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 45 thousand',
+        label: 'Grant in part — 70 thousand',
         letterTitle: 'One bridge, two weeks of waiting',
         letterParagraphs: [
-          'Mr President, 45 thousand repaired one bridge and half a road. Coffee reaches the port two weeks late and half of it is left behind.',
+          'Mr President, 70 thousand repaired one bridge and half a road. Coffee reaches the port two weeks late and half of it is left behind.',
           'Better than nothing, say the settlers. But families are still packing their bags.',
         ],
       },
@@ -4283,14 +4283,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_deslandes_2: {
     title: 'Lorries and roads for the East',
-    summary: '110 thousand contos for roads and lorries linking the North to eastern Angola.',
+    summary: '165 thousand contos for roads and lorries linking the North to eastern Angola.',
     letter: [
-      'Mr President, the guerrillas are moving East and we are still stuck with the roads of the North. I ask for 110 thousand contos to open tracks and buy lorries for the East.',
+      'Mr President, the guerrillas are moving East and we are still stuck with the roads of the North. I ask for 165 thousand contos to open tracks and buy lorries for the East.',
       'Whoever arrives first keeps the ground. Whoever arrives second finds the enemy’s flag.',
     ],
     options: {
       sim: {
-        label: 'Grant the 110 thousand contos',
+        label: 'Grant the 165 thousand contos',
         letterTitle: 'The lorries reached the East',
         letterParagraphs: [
           'Mr President, the lorries and new tracks brought the East within reach of the columns. Two guerrilla bases were found before they could be occupied.',
@@ -4298,10 +4298,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 55 thousand',
+        label: 'Grant in part — 85 thousand',
         letterTitle: 'Halfway to the East',
         letterParagraphs: [
-          'Mr President, 55 thousand bought four lorries and opened half the road to the East. The other half remains closed, and the guerrillas got there first.',
+          'Mr President, 85 thousand bought four lorries and opened half the road to the East. The other half remains closed, and the guerrillas got there first.',
           'We hold the initiative on half the ground.',
         ],
       },
@@ -4317,14 +4317,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_padre_2: {
     title: 'An infirmary for the North',
-    summary: '60 thousand contos for an infirmary and a nursing school in Uíge.',
+    summary: '90 thousand contos for an infirmary and a nursing school in Uíge.',
     letter: [
-      'Mr President, the missions of the North fill with sick people who have nowhere to be treated. I ask for 60 thousand contos for an infirmary in Uíge and to teach local girls to care for their own.',
+      'Mr President, the missions of the North fill with sick people who have nowhere to be treated. I ask for 90 thousand contos for an infirmary in Uíge and to teach local girls to care for their own.',
       'I do not ask for doctors: I ask for people of the land who will stay when we leave.',
     ],
     options: {
       sim: {
-        label: 'Grant the 60 thousand contos',
+        label: 'Grant the 90 thousand contos',
         letterTitle: 'The Uíge infirmary has opened',
         letterParagraphs: [
           'Mr President, the Uíge infirmary has opened with twelve beds and nine girls learning to care for the sick. Two already know how to stitch a wound and give injections.',
@@ -4343,14 +4343,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_final_deslandes: {
     title: 'Supplies for winter in the East',
-    summary: '90 thousand contos for ammunition, food and evacuations before the rainy season.',
+    summary: '135 thousand contos for ammunition, food and evacuations before the rainy season.',
     letter: [
-      'Mr President, before the rains I must supply the posts in the East and evacuate the wounded. I ask for 90 thousand contos for ammunition, food and transport.',
+      'Mr President, before the rains I must supply the posts in the East and evacuate the wounded. I ask for 135 thousand contos for ammunition, food and transport.',
       'If winter catches us without this, the posts will hold — the men, I am not so sure.',
     ],
     options: {
-      sim: { label: 'Grant the 90 thousand contos' },
-      parcial: { label: 'Grant in part — 45 thousand' },
+      sim: { label: 'Grant the 135 thousand contos' },
+      parcial: { label: 'Grant in part — 70 thousand' },
       nao: { label: 'Refuse — the Treasury is empty' },
     },
   },
@@ -4368,14 +4368,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_guine_defesa: {
     title: 'Batteries and garrisons for southern Guinea',
-    summary: '80 thousand contos for batteries, garrisons and gunboats in southern Guinea, after the attack on Tite.',
+    summary: '120 thousand contos for batteries, garrisons and gunboats in southern Guinea, after the attack on Tite.',
     letter: [
       'Mr President, the PAIGC attacked the Tite barracks on 23 January and Guinea now has a war inside its own house. Their bases are in Conakry, only days’ march away; our garrisons in the south are straw posts.',
-      'I ask for 80 thousand contos for batteries, garrisons at Bissau, Bolama and Catió and two gunboats to patrol the rivers and rice paddies. Without this, the province is a narrow, defenceless target.',
+      'I ask for 120 thousand contos for batteries, garrisons at Bissau, Bolama and Catió and two gunboats to patrol the rivers and rice paddies. Without this, the province is a narrow, defenceless target.',
     ],
     options: {
       sim: {
-        label: 'Grant the 80 thousand contos',
+        label: 'Grant the 120 thousand contos',
         letterTitle: 'The southern garrisons are standing',
         letterParagraphs: [
           'Mr President, the garrisons of Bissau, Bolama and Catió received men, sandbags and batteries. The two gunboats already patrol the river; last week they stopped a night crossing near Catió.',
@@ -4383,10 +4383,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 40 thousand',
+        label: 'Grant in part — 60 thousand',
         letterTitle: 'Half the garrisons',
         letterParagraphs: [
-          'Mr President, 40 thousand reinforced Bissau and Bolama and bought one gunboat. Catió still has the same platoon as always, and the southern paddies are open to anyone who knows the paths.',
+          'Mr President, 60 thousand reinforced Bissau and Bolama and bought one gunboat. Catió still has the same platoon as always, and the southern paddies are open to anyone who knows the paths.',
           'We did what the escudos allowed. The other half of the province is still waiting.',
         ],
       },
@@ -4402,14 +4402,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_mendes_licencas: {
     title: 'Leave and rotation for the officers of the North',
-    summary: '50 thousand contos for leave, replacements and rest for officers who have been in the bush since 1961.',
+    summary: '75 thousand contos for leave, replacements and rest for officers who have been in the bush since 1961.',
     letter: [
       'Mr President, I write from northern Angola, where many of us have not seen our families since 1961. Some captains have already lost two winters and two leaves; those who hold on do so out of stubbornness.',
-      'I ask for 50 thousand contos to pay for leave, replacements and rest for regular officers in the North. A tired man gives worse orders than a fresh one.',
+      'I ask for 75 thousand contos to pay for leave, replacements and rest for regular officers in the North. A tired man gives worse orders than a fresh one.',
     ],
     options: {
       sim: {
-        label: 'Grant the 50 thousand contos',
+        label: 'Grant the 75 thousand contos',
         letterTitle: 'The officers are going on leave',
         letterParagraphs: [
           'Mr President, the first group of officers left for Lisbon at the start of the month. Those who stayed look like different men: they know their turn is coming.',
@@ -4417,10 +4417,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 25 thousand',
+        label: 'Grant in part — 40 thousand',
         letterTitle: 'Half the leaves',
         letterParagraphs: [
-          'Mr President, 25 thousand paid for half the leaves. The longest-serving went first; the others stayed counting months on a wallpaper.',
+          'Mr President, 40 thousand paid for half the leaves. The longest-serving went first; the others stayed counting months on a wallpaper.',
           'It is something. At this moment, in this war, “something” is what you take home.',
         ],
       },
@@ -4436,14 +4436,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_silvino_aldeamentos: {
     title: 'Villages and fields in the North',
-    summary: '110 thousand contos for villages beside the garrisons, farmland and access roads in the North.',
+    summary: '165 thousand contos for villages beside the garrisons, farmland and access roads in the North.',
     letter: [
-      'Mr President, in the North we have recaptured villages, but the settlements remain scattered across the bush, far from the garrisons and close to the guerrillas. I ask for 110 thousand contos for villages beside the roads, with farmland and wells.',
+      'Mr President, in the North we have recaptured villages, but the settlements remain scattered across the bush, far from the garrisons and close to the guerrillas. I ask for 165 thousand contos for villages beside the roads, with farmland and wells.',
       'Whoever lives within sight of the garrison does not feed the UPA at night. Whoever lives far away feeds whoever gets there first.',
     ],
     options: {
       sim: {
-        label: 'Grant the 110 thousand contos',
+        label: 'Grant the 165 thousand contos',
         letterTitle: 'The villages took people in',
         letterParagraphs: [
           'Mr President, four villages opened in the North, with wells, maize fields and a dirt road to the nearest garrison. One hundred and eighty families settled there, families who had lived scattered before.',
@@ -4451,10 +4451,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 55 thousand',
+        label: 'Grant in part — 85 thousand',
         letterTitle: 'Villages for half the settlements',
         letterParagraphs: [
-          'Mr President, 55 thousand opened two villages and improved the road to a third. Half the settlements remain where they were, at the mercy of whoever passes at night.',
+          'Mr President, 85 thousand opened two villages and improved the road to a third. Half the settlements remain where they were, at the mercy of whoever passes at night.',
           'The work is slow and expensive; without money, it is merely slow.',
         ],
       },
@@ -4470,14 +4470,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_mbala_professores: {
     title: 'A teachers’ college in Malanje',
-    summary: '40 thousand contos to train local teachers in Malanje — primary schools for the interior.',
+    summary: '60 thousand contos to train local teachers in Malanje — primary schools for the interior.',
     letter: [
-      'Mr President, the schools of Malanje have pupils and no teachers: those who come from the metropole do not want to stay, and those from the land have nowhere to learn to teach. I ask for 40 thousand contos to open a primary-teacher course in Malanje.',
+      'Mr President, the schools of Malanje have pupils and no teachers: those who come from the metropole do not want to stay, and those from the land have nowhere to learn to teach. I ask for 60 thousand contos to open a primary-teacher course in Malanje.',
       'Every teacher who leaves here will teach fifty children in their own language and their own land. I do not ask for charity: I ask for people who will stay.',
     ],
     options: {
       sim: {
-        label: 'Grant the 40 thousand contos',
+        label: 'Grant the 60 thousand contos',
         letterTitle: 'The teachers’ course opened in Malanje',
         letterParagraphs: [
           'Mr President, the course opened with thirty-two students — twenty-one women, eleven men — in a room lent by the seminary. They have already learned to read, count and write in Portuguese the stories they knew by heart.',
@@ -4485,10 +4485,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 20 thousand',
+        label: 'Grant in part — 30 thousand',
         letterTitle: 'A course with half the seats',
         letterParagraphs: [
-          'Mr President, 20 thousand paid for sixteen students and a room with a zinc roof. The other sixteen who applied went home to wait for better luck.',
+          'Mr President, 30 thousand paid for sixteen students and a room with a zinc roof. The other sixteen who applied went home to wait for better luck.',
           'It is little, and it is ours. Thank you for not forgetting Malanje.',
         ],
       },
@@ -4529,14 +4529,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_mendes_enfermaria: {
     title: 'A field infirmary in the East',
-    summary: '55 thousand contos for a surgical team and rapid evacuations in eastern Angola.',
+    summary: '85 thousand contos for a surgical team and rapid evacuations in eastern Angola.',
     letter: [
-      'Mr President, in the East a wounded man takes two days to reach a doctor — when he reaches one at all. I ask for 55 thousand contos for a field infirmary with a surgeon, sutures and an evacuation aircraft.',
+      'Mr President, in the East a wounded man takes two days to reach a doctor — when he reaches one at all. I ask for 85 thousand contos for a field infirmary with a surgeon, sutures and an evacuation aircraft.',
       'I do not ask you to end the war. I ask you not to let men who could live die on a stretcher.',
     ],
     options: {
       sim: {
-        label: 'Grant the 55 thousand contos',
+        label: 'Grant the 85 thousand contos',
         letterTitle: 'The Eastern infirmary has opened',
         letterParagraphs: [
           'Mr President, the infirmary opened in a canvas tent with a surgeon from Luanda and twenty beds. In its first month it operated on thirty-two men and evacuated nine to the metropole.',
@@ -4544,10 +4544,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 25 thousand',
+        label: 'Grant in part — 40 thousand',
         letterTitle: 'An infirmary without a surgeon',
         letterParagraphs: [
-          'Mr President, 25 thousand bought beds, bandages and a male nurse. The surgeon stayed in Luanda waiting for transport.',
+          'Mr President, 40 thousand bought beds, bandages and a male nurse. The surgeon stayed in Luanda waiting for transport.',
           'We do what we can with what we have. Right now that means dressing wounds and praying the evacuation arrives in time.',
         ],
       },
@@ -4563,14 +4563,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_mbala_livros: {
     title: 'Books and exercise books for the teachers’ course',
-    summary: '30 thousand contos for books, exercise books and supplies for the teachers’ course in Malanje.',
+    summary: '45 thousand contos for books, exercise books and supplies for the teachers’ course in Malanje.',
     letter: [
-      'Mr President, the teachers’ course in Malanje is still running, but the students share three textbooks and write in used exercise books. I ask for 30 thousand contos for books, exercise books and chalk.',
+      'Mr President, the teachers’ course in Malanje is still running, but the students share three textbooks and write in used exercise books. I ask for 45 thousand contos for books, exercise books and chalk.',
       'I do not ask for buildings: I ask for what goes into the hands of those who want to learn to teach.',
     ],
     options: {
       sim: {
-        label: 'Grant the 30 thousand contos',
+        label: 'Grant the 45 thousand contos',
         letterTitle: 'The students now have books',
         letterParagraphs: [
           'Mr President, every student on the course received a textbook and a ream of paper. Classes are now full, and the women who teach in the villages came to ask for books for their schools.',
@@ -4578,10 +4578,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 15 thousand',
+        label: 'Grant in part — 25 thousand',
         letterTitle: 'One book for every two students',
         letterParagraphs: [
-          'Mr President, 15 thousand bought one book for every two students and chalk until the end of the year. They still study aloud, in pairs.',
+          'Mr President, 25 thousand bought one book for every two students and chalk until the end of the year. They still study aloud, in pairs.',
           'I do not dwell on what is missing; I only tell you that my students still write on folded paper.',
         ],
       },
@@ -4597,14 +4597,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_schulz_quadricula: {
     title: 'Rice, roads and garrisons for the grid',
-    summary: '90 thousand contos for garrisons, roads, rice and wells in the villages of southern Guinea.',
+    summary: '135 thousand contos for garrisons, roads, rice and wells in the villages of southern Guinea.',
     letter: [
-      'Mr President, the grid demands presence and presence demands bread: without roads, rice and wells, the garrisons are left stranded and the populations leave. I ask for 90 thousand contos to open roads, garrison villages and buy seeds and rice.',
+      'Mr President, the grid demands presence and presence demands bread: without roads, rice and wells, the garrisons are left stranded and the populations leave. I ask for 135 thousand contos to open roads, garrison villages and buy seeds and rice.',
       'Every village that stays on our side is a village the PAIGC cannot use at night.',
     ],
     options: {
       sim: {
-        label: 'Grant the 90 thousand contos',
+        label: 'Grant the 135 thousand contos',
         letterTitle: 'The southern villages have roads and rice',
         letterParagraphs: [
           'Mr President, roads reached four villages, the wells are open and the garrisons have rice to cook. The chiefs of the south have begun sending their children to the post school.',
@@ -4612,10 +4612,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 45 thousand',
+        label: 'Grant in part — 70 thousand',
         letterTitle: 'The grid reached half the villages',
         letterParagraphs: [
-          'Mr President, 45 thousand opened one road and reinforced three garrisons. The central villages are still waiting.',
+          'Mr President, 70 thousand opened one road and reinforced three garrisons. The central villages are still waiting.',
           'I did what the escudos allowed. You will never hear me say it is enough.',
         ],
       },
@@ -4631,14 +4631,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_silvino_leste: {
     title: 'Roads and schools in eastern Angola',
-    summary: '100 thousand contos to open roads and schools in the East before the guerrillas get there first.',
+    summary: '150 thousand contos to open roads and schools in the East before the guerrillas get there first.',
     letter: [
-      'Mr President, in eastern Angola there are sand roads that end halfway and schools that have not yet begun. The FNLA and the MPLA are already there; if we do not arrive with roads and schools, they will arrive with flags. I ask for 100 thousand contos.',
+      'Mr President, in eastern Angola there are sand roads that end halfway and schools that have not yet begun. The FNLA and the MPLA are already there; if we do not arrive with roads and schools, they will arrive with flags. I ask for 150 thousand contos.',
       'Whoever opens a road before the guerrillas does not have to conquer it afterwards.',
     ],
     options: {
       sim: {
-        label: 'Grant the 100 thousand contos',
+        label: 'Grant the 150 thousand contos',
         letterTitle: 'The East has roads and two new schools',
         letterParagraphs: [
           'Mr President, the sand road reached two villages in the East and two schools opened with local teachers. Traders have begun sending lorries again.',
@@ -4646,10 +4646,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 50 thousand',
+        label: 'Grant in part — 75 thousand',
         letterTitle: 'One road and one school in the East',
         letterParagraphs: [
-          'Mr President, 50 thousand extended the road and opened one school. The other village is still waiting for a roof.',
+          'Mr President, 75 thousand extended the road and opened one school. The other village is still waiting for a roof.',
           'It is half a road. In the East half a road is better than none — but you can still see the bush on both sides.',
         ],
       },
@@ -4665,14 +4665,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_almeida_norte: {
     title: 'Garrisons and roads in northern Mozambique',
-    summary: '90 thousand contos for garrisons, roads and roofs in Cabo Delgado and Niassa.',
+    summary: '135 thousand contos for garrisons, roads and roofs in Cabo Delgado and Niassa.',
     letter: [
-      'Mr President, FRELIMO has opened the third front and the North is exposed: posts with ten men, roads that end in the bush, villages without roofs. I ask for 90 thousand contos to garrison Cabo Delgado and Niassa and open roads to the plateau.',
+      'Mr President, FRELIMO has opened the third front and the North is exposed: posts with ten men, roads that end in the bush, villages without roofs. I ask for 135 thousand contos to garrison Cabo Delgado and Niassa and open roads to the plateau.',
       'If the road arrives before FRELIMO, the plateau stays ours. If it arrives afterwards, it stays theirs.',
     ],
     options: {
       sim: {
-        label: 'Grant the 90 thousand contos',
+        label: 'Grant the 135 thousand contos',
         letterTitle: 'The garrisons and roads of the North',
         letterParagraphs: [
           'Mr President, the garrisons of Cabo Delgado and Niassa received men and roofs, and the road reached the Maconde plateau. FRELIMO attacks continue, but they now meet garrisoned posts.',
@@ -4680,10 +4680,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 45 thousand',
+        label: 'Grant in part — 70 thousand',
         letterTitle: 'Half the garrisons of the North',
         letterParagraphs: [
-          'Mr President, 45 thousand reinforced half the garrisons and extended the road to the first plateau. Niassa stayed as it was.',
+          'Mr President, 70 thousand reinforced half the garrisons and extended the road to the first plateau. Niassa stayed as it was.',
           'We did what we could. FRELIMO can count the escudos that arrive too.',
         ],
       },
@@ -4692,21 +4692,21 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         letterTitle: 'The North is exposed',
         letterParagraphs: [
           'Mr President, without reinforcements or roads the posts of the North remain exposed. FRELIMO attacked two villages in Cabo Delgado and settled on the Maconde plateau.',
-          'The province holds. But every month that passes costs more than the 90 thousand I asked for.',
+          'The province holds. But every month that passes costs more than the 135 thousand I asked for.',
         ],
       },
     },
   },
   req_aida_feridos: {
     title: 'The wounded men’s train',
-    summary: '40 thousand contos to bring wounded soldiers from Africa home to their parents for Christmas.',
+    summary: '60 thousand contos to bring wounded soldiers from Africa home to their parents for Christmas.',
     letter: [
-      'Mr President, I have heard that there are wounded men from Guinea and Mozambique spending Christmas in the hospitals of Bissau and Lourenço Marques, far from their mothers. I ask for 40 thousand contos to bring those who can travel home by ship and train.',
+      'Mr President, I have heard that there are wounded men from Guinea and Mozambique spending Christmas in the hospitals of Bissau and Lourenço Marques, far from their mothers. I ask for 60 thousand contos to bring those who can travel home by ship and train.',
       'My Manuel is well, as well as one can be in Angola. Other mothers are not so lucky; at least let them have their sons at the table.',
     ],
     options: {
       sim: {
-        label: 'Grant the 40 thousand contos',
+        label: 'Grant the 60 thousand contos',
         letterTitle: 'The wounded reached home for Christmas',
         letterParagraphs: [
           'Mr President, I do not know how to thank you: one hundred and twenty wounded men reached home before Christmas, some on crutches, some by ship and train, each with his mother at the door.',
@@ -4714,10 +4714,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 20 thousand',
+        label: 'Grant in part — 30 thousand',
         letterTitle: 'Half the wounded reached home',
         letterParagraphs: [
-          'Mr President, 20 thousand brought sixty wounded men home, while those from the islands stayed watching the mainland from afar.',
+          'Mr President, 30 thousand brought sixty wounded men home, while those from the islands stayed watching the mainland from afar.',
           'It is a great deal for those who came. Little for those who stayed.',
         ],
       },
@@ -4733,14 +4733,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_lobo_delgado: {
     title: 'Informers on the opposition abroad',
-    summary: '60 thousand contos for a network of informers in Paris, Madrid and Rio de Janeiro after Delgado’s death.',
+    summary: '90 thousand contos for a network of informers in Paris, Madrid and Rio de Janeiro after Delgado’s death.',
     letter: [
-      'Mr President, after Olivença the opposition will redouble its propaganda abroad and every eye will be on us. I ask for 60 thousand contos to pay informers in Paris, Madrid and Rio de Janeiro and to listen in on exiles’ meetings.',
+      'Mr President, after Olivença the opposition will redouble its propaganda abroad and every eye will be on us. I ask for 90 thousand contos to pay informers in Paris, Madrid and Rio de Janeiro and to listen in on exiles’ meetings.',
       'I do not ask you to arrest anyone: I ask you to know first what they are going to say.',
     ],
     options: {
       sim: {
-        label: 'Grant the 60 thousand contos',
+        label: 'Grant the 90 thousand contos',
         letterTitle: 'The informer network is in place',
         letterParagraphs: [
           'Mr President, the network is in place in three cities. In the first month it told us of two opposition meetings before they ended and of a newspaper preparing an article on Olivença.',
@@ -4748,10 +4748,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 30 thousand',
+        label: 'Grant in part — 45 thousand',
         letterTitle: 'Informers for half of Europe',
         letterParagraphs: [
-          'Mr President, 30 thousand paid for informers in Paris and Madrid; in Rio de Janeiro, only an occasional correspondent.',
+          'Mr President, 45 thousand paid for informers in Paris and Madrid; in Rio de Janeiro, only an occasional correspondent.',
           'We do what we can. The opposition keeps talking; we keep hearing part of it.',
         ],
       },
@@ -4767,14 +4767,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_padre_escolas_1965: {
     title: 'Schools and missions threatened in the North',
-    summary: '55 thousand contos for schools, medicines and roofs at three missions in Uíge.',
+    summary: '85 thousand contos for schools, medicines and roofs at three missions in Uíge.',
     letter: [
-      'Mr President, three missions in the North have received threats and two attached schools have been closed. Families still send their children, but roofs, quinine and books are lacking. I ask for 55 thousand contos.',
+      'Mr President, three missions in the North have received threats and two attached schools have been closed. Families still send their children, but roofs, quinine and books are lacking. I ask for 85 thousand contos.',
       'I do not ask for armed protection: I ask for open schools and medicines. An open school is harder to burn than a flag.',
     ],
     options: {
       sim: {
-        label: 'Grant the 55 thousand contos',
+        label: 'Grant the 85 thousand contos',
         letterTitle: 'The schools of Uíge have reopened',
         letterParagraphs: [
           'Mr President, the three schools have reopened with new roofs and books; the missions received quinine, serum and a midwife. Families are sending their children again in the morning.',
@@ -4782,10 +4782,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 25 thousand',
+        label: 'Grant in part — 40 thousand',
         letterTitle: 'Two schools have reopened',
         letterParagraphs: [
-          'Mr President, 25 thousand reopened two schools and bought medicines for one mission. The third remains shut.',
+          'Mr President, 40 thousand reopened two schools and bought medicines for one mission. The third remains shut.',
           'I am grateful for what came. I will not hide what was missing.',
         ],
       },
@@ -4801,14 +4801,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_almeida_planalto: {
     title: 'Health and food for the Maconde plateau',
-    summary: '70 thousand contos for food, health posts and administrators on the Maconde plateau.',
+    summary: '105 thousand contos for food, health posts and administrators on the Maconde plateau.',
     letter: [
-      'Mr President, after Águia the Maconde plateau has been left without people: the villages fled into the bush and to Tanzania. I ask for 70 thousand contos for food, health posts and administrators to bring the State in behind the troops.',
+      'Mr President, after Águia the Maconde plateau has been left without people: the villages fled into the bush and to Tanzania. I ask for 105 thousand contos for food, health posts and administrators to bring the State in behind the troops.',
       'Without people, the plateau is only bush. And in the bush, whoever is there rules.',
     ],
     options: {
       sim: {
-        label: 'Grant the 70 thousand contos',
+        label: 'Grant the 105 thousand contos',
         letterTitle: 'The plateau has people and bread again',
         letterParagraphs: [
           'Mr President, the food and health posts brought some families back to the villages of the plateau. Three now have an administrator, a teacher and a nurse.',
@@ -4816,10 +4816,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 35 thousand',
+        label: 'Grant in part — 55 thousand',
         letterTitle: 'Food for half the plateau',
         letterParagraphs: [
-          'Mr President, 35 thousand kept the health posts running and distributed food to half the villages. The other half remains in the bush.',
+          'Mr President, 55 thousand kept the health posts running and distributed food to half the villages. The other half remains in the bush.',
           'The plateau is closer to the State than three months ago; it is still far from being a quiet province.',
         ],
       },
@@ -4835,14 +4835,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_amelia_escola: {
     title: 'A school in Chai',
-    summary: '35 thousand contos to reopen the school in Chai with a roof, books and a second teacher.',
+    summary: '55 thousand contos to reopen the school in Chai with a roof, books and a second teacher.',
     letter: [
-      'Mr President, I am a teacher in Chai, where the war began. The school lost its roof and half its children; those who stayed sit on the ground in the shade of a mango tree. I ask for 35 thousand contos for a roof, books, desks and to pay a second teacher.',
+      'Mr President, I am a teacher in Chai, where the war began. The school lost its roof and half its children; those who stayed sit on the ground in the shade of a mango tree. I ask for 55 thousand contos for a roof, books, desks and to pay a second teacher.',
       'I do not ask for weapons or speeches. I ask for one room with a roof for fifty children who still want to learn to read.',
     ],
     options: {
       sim: {
-        label: 'Grant the 35 thousand contos',
+        label: 'Grant the 55 thousand contos',
         letterTitle: 'The school in Chai has a new roof',
         letterParagraphs: [
           'Mr President, the school has a zinc roof, desks and new books, and there are two of us teaching. Fifty-three children came back, some from the bush with their mothers.',
@@ -4850,10 +4850,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 18 thousand',
+        label: 'Grant in part — 25 thousand',
         letterTitle: 'The school in Chai reopened with half the desks',
         letterParagraphs: [
-          'Mr President, 18 thousand roofed half the school and bought twenty desks. The other children still sit on the ground.',
+          'Mr President, 25 thousand roofed half the school and bought twenty desks. The other children still sit on the ground.',
           'It no longer rains inside the classroom. It is little, and it is ours. Thank you for remembering Chai.',
         ],
       },
@@ -4882,27 +4882,27 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_mendes_natal_1965: {
     title: 'Christmas for the officers in the East',
-    summary: '45 thousand contos for Christmas rotations and leave for officers in eastern Angola.',
+    summary: '70 thousand contos for Christmas rotations and leave for officers in eastern Angola.',
     letter: [
-      'Mr President, in the East officers who have had no leave in 1965 ask to spend Christmas at home. I ask for 45 thousand contos for rotations, fares and rations for those who stay.',
+      'Mr President, in the East officers who have had no leave in 1965 ask to spend Christmas at home. I ask for 70 thousand contos for rotations, fares and rations for those who stay.',
       'It is not much: it is one Christmas. But for a man who has been in the bush for two years, a Christmas at home is worth a promotion.',
     ],
     options: {
-      sim: { label: 'Grant the 45 thousand contos' },
-      parcial: { label: 'Grant in part — 25 thousand' },
+      sim: { label: 'Grant the 70 thousand contos' },
+      parcial: { label: 'Grant in part — 40 thousand' },
       nao: { label: 'Refuse — the war does not stop for Christmas' },
     },
   },
   req_mendes_unita: {
     title: 'The East and UNITA',
-    summary: '60 thousand contos for roads, guides and garrisons in eastern Angola before UNITA takes root.',
+    summary: '90 thousand contos for roads, guides and garrisons in eastern Angola before UNITA takes root.',
     letter: [
-      'Mr President, in the East the name of Savimbi and UNITA is circulating. It is still a small group, but it knows the bush and speaks the language of the villages. I ask for 60 thousand contos for roads, guides and garrisons in Moxico.',
+      'Mr President, in the East the name of Savimbi and UNITA is circulating. It is still a small group, but it knows the bush and speaks the language of the villages. I ask for 90 thousand contos for roads, guides and garrisons in Moxico.',
       'Whoever arrives first with a road and an administration does not have to conquer the village afterwards.',
     ],
     options: {
       sim: {
-        label: 'Grant the 60 thousand contos',
+        label: 'Grant the 90 thousand contos',
         letterTitle: 'The East has roads and guides',
         letterParagraphs: [
           'Mr President, the roads reached three villages in Moxico and local guides enlisted. UNITA no longer moves without being seen.',
@@ -4910,10 +4910,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 30 thousand',
+        label: 'Grant in part — 45 thousand',
         letterTitle: 'Half the roads of the East',
         letterParagraphs: [
-          'Mr President, 30 thousand paid for one track and two guides. The other half of the East is still waiting.',
+          'Mr President, 45 thousand paid for one track and two guides. The other half of the East is still waiting.',
           'UNITA can count arriving escudos too.',
         ],
       },
@@ -4929,14 +4929,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_mbala_bolsas: {
     title: 'Scholarships for the teachers’ course students',
-    summary: '35 thousand contos for scholarships and transport for the students of the Malanje course.',
+    summary: '55 thousand contos for scholarships and transport for the students of the Malanje course.',
     letter: [
-      'Mr President, the students of the teachers’ course come from villages ten and twenty kilometres away, and many stop coming because they have nothing to eat and nowhere to sleep. I ask for 35 thousand contos for scholarships and transport.',
+      'Mr President, the students of the teachers’ course come from villages ten and twenty kilometres away, and many stop coming because they have nothing to eat and nowhere to sleep. I ask for 55 thousand contos for scholarships and transport.',
       'A good teacher in a village is worth more than a battalion — and costs less.',
     ],
     options: {
       sim: {
-        label: 'Grant the 35 thousand contos',
+        label: 'Grant the 55 thousand contos',
         letterTitle: 'The students no longer miss classes',
         letterParagraphs: [
           'Mr President, with the scholarships and transport all thirty-two students came. Some bring their lunch wrapped in a banana leaf.',
@@ -4944,10 +4944,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 18 thousand',
+        label: 'Grant in part — 25 thousand',
         letterTitle: 'Half the scholarships',
         letterParagraphs: [
-          'Mr President, 18 thousand paid scholarships for half the students. The others still walk the road on foot, when they can.',
+          'Mr President, 25 thousand paid scholarships for half the students. The others still walk the road on foot, when they can.',
           'It is little, and it is ours. Thank you.',
         ],
       },
@@ -4963,14 +4963,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_schulz_tropas: {
     title: 'Local troops and village militias in Guinea',
-    summary: '85 thousand contos to arm and pay village militias and local soldiers in Guinea.',
+    summary: '130 thousand contos to arm and pay village militias and local soldiers in Guinea.',
     letter: [
-      'Mr President, the garrisons are too few for so many villages. I ask for 85 thousand contos to arm and pay village militias and recruit local soldiers who know the rice paddies.',
+      'Mr President, the garrisons are too few for so many villages. I ask for 130 thousand contos to arm and pay village militias and recruit local soldiers who know the rice paddies.',
       'Whoever defends his own land need not wait for Lisbon.',
     ],
     options: {
       sim: {
-        label: 'Grant the 85 thousand contos',
+        label: 'Grant the 130 thousand contos',
         letterTitle: 'The village militias are on their feet',
         letterParagraphs: [
           'Mr President, the village militias have received rifles and pay. They know the paths and warn the garrison before the PAIGC arrives.',
@@ -4978,10 +4978,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 40 thousand',
+        label: 'Grant in part — 60 thousand',
         letterTitle: 'Militias in half the villages',
         letterParagraphs: [
-          'Mr President, 40 thousand armed half the planned villages. The others remain left to themselves.',
+          'Mr President, 60 thousand armed half the planned villages. The others remain left to themselves.',
           'We did what we could. The grid still lacks men.',
         ],
       },
@@ -5022,14 +5022,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_rebocho_1966: {
     title: 'The first days in Luanda',
-    summary: '80 thousand contos for roads, schools and administration in the East and Moxico.',
+    summary: '120 thousand contos for roads, schools and administration in the East and Moxico.',
     letter: [
-      'Mr President, I have taken office in Luanda and toured the East. There are villages without an administrator, without a school and without a road; UNITA arrives first with promises. I ask for 80 thousand contos for roads, schools and administrative chiefs.',
+      'Mr President, I have taken office in Luanda and toured the East. There are villages without an administrator, without a school and without a road; UNITA arrives first with promises. I ask for 120 thousand contos for roads, schools and administrative chiefs.',
       'Angola is not governed from Luanda. It is governed where the people are — and the people of the East are far from everything.',
     ],
     options: {
       sim: {
-        label: 'Grant the 80 thousand contos',
+        label: 'Grant the 120 thousand contos',
         letterTitle: 'The East gained administrators and schools',
         letterParagraphs: [
           'Mr President, the East now has administrators, teachers and two new roads. UNITA is beginning to complain that the villages no longer open their doors to it.',
@@ -5037,10 +5037,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 40 thousand',
+        label: 'Grant in part — 60 thousand',
         letterTitle: 'Half the plan for the East',
         letterParagraphs: [
-          'Mr President, 40 thousand opened one road and appointed four administrators. The schools were left for next year.',
+          'Mr President, 60 thousand opened one road and appointed four administrators. The schools were left for next year.',
           'We did what the escudos allowed.',
         ],
       },
@@ -5056,14 +5056,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_rebocho_leste: {
     title: 'Roads and villages in eastern Angola',
-    summary: '95 thousand contos for roads, wells and villages in the East and Moxico.',
+    summary: '145 thousand contos for roads, wells and villages in the East and Moxico.',
     letter: [
-      'Mr President, the East is a province the size of France with three sand roads. I ask for 95 thousand contos for roads, wells and villages linking the settlements to the garrisons and the market.',
+      'Mr President, the East is a province the size of France with three sand roads. I ask for 145 thousand contos for roads, wells and villages linking the settlements to the garrisons and the market.',
       'The guerrillas live on distance. Shorten the distance and the guerrillas have nowhere to stay.',
     ],
     options: {
       sim: {
-        label: 'Grant the 95 thousand contos',
+        label: 'Grant the 145 thousand contos',
         letterTitle: 'The East is closer',
         letterParagraphs: [
           'Mr President, the roads and wells have changed the East. Villages sell maize to the garrisons and send their children to school.',
@@ -5071,10 +5071,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 48 thousand',
+        label: 'Grant in part — 70 thousand',
         letterTitle: 'Half the roads of the East',
         letterParagraphs: [
-          'Mr President, 48 thousand opened one road and three wells. Half the villages remain far from everything.',
+          'Mr President, 70 thousand opened one road and three wells. Half the villages remain far from everything.',
           'It is a beginning.',
         ],
       },
@@ -5090,14 +5090,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_padre_1967: {
     title: 'Schools and dispensaries in the North',
-    summary: '50 thousand contos for two schools and a dispensary in missions of northern Angola.',
+    summary: '75 thousand contos for two schools and a dispensary in missions of northern Angola.',
     letter: [
-      'Mr President, in the North the missions still do the work the State does not manage to do: schools, dispensaries, births. I ask for 50 thousand contos for two schools and a dispensary.',
+      'Mr President, in the North the missions still do the work the State does not manage to do: schools, dispensaries, births. I ask for 75 thousand contos for two schools and a dispensary.',
       'Nobody here asks which side a sick man is on.',
     ],
     options: {
       sim: {
-        label: 'Grant the 50 thousand contos',
+        label: 'Grant the 75 thousand contos',
         letterTitle: 'The Northern dispensary has opened',
         letterParagraphs: [
           'Mr President, the dispensary has opened and the two schools have roofs. In the first month the priest-doctor treated one hundred and eighty people.',
@@ -5105,10 +5105,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 25 thousand',
+        label: 'Grant in part — 40 thousand',
         letterTitle: 'One school and half a dispensary',
         letterParagraphs: [
-          'Mr President, 25 thousand paid for one school and medicines for half the dispensary.',
+          'Mr President, 40 thousand paid for one school and medicines for half the dispensary.',
           'I am grateful for what came.',
         ],
       },
@@ -5124,14 +5124,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_lobo_mocambique: {
     title: 'Informer network in Mozambique',
-    summary: '55 thousand contos for PIDE informers and infiltrators in northern Mozambique and Tanzania.',
+    summary: '85 thousand contos for PIDE informers and infiltrators in northern Mozambique and Tanzania.',
     letter: [
-      'Mr President, in Mozambique we are strong in the towns and blind in the bush. I ask for 55 thousand contos for informers in Cabo Delgado, Niassa and beside FRELIMO camps in Tanzania.',
+      'Mr President, in Mozambique we are strong in the towns and blind in the bush. I ask for 85 thousand contos for informers in Cabo Delgado, Niassa and beside FRELIMO camps in Tanzania.',
       'Arresting in Lisbon is easy. What matters is knowing who enters through the Rovuma before they enter.',
     ],
     options: {
       sim: {
-        label: 'Grant the 55 thousand contos',
+        label: 'Grant the 85 thousand contos',
         letterTitle: 'The network is in place in the North',
         letterParagraphs: [
           'Mr President, the network is in place in Cabo Delgado and Niassa. Our infiltrators reached FRELIMO camps in Tanzania.',
@@ -5139,10 +5139,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 28 thousand',
+        label: 'Grant in part — 40 thousand',
         letterTitle: 'Informers in Cabo Delgado',
         letterParagraphs: [
-          'Mr President, 28 thousand paid for informers in Cabo Delgado. Niassa and Tanzania remain uncovered.',
+          'Mr President, 40 thousand paid for informers in Cabo Delgado. Niassa and Tanzania remain uncovered.',
           'We do what we can.',
         ],
       },
@@ -5158,14 +5158,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_amelia_1967: {
     title: 'A second teacher for Chai',
-    summary: '30 thousand contos to pay a second teacher and buy school supplies in Chai.',
+    summary: '45 thousand contos to pay a second teacher and buy school supplies in Chai.',
     letter: [
-      'Mr President, the school in Chai has sixty children and one teacher. I ask for 30 thousand contos to pay a second teacher and buy exercise books and chalk.',
+      'Mr President, the school in Chai has sixty children and one teacher. I ask for 45 thousand contos to pay a second teacher and buy exercise books and chalk.',
       'The war took our roof; the school gave us back our children. Help me not to lose them again.',
     ],
     options: {
       sim: {
-        label: 'Grant the 30 thousand contos',
+        label: 'Grant the 45 thousand contos',
         letterTitle: 'The school in Chai has two teachers',
         letterParagraphs: [
           'Mr President, there are two of us teachers and sixty children with new exercise books. The mothers no longer have to choose between school and the bush.',
@@ -5173,10 +5173,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 15 thousand',
+        label: 'Grant in part — 25 thousand',
         letterTitle: 'Exercise books for half the children',
         letterParagraphs: [
-          'Mr President, 15 thousand bought exercise books for half the children. The second teacher is still unpaid.',
+          'Mr President, 25 thousand bought exercise books for half the children. The second teacher is still unpaid.',
           'It is little, and it is ours.',
         ],
       },
@@ -5192,14 +5192,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_almeida_tete: {
     title: 'Tete, Cahora Bassa and the road to Niassa',
-    summary: '100 thousand contos for Sector F, roads in Tete and protection for Cahora Bassa.',
+    summary: '150 thousand contos for Sector F, roads in Tete and protection for Cahora Bassa.',
     letter: [
-      'Mr President, with Sector F, Tete needs roads, garrisons and engineers before FRELIMO comes down from Niassa. I ask for 100 thousand contos for Sector F and the road to Tete.',
+      'Mr President, with Sector F, Tete needs roads, garrisons and engineers before FRELIMO comes down from Niassa. I ask for 150 thousand contos for Sector F and the road to Tete.',
       'Tete is the gateway to central Mozambique. Whoever closes it closes the country.',
     ],
     options: {
       sim: {
-        label: 'Grant the 100 thousand contos',
+        label: 'Grant the 150 thousand contos',
         letterTitle: 'Sector F is operational',
         letterParagraphs: [
           'Mr President, Sector F has a staff, engineers and garrisons along the roads of Tete. The Zambian border is covered.',
@@ -5207,10 +5207,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 50 thousand',
+        label: 'Grant in part — 75 thousand',
         letterTitle: 'Half a Sector F',
         letterParagraphs: [
-          'Mr President, 50 thousand installed the Sector F staff and opened half the road.',
+          'Mr President, 75 thousand installed the Sector F staff and opened half the road.',
           'Tete is better protected; not entirely.',
         ],
       },
@@ -5226,14 +5226,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_aida_cheias: {
     title: 'The November floods',
-    summary: '60 thousand contos for shelter, clothing and medicines for the victims of the Lisbon floods.',
+    summary: '90 thousand contos for shelter, clothing and medicines for the victims of the Lisbon floods.',
     letter: [
-      'Mr President, I saw the Lisbon floods from my window and then in the street, with the students’ brigades. There are families without homes, without clothes and without their children. I ask for 60 thousand contos for shelter, clothing and medicines.',
+      'Mr President, I saw the Lisbon floods from my window and then in the street, with the students’ brigades. There are families without homes, without clothes and without their children. I ask for 90 thousand contos for shelter, clothing and medicines.',
       'My Manuel is in Angola; other sons are under the mud. Help them.',
     ],
     options: {
       sim: {
-        label: 'Grant the 60 thousand contos',
+        label: 'Grant the 90 thousand contos',
         letterTitle: 'The flood families have roofs',
         letterParagraphs: [
           'Mr President, the funds arrived before Christmas. There is shelter, clothing and medicine for the homeless.',
@@ -5241,10 +5241,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 30 thousand',
+        label: 'Grant in part — 45 thousand',
         letterTitle: 'Half the families received help',
         letterParagraphs: [
-          'Mr President, 30 thousand housed half the families. The rest are still with relatives and in public halls.',
+          'Mr President, 45 thousand housed half the families. The rest are still with relatives and in public halls.',
           'It is a great deal for those who received; little for those still waiting.',
         ],
       },
@@ -5260,14 +5260,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_schulz_1968: {
     title: 'Schulz’s last months in Bissau',
-    summary: '70 thousand contos for schools, roads and garrisons in Guinea before the handover of command.',
+    summary: '105 thousand contos for schools, roads and garrisons in Guinea before the handover of command.',
     letter: [
-      'Mr President, my time in Bissau is nearing its end. Before handing over command, I ask for 70 thousand contos for schools, roads and garrisons in the villages of the south.',
+      'Mr President, my time in Bissau is nearing its end. Before handing over command, I ask for 105 thousand contos for schools, roads and garrisons in the villages of the south.',
       'I leave Guinea at war, but with schools open. It is little for what has been lost; it is much for those who stay.',
     ],
     options: {
       sim: {
-        label: 'Grant the 70 thousand contos',
+        label: 'Grant the 105 thousand contos',
         letterTitle: 'Schulz hands over Guinea with schools open',
         letterParagraphs: [
           'Mr President, the schools and roads are done. I hand Guinea to my successor with the villages closer to the State than when I arrived.',
@@ -5275,10 +5275,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 35 thousand',
+        label: 'Grant in part — 55 thousand',
         letterTitle: 'Half of Schulz’s works',
         letterParagraphs: [
-          'Mr President, 35 thousand paid for two schools and one road.',
+          'Mr President, 55 thousand paid for two schools and one road.',
           'I hand over what there is.',
         ],
       },
@@ -5294,14 +5294,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_mbala_1968: {
     title: 'The first teachers from the Malanje course',
-    summary: '40 thousand contos to place the first graduates of the course in rural schools.',
+    summary: '60 thousand contos to place the first graduates of the course in rural schools.',
     letter: [
-      'Mr President, the first students of the teachers’ course will graduate this year. I ask for 40 thousand contos to place them in rural schools in Malanje, with pay and materials.',
+      'Mr President, the first students of the teachers’ course will graduate this year. I ask for 60 thousand contos to place them in rural schools in Malanje, with pay and materials.',
       'I do not ask you to celebrate the course: I ask you to give it work.',
     ],
     options: {
       sim: {
-        label: 'Grant the 40 thousand contos',
+        label: 'Grant the 60 thousand contos',
         letterTitle: 'The new teachers left for the villages',
         letterParagraphs: [
           'Mr President, the eighteen graduates went to rural schools in Malanje and the interior. Each takes a letter from me and a notebook of plans.',
@@ -5309,10 +5309,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 20 thousand',
+        label: 'Grant in part — 30 thousand',
         letterTitle: 'Half the teachers placed',
         letterParagraphs: [
-          'Mr President, 20 thousand placed half the graduates.',
+          'Mr President, 30 thousand placed half the graduates.',
           'The others wait for schools with roofs.',
         ],
       },
@@ -5328,14 +5328,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_spinola_guine: {
     title: 'Winning the people of Guinea',
-    summary: '90 thousand contos for schools, health, local troops and roads in Guinea with Spínola in Bissau.',
+    summary: '135 thousand contos for schools, health, local troops and roads in Guinea with Spínola in Bissau.',
     letter: [
-      'Mr President, I have reached Bissau and seen the province with my own eyes: there are people who have not yet chosen a side. I ask for 90 thousand contos for schools, health posts, local troops and roads.',
+      'Mr President, I have reached Bissau and seen the province with my own eyes: there are people who have not yet chosen a side. I ask for 135 thousand contos for schools, health posts, local troops and roads.',
       'Guinea is decided in the villages, not in Lisbon. Give me the means and I will give you the province.',
     ],
     options: {
       sim: {
-        label: 'Grant the 90 thousand contos',
+        label: 'Grant the 135 thousand contos',
         letterTitle: 'Spínola wins villages',
         letterParagraphs: [
           'Mr President, schools and health posts have opened; local troops have grown and roads have reached new villages.',
@@ -5343,10 +5343,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 45 thousand',
+        label: 'Grant in part — 70 thousand',
         letterTitle: 'Spínola advances with half the means',
         letterParagraphs: [
-          'Mr President, 45 thousand opened schools in half the planned villages.',
+          'Mr President, 70 thousand opened schools in half the planned villages.',
           'I do what I can with what you give me.',
         ],
       },
@@ -5362,14 +5362,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_rebocho_1968: {
     title: 'The East and UNITA in 1968',
-    summary: '85 thousand contos for roads, schools and administration in eastern Angola.',
+    summary: '130 thousand contos for roads, schools and administration in eastern Angola.',
     letter: [
-      'Mr President, in the East UNITA already has schools and promises; we have roads and administration in half the villages. I ask for 85 thousand contos to reach the other half.',
+      'Mr President, in the East UNITA already has schools and promises; we have roads and administration in half the villages. I ask for 130 thousand contos to reach the other half.',
       'The East is decided by the school and the road, not by barbed wire.',
     ],
     options: {
       sim: {
-        label: 'Grant the 85 thousand contos',
+        label: 'Grant the 130 thousand contos',
         letterTitle: 'The East has administration everywhere',
         letterParagraphs: [
           'Mr President, the roads and schools reached Moxico. UNITA complains that the villages no longer obey it.',
@@ -5377,10 +5377,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 42 thousand',
+        label: 'Grant in part — 65 thousand',
         letterTitle: 'Half the East covered',
         letterParagraphs: [
-          'Mr President, 42 thousand paid for two more roads and one school.',
+          'Mr President, 65 thousand paid for two more roads and one school.',
           'The rest waits.',
         ],
       },
@@ -5409,27 +5409,27 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_mbala_escola_1968: {
     title: 'A secondary school in Malanje',
-    summary: '45 thousand contos to open Malanje’s first secondary school, with classrooms, books and teachers.',
+    summary: '70 thousand contos to open Malanje’s first secondary school, with classrooms, books and teachers.',
     letter: [
-      'Mr President, students from the teachers’ course already teach in the villages and ask me to continue their studies. There is no secondary school in Malanje. I ask for 45 thousand contos to open the first.',
+      'Mr President, students from the teachers’ course already teach in the villages and ask me to continue their studies. There is no secondary school in Malanje. I ask for 70 thousand contos to open the first.',
       'A people that learns to read does not turn back. Help us give it the second book.',
     ],
     options: {
-      sim: { label: 'Grant the 45 thousand contos' },
-      parcial: { label: 'Grant in part — 25 thousand' },
+      sim: { label: 'Grant the 70 thousand contos' },
+      parcial: { label: 'Grant in part — 40 thousand' },
       nao: { label: 'Refuse — no funds for a secondary school' },
     },
   },
   req_mbala_1969: {
     title: 'Schools for the new time',
-    summary: '35 thousand contos for classrooms, books and teachers in Malanje, in the new Government’s first year.',
+    summary: '55 thousand contos for classrooms, books and teachers in Malanje, in the new Government’s first year.',
     letter: [
       'Mr President, the new Government speaks of movement. In Malanje, the movement that is missing is a classroom with a roof and books for the children who have finished the teachers’ course.',
-      'I ask for 35 thousand contos. I do not ask you for speeches: I ask for desks.',
+      'I ask for 55 thousand contos. I do not ask you for speeches: I ask for desks.',
     ],
     options: {
       sim: {
-        label: 'Grant the 35 thousand contos',
+        label: 'Grant the 55 thousand contos',
         letterTitle: 'The Malanje schools opened',
         letterParagraphs: [
           'Mr President, the classrooms opened with new desks and books. Sixty children learned to read this year.',
@@ -5437,10 +5437,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 18 thousand',
+        label: 'Grant in part — 25 thousand',
         letterTitle: 'Half the desks',
         letterParagraphs: [
-          'Mr President, 18 thousand paid for half the desks. The other children remain on the floor.',
+          'Mr President, 25 thousand paid for half the desks. The other children remain on the floor.',
           'It is little, and it is ours.',
         ],
       },
@@ -5456,14 +5456,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_mendes_1969: {
     title: 'Rotation and leave in Angola',
-    summary: '55 thousand contos for leave, rotation and rest for officers in eastern Angola.',
+    summary: '85 thousand contos for leave, rotation and rest for officers in eastern Angola.',
     letter: [
-      'Mr President, officers in the East have been asking for leave for two years. I ask for 55 thousand contos for rotations and rest.',
+      'Mr President, officers in the East have been asking for leave for two years. I ask for 85 thousand contos for rotations and rest.',
       'A rested officer makes fewer mistakes and obeys better.',
     ],
     options: {
       sim: {
-        label: 'Grant the 55 thousand contos',
+        label: 'Grant the 85 thousand contos',
         letterTitle: 'The officers went on leave',
         letterParagraphs: [
           'Mr President, the first group left for Lisbon. Those who stayed look like different men.',
@@ -5471,10 +5471,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 28 thousand',
+        label: 'Grant in part — 40 thousand',
         letterTitle: 'Half the leave',
         letterParagraphs: [
-          'Mr President, 28 thousand paid for half the leave.',
+          'Mr President, 40 thousand paid for half the leave.',
           'It is something already.',
         ],
       },
@@ -5490,14 +5490,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_spinola_1970: {
     title: 'Schools and local troops in Guinea',
-    summary: '85 thousand contos for schools, health and local troops in Guinea, in the year of Mar Verde.',
+    summary: '130 thousand contos for schools, health and local troops in Guinea, in the year of Mar Verde.',
     letter: [
-      'Mr President, after Mar Verde, Guinea needs a policy, not only coups. I ask for 85 thousand contos for schools, health posts and local troops.',
+      'Mr President, after Mar Verde, Guinea needs a policy, not only coups. I ask for 130 thousand contos for schools, health posts and local troops.',
       'Every tabanca with a school is a tabanca that does not open its door to the PAIGC.',
     ],
     options: {
       sim: {
-        label: 'Grant the 85 thousand contos',
+        label: 'Grant the 130 thousand contos',
         letterTitle: 'Guinea has schools and local troops',
         letterParagraphs: [
           'Mr President, schools and health posts have opened in new tabancas and the local troops have grown.',
@@ -5505,10 +5505,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 42 thousand',
+        label: 'Grant in part — 65 thousand',
         letterTitle: 'Half of Guinea’s programme',
         letterParagraphs: [
-          'Mr President, 42 thousand paid for half the planned schools and posts.',
+          'Mr President, 65 thousand paid for half the planned schools and posts.',
           'I do what I can.',
         ],
       },
@@ -5524,14 +5524,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_rebocho_1970: {
     title: 'The East and UNITA in 1970',
-    summary: '80 thousand contos for roads, schools and administration in eastern Angola.',
+    summary: '120 thousand contos for roads, schools and administration in eastern Angola.',
     letter: [
-      'Mr President, in the East UNITA has already opened schools and promises justice; we have roads in half the villages. I ask for 80 thousand contos to reach the other half.',
+      'Mr President, in the East UNITA has already opened schools and promises justice; we have roads in half the villages. I ask for 120 thousand contos to reach the other half.',
       'Whoever has the school and the road does not need to win the war in the bush.',
     ],
     options: {
       sim: {
-        label: 'Grant the 80 thousand contos',
+        label: 'Grant the 120 thousand contos',
         letterTitle: 'The East is closer to the State',
         letterParagraphs: [
           'Mr President, the roads and schools have reached Moxico.',
@@ -5539,10 +5539,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 40 thousand',
+        label: 'Grant in part — 60 thousand',
         letterTitle: 'Half the East covered',
         letterParagraphs: [
-          'Mr President, 40 thousand paid for two roads and one school.',
+          'Mr President, 60 thousand paid for two roads and one school.',
           'The rest waits.',
         ],
       },
@@ -5570,14 +5570,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_lobo_1971: {
     title: 'Infiltrators in the unions and universities',
-    summary: '40 thousand contos for PIDE informants in student and trade-union circles.',
+    summary: '60 thousand contos for PIDE informants in student and trade-union circles.',
     letter: [
-      'Mr President, the universities and bank workers have stirred again. I ask for 40 thousand contos for informants and wiretaps.',
+      'Mr President, the universities and bank workers have stirred again. I ask for 60 thousand contos for informants and wiretaps.',
       'It is better to know today what is being prepared than to arrest tomorrow those who have already taken to the streets.',
     ],
     options: {
       sim: {
-        label: 'Grant the 40 thousand contos',
+        label: 'Grant the 60 thousand contos',
         letterTitle: 'The network is in the universities and banks',
         letterParagraphs: [
           'Mr President, the network informed us of three meetings before they ended.',
@@ -5585,10 +5585,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 20 thousand',
+        label: 'Grant in part — 30 thousand',
         letterTitle: 'Informants in half the faculties',
         letterParagraphs: [
-          'Mr President, 20 thousand paid for half the network.',
+          'Mr President, 30 thousand paid for half the network.',
           'We do what can be done.',
         ],
       },
@@ -5617,14 +5617,14 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_amelia_1972: {
     title: 'Schools on the Makonde plateau',
-    summary: '35 thousand contos to reopen schools and pay teachers on the Makonde plateau.',
+    summary: '55 thousand contos to reopen schools and pay teachers on the Makonde plateau.',
     letter: [
-      'Mr President, after the great operations, the schools on the plateau were left without roofs and without teachers. I ask for 35 thousand contos to reopen them.',
+      'Mr President, after the great operations, the schools on the plateau were left without roofs and without teachers. I ask for 55 thousand contos to reopen them.',
       'The children returned to the bush with their mothers. The school is the only thing that can bring them back.',
     ],
     options: {
       sim: {
-        label: 'Grant the 35 thousand contos',
+        label: 'Grant the 55 thousand contos',
         letterTitle: 'The plateau schools reopened',
         letterParagraphs: [
           'Mr President, three schools have reopened with roofs and teachers.',
@@ -5632,10 +5632,10 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         ],
       },
       parcial: {
-        label: 'Grant in part — 18 thousand',
+        label: 'Grant in part — 25 thousand',
         letterTitle: 'One school reopened',
         letterParagraphs: [
-          'Mr President, 18 thousand paid for one school.',
+          'Mr President, 25 thousand paid for one school.',
           'It is little, and it is ours.',
         ],
       },
@@ -5663,40 +5663,40 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_mbala_1973: {
     title: 'Books and schools for 1974',
-    summary: '40 thousand contos for books, desks and teachers in Malanje.',
+    summary: '60 thousand contos for books, desks and teachers in Malanje.',
     letter: [
-      'Mr President, for 1974 I ask for 40 thousand contos for books and teachers. Malanje’s schools have waiting lists.',
+      'Mr President, for 1974 I ask for 60 thousand contos for books and teachers. Malanje’s schools have waiting lists.',
       'If the new time comes, let it find children who know how to read.',
     ],
     options: {
-      sim: { label: 'Grant the 40 thousand contos' },
-      parcial: { label: 'Grant in part — 20 thousand' },
+      sim: { label: 'Grant the 60 thousand contos' },
+      parcial: { label: 'Grant in part — 30 thousand' },
       nao: { label: 'Refuse — no funds for books' },
     },
   },
   req_mendes_1974: {
     title: 'The soldiers’ return',
-    summary: '45 thousand contos to prepare rotations and the return of soldiers from Africa.',
+    summary: '70 thousand contos to prepare rotations and the return of soldiers from Africa.',
     letter: [
-      'Mr President, if April has come, the soldiers want to return. I ask for 45 thousand contos for rotations, transport and travel rations.',
+      'Mr President, if April has come, the soldiers want to return. I ask for 70 thousand contos for rotations, transport and travel rations.',
       'Let us go home. We have waited long enough.',
     ],
     options: {
-      sim: { label: 'Grant the 45 thousand contos' },
-      parcial: { label: 'Grant in part — 25 thousand' },
+      sim: { label: 'Grant the 70 thousand contos' },
+      parcial: { label: 'Grant in part — 40 thousand' },
       nao: { label: 'Refuse — the war is not over yet' },
     },
   },
   req_mbala_1974: {
     title: 'Schools for the new time',
-    summary: '40 thousand contos for books, desks and teachers in Malanje for the new year.',
+    summary: '60 thousand contos for books, desks and teachers in Malanje for the new year.',
     letter: [
-      'Mr President, the new time is at the door. In Malanje, the schools still have no desks and have waiting lists. I ask for 40 thousand contos.',
+      'Mr President, the new time is at the door. In Malanje, the schools still have no desks and have waiting lists. I ask for 60 thousand contos.',
       'What happens in April matters less than what is taught afterwards.',
     ],
     options: {
-      sim: { label: 'Grant the 40 thousand contos' },
-      parcial: { label: 'Grant in part — 20 thousand' },
+      sim: { label: 'Grant the 60 thousand contos' },
+      parcial: { label: 'Grant in part — 30 thousand' },
       nao: { label: 'Refuse — the new time will decide' },
     },
   },

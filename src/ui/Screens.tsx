@@ -8,13 +8,14 @@ import { ERA1974_SENTIMENTS } from '../content/era1974/sentiments';
 import { SENTIMENT_BANDS, sentimentBand } from '../sim/sentiments';
 import { isExposureBand, progressLineFor } from '../sim/theatre';
 import { theatreProfileFor } from '../content/era1961/theatre';
-import { PREC_START_TURN } from '../sim/engine';
+import { PREC_START_TURN, scenesForTurn } from '../sim/engine';
 import { PREC_ENDING_IDS } from '../content/era1974/endings';
 import { briefingInLang, endingInLang, inboxInLang, successorInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { METER_KEYS } from '../sim/types';
 import { useI18n, type I18nKey } from '../i18n';
+import { chapterInLang, periodInLang } from './turnLabels';
 
 interface StartProps {
   hasSave: boolean;
@@ -25,6 +26,7 @@ interface StartProps {
   onGuided: () => void;
   onOpenArchive: () => void;
   onOpenSettings: () => void;
+  onOpenHelp?: () => void;
   onOpenCredits: () => void;
 }
 
@@ -37,6 +39,7 @@ export function StartScreen({
   onGuided,
   onOpenArchive,
   onOpenSettings,
+  onOpenHelp,
   onOpenCredits,
 }: StartProps) {
   const { t } = useI18n();
@@ -79,9 +82,14 @@ export function StartScreen({
           <button type="button" className="btn-quiet btn-large" onClick={onOpenArchive}>
             {t('st.archive')}
           </button>
-          <button type="button" className="btn-quiet btn-large" onClick={onOpenSettings}>
+          <button type="button" className="btn-quiet btn-large" onClick={onOpenSettings} data-testid="start-settings">
             {t('st.settings')}
           </button>
+          {onOpenHelp && (
+            <button type="button" className="btn-quiet btn-large" onClick={onOpenHelp} data-testid="start-help">
+              {t('st.help')}
+            </button>
+          )}
           <button
             type="button"
             className="btn-quiet btn-large"
@@ -155,6 +163,8 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const risk = coupRisk(state);
   const letters = state.inbox.filter((i) => i.turn === state.turn).map((raw) => ({ raw, ...inboxInLang(raw, state.requests[raw.requestId], lang) }));
   const isPrec = state.turn >= PREC_START_TURN;
+  const upcomingScenes = scenesForTurn(state, state.turn).length;
+  const ptLang = lang === 'en' ? 'pt-PT' : undefined;
   const priv = privateStats(state);
   const bonds = bondStats(state);
   const sentimentConfig = isPrec ? ERA1974_SENTIMENTS : ERA1961_SENTIMENTS;
@@ -183,8 +193,8 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   return (
     <main id="main-content" tabIndex={-1} className="briefing-screen">
       <div className="briefing-heading">
-        <p className="section-eyebrow">{isPrec ? t('br.precEyebrow') : t('br.eyebrow')} · {info.chapter}</p>
-        <h1 className="section-title">{info.period}</h1>
+        <p className="section-eyebrow">{isPrec ? t('br.precEyebrow') : t('br.eyebrow')} · {chapterInLang(info.chapter, lang)}</p>
+        <h1 className="section-title">{periodInLang(info.period, lang)}</h1>
         <p className="section-sub">{t('br.sub')}</p>
         {state.guided && (
           <p className="guided-note" role="note" data-testid="guided-note">
@@ -201,8 +211,8 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
 
       <div className="briefing-grid">
         <div className="briefing-main">
-        <section className="newspaper" aria-label="Primeira página do Diário da Nação">
-          <div className="newspaper-top">
+        <section className="newspaper" aria-label={t('br.ariaNewspaper')}>
+          <div className="newspaper-top" lang={ptLang}>
             <span>Ano XXXV · N.º 10.412</span>
             <span>Preço: 10 centavos</span>
           </div>
@@ -220,7 +230,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               </div>
             ))}
           </div>
-          <p className="newspaper-foot">Certificada pela Censura · Não se responsabiliza o jornal por doutrinas subversivas</p>
+          <p className="newspaper-foot" lang={ptLang}>Certificada pela Censura · Não se responsabiliza o jornal por doutrinas subversivas</p>
         </section>
           <section className="panel agenda-card">
             <h3 className="panel-title">{t('br.agenda')}</h3>
@@ -233,7 +243,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
         </div>
 
         <aside className="briefing-side">
-          <section className="memo-card" aria-label="Relatório reservado">
+          <section className="memo-card" aria-label={t('br.ariaMemo')}>
             <span className="stamp stamp-reservado" aria-hidden="true">
               {t('br.reserved')}
             </span>
@@ -256,7 +266,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               <div><span>{t('br.apoio')}</span><strong>{Math.round(ang.apoio)}</strong></div>
               <div><span>{t('br.tropas')}</span><strong>{lang === 'en' ? `${ang.tropas}k` : `${ang.tropas} mil`}</strong></div>
             </div>
-            <p className="situation-caption">
+            <p className="situation-caption" lang={ptLang}>
               Controlo: presença do Estado (0–100%) · Guerrilha: força da insurgência · Apoio: colaboração das populações · Tropas: milhares de homens em Angola.
             </p>
             <p className={`situation-note ${risk >= 50 ? 'is-danger' : ''}`}>
@@ -274,10 +284,10 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
                 <div><span>{t('br.apoio')}</span><strong>{Math.round(gu.apoio)}</strong></div>
                 <div><span>{t('br.tropas')}</span><strong>{lang === 'en' ? `${gu.tropas}k` : `${gu.tropas} mil`}</strong></div>
               </div>
-              <p className="situation-caption">
+              <p className="situation-caption" lang={ptLang}>
                 Segunda frente aberta em Tite (23 de janeiro de 1963). As bases do PAIGC em Conacri alimentam a infiltração pelas bolanhas e pelos rios.
               </p>
-              <p className={`situation-note ${gu.controlo < 70 ? 'is-danger' : ''}`}>
+              <p className={`situation-note ${gu.controlo < 70 ? 'is-danger' : ''}`} lang={ptLang}>
                 <strong>Bissau:</strong>{' '}
                 {gu.controlo < 70
                   ? 'o controlo do território recua; as guarnições do sul pedem meios e as patrulhas fluviais fazem falta.'
@@ -295,10 +305,10 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
                 <div><span>{t('br.apoio')}</span><strong>{Math.round(mo.apoio)}</strong></div>
                 <div><span>{t('br.tropas')}</span><strong>{lang === 'en' ? `${mo.tropas}k` : `${mo.tropas} mil`}</strong></div>
               </div>
-              <p className="situation-caption">
+              <p className="situation-caption" lang={ptLang}>
                 Terceira frente aberta pela FRELIMO em Chai e Cóbue (25 de setembro de 1964). O planalto dos Macondes, em Cabo Delgado, é o principal teatro.
               </p>
-              <p className={`situation-note ${mo.controlo < 74 ? 'is-danger' : ''}`}>
+              <p className={`situation-note ${mo.controlo < 74 ? 'is-danger' : ''}`} lang={ptLang}>
                 <strong>Norte:</strong>{' '}
                 {mo.controlo < 74
                   ? 'o controlo do planalto recua; a FRELIMO entra pelo Rovuma e pelo Niassa e a população afasta-se.'
@@ -367,7 +377,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
           )}
 
           {!isPrec && (
-          <section className="panel private-card" aria-label="Vida privada: a casa de São Bento" data-testid="private-card">
+          <section className="panel private-card" aria-label={t('br.ariaPrivate')} data-testid="private-card">
             <div className="private-head">
               <Portrait id="emilia" size="sm" />
               <div>
@@ -385,9 +395,9 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
                 <dd data-testid="private-casa">{privLabel(priv.casaLabel)}</dd>
               </div>
             </dl>
-            <p className="private-note">{priv.casaNote}</p>
-            <p className="private-note">{priv.saudeNote}</p>
-            <div className="bonds-block" data-testid="bonds" aria-label="Relações pessoais">
+            <p className="private-note" lang={ptLang}>{priv.casaNote}</p>
+            <p className="private-note" lang={ptLang}>{priv.saudeNote}</p>
+            <div className="bonds-block" data-testid="bonds" aria-label={t('br.ariaBonds')} lang={ptLang}>
               <h4 className="bonds-title">{t('br.relacoes')}</h4>
               <ul className="bonds-list">
                 {bonds.map((b) => (
@@ -408,7 +418,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
       </div>
 
       {letters.length > 0 && (
-        <section className="inbox-section" aria-label="Correspondência recebida">
+        <section className="inbox-section" aria-label={t('br.ariaInbox')}>
           <p className="section-eyebrow">{t('br.inboxEyebrow')}</p>
           <h2 className="inbox-heading">{t('br.inbox')}</h2>
           {lang === 'en' && letters.some((l) => !l.translated) && (
@@ -418,7 +428,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
           )}
           <div className="inbox-grid">
             {letters.map((l) => (
-              <article className="inbox-letter" key={l.raw.requestId + l.item.title}>
+              <article className="inbox-letter" key={l.raw.requestId + l.item.title} lang={lang === 'en' && !l.translated ? 'pt-PT' : undefined}>
                 <div className="inbox-head">
                   <Portrait id={l.item.portrait} size="sm" />
                   <div>
@@ -441,11 +451,16 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
       )}
 
       <div className="briefing-cta">
+        {!state.guided && upcomingScenes > 0 && (
+          <p className="briefing-cue" data-testid="briefing-scene-cue">
+            {t('br.nextScenesPrefix')} {upcomingScenes} {t('br.nextScenes')}
+          </p>
+        )}
         <button
           type="button"
           className="btn-primary btn-large"
           onClick={onOpenCouncil}
-          data-action={state.guided ? 'guided-open' : undefined}
+          data-action={state.guided ? 'guided-open' : isPrec ? 'open-period' : 'open-council'}
         >
           {state.guided ? t('gd.followBriefing') : isPrec ? t('br.openPrec') : t('br.open')}
         </button>
@@ -481,7 +496,7 @@ export function EpilogueScreen({
         {state.guided && <p className="guided-epilogue" data-testid="guided-epilogue">{t('gd.epilogue')}</p>}
         <p className="epilogue-kicker">{ending.kicker}</p>
         <h1 className="epilogue-title">{ending.title}</h1>
-        <div className="start-rule">
+        <div className="start-rule" aria-hidden="true">
           <span />
           <i>✦</i>
           <span />
@@ -490,7 +505,7 @@ export function EpilogueScreen({
           {ending.paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
-          <p className="epilogue-private" data-testid="epilogue-private">{privateEpilogue(state)}</p>
+          <p className="epilogue-private" data-testid="epilogue-private" lang={lang === 'en' ? 'pt-PT' : undefined}>{privateEpilogue(state)}</p>
         </div>
 
         <section className="successor-card" data-testid="successor-card" aria-label={t('ep.succLabel')}>
@@ -560,7 +575,7 @@ export function EpilogueScreen({
 
         <section className="epilogue-history">
           <h2>{t('ep.decisions')}</h2>
-          <ol>
+          <ol lang={lang === 'en' ? 'pt-PT' : undefined}>
             {state.history.map((h, i) => (
               <li key={i}>
                 <span>{h.title}</span>

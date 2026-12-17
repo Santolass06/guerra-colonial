@@ -3,7 +3,11 @@ import { ALT_SCENES } from '../content/era1961/altEvents';
 import { ERA1961_SENTIMENTS, driftEra1961Sentiments } from '../content/era1961/sentiments';
 import { PREC_ALT_SCENES } from '../content/era1974/altEvents';
 import { ERA1974_SENTIMENTS, driftEra1974Sentiments } from '../content/era1974/sentiments';
-import { computePrecEndingId } from '../content/era1974/endings';
+import {
+  computePrecEndingId,
+  normalizePrecFinalFlags,
+  precPathAt34,
+} from '../content/era1974/endings';
 import { applyFlagsResolvingPrecConflicts } from '../content/era1974/flags';
 import { precReportNarrative, precReportPress, precReportWarnings } from '../content/era1974/reports';
 import { OPERATIONS, MAX_OPERATIONS, operationBlockedReason } from '../content/era1961/operations';
@@ -30,6 +34,17 @@ import { REQUESTS, requestsForTurn } from '../content/era1961/requests';
 import { computeEndingId, computeSuccessor, coupRisk, interimOutcome, type EndingId } from '../content/era1961/endings';
 import { privateStats } from '../content/era1961/private';
 import { GUIDED_ORDERS, GUIDED_REQUEST_CHOICES } from '../content/guided';
+import {
+  coercionRecord,
+  counterInsurgencyCredit,
+  debtSeverity,
+  deficitQuarters,
+  isBankrupt,
+  isMilitaryCollapsed,
+  legacyLegitimacy,
+  reformRequestScore,
+  warCollapseScore,
+} from './legacy';
 import { clamp, hashSeed, mulberry32 } from './rng';
 import { altScenesForTurn, clampSentiments, initialSentiments, sentimentMoves } from './sentiments';
 import {
@@ -55,6 +70,8 @@ export const STATE_VERSION = 4;
 export const EXTRA_POOL = 800;
 export const CONTINGENTE_STEP = 5;
 export const CONTINGENTE_UNIT_COST = 25;
+export const MAX_CONTINGENTE_PER_TURN = 15;
+export const MAX_TROPAS_ANGOLA = 60;
 export const TROOP_UPKEEP = 12;
 export const BASE_NET = 600;
 export const LEGACY_LAST_TURN = 29;
@@ -69,7 +86,12 @@ export function baseNet(state: Pick<GameState, 'flags'>): number {
 
 /** Quarterly upkeep of the Angola contingent; larger armies become progressively more expensive. */
 export function troopUpkeepCost(tropas: number): number {
-  return tropas * TROOP_UPKEEP;
+  const t = Math.max(0, tropas);
+  const first = Math.min(t, 25) * 8;
+  const second = Math.min(Math.max(t - 25, 0), 15) * 10;
+  const third = Math.min(Math.max(t - 40, 0), 20) * 12;
+  const beyond = Math.max(t - 60, 0) * 20;
+  return first + second + third + beyond;
 }
 
 export function emptyOrders(): Orders {
@@ -155,6 +177,20 @@ export function guidedOrdersFor(state: GameState): Orders {
 }
 
 export function enterScenes(state: GameState, turn: number): GameState {
+  if (
+    turn === PREC_START_TURN + 4 &&
+    state.turn === turn &&
+    typeof state.flags.precCaminho !== 'string'
+  ) {
+    const baseGov = [
+      state.flags.precPresidenteForte === true ? 'p' : '',
+      state.flags.precTutelaMilitar === true ? 't' : '',
+    ].join('');
+    state = {
+      ...state,
+      flags: { ...state.flags, precCaminho: precPathAt34(state), precBaseGov: baseGov },
+    };
+  }
   const queue = scenesForTurn(state, turn).map((s) => s.id);
   if (queue.length === 0) {
     if (turn === -1) return beginTurn(state, 0);
@@ -307,8 +343,20 @@ export function validateOrders(state: GameState, orders: Orders): string[] {
     if (!turnRequests.some((r) => r.id === id)) errors.push('Resposta a pedido desconhecido.');
   }
   if (state.turn >= PREC_START_TURN) return errors;
-  if (orders.contingente < 0 || orders.contingente > 30 || orders.contingente % CONTINGENTE_STEP !== 0) {
-    errors.push('O contingente deve ser um múltiplo de 5, entre 0 e 30 mil homens.');
+  if (
+    orders.contingente < 0 ||
+    orders.contingente > MAX_CONTINGENTE_PER_TURN ||
+    orders.contingente % CONTINGENTE_STEP !== 0
+  ) {
+    errors.push(`O contingente deve ser um múltiplo de 5, entre 0 e ${MAX_CONTINGENTE_PER_TURN} mil homens.`);
+  }
+  if (
+    orders.contingente > 0 &&
+    state.theatres.angola.tropas + orders.contingente > MAX_TROPAS_ANGOLA
+  ) {
+    errors.push(
+      `O contingente em Angola não pode exceder ${MAX_TROPAS_ANGOLA} mil homens (actual: ${state.theatres.angola.tropas} mil).`,
+    );
   }
   if (!validShares(orders.ramos, BRANCH_KEYS)) errors.push('Os ramos das Forças Armadas têm de somar 100%.');
   if (!validShares(orders.doutrina, DOCTRINE_AXES)) errors.push('A doutrina de emprego tem de somar 100%.');
@@ -613,6 +661,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     if (op.flag && !theatreProfileFor(op.id)) flags[op.flag] = true;
   }
 
+  const startDeficit = deficitQuarters(working);
   const war = resolveAngolaWar({
     tropas: ang.tropas,
     comando: ang.comando,
@@ -628,6 +677,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     r1,
     r2,
     r3,
+    arrears: startDeficit,
   });
 
   ang.controlo = clamp(war.controlo, 8, 98);
@@ -651,9 +701,14 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   const pendingWarnings: string[] = [];
   const gu = { ...working.theatres.guine };
   const guineActive = state.turn >= 6;
+  const guarnicao = Math.max(0, Math.min(1, (ang.tropas - 10) / 35));
   if (guineActive) {
-    gu.guerrilha = clamp(gu.guerrilha + 1.8 + (100 - gu.controlo) * 0.012, 4, 100);
-    gu.controlo = clamp(gu.controlo - (gu.guerrilha > 24 ? 0.9 : 0.4), 8, 98);
+    gu.guerrilha = clamp(
+      gu.guerrilha + 1.8 - guarnicao * 0.5 + (100 - gu.controlo) * 0.012,
+      4,
+      100,
+    );
+    gu.controlo = clamp(gu.controlo + guarnicao * 0.25 - (gu.guerrilha > 24 ? 0.9 : 0.4), 8, 98);
     gu.apoio = clamp(gu.apoio - 0.4, 4, 100);
   }
 
@@ -662,8 +717,16 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   const mozActive = state.turn >= 11;
   if (mozActive) {
     const aguia = mozOps.some((o) => o.id === 'op_aguia');
-    mo.guerrilha = clamp(mo.guerrilha + 1.9 - (aguia ? 0.5 : 0) + (100 - mo.controlo) * 0.012, 4, 100);
-    mo.controlo = clamp(mo.controlo - (mo.guerrilha > 22 ? 0.9 : 0.4) + (aguia ? 0.6 : 0), 8, 98);
+    mo.guerrilha = clamp(
+      mo.guerrilha + 1.9 - (aguia ? 0.5 : 0) - guarnicao * 0.5 + (100 - mo.controlo) * 0.012,
+      4,
+      100,
+    );
+    mo.controlo = clamp(
+      mo.controlo - (mo.guerrilha > 22 ? 0.9 : 0.4) + (aguia ? 0.6 : 0) + guarnicao * 0.25,
+      8,
+      98,
+    );
     mo.apoio = clamp(mo.apoio - 0.5, 4, 100);
   }
 
@@ -676,12 +739,26 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     operationCosts(orders);
   const secretFundsAfter = clamp((working.secretFunds ?? 180) + 35 - operationSecretCosts(orders), 0, 400);
   const warnings: string[] = [...pendingWarnings];
+  const prevDeficitRun = deficitQuarters(working);
+  const deficitRun = reservasAfter < 0 ? prevDeficitRun + 1 : 0;
+  flags.deficitQuarters = deficitRun;
+  const wasCrisis = flags.criseTesouro === true;
+  if ((deficitRun >= 3 && reservasAfter < -1500) || reservasAfter < -4000) {
+    flags.criseTesouro = true;
+    flags.criseFinanceiraHist = true;
+  }
+  if (reservasAfter >= -1000 && deficitRun < 3) delete flags.criseTesouro;
   if (reservasAfter < 0) {
-    const over = Math.min(8, 4 + Math.abs(reservasAfter) / 3000);
+    const over = Math.min(8, 3.5 + Math.abs(reservasAfter) / 3500 + Math.min(1, deficitRun * 0.2));
     meters.economia -= over;
     meters.autoridade -= over * 0.3;
     warnings.push(
-      `As reservas do Tesouro ficaram negativas (${Math.round(reservasAfter)} milhares de contos): crédito caro, cortes e perda de autoridade (Economia −${over.toFixed(1)}, Autoridade −${(over * 0.3).toFixed(1)}).`,
+      `As reservas do Tesouro ficaram negativas (${Math.round(reservasAfter)} milhares de contos, ${deficitRun}.º trimestre consecutivo): crédito caro, cortes e perda de autoridade (Economia −${over.toFixed(1)}, Autoridade −${(over * 0.3).toFixed(1)}).`,
+    );
+  }
+  if (flags.criseTesouro === true && !wasCrisis) {
+    warnings.push(
+      'O Tesouro entrou em crise: salários em atraso, obras paradas e credores à porta. O Governo perde margem política e os quartéis começam a murmurar.',
     );
   }
   if (war.civisMortos > 2400) {
@@ -751,21 +828,58 @@ function clampPct(v: number): number {
 export function convertToPrec(state: GameState): GameState {
   const old = state.sentiments;
   const arrival = typeof state.flags.precChegada === 'string' ? state.flags.precChegada : 'abril';
-  const sentiments: Record<string, number> = {
-    monarquicos: clampPct(18 + ((old.monarquicos ?? 26) - 26) * 0.7),
-    catolicos: clampPct(55 + ((old.catolicos ?? 52) - 52) * 0.7),
-    republicanos: clampPct(
+  const w = warCollapseScore(state);
+  const d = debtSeverity(state);
+  const collapsed = isMilitaryCollapsed(state);
+  const bankrupt = isBankrupt(state);
+  const healthy = state.reservas >= 1500 && !bankrupt;
+  const ci = counterInsurgencyCredit(state);
+  const coercion = coercionRecord(state);
+  const reformReq = reformRequestScore(state);
+  const base = {
+    monarquicos: 18 + ((old.monarquicos ?? 26) - 26) * 0.7,
+    catolicos: 55 + ((old.catolicos ?? 52) - 52) * 0.7,
+    republicanos:
       46 + ((old.republicanos ?? 30) - 30) * 0.6 + (arrival === 'democracia' ? 6 : arrival === 'acordo' ? 3 : 0),
-    ),
-    comunistas: clampPct(44 + ((old.socialistas ?? 24) - 24) * 0.6),
-    conservadores: clampPct(
-      38 + Math.max(0, (old.nacionalistas ?? 58) - 58) * 0.5 + Math.max(0, (old.africanistas ?? 48) - 48) * 0.3,
-    ),
-    retornados: clampPct(42 + Math.max(0, (old.africanistas ?? 48) - 48) * 0.5),
+    comunistas: 44 + ((old.socialistas ?? 24) - 24) * 0.6,
+    conservadores:
+      38 +
+      Math.max(0, (old.nacionalistas ?? 58) - 58) * 0.5 +
+      Math.max(0, (old.africanistas ?? 48) - 48) * 0.3,
+    retornados: 42 + Math.max(0, (old.africanistas ?? 48) - 48) * 0.5,
   };
+  const sentiments: Record<string, number> = {
+    monarquicos: clampPct(base.monarquicos + 6 * w + 4 * d),
+    catolicos: clampPct(base.catolicos + (ci >= 2 ? 2 : 0) - 2 * coercion),
+    republicanos: clampPct(
+      base.republicanos +
+        2 * Math.min(4, reformReq) +
+        2 * ci -
+        26 * w -
+        16 * d +
+        (healthy ? 4 : 0) -
+        (collapsed ? 8 : 0) -
+        2 * coercion,
+    ),
+    comunistas: clampPct(base.comunistas + 10 * w + 8 * d + (collapsed ? 4 : 0) + 2 * coercion),
+    conservadores: clampPct(
+      base.conservadores + 14 * w + 12 * d + (collapsed ? 6 : 0) + 3 * coercion + (bankrupt ? 4 : 0),
+    ),
+    retornados: clampPct(base.retornados + 6 * w + 4 * d),
+  };
+  const legacyFlags: Record<string, number | string | boolean> = {
+    ...state.flags,
+    precAtivo: true,
+    precLegadoGuerra: Math.round(w * 100),
+    precLegadoDivida: Math.round(d * 100),
+    precLegitimidade: legacyLegitimacy(state),
+  };
+  if (collapsed) legacyFlags.precGuerraPerdida = true;
+  if (bankrupt || state.flags.criseTesouro === true) legacyFlags.precCriseFinanceira = true;
+  if (healthy) legacyFlags.precTesouroSaudavel = true;
   return {
     ...state,
-    flags: { ...state.flags, precAtivo: true },
+    flags: legacyFlags,
     sentiments,
     theatres: {
       angola: { ...state.theatres.angola, active: false },
@@ -788,6 +902,27 @@ function resolvePrecTurn(state: GameState, orders: Orders): { state: GameState; 
     working = applyEffect(working, opt.effects);
     working = applyEffect(working, { flags: { [`ans_${req.id}`]: opt.id } });
     committedItems.push({ title: req.title, answer: opt.label, cost: opt.cost });
+  }
+  if (state.turn === LAST_TURN) {
+    working = { ...working, flags: { ...working.flags } };
+    normalizePrecFinalFlags(working.flags);
+    const labelFor = (reqId: string, optId: string): string | undefined => {
+      const req = turnRequests.find((r) => r.id === reqId);
+      return req?.options.find((o) => o.id === optId)?.label;
+    };
+    const setItem = (reqId: string, optId: string): void => {
+      const req = turnRequests.find((r) => r.id === reqId);
+      const item = req ? committedItems.find((x) => x.title === req.title) : undefined;
+      const label = labelFor(reqId, optId);
+      if (item && label) item.answer = label;
+    };
+    const f = working.flags;
+    if (f.precConstituicaoConservadora === true) setItem('req_prec_constituicao', 'revisao');
+    else if (f.precConstituicaoRevolucionaria === true) setItem('req_prec_constituicao', 'revolucionaria');
+    else if (f.precConstituicaoCompromisso === true) setItem('req_prec_constituicao', 'compromisso');
+    if (f.precPresidenteForte === true) setItem('req_prec_presidencia', 'presidente');
+    else if (f.precTutelaMilitar === true) setItem('req_prec_presidencia', 'tutela');
+    else if (f.precEleicoes1976 === true) setItem('req_prec_presidencia', 'eleicoes');
   }
   const committed = requestCommitment(orders);
   const meters: Record<MeterKey, number> = { ...working.meters };
@@ -868,6 +1003,7 @@ interface WarInput {
   r1: number;
   r2: number;
   r3: number;
+  arrears?: number;
 }
 
 interface WarOutput {
@@ -909,19 +1045,24 @@ export function resolveAngolaWar(inp: WarInput): WarOutput {
   const opsBonusRaw = inp.ops.reduce((s, o) => s + o.effortBonus, 0);
   const opsFactor = inp.ramos.fuzileiros >= 40 ? 1.15 : 1;
   const opsBonus = opsBonusRaw * (0.75 + 0.5 * fit) * opsFactor;
-  const effort = effortBase + opsBonus;
+  const arrears = Math.max(0, Math.min(4, inp.arrears ?? 0));
+  const effort = (effortBase + opsBonus) * (1 - 0.06 * arrears);
 
   const exter = [0, 0.25, 0.6, 0.8, 1.2, 1.5, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9][Math.min(Math.max(inp.turn, 0), 14)] ?? 1.9;
 
   const growth =
-    (2.3 + (100 - inp.controlo) * 0.05 + (100 - inp.apoio) * 0.035 + (inp.guerrilha < 55 ? 1.0 : 0)) *
-    (1 + exter * 0.5);
+    (1.8 + (100 - inp.controlo) * 0.024 + (100 - inp.apoio) * 0.018 + (inp.guerrilha < 55 ? 0.9 : 0)) *
+    (1 + exter * 0.40);
   const attrition = effort * 0.2;
   const gDelta = clamp(growth - attrition, -10, 10);
   const guerrilha = clamp(inp.guerrilha + gDelta, 4, 100);
 
   const cDelta = clamp(
-    effort * 0.21 * control * (0.5 + (0.5 * (100 - inp.controlo)) / 100) - guerrilha * 0.075 - (100 - inp.apoio) * 0.028 + 0.1 + (inp.ops.length > 0 ? 0.3 : 0),
+    effort * 0.14 * control * (0.5 + (0.5 * (100 - inp.controlo)) / 100) -
+      guerrilha * 0.055 -
+      (100 - inp.apoio) * 0.023 +
+      0.06 +
+      (inp.ops.length > 0 ? 0.3 : 0),
     -7,
     7,
   );
@@ -931,7 +1072,7 @@ export function resolveAngolaWar(inp: WarInput): WarOutput {
   const aDeltaRaw =
     apoioDoc +
     (inp.doutrina.psicossocial >= 30 ? 0.3 : 0) -
-    guerrilha * 0.035 -
+    guerrilha * 0.022 -
     (opCiv > 300 ? 1.0 : 0) -
     (movel > 0.55 && inp.tropas > 25 ? 0.3 : 0);
   const aDelta = clamp(aDeltaRaw, -8, 8);

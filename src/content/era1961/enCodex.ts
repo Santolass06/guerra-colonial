@@ -193,7 +193,7 @@ export const EN_CODEX: Record<string, EnCodexEntry> = {
     name: 'MPLA',
     kicker: 'Popular Movement for the Liberation of Angola (Movimento Popular de Libertação de Angola)',
     paragraphs: [
-      'Founded in 1956, with [[neto|Agostinho Neto]] among its leading figures, it claims the attacks of 4 February 1961 in Luanda as the start of the armed struggle.',
+      'Founded in 1956, with Agostinho Neto among its leading figures, the MPLA claims the attacks of 4 February 1961 in Luanda as the start of the armed struggle.',
       'In 1962 it was divided and rebuilding; it sought to establish itself in the Dembos and in Cabinda and maintained networks in Luanda. Its main external base was the Congo-Léopoldville.',
     ],
   },

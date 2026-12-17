@@ -2,45 +2,15 @@ import {
   advanceScene, afterReport, chooseOption, createInitialState, currentScene, emptyOrders,
   enterScenes, resolveTurn, startPrologue, validateOrders, LAST_TURN, PREC_START_TURN, LEGACY_LAST_TURN, nextTheatreCue,
 } from '../../src/sim/engine';
-import { METER_KEYS, BRANCH_KEYS, DOCTRINE_AXES, type GameState, type Orders } from '../../src/sim/types';
+import { METER_KEYS, type GameState } from '../../src/sim/types';
 import { requestsForTurn } from '../../src/content/era1961/requests';
 import { OPERATIONS, MAX_OPERATIONS, operationAvailable } from '../../src/content/era1961/operations';
 import { mulberry32 } from '../../src/sim/rng';
+import { randomInt, randomOrdersFor } from './random-orders';
 import { coupRisk, computeEndingId, reformScore, hardScore, interimOutcome } from '../../src/content/era1961/endings';
 import { isValidGameState } from '../../src/sim/persist';
 
-function randomInt(rng: () => number, maxInclusive: number): number {
-  return Math.floor(rng() * (maxInclusive + 1));
-}
-function randomShares(rng: () => number, keys: readonly string[]): Record<string, number> {
-  const cuts: number[] = [];
-  for (let i = 0; i < keys.length - 1; i++) cuts.push(randomInt(rng, 20));
-  cuts.sort((a, b) => a - b);
-  const parts: number[] = [];
-  let prev = 0;
-  for (const c of cuts) { parts.push((c - prev) * 5); prev = c; }
-  parts.push((20 - prev) * 5);
-  const rec: Record<string, number> = {};
-  keys.forEach((k, i) => (rec[k] = parts[i]));
-  return rec;
-}
-function randomOrders(s: GameState, rng: () => number): Orders {
-  const o = emptyOrders();
-  for (const req of requestsForTurn(s.turn)) {
-    o.answers[req.id] = req.options[randomInt(rng, req.options.length - 1)].id;
-  }
-  o.contingente = randomInt(rng, 6) * 5;
-  o.ramos = randomShares(rng, BRANCH_KEYS) as Orders['ramos'];
-  o.doutrina = randomShares(rng, DOCTRINE_AXES) as Orders['doutrina'];
-  const tropas = s.theatres.angola.tropas + o.contingente;
-  const avail = OPERATIONS.filter((op) => operationAvailable(op, s.turn, tropas, s.flags, o));
-  const picks: string[] = [];
-  const max = Math.min(MAX_OPERATIONS, avail.length);
-  const want = max > 0 ? randomInt(rng, max) : 0;
-  for (let i = 0; i < want; i++) picks.push(avail[i].id);
-  o.operacoes = picks;
-  return o;
-}
+// randomOrdersFor is imported from ./random-orders (budget-aware random staff work).
 
 export interface RunResult {
   seed: number;
@@ -103,7 +73,7 @@ export function runRandom(seed: number): RunResult {
       if (++guard > 40) throw new Error('stuck in scenes');
     }
     if (t >= 0) {
-      const o = randomOrders(s, rng);
+      const o = randomOrdersFor(s, mulberry32(seed * 104729 + s.turn * 17 + 7), seed);
       for (const [rid, oid] of Object.entries(o.answers)) requestsPicked[rid] = oid;
       const errs = validateOrders(s, o);
       if (errs.length) throw new Error(`invalid random orders seed ${seed} t${t}: ${errs.join(' ')}`);

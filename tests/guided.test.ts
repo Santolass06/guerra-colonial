@@ -193,6 +193,11 @@ describe('guided mode ("A História Original")', () => {
     expect(state.guided).toBe(true);
     expect(state.reports).toHaveLength(35);
     expect(state.endingId).toBe('democracia1976');
+    expect(state.flags.precGuerraPerdida).toBeUndefined();
+    expect(state.flags.precCriseFinanceira).toBeUndefined();
+    expect(Number(state.flags.precLegitimidade)).toBeGreaterThanOrEqual(55);
+    expect(state.reservas).toBeGreaterThan(0);
+    expect(state.theatres.angola.controlo).toBeGreaterThan(50);
     expect(scenesSeen.length).toBeGreaterThanOrEqual(80);
     expect(scenesSeen.every((id) => !ALT_IDS.has(id))).toBe(true);
     expect(state.history.length).toBe(scenesSeen.length);

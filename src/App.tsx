@@ -37,6 +37,9 @@ import { theatreProfileFor } from './content/era1961/theatre';
 import { ReportView } from './ui/ReportView';
 import { Modal } from './ui/Modal';
 import { I18nProvider, translate, type I18nKey, type Lang } from './i18n';
+import { FONT_SCALE_DEFAULT, atMaxFontScale, atMinFontScale, clampFontScale, stepFontScale } from './ui/textScale';
+import { endingInLang, sceneInLang } from './content/era1961/en';
+import { periodInLang, shortInLang } from './ui/turnLabels';
 
 const SAVE_KEY = 'guerra-colonial-save-v1';
 const GUIDED_SAVE_KEY = 'guerra-colonial-guided-v1';
@@ -56,7 +59,7 @@ function loadSettings(): Settings {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return DEFAULT_SETTINGS;
     const parsed = JSON.parse(raw) as Partial<Settings> & { audio?: Partial<AudioSettings> };
-    const fontScale = typeof parsed.fontScale === 'number' ? Math.max(0.88, Math.min(1.34, parsed.fontScale)) : 1;
+    const fontScale = typeof parsed.fontScale === 'number' ? clampFontScale(parsed.fontScale) : FONT_SCALE_DEFAULT;
     return {
       fontScale,
       reduceMotion: parsed.reduceMotion === true,
@@ -164,12 +167,14 @@ export default function App() {
         return en ? 'Prologue. Opening letter from the office.' : 'Prólogo. Carta de abertura do gabinete.';
       case 'scene': {
         const sc = currentScene(state);
-        return sc ? (en ? `Scene: ${sc.title}. ${sc.dateLabel}.` : `Cena: ${sc.title}. ${sc.dateLabel}.`) : en ? 'Scene in progress.' : 'Cena em curso.';
+        if (!sc) return en ? 'Scene in progress.' : 'Cena em curso.';
+        const loc = en ? sceneInLang(sc, 'en').scene : sc;
+        return en ? `Scene: ${loc.title}. ${loc.dateLabel}.` : `Cena: ${loc.title}. ${loc.dateLabel}.`;
       }
       case 'briefing':
-        return `${en ? 'Opening of the period' : 'Abertura do trimestre'}: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
+        return `${en ? 'Opening of the period' : 'Abertura do trimestre'}: ${periodInLang(TURN_INFO[Math.max(0, state.turn)].period, settings.lang)}.`;
       case 'warroom': {
-        const period = TURN_INFO[Math.max(0, state.turn)].short;
+        const period = shortInLang(TURN_INFO[Math.max(0, state.turn)].short, settings.lang);
         if (state.guided) {
           return en
             ? `Guided council: History follows its course in ${period}.`
@@ -178,7 +183,7 @@ export default function App() {
         return en ? `Council table: decisions for ${period}.` : `Mesa do Conselho: decisões do trimestre ${period}.`;
       }
       case 'report':
-        return `${en ? 'Situation report' : 'Relatório de situação'}: ${TURN_INFO[Math.max(0, state.turn)].period}.`;
+        return `${en ? 'Situation report' : 'Relatório de situação'}: ${periodInLang(TURN_INFO[Math.max(0, state.turn)].period, settings.lang)}.`;
       case 'theatre': {
         const cue = state.theatreQueue[0];
         const profile = cue ? theatreProfileFor(cue.opId) : undefined;
@@ -190,7 +195,8 @@ export default function App() {
             : 'Teatro de Operações.';
       }
       case 'epilogue': {
-        const e = getEnding((state.endingId ?? 'abril') as EndingId, state);
+        const rawEnding = getEnding((state.endingId ?? 'abril') as EndingId, state);
+        const e = en ? endingInLang(rawEnding, rawEnding.id as EndingId, 'en').ending : rawEnding;
         return `${en ? 'Epilogue' : 'Epílogo'}: ${e.title}.`;
       }
     }
@@ -201,18 +207,15 @@ export default function App() {
   }, [liveMessage]);
 
   // Move scroll and keyboard focus to the new main heading on every major transition.
+  // Overlay open/close is deliberately excluded so Modal can restore focus to its trigger.
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-    if (overlayOpen) return;
-    const id = window.setTimeout(() => {
-      const h = document.querySelector<HTMLElement>('main h1');
-      if (h) {
-        h.setAttribute('tabindex', '-1');
-        h.focus({ preventScroll: true });
-      }
-    }, 40);
-    return () => window.clearTimeout(id);
-  }, [state.phase, state.turn, state.sceneIndex, overlayOpen]);
+    const h = document.querySelector<HTMLElement>('main h1');
+    if (h) {
+      h.setAttribute('tabindex', '-1');
+      h.focus({ preventScroll: true });
+    }
+  }, [state.phase, state.turn, state.sceneIndex, atMenu]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -311,8 +314,8 @@ export default function App() {
     audioDirector.unlock();
     sfx('paper');
     persist(state);
-    showToast('Progresso guardado');
-  }, [persist, state, showToast]);
+    showToast(translate(settings.lang, 'tb.saved'));
+  }, [persist, state, showToast, settings.lang]);
 
   const goMenu = useCallback(() => {
     audioDirector.unlock();
@@ -472,21 +475,35 @@ export default function App() {
               <button
                 type="button"
                 className="btn-ghost-dark"
-                onClick={() => setSettings((s) => ({ ...s, fontScale: Math.max(0.9, Math.round((s.fontScale - 0.08) * 100) / 100) }))}
+                onClick={() => setSettings((s) => ({ ...s, fontScale: stepFontScale(s.fontScale, -1) }))}
                 aria-label={tr('set.dec')}
+                disabled={atMinFontScale(settings.fontScale)}
+                data-testid="font-dec"
               >
                 A−
               </button>
-              <span className="setting-value" aria-live="polite">
+              <span className="setting-value" aria-live="polite" data-testid="font-scale-value">
                 {Math.round(settings.fontScale * 100)}%
               </span>
               <button
                 type="button"
                 className="btn-ghost-dark"
-                onClick={() => setSettings((s) => ({ ...s, fontScale: Math.min(1.32, Math.round((s.fontScale + 0.08) * 100) / 100) }))}
+                onClick={() => setSettings((s) => ({ ...s, fontScale: stepFontScale(s.fontScale, 1) }))}
                 aria-label={tr('set.inc')}
+                disabled={atMaxFontScale(settings.fontScale)}
+                data-testid="font-inc"
               >
                 A+
+              </button>
+              <button
+                type="button"
+                className="btn-ghost-dark font-reset"
+                onClick={() => setSettings((s) => ({ ...s, fontScale: FONT_SCALE_DEFAULT }))}
+                aria-label={tr('set.reset')}
+                disabled={settings.fontScale === FONT_SCALE_DEFAULT}
+                data-testid="font-reset"
+              >
+                100%
               </button>
             </div>
           </div>
@@ -575,6 +592,7 @@ export default function App() {
               type="button"
               className="btn-ghost-dark"
               onClick={() => {
+                setSettingsOpen(false);
                 if (state.guided) {
                   audioDirector.unlock();
                   sfx('modal');
@@ -630,6 +648,8 @@ export default function App() {
               <p className="help-note">{tr('help.textsP')}</p>
               <h3>{tr('help.portraits')}</h3>
               <p className="help-note">{tr('help.portraitsP')}</p>
+              <h3>{tr('help.languageTitle')}</h3>
+              <p className="help-note">{tr('help.language')}</p>
             </div>
           </div>
           <p className="settings-note">{tr('credits.helpNote')}</p>
@@ -686,6 +706,7 @@ export default function App() {
           onGuided={startGuided}
           onOpenArchive={() => openArchive(null)}
           onOpenSettings={openSettings}
+          onOpenHelp={openHelp}
           onOpenCredits={openCredits}
         />
         {overlays}
@@ -697,7 +718,7 @@ export default function App() {
     <I18nProvider lang={settings.lang}>
     <div className={`app app-${state.phase}`}>
       <a className="skip-link" href="#main-content">
-        Saltar para o conteúdo principal
+        {tr('a11y.skip')}
       </a>
       {liveRegion}
       <TopBar
@@ -729,7 +750,12 @@ export default function App() {
         ))}
       {state.phase === 'report' && lastReport && <ReportView state={state} report={lastReport} onNext={onNextTurn} />}
       {state.phase === 'theatre' && (
-        <TheatreView state={state} onNext={onNextTheatre} onOpenTerm={(id) => openArchive(id)} />
+        <TheatreView
+          key={state.theatreQueue[0] ? `${state.theatreQueue[0].opId}:${state.theatreQueue[0].sceneId}:${state.theatreQueue[0].phaseIndex}` : 'theatre'}
+          state={state}
+          onNext={onNextTheatre}
+          onOpenTerm={(id) => openArchive(id)}
+        />
       )}
       {state.phase === 'epilogue' && (
         <EpilogueScreen

@@ -12,14 +12,19 @@ import {
   estimatedReservesAfter,
   nextTheatreCue,
   resolveTurn,
+  resolveAngolaWar,
   startPrologue,
+  troopUpkeepCost,
   validateOrders,
   STATE_VERSION,
   LAST_TURN,
+  MAX_CONTINGENTE_PER_TURN,
+  MAX_TROPAS_ANGOLA,
   baseNet,
   BASE_NET,
 } from '../src/sim/engine';
-import { requestsForTurn } from '../src/content/era1961/requests';
+import { requestsForTurn, REQUESTS } from '../src/content/era1961/requests';
+import { isBankrupt, debtSeverity, legacyLegitimacy, warCollapseScore, isMilitaryCollapsed, counterInsurgencyCredit, coercionRecord } from '../src/sim/legacy';
 import { METER_KEYS, type DoctrineAxis, type GameState, type Orders } from '../src/sim/types';
 import { computeEndingId, computeSuccessor, coupRisk, interimOutcome, reformScore } from '../src/content/era1961/endings';
 import { PREC_ENDING_IDS } from '../src/content/era1974/endings';
@@ -216,10 +221,8 @@ describe('simulation core', () => {
       let o: Orders;
       if (turn === 0) o = orders({ doutrina: 'movel', contingente: 15 });
       else if (turn === 1) {
-        o = orders({ doutrina: 'movel', contingente: 10, operacao: s.theatres.angola.tropas + 10 >= 12 ? 'op_norte' : null });
-      } else if (turn === 4) {
-        o = orders({ doutrina: 'ocupacao', contingente: 10, operacao: s.theatres.angola.tropas + 10 >= 20 ? 'op_fronteira' : null });
-      } else o = orders({ doutrina: 'ocupacao', contingente: 10 });
+        o = orders({ doutrina: 'movel', contingente: 5, operacao: s.theatres.angola.tropas + 5 >= 12 ? 'op_norte' : null });
+      } else o = orders({ doutrina: 'ocupacao', contingente: 0 });
       for (const req of requestsForTurn(turn)) o.answers[req.id] = req.options[0].id;
       return o;
     };
@@ -496,8 +499,8 @@ describe('simulation core', () => {
     s = runScenes(s, {});
     s = enterScenes(s, 0);
     s = runScenes(s, {});
-    const spent = { ...s, reservas: -50 };
-    const res = resolveTurn(spent, withAnswers(spent, orders({ contingente: 30 })));
+    const spent = { ...s, reservas: -2000 };
+    const res = resolveTurn(spent, withAnswers(spent, orders({ contingente: 15 })));
     expect(res.report.warnings.some((w) => w.includes('reservas'))).toBe(true);
   });
 
@@ -510,8 +513,169 @@ describe('simulation core', () => {
     expect(Object.keys(restored.theatres)).toEqual(['angola', 'guine', 'mocambique']);
   });
 
-  it('exposes expected scene ids per turn', () => {
-    expect(SCENES.filter((s) => s.turn === -1)).toHaveLength(1);
+
+describe('balance H1 mechanics', () => {
+  const warState = (): GameState => {
+    let s = startPrologue(createInitialState());
+    s = enterScenes(s, -1);
+    s = runScenes(s, {});
+    s = enterScenes(s, 0);
+    return runScenes(s, {});
+  };
+
+  it('prices the Angola contingent with progressive upkeep tiers and caps it', () => {
+    expect(troopUpkeepCost(0)).toBe(0);
+    expect(troopUpkeepCost(25)).toBe(200);
+    expect(troopUpkeepCost(40)).toBe(350);
+    expect(troopUpkeepCost(60)).toBe(590);
+    expect(troopUpkeepCost(64)).toBe(670);
+    expect(MAX_CONTINGENTE_PER_TURN).toBe(15);
+    expect(MAX_TROPAS_ANGOLA).toBe(60);
+    const s = warState();
+    expect(validateOrders(s, withAnswers(s, orders({ contingente: 20 }))).length).toBeGreaterThan(0);
+    expect(validateOrders(s, withAnswers(s, orders({ contingente: 7 }))).length).toBeGreaterThan(0);
+    const nearCap = { ...s, theatres: { ...s.theatres, angola: { ...s.theatres.angola, tropas: 50 } } };
+    expect(validateOrders(nearCap, withAnswers(nearCap, orders({ contingente: 15 }))).some((e) => e.includes('60'))).toBe(true);
+    expect(validateOrders(nearCap, withAnswers(nearCap, orders({ contingente: 10 })))).toEqual([]);
+    const overCap = { ...s, theatres: { ...s.theatres, angola: { ...s.theatres.angola, tropas: 64 } } };
+    expect(validateOrders(overCap, withAnswers(overCap, orders({ contingente: 0 })))).toEqual([]);
+  });
+
+  it('tracks consecutive deficit quarters, crisis clearance and bankruptcy without a death spiral', () => {
+    const s = warState();
+    const flags: Record<string, number | string | boolean> = {};
+    for (let quarter = 1; quarter <= 3; quarter++) {
+      const deficitState: GameState = {
+        ...s,
+        phase: 'warroom',
+        turn: 0,
+        reservas: -2100,
+        flags: { ...flags },
+      };
+      const res = resolveTurn(deficitState, withAnswers(deficitState, orders({ contingente: 0 }), 'nao'));
+      expect(res.state.reservas).toBeLessThan(-1000);
+      expect(res.state.flags.deficitQuarters).toBe(quarter);
+      if (quarter < 3) expect(res.state.flags.criseTesouro).toBeUndefined();
+      else {
+        expect(res.state.flags.criseTesouro).toBe(true);
+        expect(res.state.flags.criseFinanceiraHist).toBe(true);
+        expect(isBankrupt(res.state)).toBe(true);
+        expect(res.report.warnings.some((w) => w.includes('crise'))).toBe(true);
+      }
+      expect(res.report.warnings.some((w) => w.includes('trimestre consecutivo'))).toBe(true);
+      flags.deficitQuarters = res.state.flags.deficitQuarters as number;
+      flags.criseTesouro = res.state.flags.criseTesouro as boolean;
+      flags.criseFinanceiraHist = res.state.flags.criseFinanceiraHist as boolean;
+    }
+    const clearedState: GameState = {
+      ...s,
+      phase: 'warroom',
+      turn: 0,
+      reservas: 2000,
+      flags: { criseTesouro: true, criseFinanceiraHist: true, deficitQuarters: 3 },
+    };
+    const cleared = resolveTurn(clearedState, withAnswers(clearedState, orders({ contingente: 0 }), 'nao'));
+    expect(cleared.state.flags.criseTesouro).toBeUndefined();
+    expect(cleared.state.flags.criseFinanceiraHist).toBe(true);
+    expect(cleared.state.flags.deficitQuarters).toBe(0);
+    expect(isBankrupt(cleared.state)).toBe(false);
+    const deepDebt = { ...clearedState, reservas: -4500, flags: {} };
+    expect(isBankrupt(deepDebt)).toBe(true);
+    expect(debtSeverity(deepDebt)).toBeGreaterThan(0.5);
+    expect(coupRisk({ ...s, reservas: -100, flags: { deficitQuarters: 2 } })).toBeGreaterThan(
+      coupRisk({ ...s, reservas: 100, flags: {} }),
+    );
+  });
+
+  it('applies survived-deficit arrears to war effort (max -24%) and garrison effects on Guinea/Mozambique', () => {
+    const base = {
+      tropas: 25,
+      comando: 60,
+      equipamento: 40,
+      controlo: 70,
+      guerrilha: 30,
+      apoio: 50,
+      ramos: { exercito: 60, forcaAerea: 20, fuzileiros: 20 },
+      doutrina: { mobilidade: 40, ocupacao: 40, psicossocial: 20 },
+      ops: [],
+      turn: 10,
+      flags: {},
+      r1: 1,
+      r2: 1,
+      r3: 1,
+    };
+    const noArrears = resolveAngolaWar({ ...base, arrears: 0 });
+    const deepArrears = resolveAngolaWar({ ...base, arrears: 4 });
+    expect(deepArrears.effort).toBeCloseTo(noArrears.effort * 0.76, 6);
+    const passiveState = {
+      ...warState(),
+      turn: 6,
+      theatres: { ...warState().theatres, angola: { ...warState().theatres.angola, tropas: 5 } },
+    };
+    const passive = resolveTurn(passiveState, withAnswers(passiveState, orders({ contingente: 0 }), 'nao'));
+    const deployedState = {
+      ...warState(),
+      turn: 6,
+      theatres: { ...warState().theatres, angola: { ...warState().theatres.angola, tropas: 45 } },
+    };
+    const deployed = resolveTurn(deployedState, withAnswers(deployedState, orders({ contingente: 0 }), 'nao'));
+    expect(deployed.state.theatres.guine.controlo).toBeGreaterThanOrEqual(passive.state.theatres.guine.controlo);
+    expect(deployed.state.theatres.mocambique.controlo).toBeGreaterThanOrEqual(passive.state.theatres.mocambique.controlo);
+  });
+
+  it('scales legacy request costs x1.5 to 5 and keeps every numeric label/summary coherent', () => {
+    const legacy = REQUESTS.filter((r) => r.turn < 30);
+    let maxTotal = 0;
+    let firstTotal = 0;
+    let minTotal = 0;
+    for (const req of legacy) {
+      const costs = req.options.map((o) => o.cost);
+      maxTotal += Math.max(...costs);
+      firstTotal += costs[0];
+      minTotal += Math.min(...costs);
+      for (const opt of req.options) {
+        expect(opt.cost % 5).toBe(0);
+        const labelMatch = opt.label.match(/(\d+)\s+milhares/);
+        if (labelMatch) expect(Number(labelMatch[1]), `${req.id}:${opt.id} label`).toBe(opt.cost);
+      }
+      const summaryMatch = req.summary.match(/(\d+)\s+milhares/);
+      if (summaryMatch) expect(Number(summaryMatch[1]), `${req.id} summary`).toBe(Math.max(...costs));
+    }
+    expect(maxTotal).toBe(5315);
+    expect(firstTotal).toBe(5315);
+    expect(minTotal).toBe(0);
+    for (const req of REQUESTS.filter((r) => r.turn >= 30)) {
+      for (const opt of req.options) expect(opt.cost).toBe(0);
+    }
+  });
+
+  it('credits counter-insurgency operations and records coercion for PREC politics', () => {
+    const base = { ...warState(), flags: {} };
+    expect(counterInsurgencyCredit(base)).toBe(0);
+    const ci = {
+      ...base,
+      flags: { aldeamentos: true, africanizacao: true, guinePatrulhasFeita: true, sectorF: true, sanzalasFeita: true },
+    };
+    expect(counterInsurgencyCredit(ci)).toBe(4);
+    expect(counterInsurgencyCredit({ ...base, flags: { sanzalasFeita: true } })).toBe(1);
+    expect(reformScore(ci)).toBeGreaterThan(reformScore(base));
+    expect(coercionRecord(base)).toBe(0);
+    const coercive = {
+      ...base,
+      flags: { maroscaFeita: true, comandosFeito: true, marVerdeExposto: true },
+    };
+    expect(coercionRecord(coercive)).toBe(3);
+    const collapsed = {
+      ...base,
+      theatres: { ...base.theatres, angola: { ...base.theatres.angola, controlo: 12, guerrilha: 90 } },
+    };
+    expect(warCollapseScore(collapsed)).toBeGreaterThan(0.2);
+    expect(isMilitaryCollapsed(collapsed)).toBe(true);
+    expect(legacyLegitimacy(collapsed)).toBeLessThan(legacyLegitimacy(base));
+  });
+});
+
+  it('exposes expected scene ids per turn', () => {    expect(SCENES.filter((s) => s.turn === -1)).toHaveLength(1);
     expect(SCENES.filter((s) => s.turn === 0)).toHaveLength(4);
     expect(SCENES.filter((s) => s.turn === 1)).toHaveLength(4);
     expect(SCENES.filter((s) => s.turn === 2)).toHaveLength(4);

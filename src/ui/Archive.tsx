@@ -60,7 +60,7 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
     <Modal labelledBy="archive-title" onClose={onClose} className="archive-modal" testId="archive-modal">
       <div className="archive-head">
         <div>
-          <p className="section-eyebrow">Arquivo</p>
+          <p className="section-eyebrow">{t('arc.eyebrow')}</p>
           <h2 className="archive-title" id="archive-title">
             {t('arc.title')}
           </h2>
@@ -125,7 +125,12 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
                 <p className="media-credit-title">{t('arc.sources')}</p>
                 {selected.media.map((m) => (
                   <p key={m.url} className="media-credit-item">
-                    <a href={m.url} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={m.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${m.label} (${t('credits.newTab')})`}
+                    >
                       {m.label} ↗
                     </a>
                     <span>{m.credit}</span>

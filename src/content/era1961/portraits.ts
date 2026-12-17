@@ -498,7 +498,6 @@ export const CODEX_PORTRAITS: Record<string, string> = {
   vassalo: 'vassalo',
   roberto: 'roberto',
   cabral: 'cabral',
-  neto: 'neto',
   aide: 'aide',
   secretary: 'secretary',
   tavares: 'tavares',
