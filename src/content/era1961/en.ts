@@ -1601,6 +1601,312 @@ export const EN_SCENES: Record<string, EnScene> = {
       line: 'Mr President, Operation Águia has ended without a decisive battle. The Maconde plateau remains to be won.',
     },
   },
+  t14_udi: {
+    title: 'The Eleventh of November',
+    eyebrow: 'Salisbury · London · New York',
+    dateLabel: '11 November 1965',
+    blocks: [
+      '11 November 1965. Ian Smith unilaterally declares Rhodesia’s independence. The United Kingdom speaks of sanctions, oil and a naval blockade on the Beira channel; Lisbon refuses to join, swaps London for Salisbury and draws closer to Pretoria. On 23 November, the Security Council approves Resolution 218, condemning Portugal once again — seven votes in favour, four abstentions.',
+      'RESOLUTION 218 (1965) — “… deplores the attitude of Portugal, considers that the situation in the territories under its administration constitutes a threat to international peace and security and calls upon all States to refrain from providing assistance that would enable Portugal to continue its policy.”',
+      'Mr President, London wants us to join the sanctions against Rhodesia. If we do, we lose the Mozambique corridor and are left at the mercy of a Government that has already condemned us at the UN. If we refuse, we end up closer to Salisbury and further from London.',
+      'On 7 November, the National Union won every seat in the National Assembly. In Mozambique, the border with Rhodesia is the only road still linking the North to the sea without passing through adversaries. In Lisbon, nobody wants to lose that road.',
+    ],
+    choices: {
+      recusar_sancoes: {
+        label: 'Refuse the sanctions against Rhodesia and keep Mozambique’s borders open.',
+        outcome:
+          'Portugal refuses to join the sanctions and keeps oil and goods flowing through Mozambique. In London, the six-century-old alliance is reduced to words; in Salisbury and Pretoria, Lisbon gains friends who will not defend it at the UN. Resolution 218 is filed away without an answer.',
+      },
+      aderir: {
+        label: 'Join the sanctions and the Beira patrol, alongside London.',
+        outcome:
+          'Against the hardliners and against the interests of the Mozambique corridor, Portugal joins the sanctions. London expresses its thanks in discreet notes; in New York, the Portuguese delegation is no longer completely alone. In Mozambique, the troops now have to watch the western border as well, and the settlers speak of betrayal.',
+      },
+      mediar: {
+        label: 'Offer discreet mediation between London and Salisbury, without sanctions or a break.',
+        outcome:
+          'Lisbon offers itself as a discreet intermediary between London and Salisbury. Neither London nor Salisbury takes the offer seriously; in New York, the Portuguese delegation avoids the worst of Resolution 218. In Mozambique, nothing changes: the border stays open and the war goes on.',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, Rhodesia’s UDI and Resolution 218 are on your desk. London awaits an answer; so does Salisbury.',
+    },
+  },
+  t15_unita: {
+    title: 'UNITA is born in Moxico',
+    eyebrow: 'Moxico · Eastern Angola',
+    dateLabel: 'March 1966',
+    blocks: [
+      'March 1966. In Tchocué do Muangai, in Moxico, Jonas Savimbi and a group of dissidents from the FNLA and the MPLA found UNITA. The PIDE confirms the creation of the movement on 11 April. Eastern Angola, until now crossed only by small guerrilla groups, now has a third movement.',
+      'PIDE REPORT — “Savimbi’s group has established itself in the East, with support from bases abroad and contact with the Ovimbundu populations. It lacks the strength of the FNLA and the organisation of the MPLA, but it knows the bush and speaks the language of the land.”',
+      'Mr President, UNITA is a split among enemies. It may be a relief — or a third Army fighting in the East. The Governor of Angola asks for roads and garrisons before the movement takes root.',
+    ],
+    choices: {
+      ignorar: {
+        label: 'Ignore UNITA: it is a split among enemies who will destroy one another.',
+        outcome:
+          'The Government decides not to attach importance to the split. In the following months, UNITA settles in the villages of Moxico, opens schools and promises justice; in Lisbon, it is still described in reports as a “group of bandits”.',
+      },
+      canal: {
+        label: 'Open a discreet channel to Savimbi to split him from the FNLA and the MPLA.',
+        outcome:
+          'Through a trader from the East, Lisbon sends signals to Savimbi: money, weapons and tolerance in exchange for fighting the FNLA and the MPLA. The channel remains secret; the intelligence services call it “the card of the East”.',
+      },
+      reforcar_leste: {
+        label: 'Reinforce the East: roads, garrisons and administration before UNITA grows.',
+        outcome:
+          'Engineers, two platoons and money for roads head to the East. The Governor of Angola writes that UNITA no longer finds villages without an administrator; in Lisbon, the Treasury pays the bill.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, UNITA has established itself in Moxico. The Governor of Angola asks for roads and garrisons for the East.',
+    },
+  },
+  t16_recrutas: {
+    title: 'Troops from the land',
+    eyebrow: 'City Palace · Luanda and Lisbon',
+    dateLabel: 'June 1966',
+    blocks: [
+      '1966. The war enters its sixth year and the Army begins recruiting soldiers from the land in Angola: from about a quarter of the effective strength, Africans will come to make up more than a third. At the same time, Finance is studying the Transactions Tax (IT) to finance the military effort Overseas.',
+      'The officers are divided: some say Angolan soldiers know the terrain and the languages; others recall that, in 1961, many deserted or changed sides. In Lisbon, the country emigrates to escape conscription.',
+    ],
+    choices: {
+      recrutar: {
+        label: 'Bet on local recruitment: more Angolan soldiers, corporals and sergeants from the land.',
+        outcome:
+          'New companies of Angolan soldiers are formed, along with the first promotions of corporals and sergeants from the land. The Army gains interpreters and guides; some metropolitan officers grumble, but the columns begin to move faster.',
+      },
+      imposto: {
+        label: 'Create the Transactions Tax to finance the Overseas.',
+        outcome:
+          'The Transactions Tax comes into force: a small levy on every purchase, collected without much fuss, which brings the Treasury another 120 thousand contos a quarter for the war. The country pays for the war without noticing — or notices, and keeps quiet.',
+      },
+      nenhum: {
+        label: 'Keep the Army as it is: no recruits from the land and no new taxes.',
+        outcome:
+          'Nothing changes: local recruitment continues slowly and Finance creates no taxes. In Lisbon, trade breathes; in eastern Angola, the columns still need guides they do not have.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, local recruitment and the transactions tax are on your desk. Finance awaits your word.',
+    },
+  },
+  t17_226: {
+    title: 'Resolution 226',
+    eyebrow: 'Security Council · New York',
+    dateLabel: '14 October 1966',
+    blocks: [
+      '14 October 1966. The United Nations Security Council adopts Resolution 226 on the territories under Portuguese administration, reaffirming its condemnation of Portugal’s overseas policy and calling on States not to provide assistance to the war effort.',
+      'Mr President, Resolution 226 tells us nothing new: it is the same condemnation with another number. If we respond with a gesture, the allies breathe and the Africans ask for more. If we refuse, we remain as always — proudly alone.',
+      'In New York, the Portuguese delegation awaits instructions. In London and Washington, diplomats advise “restraint”; in Dar es Salaam and Conakry, the movements prepare a new diplomatic offensive.',
+    ],
+    choices: {
+      rejeitar: {
+        label: 'Reject Resolution 226 and reaffirm that the UN has no jurisdiction.',
+        outcome:
+          'Portugal’s reply is short: the UN has no jurisdiction to rule on Portuguese provinces. The pro-government newspapers applaud; in New York, the Portuguese delegation is left alone again and the allies merely shrug.',
+      },
+      gesto: {
+        label: 'Make a minimal gesture: reply to the UN and study a humanitarian measure.',
+        outcome:
+          'Portugal replies in writing to the Secretary-General and allows a humanitarian measure for displaced populations to be studied. It is not much; in New York, some delegates note the novelty. In Lisbon, the hardline wing speaks of weakness.',
+      },
+      aliados: {
+        label: 'Strengthen bilateral diplomacy with London, Washington and Paris.',
+        outcome:
+          'Franco Nogueira multiplies visits and memoranda. The allies promise understanding and continue selling what they can; Resolution 226 is left without a formal reply, like so many others.',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, Resolution 226 is on your desk. Franco Nogueira awaits instructions for New York.',
+    },
+  },
+  t18_emigracao: {
+    title: 'Those who leave',
+    eyebrow: 'Alcântara quay · Lisbon',
+    dateLabel: 'April 1967',
+    blocks: [
+      '1967. The economy grows 6.9% a year and, at the same time, nearly a million Portuguese leave during the decade — many without a passport, along smuggling routes through Trás-os-Montes to France, others to Brazil. They flee poverty and conscription: they are the “defaulters” and the “draft resisters”.',
+      'Mr President, every village in the interior has more men in France than in the square. The Army complains that there are no men for the troops; the Economy says that emigrants’ remittances sustain the country. We cannot close the doors and the war at the same time.',
+    ],
+    choices: {
+      fechar: {
+        label: 'Tighten controls on clandestine emigration and punish those who flee military service.',
+        outcome:
+          'The Fiscal Guard receives orders to tighten the routes of Trás-os-Montes and the lists of defaulters are read out in the barracks. A few thousand are caught; as many leave earlier, by more expensive routes. In the villages, the Government grows even more distant.',
+      },
+      legalizar: {
+        label: 'Open legal emigration and negotiate with France the organised sending of workers.',
+        outcome:
+          'Lisbon opens negotiations with Paris for legal, controlled emigration. Emigrants’ remittances grow and ease the balance of payments; in the villages, families have French money and children far away. The Army continues to complain of a shortage of men.',
+      },
+      interior: {
+        label: 'Invest in the interior: roads, schools and jobs to keep people in Portugal.',
+        outcome:
+          'The Government launches a plan for roads and schools in the interior provinces. It is little money for so much Portugal, but in some villages there is work and young people stay. Emigration continues; the flight merely becomes less total.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, the emigration statistics arrived this morning. There are villages where there are no longer men for the troops.',
+    },
+  },
+  t19_igreja: {
+    title: 'The divided Church',
+    eyebrow: 'Lisbon and the Overseas · A divided Church',
+    dateLabel: 'June 1967',
+    blocks: [
+      '1967. The death of the Bishop of Beira, D. Sebastião Soares de Resende, a critic of the colonial order, leaves the Portuguese Church more divided. Missionaries Overseas denounce violence and the PIDE watches the most critical; in Lisbon, the hierarchy continues to defend the Christian duty to civilise the Overseas.',
+      'The Church was always a pillar of the Estado Novo. Now priests and bishops are divided between loyalty to Rome and loyalty to Lisbon. The Government needs it to justify the war; the war begins to stain the Church from within.',
+    ],
+    choices: {
+      dialogo: {
+        label: 'Open a channel with the hierarchy and listen to the missionaries Overseas.',
+        outcome:
+          'The Government receives bishops and missionaries and promises to study complaints of abuse. The hierarchy thanks it for its attention; some missionaries continue to write letters, now more afraid to send them. Rome watches.',
+      },
+      vigiar: {
+        label: 'Set the PIDE to watch the most critical foreign missionaries.',
+        outcome:
+          'PIDE agents start attending Mass and reading the missions’ correspondence. Two foreign priests are expelled. In Lisbon, the hierarchy falls silent; in the foreign Catholic press, Portugal’s name begins to appear beside the word “mission” in another sense.',
+      },
+      missoes: {
+        label: 'Fund missions and schools to recover the Church’s influence Overseas.',
+        outcome:
+          'The Government increases funds for missions, schools and hospitals in Angola and Mozambique. The hierarchy gives thanks in discreet letters; in missions where there are open schools, the Church supports the State again at table and in the pulpit.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, the hierarchy asks for an audience and there are letters from missionaries Overseas awaiting an answer.',
+    },
+  },
+  t20_tete: {
+    title: 'Sector F in Tete',
+    eyebrow: 'Tete · Mozambique',
+    dateLabel: 'October 1967',
+    blocks: [
+      'October 1967. A joint dispatch from the Ministers for Overseas Territories and Defence redefines the concepts of counter-subversion and creates Sector F, in Tete, in western Mozambique. FRELIMO has not yet reached the Zambezi, but it is advancing in Niassa and preparing to descend into the centre of the country.',
+      'Mr President, Tete is today a peaceful province and a future battlefield. If we secure the border with Zambia and the Zambezi corridor, FRELIMO will not enter the centre; if we wait, it will find open roads all the way to Beira.',
+    ],
+    choices: {
+      sector_f: {
+        label: 'Create Sector F and send resources to Tete and Cahora Bassa.',
+        outcome:
+          'Sector F is born with its own staff, engineers and garrisons along the Zambezi. The border with Zambia gains posts; the future Cahora Bassa dam, protection. FRELIMO will need more time to reach the centre.',
+      },
+      esperar: {
+        label: 'Do not create new commands: let Tete wait for FRELIMO.',
+        outcome:
+          'The dispatch goes unapplied and Tete remains dependent on the Nampula command. The province is peaceful, but thin on resources. When FRELIMO comes down from Niassa, it will find roads and administration undefended.',
+      },
+      dialogo: {
+        label: 'Use Tete to open roads and schools, not only barracks.',
+        outcome:
+          'Sector F is born with a novelty: engineers and teachers working alongside the garrisons. In Tete, villages that have never seen an administrator receive a road, a school and a health post. In Lisbon, some call it “patience”; others, “weakness”.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, the Sector F dispatch is ready. The Governor of Mozambique asks whether he can count on resources.',
+    },
+  },
+  t20_cheias: {
+    title: 'The floods',
+    eyebrow: 'Lisbon · 25 and 26 November 1967',
+    dateLabel: 'November 1967',
+    blocks: [
+      '25 and 26 November 1967. Torrential rain falls on the Lisbon region during the night. Streams and creeks overflow, houses collapse, streets fill with water and mud. Hundreds of people die — perhaps more than seven hundred — and thousands of houses are destroyed.',
+      'The following morning, Lisbon students organise relief brigades and collect food and clothing for the homeless. The PIDE watches: for the Government, the young people saving lives in the floods are the same ones protesting at the universities.',
+    ],
+    choices: {
+      brigadas: {
+        label: 'Accept and support the student brigades in relieving the victims.',
+        outcome:
+          'The Government opens roads and schools to the student brigades, who come to be seen on the street as heroes. The PIDE is ordered not to arrest anyone during the relief effort. At the universities, the same young people discover that the street is theirs too.',
+      },
+      censura: {
+        label: 'Control information about the floods and watch the students.',
+        outcome:
+          'Censorship cuts photographs and numbers; the PIDE identifies students and makes arrests days later. The country realises that the Government feared the young more than the floods. The official death toll stays below the real one.',
+      },
+      ajuda: {
+        label: 'Launch an emergency and reconstruction plan with money from the Treasury.',
+        outcome:
+          'The Government releases funds for housing, hospitals and reconstruction. Work begins slowly, as always; but many houses have a new roof and in Lisbon there are those who acknowledge that the State was there.',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, Lisbon is in mourning. The students have organised relief brigades and the PIDE asks what it should do.',
+    },
+  },
+  t22_spinola: {
+    title: 'Spínola in Bissau',
+    eyebrow: 'Bissau · 24 May 1968',
+    dateLabel: 'May 1968',
+    blocks: [
+      '20 and 24 May 1968. Brigadier António de Spínola takes office in Lisbon as Governor-General and Commander-in-Chief of Guinea and reaches Bissau four days later, replacing Arnaldo Schulz. He brings his own programme: more contact with the populations, more local troops and a political line that does not fit inside the Army alone.',
+      'Mr President, in Guinea you do not win with shots alone. Your Excellency has given me a small, tired province full of people who have not yet chosen any side. I ask you for the means to win it — or at least to keep us from losing both it and the country.',
+      'In Bissau, Spínola begins touring the interior. In Lisbon, some ministers distrust the brigadier who speaks of peoples and of the future; Américo Tomás watches. In Niassa, FRELIMO holds its Second Congress and strengthens the military line around Samora Machel.',
+    ],
+    choices: {
+      apoiar: {
+        label: 'Support Spínola: give him the means to win over the populations of Guinea.',
+        outcome:
+          'Spínola receives resources for schools, health care and local troops in Guinea. In Bissau and in the tabancas, the new Governor is received with curiosity. The PAIGC calls him “the most dangerous enemy”; in Lisbon, the older generals turn up their noses.',
+      },
+      limitar: {
+        label: 'Support Spínola, but without giving him political autonomy: Guinea is a military province.',
+        outcome:
+          'Spínola receives limited resources and strict instructions: no politics, only war. The Governor complies and keeps quiet. In Bissau, the chiefs of the tabancas keep waiting to know who is in charge; in Lisbon, nobody commits.',
+      },
+      contactos: {
+        label: 'Authorise Spínola to open discreet contacts with PAIGC leaders.',
+        outcome:
+          'Through missionaries and tabanca chiefs, Spínola sends signals to Conakry. The PAIGC replies with conditions that Lisbon cannot yet accept; the conversation remains secret, like a door left ajar.',
+      },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, Spínola has arrived in Bissau and is already touring the interior. He asks for resources and time; the generals in Lisbon are suspicious.',
+    },
+  },
+  t22_queda: {
+    title: 'The fall at Estoril',
+    eyebrow: 'Fort of Santo António · Estoril',
+    dateLabel: '3 August 1968',
+    blocks: [
+      '3 August 1968. At the Fort of Santo António, in Estoril, where he spends the summer, the President of the Council falls from a canvas chair on the veranda and hits his head. He seems merely shaken; he continues to receive visitors and attend to dispatches. The foreign press speaks of fatigue and rumours about his health.',
+      'António, that blow to the head is no small matter. Let me bring you the doctor from Lisbon and have a proper examination. Your Excellency is seventy-nine years old and governs three fronts — you are not made of iron.',
+      'The haematoma has not yet shown itself. Salazar insists on working; the office prepares the September operation. In Lisbon, nobody speaks of succession — everyone looks to Estoril.',
+    ],
+    choices: {
+      sigilo: {
+        label: 'Keep the fall secret and carry on the routine as if nothing had happened.',
+        outcome:
+          'The fall remains secret. Salazar appears in official photographs, reads dispatches and receives ministers; the country continues to see him as always. Only Dr. Antero and D. Emília know that his head aches and that his step is no longer the same.',
+      },
+      trabalhar: {
+        label: 'Keep working even harder: the country cannot stop because of a chair.',
+        outcome:
+          'Salazar works twice as hard in the following weeks, as if he could defeat the haematoma through exhaustion. The dispatches go out signed; his body, however, begins to present the bill.',
+      },
+      delegar: {
+        label: 'Retire to São Bento, delegate dispatches and rest.',
+        outcome:
+          'Salazar retires to São Bento and delegates more to the ministers. The office breathes; the ministers discover that they can decide without him. His health is grateful — and power, which is never delegated gladly, slips a little further away.',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, the fall at Estoril is a secret. Dr. Antero insisted on seeing you today.',
+    },
+  },
   p30_junta: {
     title: 'The National Salvation Junta',
     eyebrow: 'Palace of São Bento · May 1974',
