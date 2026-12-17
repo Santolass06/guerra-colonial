@@ -2411,6 +2411,383 @@ export const EN_SCENES: Record<string, EnScene> = {
       },
     },
   },
+  priv_t0: {
+    title: 'The house at São Bento',
+    eyebrow: 'Residence of São Bento · After midnight',
+    dateLabel: 'April 1961',
+    blocks: [
+      'April 1961. It is past midnight when the President of the Council comes home to the residence at São Bento. The house is small for the office: few lights on, the smell of wax and of the soup left waiting.',
+      '“Your Excellency has not had dinner. I kept the soup on the stove and laid the table in the kitchen, which is warmer than the drawing room. If you like, I will call Dr. Antero — he rang twice tonight.”',
+      'On the office desk three bundles of papers await. Beside them, an empty chair and the portrait of his mother, which he never ordered taken down.',
+    ],
+    choices: {
+      cozinha: {
+        label: 'Have the soup for dinner in the kitchen, listening to D. Emília tell the news from the street.',
+        outcome:
+          'D. Emília sits down opposite him, hands folded in her lap, and talks of the neighbours, the baker, the grandson called up for the army. Salazar listens to the end without interrupting. When he rises, he carries something rare with him: an hour in which nobody asked him for anything.',
+      },
+      gabinete: {
+        label: 'Withdraw to the study and work through the three bundles until dawn.',
+        outcome:
+          'The light in the study stays on until three in the morning. The papers go out signed and without a single fold; by seven the President of the Council is already on his feet. D. Emília finds the soup bowl untouched and says nothing.',
+      },
+      convidar: {
+        label: 'Have D. Emília summon Dr. Antero and dine together at the table in the drawing room.',
+        outcome:
+          'Dr. Antero arrives in a raincoat, with the instrument case he has not opened since his Coimbra days. They eat soup and cheese, talk of dead professors and of former pupils who grew rich. For an hour neither mentions Angola.',
+      },
+    },
+    interlude: {
+      days: 'The next morning',
+      line: 'Mr President, the residence fell quiet in the small hours. Dr. Vasconcelos asks whether he may come in at nine with the first bundle.',
+    },
+  },
+  priv_t1: {
+    title: 'Dr. Antero’s coffee',
+    eyebrow: 'Residence of São Bento · The doctor’s visit',
+    dateLabel: 'May 1961',
+    blocks: [
+      'May 1961. Dr. Antero Guedes, physician and old friend from Coimbra, turns up at São Bento uninvited, his leather case under his arm. D. Emília lets him in before asking leave.',
+      '“Your Excellency may send me away, but first let me listen to that heart. You are sixty-two, not thirty. And do not tell me the Fatherland cannot wait ten minutes.”',
+      'The kitchen table now has two cups, not one. D. Emília has kept the habit of putting out the linen cloth on Thursdays.',
+      'D. Emília tells the doctor, in a low voice, that the study light was still on at three. Dr. Antero makes no comment; he opens his case.',
+      'Dr. Antero notices that the drawing-room chair has been out of place since the supper a week earlier. He says nothing; he sets his hat down on it.',
+    ],
+    choices: {
+      caminhada: {
+        label: 'Take his advice: go for a walk with him at dawn through the Baixa.',
+        outcome:
+          'The two of them leave at six in the morning, hats and coats on, like two retired schoolmasters. Dr. Antero talks of the market, the church works, the price of oranges. Salazar takes a deep breath as they reach the Terreiro do Paço. A guard recognises him and salutes; he returns the salute as though it were the most natural thing in the world.',
+      },
+      trabalho: {
+        label: 'Return to the study after the examination: a dispatch is waiting.',
+        outcome:
+          'The examination lasts six minutes. Dr. Antero puts away his stethoscope slowly, like a man putting away an objection. At the door he tells D. Emília: “Make him soup; it is the only medicine he accepts.”',
+      },
+      volta_carro: {
+        label: 'Ask Mr Rebola to take him for a drive to the outskirts of Lisbon on Sunday.',
+        outcome:
+          'The following Sunday the car leaves São Bento without escort. In the market gardens on the outskirts, men and women stop work to watch the President of the Council go by. Salazar has the car stopped twice: he asks the price of cabbages and the name of a young man going to Angola with the next draft.',
+      },
+    },
+    interlude: {
+      days: 'The next morning',
+      line: 'Mr President, Dr. Antero left word that your blood pressure is fifty per cent higher than it should be. He says it is not a medical opinion: it is a threat.',
+    },
+  },
+  priv_t2: {
+    title: 'The chair at the table',
+    eyebrow: 'Residence of São Bento · The silence after Goa',
+    dateLabel: 'December 1961',
+    blocks: [
+      'December 1961. After Goa, the President of the Council comes home earlier than is his custom. There are three places set at the dining-room table, but D. Emília knows only one will be used.',
+      'Since the walk at dawn, D. Emília has taken to putting a vase with a flower from the market on the table. Nobody ordered it; nobody forbade it.',
+      '“Your Excellency need say nothing tonight. Dr. Antero is in the kitchen drinking his coffee; if you wish, he will come in. If not, I will tell him you are already asleep.”',
+      'Goa was lost in thirty-six hours. In Lisbon people speak of treason, of shame, of an old Government. At São Bento the house is exactly the size of one man’s silence.',
+    ],
+    choices: {
+      falar_goa: {
+        label: 'Have Dr. Antero come in and say aloud what he thinks of the fall of Goa.',
+        outcome:
+          'Dr. Antero listens for twenty minutes without interrupting. When Salazar falls silent, he says only: “No dictatorship lasts for ever, António, but tonight your grief is real.” It is the first time in years that anyone has called him by his name.',
+      },
+      escrever: {
+        label: 'Stay alone and write until morning the speech explaining Goa to the country.',
+        outcome:
+          'He fills four pages in small, straight handwriting. At five in the morning D. Emília finds him with the pen in his hand and his eyes red; she brings him a bowl of hot coffee and asks no questions.',
+      },
+      passeio_noite: {
+        label: 'Send for Mr Rebola and ask him to drive without a destination through the sleeping city.',
+        outcome:
+          'The car climbs the Areeiro, goes round the Rotunda, comes down to the river. Lisbon is dark and wet. Mr Rebola does not ask where they are going; after twenty minutes he says only: “If you wish, Mr President, we can still be in time to see the sun rise.”',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, the Goa speech is still on the desk. D. Emília sent word that the flower in the vase has been changed.',
+    },
+  },
+  priv_t3: {
+    title: 'D. Helena’s letter',
+    eyebrow: 'Antechamber of the study · Late afternoon',
+    dateLabel: 'February 1962',
+    blocks: [
+      'February 1962. In the late afternoon, D. Helena de Sousa, secretary to the President of the Council, asks leave to speak with him. She carries a letter in her hand, already opened, and her eyes show nights of poor sleep.',
+      '“Mr President, my mother has fallen ill in Coimbra and the doctor says it is serious. I would ask you for a week — perhaps two. I have left everything in order in the files and D. Emília has offered to answer the telephone for me.”',
+      'D. Helena knows the answer may not depend only on the rules of the Service. She has seen him at the kitchen table and knows there is a man beneath the President.',
+    ],
+    choices: {
+      semana: {
+        label: 'Grant her the two weeks and have the car take her to the station.',
+        outcome:
+          'D. Helena leaves for Coimbra on the night train, with a basket of fruit D. Emília prepared without being asked. She writes three days later: her mother is over the crisis. In the letter she adds a sentence outside protocol: “The President was very kind to me.”',
+      },
+      dias: {
+        label: 'Grant her three days and ask her to return once her mother is treated.',
+        outcome:
+          'D. Helena is back on the fifth day, pale but composed, and takes up the files without a complaint. Her mother stayed convalescing at an aunt’s house. As she pours the tea, D. Emília remarks that not every employer knows how to count to three.',
+      },
+      recusar: {
+        label: 'Refuse: there are urgent matters and the secretary is irreplaceable.',
+        outcome:
+          'D. Helena thanks him, closes the letter and returns to her place. She works late, as always. For weeks the letters she hands him are impeccably written — and without a single word too many.',
+      },
+    },
+    interlude: {
+      days: 'The next morning',
+      line: 'Mr President, the files are in order, with or without D. Helena. Dr. Antero telephoned to ask whether Your Excellency has been sleeping.',
+    },
+  },
+  priv_t4: {
+    title: 'Mr Rebola’s last service',
+    eyebrow: 'Courtyard of São Bento · The car at a standstill',
+    dateLabel: 'August 1962',
+    blocks: [
+      'August 1962. Mr Joaquim Rebola, driver to the President of the Council for almost thirty years, parks the car at the door of São Bento and, against his custom, does not get out at once to open the door.',
+      '“Mr President, I have done my sums this week. I am fifty-eight and my hands are no longer what they were. I would ask you to hand the wheel to someone else and let me go back home to Vila Franca. It is not illness, nor a complaint: it is age.”',
+      'Since the night they drove without destination after Goa, Mr Rebola has kept a map of Lisbon’s streets under the car mat. He shows it now, folded in four, like a man returning something borrowed.',
+    ],
+    choices: {
+      despedida: {
+        label: 'Accept his request and give him a farewell dinner with D. Emília and Dr. Antero.',
+        outcome:
+          'On the night of the farewell the kitchen table has four places. Mr Rebola tells stories of journeys he had never told, and Dr. Antero laughs until he coughs. As he leaves, the driver places on the table a map of Lisbon’s streets, folded in four. Salazar keeps it in the top drawer.',
+      },
+      substituir: {
+        label: 'Thank him for his service and send for a replacement that same week.',
+        outcome:
+          'Mr Rebola hands over the keys on Monday and leaves for Vila Franca without ceremony. The replacement is punctual, discreet and says nothing. D. Emília says the house has been quieter since Mr Rebola went away.',
+      },
+      poucos_anos: {
+        label: 'Ask him to stay two more years and choose his own apprentice.',
+        outcome:
+          'Mr Rebola agrees, on condition that he choose the boy who washes his car on Sundays. For weeks the two drive all over Lisbon, the old man teaching the lad the new streets.',
+      },
+    },
+    interlude: {
+      days: 'The next morning',
+      line: 'Mr President, the car is washed and at the door. Mr Rebola asks whether the map is still in the drawer.',
+    },
+  },
+  priv_t5: {
+    title: 'The last supper of the year',
+    eyebrow: 'Residence of São Bento · Last night of the year',
+    dateLabel: 'December 1962',
+    blocks: [
+      'December 1962. The last day of the year has come. In the city there are bells and fireworks; at São Bento, D. Emília has laid the kitchen table with the best cloth and asked whether it was to be for four or for one.',
+      'Mr Rebola’s place is taken by Dr. Antero, who came from the Fundão on purpose and brought a bottle of Dão wine.',
+      'Mr Rebola’s place was left empty. D. Emília set a lit candle there, “for the year to come”, she said, and explained no further.',
+      '“Your Excellency’s birthday is in April, but tonight the year is ending. If you wish, I will serve supper; if not, I will put everything away and warm it up tomorrow.”',
+      'Outside, the country prepares another year of war. Inside, the house is the size of a table and three people.',
+    ],
+    choices: {
+      ceia: {
+        label: 'Have supper with the whole household and stay at the table past midnight.',
+        outcome:
+          'They eat salt cod, sweet rice and mountain cheese. At midnight D. Emília opens the window to hear the bells; Dr. Antero proposes a quiet toast — “to the year that ends, António” — and nobody dares spoil it with politics.',
+      },
+      trabalhar: {
+        label: 'Supper quickly and go back to the study: the new year begins with the Budget.',
+        outcome:
+          'Salazar eats a bowl of soup and shuts himself in the study. At half past eleven D. Emília knocks with a slice of sweet rice on a plate, leaves it among the papers and goes out without a word.',
+      },
+      brinde: {
+        label: 'Invite D. Helena and Dr. Vasconcelos as well for a quick New Year toast.',
+        outcome:
+          'The secretary and the chief of staff arrive at half past eleven, full of ceremony, and leave at a quarter past midnight laughing at a joke D. Emília has told. Salazar sees them all off at the door, as the professor used to after class.',
+      },
+    },
+    interlude: {
+      days: 'New Year’s morning',
+      line: 'Mr President, the first day of the year is at peace. At São Bento there is a dish of sweet rice on the table and Dr. Antero asks whether Your Excellency would like a game of cards.',
+    },
+  },
+  priv_t6: {
+    title: 'The seventy-fourth birthday',
+    eyebrow: 'Residence of São Bento · Seventy-four years old',
+    dateLabel: 'April 1963',
+    blocks: [
+      'April 1963. The President of the Council turns seventy-four. D. Emília has put an olive-oil cake with almonds on the kitchen table, and Dr. Antero has turned up with a bottle of Dão wine, uninvited.',
+      '“Your Excellency is seventy-four today and still thinks the country cannot get along without you. Let me tell you something as a doctor: the country gets along, but the heart does not forgive. Eat the cake and do not speak of Angola tonight.”',
+      '“Mr President, the ministers have already sent their cards up to the study desk. If you wish, I will serve dinner first and you can receive them afterwards. Or receive nobody: that is a right too.”',
+    ],
+    choices: {
+      jantar: {
+        label: 'Dine with the two of them at the kitchen table, no telephones or papers.',
+        outcome:
+          'They eat bean soup, olive-oil cake and cheese. Dr. Antero tells Coimbra stories Salazar has heard twenty times and listens as if they were new. At half past ten D. Emília turns out the kitchen light and nobody mentions Angola.',
+      },
+      ministros: {
+        label: 'Receive the ministers’ congratulations and go back to the papers before lunch.',
+        outcome:
+          'The ministers file through the study, shake hands and leave a few short sentences. The olive-oil cake stays on the kitchen table between two piles of papers. In the late afternoon D. Emília finds it untouched and covers it with a cloth.',
+      },
+      trabalhar: {
+        label: 'Work late: the Budget does not wait for birthdays.',
+        outcome:
+          'The study light stays on until one in the morning. Dr. Antero goes back to the Fundão without having eaten the cake; D. Emília keeps him a slice in a tin box, for next year.',
+      },
+    },
+    interlude: {
+      days: 'The next morning',
+      line: 'Mr President, Dr. Antero left word that Your Excellency must not forget to sleep. And that the olive-oil cake was meant to be eaten.',
+    },
+  },
+  priv_t7: {
+    title: 'The argument in the drawing room',
+    eyebrow: 'Residence of São Bento · The argument in the drawing room',
+    dateLabel: 'August 1963',
+    blocks: [
+      'August 1963. The declaration of the 12th is still in the newspapers when Dr. Antero appears at São Bento with a clipping in his coat pocket. D. Emília serves coffee and stays by the door.',
+      'Since the birthday dinner, Dr. Antero no longer waits to be invited in.',
+      '“Your Excellency said the people could speak at a solemn and public act. If you meant it, good. If it was only for show, worse — because there are people who believed it. And the men who believe are the ones who grow tired afterwards.”',
+    ],
+    choices: {
+      ouvir: {
+        label: 'Hear Dr. Antero out, even when he disagrees.',
+        outcome:
+          'Salazar lets him speak for twenty minutes without interrupting. When the doctor falls silent, he says only: “You are right about one thing: the people are not a decalogue.” Dr. Antero puts the clipping back in his pocket and pours himself more coffee.',
+      },
+      fechar: {
+        label: 'Answer that politics is not discussed at the table.',
+        outcome:
+          'The reply is curt and final. Dr. Antero folds the clipping, rises and takes his leave with an exaggerated bow. At the door he tells D. Emília: “When he wants a doctor, he knows where I am.”',
+      },
+      carta: {
+        label: 'Write him a letter by hand the next day.',
+        outcome:
+          'The next morning D. Emília takes to the post an envelope in the small handwriting of the President of the Council. Dr. Antero replies by postcard, two lines: “Received. I shall come to lunch on Sunday. I shall bring the wine.”',
+      },
+    },
+    interlude: {
+      days: 'The next morning',
+      line: 'Mr President, Dr. Antero telephoned. He asks whether Your Excellency is in the mood for an argument — or for a coffee.',
+    },
+  },
+  priv_t8: {
+    title: 'Christmas 1963',
+    eyebrow: 'Residence of São Bento · Christmas Eve 1963',
+    dateLabel: 'December 1963',
+    blocks: [
+      '24 December 1963. Lisbon dresses up for Christmas. At São Bento, D. Emília has put the best cloth on the kitchen table and Dr. Antero arrived in the late afternoon with a bag of chestnuts.',
+      'Since the argument in August, Dr. Antero had telephoned before turning up. Tonight he did not telephone — he knocked at the door as in the old days.',
+      '“Your Excellency’s birthday is in April, but tonight is the longest night of the year. Roasting the chestnuts takes half an hour; Midnight Mass is at twelve. Choose whatever does you good.”',
+    ],
+    choices: {
+      mesa: {
+        label: 'Sit at the kitchen table and let the others do the talking.',
+        outcome:
+          'They eat salt cod, chestnuts and sweet rice. Dr. Antero tells stories from the Fundão and D. Emília laughs until her back aches. Salazar listens more than he speaks; when he notices, it is past midnight and nobody has reminded him of the papers.',
+      },
+      igreja: {
+        label: 'Go to Midnight Mass with Dr. Antero and walk home.',
+        outcome:
+          'The two walk up to São Bento with their collars raised against the cold. Few people in the street recognise them; those who do stop and salute. Salazar returns the salute and asks Dr. Antero whether he still remembers the Latin of his first year.',
+      },
+      gabinete: {
+        label: 'Supper quickly and shut himself in the study: telegrams do not wait for Christmas.',
+        outcome:
+          'The study light stays on until dawn. On the desk, three telegrams from Bissau and a report from Angola. D. Emília leaves a covered plate at the door; when he lifts the cloth at two in the morning, the salt cod is cold.',
+      },
+    },
+    interlude: {
+      days: 'Christmas morning',
+      line: 'Mr President, at São Bento there are chestnuts on the table and Dr. Antero has fallen asleep on the sofa. The city woke up at peace.',
+    },
+  },
+  priv_t9: {
+    title: 'The seventy-fifth birthday',
+    eyebrow: 'Residence of São Bento · Seventy-five years old',
+    dateLabel: 'April 1964',
+    blocks: [
+      'April 1964. The President of the Council turns seventy-five. D. Emília has put an olive-oil cake on the kitchen table, and Dr. Antero has arrived from the Fundão with a bottle of Dão wine and a new story about Coimbra.',
+      '“Seventy-five, and Your Excellency still wants to govern the world alone. Let me tell you something: the world is not governed alone, but neither does it let itself be governed. Eat the cake and sleep eight hours tonight.”',
+      '“Mr President, the ministers’ cards are already in the study. The kitchen table is laid for three. Tell me what you prefer.”',
+    ],
+    choices: {
+      jantar: {
+        label: 'Dine with the two of them at the kitchen table, no telephones or papers.',
+        outcome:
+          'They eat soup, olive-oil cake and cheese. Dr. Antero tells the new story and D. Emília laughs as São Bento has not heard in a long time. At eleven nobody speaks of war or of the Ministry.',
+      },
+      ministros: {
+        label: 'Receive the ministers’ congratulations and go back to the papers.',
+        outcome:
+          'The ministers file through the study; Dr. Antero waits in the kitchen with D. Emília, and at five in the afternoon gives up and goes back to the Fundão. The cake stays untouched under a cloth.',
+      },
+      trabalhar: {
+        label: 'Work late: there are three fronts and a Budget to settle.',
+        outcome:
+          'The study light stays on until one in the morning. D. Emília keeps a slice of cake in a tin box and writes on a slip of paper: “for tomorrow”. Tomorrow it is not eaten.',
+      },
+    },
+    interlude: {
+      days: 'The next morning',
+      line: 'Mr President, Dr. Antero left word that Your Excellency is to sleep eight hours tonight. And that the cake was meant to be eaten.',
+    },
+  },
+  priv_t10: {
+    title: 'The week without D. Emília',
+    eyebrow: 'Residence of São Bento · The week without D. Emília',
+    dateLabel: 'August 1964',
+    blocks: [
+      'August 1964. D. Emília asks leave to spend a week in the Ribatejo, her native countryside, with her sick sister. She has not been away from São Bento in years; she says her niece will stand in for her, and that D. Helena has offered to bring the meals.',
+      '“Mr President, it is only one week. My niece knows where everything is and D. Helena will keep an eye on things. If you would rather I did not go, I will not — but my sister is eighty already.”',
+      'The house at São Bento is suddenly larger without D. Emília: the long corridors, the silent kitchen, the table laid for a single plate.',
+    ],
+    choices: {
+      ferias: {
+        label: 'Give her the week and stay at São Bento with D. Helena bringing the meals.',
+        outcome:
+          'D. Emília leaves for the Ribatejo with a basket of fruit. The following week D. Helena brings soup every night at half past eight, always with a question about the files to keep the silence out. D. Emília returns with a sprig of rosemary and the smell of the earth on her.',
+      },
+      adiar: {
+        label: 'Ask her to put the journey off until the autumn.',
+        outcome:
+          'D. Emília nods and goes back to the kitchen. She writes to her sister that she will go only when it is possible; the house stays tidy, warm and mute. For weeks nobody at São Bento speaks of the sick sister — not even she.',
+      },
+      visitar: {
+        label: 'Drive D. Emília to the Ribatejo and have lunch with her family.',
+        outcome:
+          'The car leaves São Bento one August morning, without escort or press. At the house of D. Emília’s sister there is a vine arbour, roast kid and children who cannot believe who is sitting at the table. Salazar eats twice and in the afternoon plays cards with the brother-in-law.',
+      },
+    },
+    interlude: {
+      days: 'The next morning',
+      line: 'Mr President, D. Emília left the kitchen in order and a list of instructions. D. Helena asks whether she may bring the soup at half past eight.',
+    },
+  },
+  priv_t11: {
+    title: 'Christmas 1964',
+    eyebrow: 'Residence of São Bento · Christmas Eve 1964',
+    dateLabel: 'December 1964',
+    blocks: [
+      '24 December 1964. Three war fronts, a weary Overseas empire and a country that emigrates. At São Bento, D. Emília has put the best cloth on the kitchen table, and Dr. Antero arrived in the late afternoon with a bag of chestnuts and a bottle of Dão wine.',
+      'D. Emília’s family sent a Christmas hamper with cheese, sausage and a home-made cake. The kitchen smells of a family home.',
+      '“Your Excellency’s birthday is in April, but tonight is the longest night of the year. The chestnuts take half an hour; Mass is at midnight. And the war can wait for a Christmas Eve supper — it has waited for longer.”',
+    ],
+    choices: {
+      mesa: {
+        label: 'Sit at the kitchen table and let the others do the talking.',
+        outcome:
+          'They eat salt cod, chestnuts and sweet rice. Dr. Antero tells stories from the Fundão and D. Emília laughs until her back aches. Salazar listens more than he speaks; when he notices, it is past midnight and nobody has reminded him of the telegrams.',
+      },
+      igreja: {
+        label: 'Go to Midnight Mass with Dr. Antero and walk home.',
+        outcome:
+          'The two walk up to São Bento with their collars raised against the cold. Few people in the street recognise them; those who do stop and salute. Salazar asks Dr. Antero whether he still remembers the Latin of his first year.',
+      },
+      gabinete: {
+        label: 'Supper quickly and shut himself in the study: there are reports from three theatres.',
+        outcome:
+          'The study light stays on until dawn. On the desk, reports from Angola, Guinea and Mozambique. D. Emília leaves a covered plate at the door; when he lifts the cloth at two in the morning, the salt cod is cold.',
+      },
+    },
+    interlude: {
+      days: 'Christmas morning',
+      line: 'Mr President, at São Bento there are chestnuts on the table and Dr. Antero has fallen asleep on the sofa. The city woke up at peace.',
+    },
+  },
 };
 
 export const EN_OPERATIONS: Record<string, { name: string; blurb: string; note: string }> = {

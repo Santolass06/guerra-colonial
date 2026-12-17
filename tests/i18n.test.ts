@@ -104,7 +104,7 @@ describe('English narrative layer (phase 2)', () => {
     expect(loc.scene.blocks[0].text).toContain('telephone rings');
     expect(loc.interlude?.line).toContain('Recife');
     // Untranslated scenes fall back to Portuguese with a flag for the UI notice.
-    const other = SCENES.find((s) => s.id === 'priv_t0')!;
+    const other = { ...SCENES.find((s) => s.id === 'priv_t0')!, id: '__untranslated__' };
     const fallback = sceneInLang(other, 'en');
     expect(fallback.translated).toBe(false);
     expect(fallback.scene.title).toBe(other.title);
