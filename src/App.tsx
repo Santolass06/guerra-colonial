@@ -157,7 +157,9 @@ export default function App() {
     const en = settings.lang === 'en';
     switch (state.phase) {
       case 'start':
-        return en ? 'Title screen: 1961, The Dreadful Year.' : 'Ecrã de título: 1961, O Ano Horrível.';
+        return en
+          ? 'Title screen: Quinto Império — A Semi-Fictional History of Portugal.'
+          : 'Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa.';
       case 'prologue':
         return en ? 'Prologue. Opening letter from the office.' : 'Prólogo. Carta de abertura do gabinete.';
       case 'scene': {
@@ -195,7 +197,7 @@ export default function App() {
   }, [state, settings.lang]);
 
   useEffect(() => {
-    document.title = `1961 · O Ano Horrível — ${liveMessage}`;
+    document.title = `Quinto Império — ${liveMessage}`;
   }, [liveMessage]);
 
   // Move scroll and keyboard focus to the new main heading on every major transition.

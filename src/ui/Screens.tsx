@@ -45,15 +45,13 @@ export function StartScreen({
       <div className="start-vignette" aria-hidden="true" />
       <div className="start-inner">
         <p className="start-kicker">{t('st.kicker')}</p>
-        <h1 className="start-year" aria-label="1961">
-          1961
-        </h1>
-        <div className="start-rule">
+        <h1 className="start-title">{t('st.title')}</h1>
+        <div className="start-rule" aria-hidden="true">
           <span />
           <i>✦</i>
           <span />
         </div>
-        <h2 className="start-title">{t('st.title')}</h2>
+        <p className="start-subtitle">{t('st.subtitle')}</p>
         <p className="start-tagline">
           {t('st.tag1')}
           <br />

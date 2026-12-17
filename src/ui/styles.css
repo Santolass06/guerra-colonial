@@ -1,5 +1,5 @@
 /* ============================================================
-   1961 · O Ano Horrível — stylesheet
+   Quinto Império — stylesheet
    Paper, ink, oxblood, bottle-green; calm, readable, period.
    ============================================================ */
 
@@ -429,19 +429,20 @@ html {
 
 .start-kicker {
   font-family: var(--sans);
-  font-size: 0.86rem;
-  letter-spacing: 0.42em;
+  font-size: 0.82rem;
+  letter-spacing: 0.3em;
+  line-height: 1.5;
   text-transform: uppercase;
   color: var(--gold-soft);
   margin: 0 0 0.6rem;
 }
 
-.start-year {
+.start-title {
   font-family: var(--display);
   font-weight: 900;
-  font-size: clamp(6.5rem, 21vw, 14rem);
-  line-height: 0.84;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.85rem, 9.5vw, 5.8rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
   margin: 0;
   color: #f5ebd3;
   background: linear-gradient(180deg, #fbf4e2 15%, #d8bf88 92%);
@@ -449,6 +450,8 @@ html {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.45));
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .start-rule {
@@ -456,7 +459,7 @@ html {
   align-items: center;
   justify-content: center;
   gap: 0.9rem;
-  margin: 0.8rem auto 0.9rem;
+  margin: 0.8rem auto 0.85rem;
   max-width: 460px;
 }
 
@@ -472,13 +475,14 @@ html {
   font-size: 0.72rem;
 }
 
-.start-title {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(2rem, 5vw, 2.9rem);
-  letter-spacing: 0.01em;
+.start-subtitle {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--gold-soft);
   margin: 0 0 1.1rem;
-  color: #f4ead4;
 }
 
 .start-tagline {
@@ -487,6 +491,21 @@ html {
   color: #d6cbb2;
   max-width: 590px;
   margin: 0 auto 2rem;
+}
+
+@media (max-width: 480px) {
+  .start-screen {
+    padding: 2rem 1rem;
+  }
+
+  .start-kicker {
+    font-size: 0.76rem;
+    letter-spacing: 0.22em;
+  }
+
+  .start-tagline {
+    font-size: 1.06rem;
+  }
 }
 
 .start-actions {

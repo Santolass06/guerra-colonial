@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "1961 · O Ano Horrível — narrative strategy game about the Portuguese Colonial War (1961–74) and the PREC (1974–76), Books I–VI.",
+  "description": "Quinto Império — História de Semi-Ficção Portuguesa: narrative strategy game about the Portuguese Colonial War (1961–74) and the PREC (1974–76), Books I–VI.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -13,7 +13,7 @@ describe('desktop packaging (Tauri v2)', () => {
     expect(conf.build.beforeDevCommand).toBe('npm run dev');
     expect(conf.build.devUrl).toContain('127.0.0.1:5173');
     expect(conf.app.windows[0].label).toBe('main');
-    expect(conf.app.windows[0].title).toContain('1961');
+    expect(conf.app.windows[0].title).toContain('Quinto Império');
     expect(conf.app.windows[0].minWidth).toBeGreaterThanOrEqual(960);
     const csp: string = conf.app.security.csp;
     expect(csp).toContain("default-src 'self'");
@@ -45,6 +45,7 @@ describe('desktop packaging (Tauri v2)', () => {
     const html = read('index.html');
     expect(html).toContain('lang="pt-PT"');
     expect(html).toContain('1961–1976');
+    expect(html).toContain('Quinto Império');
     expect(html).toContain('theme-color');
     expect(read('.gitignore')).toContain('src-tauri/target');
   });

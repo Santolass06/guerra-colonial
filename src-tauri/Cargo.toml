@@ -1,7 +1,7 @@
 [package]
 name = "guerra-colonial"
 version = "0.1.0"
-description = "1961 · O Ano Horrível — jogo de estratégia narrativa sobre a Guerra Colonial Portuguesa e o PREC (1961–1976)"
+description = "Quinto Império — História de Semi-Ficção Portuguesa: jogo de estratégia narrativa sobre a Guerra Colonial Portuguesa e o PREC (1961–1976)"
 authors = ["André Santos"]
 edition = "2021"
 rust-version = "1.77.2"

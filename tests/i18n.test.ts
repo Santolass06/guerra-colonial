@@ -20,7 +20,7 @@ describe('i18n (PT/EN)', () => {
       const e = dictionaryEntry(k)!;
       expect(e.pt.trim().length, `pt empty for ${k}`).toBeGreaterThan(0);
       expect(e.en.trim().length, `en empty for ${k}`).toBeGreaterThan(0);
-      const sameAllowed = ['tb.menu', 'help.angola', 'set.langPt', 'set.langEn'];
+      const sameAllowed = ['tb.menu', 'help.angola', 'set.langPt', 'set.langEn', 'st.title'];
       if (!sameAllowed.includes(k)) expect(e.pt, `untranslated key ${k}`).not.toBe(e.en);
     }
   });

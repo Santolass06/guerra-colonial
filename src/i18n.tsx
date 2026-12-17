@@ -22,9 +22,10 @@ const STRINGS: Record<string, Entry> = {
   'm.internacional': { pt: 'Internacional', en: 'International' },
   'm.ordem': { pt: 'Ordem interna', en: 'Internal order' },
 
-  'st.kicker': { pt: 'Livro I–VI · 1961–1976', en: 'Books I–VI · 1961–1976' },
-  'st.title': { pt: 'O Ano Horrível', en: 'The Dreadful Year' },
-  'st.tag1': { pt: 'Um jogo de estratégia narrativa sobre a Guerra Colonial Portuguesa.', en: 'A narrative strategy game about the Portuguese Colonial War.' },
+  'st.kicker': { pt: 'Livros I–VI · 1961–1976', en: 'Books I–VI · 1961–1976' },
+  'st.title': { pt: 'Quinto Império', en: 'Quinto Império' },
+  'st.subtitle': { pt: 'História de Semi-Ficção Portuguesa', en: 'A Semi-Fictional History of Portugal' },
+  'st.tag1': { pt: 'A Guerra Colonial e o PREC. Cada decisão deixa marca.', en: 'The Colonial War and the PREC. Every decision leaves a mark.' },
   'st.tag2': { pt: 'Lisboa, 1961. O Governo é seu — e o Ultramar está em chamas.', en: 'Lisbon, 1961. The Government is yours — and the Overseas territories are on fire.' },
   'st.new': { pt: 'Novo Governo', en: 'New Government' },
   'st.cont': { pt: 'Continuar', en: 'Continue' },

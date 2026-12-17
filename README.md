@@ -1,10 +1,10 @@
 <div align="center">
 
-![1961 · O Ano Horrível — Livros I–VI, 1961–1976](docs/media/hero.png)
+![Quinto Império — História de Semi-Ficção Portuguesa · Livros I–VI · 1961–1976](docs/media/hero.png)
 
-# 1961 · O Ano Horrível
+# Quinto Império
 
-**Livros I–VI · 1961–1976** — a text-first narrative strategy game about the Portuguese Colonial War and the PREC.
+**História de Semi-Ficção Portuguesa** · **Livros I–VI · 1961–1976** — a text-first narrative strategy game about the Portuguese Colonial War and the PREC.
 
 [![CI](https://github.com/Santolass06/guerra-colonial/actions/workflows/ci.yml/badge.svg)](https://github.com/Santolass06/guerra-colonial/actions/workflows/ci.yml)
 [![Playable demo](https://img.shields.io/badge/%E2%96%B6%20demo-play%20in%20browser-243b31)](https://santolass06.github.io/guerra-colonial/)
@@ -20,7 +20,7 @@
 
 ## The game
 
-**1961 · O Ano Horrível** puts you in the chair of the President of the Council in Lisbon, from the Santa Maria hijacking and the Baixa do Cassange revolt to the 25 April 1974 revolution, the PREC and the 1976 Constitution and elections. You govern as António de Oliveira Salazar and — in 1968 — as the successor your own record brings to power. Every quarter is played through newspaper briefings, illustrated scenes, petitions with delayed consequences, a war room with three theatres, operations planned down to funding, commanders and intelligence, and a detailed report of what your decisions did to the country, the empire and the people.
+**Quinto Império — História de Semi-Ficção Portuguesa** puts you in the chair of the President of the Council in Lisbon, from the Santa Maria hijacking and the Baixa do Cassange revolt to the 25 April 1974 revolution, the PREC and the 1976 Constitution and elections. You govern as António de Oliveira Salazar and — in 1968 — as the successor your own record brings to power. Every quarter is played through newspaper briefings, illustrated scenes, petitions with delayed consequences, a war room with three theatres, operations planned down to funding, commanders and intelligence, and a detailed report of what your decisions did to the country, the empire and the people.
 
 The game is historical fiction built on documented facts. Both sides of the war are authored seriously: the Portuguese state, its armed forces and institutions, and the liberation movements. Alternate history is deduced from what was actually debated in the period, and every deviation is flagged.
 
@@ -130,19 +130,19 @@ docs/media/      README hero art, demo video/GIF and screenshots
 ## Roadmap
 
 - **Now — Lisbon seat (1961–1976):** complete Books I–VI, guided mode, 14 theatre operations, PT/EN and the desktop wrapper.
-- **Next — the three remaining perspectives (D18):** **Governor of a theatre** (Angola, Guiné, Moçambique), **Officer on the ground**, and **Liberation movement leadership** — including the **rebel officer** perspective inside the liberation movement. Further perspectives are expansions, not core. Design dossier: [`plan/seats-expansion.md`](plan/seats-expansion.md).
-- **Then — earlier eras (D17):** backwards to the 1908 regicide — **1936–45 Estado Novo & Second World War**, then **1910–26 First Republic with the 1908 regicide as opening**.
+- **Next — the three remaining Perspectivas (D18):** **Governor of a theatre** (Angola, Guiné, Moçambique), **Officer on the ground**, and **Liberation movement leadership** — including the **rebel officer** perspective inside the liberation movement. Further Perspectivas are expansions, not core. Design dossier: [`plan/seats-expansion.md`](plan/seats-expansion.md).
+- **Then — earlier eras (D17):** backwards to the 1908 regicide — **1936–45 Estado Novo & Second World War**, then **1910–26 First Republic with the 1908 regicide as opening**. Era expansions are titled `«Quinto Império: <span>»` (D19).
 - **Then — post-25 April expansions:** **1976–86 «A Democracia Conquistada»** as the first extraordinary expansion; later decades only as discrete anthology scenarios.
 
 ## Português
 
-**1961 · O Ano Horrível** é um jogo de estratégia narrativa sobre a Guerra Colonial (1961–1974) e o PREC (1974–1976), em português anterior ao Acordo Ortográfico de 1990 e com camada inglesa. Joga-se em Lisboa, na pele de Salazar e do seu sucessor, ao longo de 35 turnos: jornais, cenas ilustradas, 75 pedidos com cartas diferidas, três teatros de guerra, **14 operações** com plano e mapa próprios, correntes históricas, acontecimentos alternativos, o PREC e sete finais. O **modo guiado «A História Original»** percorre a História documentada sem escolhas nem desvios. Joga já no browser: [santolass06.github.io/guerra-colonial](https://santolass06.github.io/guerra-colonial/).
+**Quinto Império — História de Semi-Ficção Portuguesa** é um jogo de estratégia narrativa sobre a Guerra Colonial (1961–1974) e o PREC (1974–1976), em português anterior ao Acordo Ortográfico de 1990 e com camada inglesa. A campanha **Livros I–VI · 1961–1976** joga-se em Lisboa, na pele de Salazar e do seu sucessor, ao longo de 35 turnos: jornais, cenas ilustradas, 75 pedidos com cartas diferidas, três teatros de guerra, **14 operações** com plano e mapa próprios, correntes históricas, acontecimentos alternativos, o PREC e sete finais. O **modo guiado «A História Original»** percorre a História documentada sem escolhas nem desvios. Joga já no browser: [santolass06.github.io/guerra-colonial](https://santolass06.github.io/guerra-colonial/).
 
 ---
 
 <div align="center">
 
-*Livros I–VI · 1961–1976 · Um jogo de estratégia narrativa feito com células de História, Redacção, Design, Arte, Engenharia, Localização, Som e QA — sob a direcção do CEO André Santos.*
+*Quinto Império · História de Semi-Ficção Portuguesa · Livros I–VI · 1961–1976 — um jogo de estratégia narrativa feito com células de História, Redacção, Design, Arte, Engenharia, Localização, Som e QA — sob a direcção do CEO André Santos.*
 
 [![Hero EN](docs/media/hero-en.png)](docs/media/hero-en.png)
 

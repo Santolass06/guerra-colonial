@@ -84,7 +84,7 @@ const auditInPage = () => {
   const label = (el) => `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.split(/\s+/).slice(0, 2).join('.') : ''}`;
 
   if (document.documentElement.lang !== 'pt-PT') push('lang', `html lang is "${document.documentElement.lang}"`);
-  if (!document.title || !document.title.includes('1961')) push('title', `unexpected title "${document.title}"`);
+  if (!document.title || !document.title.includes('Quinto Império')) push('title', `unexpected title "${document.title}"`);
 
   const mains = [...document.querySelectorAll('main')].filter(visible);
   if (mains.length !== 1) push('landmark', `expected 1 visible <main>, found ${mains.length}`);

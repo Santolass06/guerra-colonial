@@ -155,6 +155,16 @@ async function main() {
   await page.waitForSelector('.start-screen');
   await page.waitForTimeout(900);
   await shot('01-start');
+  const startBrand = await page.evaluate(() => ({
+    docTitle: document.title,
+    h1: document.querySelector('.start-screen h1')?.textContent?.trim() ?? '',
+    subtitle: document.querySelector('.start-subtitle')?.textContent?.trim() ?? '',
+    kicker: document.querySelector('.start-kicker')?.textContent?.trim() ?? '',
+  }));
+  if (!startBrand.docTitle.includes('Quinto Império')) throw new Error('document title missing brand: ' + startBrand.docTitle);
+  if (startBrand.h1 !== 'Quinto Império') throw new Error('start hero title mismatch: ' + startBrand.h1);
+  if (startBrand.subtitle !== 'História de Semi-Ficção Portuguesa') throw new Error('start subtitle mismatch: ' + startBrand.subtitle);
+  if (startBrand.kicker !== 'Livros I–VI · 1961–1976') throw new Error('start campaign line mismatch: ' + startBrand.kicker);
 
   // Credits modal from the start screen: bilingual sections, 23 photo/place rows, links, scroll,
   // bundled third-party notices file reachable, focus trap, Escape close and focus restored.
@@ -201,6 +211,7 @@ async function main() {
     'Contacto e ligações',
     'André Santos (CEO)',
     'CC BY-SA 4.0',
+    'Quinto Império — História de Semi-Ficção Portuguesa',
   ]) {
     if (!creditsText.includes(needle)) throw new Error('credits copy missing: ' + needle);
   }
@@ -342,12 +353,28 @@ async function main() {
   if ((await page.evaluate(() => document.documentElement.lang)) !== 'en') throw new Error('html lang not en after switching language');
   const newGovEn = page.getByRole('button', { name: 'New Government' });
   if ((await newGovEn.count()) !== 1) throw new Error('start screen did not switch to English');
+  const startBrandEn = await page.evaluate(() => ({
+    docTitle: document.title,
+    h1: document.querySelector('.start-screen h1')?.textContent?.trim() ?? '',
+    subtitle: document.querySelector('.start-subtitle')?.textContent?.trim() ?? '',
+    kicker: document.querySelector('.start-kicker')?.textContent?.trim() ?? '',
+  }));
+  if (!startBrandEn.docTitle.includes('Quinto Império')) throw new Error('EN document title missing brand: ' + startBrandEn.docTitle);
+  if (startBrandEn.h1 !== 'Quinto Império') throw new Error('EN start hero title mismatch: ' + startBrandEn.h1);
+  if (startBrandEn.subtitle !== 'A Semi-Fictional History of Portugal') throw new Error('EN start subtitle mismatch: ' + startBrandEn.subtitle);
+  if (startBrandEn.kicker !== 'Books I–VI · 1961–1976') throw new Error('EN start campaign line mismatch: ' + startBrandEn.kicker);
   await shot('01b-start-en');
   // Credits modal follows the EN language switch.
   await page.locator('[data-testid="open-credits"]').click();
   await page.waitForSelector('[data-testid="credits-modal"]');
   const creditsEnText = await page.locator('[data-testid="credits-modal"]').innerText();
-  for (const needle of ['Historical photographs', 'Photograph: Manuel Alves de San Payo', 'Historical disclaimer', 'Published and owned by:']) {
+  for (const needle of [
+    'Historical photographs',
+    'Photograph: Manuel Alves de San Payo',
+    'Historical disclaimer',
+    'Published and owned by:',
+    'Quinto Império — A Semi-Fictional History of Portugal',
+  ]) {
     if (!creditsEnText.includes(needle)) throw new Error('EN credits copy missing: ' + needle);
   }
   await page.waitForTimeout(200);

@@ -255,8 +255,8 @@ export const CREDITS: Record<'pt' | 'en', CreditsCopy> = {
   pt: {
     eyebrow: 'Publicação e licenciamento',
     title: 'Créditos',
-    workTitle: '1961 · O Ano Horrível',
-    workingTitle: '[título de trabalho — a confirmar]',
+    workTitle: 'Quinto Império — História de Semi-Ficção Portuguesa',
+    workingTitle: 'Livros I–VI · 1961–1976',
     tagline: 'Um jogo de estratégia narrativa sobre a Guerra Colonial Portuguesa e o PREC, 1961–1976.',
     publisherLabel: 'Publicação e propriedade:',
     publisherValue: 'André Santos (CEO).',
@@ -336,8 +336,8 @@ export const CREDITS: Record<'pt' | 'en', CreditsCopy> = {
   en: {
     eyebrow: 'Publishing and licensing',
     title: 'Credits',
-    workTitle: '1961 · O Ano Horrível',
-    workingTitle: '[working title — to be confirmed]',
+    workTitle: 'Quinto Império — A Semi-Fictional History of Portugal',
+    workingTitle: 'Books I–VI · 1961–1976',
     tagline: 'A narrative strategy game about the Portuguese Colonial War and the PREC, 1961–1976.',
     publisherLabel: 'Published and owned by:',
     publisherValue: 'André Santos (CEO).',
