@@ -25,9 +25,20 @@ interface StartProps {
   onGuided: () => void;
   onOpenArchive: () => void;
   onOpenSettings: () => void;
+  onOpenCredits: () => void;
 }
 
-export function StartScreen({ hasSave, hasGuidedSave, saveNotice, onNew, onContinue, onGuided, onOpenArchive, onOpenSettings }: StartProps) {
+export function StartScreen({
+  hasSave,
+  hasGuidedSave,
+  saveNotice,
+  onNew,
+  onContinue,
+  onGuided,
+  onOpenArchive,
+  onOpenSettings,
+  onOpenCredits,
+}: StartProps) {
   const { t } = useI18n();
   return (
     <main id="main-content" tabIndex={-1} className="start-screen">
@@ -72,6 +83,14 @@ export function StartScreen({ hasSave, hasGuidedSave, saveNotice, onNew, onConti
           </button>
           <button type="button" className="btn-quiet btn-large" onClick={onOpenSettings}>
             {t('st.settings')}
+          </button>
+          <button
+            type="button"
+            className="btn-quiet btn-large"
+            onClick={onOpenCredits}
+            data-testid="open-credits"
+          >
+            {t('st.credits')}
           </button>
         </div>
 
@@ -442,11 +461,13 @@ export function EpilogueScreen({
   onNewGame,
   onRestartGuided,
   onOpenArchive,
+  onOpenCredits,
 }: {
   state: GameState;
   onNewGame: () => void;
   onRestartGuided?: () => void;
   onOpenArchive: () => void;
+  onOpenCredits?: () => void;
 }) {
   const { lang, t } = useI18n();
   const endingRaw = getEnding((state.endingId ?? 'abril') as EndingId, state);
@@ -563,6 +584,16 @@ export function EpilogueScreen({
           <button type="button" className="btn-secondary btn-large" onClick={onOpenArchive}>
             {t('ep.archive')}
           </button>
+          {onOpenCredits && (
+            <button
+              type="button"
+              className="btn-quiet btn-large"
+              onClick={onOpenCredits}
+              data-testid="epilogue-open-credits"
+            >
+              {t('credits.open')}
+            </button>
+          )}
         </div>
         <p className="epilogue-foot">{isPrecEnding ? t('ep.footerPrec') : t('ep.footerLegacy')}</p>
       </article>

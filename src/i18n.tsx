@@ -33,6 +33,24 @@ const STRINGS: Record<string, Entry> = {
   'st.guidedResume': { pt: 'Continuar · Modo guiado · sem escolhas nem desvios', en: 'Continue · Guided mode · no choices, no deviations' },
   'st.archive': { pt: 'Arquivo histórico', en: 'Historical archive' },
   'st.settings': { pt: 'Definições', en: 'Settings' },
+  'st.credits': { pt: 'Créditos', en: 'Credits' },
+
+  'credits.open': { pt: 'Créditos e licenças', en: 'Credits and licences' },
+  'credits.close': { pt: 'Fechar créditos', en: 'Close credits' },
+  'credits.source': { pt: 'fonte', en: 'source' },
+  'credits.licence': { pt: 'licença', en: 'licence' },
+  'credits.sourceAria': { pt: 'Fonte da imagem no Wikimedia Commons', en: 'Image source on Wikimedia Commons' },
+  'credits.licenceAria': { pt: 'Licença da imagem', en: 'Image licence' },
+  'credits.newTab': { pt: 'abre num novo separador', en: 'opens in a new tab' },
+  'credits.noticesLink': {
+    pt: 'Abrir aviso de terceiros (THIRD-PARTY-NOTICES.md)',
+    en: 'Open third-party notices (THIRD-PARTY-NOTICES.md)',
+  },
+  'credits.version': { pt: 'Versão dos créditos', en: 'Credits version' },
+  'credits.helpNote': {
+    pt: 'Créditos, fontes e licenças das fotografias, ilustrações, tipos de letra e bibliotecas de código aberto.',
+    en: 'Credits, sources and licences for photographs, illustrations, fonts and open-source libraries.',
+  },
   'st.notice': { pt: 'A partida guardada estava danificada e foi descartada. Podes começar um novo governo.', en: 'The saved game was damaged and discarded. You can start a new government.' },
   'st.note': { pt: 'Prólogo + trinta e cinco turnos (1961–1974 e PREC 1974–1976: 24 trimestres, 6 anos e 5 períodos) · Obra de ficção histórica baseada em factos documentados · Fatia vertical de demonstração.', en: 'Prologue + thirty-five turns (1961–1974 and PREC 1974–1976: 24 quarters, 6 years and 5 periods) · Historical fiction based on documented facts · Vertical slice build.' },
 

@@ -4,6 +4,12 @@ export interface PortraitDef {
   /** Path to a freely licensed historical photograph (with credit) or an original illustration (illustration: true, no photographer credit). */
   src?: string;
   credit?: string;
+  /** Wikimedia Commons file page for photo-backed portraits (absent on illustrations). */
+  sourceUrl?: string;
+  /** Licence page/template URL when known (absent where marked [to verify] in the credits manifest). */
+  licenseUrl?: string;
+  /** Short PT change indication for modified photographs (CC BY / CC BY-SA attribution). */
+  changeNote?: string;
   /** True for original illustrated portraits (SVG): no photographer credit; captions read Ilustração / Personagem ficcional · ilustração. */
   illustration?: boolean;
   /** Monogram for illustrated portraits (fictional characters, or real people without a free photo). */
@@ -22,6 +28,8 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'António de Oliveira Salazar',
     src: '/portraits/salazar.jpg',
     credit: 'Fotografia: Manuel Alves de San Payo · domínio público',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Official_portrait_of_Salazar_from_General_Directorate_of_Security_HQ_(no_watermark).jpg',
     initials: 'AS',
     tone: '#213b31',
   },
@@ -30,6 +38,8 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Américo Tomás',
     src: '/portraits/tomas.jpg',
     credit: 'Fotografia: Manuel Alves de San Payo · domínio público',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Fotografia_oficial_do_Presidente_da_Rep%C3%BAblica_Am%C3%A9rico_Tom%C3%A1s.jpg',
     initials: 'AT',
     tone: '#2a3f52',
   },
@@ -38,6 +48,10 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Adriano Moreira',
     src: '/portraits/moreira.jpg',
     credit: 'Fotografia: Instituto de Estudos Avançados em Catolicismo e Globalização · CC BY 2.0',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Adriano_Moreira_(Instituto_de_Estudos_Avan%C3%A7ados_em_Catolicismo_e_Globaliza%C3%A7%C3%A3o).jpg',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+    changeNote: 'redimensionada',
     initials: 'AM',
     tone: '#4a3a26',
   },
@@ -46,6 +60,7 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Henrique Galvão',
     src: '/portraits/galvao.jpg',
     credit: 'Fotografia: Vida Gallega, 1934 · domínio público',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Henrique_Galv%C3%A3o_1934.jpg',
     initials: 'HG',
     tone: '#3b3a46',
   },
@@ -54,6 +69,7 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Humberto Delgado',
     src: '/portraits/delgado.jpg',
     credit: 'Fotografia: autor desconhecido · domínio público',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:General_Humberto_Delgado.jpg',
     initials: 'HD',
     tone: '#334436',
   },
@@ -62,6 +78,7 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Amílcar Cabral',
     src: '/portraits/cabral.jpg',
     credit: 'Fotografia: autor anónimo · domínio público',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Cabral_2.png',
     initials: 'AC',
     tone: '#40362a',
   },
@@ -70,6 +87,9 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Agostinho Neto',
     src: '/portraits/neto.jpg',
     credit: 'Fotografia: Rob Mieremet / Anefo · CC0',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:President_MPLA,_heer_Neto_door_Den_Uyl_ontvangen_premier_Den_Uyl_en_A_Neto_(r),_Bestanddeelnr_927-8518_(cropped).jpg',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
     initials: 'AN',
     tone: '#3c3a2e',
   },
@@ -78,6 +98,9 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Holden Roberto',
     src: '/portraits/roberto.jpg',
     credit: 'Fotografia: Rob Mieremet / Anefo · CC BY-SA 3.0 nl',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Holden_Roberto_(cropped).jpg',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/nl/',
+    changeNote: 'redimensionada; adaptação sob a mesma licença',
     initials: 'HR',
     tone: '#2e3d3a',
   },
@@ -87,6 +110,10 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Júlio Botelho Moniz',
     src: '/portraits/moniz.jpg',
     credit: 'Fotografia: autor desconhecido · domínio público',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Official_portrait_of_General_J%C3%BAlio_Carlos_Alves_Dias_Botelho_Moniz.jpg',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Portugal-URAA',
+    changeNote: 'recortada e redimensionada',
     initials: 'BM',
     tone: '#4b3a2a',
   },
@@ -95,6 +122,10 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Alberto Franco Nogueira',
     src: '/portraits/nogueira.jpg',
     credit: 'Fotografia: Harry Pot / Anefo · CC0',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Opening_NATO_conferentie_te_Den_Haag_,_Coure_de_Murville_(links)_in_gesprek_met_,_Bestanddeelnr_916-4273.jpg',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    changeNote: 'recortada e redimensionada',
     initials: 'FN',
     tone: '#2f3f4a',
   },
@@ -103,6 +134,10 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Marcelo Caetano',
     src: '/portraits/caetano.jpg',
     credit: 'Fotografia: Anefo / Nationaal Archief · CC0',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Prof._Marcello_Caetano,_minister-president_van_Portugal,_Bestanddeelnr_921-7402_(cropped).jpg',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    changeNote: 'recortada e redimensionada',
     initials: 'MC',
     tone: '#3a3a36',
   },
@@ -111,6 +146,10 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Manuel Vassalo e Silva',
     src: '/portraits/vassalo.jpg',
     credit: 'Fotografia: autor desconhecido · domínio público',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:General_Manuel_Ant%C3%B3nio_Vassalo_e_Silva_-_O_S%C3%A9culo_(9Dez1960).png',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Portugal-URAA',
+    changeNote: 'recortada e redimensionada',
     initials: 'VS',
     tone: '#3f3a2c',
   },
@@ -151,6 +190,10 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Venâncio Deslandes',
     src: '/portraits/deslandes.jpg',
     credit: 'Fotografia: autor desconhecido · domínio público',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Official_portrait_of_General_Ven%C3%A2ncio_Augusto_Deslandes.jpg',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Portugal-URAA',
+    changeNote: 'recortada e redimensionada',
     initials: 'VD',
     tone: '#333f36',
   },
@@ -229,6 +272,10 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'António de Spínola',
     src: '/portraits/spinola.jpg',
     credit: 'Fotografia: autor desconhecido · domínio público',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:General_Ant%C3%B3nio_de_Sp%C3%ADnola,_Governador-Geral_de_Guin%C3%A9-Bissau,_cumprimentos_de_Ano_Novo_1969.png',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Portugal-URAA',
+    changeNote: 'recortada e redimensionada',
     initials: 'ES',
     tone: '#3a4034',
   },
@@ -323,6 +370,9 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Mário Soares',
     src: '/portraits/soares.jpg',
     credit: 'Fotografia: Claude Truong-Ngoc · CC BY-SA 3.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:M%C3%A1rio_Soares_-_Claude_Truong-Ngoc_1978_(cropped).jpg',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    changeNote: 'recortada e redimensionada; adaptação sob a mesma licença',
     initials: 'MS',
     tone: '#3b3a46',
   },
@@ -339,6 +389,9 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Otelo Saraiva de Carvalho',
     src: '/portraits/otelo.jpg',
     credit: 'Fotografia: Manuelvbotelho · CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Otelo_Saraiva_de_Carvalho_1976_b.tif',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    changeNote: 'convertida de TIFF para JPEG, recortada e redimensionada; adaptação sob a mesma licença',
     initials: 'OS',
     tone: '#423a32',
   },
@@ -372,6 +425,9 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Alpoim Calvão',
     src: '/portraits/calvao.jpg',
     credit: 'Fotografia: autor desconhecido · domínio público',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Primeiro_tenente_Alpoim_Calv%C3%A3o.jpg',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Portugal-photo',
+    changeNote: 'recortada e redimensionada',
     initials: 'AC',
     tone: '#34404a',
   },
@@ -380,6 +436,9 @@ export const PORTRAITS: Record<string, PortraitDef> = {
     name: 'Kaúlza de Arriaga',
     src: '/portraits/kaulza.jpg',
     credit: 'Fotografia: autor desconhecido · domínio público',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ka%C3%BAlza_de_Arriaga.jpg',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Portugal-URAA',
+    changeNote: 'recortada e redimensionada',
     initials: 'KA',
     tone: '#3a3a32',
   },

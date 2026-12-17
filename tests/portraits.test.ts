@@ -19,6 +19,46 @@ describe('portraits: no monogram placeholders', () => {
     }
   });
 
+  it('carries source/licence/change metadata only on photo-backed portraits and fills known URLs', () => {
+    const photos = Object.values(PORTRAITS).filter((p) => !p.illustration);
+    expect(photos).toHaveLength(18);
+    for (const p of photos) {
+      expect(p.sourceUrl, `${p.id} sourceUrl`).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(p.changeNote ?? '', `${p.id} changeNote`).toBeTypeOf('string');
+      if (p.licenseUrl) {
+        expect(p.licenseUrl, `${p.id} licenseUrl`).toMatch(/^https:\/\/(creativecommons\.org|commons\.wikimedia\.org)\//);
+      }
+    }
+    const licenceToVerify = ['salazar', 'tomas', 'galvao', 'delgado', 'cabral'];
+    for (const id of licenceToVerify) {
+      expect(PORTRAITS[id].licenseUrl, `${id} licence must stay absent until verified`).toBeUndefined();
+    }
+    const withLicence = [
+      'moreira', 'neto', 'roberto', 'moniz', 'nogueira', 'caetano', 'vassalo',
+      'deslandes', 'spinola', 'soares', 'otelo', 'calvao', 'kaulza',
+    ];
+    expect(withLicence).toHaveLength(13);
+    for (const id of withLicence) {
+      expect(PORTRAITS[id].licenseUrl, `${id} licence URL`).toMatch(/^https:\/\//);
+    }
+    for (const id of ['roberto', 'soares', 'otelo']) {
+      expect(PORTRAITS[id].changeNote, `${id} share-alike change note`).toContain('adaptação sob a mesma licença');
+    }
+    for (const p of Object.values(PORTRAITS)) {
+      if (!p.illustration) continue;
+      expect(p.credit, `${p.id} illustration credit`).toBeUndefined();
+      expect(p.sourceUrl, `${p.id} illustration sourceUrl`).toBeUndefined();
+      expect(p.licenseUrl, `${p.id} illustration licenseUrl`).toBeUndefined();
+      expect(p.changeNote, `${p.id} illustration changeNote`).toBeUndefined();
+    }
+    for (const id of ['liborio', 'tavares', 'schulz', 'costagomes', 'eanes']) {
+      expect(PORTRAITS[id].illustration, `${id} uses original illustration`).toBe(true);
+      expect(PORTRAITS[id].src, `${id} illustration src`).toBe(`/portraits/illus_${id}.svg`);
+      expect(PORTRAITS[id].credit, `${id} removed research photo credit`).toBeUndefined();
+      expect(PORTRAITS[id].sourceUrl, `${id} removed research photo URL`).toBeUndefined();
+    }
+  });
+
   it('codex and speaker mappings resolve to existing portraits', () => {
     for (const id of Object.values(CODEX_PORTRAITS)) expect(PORTRAITS[id], `codex portrait ${id}`).toBeDefined();
     for (const id of Object.values(SPEAKER_PORTRAITS)) expect(PORTRAITS[id], `speaker portrait ${id}`).toBeDefined();

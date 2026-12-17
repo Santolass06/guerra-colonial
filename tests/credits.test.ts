@@ -1,0 +1,162 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { CREDITS, CREDITS_VERSION, PLACE_CREDITS, PORTRAIT_CREDITS, RTP_LINKS, type CreditsCopy } from '../src/content/credits';
+import { PORTRAITS } from '../src/content/era1961/portraits';
+import { PLACES } from '../src/content/era1961/places';
+import { dictionaryEntry } from '../src/i18n';
+
+const PORTRAIT_IDS = [
+  'salazar', 'tomas', 'moreira', 'galvao', 'delgado', 'cabral', 'neto', 'roberto', 'moniz',
+  'nogueira', 'caetano', 'vassalo', 'deslandes', 'spinola', 'soares', 'otelo', 'calvao', 'kaulza',
+];
+
+const shape = (copy: CreditsCopy) =>
+  Object.fromEntries(
+    Object.entries(copy).map(([k, v]) => [k, Array.isArray(v) ? `array:${v.length}` : 'string']),
+  );
+
+describe('credits data (PT/EN)', () => {
+  it('lists the 18 distributed portrait photographs with URLs matching portrait metadata', () => {
+    expect(PORTRAIT_CREDITS).toHaveLength(18);
+    expect(PORTRAIT_CREDITS.map((r) => r.id)).toEqual(PORTRAIT_IDS);
+    for (const row of PORTRAIT_CREDITS) {
+      const p = PORTRAITS[row.id];
+      expect(p, row.id).toBeDefined();
+      expect(p.illustration, `${row.id} must be photo-backed`).toBeFalsy();
+      expect(row.name.pt).toBe(p.name);
+      expect(row.name.en).toBe(p.name);
+      expect(row.sourceUrl, `${row.id} sourceUrl parity`).toBe(p.sourceUrl);
+      expect(row.licenseUrl, `${row.id} licenseUrl parity`).toBe(p.licenseUrl);
+      expect(row.sourceUrl, `${row.id} source URL`).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      if (row.licenseUrl) expect(row.licenseUrl, `${row.id} licence URL`).toMatch(/^https:\/\//);
+      expect(row.credit.pt.startsWith(p.credit!), `${row.id} PT credit starts with portrait credit`).toBe(true);
+      expect(row.credit.pt.startsWith('Fotografia:'), `${row.id} PT credit label`).toBe(true);
+      expect(row.credit.en.startsWith('Photograph:'), `${row.id} EN credit label`).toBe(true);
+      if (p.changeNote) {
+        expect(row.change, `${row.id} change copy`).toBeDefined();
+        expect(row.change!.pt.startsWith(p.changeNote), `${row.id} PT change starts with portrait note`).toBe(true);
+        expect(row.change!.en.length, `${row.id} EN change`).toBeGreaterThan(0);
+      }
+    }
+    for (const id of ['liborio', 'tavares', 'schulz', 'costagomes', 'eanes']) {
+      expect(PORTRAIT_IDS).not.toContain(id);
+      expect(PORTRAIT_CREDITS.some((r) => r.id === id)).toBe(false);
+    }
+    for (const id of ['salazar', 'tomas', 'galvao', 'delgado', 'cabral']) {
+      expect(PORTRAIT_CREDITS.find((r) => r.id === id)!.licenseUrl, `${id} pending licence stays absent`).toBeUndefined();
+    }
+  });
+
+  it('lists the 5 place photographs with URLs matching place metadata', () => {
+    expect(PLACE_CREDITS).toHaveLength(5);
+    expect(PLACE_CREDITS.map((r) => r.id).sort()).toEqual(Object.keys(PLACES).sort());
+    for (const row of PLACE_CREDITS) {
+      const place = PLACES[row.id];
+      expect(row.sourceUrl, `${row.id} sourceUrl parity`).toBe(place.sourceUrl);
+      expect(row.licenseUrl, `${row.id} licenseUrl parity`).toBe(place.licenseUrl);
+      expect(row.sourceUrl, `${row.id} source URL`).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(row.credit.pt.startsWith(place.credit), `${row.id} PT credit starts with place credit`).toBe(true);
+      expect(row.credit.en.startsWith('Photograph:'), `${row.id} EN credit label`).toBe(true);
+      expect(row.change, `${row.id} change copy`).toBeDefined();
+      expect(row.change!.pt.startsWith(place.changeNote!), `${row.id} PT change stays in sync`).toBe(true);
+    }
+    expect(PLACE_CREDITS.find((r) => r.id === 'bissau')!.licenseUrl).toBeUndefined();
+  });
+
+  it('includes the CC BY-SA adaptation note and same-licence link for the four share-alike photographs', () => {
+    const shareAlike = [...PORTRAIT_CREDITS, ...PLACE_CREDITS].filter((r) => r.credit.en.includes('CC BY-SA'));
+    expect(shareAlike.map((r) => r.id).sort()).toEqual(['goa', 'otelo', 'roberto', 'soares']);
+    for (const row of shareAlike) {
+      expect(row.change?.pt, `${row.id} PT adaptation note`).toMatch(/adaptação sob a mesma licença/);
+      expect(row.change?.en, `${row.id} EN adaptation note`).toMatch(/adaptation under the same/);
+      expect(row.licenseUrl, `${row.id} licence URL`).toMatch(/by-sa/);
+    }
+  });
+
+  it('keeps PT and EN copy in parity with every required section present', () => {
+    expect(shape(CREDITS.pt)).toEqual(shape(CREDITS.en));
+    for (const lang of ['pt', 'en'] as const) {
+      const copy = CREDITS[lang];
+      for (const [key, value] of Object.entries(copy)) {
+        if (typeof value === 'string') {
+          expect(value.trim().length, `${lang}.${key} empty`).toBeGreaterThan(0);
+        } else {
+          expect(value.length, `${lang}.${key} list`).toBeGreaterThan(0);
+          for (const item of value) expect(item.trim().length, `${lang}.${key} item`).toBeGreaterThan(0);
+        }
+      }
+      expect(copy.team).toHaveLength(13);
+      expect(copy.accessibility.length).toBeGreaterThanOrEqual(8);
+      expect(copy.publisherValue).toContain('André Santos (CEO)');
+      expect(copy.noticesText).toContain('THIRD-PARTY-NOTICES.md');
+      expect(copy.contactFull).toContain('THIRD-PARTY-NOTICES.md');
+      expect(copy.accessibilityHeading.length).toBeGreaterThan(3);
+      expect(copy.contactHeading.length).toBeGreaterThan(3);
+      expect(copy.disclaimer.length).toBeGreaterThan(200);
+    }
+    expect(CREDITS.pt.title).toBe('Créditos');
+    expect(CREDITS.en.title).toBe('Credits');
+    expect(CREDITS.pt.teamHeading).toBe('Equipa (funções)');
+    expect(CREDITS.en.teamHeading).toBe('Team (roles)');
+    expect(CREDITS.pt.photosHeading).toBe('Fotografias históricas');
+    expect(CREDITS.en.photosHeading).toBe('Historical photographs');
+    expect(CREDITS.pt.illustrationsHeading).toBe('Ilustrações originais');
+    expect(CREDITS.en.illustrationsHeading).toBe('Original illustrations');
+    expect(CREDITS.pt.placesHeading).toBe('Fotografias de lugares');
+    expect(CREDITS.en.placesHeading).toBe('Place photographs');
+    expect(CREDITS.pt.fontsHeading).toBe('Tipos de letra e bibliotecas de código aberto');
+    expect(CREDITS.en.fontsHeading).toBe('Fonts and open-source software');
+    expect(CREDITS.pt.rtpHeading).toBe('Fontes externas creditadas (RTP)');
+    expect(CREDITS.en.rtpHeading).toBe('Credited external references (RTP)');
+    expect(CREDITS.pt.disclaimerHeading).toBe('Aviso histórico');
+    expect(CREDITS.en.disclaimerHeading).toBe('Historical disclaimer');
+    expect(CREDITS.pt.accessibilityHeading).toBe('Acessibilidade');
+    expect(CREDITS.en.accessibilityHeading).toBe('Accessibility');
+    expect(CREDITS.pt.contactHeading).toBe('Contacto e ligações');
+    expect(CREDITS.en.contactHeading).toBe('Contact and links');
+    expect(CREDITS.pt.illustrationsNoCredit).toContain('Não têm crédito de fotógrafo');
+    expect(CREDITS.en.illustrationsNoCredit).toContain('no photographer credit');
+    expect(CREDITS.pt.disclaimer).toContain('ficção histórica');
+    expect(CREDITS.en.disclaimer).toContain('historical fiction');
+    expect(CREDITS.pt.contactWebsite).toContain('a confirmar');
+    expect(CREDITS.en.contactWebsite).toContain('to be confirmed');
+    expect(CREDITS.pt.rtpNoMedia).toContain('Nenhum vídeo');
+    expect(CREDITS.en.rtpNoMedia).toContain('No RTP video');
+  });
+
+  it('avoids internal author strings, post-AO90 spellings and RTP media embeds', () => {
+    expect(JSON.stringify(CREDITS)).not.toMatch(/Studio Director/i);
+    const bad = /\b(objetiv\w*|ação|ações|atual\w*|ativid\w*|direto|direta|diretamente|diretor|projeto|projetos|exceção|exceções|setor|setores|contato|contatos|correto|correta|adotar|adotou|exato|exata|ótimo|ótima)\b/i;
+    expect(JSON.stringify(CREDITS.pt)).not.toMatch(bad);
+    expect(CREDITS_VERSION).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(RTP_LINKS).toHaveLength(5);
+    for (const link of RTP_LINKS) {
+      expect(link.url).toMatch(/^https:\/\/[a-z.]*rtp\.pt\//);
+      expect(link.url).not.toMatch(/\.(mp4|webm|mp3|wav|m3u8|jpg|jpeg|png|webp|svg|gif)(\?|$)/i);
+      expect(link.label.pt.length).toBeGreaterThan(3);
+      expect(link.label.en.length).toBeGreaterThan(3);
+    }
+  });
+
+  it('ships the notices source file and i18n keys for the modal and credit links', () => {
+    const notices = readFileSync('THIRD-PARTY-NOTICES.md', 'utf8');
+    expect(notices).toContain('Third-party notices');
+    expect(notices).toContain('MIT License');
+    expect(notices).toContain('SIL Open Font License');
+    expect(notices).toContain('Historical portrait photographs (18 distributed)');
+    const viteConfig = readFileSync('vite.config.ts', 'utf8');
+    expect(viteConfig).toContain('third-party-notices.txt');
+    expect(viteConfig).toContain('THIRD-PARTY-NOTICES.md');
+    for (const key of [
+      'st.credits', 'credits.open', 'credits.close', 'credits.source', 'credits.licence',
+      'credits.sourceAria', 'credits.licenceAria', 'credits.newTab', 'credits.noticesLink',
+      'credits.version', 'credits.helpNote',
+    ]) {
+      const entry = dictionaryEntry(key);
+      expect(entry, `missing i18n key ${key}`).toBeDefined();
+      expect(entry!.pt.trim().length, `${key} pt`).toBeGreaterThan(0);
+      expect(entry!.en.trim().length, `${key} en`).toBeGreaterThan(0);
+      expect(entry!.pt, `${key} untranslated`).not.toBe(entry!.en);
+    }
+  });
+});

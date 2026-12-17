@@ -22,6 +22,20 @@ describe('content integrity', () => {
     }
   });
 
+  it('carries source, licence and change metadata for place photographs where known', () => {
+    for (const p of Object.values(PLACES)) {
+      expect(p.sourceUrl, `${p.id} sourceUrl`).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(p.changeNote, `${p.id} changeNote`).toBeTruthy();
+      if (p.licenseUrl) {
+        expect(p.licenseUrl, `${p.id} licenseUrl`).toMatch(/^https:\/\/(creativecommons\.org|commons\.wikimedia\.org)\//);
+      }
+    }
+    expect(PLACES.bissau.licenseUrl).toBeUndefined();
+    expect(Object.values(PLACES).filter((p) => p.licenseUrl)).toHaveLength(4);
+    expect(PLACES.goa.licenseUrl).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
+    expect(PLACES.goa.changeNote).toContain('adaptação sob a mesma licença');
+  });
+
   it('gives every turn requests and every request a unique id with letters, options and consequences', () => {
     const ids = REQUESTS.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);

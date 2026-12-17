@@ -156,6 +156,75 @@ async function main() {
   await page.waitForTimeout(900);
   await shot('01-start');
 
+  // Credits modal from the start screen: bilingual sections, 23 photo/place rows, links, scroll,
+  // bundled third-party notices file reachable, focus trap, Escape close and focus restored.
+  const creditsBtn = page.locator('[data-testid="open-credits"]');
+  if ((await creditsBtn.count()) !== 1) throw new Error('credits start button missing');
+  await creditsBtn.focus();
+  await creditsBtn.click();
+  await page.waitForSelector('[data-testid="credits-modal"]');
+  const creditsInfo = await page.evaluate(() => {
+    const d = document.querySelector('[data-testid="credits-modal"]');
+    if (!d) return null;
+    const id = d.getAttribute('aria-labelledby');
+    const body = d.querySelector('.credits-body');
+    return {
+      role: d.getAttribute('role'),
+      ariaModal: d.getAttribute('aria-modal'),
+      labelExists: Boolean(id && document.getElementById(id)),
+      focusInside: Boolean(document.activeElement?.closest('[role="dialog"]')),
+      rows: d.querySelectorAll('.credits-row').length,
+      portraitRows: d.querySelectorAll('[data-testid="credits-portrait-rows"] .credits-row').length,
+      placeRows: d.querySelectorAll('[data-testid="credits-place-rows"] .credits-row').length,
+      photoLinks: [...d.querySelectorAll('.credits-row a')].filter((a) => a.getAttribute('href')?.startsWith('https://')).length,
+      scrollable: body ? body.scrollHeight > body.clientHeight : false,
+      noticesHref: d.querySelector('[data-testid="credits-notices-link"]')?.getAttribute('href') ?? null,
+    };
+  });
+  if (!creditsInfo || creditsInfo.role !== 'dialog' || creditsInfo.ariaModal !== 'true') throw new Error('credits modal semantics missing');
+  if (!creditsInfo.labelExists) throw new Error('credits aria-labelledby does not resolve');
+  if (!creditsInfo.focusInside) throw new Error('credits focus did not enter dialog');
+  if (creditsInfo.rows !== 23 || creditsInfo.portraitRows !== 18 || creditsInfo.placeRows !== 5) {
+    throw new Error('credits rows expected 18 portraits + 5 places = 23, got ' + JSON.stringify(creditsInfo));
+  }
+  if (creditsInfo.photoLinks < 18) throw new Error('credits photo source/licence links missing: ' + creditsInfo.photoLinks);
+  if (!creditsInfo.scrollable) throw new Error('credits body is not scrollable');
+  const creditsText = await page.locator('[data-testid="credits-modal"]').innerText();
+  for (const needle of [
+    'Fotografias históricas',
+    'Ilustrações originais',
+    'Fotografias de lugares',
+    'Tipos de letra e bibliotecas de código aberto',
+    'Fontes externas creditadas (RTP)',
+    'Aviso histórico',
+    'Acessibilidade',
+    'Contacto e ligações',
+    'André Santos (CEO)',
+    'CC BY-SA 4.0',
+  ]) {
+    if (!creditsText.includes(needle)) throw new Error('credits copy missing: ' + needle);
+  }
+  for (let i = 0; i < 10; i++) await page.keyboard.press('Tab');
+  const creditsTrapped = await page.evaluate(() => Boolean(document.activeElement?.closest('[role="dialog"]')));
+  if (!creditsTrapped) throw new Error('credits focus escaped the dialog');
+  const noticesCheck = await page.evaluate(async () => {
+    const a = document.querySelector('[data-testid="credits-notices-link"]');
+    if (!a) return { ok: false, status: 0, len: 0 };
+    const r = await fetch(a.href);
+    const text = await r.text();
+    return { ok: r.ok, status: r.status, len: text.length, hasMit: text.includes('MIT License') };
+  });
+  if (!noticesCheck.ok || noticesCheck.len < 1000 || !noticesCheck.hasMit) {
+    throw new Error('bundled third-party notices not reachable: ' + JSON.stringify(noticesCheck));
+  }
+  await page.waitForTimeout(250);
+  await shot('01d-credits');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="credits-modal"]', { state: 'detached' });
+  const creditsRestored = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
+  if (creditsRestored !== 'open-credits') throw new Error('credits focus not restored to trigger: ' + creditsRestored);
+  log.push(`credits modal ok: 18 portraits + 5 places, ${creditsInfo.photoLinks} external links, bundled notices ${noticesCheck.status}/${noticesCheck.len}b, focus trap/Escape/restore`);
+
   // Guided mode ("A História Original"): separate button, no choices, historical decision badge,
   // guided briefing note, read-only GuidedCouncil, report, and resumption from its own save key.
   const guidedBtn = page.locator('[data-testid="start-guided"]');
@@ -274,6 +343,18 @@ async function main() {
   const newGovEn = page.getByRole('button', { name: 'New Government' });
   if ((await newGovEn.count()) !== 1) throw new Error('start screen did not switch to English');
   await shot('01b-start-en');
+  // Credits modal follows the EN language switch.
+  await page.locator('[data-testid="open-credits"]').click();
+  await page.waitForSelector('[data-testid="credits-modal"]');
+  const creditsEnText = await page.locator('[data-testid="credits-modal"]').innerText();
+  for (const needle of ['Historical photographs', 'Photograph: Manuel Alves de San Payo', 'Historical disclaimer', 'Published and owned by:']) {
+    if (!creditsEnText.includes(needle)) throw new Error('EN credits copy missing: ' + needle);
+  }
+  await page.waitForTimeout(200);
+  await shot('01e-credits-en');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="credits-modal"]', { state: 'detached' });
+  log.push('credits modal EN ok');
   await newGovEn.click();
   await page.waitForSelector('.letter-sheet');
   const prologueEn = await page.locator('.letter-title').innerText();
@@ -867,6 +948,17 @@ async function main() {
   await page.waitForTimeout(250);
   await shot('12a-help');
   await page.getByRole('button', { name: 'Entendido' }).click();
+  await page.waitForSelector('[data-testid="help-modal"]', { state: 'detached' });
+  // In-game Credits access from Help: opens over the briefing without leaving the run.
+  await page.getByRole('button', { name: 'Ajuda: como ler os indicadores' }).click();
+  await page.waitForSelector('[data-testid="help-modal"]');
+  await page.locator('[data-testid="help-open-credits"]').click();
+  await page.waitForSelector('[data-testid="credits-modal"]');
+  if ((await page.locator('.briefing-screen').count()) !== 1) throw new Error('in-game credits left the current run');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="credits-modal"]', { state: 'detached' });
+  if ((await page.locator('.briefing-screen').count()) !== 1) throw new Error('closing in-game credits left the briefing');
+  log.push('in-game credits modal reachable from Help without leaving the run');
   // Guardar toast
   await page.getByRole('button', { name: 'Guardar', exact: true }).click();
   await page.waitForSelector('.toast');
@@ -897,6 +989,18 @@ async function main() {
   });
   const placeCaption = await page.locator('.place-photo figcaption').innerText();
   if (!placeCaption.includes('Fotografia:')) throw new Error('place photo missing credit: ' + placeCaption);
+  const placeSourceLink = await page.locator('.place-photo .credit-links a').first().getAttribute('href');
+  const placeLicenceLink = await page.locator('.place-photo .credit-links a').nth(1).getAttribute('href');
+  if (!placeSourceLink || !placeSourceLink.startsWith('https://commons.wikimedia.org/wiki/File:')) {
+    throw new Error('place photo source link missing: ' + placeSourceLink);
+  }
+  if (!placeLicenceLink || !placeLicenceLink.startsWith('https://creativecommons.org/licenses/by/2.0/')) {
+    throw new Error('place photo licence link missing: ' + placeLicenceLink);
+  }
+  const placeCreditTargets = await page.locator('.place-photo .credit-links a').evaluateAll((els) => els.map((a) => ({ target: a.getAttribute('target'), rel: a.getAttribute('rel'), label: a.getAttribute('aria-label') })));
+  if (placeCreditTargets.length !== 2 || placeCreditTargets.some((x) => x.target !== '_blank' || x.rel !== 'noopener noreferrer' || !x.label)) {
+    throw new Error('place photo credit links are not safe/accessible: ' + JSON.stringify(placeCreditTargets));
+  }
   await page.waitForTimeout(250);
   await shot('12c-archive-place-photo');
   log.push('place photo ok: ' + placeCaption.replace(/\s+/g, ' ').trim());
@@ -1395,6 +1499,31 @@ async function main() {
   await mpage.waitForTimeout(700);
   await mpage.screenshot({ path: `${OUT}/17-mobile-start.png` });
   await checkMobile('start');
+  // Credits modal on mobile 390x844 @132%: readable, scrollable, no horizontal overflow.
+  await mpage.locator('[data-testid="open-credits"]').click();
+  await mpage.waitForSelector('[data-testid="credits-modal"]');
+  await mpage.waitForTimeout(300);
+  await mpage.screenshot({ path: `${OUT}/17b-mobile-credits-132.png` });
+  await checkMobile('credits@132%');
+  const mobileCredits = await mpage.evaluate(() => {
+    const b = document.querySelector('.credits-body');
+    const d = document.querySelector('[data-testid="credits-modal"]');
+    const r = d?.getBoundingClientRect();
+    return {
+      bodyScroll: b ? { sw: b.scrollWidth, cw: b.clientWidth } : { sw: 0, cw: 0 },
+      modal: r ? { left: r.left, right: r.right, width: r.width, height: r.height } : null,
+      vw: window.innerWidth,
+      vh: window.innerHeight,
+    };
+  });
+  if (mobileCredits.bodyScroll.sw > mobileCredits.bodyScroll.cw + 1) {
+    mobileOverflow.push({ label: 'credits-body@132%', ...mobileCredits.bodyScroll });
+  }
+  if (!mobileCredits.modal || mobileCredits.modal.left < -1 || mobileCredits.modal.right > mobileCredits.vw + 1 || mobileCredits.modal.height > mobileCredits.vh) {
+    throw new Error('mobile credits modal does not fit viewport: ' + JSON.stringify(mobileCredits));
+  }
+  await mpage.keyboard.press('Escape');
+  await mpage.waitForSelector('[data-testid="credits-modal"]', { state: 'detached' });
   await mpage.getByRole('button', { name: 'Novo Governo' }).click();
   await mpage.getByRole('button', { name: 'Abrir o gabinete' }).click();
   await mpage.waitForSelector('.scene-card');
@@ -1437,7 +1566,7 @@ async function main() {
   await mpage.waitForTimeout(400);
   await mpage.screenshot({ path: `${OUT}/19-mobile-warroom-132.png`, fullPage: false });
   await checkMobile('warroom@132%');
-  shots.push(`${OUT}/17-mobile-start.png`, `${OUT}/18-mobile-scene.png`, `${OUT}/19-mobile-warroom-132.png`);
+  shots.push(`${OUT}/17-mobile-start.png`, `${OUT}/17b-mobile-credits-132.png`, `${OUT}/18-mobile-scene.png`, `${OUT}/19-mobile-warroom-132.png`);
   log.push('mobile 390x844 @132% overflow events: ' + JSON.stringify(mobileOverflow));
   if (mobileOverflow.length) overflow.push(...mobileOverflow);
   await mobile.close();

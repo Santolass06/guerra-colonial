@@ -1,10 +1,13 @@
 import { PORTRAITS } from '../content/era1961/portraits';
 import { useI18n } from '../i18n';
+import { CreditLinks } from './CreditLinks';
 
 interface PortraitProps {
   id: string;
   size?: 'sm' | 'md' | 'lg';
   showName?: boolean;
+  /** Show source/licence links and change note under the credit (Archive entry); off for inline scene portraits. */
+  showLinks?: boolean;
   className?: string;
 }
 
@@ -12,7 +15,7 @@ interface PortraitProps {
  * Portrait card: real photographs (freely licensed) carry their credit underneath;
  * illustrations (fictional characters or real people without a free photo) never do.
  */
-export function Portrait({ id, size = 'md', showName = false, className }: PortraitProps) {
+export function Portrait({ id, size = 'md', showName = false, showLinks = false, className }: PortraitProps) {
   const { lang } = useI18n();
   const p = PORTRAITS[id];
   if (!p) return null;
@@ -65,6 +68,14 @@ export function Portrait({ id, size = 'md', showName = false, className }: Portr
           <span className="portrait-credit">{p.credit}</span>
         ) : (
           <span className="portrait-credit portrait-illustration-label">{illustrationLabel}</span>
+        )}
+        {showLinks && !art && p.credit && (
+          <CreditLinks
+            name={p.name}
+            sourceUrl={p.sourceUrl}
+            licenseUrl={p.licenseUrl}
+            changeNote={p.changeNote}
+          />
         )}
       </figcaption>
     </figure>

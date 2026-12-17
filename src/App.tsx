@@ -26,6 +26,7 @@ import {
 } from './audio';
 import { TopBar } from './ui/TopBar';
 import { Archive } from './ui/Archive';
+import { Credits } from './ui/Credits';
 import { BriefingScreen, EpilogueScreen, PrologueIntro, StartScreen } from './ui/Screens';
 import { SceneView } from './ui/SceneView';
 import { WarRoom } from './ui/WarRoom';
@@ -88,6 +89,7 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [confirmNew, setConfirmNew] = useState<null | 'campaign' | 'guided'>(null);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [creditsOpen, setCreditsOpen] = useState(false);
   const [archiveTarget, setArchiveTarget] = useState<string | null>(null);
   const [atMenu, setAtMenu] = useState(false);
   const [saveToast, setSaveToast] = useState<string | null>(null);
@@ -143,7 +145,7 @@ export default function App() {
     }
   }, [settings]);
 
-  const overlayOpen = archiveOpen || settingsOpen || confirmNew !== null || helpOpen;
+  const overlayOpen = archiveOpen || settingsOpen || confirmNew !== null || helpOpen || creditsOpen;
 
   // Music director: one cue per phase, tension layer from state, duck under scenes and overlays.
   useEffect(() => {
@@ -237,6 +239,7 @@ export default function App() {
     setSettingsOpen(false);
     setConfirmNew(null);
     setHelpOpen(false);
+    setCreditsOpen(false);
     setSaveNotice(false);
     setState(fresh);
     persist(fresh);
@@ -257,6 +260,7 @@ export default function App() {
     setSettingsOpen(false);
     setConfirmNew(null);
     setHelpOpen(false);
+    setCreditsOpen(false);
     setSaveNotice(false);
     setState(fresh);
     persist(fresh);
@@ -271,6 +275,7 @@ export default function App() {
       setSettingsOpen(false);
       setConfirmNew(null);
       setHelpOpen(false);
+      setCreditsOpen(false);
       setState(guidedSaved);
       return;
     }
@@ -314,6 +319,7 @@ export default function App() {
     setArchiveOpen(false);
     setSettingsOpen(false);
     setHelpOpen(false);
+    setCreditsOpen(false);
     setConfirmNew(null);
     setAtMenu(true);
   }, [persist, state]);
@@ -407,6 +413,14 @@ export default function App() {
     setHelpOpen(true);
   }, []);
 
+  const openCredits = useCallback(() => {
+    audioDirector.unlock();
+    sfx('modal');
+    setHelpOpen(false);
+    setSettingsOpen(false);
+    setCreditsOpen(true);
+  }, []);
+
   const lastReport = useMemo(
     () => (state.reports.length > 0 ? state.reports[state.reports.length - 1] : null),
     [state.reports],
@@ -419,6 +433,7 @@ export default function App() {
   const overlays = (
     <>
       {archiveOpen && <Archive onClose={() => setArchiveOpen(false)} initialEntryId={archiveTarget} />}
+      {creditsOpen && <Credits onClose={() => setCreditsOpen(false)} />}
       {settingsOpen && (
         <Modal labelledBy="settings-title" onClose={() => setSettingsOpen(false)} testId="settings-modal">
           <h2 className="archive-title" id="settings-title">
@@ -571,7 +586,10 @@ export default function App() {
             </button>
           </div>
           <p className="settings-note">{tr('set.note')}</p>
-          <div className="settings-actions">
+          <div className="settings-actions settings-actions-split">
+            <button type="button" className="btn-ghost-dark" onClick={openCredits} data-testid="settings-open-credits">
+              {tr('credits.open')}
+            </button>
             <button type="button" className="btn-primary" onClick={() => setSettingsOpen(false)}>
               {tr('set.close')}
             </button>
@@ -612,7 +630,11 @@ export default function App() {
               <p className="help-note">{tr('help.portraitsP')}</p>
             </div>
           </div>
-          <div className="settings-actions">
+          <p className="settings-note">{tr('credits.helpNote')}</p>
+          <div className="settings-actions settings-actions-split">
+            <button type="button" className="btn-ghost-dark" onClick={openCredits} data-testid="help-open-credits">
+              {tr('credits.open')}
+            </button>
             <button type="button" className="btn-primary" onClick={() => setHelpOpen(false)}>
               {tr('help.ok')}
             </button>
@@ -662,6 +684,7 @@ export default function App() {
           onGuided={startGuided}
           onOpenArchive={() => openArchive(null)}
           onOpenSettings={openSettings}
+          onOpenCredits={openCredits}
         />
         {overlays}
       </I18nProvider>
@@ -712,6 +735,7 @@ export default function App() {
           onNewGame={requestNewGame}
           onRestartGuided={doNewGuided}
           onOpenArchive={() => openArchive(null)}
+          onOpenCredits={openCredits}
         />
       )}
       {overlays}

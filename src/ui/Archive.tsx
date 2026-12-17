@@ -4,6 +4,7 @@ import { codexInLang } from '../content/era1961/enCodex';
 import { CODEX_PORTRAITS } from '../content/era1961/portraits';
 import { CODEX_PLACES, PLACES } from '../content/era1961/places';
 import { Modal } from './Modal';
+import { CreditLinks } from './CreditLinks';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { useI18n } from '../i18n';
@@ -108,7 +109,7 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
         {selected && (
           <article className="archive-entry" aria-live="polite" key={selected.id}>
             <div className="archive-entry-head">
-              {portraitKey && <Portrait id={portraitKey} size="lg" showName={false} />}
+              {portraitKey && <Portrait id={portraitKey} size="lg" showName={false} showLinks />}
               <div>
                 <p className="archive-kicker">{selected.kicker}</p>
                 <h3>{selected.name}</h3>
@@ -137,6 +138,12 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
                 <img src={place.src} alt={place.name} loading="lazy" />
                 <figcaption>
                   {place.name} · <span>{place.credit}</span>
+                  <CreditLinks
+                    name={place.name}
+                    sourceUrl={place.sourceUrl}
+                    licenseUrl={place.licenseUrl}
+                    changeNote={place.changeNote}
+                  />
                 </figcaption>
               </figure>
             )}
