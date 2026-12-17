@@ -394,7 +394,7 @@ export const PREC_SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'O Verão de 1975 é o mais quente da memória política portuguesa. No Norte e no Centro, sedes do PCP, da esquerda radical e de jornais são atacadas e incendiadas; em Aveiro, Guimarães, Famalicão e Fafe há mortos. A autoria é atribuída a grupos anticomunistas clandestinos — sem comando único comprovado, mas com comitivas locais, apoio de sectores do clero e contactos com o estrangeiro.',
+        text: 'O Verão de 1975 é o mais quente da memória política portuguesa. No Norte e no Centro, sedes do PCP, da esquerda radical e de jornais são atacadas e incendiadas; em Aveiro, Guimarães, Famalicão e Fafe há mortos. A autoria é atribuída a grupos anticomunistas clandestinos — sem comando único comprovado, mas com cumplicidades locais, apoio de sectores do clero e contactos com o estrangeiro.',
       },
       {
         kind: 'narrator',

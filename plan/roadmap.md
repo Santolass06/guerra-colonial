@@ -31,6 +31,13 @@ Vision and scope: `plan/product-bible.md`. Quality gates: `plan/quality-bar.md`.
 - Full era, all branches grounded in period debates, relationship/private-life layer, codex, newspapers archive, original score, accessibility audit, PT-PT + EN localisation, Tauri desktop build for Steam/itch.
 - Quality gates G2–G4 from `plan/quality-bar.md` passed with PXI scorecards.
 
-## After v1.0 — sideways and upwards (vault)
-- **Sideways:** Governor seat as zoom on one theatre (own budget, local population, infrastructure, career to PM); Officer seat (mission-level); Liberation movements (PAIGC, MPLA, FRELIMO, UNITA, FNLA) as authored campaigns on the same simulation; cross-playthrough seeds.
-- **Upwards:** 1936 era pack (WWII: neutrality, Azores, wolfram, Timor, refugees), 1933 Estado Novo moulding, 1974 democracy-building; shared core, era data packs.
+## After v1.0 — era order (D17, CEO 2026-12-17)
+
+1. **Close the core first** — 1961–1976 Livros I–VI (Gates G1–G5, `plan/verification-plan-2026-12-17.md`). No new era work before the core is release grade.
+2. **Go backwards in time to the regicide (1908)**:
+   - **1936–1945 — Estado Novo & WWII** era pack (Salazar in Lisbon; neutrality, Azores, wolfram, Timor, refugees; shared core + Salazar/PIDE/military/Church/colonial dossier base).
+   - **1910–1926 — Primeira República** era pack, with the **1908 Regicídio as opening/prologue** (2–3 chapters or short scenario; WWI, sidonismo, financial crisis, 28 May 1926). Earliest playable point is the regicide; earlier periods (1890 Ultimatum etc.) only if ever added as optional scenarios, not promised.
+3. **Then go forward to post-25 April as extraordinary content updates**:
+   - First expansion: **1976–1986 — «A Democracia Conquistada»** (PM seat; minority governments, IMF crises 1977–78/1983–85, land reform, 1982 revision, EEC accession 1986). 1986 is the natural bookend.
+   - Later decades (1986–99, 2000–15, 2015–today) only as discrete, self-contained anthology scenarios if appetite and rigour allow — never one continuous campaign to today.
+4. **Sideways seats (optional expansions, not the main line):** Governor seat as zoom on one theatre; Officer seat; Liberation movements (PAIGC, MPLA, FRELIMO, UNITA, FNLA); cross-playthrough seeds. They can be interleaved only as decided later; D17 order has priority.

@@ -159,7 +159,7 @@ describe('i18n PREC (Livro VI, turns 30–34)', () => {
       'Chefe do Estado-Maior do Exército',
       'Comandante do COPCON',
       'Ministro dos Negócios Estrangeiros',
-      'Pároco no Norte · porta-voz do clero',
+      'Pároco no Norte · grupo de sacerdotes',
       'Presidente da República',
       'Primeiro-Ministro',
       'Secretário-Geral do PS',

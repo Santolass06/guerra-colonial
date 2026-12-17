@@ -1932,7 +1932,7 @@ export const EN_ROLES: Record<string, string> = {
   'Primeiro-Ministro': 'Prime Minister',
   'Secretário-Geral do PS': 'Secretary-General of the PS',
   'Associação de retornados das províncias': 'Association of retornados from the provinces',
-  'Pároco no Norte · porta-voz do clero': 'Parish priest in the North · spokesman for the clergy',
+  'Pároco no Norte · grupo de sacerdotes': 'Parish priest in the North · group of priests',
   'Chefe do Estado-Maior do Exército': 'Chief of the Army General Staff',
   'Chefe de Gabinete': 'Chief of Staff',
 };

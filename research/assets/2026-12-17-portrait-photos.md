@@ -4,6 +4,17 @@ Research/Assets task: find freely licensed historical photographs (Public Domain
 
 Method: Wikimedia Commons API (`action=query`, `generator=search`, `generator=categorymembers`, `prop=imageinfo&iiprop=url|extmetadata|size|mime`), file-page wikitext checked for the actual licence template on 2026-12-17, plus Wikidata P18 and pt/en Wikipedia page images as cross-checks. All photos were downloaded from Commons, cropped to a 6:7 portrait where feasible, converted to JPEG (quality 84–88) and stripped of metadata. Date accessed for every row: **2026-12-17**.
 
+## In-game wiring decision (Lead, 2026-12-17)
+
+All 15 downloaded files were verified; after visual review, **10 are wired as in-game photographs** (`moniz`, `nogueira`, `caetano`, `vassalo`, `deslandes`, `spinola`, `soares`, `otelo`, `calvao`, `kaulza`) with the credit lines above. Five were **replaced by original SVG illustrations** for quality/era/identity reasons and their unused JPEGs were removed from `public/portraits/` (they remain documented here as research):
+- `liborio` — 1947 group-photo crop with colour cast; illustration is cleaner and era-appropriate.
+- `tavares` — source only 188×255 (soft ×3.7 upscale); illustration is sharper.
+- `schulz` — Commons identity/date caveat ("Schultz", dated before 1950); illustration avoids the ambiguity.
+- `costagomes` — PD portrait is from the 1940s (young officer); illustration shows the general of 1974–76.
+- `eanes` — 1983 White House tuxedo photo, AI-upscaled; illustration shows the 1975–76 officer.
+
+The 7 ids with no free photo (`lopesalves`, `silvino`, `rebocho`, `almeida`, `vasco`, `goncalves`, `cavaleiro`) and all 14 fictional characters use original SVG illustrations (`public/portraits/illus_<id>.svg`, manifests `research/assets/2026-12-17-portrait-illustrations-*.md`).
+
 ## Downloaded portraits (15)
 
 | id | Person | File | Commons file page | Author | Licence (short name + URL) | Credit line for in-game use (PT pre-1990) | Notes (era, crop) |

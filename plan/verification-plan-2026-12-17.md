@@ -32,7 +32,7 @@ Auditor: Verification & Planning Agent (independent). Audit baseline: **`2f2e90f
 | Proof evidence | `proof/summary.json` (255/82/35, 0/0) + 255 PNGs; script asserts counts/overflow/console; gaps: PREC 390×132, hidden-Exception Mar Verde text, reload cue, `falha` grade in UI | **Verified (artifact)**; proof coverage **Partial** |
 | Audio (procedural v0, policy, tests) | `src/audio/*`, `tests/audio-policy`; settings mute/volume/reduced | **Verified (code)**; listening pass and recorded score **Missing** |
 | Relationships (4 qualitative bonds) | `relations.ts`, briefing block, tests, proof | **Verified**; deeper D12/D15 threads **Missing** |
-| RTP compliance | credited outbound links only, codex entries, test+proof; memo | **Verified** (no media); clip shortlist/quote **in progress** (Research); licence **CEO open** |
+| RTP compliance | credited outbound links only, codex entries, test+proof; memo | **Verified** (no media); D16 free-first policy settled 2026-12-17: no paid quote, no RTP embeds; shortlist record only |
 | Tests / docs freshness | 77 tests / 15 suites matches README; but stale claims in README, AGENTS, CONTEXT, theatre design (§3) | **Partial** |
 
 ## 3. Discrepancies found (docs vs code/reports)
@@ -75,7 +75,7 @@ Auditor: Verification & Planning Agent (independent). Audit baseline: **`2f2e90f
 - **Balance/PREC:** war↔Treasury↔politics coupling; troop cap or progressive upkeep/forced cuts; PREC one-decision-per-lever; `tutela` mapping; positive condition for `democracia1976`; last-period dominance; secret-funds scarcity (cap reached by turn 7; only Mar Verde sink); Tridente grade windows; requests/operations political weight.
 - **Teatro rollout — remaining 10 ops:** `op_norte` Viriato (Angola, turns 1–2, 3 phases), `op_sanzalas` (1–4, 2 phases), `op_comandos` (2–5, discreta, 1 phase), `op_fronteira` (3–5, 2 phases), `op_aldeamentos` (5–8, 2 phases), `op_guine_patrulhas` (6–8, 2 phases), `op_grifo` (15, discreta, 1 phase, cost/ambiguity in text), `op_africanizacao` (15–23, 2 phases), `op_tete` (20–23, 2 phases), `op_marosca` (27 + 28 leak timer, secreta, documentary restraint); 2 new base maps (Norte de Angola, Tete/Zambeze); profiles/scenes/grades/funding/EN; umbrella ops labelled as representative processes per dossier. Dossier §9 archive checks (CECA/EME, Marinho, Dhada, Matos, JSAS ALCORA, SA loan) before locking text.
 - **EN remaining:** 61 scripted scenes (after in-progress turns 0–2 batch = 9), 10 alt events, 8 existing + new theatre scenes, 24 private scenes + notes, 82 archive entries, bond notes, plan-panel chrome; split `en.ts` first.
-- **RTP:** shortlist + quote request draft (in progress, Research → `research/sources/2026-12-17-rtp-clip-shortlist.md`); CEO decision on commercial Internet/Webcasting licence (400 €/min TV, 40 €/min radio, 3 years, worldwide + archive fees) vs citation-right excerpts vs no RTP media.
+- **RTP (resolved, D16):** free-first media policy — no paid RTP quote/licence and no RTP media embeds; credited outbound links only; freely licensed PD/CC material with credit allowed (`research/sources/2026-12-17-rtp-clip-shortlist.md` record only).
 - **Recorded score:** commission/produce 11 cues + SFX per `sound-brief.md`, OGG/M4A, −16.5…−22 LUFS, ≤−1 dBTP, CSP-safe, mute-safe, update brief cue IDs to current 10 endings.
 - **Manual tests:** screen-reader, keyboard-only, Tauri `.deb`/dev visible window, signing, installers.
 - **Other seats/eras:** Governor, Officer, movement seats; 1933, 1936, 1974+ packs; cross-playthrough seeds; era-pack registry reuse for theatre/sentiments; formal QA gate per `quality-bar.md` (state chart, property tests, TLA+/Lean where warranted).
@@ -131,13 +131,13 @@ Auditor: Verification & Planning Agent (independent). Audit baseline: **`2f2e90f
 
 ### G5 — Audio + manual a11y/desktop + release hardening
 - **Purpose:** DD4 release-readiness.
-- **Entry:** G1–G4 closed (content lock); Sound brief updated for 10 endings; CEO budget decisions (RTP, recorded score, platforms).
-- **Deliverables:** recorded score/SFX (or signed-off procedural v0 with listening report), RTP decision implemented (credited links or licensed clips with end-slate), manual screen-reader + keyboard-only pass, Tauri visible-window smoke on Linux, Windows/macOS bundles via native runners, code signing, CI, version bump/name, PXI scorecard, final Game Tester release audit, release notes.
+- **Entry:** G1–G4 closed (content lock); Sound brief updated for 10 endings; CEO budget decisions (recorded score, platforms; RTP resolved by D16).
+- **Deliverables:** recorded score/SFX (or signed-off procedural v0 with listening report), D16 free-first media policy implemented (credited links; no RTP embeds), manual screen-reader + keyboard-only pass, Tauri visible-window smoke on Linux, Windows/macOS bundles via native runners, code signing, CI, version bump/name, PXI scorecard, final Game Tester release audit, release notes.
 - **Owners:** Sound & Atmosphere, Engineering, Art & Interface, Game Tester, lead; CEO for budget/taste.
 - **Evidence:** audio files + policy/loudness tests + listening notes; signed a11y checklist; smoke screenshots; CI green; proof green; final QA report; PXI scores.
 - **Exit:** `plan/quality-bar.md` release criteria met (functional, technical, experience, content, presentation layers; PXI scorecard recorded), no open High/Medium defects, manual a11y passed, signed installers available.
-- **Risks/deps:** RTP licence lead time/cost, no macOS/Windows runners or keys, CSP with recorded audio, proof runtime.
-- **CEO decisions:** Q16 name; RTP licence budget; recorded-score commission vs procedural; storefronts/pricing; release date.
+- **Risks/deps:** no macOS/Windows runners or keys, CSP with recorded audio, proof runtime.
+- **CEO decisions:** Q16 name; recorded-score commission vs procedural; storefronts/pricing; release date.
 - **Scope:** 3–5 sessions + external lead times.
 
 ### G6 — Future seats/eras

@@ -37,8 +37,8 @@
       "icons/icon.ico"
     ],
     "category": "Game",
-    "shortDescription": "Jogo de estratégia narrativa sobre a Guerra Colonial Portuguesa, 1961–1974",
-    "longDescription": "1961 · O Ano Horrível: um jogo de estratégia narrativa e simulação histórica sobre a Guerra Colonial Portuguesa. Jogue como Salazar (1961–68) e como o seu sucessor (1969–74): pedidos, orçamento, doutrina, operações, três frentes e cinco finais.",
+    "shortDescription": "Jogo de estratégia narrativa sobre a Guerra Colonial Portuguesa e o PREC, 1961–1976",
+    "longDescription": "1961 · O Ano Horrível: um jogo de estratégia narrativa e simulação histórica sobre a Guerra Colonial Portuguesa e o PREC (1961–1976), Livros I–VI. Jogue como Salazar (1961–68) e como o seu sucessor (1969–74): pedidos, orçamento, doutrina, operações, três frentes, o Teatro de Operações e sete finais.",
     "linux": {
       "deb": {
         "depends": []

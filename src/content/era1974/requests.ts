@@ -422,7 +422,7 @@ export const PREC_REQUESTS: RequestDef[] = [
     turn: 33,
     kind: 'politica',
     from: 'Padre Manuel Torres',
-    role: 'Pároco no Norte · porta-voz do clero',
+    role: 'Pároco no Norte · grupo de sacerdotes',
     portrait: 'padre',
     title: 'A Igreja do Norte e a revolução',
     summary: 'O clero e as populações católicas do Norte pedem protecção contra a campanha anticlerical.',
@@ -456,7 +456,7 @@ export const PREC_REQUESTS: RequestDef[] = [
           letter: {
             title: 'A paz social no Norte',
             from: 'Padre Manuel Torres',
-            role: 'Pároco no Norte · porta-voz do clero',
+            role: 'Pároco no Norte · grupo de sacerdotes',
             portrait: 'padre',
             paragraphs: [
               'Senhor Presidente, os bispos e os presidentes de câmara do Norte assinaram uma trégua: as paróquias condenam os atentados e o Governo suspende as acusações colectivas aos católicos.',

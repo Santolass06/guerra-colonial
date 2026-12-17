@@ -1,6 +1,6 @@
 # Sound & Atmosphere Brief — v1
 
-Date: 2026-12-16. Owner: Sound & Atmosphere lead. Status: production-ready brief for the vertical slice **“1961 · O Ano Horrível — Livro I (1961–1962)”**.
+Date: 2026-12-16. Owner: Sound & Atmosphere lead. Status: production-ready brief for the vertical slice **“1961 · O Ano Horrível — Livro I (1961–1962)”**. **Update 2026-12-17:** the game now spans Livros I–VI (1961–1976, 35 turns, 7 final endings); procedural audio v0 is implemented behind cue IDs, but the recorded-score cue list and ending mappings below still target the slice and must be revised for the 10 ending families before commissioning (flagged by Production & Release, `plan/production-log.md`).
 Applies to: `src/App.tsx` phase machine, `src/ui/*`, `src/content/era1961/endings.ts`. Does not modify product code.
 Companions: `plan/product-bible.md` (§4 pillar 6, §7 tone), `plan/quality-bar.md` (§6 accessibility, §8 music standard, §9 Sound done), `README.md`.
 

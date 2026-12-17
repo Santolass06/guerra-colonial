@@ -1,6 +1,6 @@
 # Teatro de Operações — cross-era design
 
-Status: **rollout started** (implemented: Tridente, Mar Verde, Águia, Nó Górdio; remaining 10 operations pending) in `src/sim/theatre.ts`, `src/content/era1961/theatre/`, `src/ui/TheatreView.tsx`, `WarRoom.tsx` plan panel, briefing card, save v4 migration and proof; rollout to the remaining 12 operations pending. Implementation notes: pilot uses deterministic exposure-risk threshold/status (no seeded roll), two original schematic maps (`guine_como`, `conakry`), `secretFunds` starts 180, +35 per resolved legacy turn up to 400, and `op_mar_verde` historical baseline drops the old `autoridade +0.4` in line with the dossier (secret operations give no public credit; condemnation −1.2 International).
+Status: **rollout in progress** — implemented (rollout 1): Tridente, Mar Verde, Águia, Nó Górdio; **remaining 10 operations** in rollout 2–3 (drafts in `research/drafts/2026-12-17-theatre-batch2.md` and `-batch3.md`). Code: `src/sim/theatre.ts`, `src/content/era1961/theatre/`, `src/ui/TheatreView.tsx`, `WarRoom.tsx` plan panel, briefing card, save v4 migration and proof. Implementation notes: exposure risk is now a seeded roll (`exposureRoll`, commit `80ad2b7`; historical plan stays exposed); three base schematic maps (`guine_como`, `conakry`, `cabo_delgado`); `secretFunds` starts 180, +35 per resolved legacy turn up to 400; `op_mar_verde` historical baseline drops the old `autoridade +0.4` in line with the dossier (secret operations give no public credit; condemnation −1.2 International).
 Decision (CEO, 2026-12-16): operations must not "happen" as numbers. Each one is an authored event where people move and generals and troops speak, animated over a schematic map; long operations unfold in phases with verified progress across turns; secret operations have no public credit, a cover story and exposure risk; funding is a player choice with trade-offs; international pressure follows a public/secret profile; outcomes are computed (never fixed to history) with a historical baseline that is reproduced when the operation is played historically. Era-agnostic, no new dependencies, original schematic SVG maps only (no copied maps or RTP media; any photo needs a verified free licence + credit).
 
 ## 1. Player flow
@@ -118,7 +118,7 @@ Marosca (`secreta`): no public credit ever; immediate local «pacification» wit
 | `op_mar_verde` Mar Verde | Conacri | 25 (+26) | secreta | 3: aproximação, assalto, extração | 26 prisioneiros, Touré vivo, Cabral ausente, condenação se exposto | **Pilot** |
 | `op_no_gordio` Nó Górdio | Moçambique | 25–26 | pública | 3: cerco (Jul), objectivos A/B/C (Jul–Ago), desvio para Tete (turno 26) | >8 000 homens, bases abandonadas, «êxito momentâneo»; sem números contestados do infobox | Rollout 1 |
 | `op_norte` Viriato | Angola | 1–2 | pública | 3: colunas, Nambuangongo, proclamação | Norte reocupado; custo civil elevado | Rollout 2 |
-| `op_aguia` Águia | Moçambique | 13 | pública | 4: Branca, Amarela, d'Ouro, Vermelha | Postos mantidos, população do planalto perdida | Rollout 2 |
+| `op_aguia` Águia | Moçambique | 13 | pública | 4: Branca, Amarela, d'Ouro, Vermelha | Postos mantidos, população do planalto perdida | Rollout 1 |
 | `op_aldeamentos` | Angola | 5–8 | pública | 2: aldeamentos, colheitas | Reordenamento; apoio contestado | Rollout 2 |
 | `op_fronteira` | Angola | 3–5 | pública | 2: postos, interdição | Infiltração reduzida um trimestre | Rollout 2 |
 | `op_sanzalas` | Angola | 1–4 | pública | 2: equipas, escolas | Apoio sobe, guerrilha desacelera | Rollout 2 |
@@ -160,7 +160,7 @@ export interface OperationProgress {
 |---|---|---|
 | 0 — Foundation | `theatre.ts` types, scoring, plan validation, state/persist v4 + migration, generic `TheatreView`/`TheatreMap`, WarRoom plan panel, briefing/report cards | ~250 LOC sim + ~120 types + ~450 UI + ~250 tests |
 | 1 — Pilots | Tridente (public, 3 phases, 4 scenes, 5 grades, 1 map with 7 points/4 routes) and Mar Verde (secret, 3 phases, 5 scenes + exposure scene, 5 grades, 3 funding sources that matter, 1 inset map) | ~350 + ~450 content lines; ~200 test lines; proof additions |
-| 2 — Rollout | Nó Górdio & Águia first, then the remaining 9 ops on 5 base maps; Marosca leak timer; briefings/report/codex entries; EN translations | ~45 scenes, ~5 base maps, ~2–3 sessions |
+| 2 — Rollout | Remaining 10 ops (Viriato, Grifo, Marosca leak timer, Sanzalas, Comandos, Fronteira, Aldeamentos, Guiné patrols, Africanização, Tete) on 5 base maps; briefings/report/codex entries; EN translations | ~30–45 scenes, ~2–3 base maps, ~2–3 sessions |
 | 3 — Future eras/seats | Governor/Officer seats reuse the same profile/phase/map schema with seat-specific scenes and choices; PREC/1933/1936 packs add their own registries | per-era content only |
 
 ## 8. Tests and Playwright proof plan
