@@ -672,8 +672,10 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     expect(presidencia.flags.precEleicoes1976).toBe(true);
     expect(presidencia.flags.precTutelaMilitar).toBeUndefined();
     const presidenciaReport = presidencia.reports[presidencia.reports.length - 1].narrative.join(' ');
-    expect(presidenciaReport).toContain('votou nas primeiras legislativas livres em cinquenta anos');
+    expect(computePrecEndingId(presidencia)).toBe('presidencialismo-spinolista');
+    expect(presidenciaReport).toContain('poderes excepcionais');
     expect(presidenciaReport).not.toContain('democracia nasce de fachada');
+    expect(presidenciaReport).not.toContain('votou nas primeiras legislativas livres');
 
     const tutela = playPrecPeriod(
       precState(34),
@@ -1043,6 +1045,9 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     const reportText = swapped.reports[swapped.reports.length - 1].narrative.join(' ');
     expect(reportText).toContain('revisão conservadora');
     expect(reportText).not.toContain('transição para o socialismo');
+    expect(reportText).not.toContain('Eleições livres e Governo constitucional');
+    expect(reportText).not.toContain('Constituição de compromisso: conquistas de Abril');
+    expect(reportText).toContain('Eleições adiadas ou limitadas');
 
     const positive = playPrecPeriod(
       { ...locked, flags: { ...locked.flags, precNoveVitoria: true, precLegitimidade: 80 } },
@@ -1052,6 +1057,26 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     expect(positive.flags.precConstituicaoCompromisso).toBe(true);
     expect(positive.flags.precEleicoes1976).toBe(true);
     expect(computePrecEndingId(positive)).toBe('democracia1976');
+    const positiveText = positive.reports[positive.reports.length - 1].narrative.join(' ');
+    expect(positiveText).toContain('votou nas primeiras legislativas livres');
+    expect(positiveText).toContain('Eleições livres e Governo constitucional');
+  });
+
+  it('open-path currents outcome (ordem) does not print a compromise-constitution narrative', () => {
+    const state = {
+      ...precState(34),
+      sentiments: { ...precState(34).sentiments, conservadores: 55, catolicos: 60 },
+      flags: {
+        ...precState(34).flags,
+        precConstituicaoCompromisso: true,
+        precEleicoes1976: true,
+      },
+    };
+    expect(computePrecEndingId(state)).toBe('ordem-conservadora');
+    const text = precReportNarrative(state, []).join(' ');
+    expect(text).not.toContain('texto de compromisso');
+    expect(text).toContain('revisão conservadora');
+    expect(text).not.toContain('votou nas primeiras legislativas livres');
   });
 
   it('inherits war collapse, debt and a healthy treasury into PREC currents and flags', () => {

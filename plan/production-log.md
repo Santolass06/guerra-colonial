@@ -1,6 +1,6 @@
 # Production log — gate calendar, risks, change control
 
-> **FINAL CORE-CLOSURE ADDENDUM (2026-12-17, commit `830646b`).** G1 closed (check 174/22, a11y 0/11; proof 310 shots/83 scenes/35 turns/2 alt events/0 errors/0 overflow); **G2 closed** with measured distribution (all 7 ≥5%, max 23.7%, `democracia1976` 5.0% positive gate, override 36.2%, negative reserves 42/300, guided intact); G3 closed 14/14; G4 partial (EN 91/91 scenes, 82 archive, costs chrome; theatre/private tail fallback); G5 deferred by D20 (minimal GitHub hygiene; Steam items later); G6 design dossiers done (seats, eras), implementation next. Independent Game Tester Part IV audit on `830646b`: PASS (Brand D19, G2, UI/playthrough); single Medium M1 fixed in `8f5ebe6`.
+> **FINAL CORE-CLOSURE ADDENDUM (2026-12-17, commit `830646b`).** G1 closed (check 175/22, a11y 0/11; proof 310 shots/83 scenes/35 turns/2 alt events/0 errors/0 overflow); **G2 closed** with measured distribution (all 7 ≥5%, max 23.7%, `democracia1976` 5.0% positive gate, override 36.2%, negative reserves 42/300, guided intact); G3 closed 14/14; G4 partial (EN 91/91 scenes, 82 archive, costs chrome; theatre/private tail fallback); G5 deferred by D20 (minimal GitHub hygiene; Steam items later); G6 design dossiers done (seats, eras), implementation next. Independent Game Tester Part IV audit on `830646b`: PASS (Brand D19, G2, UI/playthrough); single Medium M1 fixed in `8f5ebe6`.
 
 
 Date: 2026-12-17. Owner: Production & Release Management. Companion: `plan/release-checklist.md`; release notes: `CHANGELOG.md`.

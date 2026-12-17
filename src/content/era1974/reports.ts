@@ -1,5 +1,5 @@
 import type { GameState } from '../../sim/types';
-import { isPositiveDemocracySettlement } from './endings';
+import { computePrecEndingId, isPositiveDemocracySettlement } from './endings';
 
 /** Narrative paragraphs for a PREC period report. Decisions leave marks; no war statistics are invented. */
 export function precReportNarrative(
@@ -117,45 +117,36 @@ export function precReportNarrative(
       );
       break;
     case 34: {
-      const positive = isPositiveDemocracySettlement(f);
-      const path = positive ? '' : typeof f.precCaminho === 'string' ? f.precCaminho : '';
+      const ending = computePrecEndingId(state);
       out.push(
-        path === 'guerra-civil'
+        ending === 'guerra-civil'
           ? 'A Assembleia Constituinte não conseguiu aprovar uma Constituição aceite por todos: o texto ficou suspenso no meio da crise e o País é governado por decretos de emergência e por comandos locais.'
-          : path === 'presidencialismo-spinolista'
+          : ending === 'presidencialismo-spinolista'
             ? 'A Constituição foi outorgada ou aprovada sob tutela: o texto consagra uma democracia de fachada com um Presidente forte e partidos vigiados.'
-            : f.precConstituicaoCompromisso === true
-              ? 'A 2 de Abril de 1976, a Constituinte aprovou um texto de compromisso: democracia pluralista e conquistas de Abril. O País tem uma lei fundamental que pode ser cumprida por todos os que aceitem as regras do jogo.'
-              : f.precConstituicaoRevolucionaria === true
-                ? 'A Constituição consagrou a transição para o socialismo e o poder popular. A esquerda radical celebra; o centro e a direita denunciam uma Constituição de partido e as chancelarias ocidentais fecham a torneira.'
-                : f.precConstituicaoConservadora === true
-                  ? 'A revisão conservadora devolveu propriedade e limitou nacionalizações e reforma agrária. A Igreja e os retornados aplaudem; o PCP abandona a Assembleia e a esquerda fala de golpe constitucional.'
-                  : 'A Assembleia Constituinte aprovou a Constituição da República, em vigor a 25 de Abril de 1976; o texto é um compromisso difícil entre partidos, Exército e movimentos sociais.',
+            : ending === 'republica-popular'
+              ? 'A Constituição consagrou a transição para o socialismo e o poder popular. A esquerda radical celebra; o centro e a direita denunciam uma Constituição de partido e as chancelarias ocidentais fecham a torneira.'
+              : ending === 'ordem-conservadora'
+                ? 'A revisão conservadora devolveu propriedade e limitou nacionalizações e reforma agrária. A Igreja e os retornados aplaudem; o PCP abandona a Assembleia e a esquerda fala de golpe constitucional.'
+                : 'A 2 de Abril de 1976, a Constituinte aprovou um texto de compromisso: democracia pluralista e conquistas de Abril. O País tem uma lei fundamental que pode ser cumprida por todos os que aceitem as regras do jogo.',
       );
       out.push(
-        path === 'guerra-civil'
+        ending === 'guerra-civil'
           ? 'Não houve eleições livres: com o País dividido em zonas de influência e unidades militares em confronto, o Governo governa por decreto e a democracia fica adiada por tempo indeterminado.'
-          : path === 'republica-popular' || f.precConstituicaoRevolucionaria === true
+          : ending === 'republica-popular'
             ? 'As eleições foram subordinadas ao poder popular ou adiadas; as comissões de trabalhadores e a esquerda revolucionária tomam a dianteira e a revolução devora os seus próprios moderados.'
-            : path === 'ordem-conservadora' || f.precConstituicaoConservadora === true
+            : ending === 'ordem-conservadora'
               ? 'As eleições foram adiadas ou limitadas e um Governo forte governa por decreto, em nome da Nação e da paz social; a democracia chega pela metade, com um Parlamento fraco e um Presidente tutelar.'
-              : f.precEleicoes1976 === true && f.precTutelaMilitar !== true && f.precPresidenteForte !== true
-                ? 'A 25 de Abril de 1976, o País votou nas primeiras legislativas livres em cinquenta anos; o PS venceu e o Governo eleito tomou posse. A 27 de Junho, Ramalho Eanes foi eleito Presidente. O ciclo aberto em 1961 fechou-se com eleições verdadeiras.'
-                : f.precTutelaMilitar === true
+              : ending === 'presidencialismo-spinolista'
+                ? f.precTutelaMilitar === true
                   ? 'As eleições realizaram-se, mas o Conselho da Revolução mantém poderes de veto e tutela sobre o Governo. A democracia nasce de fachada: vota-se, mas quem manda ainda passa por quartéis e gabinetes militares.'
-                  : f.precPresidenteForte === true || path === 'presidencialismo-spinolista'
-                    ? 'O novo Presidente recebeu poderes excepcionais e governa com um executivo militarizado. A ordem voltou às ruas e a economia estabilizou; a democracia nasceu com um tutor.'
-                    : 'As eleições legislativas de 25 de Abril de 1976 e a eleição presidencial de Junho realizaram-se em liberdade; o País prepara-se para o primeiro Governo constitucional.',
+                  : 'O novo Presidente recebeu poderes excepcionais e governa com um executivo militarizado. A ordem voltou às ruas e a economia estabilizou; a democracia nasceu com um tutor.'
+                : 'A 25 de Abril de 1976, o País votou nas primeiras legislativas livres em cinquenta anos; o PS venceu e o Governo eleito tomou posse. A 27 de Junho, Ramalho Eanes foi eleito Presidente. O ciclo aberto em 1961 fechou-se com eleições verdadeiras.',
       );
       out.push(
         'Angola tornou-se independente a 11 de Novembro de 1975; Timor-Leste foi proclamado a 28 de Novembro e invadido pela Indonésia a 7 de Dezembro; os retornados continuam a chegar. A descolonização terminou; o que se fará com as suas feridas ainda está por decidir.',
       );
       break;
     }
-      out.push(
-        'Angola tornou-se independente a 11 de Novembro de 1975; Timor-Leste foi proclamado a 28 de Novembro e invadido pela Indonésia a 7 de Dezembro; os retornados continuam a chegar. A descolonização terminou; o que se fará com as suas feridas ainda está por decidir.',
-      );
-      break;
     default:
       break;
   }

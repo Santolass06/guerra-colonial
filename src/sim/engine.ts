@@ -906,23 +906,6 @@ function resolvePrecTurn(state: GameState, orders: Orders): { state: GameState; 
   if (state.turn === LAST_TURN) {
     working = { ...working, flags: { ...working.flags } };
     normalizePrecFinalFlags(working.flags);
-    const labelFor = (reqId: string, optId: string): string | undefined => {
-      const req = turnRequests.find((r) => r.id === reqId);
-      return req?.options.find((o) => o.id === optId)?.label;
-    };
-    const setItem = (reqId: string, optId: string): void => {
-      const req = turnRequests.find((r) => r.id === reqId);
-      const item = req ? committedItems.find((x) => x.title === req.title) : undefined;
-      const label = labelFor(reqId, optId);
-      if (item && label) item.answer = label;
-    };
-    const f = working.flags;
-    if (f.precConstituicaoConservadora === true) setItem('req_prec_constituicao', 'revisao');
-    else if (f.precConstituicaoRevolucionaria === true) setItem('req_prec_constituicao', 'revolucionaria');
-    else if (f.precConstituicaoCompromisso === true) setItem('req_prec_constituicao', 'compromisso');
-    if (f.precPresidenteForte === true) setItem('req_prec_presidencia', 'presidente');
-    else if (f.precTutelaMilitar === true) setItem('req_prec_presidencia', 'tutela');
-    else if (f.precEleicoes1976 === true) setItem('req_prec_presidencia', 'eleicoes');
   }
   const committed = requestCommitment(orders);
   const meters: Record<MeterKey, number> = { ...working.meters };
@@ -955,6 +938,40 @@ function resolvePrecTurn(state: GameState, orders: Orders): { state: GameState; 
     lastOrders: orders,
     requests: { ...working.requests, ...orders.answers },
   };
+  if (state.turn === LAST_TURN) {
+    const ending = computePrecEndingId(nextState);
+    const labelFor = (reqId: string, optId: string): string | undefined => {
+      const req = turnRequests.find((r) => r.id === reqId);
+      return req?.options.find((o) => o.id === optId)?.label;
+    };
+    const setItemText = (reqId: string, text: string | undefined): void => {
+      if (!text) return;
+      const req = turnRequests.find((r) => r.id === reqId);
+      const item = req ? committedItems.find((x) => x.title === req.title) : undefined;
+      if (item) item.answer = text;
+    };
+    if (ending === 'democracia1976') {
+      setItemText('req_prec_constituicao', labelFor('req_prec_constituicao', 'compromisso'));
+      setItemText('req_prec_presidencia', labelFor('req_prec_presidencia', 'eleicoes'));
+    } else if (ending === 'guerra-civil') {
+      setItemText('req_prec_constituicao', 'Constituinte suspensa pela crise institucional');
+      setItemText('req_prec_presidencia', 'Eleições adiadas; o País divide-se');
+    } else if (ending === 'republica-popular') {
+      setItemText('req_prec_constituicao', labelFor('req_prec_constituicao', 'revolucionaria'));
+      setItemText('req_prec_presidencia', 'Eleições subordinadas ao poder popular ou adiadas');
+    } else if (ending === 'ordem-conservadora') {
+      setItemText('req_prec_constituicao', labelFor('req_prec_constituicao', 'revisao'));
+      setItemText('req_prec_presidencia', 'Eleições adiadas ou limitadas; Governo forte');
+    } else {
+      setItemText('req_prec_constituicao', 'Constituição outorgada ou aprovada sob tutela');
+      setItemText(
+        'req_prec_presidencia',
+        nextState.flags.precTutelaMilitar === true
+          ? labelFor('req_prec_presidencia', 'tutela')
+          : labelFor('req_prec_presidencia', 'presidente'),
+      );
+    }
+  }
   const info = TURN_INFO[state.turn];
   const narrative = precReportNarrative(nextState, committedItems);
   const moves = sentimentMoves(ERA1974_SENTIMENTS, state.sentiments, sentiments, 0.5);
