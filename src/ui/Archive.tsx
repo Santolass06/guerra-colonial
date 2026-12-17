@@ -5,6 +5,7 @@ import { CODEX_PORTRAITS } from '../content/era1961/portraits';
 import { CODEX_PLACES, PLACES } from '../content/era1961/places';
 import { Modal } from './Modal';
 import { CreditLinks } from './CreditLinks';
+import { assetUrl } from './assetUrl';
 import { PhotoLightbox } from './PhotoLightbox';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
@@ -152,7 +153,7 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
                     title={t('lightbox.hint')}
                     data-testid="place-zoom"
                   >
-                    <img src={place.src} alt={place.name} loading="lazy" />
+                    <img src={assetUrl(place.src)} alt={place.name} loading="lazy" />
                     <span className="photo-zoom-cue" aria-hidden="true">
                       {t('lightbox.cue')} ⤢
                     </span>

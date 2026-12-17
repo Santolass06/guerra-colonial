@@ -1,6 +1,7 @@
 import { useI18n } from '../i18n';
 import { CreditLinks } from './CreditLinks';
 import { Modal } from './Modal';
+import { assetUrl } from './assetUrl';
 
 export interface LightboxImage {
   title: string;
@@ -53,7 +54,7 @@ export function PhotoLightbox({ image, onClose }: PhotoLightboxProps) {
       </header>
       <figure className="lightbox-figure">
         <img
-          src={image.src}
+          src={assetUrl(image.src)}
           alt={image.alt}
           className={art ? 'lightbox-art' : undefined}
           data-testid="photo-lightbox-img"

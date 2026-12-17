@@ -64,51 +64,55 @@ export function StartScreen({
           {t('st.tag2')}
         </p>
 
-        <div className="start-actions">
-          <button type="button" className="btn-primary btn-large" onClick={onNew}>
-            {t('st.new')}
-          </button>
-          {hasSave && (
-            <button type="button" className="btn-secondary btn-large" onClick={onContinue}>
-              {t('st.cont')}
+        <div className="start-menu">
+          <div className="start-actions">
+            <button type="button" className="btn-primary btn-large" onClick={onNew}>
+              {t('st.new')}
             </button>
-          )}
-          <button
-            type="button"
-            className="btn-quiet btn-large"
-            onClick={onOpenSaves}
-            data-testid="open-saves"
-          >
-            {t('st.saves')}
-          </button>
-          <button
-            type="button"
-            className="btn-secondary btn-large start-guided"
-            onClick={onGuided}
-            data-testid="start-guided"
-          >
-            <span className="start-guided-title">{t('st.guided')}</span>
-            <span className="start-guided-sub">{hasGuidedSave ? t('st.guidedResume') : t('st.guidedSub')}</span>
-          </button>
-          <button type="button" className="btn-quiet btn-large" onClick={onOpenArchive}>
-            {t('st.archive')}
-          </button>
-          <button type="button" className="btn-quiet btn-large" onClick={onOpenSettings} data-testid="start-settings">
-            {t('st.settings')}
-          </button>
-          {onOpenHelp && (
-            <button type="button" className="btn-quiet btn-large" onClick={onOpenHelp} data-testid="start-help">
-              {t('st.help')}
+            {hasSave && (
+              <button type="button" className="btn-secondary btn-large" onClick={onContinue}>
+                {t('st.cont')}
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn-secondary btn-large"
+              onClick={onOpenSaves}
+              data-testid="open-saves"
+            >
+              {t('st.saves')}
             </button>
-          )}
-          <button
-            type="button"
-            className="btn-quiet btn-large"
-            onClick={onOpenCredits}
-            data-testid="open-credits"
-          >
-            {t('st.credits')}
-          </button>
+            <button
+              type="button"
+              className="btn-secondary btn-large start-guided"
+              onClick={onGuided}
+              data-testid="start-guided"
+            >
+              <span className="start-guided-title">{t('st.guided')}</span>
+              <span className="start-guided-sub">{hasGuidedSave ? t('st.guidedResume') : t('st.guidedSub')}</span>
+            </button>
+          </div>
+          <div className="start-links">
+            <button type="button" className="start-link" onClick={onOpenArchive}>
+              {t('st.archive')}
+            </button>
+            <button type="button" className="start-link" onClick={onOpenSettings} data-testid="start-settings">
+              {t('st.settings')}
+            </button>
+            {onOpenHelp && (
+              <button type="button" className="start-link" onClick={onOpenHelp} data-testid="start-help">
+                {t('st.help')}
+              </button>
+            )}
+            <button
+              type="button"
+              className="start-link"
+              onClick={onOpenCredits}
+              data-testid="open-credits"
+            >
+              {t('st.credits')}
+            </button>
+          </div>
         </div>
 
         {saveNotices && saveNotices.length > 0 && (

@@ -3,6 +3,7 @@ import { PORTRAITS } from '../content/era1961/portraits';
 import { useI18n } from '../i18n';
 import { CreditLinks } from './CreditLinks';
 import { PhotoLightbox } from './PhotoLightbox';
+import { assetUrl } from './assetUrl';
 
 interface PortraitProps {
   id: string;
@@ -54,7 +55,7 @@ export function Portrait({ id, size = 'md', showName = false, showLinks = false,
           data-portrait-zoom={id}
         >
           {p.src ? (
-            <img src={p.src} alt={alt} loading="lazy" className={art ? 'portrait-art' : undefined} />
+            <img src={assetUrl(p.src)} alt={alt} loading="lazy" className={art ? 'portrait-art' : undefined} />
           ) : (
             <span
               className="portrait-illustration"
