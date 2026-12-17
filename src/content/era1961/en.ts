@@ -686,6 +686,290 @@ export const EN_SCENES: Record<string, EnScene> = {
       line: 'Mr President, the Santa Maria has reached Recife. Half the world is talking about it; the chancelleries await our note.',
     },
   },
+  t0_cassanje: {
+    title: 'The Baixa do Cassange revolt',
+    eyebrow: 'Ministry for Overseas Territories · Confidential report',
+    dateLabel: 'January 1961',
+    blocks: [
+      'CONFIDENTIAL REPORT — Province of Angola, district of Malanje. In Baixa do Cassange, the growers refuse to sow. They have burned the cotton seeds and attacked overseers of the Companhia Geral dos Algodões de Angola (Cotonang), the General Cotton Company of Angola. Behind the refusal runs a cult, a religious movement, they say, centred on Maria, who orders them not to work for the whites. The company demands a heavy hand. The local administration asks for instructions.',
+      'Cotton is what sustains the region: compulsory crops, low prices, work ledgers. It is not the first time the Baixa has groaned. It is the first time it has groaned like this, with seeds on the ground and guards disarmed.',
+      'Mr President, there are two ways to put an end to a revolt. One is to silence it. The other is to listen to it before it grows. And listening to it is not kindness: it is accounting. Cotonang does not run Angola — but in Malanje it runs a great deal.',
+    ],
+    choices: {
+      esmagar: {
+        label: 'Order first: crush the revolt and punish the ringleaders.',
+        outcome:
+          'The revolt is crushed within days. Military reports speak of a few hundred dead; missionaries and opponents speak of thousands. Cotonang breathes again; the ledgers begin to fill once more. In Baixa do Cassange a new silence settles, and among the survivors the certainty that the State knows only one way to answer.',
+      },
+      inspeccao: {
+        label: 'Suspend compulsory crops and send an inspection.',
+        outcome:
+          'The inspection leaves for Malanje and Cotonang protests to the Ministry. The growers return to their land and sow what they choose. In Lisbon the uncomfortable idea is recorded that order cannot be bought with force alone. The settlers of the North take note: the Government hesitates.',
+      },
+      cotonang: {
+        label: 'It is a labour question, not a political one. Let Cotonang and the local administration settle it.',
+        outcome:
+          'The company and the administrator come to an understanding as always: by force. The revolt fades without reaching the Lisbon newspapers. In Luanda and in the Baixa, nobody forgets it. And only a few weeks later, in the North, word begins to spread that someone is preparing something else.',
+      },
+    },
+    interlude: {
+      days: 'A few days later',
+      line: 'Mr President, the reports from Baixa do Cassange arrived this morning. Cotonang has already sent people to Lisbon.',
+    },
+  },
+  t0_marco: {
+    title: 'Northern Angola',
+    eyebrow: 'Council of Ministers · Palace of the Presidency',
+    dateLabel: '20 March 1961',
+    blocks: [
+      'On 15 March, the UPA — União das Populações de Angola, Holden Roberto’s movement — launched coordinated attacks on farms, settlements and posts in northern Angola, from local networks and bases in the Congo. The UPA claims the attacks as the start of armed struggle. The first reports are a catalogue of horror: settler families killed, African workers killed, houses burned, people fleeing into the bush and into the Congo.',
+      'In Angola there are few soldiers and fewer roads. The Air Force speaks of flying without means. In Luanda, the settlers arm themselves as best they can and demand protection. At the United Nations, Liberia has already asked for Angola to be discussed. The American ambassador, Elbrick, presses the Government for “immediate reforms”.',
+      'Mr President, with the means available there nothing can be pacified. Either we send men, and many of them, and quickly, or we lose the North. And if the North is lost, I will not answer for Luanda.',
+      'Send men, yes. But sending men without a new word about the Overseas Territories is pouring petrol on the fire. The world will not forgive us twice. We need reforms, and we need to say them aloud, before the UN says them for us.',
+    ],
+    choices: {
+      forca: {
+        label: '“To Angola, quickly and in force.”',
+        outcome:
+          'The order goes out in the following days, and on the night of 13 April Salazar announces to the country on radio and television: “The explanation is Angola, and moving quickly and in force is the objective that will put the Nation’s capacity for decision to the test.” In the days that follow, ships and aircraft begin pouring the first contingents into Luanda. The country realises there is a war; so do those who leave.',
+      },
+      limitado: {
+        label: 'Limited reinforcement and an inquiry commission with reforms.',
+        outcome:
+          'Restrained reinforcements are announced, along with a study commission on the Overseas Territories. Half a measure for a whole war: in Lisbon nobody breaks with anybody, and in Angola people go on waiting. The regime’s hardliners seethe quietly; Botelho Moniz applauds in public and conspires in private.',
+      },
+      esperar: {
+        label: 'Condemn foreign subversion and let the local administration respond.',
+        outcome:
+          'The official communiqué speaks of terrorists from abroad and of an administration that knows how to do its duty. In Luanda, the settlers feel abandoned. In New York, the Angola question enters the Security Council’s agenda. And in the North, the UPA moves freely through settlements where the Portuguese flag no longer flies.',
+      },
+    },
+    interlude: {
+      days: 'Three days later',
+      line: 'Mr President, northern Angola is on fire. The General Staff asks for a word from you before the Council.',
+    },
+  },
+  t0_abrilada: {
+    title: 'The Abrilada',
+    eyebrow: 'Office of the President of the Council · Night of 13 April',
+    dateLabel: '13 April 1961',
+    blocks: [
+      'The telephone rings again. On the other end is an Air Force officer who remained loyal: General Botelho Moniz met with the American ambassador, generals and Air Force officers met away from the Government’s eyes, and there was talk of “immediate reforms” and of dismissing Salazar. In the early afternoon of 13 April, the conspirators gathered to carry out the replacement. They had not reckoned on the speed of São Bento.',
+      'The President of the Republic is at the Palace, waiting for a decision. The National Guard and the PIDE occupy the sensitive points of Lisbon. Botelho Moniz, Almeida Fernandes — the Minister of the Army — and Vasco Lopes Alves have resigned. On the other side, nobody fired a shot.',
+      'Mr President, Your Excellency knows I am not a barracks man. But if there are to be reforms in the Overseas Territories, now is the moment: those who opposed you are on their way out. If Your Excellency calls me, I will come.',
+    ],
+    choices: {
+      assume: {
+        label: 'Accept the resignations: the President of the Council takes over Defence and calls Adriano Moreira to the Overseas Territories.',
+        outcome:
+          'The decrees are issued still on the 13th: Botelho Moniz, Almeida Fernandes and Vasco Lopes Alves are relieved of their posts at their own request. Salazar is Minister of Defence; Mário Silva, Minister of the Army; Adriano Moreira, Overseas Minister. On 4 May, Franco Nogueira takes over Foreign Affairs. The conspiratorial wing of the barracks has been decapitated — and it kept the blow in memory.',
+      },
+      perdoa: {
+        label: 'Forgive and keep Botelho Moniz: a Government of national opening.',
+        outcome:
+          'Botelho Moniz stays at Defence and emerges strengthened; the country and America breathe easier. Adriano Moreira enters the Overseas Ministry and Franco Nogueira the Necessidades. But the regime’s hardliners — and the generals who feel betrayed by a chief who forgives — do not forgive the clemency. The coup failed; the division stays within the house.',
+      },
+      purga: {
+        label: 'Exemplary punishment: dismiss and remove from the Armed Forces all those implicated.',
+        outcome:
+          'There is no clemency: those implicated are dismissed, some transferred to the reserve, others kept under watch. Salazar takes over Defence, Mário Silva the Army, Adriano Moreira the Overseas Ministry. The officer corps closes ranks. It obeys — and keeps score. Every officer who sees a comrade-in-arms humiliated without proven guilt is one more man who, one day, may listen to those who speak of changing this. That night, Salazar explains to the country that he took over Defence because the explanation is Angola.',
+      },
+    },
+    interlude: {
+      days: 'The following afternoon',
+      line: 'Mr President, there was movement at São Bento this afternoon. The generals have met; the country still knows nothing.',
+    },
+  },
+  t1_gente: {
+    title: 'People from afar',
+    eyebrow: 'Office of the President of the Council · Audiences',
+    dateLabel: 'May 1961',
+    blocks: [
+      'May 1961. This week the office opened its doors to people who did not come to discuss protocol: they brought letters, complaints and thanks. Some travelled hundreds of kilometres; others wrote from the other side of the Atlantic.',
+      'Mr President, I have come from Uíge to thank you on behalf of three missions. The roofs are new and the children now have quinine. I will not promise you that they pray for you — but this week nobody went through fear alone.',
+      'Father Manuel Torres was never received: the mission at Quibaxe had been burned a few days earlier and he stayed in the North to bury three catechists. A letter from him arrived, written in pencil, which the Chief of Staff read aloud.',
+      'Mr President, I am Manuel’s mother. I came from Coimbra just to say thank you. He took his exams, passed, and reported to the barracks as I promised. I know the officers grumbled; I grumble every day against the war too — but not today.',
+      'Mr President, I am on leave and asked to see you. You do not know me: I am Captain Mendes, from the North. I have not come to ask for anything — my wounded have either died or recovered. I came only to tell you that the numbers that reach your desk have names, and that the names remain.',
+      'Captain Mendes did not come: he sent a note from the North, on military letter paper, thanking you for the helicopters. “Today two wounded men reached Luanda in two hours,” he wrote. “My men no longer look at the sky as if it were a lie.”',
+    ],
+    choices: {
+      um_a_um: {
+        label: 'Hear each of them, one by one, and promise only what can be delivered.',
+        outcome:
+          'Salazar receives them one by one, without press and without photographs. The priest leaves with a written promise; Manuel’s mother, with a handkerchief to her eyes; Captain Mendes, with a silence that lasts to the door. In Lisbon people remark that the President of the Council has wasted an entire afternoon listening to people who do not vote.',
+      },
+      todos_juntos: {
+        label: 'Receive them all together, at the office door, for the press photograph.',
+        outcome:
+          'The photograph appears in every government newspaper: the President of the Council between a missionary, a mother from Coimbra and three anonymous heroes from the North. The country is moved. Those who were in the room leave with the strange feeling of having served as scenery.',
+      },
+      chefe_gabinete: {
+        label: 'Send them to the Chief of Staff: the President of the Council does not receive complaints.',
+        outcome:
+          'Dr Vasconcelos receives them in the adjoining office and takes note of everything. On the way out, Captain Mendes asks an usher whether the President of the Council receives letters from soldiers. The usher does not know how to answer. The story reaches Coimbra before the end of the week.',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, those who came last week have already left. They left letters, promises and a photograph the press wants to publish.',
+    },
+  },
+  t1_chegada: {
+    title: 'The first troops',
+    eyebrow: 'Military Command of Angola · Report to the President of the Council',
+    dateLabel: 'May 1961',
+    blocks: [
+      'REPORT — LUANDA, MAY 1961. The first contingents have arrived; the North remains in the dark. Roads cut, farms abandoned, settlements without authority. The UPA moves through the forests and crosses back over the border whenever it suits it. The settlers ask for weapons and protection. Guides are lacking, maps are lacking, transport aviation is lacking.',
+      'The commander asks for a clear line: what to do with the men who arrive. The time of the columns is the time of rains and tracks; every day of indecision costs lives, harvests and authority.',
+      'Mr President, the soldiers going to the North do not know that land. Those who know it are the Angolans. Without them we walk blind, and the land is left to be conquered twice.',
+    ],
+    choices: {
+      reocupar: {
+        label: 'Reoccupy the settlements of the North and reopen the farms: the flag back where it was.',
+        outcome:
+          'The columns set out north. Settlement by settlement, the flag is raised again; the farms reopen in fear and in haste. The UPA retreats into the forests and across the border, where it regroups. The North is Portuguese by day, and nobody is by night.',
+      },
+      defender: {
+        label: 'Defend the settlers and the urban centres; do not disperse forces.',
+        outcome:
+          'The towns are secured and the settlers calm down. But the interior is left to itself: the UPA installs itself in the abandoned settlements, collects taxes, judges and recruits. When at last someone looks at the map, another country will be growing there.',
+      },
+      locais: {
+        label: 'Columns with local guides and recruitment of Angolan soldiers.',
+        outcome:
+          'Guides are paid, carriers and Angolan soldiers are recruited who know every track and every language. Half the guides are former plantation workers; they know the names of the sobas and the hours when the rivers can be crossed. The columns move faster and make fewer mistakes. In the farms and sanzalas, however, more than one settler turns up his nose: “now they have weapons”. And some say the enemy is being armed to serve us.',
+      },
+    },
+    interlude: {
+      days: 'Three weeks later',
+      line: 'Mr President, the first contingents have disembarked in Luanda. The commander asks for instructions by telegram.',
+    },
+  },
+  t1_onu: {
+    title: 'New York condemns',
+    eyebrow: 'Ministry of Foreign Affairs · Necessidades Palace',
+    dateLabel: '9 June 1961',
+    blocks: [
+      'The Security Council has just adopted Resolution 163: Angola is a non-self-governing territory and the UN Subcommittee is tasked with studying the situation. Portugal refuses to provide information and contests the competence of the General Assembly. Franco Nogueira, the new Minister of Foreign Affairs, asks for instructions before the next debate.',
+      'Mr President, the legal thesis is clear: Angola is an overseas province, Portugal is one and indivisible, and the UN has no jurisdiction over what happens inside Portugal. We can defend it tooth and nail, and lose it every year. Or we can gain time, and a few friends, with a concession of form. The decision rests with Your Excellency.',
+    ],
+    choices: {
+      rejeitar: {
+        label: 'Overseas provinces: Portugal does not account to anyone. Reject the resolution and contest the UN’s competence.',
+        outcome:
+          'The Portuguese delegation refuses the UN’s competence and refuses to provide information. The unitary thesis is set down as State doctrine. The country applauds the firmness; in New York, the agenda against Portugal fills with new items. Resolution 163 is the first of many.',
+      },
+      dialogo: {
+        label: 'Accept talks and invite the UN to visit Angola.',
+        outcome:
+          'Portugal replies that it has nothing to hide and opens the door to a visit. In New York the surprise is great; in Lisbon, the government newspapers speak of concession — and some speak of treason. The hardliners accuse the Government of taking the hand of those who want to dismember the Empire. But for the first time in months, someone in London and Washington says that Portugal may not be impossible to hear.',
+      },
+      aliados: {
+        label: 'Diplomatic war: mobilise London and Washington to block the debate.',
+        outcome:
+          'Telegrams to London, Washington and Paris; arguments of NATO, the Atlantic, anti-communism. The allies listen, thank us and promise “understanding”. In the vote, France and the United Kingdom abstain and Washington votes in favour with a speech about dialogue. The UN continues to condemn Portugal by an overwhelming majority, but the diplomatic machine has learned the art of losing more slowly.',
+      },
+    },
+    interlude: {
+      days: 'A week later',
+      line: 'Mr President, New York has voted. Resolution 163 is on your desk.',
+    },
+  },
+  t2_goa: {
+    title: 'Thirty-six hours',
+    eyebrow: 'State of India · Urgent communiqué',
+    dateLabel: '18 December 1961',
+    blocks: [
+      'On the night of 17 to 18 December, the Indian Army crossed the border into Goa, Daman and Diu. Between thirty and forty-five thousand men, aircraft and ships against a few thousand scattered soldiers. Dabolim airport was bombed in the first hour; communications with Lisbon went down.',
+      'Goa is the symbol of an empire the regime claims runs from the Minho to Timor. Four days earlier, Lisbon sent the Governor-General, General Vassalo e Silva, an express order: resist to the end and admit neither truce nor negotiation — “there can only be victorious or dead soldiers and sailors”. In Lisbon, the newspapers prepare editions that speak of heroic resistance.',
+      'Mr President, we have neither ships nor aircraft that can reach Goa to rescue anyone. The Indian Union has tens of thousands of men and we have a few thousand. To resist is an order that can only end in one way; not to resist is a surrender this country will not forgive. In New York, at least, we can still force the Security Council to hear us.',
+    ],
+    choices: {
+      resistir: {
+        label: 'Resist to the end. There is no Portuguese surrender.',
+        outcome:
+          'The order was to resist to the end. Goa holds out for thirty-six hours; on 19 December, Vassalo e Silva disobeys and signs the unconditional surrender at 20:30, claiming to avoid a pointless massacre. Between three thousand and four thousand five hundred soldiers are taken prisoner. In Lisbon, the Government speaks of treason; the governor will be tried and expelled from the Army. In the homes of the prisoner soldiers, people pray and wait.',
+      },
+      poupar: {
+        label: 'Authorise the governor to spare lives if resistance is futile.',
+        outcome:
+          'Vassalo e Silva surrenders on 19 December, with Goa already lost, and spares his men a senseless sacrifice. The hardliners speak of humiliation and treason; in the homes of the soldiers who return, people breathe again. The State of India is lost — and, for once, Lisbon spared lives and called it surrender.',
+      },
+      apelo: {
+        label: 'A dramatic appeal to the allies and the Security Council.',
+        outcome:
+          'Portugal requests an urgent meeting of the Security Council. The body meets and listens; the Soviet veto blocks everything and the French and British merely express regret. Goa falls in thirty-six hours. In the corridors of the UN the idea remains that Portugal truly believes the allies will die for Goa. The allies, for their part, send condolences.',
+      },
+    },
+    interlude: {
+      days: 'Two days later',
+      line: 'Mr President, communications with Goa were cut in the early afternoon. There are reports of Indian ships and aircraft.',
+    },
+  },
+  t2_rostos: {
+    title: 'What was sown',
+    eyebrow: 'Office of the President of the Council · November audiences',
+    dateLabel: 'November 1961',
+    blocks: [
+      'November 1961. This week the office receives people who have come to bring news of what was decided in the previous months. There is no protocol and there are no photographers: there are letters, hands and faces.',
+      'Mr President, I come from Uíge. The camps have roofs, there is soup every night and the children sleep without cold again. This week nobody called me to bury anyone.',
+      'Father Manuel Torres did not come. He sent a two-line letter: “The rains carried off three children from a single family. I buried them myself. I pray for Mr President.”',
+      'Mr President, the school in Malanje has opened. Forty-five children have a desk and a book; the mothers send word to ask whether there will be a second classroom next year. I came to Lisbon on purpose to tell you this.',
+      'Dr Joaquim Mbala wrote a short letter: “The school remains closed. Forty-five children remain at the door. I have not forgotten them, nor have I forgotten you.”',
+      'Mr President, I am Captain Mendes. I am on leave and asked to thank you: the guides opened the tracks for us and we arrived before the UPA. My men no longer say they are alone.',
+    ],
+    choices: {
+      prometer_mais: {
+        label: 'Promise more resources to the works that are yielding results.',
+        outcome:
+          'Salazar authorises a discreet reinforcement for the schools and camps that are already working. The money comes out of the reserves without passing through the Council. Father Torres writes to thank you; Dr Mbala sends word that the second classroom already has a plan.',
+      },
+      rumo: {
+        label: 'Hold the course: what has been decided stays decided.',
+        outcome:
+          'With no new promises and no new spending, the office closes the week as it opened it. Those who left satisfied will ask again; those who left empty-handed will write again. The President of the Council owes favours to nobody.',
+      },
+      imprensa: {
+        label: 'Call in the press to show the works that have been done.',
+        outcome:
+          'The photograph of the children of Malanje with new books appears in three newspapers. The country is moved; Minister Moreira’s opponents ask why the works only appear when there are photographers. Dr Mbala smiles awkwardly for the camera.',
+      },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, those who came this week have already left. Dr Mbala left a list of pupils; the priest left a blessing; the others left bills.',
+    },
+  },
+  t2_balanco: {
+    title: 'The year’s balance',
+    eyebrow: 'Council of Ministers · End of the year',
+    dateLabel: '28 December 1961',
+    blocks: [
+      'The year ends quietly. In New York the Committee of Seven was created to deal with the territories under Portuguese administration. In Angola, the war has no end in sight. In Lisbon, families count the sons who left and those who did not return. Nobody takes stock aloud.',
+      'Mr President, the country can bear a great deal, but it cannot bear what it does not understand. If we tell it the truth — that the war will be long and that reforms are the only way to win it — perhaps it will follow us. If we lie to it, sooner or later the lie will collect interest.',
+    ],
+    choices: {
+      franqueza: {
+        label: 'Speak frankly to the country: the year was bad and the war will be long.',
+        outcome:
+          'The end-of-year speech promises no easy victories. It speaks of sacrifice, of difficult years, of necessary reforms. The government newspapers swallow it dry; the opposition does not quite know what to say. In the towns, many breathe easier; on the stock exchanges, securities fall; in the barracks, there is talk of weakness. In the barracks, some officers ask whether a Government that admits difficulties is not admitting weakness.',
+      },
+      firmeza: {
+        label: 'Firmness and optimism: the Nation is united and nothing will shake its resolve.',
+        outcome:
+          'The speech is a hymn: Portugal does its duty, the soldiers are heroes, the Overseas Territories are one and indivisible. The newspapers applaud in headlines; the street, in the first days. Those with a son in Angola waiting for a letter are not fooled: the war goes on, and the Government did not say for how long.',
+      },
+      censura: {
+        label: 'Silence and censorship: let the country not know what it cost.',
+        outcome:
+          'The casualty lists shrink in the newspapers; news from Angola speaks of calm and progress. Censorship works day and night. In the homes where a son is missing, nobody needs newspapers to know. And in the universities, among the young men who will be called up tomorrow, a mute anger begins to take shape.',
+      },
+    },
+    interlude: {
+      days: 'On New Year’s Eve',
+      line: 'Mr President, the year is ending. The country asks what we are going to tell it at the end of the year.',
+    },
+  },
   p30_junta: {
     title: 'The National Salvation Junta',
     eyebrow: 'Palace of São Bento · May 1974',
