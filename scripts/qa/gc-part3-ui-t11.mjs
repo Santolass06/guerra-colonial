@@ -1,0 +1,18 @@
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+const BASE='http://127.0.0.1:4185/';
+const S=JSON.parse(readFileSync('/tmp/opencode/qa-p3/saves/ending_ordem_democracia.json','utf8'));
+const exe=['/home/andresantos/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome','/usr/bin/chromium'].find(existsSync);
+const b=await chromium.launch({headless:true,executablePath:exe,args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:1440,height:900}});
+const errs=[]; p.on('console',m=>{if(m.type()==='error') errs.push(m.text())}); p.on('pageerror',e=>errs.push(e.message));
+await p.goto(BASE,{waitUntil:'domcontentloaded'});
+await p.evaluate(({save})=>{localStorage.clear();localStorage.setItem('guerra-colonial-save-v1',JSON.stringify(save));localStorage.setItem('guerra-colonial-settings-v1',JSON.stringify({fontScale:1,reduceMotion:true,audio:{mute:true,music:0.5,sfx:0.4,reduced:false},lang:'pt'}));},{save:S});
+await p.reload({waitUntil:'domcontentloaded'});
+await p.locator('.start-actions button').filter({hasText:'Continuar'}).click();
+await p.waitForSelector('.epilogue-screen');
+const out=await p.evaluate(()=>({title:document.querySelector('.epilogue-title')?.textContent?.trim(),seeds:[...document.querySelectorAll('.epilogue-seeds li')].map(li=>li.textContent.trim()),foot:document.querySelector('.epilogue-foot')?.textContent?.trim(),h1:document.querySelectorAll('h1').length}));
+out.errs=errs;
+writeFileSync('/tmp/opencode/qa-p3/logs/ui-t11-report.json',JSON.stringify(out,null,2));
+console.log(JSON.stringify(out,null,2));
+await b.close();
