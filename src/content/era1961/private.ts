@@ -193,33 +193,74 @@ export function privateStatsNeedsFallback(stats: PrivateStats): boolean {
 export function privateEpilogue(state: GameState): string {
   const p = privateStats(state);
   const parts: string[] = [];
-  if (p.casa >= 68) {
-    parts.push('Em São Bento, a casa aprendeu a ser povoada: D. Emília põe a mesa para mais do que um lugar e o Dr. Antero já não precisa de se anunciar.');
-  } else if (p.casa >= 48) {
-    parts.push('Em São Bento, a casa é aquecida sem ser ruidosa: há sopa à mesa, uma flor na jarra e alguém que pergunta como correu o dia.');
-  } else if (p.casa >= 30) {
-    parts.push('Em São Bento, a casa é silenciosa: D. Emília serve, arruma e sai; o Dr. Antero telefona, e Salazar agradece e não marca encontro.');
+  const endingId = typeof state.endingId === 'string' ? state.endingId : null;
+  const precEnding =
+    endingId === 'democracia1976' ||
+    endingId === 'republica-popular' ||
+    endingId === 'ordem-conservadora' ||
+    endingId === 'guerra-civil' ||
+    endingId === 'presidencialismo-spinolista';
+  const retrospective = state.turn >= 24 || precEnding || endingId === 'punho' || endingId === 'junta';
+  if (retrospective) {
+    if (p.casa >= 68) {
+      parts.push('Antes de 1970, a casa de São Bento foi povoada: D. Emília punha a mesa para mais do que um lugar e o Dr. Antero já não precisava de se anunciar.');
+    } else if (p.casa >= 48) {
+      parts.push('Antes de 1970, a casa de São Bento foi aquecida sem ser ruidosa: havia sopa à mesa, uma flor na jarra e alguém que perguntava como corria o dia.');
+    } else if (p.casa >= 30) {
+      parts.push('Antes de 1970, a casa de São Bento foi silenciosa: D. Emília servia, arrumava e saía; o Dr. Antero telefonava, e Salazar agradecia e não marcava encontro.');
+    } else {
+      parts.push('Antes de 1970, a casa de São Bento foi vazia: a luz do gabinete ficava acesa até de madrugada e o jantar esfriava na mesa da cozinha.');
+    }
+    if (p.saude >= 70) {
+      parts.push('Até 1968, Salazar manteve uma resistência que surpreendia quem o julgava acabado; depois do ataque de Setembro, nunca mais voltou a governar e morreu em São Bento a 27 de Julho de 1970.');
+    } else if (p.saude >= 50) {
+      parts.push('Chegou a 1968 cansado, mas de pé; o ataque de Setembro deixou-o incapacitado e morreu em São Bento a 27 de Julho de 1970.');
+    } else if (p.saude >= 35) {
+      parts.push('O cansaço pesava-lhe nos ombros e nos despachos; o Dr. Antero já não fingia que era apenas a idade. Depois do ataque de Setembro de 1968, Salazar não voltou a governar e morreu a 27 de Julho de 1970.');
+    } else {
+      parts.push('O esgotamento era visível nos últimos anos de Governo: os despachos atrasavam-se, as audiências encurtavam-se e havia dias em que o Presidente do Conselho ficava em casa. O ataque de Setembro de 1968 deixou-o incapacitado; morreu em São Bento a 27 de Julho de 1970.');
+    }
   } else {
-    parts.push('Em São Bento, a casa é vazia: a luz do gabinete fica acesa até de madrugada e o jantar esfria na mesa da cozinha.');
-  }
-  if (p.saude >= 70) {
-    parts.push('Salazar chega ao fim do ano com uma resistência que surpreende quem o julgava acabado.');
-  } else if (p.saude >= 50) {
-    parts.push('Chega ao fim do ano cansado, mas de pé.');
-  } else if (p.saude >= 35) {
-    parts.push('O cansaço pesa-lhe nos ombros e nos despachos; o Dr. Antero já não finge que é apenas a idade.');
-  } else {
-    parts.push('O esgotamento é visível: os despachos atrasam-se, as audiências encurtam-se e há dias em que o Presidente do Conselho fica em casa.');
+    if (p.casa >= 68) {
+      parts.push('Em São Bento, a casa aprendeu a ser povoada: D. Emília põe a mesa para mais do que um lugar e o Dr. Antero já não precisa de se anunciar.');
+    } else if (p.casa >= 48) {
+      parts.push('Em São Bento, a casa é aquecida sem ser ruidosa: há sopa à mesa, uma flor na jarra e alguém que pergunta como correu o dia.');
+    } else if (p.casa >= 30) {
+      parts.push('Em São Bento, a casa é silenciosa: D. Emília serve, arruma e sai; o Dr. Antero telefona, e Salazar agradece e não marca encontro.');
+    } else {
+      parts.push('Em São Bento, a casa é vazia: a luz do gabinete fica acesa até de madrugada e o jantar esfria na mesa da cozinha.');
+    }
+    if (p.saude >= 70) {
+      parts.push('Salazar mostra uma resistência que surpreende quem o julgava acabado.');
+    } else if (p.saude >= 50) {
+      parts.push('Salazar termina o ano cansado, mas de pé.');
+    } else if (p.saude >= 35) {
+      parts.push('O cansaço pesa-lhe nos ombros e nos despachos; o Dr. Antero já não finge que é apenas a idade.');
+    } else {
+      parts.push('O esgotamento é visível: os despachos atrasam-se, as audiências encurtam-se e há dias em que o Presidente do Conselho fica em casa.');
+    }
   }
   if (state.flags.priv_t3 === 'semana') {
     parts.push('D. Helena voltou de Coimbra com a mãe salva e uma lealdade que não se aprende em regulamentos.');
   } else if (state.flags.priv_t3 === 'recusar') {
-    parts.push('D. Helena continua a escrever-lhe as cartas impecavelmente — e sem uma palavra a mais.');
+    parts.push(
+      retrospective
+        ? 'D. Helena continuou a escrever-lhe as cartas impecavelmente até 1968 — e sem uma palavra a mais.'
+        : 'D. Helena continua a escrever-lhe as cartas impecavelmente — e sem uma palavra a mais.',
+    );
   }
   if (state.flags.priv_t4 === 'despedida') {
-    parts.push('Na gaveta de cima guarda-se um mapa das ruas de Lisboa, dobrado em quatro, que o Sr. Rebelo deixou na noite da despedida.');
+    parts.push(
+      retrospective
+        ? 'Na gaveta de cima ficou um mapa das ruas de Lisboa, dobrado em quatro, que o Sr. Rebelo deixou na noite da despedida.'
+        : 'Na gaveta de cima guarda-se um mapa das ruas de Lisboa, dobrado em quatro, que o Sr. Rebelo deixou na noite da despedida.',
+    );
   } else if (state.flags.priv_t4 === 'substituir') {
-    parts.push('O novo motorista é pontual e não fala; o lugar do Sr. Rebelo à mesa da cozinha continua vazio.');
+    parts.push(
+      retrospective
+        ? 'O novo motorista foi pontual e não falou; o lugar do Sr. Rebelo à mesa da cozinha ficou vazio.'
+        : 'O novo motorista é pontual e não fala; o lugar do Sr. Rebelo à mesa da cozinha continua vazio.',
+    );
   }
   if (state.flags.priv_t5 === 'ceia') {
     parts.push('A última noite de 1962 foi passada à mesa da cozinha, com bacalhau, arroz doce e os sinos da cidade ao longe.');
@@ -325,6 +366,16 @@ export function privateEpilogue(state: GameState): string {
     parts.push('No fim de 1968, pediu que lhe lessem o jornal verdadeiro — e ouviu o nome do sucessor.');
   } else if (state.flags.priv_t23 === 'silencio') {
     parts.push('No fim de 1968, ficou em silêncio, de olhos abertos, enquanto D. Emília dobrava o jornal.');
+  }
+  if (retrospective) {
+    parts.push(
+      'Depois de 1970, a casa de São Bento passou a ser governada por outros. D. Emília ficou até à reforma e levou para o Ribatejo a receita do arroz doce; o Dr. Antero regressou ao Fundão e continuou a escrever cartas; D. Helena saiu do gabinete e seguiu a sua vida; o Sr. Rebelo guardou até ao fim a lembrança das ruas de Lisboa. Salazar morrera a 27 de Julho de 1970, sem nunca ter voltado a governar.',
+    );
+    if (precEnding || state.turn >= 30) {
+      parts.push(
+        'Em 1974, o 25 de Abril abriu as portas da casa; em 1976, o País já não tinha Presidente do Conselho nem São Bento como eles o conheceram.',
+      );
+    }
   }
   return parts.join(' ');
 }

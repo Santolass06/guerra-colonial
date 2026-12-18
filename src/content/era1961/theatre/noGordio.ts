@@ -67,8 +67,8 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
       points: ['mueda', 'tete'],
       routes: ['r_planalto_tete'],
       sceneId: 'nogordio_tete',
-      situationPt: 'A fase de Tete prepara a observação das picadas, das rotas de regresso e do corredor do Zambeze, sem antecipar o balanço do cerco.',
-      situationEn: 'The Tete phase prepares to watch the trails, withdrawal routes and Zambezi corridor without anticipating the outcome of the cordon.',
+      situationPt: 'A fase de Tete acompanha as picadas, as rotas de regresso e o corredor do Zambeze; o balanço do cerco ainda está por decidir.',
+      situationEn: 'The Tete phase follows the trails, withdrawal routes and the Zambezi corridor; the balance of the cordon is still to be decided.',
       progress: {
         falha: 'Com o planalto aberto, a FRELIMO mantém-se no Norte e reforça a frente de Tete sem pressão.',
         parcial: 'Os postos do planalto aguentam, mas a FRELIMO reaparece nas picadas e transfere quadros para Tete.',
@@ -250,7 +250,7 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
         },
       ] },
       blocks: [
-        { kind: 'narrator', text: 'A fase de Tete prepara a observação das picadas, das rotas de regresso e do corredor do Zambeze. O comando acompanha o planalto e as aproximações para o sul sem antecipar o balanço da operação.' },
+        { kind: 'narrator', text: 'A fase de Tete acompanha as picadas, as rotas de regresso e o corredor do Zambeze. O comando segue o planalto e as aproximações para o sul; o balanço da operação ainda está por decidir.' },
         { kind: 'speech', text: 'Vamos verificar as picadas e as rotas antes de mover a força. O mapa diz uma coisa; o terreno pode dizer outra.', speaker: 'Alferes Lopes', role: 'Comandos · personagem ficcional' },
         { kind: 'document', text: 'NOTAS DE PLANEAMENTO (texto ilustrativo) — planalto dos Macondes, Tete e corredor do Zambeze; as fontes e os factos da fase serão apresentados na verificação.' }
       ],

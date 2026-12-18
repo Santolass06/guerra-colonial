@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   BRANCH_KEYS,
   CONTINGENTE_STEP,
@@ -18,6 +18,7 @@ import {
   estimatedReservesAfter,
   operationCosts,
   requestCommitment,
+  reserveBridgeForTurn,
   troopUpkeepCost,
   validateOrders,
 } from '../sim/engine';
@@ -44,11 +45,18 @@ import type { FundingSource, IntelLevel, OperationPlan } from '../sim/types';
 import { deriveStrategicMap } from '../sim/strategicMap';
 import { MapLauncher, mapBandLabel, THEATRE_IDS, theatreDisplayName } from './StrategicMap';
 import { turnInfoInLang } from './turnLabels';
+import {
+  clearStaleOrdersDrafts,
+  loadOrdersDraft,
+  type OrdersDraftScope,
+} from './ordersDraft';
 
 interface WarRoomProps {
   state: GameState;
   onConfirm: (orders: Orders) => void;
   onOpenTerm: (entryId: string) => void;
+  draftScope?: OrdersDraftScope;
+  onOrdersChange?: (orders: Orders) => void;
 }
 
 const PLAN_ERROR_KEYS: Record<string, I18nKey> = {
@@ -64,14 +72,29 @@ function fmt(n: number): string {
   return Math.round(n).toLocaleString('pt-PT');
 }
 
-export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
+function signedAmount(n: number): string {
+  return `${n < 0 ? '−' : '+'}${fmt(Math.abs(n))}`;
+}
+
+export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChange }: WarRoomProps) {
   const { lang, t } = useI18n();
   const planErrorLabel = (reason: string): string => {
     const key = PLAN_ERROR_KEYS[reason];
     return key ? t(key) : reason;
   };
-  const [orders, setOrders] = useState<Orders>(() => emptyOrders());
+  const [orders, setOrders] = useState<Orders>(() =>
+    draftScope ? loadOrdersDraft(undefined, draftScope, state) ?? emptyOrders() : emptyOrders(),
+  );
   const [fineTuneOpen, setFineTuneOpen] = useState(false);
+
+  useEffect(() => {
+    if (!draftScope) return;
+    clearStaleOrdersDrafts(undefined, draftScope);
+  }, [draftScope]);
+
+  useEffect(() => {
+    onOrdersChange?.(orders);
+  }, [orders, onOrdersChange]);
   const info = turnInfoInLang(TURN_INFO[state.turn], lang);
   const ang = state.theatres.angola;
   const mapModel = useMemo(() => deriveStrategicMap(state), [state]);
@@ -91,6 +114,10 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
           ? t('wr.fitReasonable')
           : t('wr.fitWeak');
   const committed = requestCommitment(orders);
+  const bridge = reserveBridgeForTurn(state, state.turn);
+  const showBridge =
+    bridge.priorReserves !== null &&
+    (bridge.delayedConsequences !== 0 || bridge.sceneDecisions !== 0 || bridge.other !== 0);
 
   const opsThisTurn = useMemo(
     () => OPERATIONS.filter((o) => state.turn >= o.fromTurn && state.turn <= o.toTurn),
@@ -176,8 +203,37 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
           <section className="panel budget-panel" aria-label={t('wr.budgetAria')}>
             <h2 className="panel-title">{t('wr.treasury')}</h2>
             <dl className="budget-list">
+              {showBridge && bridge.priorReserves !== null && (
+                <>
+                  <div className="budget-bridge-line" data-testid="budget-prev-report">
+                    <dt>{t('wr.prevReportReserves')}</dt>
+                    <dd>{fmt(bridge.priorReserves)}</dd>
+                  </div>
+                  {bridge.delayedConsequences !== 0 && (
+                    <div className="budget-bridge-line" data-testid="budget-delayed-consequences">
+                      <dt>{t('wr.delayedConsequences')}</dt>
+                      <dd className={bridge.delayedConsequences < 0 ? 'neg' : 'pos'}>
+                        {signedAmount(bridge.delayedConsequences)}
+                      </dd>
+                    </div>
+                  )}
+                  {bridge.sceneDecisions !== 0 && (
+                    <div className="budget-bridge-line" data-testid="budget-scene-decisions">
+                      <dt>{t('wr.sceneDecisions')}</dt>
+                      <dd className={bridge.sceneDecisions < 0 ? 'neg' : 'pos'}>
+                        {signedAmount(bridge.sceneDecisions)}
+                      </dd>
+                    </div>
+                  )}
+                  {bridge.other !== 0 && (
+                    <div className="budget-bridge-line" data-testid="budget-other-adjustments">
+                      <dt>{t('wr.otherAdjustments')}</dt>
+                      <dd className={bridge.other < 0 ? 'neg' : 'pos'}>{signedAmount(bridge.other)}</dd>
+                    </div>
+                  )}
+                </>
+              )}
               <div><dt>{t('wr.resStart')}</dt><dd>{fmt(state.reservas)}</dd></div>
-              <div><dt>{t('wr.secretAvailable')}</dt><dd>{fmt(state.secretFunds)}</dd></div>
               <div><dt>{t('wr.net')}{state.flags.impostoTransaccoes === true ? t('wr.netIT') : ''}</dt><dd className="pos">+{fmt(baseNet(state))}</dd></div>
               <div><dt>{t('wr.budgetAnsweredLabel')} ({answeredCount})</dt><dd className="neg">−{fmt(committed)}</dd></div>
               <div><dt>{t('wr.budgetContingenteLabel')} ({orders.contingente} {t('wr.thousandMen')} × {CONTINGENTE_UNIT_COST})</dt><dd className="neg">−{fmt(contingenteCost)}</dd></div>
@@ -188,6 +244,13 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                 <dd data-testid="reserves-after" aria-live="polite" aria-atomic="true">{fmt(reservesAfter)}</dd>
               </div>
             </dl>
+            <div className="budget-secret" data-testid="budget-secret-funds">
+              <div className="budget-secret-row">
+                <span>{t('wr.secretAvailable')}</span>
+                <strong>{fmt(state.secretFunds)}</strong>
+              </div>
+              <p className="budget-secret-note">{t('wr.secretNote')}</p>
+            </div>
             {reservesAfter < 0 && (
               <p className="warn-line" role="status" aria-live="polite">{t('wr.warnNegative')}</p>
             )}
@@ -338,9 +401,26 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
             <div className="contingente-row">
               <div className="contingente-info">
                 <h3>{t('wr.contingentTitle')}</h3>
-                <p>
-                  {t('wr.contingentTroops')} <strong>{ang.tropas} {t('wr.thousandMenShort')}</strong> →{' '}
-                  <strong>{tropasAfter} {t('wr.thousandMenShort')}</strong>. {t('wr.contingentCost')} {CONTINGENTE_UNIT_COST} {t('unit.thousandContos')} {t('wr.contingentUpkeep')}
+                <dl className="contingent-breakdown" data-testid="contingent-breakdown">
+                  <div>
+                    <dt>{t('wr.contingentExistingLabel')}</dt>
+                    <dd>{ang.tropas} {t('wr.thousandMenShort')}</dd>
+                  </div>
+                  <div>
+                    <dt>{t('wr.contingentReinforcementLabel')}</dt>
+                    <dd>+{orders.contingente} {t('wr.thousandMenShort')}</dd>
+                  </div>
+                  <div>
+                    <dt>{t('wr.contingentTotalLabel')}</dt>
+                    <dd>{tropasAfter} {t('wr.thousandMenShort')}</dd>
+                  </div>
+                </dl>
+                <p className="contingent-step-note">{t('wr.contingentStepNote')}</p>
+                <p className="contingent-cost-preview" data-testid="contingent-cost-preview">
+                  {t('wr.contingentCost')} {CONTINGENTE_UNIT_COST} {t('unit.thousandContos')}{' '}
+                  {t('wr.contingentUpkeep')} · {t('wr.contingentSendCost')}: −{fmt(contingenteCost)}{' '}
+                  {t('unit.thousandContos')} · {t('wr.budgetUpkeepLabel')}: −{fmt(upkeep)}{' '}
+                  {t('unit.thousandContos')}
                 </p>
               </div>
               <div className="stepper stepper-big" role="group" aria-label={t('wr.contingentAria')}>
@@ -390,7 +470,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                   setFineTuneOpen((open) => !open);
                 }}
               >
-                {t('wr.finetuneToggle')}
+                {fineTuneOpen ? t('wr.finetuneHide') : t('wr.finetuneToggle')}
               </button>
             </div>
 

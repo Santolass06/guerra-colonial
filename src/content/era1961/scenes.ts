@@ -639,7 +639,7 @@ export const SCENES: SceneDef[] = [
           meters: { autoridade: -1, opiniao: 3, ordem: -1 },
           flags: { aberturaUniversitaria: true, caetanoAliado: true },
         },
-        aideLine: 'Senhor Presidente, a polícia já saiu da Cidade Universitária. Os estudantes receptionam a decisão e o reitor quer falar consigo.',
+        aideLine: 'Senhor Presidente, a polícia já saiu da Cidade Universitária. Os estudantes recebem a decisão e o reitor quer falar consigo.',
         outcome:
           'O Governo autoriza as celebrações para 7 e 8 de abril e a polícia deixa a Cidade Universitária. Caetano fica na reitoria e sai dela com mais prestígio do que entrou: agradece a Salazar em privado e não promete nada sobre a liberdade de associação. A Universidade fica protegida, não mais livre. Os estudantes cantam e discursam sem polícia à porta. Nas fileiras da ala dura do regime fala-se de fraqueza e de um reitor que se julga chefe do Governo. O Presidente do Conselho comprou tempo — e talvez um aliado para o dia em que a cadeira apertar.',
       },
@@ -1198,7 +1198,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'document',
-        text: 'RELATÓRIO DO COMANDO DA GUINÉ — «O ataque foi feito por grupos vindos da fronteira sul, com armas automáticas e morteiros ligeiros. A guarnição resistiu; há mortos e feridos. As bases de abastecimento estão em Conacri. A província tem hoje cerca de dois mil homens para cobrir rios, bolanhas e uma fronteira aberta de duzentos quilómetros.»',
+        text: 'RELATÓRIO DO COMANDO DA GUINÉ — «O ataque foi feito por grupos vindos da fronteira sul, com armas automáticas e morteiros ligeiros. A guarnição resistiu; há mortos e feridos. As bases de abastecimento estão em Conacri. A província tem hoje cerca de cinco mil homens para cobrir rios, bolanhas e uma fronteira aberta de duzentos quilómetros.»',
       },
       {
         kind: 'speech',
@@ -2027,7 +2027,7 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: '25 e 26 de Novembro de 1967. Chuvas torrenciais caem sobre a região de Lisboa durante a noite. Riachos e ribeiras transbordam, casas desabam, ruas enchem-se de água e de lama. Centenas de pessoas morrem — talvez mais de setecentas — e milhares de casas ficam destruídas.',
+        text: '25 e 26 de Novembro de 1967. Chuvas torrenciais caem sobre a região de Lisboa durante a noite. Riachos e ribeiras transbordam, casas desabam, ruas enchem-se de água e de lama. Centenas de pessoas morrem — talvez até setecentas — e milhares de casas ficam destruídas.',
       },
       {
         kind: 'narrator',
@@ -2185,7 +2185,7 @@ export const SCENES: SceneDef[] = [
     choices: [
       {
         id: 'caetano',
-        label: 'Tomás nomeia Marcelo Caetano e a continuidade do Governo.',
+        label: 'Tomás nomeia Marcelo Caetano para dar continuidade ao Governo.',
         effects: { flags: { sucessor1968: 'caetano', aconselhouCaetano: true }, meters: { autoridade: 0.2 } },
         aideLine: 'Senhor Presidente da República, o Conselho de Estado e os chefes militares foram ouvidos. Belém está pronto a anunciar a decisão.',
         outcome:
@@ -2297,7 +2297,7 @@ export const SCENES: SceneDef[] = [
         id: 'limitar',
         label: 'Limitar as operações: nada de Mar Verde e contenção em Moçambique.',
         effects: { meters: { autoridade: -0.2, internacional: 0.3, exercito: -0.1, economia: 0.2 } },
-        aideLine: 'Senhor Presidente do Conselho, Mar Verde foi cancelada e Nó Górdio fica limitada a acções de presença. O Estado-Maior prepara o novo dispositivo em Moçambique.',
+        aideLine: 'Senhor Presidente do Conselho, Mar Verde foi cancelada e Nó Górdio fica limitado a acções de presença. O Estado-Maior prepara o novo dispositivo em Moçambique.',
         outcome:
           'O Governo cancela Mar Verde e limita Nó Górdio a acções de presença. A OUA não tem um novo crime para denunciar; os generais falam de fraqueza e a FRELIMO continua a instalar-se em Tete.',
       },

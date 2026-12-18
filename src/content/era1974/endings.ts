@@ -9,9 +9,9 @@ export type PrecEndingId =
   | 'presidencialismo-spinolista';
 
 export const PREC_POSTPONED_ELECTION_PARAGRAPH =
-  '1976. A opção de adiar as eleições de 1975 ficou registrada: não houve uma Constituinte eleita nesse sufrágio nem um resultado do PS a reconhecimento. O ciclo constitucional ficou aberto e o calendário do governo terá de ser revisto.';
+  '1976. A opção de adiar as eleições de 1975 ficou registada: não houve uma Constituinte eleita nesse sufrágio nem um resultado do PS a reconhecer. O ciclo constitucional ficou aberto e o calendário do governo terá de ser revisto.';
 export const PREC_POSTPONED_ELECTION_SECOND =
-  'Não se pode dar por formado um Governo constitucional de 1976 com base nesse ciclo. A democracia dependerá de uma representatividade válida e da aplicação das instituições, não de um resultado que não existe.';
+  'Não há um Governo constitucional de 1976 formado com base nesse ciclo. A democracia dependerá de uma representatividade válida e da aplicação das instituições, não de um resultado que não existe.';
 export const PREC_POSTPONED_PRESIDENCY_SEED =
   'O sufrágio de 1975 foi adiado; o calendário eleitoral e a formação de um executivo constitucional ficam por definir.';
 export const PREC_OVERSEAS_ALTERNATIVE_SEEDS = {

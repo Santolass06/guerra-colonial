@@ -1,6 +1,7 @@
 import { CREDITS, CREDITS_VERSION, PLACE_CREDITS, PORTRAIT_CREDITS, RTP_LINKS, type PhotoCreditRow } from '../content/credits';
 import { useI18n } from '../i18n';
 import { Modal } from './Modal';
+import { localizedCreditText } from './creditText';
 
 function splitRole(item: string): [string, string] {
   const i = item.indexOf(' — ');
@@ -13,7 +14,7 @@ function CreditRow({ row }: { row: PhotoCreditRow }) {
   const newTab = `(${t('credits.newTab')})`;
   return (
     <li className="credits-row" data-credit-id={row.id}>
-      <strong>{name}</strong> — {row.credit[lang]}
+      <strong>{name}</strong> — {localizedCreditText(row.credit[lang], lang)}
       {(row.sourceUrl || row.licenseUrl) && (
         <span className="credit-links">
           {row.sourceUrl && (
@@ -38,7 +39,7 @@ function CreditRow({ row }: { row: PhotoCreditRow }) {
           )}
         </span>
       )}
-      {row.change && <span className="credit-change">{row.change[lang]}</span>}
+      {row.change && <span className="credit-change">{localizedCreditText(row.change[lang], lang)}</span>}
     </li>
   );
 }
@@ -134,7 +135,7 @@ export function Credits({ onClose }: { onClose: () => void }) {
                 <li>
                   <strong>Natural Earth</strong> — public-domain cartographic data (1:10m coastline, countries, borders,
                   rivers and lakes), <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">naturalearthdata.com ↗</a>.
-                  See <code>research/assets/geo/README.md</code> and THIRD-PARTY-NOTICES.md.
+                  See THIRD-PARTY-NOTICES.md.
                 </li>
               </ul>
             </>
@@ -154,7 +155,7 @@ export function Credits({ onClose }: { onClose: () => void }) {
                 <li>
                   <strong>Natural Earth</strong> — dados cartográficos de domínio público (1:10m: linha de costa, países,
                   fronteiras, rios e lagos), <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">naturalearthdata.com ↗</a>.
-                  Ver <code>research/assets/geo/README.md</code> e THIRD-PARTY-NOTICES.md.
+                  Ver THIRD-PARTY-NOTICES.md.
                 </li>
               </ul>
             </>

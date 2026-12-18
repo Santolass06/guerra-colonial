@@ -144,7 +144,7 @@ describe('legacy narration contradictions', () => {
 
     const limited = getChoice(scene, 'limitar');
     expect(limited.aideLine).toContain('Mar Verde foi cancelada');
-    expect(limited.aideLine).toContain('limitada a acções de presença');
+    expect(limited.aideLine).toContain('limitado a acções de presença');
     expect(getEnChoice(scene.id, 'limitar').aideLine).toContain('Mar Verde has been cancelled');
     expect(INTERLUDES.t25_grandes_operacoes.line).not.toContain('apresentado como vitória');
     expect(EN_SCENES.t25_grandes_operacoes.interlude?.line).not.toContain('on every front page');

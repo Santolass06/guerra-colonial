@@ -9,6 +9,7 @@ import { assetUrl } from './assetUrl';
 import { PhotoLightbox } from './PhotoLightbox';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
+import { localizedCreditText } from './creditText';
 import { useI18n } from '../i18n';
 
 const CATEGORIES: CodexEntry['category'][] = ['Pessoas', 'Instituições e termos', 'Cronologia e lugares'];
@@ -159,7 +160,7 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
                     </span>
                   </button>
                   <figcaption>
-                    {place.name} · <span>{place.credit}</span>
+                    {place.name} · <span>{localizedCreditText(place.credit, lang)}</span>
                     <CreditLinks
                       name={place.name}
                       sourceUrl={place.sourceUrl}

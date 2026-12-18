@@ -482,7 +482,7 @@ export const CODEX: CodexEntry[] = [
     kicker: 'Província da Guiné · segunda frente, 1963',
     paragraphs: [
       'Província pequena e plana, atravessada por rios e bolanhas, com fronteira aberta para a Guiné-Conacri, onde o PAIGC tinha as suas bases. Em Janeiro de 1963, com o ataque ao quartel de Tite, abriu-se ali a segunda frente da guerra.',
-      'Bissau, Bolama e Catió eram os principais centros portugueses. A província tinha pouco mais de dois mil homens em 1963; os rios e as bolanhas tornaram-se a chave da defesa e da infiltração.',
+      'Bissau, Bolama e Catió eram os principais centros portugueses. A província tinha pouco mais de cinco mil homens no início de 1963 e cerca de nove mil e seiscentos no fim do ano; os rios e as bolanhas tornaram-se a chave da defesa e da infiltração.',
     ],
   },
   {

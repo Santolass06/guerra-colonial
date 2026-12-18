@@ -376,7 +376,7 @@ export const EN_CODEX: Record<string, EnCodexEntry> = {
     kicker: 'Province of Guinea · second front, 1963',
     paragraphs: [
       'A small, flat province, crossed by rivers and bolanhas (tidal rice fields), with an open border with Guinea-Conakry, where the PAIGC had its bases. In January 1963, with the attack on the Tite barracks, the war\'s second front opened there.',
-      'Bissau, Bolama and Catió were the main Portuguese centres. The province had just over two thousand men in 1963; the rivers and the bolanhas became the key to defence and infiltration.',
+      'Bissau, Bolama and Catió were the main Portuguese centres. The province had just over five thousand men in early 1963 and about nine thousand six hundred by the end of the year; the rivers and the bolanhas became the key to defence and infiltration.',
     ],
   },
   tite: {

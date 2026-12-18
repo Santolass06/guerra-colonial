@@ -243,7 +243,7 @@ export const PREC_REQUESTS: RequestDef[] = [
     role: 'Secretário-Geral do PS',
     portrait: 'soares',
     title: 'O mandato e a Constituinte',
-    summary: 'Organizar a representatividade e o caminho para o Governo constitucional, sem antecipar o resultado.',
+    summary: 'Organizar a representatividade e preparar o caminho para o Governo constitucional.',
     letter: [
       'Senhor Presidente, se as eleições de 25 de Abril de 1975 se realizarem, o PS poderá reivindicar o mandato segundo o resultado; se foram adiadas, as assembleias populares terão de assumir essa função. O PPD, o CDS, o PCP e o MFA discordam sobre a forma de legitimar a Constituinte.',
       'Se houver urnas, o Governo constitucional só será formado depois das eleições de 1976; se o sufrágio estiver adiado, o calendário terá de ser revisto. O executivo continua provisional em ambos os casos, e as conquistas de Abril não podem ser apagadas por uma decisão partidária.',

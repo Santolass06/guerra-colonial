@@ -21,7 +21,7 @@ function overseasReport(flags: GameState['flags'], turn: 32 | 34): string {
   if (flags.precArgelLusaka === true) {
     return 'Angola tornou-se independente a 11 de Novembro de 1975; Timor-Leste foi proclamado a 28 de Novembro e invadido pela Indonésia a 7 de Dezembro; os retornados continuam a chegar. A descolonização terminou por via das negociações.';
   }
-  return 'O calendário da descolonização continua em aberto e os retornados continuam a chegar. A forma e o ritmo da transição dependerá das decisões tomadas em Lisboa.';
+  return 'O calendário da descolonização continua em aberto e os retornados continuam a chegar. A forma e o ritmo da transição dependerão das decisões tomadas em Lisboa.';
 }
 
 /** Narrative paragraphs for a PREC period report. Decisions leave marks; no war statistics are invented. */
@@ -90,7 +90,7 @@ export function precReportNarrative(
       );
       out.push(
         f.precEleicoesAdiadas === true
-          ? 'Como o sufrágio foi adiado, não há um resultado eleitoral a reconhecimento nem uma Constituinte eleita. O executivo continua provisional e o calendário do governo constitucional terá de ser revisto.'
+          ? 'Como o sufrágio foi adiado, não há um resultado eleitoral a reconhecer nem uma Constituinte eleita. O executivo continua provisional e o calendário do governo constitucional terá de ser revisto.'
           : f.precGovernoPS === true || f.precRespeitarEleicoes === true
           ? 'O resultado das urnas foi respeitado: o PS, partido mais votado, recebe o reconhecimento do seu mandato. O executivo continua provisional; a formação do Governo constitucional fica para depois das eleições de 1976. A direita e a Igreja reconhecem a legitimidade do voto; a esquerda radical fala de traição à revolução.'
           : f.precPartilhaPoder === true
@@ -158,7 +158,7 @@ export function precReportNarrative(
       );
       out.push(constitutionText);
       const presidencyText = postponed
-        ? 'O sufrágio de 1975 foi adiado; não se pode dar por realizado um ciclo eleitoral nem por formado um governo constitucional de 1976 com base nesse ciclo. O executivo continua provisional e o calendário terá de ser revisto.'
+        ? 'O sufrágio de 1975 foi adiado; não houve ciclo eleitoral nem Governo constitucional de 1976. O executivo continua provisional e o calendário terá de ser revisto.'
         : overrides.presidency ?? (
         ending === 'guerra-civil'
           ? 'Não houve eleições livres: com o País dividido em zonas de influência e unidades militares em confronto, o Governo governa por decreto e a democracia fica adiada por tempo indeterminado.'

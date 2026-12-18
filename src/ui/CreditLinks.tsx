@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n';
+import { localizedCreditText } from './creditText';
 
 interface CreditLinksProps {
   name: string;
@@ -9,7 +10,7 @@ interface CreditLinksProps {
 
 /** Subtle source/licence links and optional change note shown with a photograph credit. */
 export function CreditLinks({ name, sourceUrl, licenseUrl, changeNote }: CreditLinksProps) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   if (!sourceUrl && !licenseUrl && !changeNote) return null;
   const newTab = `(${t('credits.newTab')})`;
   return (
@@ -38,7 +39,7 @@ export function CreditLinks({ name, sourceUrl, licenseUrl, changeNote }: CreditL
           )}
         </span>
       )}
-      {changeNote && <span className="credit-change">{changeNote}</span>}
+      {changeNote && <span className="credit-change">{localizedCreditText(changeNote, lang)}</span>}
     </>
   );
 }

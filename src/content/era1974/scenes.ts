@@ -109,7 +109,7 @@ export const PREC_SCENES: SceneDef[] = [
     choices: [
       {
         id: 'apoiar_spinola',
-        label: 'Apoiar recentralizar o poder na Presidência de Spínola.',
+        label: 'Recentralizar o poder na Presidência de Spínola.',
         effects: {
           meters: { autoridade: 1, ordem: -1 },
           sentiments: { conservadores: 6, catolicos: 2, monarquicos: 5, comunistas: 4, republicanos: -4 },
@@ -277,7 +277,7 @@ export const PREC_SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'Em 25 de Abril de 1975, o País discute o sufrágio para a Assembleia Constituinte e o futuro do executivo. A data é um ponto de decisão, não a garantia de um resultado.',
+        text: 'Em Abril de 1975, o País prepara o sufrágio para a Assembleia Constituinte e o futuro do executivo. A campanha enche as ruas de cartazes; nas fábricas, nos quartéis e nas paróquias discute-se se as urnas de 25 de Abril se realizarão e quem sairá delas.',
       },
       {
         kind: 'narrator',
@@ -303,7 +303,7 @@ export const PREC_SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'O Governo pode dar prioridade ao sufrágio, partilhar o poder com o MFA e o PCP ou acelerar as reformas sociais com légitimité popular. A decisão define a via para uma Constituinte legítima e para o Governo constitucional, sem antecipar o resultado.',
+        text: 'O Governo pode dar prioridade ao sufrágio, partilhar o poder com o MFA e o PCP ou acelerar as reformas sociais com legitimidade popular. Cada caminho abre uma via diferente para a Constituinte e para o Governo constitucional; a escolha do Governo definirá qual delas prevalecerá.',
       },
     ],
     daysLater: 'Dias depois',
@@ -332,14 +332,14 @@ export const PREC_SCENES: SceneDef[] = [
       },
       {
         id: 'aprofundar_revolucao',
-        label: 'Acelerar as reformas sociais com légitimité popular.',
+        label: 'Acelerar as reformas sociais com legitimidade popular.',
         effects: {
           meters: { economia: -1, opiniao: 0.5 },
           sentiments: { comunistas: 2, republicanos: 2, catolicos: -1, conservadores: -1 },
           flags: { precAprofundarRevolucao: true },
         },
         outcome:
-          'O Governo lança nacionalizações e a reforma agrária sem esperar pela Constituição, apresentando-as como uma resposta à vontade popular. Se houve urnas, invoca o sufrágio; se foram adiadas, procura légitimité nas assembleias. O centro aplaude a democracia e assusta-se com a pressa; a esquerda critica a lentidão; a direita fala de uma «via chilena para o comunismo».',
+          'O Governo lança nacionalizações e a reforma agrária sem esperar pela Constituição, apresentando-as como uma resposta à vontade popular. Se houve urnas, invoca o sufrágio; se foram adiadas, procura legitimidade nas assembleias. O centro aplaude a democracia e assusta-se com a pressa; a esquerda critica a lentidão; a direita fala de uma «via chilena para o comunismo».',
       },
     ],
   },
@@ -435,7 +435,7 @@ export const PREC_SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'O PS deixou o IV Governo Provisório a 10 de Julho e o PPD a 17. A Fonte Luminosa enche-se de manifestantes a 19 de Julho; Braga vive uma enorme marcha contra «o comunismo» a 10 de Agosto. No Exército, o Documento dos Nove (8 de Agosto) propõe uma saída pluralista; Vasco Gonçalves cai no fim do mês e, em Setembro, o VI Governo Provisório de Pinheiro de Azevedo toma posse.',
+        text: 'A 10 de Julho, o PS e os ministros do PPD deixam o IV Governo Provisório. A Fonte Luminosa enche-se de manifestantes a 19 de Julho; Braga vive uma enorme marcha contra «o comunismo» a 10 de Agosto. No Exército, o Documento dos Nove (8 de Agosto) propõe uma saída pluralista; Vasco Gonçalves cai no fim do mês e, em Setembro, o VI Governo Provisório de Pinheiro de Azevedo toma posse.',
       },
       {
         kind: 'document',
@@ -496,7 +496,7 @@ export const PREC_SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'Durante horas, Lisboa teme a guerra civil. As rádios dividem-se, os quartéis barricam-se e os partidos pedem calma. O desfecho depende da resposta do Governo e do equilíbrio de força entre os oficiais moderados e os amotinados; nenhum resultado pode ser dado como consumado antes da decisão.',
+        text: 'Durante horas, Lisboa teme a guerra civil. As rádios dividem-se, os quartéis barricam-se e os partidos pedem calma. O desfecho depende da resposta do Governo e do equilíbrio de força entre os oficiais moderados e os amotinados; nas ruas e nos quartéis, ninguém sabe ainda quem controlará Lisboa ao amanhecer.',
       },
       {
         kind: 'speech',
@@ -561,38 +561,38 @@ export const PREC_SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'Em Abril de 1976, o texto constitucional volta ao centro da cena política. A sua aprovação, o sufrágio e a formação do Governo são decisões ligadas, mas não podem ser dadas como consumadas antes de cada escolha.',
+        text: 'Abril de 1976. A Constituição está no centro da política portuguesa: em São Bento, deputados, militares do MFA e movimentos sociais disputam cada artigo do texto que dará ao País uma lei fundamental. Do que ali se decidir depende o regime que sair do PREC e a forma do próximo Governo.',
       },
       {
         kind: 'narrator',
         when: notElectionsPostponed,
-        text: 'A 2 de Abril de 1976, a Assembleia Constituinte aprova a Constituição da República Portuguesa. Nos corredores de São Bento, deputados de todos os partidos apertam-se e acusam-se; o texto final é um compromisso difícil entre a democracia pluralista e as conquistas de Abril: soberania popular, direitos fundamentais, sufrágio universal — e também nacionalizações, reforma agrária e direitos dos trabalhadores como «conquistas irreversíveis».',
+        text: 'A 2 de Abril de 1976, a Assembleia Constituinte, eleita a 25 de Abril de 1975, reúne-se para a votação final do texto constitucional. Depois de um ano de debates, deputados de todos os partidos apertam-se nos corredores e acusam-se; o País espera o momento decisivo da legislatura.',
       },
       {
         kind: 'narrator',
         when: electionsPostponed,
-        text: 'Como as eleições de 1975 foram adiadas, não há uma Constituinte eleita nesse sufrágio. O texto constitucional é discutido por partidos, movimentos e assembleias populares, sem que a sua aprovação possa ser apresentada como o resultado de um voto que não ocorreu.',
+        text: 'Como as eleições de 1975 foram adiadas, não há uma Constituinte eleita nesse sufrágio. O texto constitucional é discutido por partidos, movimentos e assembleias populares; nenhuma aprovação pode invocar um voto que o País não realizou.',
       },
       {
         kind: 'narrator',
         when: notElectionsPostponed,
-        text: 'O texto entra em vigor a 25 de Abril de 1976, dois anos depois da revolução. Mas a Constituição pode ainda ser lida de três maneiras: como pacto de compromisso entre partidos e Exército; como programa de transição para o socialismo; ou como travão conservador às nacionalizações e à reforma agrária.',
+        text: 'Três leituras disputam o texto: um pacto entre partidos e Exército que consagre a democracia pluralista e as conquistas de Abril; um programa de transição para o socialismo que subordine a propriedade ao poder popular; ou uma revisão conservadora que trave as nacionalizações e a reforma agrária.',
       },
       {
         kind: 'narrator',
         when: electionsPostponed,
-        text: 'Sem uma Constituinte eleita, o texto não pode ser dado como aprovado nem entrar em vigor por via desse sufrágio. O texto continua em debate três leituras: pacto de compromisso, programa de transição para o socialismo ou travão conservador às nacionalizações e à reforma agrária.',
+        text: 'Sem uma Constituinte eleita, o texto continua em debate entre três leituras: um pacto entre partidos e Exército, um programa de transição para o socialismo ou um travão conservador às nacionalizações e à reforma agrária.',
       },
       {
         kind: 'speech',
         speaker: 'Deputada constituinte',
         role: 'Intervenção na Assembleia',
         when: notElectionsPostponed,
-        text: 'Senhor Presidente da Assembleia, esta Constituição não é a que cada partido quis — é a que o País conseguiu. Se a cumprirmos, Portugal terá democracia; se a usarmos como trincheira, teremos outra vez a revolução ou a ordem a governar-nos.',
+        text: 'Senhor Presidente da Assembleia, o País espera de nós uma lei fundamental que sirva a todos, não a uma facção. Se a cumprirmos, Portugal terá democracia; se a usarmos como trincheira, teremos outra vez a revolução ou a ordem a governar-nos.',
       },
       {
         kind: 'narrator',
-        text: 'O Governo prepara a sua posição sobre o texto e o seu futuro político. O calendário histórico do I Governo Constitucional é 23 de Julho de 1976, não Abril; a sua formação depende do sufrágio e do resultado.',
+        text: 'O Governo prepara a sua posição sobre o texto e o futuro do executivo. O executivo continua provisional e as eleições legislativas estão marcadas para 25 de Abril; se o sufrágio se realizar, o I Governo Constitucional só tomará posse depois das urnas, a 23 de Julho de 1976.',
       },
     ],
     daysLater: 'Dias depois',
@@ -606,7 +606,7 @@ export const PREC_SCENES: SceneDef[] = [
           flags: { precConstituicaoCompromisso: true },
         },
         outcome:
-          'O Governo defende um texto de compromisso entre democracia pluralista e as conquistas de Abril e procura uma Constituinte legítima para o aprovar. Se o sufrágio ocorreu, apresenta-o como pacto nacional; se as eleições foram adiadas, torna pública a necessidade de reconstituir a representatividade. O PS, o PPD e o CDS podem reconhecer-lhe legitimidade; o PCP e os militares radicais discordam do alcance do texto.',
+          'O Governo defende um texto de compromisso entre a democracia pluralista e as conquistas de Abril. Se a Constituinte foi eleita, o texto é aprovado como pacto nacional; se as eleições foram adiadas, torna pública a necessidade de reconstituir a representatividade e o texto fica em debate. O PS, o PPD e o CDS podem reconhecer-lhe legitimidade; o PCP e os militares radicais discordam do alcance do texto.',
       },
       {
         id: 'constituicao_revolucionaria',
@@ -617,7 +617,7 @@ export const PREC_SCENES: SceneDef[] = [
           flags: { precConstituicaoRevolucionaria: true },
         },
         outcome:
-          'O Governo procura impor um texto de transição para o socialismo e consagrar o poder popular. Se houver uma Constituinte legítima, o texto será submetido a voto; se as eleições foram adiadas, a transição será discutida nas assembleias. A esquerda radical celebra; o centro e a direita denunciam uma Constituição de partido; as chancelarias ocidentais fecham a torneira.',
+          'O Governo impõe um texto de transição para o socialismo e consagra o poder popular. Se a Constituinte foi eleita, o texto é aprovado como programa de transição; se as eleições foram adiadas, a transição é discutida nas assembleias. A esquerda radical celebra; o centro e a direita denunciam uma Constituição de partido; as chancelarias ocidentais fecham a torneira.',
       },
       {
         id: 'constituicao_revisao',
@@ -628,7 +628,7 @@ export const PREC_SCENES: SceneDef[] = [
           flags: { precConstituicaoConservadora: true },
         },
         outcome:
-          'O Governo procura rever o texto para devolver propriedade e limitar nacionalizações e reforma agrária. Se houver uma Constituinte legítima, submeterá a revisão a voto; se as eleições foram adiadas, a revisão ficará limitada ao debate institucional. A Igreja e os retornados aplaudem; a esquerda fala de golpe constitucional e o PCP abandona a Assembleia. A ordem económica melhora, mas a Constituição nasce com uma guerra de legitimidade por dentro.',
+          'O Governo revê o texto para devolver propriedade e limitar as nacionalizações e a reforma agrária. Se a Constituinte foi eleita, a revisão é aprovada e a Constituição nasce com uma guerra de legitimidade por dentro; se as eleições foram adiadas, a revisão fica limitada ao debate institucional. A Igreja e os retornados aplaudem; a esquerda fala de golpe constitucional e o PCP abandona a Assembleia.',
       },
     ],
   },
@@ -641,27 +641,27 @@ export const PREC_SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'Em 25 de Abril de 1976, o País discute o sufrágio e o futuro institucional. A data pode ser usada para realizar eleições ou para decidir como reeditar um calendário eleitoral; o resultado não está dado como consumado.',
+        text: 'Em 25 de Abril de 1976, o País vive o momento decisivo do ciclo aberto em 1961. O executivo continua provisional e a data do sufrágio tornou-se o centro da vida política: em Lisboa, os partidos, os quartéis e as ruas discutem se o voto decidirá o Governo ou se o poder ficará acima dele.',
       },
       {
         kind: 'narrator',
         when: notElectionsPostponed,
-        text: 'A 25 de Abril de 1976, Portugal vota nas primeiras eleições legislativas livres em cinquenta anos. O País enche-se de cartazes, comícios e debates; os retornados fazem fila para se recensear; as mulheres votam em massa. O PS vence sem maioria absoluta; o PPD, o CDS e o PCP entram no Parlamento. A 27 de Junho, Ramalho Eanes é eleito Presidente da República.',
+        text: 'A data de 25 de Abril de 1976 está marcada para as primeiras eleições legislativas livres em cinquenta anos. Os partidos preparam listas e comícios; os retornados fazem fila para se recensear; as mulheres inscrevem-se em massa. O PS, o PPD, o CDS e o PCP disputam cada voto, mas nas sedes partidárias e nos quartéis ninguém ignora que o resultado só valerá se quem tem as armas o aceitar.',
       },
       {
         kind: 'narrator',
         when: electionsPostponed,
-        text: 'Como as eleições de 1975 foram adiadas, 25 de Abril de 1976 é apenas uma data de decisão sobre o sufrágio. Não há um resultado eleitoral do PS a reconhecimento nem um calendário eleitoral consumado; o País discute como reeditar a representação.',
+        text: 'Como as eleições de 1975 foram adiadas, a 25 de Abril de 1976 não há urnas: o País discute como reconstituir a representação nacional. O executivo continua provisional e o calendário do Governo constitucional terá de ser revisto.',
       },
       {
         kind: 'narrator',
         when: notElectionsPostponed,
-        text: 'O executivo continua provisional após as urnas. A 23 de Julho de 1976, Mário Soares toma posse como Primeiro-Ministro e forma o I Governo Constitucional, o primeiro Governo constitucional depois das eleições. Mas a democracia ainda não está garantida: o Conselho da Revolução mantém poderes de veto, os militares moderados e radicais continuam a disputar influência e há quem proponha um Presidente forte para «pôr ordem» no País. O Governo sai das urnas — ou continua tutelado por quem tem as armas?',
+        text: 'O Conselho da Revolução mantém poderes de veto, oficiais moderados e radicais continuam a disputar influência e há quem proponha um Presidente forte para «pôr ordem» no País. As urnas vão falar em Abril — resta saber se o Governo que nascer delas poderá governar, ou se continuará tutelado por quem tem as armas.',
       },
       {
         kind: 'narrator',
         when: electionsPostponed,
-        text: 'O executivo continua provisional e o calendário do governo constitucional terá de ser revisto. Como o sufrágio de 1975 foi adiado, não se pode dar por formado um executivo com base nesse ciclo; a democracia continua dependente de uma decisão válida e da sua aplicação.',
+        text: 'Sem eleições em 1975, nenhum partido pode reivindicar um mandato que as urnas não deram; o executivo continua provisional e a democracia dependerá da decisão que o País souber construir.',
       },
       {
         kind: 'speech',
@@ -671,7 +671,7 @@ export const PREC_SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'O Governo decide como fecha o ciclo aberto em 1961: dar prioridade ao sufrágio, manter a tutela militar ou reforçar a Presidência e o poder dos quartéis. A formação de um executivo constitucional depende de um voto válido e do seu resultado.',
+        text: 'O Governo decide como fecha o ciclo aberto em 1961: dar prioridade ao sufrágio, manter a tutela militar ou reforçar a Presidência e o poder dos quartéis. O País saberá se o próximo executivo nasce das urnas ou das armas.',
       },
     ],
     daysLater: 'Semanas depois',
@@ -685,7 +685,7 @@ export const PREC_SCENES: SceneDef[] = [
           flags: { precEleicoes1976: true },
         },
         outcome:
-          'O Governo abre caminho ao sufrágio e à transferência do poder. Se as eleições se realizarem, o vencedor forma o executivo e o Conselho da Revolução perde poderes; se foram adiadas, a prioridade é fixar um calendário válido, sem dar por formado um governo com base num voto inexistente. A democracia será frágil e dependerá da aplicação das instituições.',
+          'O Governo abre caminho ao sufrágio e aceita entregar o poder a quem ganhar. Se as eleições se realizam, o PS fica à frente com maioria relativa, o PPD, o CDS e o PCP entram no Parlamento e, a 27 de Junho, Ramalho Eanes é eleito Presidente da República; a 23 de Julho de 1976, Mário Soares assume a chefia do I Governo Constitucional. O Conselho da Revolução perde poderes e a democracia, ainda frágil, passa a depender da aplicação das instituições. Se o País se dividir em guerra civil, esse Governo nascerá sem autoridade sobre metade do território. Se as eleições foram adiadas, a prioridade é fixar um calendário válido, sem dar por formado um governo com base num voto inexistente.',
       },
       {
         id: 'tutela_militar',
@@ -707,7 +707,7 @@ export const PREC_SCENES: SceneDef[] = [
           flags: { precPresidenteForte: true },
         },
         outcome:
-          'O novo Presidente recebe poderes excepcionais e governa com um executivo militarizado. Se houver um voto válido, os partidos sabem que a última palavra pode ficar em Belém; se o sufrágio estiver adiado, o regime fica ainda mais tutelado. A ordem volta às ruas, mas uma parte do País nunca perdoará esta solução.',
+          'O Presidente da República recebe poderes excepcionais e governa com um executivo militarizado. Se houver um voto válido, os partidos sabem que a última palavra pode ficar em Belém; se o sufrágio estiver adiado, o regime fica ainda mais tutelado. A ordem volta às ruas, mas uma parte do País nunca perdoará esta solução.',
       },
     ],
   },

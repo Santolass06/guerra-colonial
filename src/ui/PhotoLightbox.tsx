@@ -2,6 +2,7 @@ import { useI18n } from '../i18n';
 import { CreditLinks } from './CreditLinks';
 import { Modal } from './Modal';
 import { assetUrl } from './assetUrl';
+import { localizedCreditText } from './creditText';
 
 export interface LightboxImage {
   title: string;
@@ -26,7 +27,7 @@ export function PhotoLightbox({ image, onClose }: PhotoLightboxProps) {
   const { lang, t } = useI18n();
   const art = Boolean(image.illustrationLabel);
   const titleId = 'photo-lightbox-title';
-  const captionText = image.credit ?? image.illustrationLabel ?? '';
+  const captionText = image.credit ? localizedCreditText(image.credit, lang) : image.illustrationLabel ?? '';
   return (
     <Modal
       labelledBy={titleId}

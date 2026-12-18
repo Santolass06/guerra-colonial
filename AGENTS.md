@@ -13,7 +13,7 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 - `src/sim/`: headless deterministic engine (turns 0–34, feelings/sentiments, persistence, prec resolution).
 - `src/content/era1961/`, `src/content/era1974/`: PT narrative (scenes, requests, briefings, endings, codex, alt events).
 - `src/ui/`, `src/i18n.tsx`, `src/audio/`: React UI (incl. `PrecCouncil.tsx`), PT/EN dictionary, procedural audio.
-- `tests/`: Vitest (41 suites / 334 tests on `audit-fixes` (31/254 on `master`), incl. `prec`, `prec-conflicts`, `prec-narration`, `war-model`, `theatre-coherence`, `audio-*`, `i18n-*`, `guided`, `saves`, `strategic-map`, `agent-docs`); `scripts/proof.mjs`: Playwright proof; `scripts/a11y-audit.mjs`; `scripts/telemetry-summary.mjs`: dev-phase local telemetry summary (D21).
+- `tests/`: Vitest (45 suites / 369 tests, incl. `prec`, `prec-conflicts`, `prec-narration`, `war-model`, `theatre-coherence`, `audio-*`, `i18n-*`, `guided`, `saves`, `strategic-map`, `agent-docs`); `scripts/proof.mjs`: Playwright proof; `scripts/a11y-audit.mjs`; `scripts/telemetry-summary.mjs`: dev-phase local telemetry summary (D21).
 - `plan/`: context, playbook, lessons, decisions, charter, designs, verification plans, release/publishing docs; `research/`: history, QA, sources, drafts, ux, ops, assets; `proof/`: screenshots + `summary.json`; `HANDOFF.md` root takeover guide.
 
 ## Commands

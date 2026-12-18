@@ -310,7 +310,7 @@ export const INTERLUDES: Record<string, InterludeDef> = {
   p34_constituicao: {
     who: 'secretary',
     days: 'Dias depois',
-    line: 'Senhor Presidente, o texto da Constituição continua em discussão. Falta decidir como o aplicar e qual será o calendário do Governo constitucional — se o sufrágio permitir, a referência para o I Governo Constitucional é 23 de Julho de 1976, não Abril.',
+    line: 'Senhor Presidente, o texto da Constituição continua em discussão. Falta decidir como o aplicar e quando tomará posse o Governo constitucional; se as eleições de Abril se realizarem, o I Governo Constitucional só se instalará em Julho, a 23 de Julho de 1976.',
   },
   p34_eleicoes_1976: {
     who: 'aide',

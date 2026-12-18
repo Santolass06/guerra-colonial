@@ -1,7 +1,7 @@
 import { PORTRAITS } from './era1961/portraits';
 import { PLACES } from './era1961/places';
 
-export const CREDITS_VERSION = '2026-12-17';
+export const CREDITS_VERSION = '2026-12-18';
 
 export interface LocalizedText {
   pt: string;
@@ -325,12 +325,12 @@ export const CREDITS: Record<'pt' | 'en', CreditsCopy> = {
       'Volumes independentes de música e efeitos, silêncio (botão e tecla M) e opção «Sons reduzidos»; nenhuma informação é transmitida apenas por som; sem voz gravada.',
       'Jogo por turnos, sem temporizadores nem eventos de resposta rápida; ajuda e legenda; gravação automática e confirmação explícita ao sair.',
       'Interface em PT-PT e EN (algum texto longo em EN pode recair em PT com aviso visível).',
-      'Monojogador offline, sem conta nem dependência de rede.',
+      'Monojogador, sem conta nem serviços online durante o jogo. A versão web precisa de carregar a página uma vez; as versões para computador e Android podem ser jogadas sem rede após a instalação.',
       'A auditoria automática foi concluída sem falhas; a verificação manual com leitores de ecrã (NVDA/VoiceOver) e apenas por teclado por uma pessoa está ainda em curso.',
     ],
     contactHeading: 'Contacto e ligações',
-    contactWebsite: 'Website: [URL do site — a confirmar]',
-    contactEmail: 'Contacto: [endereço de correio electrónico — a confirmar]',
+    contactWebsite: 'Website e código-fonte: github.com/Santolass06/guerra-colonial',
+    contactEmail: 'Contacto público: github.com/Santolass06/guerra-colonial/issues',
     contactFull: 'Créditos completos, fontes e licenças: este ecrã e THIRD-PARTY-NOTICES.md (incluído no jogo).',
   },
   en: {
@@ -406,12 +406,12 @@ export const CREDITS: Record<'pt' | 'en', CreditsCopy> = {
       'Independent music and SFX volumes, mute (button and M key) and a "Reduced sounds" option; no information is conveyed by sound alone; no recorded voice.',
       'Turn-based, no timers or quick-time events; help and legend; autosave and explicit exit confirmation.',
       'PT-PT and EN interface (some long-form EN text may fall back to PT with a visible notice).',
-      'Offline single-player, no account and no network dependency.',
+      'Single-player, no account and no online services during play. The web version requires loading the page once; desktop and Android builds can be played offline after installation.',
       'Automated audit passed with zero failures; manual screen-reader (NVDA/VoiceOver) and keyboard-only playthrough by a person is still in progress.',
     ],
     contactHeading: 'Contact and links',
-    contactWebsite: 'Website: [website URL — to be confirmed]',
-    contactEmail: 'Contact: [contact email — to be confirmed]',
+    contactWebsite: 'Website and source code: github.com/Santolass06/guerra-colonial',
+    contactEmail: 'Public contact: github.com/Santolass06/guerra-colonial/issues',
     contactFull: 'Full credits, sources and licences: this screen and THIRD-PARTY-NOTICES.md (included with the game).',
   },
 };

@@ -468,14 +468,21 @@ async function main() {
     'Historical disclaimer',
     'Published and owned by:',
     'Quinto Império — A Semi-Fictional History of Portugal',
+    'github.com/Santolass06/guerra-colonial',
   ]) {
     if (!creditsEnText.includes(needle)) throw new Error('EN credits copy missing: ' + needle);
+  }
+  if (/\[URL|\[website|\[contact email|a confirmar|to be confirmed/i.test(creditsEnText)) {
+    throw new Error('EN credits still contain placeholder text');
+  }
+  for (const ptToken of ['Fotografia:', 'domínio público', 'autor desconhecido', 'redimensionada']) {
+    if (creditsEnText.includes(ptToken)) throw new Error('EN credits contain PT credit token: ' + ptToken);
   }
   await page.waitForTimeout(200);
   await shot('01e-credits-en');
   await page.keyboard.press('Escape');
   await page.waitForSelector('[data-testid="credits-modal"]', { state: 'detached' });
-  log.push('credits modal EN ok');
+  log.push('credits modal EN ok: no placeholders or PT credit tokens; repository/contact links present');
   await newGovEn.click();
   await page.waitForSelector('.letter-sheet');
   const prologueEn = await page.locator('.letter-title').innerText();
@@ -846,6 +853,9 @@ async function main() {
       ) {
         throw new Error('theatre V2 map/detail failed on ' + title + ': ' + JSON.stringify(theatreCue));
       }
+      if (/research\/|\.md\b/.test(theatreCue.sourceRef)) {
+        throw new Error('theatre callout exposes internal dossier path on ' + title + ': ' + theatreCue.sourceRef);
+      }
       if (photoName && guard === 0) await shot(photoName);
       if (photoName === '71f-scene-viriato' && guard === 0) {
         const zoomReadout = page.locator('[data-testid="theatre-zoom-readout"]');
@@ -1010,6 +1020,72 @@ async function main() {
       if (wrLayout.metersRole !== 'group' || wrLayout.metersLabel !== 'Indicadores nacionais') throw new Error('topbar meters semantics missing: ' + JSON.stringify(wrLayout));
       if (wrLayout.sub.includes('operações')) throw new Error('turn-0 copy mentions operations when none are available: ' + wrLayout.sub);
       log.push('warroom clarity ok: budget above requests/sticky, resolve counter, live warnings, meters group');
+      const budgetAudit = await page.evaluate(() => {
+        const dl = document.querySelector('.budget-list');
+        const secret = document.querySelector('[data-testid="budget-secret-funds"]');
+        return {
+          secretOutsideList: Boolean(secret && dl && !dl.contains(secret)),
+          secretNote: secret?.textContent ?? '',
+          secretInsideList: Boolean(dl && /Fundos reservados/.test(dl.textContent ?? '')),
+          breakdown: [...document.querySelectorAll('[data-testid="contingent-breakdown"] > div')].map((d) => d.textContent?.replace(/\s+/g, ' ').trim() ?? ''),
+          stepNote: document.querySelector('.contingent-step-note')?.textContent ?? '',
+          costPreview: document.querySelector('[data-testid="contingent-cost-preview"]')?.textContent ?? '',
+        };
+      });
+      if (
+        !budgetAudit.secretOutsideList || budgetAudit.secretInsideList || !budgetAudit.secretNote.includes('À parte') ||
+        budgetAudit.breakdown.length !== 3 || !budgetAudit.breakdown[0].includes('Tropas já em Angola') ||
+        !budgetAudit.breakdown[1].includes('Reforço deste trimestre') || !budgetAudit.breakdown[2].includes('Total após envio') ||
+        !budgetAudit.stepNote.includes('Passos de 5 mil homens') || !budgetAudit.costPreview.includes('Custo de envio')
+      ) {
+        throw new Error('budget secret-funds/contingent clarity failed: ' + JSON.stringify(budgetAudit));
+      }
+      // B1: war-room draft survives Guardar + Menu confirmation + Continuar; reset clears it.
+      await page.getByRole('button', { name: 'Aumentar contingente' }).click();
+      await page.waitForTimeout(120);
+      const draftSaved = await page.evaluate(() => ({
+        contingent: document.querySelector('[data-testid="contingente"]')?.textContent?.trim() ?? '',
+        breakdown: document.querySelector('[data-testid="contingent-breakdown"]')?.textContent ?? '',
+        stored: Object.keys(localStorage).some((k) => k.startsWith('guerra-colonial-orders-draft-v1:')),
+      }));
+      if (!draftSaved.contingent.includes('+5') || !draftSaved.breakdown.includes('+5') || !draftSaved.stored) {
+        throw new Error('warroom draft not auto-saved: ' + JSON.stringify(draftSaved));
+      }
+      await page.getByRole('button', { name: 'Guardar', exact: true }).click();
+      await page.waitForSelector('.toast');
+      await page.getByRole('button', { name: 'Menu', exact: true }).click();
+      await page.waitForSelector('[data-testid="leave-confirm-modal"]');
+      const leaveText = await page.locator('[data-testid="leave-confirm-modal"]').innerText();
+      if (!leaveText.includes('Voltar ao menu?') || !leaveText.includes('rascunho')) {
+        throw new Error('leave confirmation copy missing draft notice: ' + leaveText.slice(0, 160));
+      }
+      await page.locator('[data-testid="leave-confirm-modal"] .btn-secondary').click();
+      await page.waitForSelector('[data-testid="leave-confirm-modal"]', { state: 'detached' });
+      if ((await page.locator('.warroom-screen').count()) !== 1) throw new Error('cancelling leave confirmation left warroom');
+      await page.getByRole('button', { name: 'Menu', exact: true }).click();
+      await page.waitForSelector('[data-testid="leave-confirm-modal"]');
+      await page.locator('[data-testid="confirm-leave-menu"]').click();
+      await page.waitForSelector('.start-screen');
+      await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+      await page.waitForSelector('.warroom-screen');
+      await page.waitForTimeout(250);
+      const draftRestored = await page.evaluate(() => ({
+        contingent: document.querySelector('[data-testid="contingente"]')?.textContent?.trim() ?? '',
+        breakdown: document.querySelector('[data-testid="contingent-breakdown"]')?.textContent ?? '',
+      }));
+      if (!draftRestored.contingent.includes('+5') || !draftRestored.breakdown.includes('+5')) {
+        throw new Error('warroom draft not restored after Continuar: ' + JSON.stringify(draftRestored));
+      }
+      await page.getByRole('button', { name: 'Diminuir contingente' }).click();
+      await page.waitForTimeout(150);
+      const draftCleared = await page.evaluate(() => ({
+        contingent: document.querySelector('[data-testid="contingente"]')?.textContent?.trim() ?? '',
+        stored: Object.keys(localStorage).some((k) => k.startsWith('guerra-colonial-orders-draft-v1:')),
+      }));
+      if (!draftCleared.contingent.includes('+0') || draftCleared.stored) {
+        throw new Error('warroom default orders did not clear draft: ' + JSON.stringify(draftCleared));
+      }
+      log.push('warroom B1 draft ok: auto-save +5k, Guardar, leave confirm modal, cancel stays, Continuar restores +5k, reset clears');
       await shot('08-warroom-requests');
       // Default allocation (50/30/20) plus optional fine-tune sliders: collapsed by default,
       // expand to ignore one doctrine (0%) and reach 50/50/0, test branch zeroing, then reset/collapse.
@@ -1058,6 +1134,7 @@ async function main() {
       if (
         fineTuneOpen.expanded !== 'true' || fineTuneOpen.doctrineSliders !== 3 || fineTuneOpen.branchSliders !== 3 ||
         !fineTuneOpen.doctrineReset || !fineTuneOpen.branchReset ||
+        fineTuneOpen.toggleText !== 'Recolher ajuste' ||
         fineTuneOpen.sliders.some((sl) => sl.min !== '0' || sl.max !== '100' || sl.step !== '5' || !sl.label || !sl.id) ||
         !fineTuneOpen.sliders.some((sl) => sl.id === 'mobilidade' && sl.value === '50') ||
         !fineTuneOpen.sliders.some((sl) => sl.id === 'ocupacao' && sl.value === '30') ||
@@ -1109,9 +1186,10 @@ async function main() {
       await page.waitForTimeout(100);
       const fineTuneClosed = await page.evaluate(() => ({
         expanded: document.querySelector('[data-testid="warroom-finetune-toggle"]')?.getAttribute('aria-expanded') ?? '',
+        toggleText: document.querySelector('[data-testid="warroom-finetune-toggle"]')?.textContent?.trim() ?? '',
         sliders: document.querySelectorAll('[data-doctrine-slider], [data-branch-slider]').length,
       }));
-      if (fineTuneClosed.expanded !== 'false' || fineTuneClosed.sliders !== 0) {
+      if (fineTuneClosed.expanded !== 'false' || fineTuneClosed.toggleText !== 'Ajustar finamente' || fineTuneClosed.sliders !== 0) {
         throw new Error('warroom fine-tune did not collapse: ' + JSON.stringify(fineTuneClosed));
       }
       log.push('warroom fine-tune ok: default 50/30/20, 6 labelled sliders, ignore doctrine 0% -> 60/40/0 -> 50/50/0, branch 60/40/0, resets + collapse');
@@ -1430,7 +1508,14 @@ async function main() {
   log.push(`private card at turn 1: saúde=${privSaude}, casa=${privCasa}`);
   const bondRows = await page.locator('.bond-row').count();
   if (bondRows !== 4) throw new Error('expected 4 relationship bonds in briefing, got ' + bondRows);
-  log.push('bonds at turn 1: ' + (await page.locator('.bond-row .bond-level').allInnerTexts()).join(', '));
+  const bondNote = await page.locator('[data-testid="bonds-note"]').innerText();
+  if (!bondNote.includes('não alteram')) throw new Error('bonds narrative note missing: ' + bondNote);
+  const lookaheadNote = await page.locator('[data-testid="newspaper-lookahead"]').innerText();
+  if (!lookaheadNote.toLowerCase().includes('meses seguintes')) throw new Error('newspaper look-ahead caption missing: ' + lookaheadNote);
+  const sentimentHelps = await page.locator('.sentiment-help summary').count();
+  if (sentimentHelps < 6) throw new Error('accessible sentiment explanations missing on briefing: ' + sentimentHelps);
+  const briefingBridgeCount = await page.locator('[data-testid="briefing-reserve-bridge"]').count();
+  log.push(`bonds at turn 1: ${(await page.locator('.bond-row .bond-level').allInnerTexts()).join(', ')}; narrative note + look-ahead caption + ${sentimentHelps} sentiment explanations; reserve bridge blocks: ${briefingBridgeCount}`);
   await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene('11b-scene-gente-que-vem-de-longe');
   await resolveScene();

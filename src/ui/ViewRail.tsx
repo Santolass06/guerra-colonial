@@ -11,6 +11,7 @@ import {
 } from '../sim/journal';
 import { useI18n, type I18nKey } from '../i18n';
 import { StrategicMap, StrategicMapModal, THEATRE_IDS } from './StrategicMap';
+import { SentimentDetail } from './SentimentDetail';
 
 export type RailTab = 'diario' | 'mapa' | 'situacao';
 
@@ -325,11 +326,12 @@ function RailSituation({ state }: { state: GameState }) {
       <h3 className="rail-subhead">{t('jr.sentiments')}</h3>
       <ul className="rail-sentiment-list">
         {standings.sentiments.map((row) => (
-          <li className="rail-sentiment-row" key={row.id} data-rail-sentiment={row.id} title={row.blurb}>
+          <li className="rail-sentiment-row" key={row.id} data-rail-sentiment={row.id}>
             <span>{row.name}</span>
             <span className="rail-sentiment-band">
               {row.bandLabel} · {row.value}
             </span>
+            <SentimentDetail name={row.name} blurb={row.blurb} />
           </li>
         ))}
       </ul>

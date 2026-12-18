@@ -182,7 +182,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
       items: [
         {
           title: 'Angola',
-          text: 'GRAE, o governo nacionalista no exílio anunciado em abril, procura reconhecimento internacional. Autoridades reforçam o controlo da fronteira com o Congo.',
+          text: 'GRAE, o governo nacionalista no exílio anunciado em abril, procura obter reconhecimento internacional. Autoridades reforçam o controlo da fronteira com o Congo.',
         },
         {
           title: 'Exército',
@@ -254,7 +254,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
       memoSubject: 'Guiné — vulnerabilidade da fronteira sul',
       memoParagraphs: [
         'A Guiné é pequena, plana e atravessada por rios e bolanhas. As bases do PAIGC em Conacri ficam a poucos dias de marcha da fronteira.',
-        'O Governador-Geral Vasco Rodrigues pede baterias, guarnições e meios de patrulha fluvial. O Estado-Maior avisa que a província tem hoje pouco mais de dois mil homens.',
+        'O Governador-Geral Vasco Rodrigues pede baterias, guarnições e meios de patrulha fluvial. O Estado-Maior avisa que a província tem hoje pouco mais de cinco mil homens.',
       ],
       agenda: ['Tite: a guerra chega à Guiné', 'A casa de São Bento'],
     },
@@ -580,10 +580,10 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     {
       masthead: 'Diário da Nação',
       edition: 'Portugal · outubro de 1967 · 10 centavos',
-      lead: 'SECTOR F: TETE PASSA A COMANDO MILITAR',
-      sub: 'Despacho conjunto cria novo sector em Moçambique. Novembro trará cheias em Lisboa.',
+      lead: 'SECTOR F: TETE PREPARA NOVO COMANDO MILITAR',
+      sub: 'Despacho conjunto propõe novo sector em Moçambique. Novembro trará cheias em Lisboa.',
       items: [
-        { title: 'Moçambique', text: 'O Sector F, em Tete, antecipa a pressão da FRELIMO sobre o Zambeze e Cahora Bassa.' },
+        { title: 'Moçambique', text: 'Um despacho conjunto propõe a criação do Sector F, em Tete, para antecipar a pressão da FRELIMO sobre o Zambeze e Cahora Bassa.' },
         { title: 'Angola', text: 'Rebocho Vaz abre estradas e aldeamentos no Leste; a UNITA consolida-se no Moxico.' },
         { title: 'Lisboa', text: 'Chuvas de Novembro ameaçam a cidade. As Finanças dão entrada ao Orçamento de 1968.' },
       ],
@@ -591,7 +591,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
       memoRole: 'Reservado',
       memoSubject: 'Sector F (Tete) e as cheias de Novembro',
       memoParagraphs: [
-        'Um despacho conjunto dos ministros do Ultramar e da Defesa redefiniu os conceitos de contra-subversão e criou o Sector F, em Tete, para antecipar a frente que a FRELIMO prepara no Niassa e no Zambeze.',
+        'Um despacho conjunto dos ministros do Ultramar e da Defesa redefine os conceitos de contra-subversão e propõe a criação do Sector F, em Tete, para antecipar a frente que a FRELIMO prepara no Niassa e no Zambeze.',
         'Em Novembro, cheias catastróficas na região de Lisboa deixam centenas de mortos e milhares de desalojados. Estudantes organizam brigadas de socorro — e a PIDE observa-os.',
       ],
       agenda: ['Sector F: Tete', 'As cheias de Novembro', 'A casa de São Bento'],

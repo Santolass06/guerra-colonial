@@ -1,6 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AudioDirector, arrangeCueBar, cueArrangement } from '../src/audio/engine';
-import { DEFAULT_AUDIO_SETTINGS, type CueId } from '../src/audio/policy';
+import {
+  DEFAULT_AUDIO_SETTINGS,
+  MASTER_LIMITER_SETTINGS,
+  MUSIC_MAKEUP_GAIN,
+  mixForCue,
+  musicBusGain,
+  type CueId,
+} from '../src/audio/policy';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -39,6 +46,55 @@ describe('cue arrangements', () => {
     expect(cueArrangement('epilogue-golpe').fadeInSeconds).toBe(0.9);
     expect(cueArrangement('report').fadeInSeconds).toBe(1.8);
     expect(cueArrangement('title').fadeInSeconds).toBe(1.2);
+  });
+
+  it('keeps cue gains finite and the analytic pre-limiter/output ceiling inside headroom', () => {
+    const cues: CueId[] = [
+      'title',
+      'prologue',
+      'briefing',
+      'scene',
+      'warroom',
+      'report',
+      'epilogue-abertura',
+      'epilogue-guerra',
+      'epilogue-punho',
+      'epilogue-golpe',
+    ];
+    let maxCueGain = 0;
+    for (const cue of cues) {
+      for (const ducked of [false, true]) {
+        const gain = mixForCue(cue, ducked, 0).musicGain;
+        expect(Number.isFinite(gain)).toBe(true);
+        expect(gain).toBeGreaterThan(0.2);
+        expect(gain).toBeLessThan(2.5);
+      }
+      maxCueGain = Math.max(maxCueGain, mixForCue(cue, false, 0).musicGain);
+    }
+    expect(MUSIC_MAKEUP_GAIN).toBeGreaterThanOrEqual(4);
+    expect(MUSIC_MAKEUP_GAIN).toBeLessThanOrEqual(12);
+    const bus = musicBusGain(DEFAULT_AUDIO_SETTINGS);
+    const inputDb = 20 * Math.log10(maxCueGain * bus * DEFAULT_AUDIO_SETTINGS.master);
+    const thresholdDb = MASTER_LIMITER_SETTINGS.threshold;
+    const compressedDb =
+      thresholdDb + (inputDb - thresholdDb) / MASTER_LIMITER_SETTINGS.ratio;
+    const ceiling = MASTER_LIMITER_SETTINGS.outputTrim * 10 ** (compressedDb / 20);
+    expect(ceiling).toBeGreaterThan(0.1);
+    expect(ceiling).toBeLessThan(0.8);
+    const report = cueArrangement('report');
+    expect(report.durationSeconds).toBeGreaterThan(55);
+    expect(report.durationSeconds).toBeLessThan(65);
+  });
+
+  it('keeps normal setCue calls safe with and without restart anchors', () => {
+    const director = new AudioDirector();
+    expect(() => {
+      director.setCue('scene', 2, false, 'scene:0:0:a');
+      director.setCue('scene', 2, false, 'scene:0:1:b');
+      director.setCue('title', 2, false, 'title');
+      director.setCue('report', 2, true);
+    }).not.toThrow();
+    expect(director.currentCue()).toBe('report');
   });
 
   it('does not create an audio context for a muted unlock', () => {

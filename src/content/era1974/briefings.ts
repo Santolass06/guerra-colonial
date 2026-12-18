@@ -16,7 +16,7 @@ export const PREC_TURN_INFO: { period: string; chapter: string; short: string }[
 export const PREC_BRIEFINGS: Briefing[] = [
   {
     masthead: 'A Hora Nova',
-    edition: 'Portugal · maio de 1974 · 1$50',
+    edition: 'Portugal · abril — setembro de 1974 · 1$50',
     lead: 'O PAÍS MUDA EM ABRIL',
     sub: 'Junta de Salvação Nacional promete democratização; Spínola chega à Presidência em Maio. Governo provisório discute o Ultramar.',
     items: [
@@ -26,7 +26,7 @@ export const PREC_BRIEFINGS: Briefing[] = [
       },
       {
         title: 'Ultramar',
-        text: 'A Lei 7/74, de 27 de Julho, reconhece o direito das províncias à autodeterminação e independência. Em Argel e Lusaka começam contactos com o PAIGC e a FRELIMO.',
+        text: 'A 27 de Julho, a Lei 7/74 reconhece o direito das províncias à autodeterminação e independência. Em Argel e Lusaka começam contactos com o PAIGC e a FRELIMO.',
       },
       {
         title: 'Governo',
@@ -37,7 +37,7 @@ export const PREC_BRIEFINGS: Briefing[] = [
     memoRole: 'Reservado',
     memoSubject: 'O Governo provisório, o PCP e a descolonização',
     memoParagraphs: [
-      'A revolução abre duas feridas ao mesmo tempo: os partidos e os sindicatos exigem liberdade e o PCP reivindica um lugar no Governo; em Lisboa, Spínola e os militares moderados falam em «salvar a Nação do caos». A 28 de Setembro, o Presidente apela à «maioria silenciosa» e tenta um golpe de força — as barricadas da esquerda e os oficiais do MFA detêm-no.',
+      'A revolução aberta em Abril deixa duas feridas ao mesmo tempo: os partidos e os sindicatos exigem liberdade e o PCP reivindica um lugar no Governo; em Lisboa, Spínola e os militares moderados falam em «salvar a Nação do caos». A 28 de Setembro, o Presidente apela à «maioria silenciosa» e tenta um golpe de força — as barricadas da esquerda e os oficiais do MFA detêm-no.',
       'O Ultramar não espera: a Lei 7/74 já prometeu independência. Negociar depressa com o PAIGC e a FRELIMO abre a porta a uma descolonização pacífica; adiar ou recuar alimenta a guerra e os colonos.',
     ],
     agenda: ['O Governo provisório e o PCP', 'A Lei 7/74 e a descolonização', 'A crise de 28 de Setembro'],
@@ -66,7 +66,7 @@ export const PREC_BRIEFINGS: Briefing[] = [
     memoSubject: 'O 11 de Março, as nacionalizações e o Conselho da Revolução',
     memoParagraphs: [
       'A tentativa de golpe de 11 de Março acelerou a revolução: a banca foi nacionalizada a 14, o Conselho da Revolução concentrou poderes e o MFA viu crescer a sua ala radical. A esquerda exige que se vá até ao fim; os moderados avisam que a radicalização perde a autoridade.',
-      'O Conselho da Revolução e o MFA decidem o ritmo da transformação económica e da ordem nas ruas. A esquerda quer approfondir as conquistas; os moderados pedem limites e uma via pluralista para o futuro.',
+      'O Conselho da Revolução e o MFA decidem o ritmo da transformação económica e da ordem nas ruas. A esquerda quer aprofundar as conquistas; os moderados pedem limites e uma via pluralista para o futuro.',
     ],
     agenda: ['O 11 de Março e as nacionalizações', 'O COPCON e a ordem nas ruas', 'O Conselho da Revolução e o MFA'],
   },
@@ -86,7 +86,7 @@ export const PREC_BRIEFINGS: Briefing[] = [
       },
       {
         title: 'Norte',
-        text: 'A 10 de Julho, o PS deixa o IV Governo Provisório; a 17, os ministros do PPD fazem o mesmo. A violência contra sedes de esquerda começa a alastrar no Norte e no Centro.',
+        text: 'A 10 de Julho, o PS e os ministros do PPD deixam o IV Governo Provisório. A violência contra sedes de esquerda começa a alastrar no Norte e no Centro.',
       },
     ],
     memoFrom: 'Presidência do Conselho',

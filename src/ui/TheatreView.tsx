@@ -8,6 +8,7 @@ import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { THEATRE_MAP_COPY, TheatreMap } from './TheatreMap';
 import { Modal } from './Modal';
+import { publicSourceRef } from './sourceRef';
 import {
   THEATRE_ZOOM_DEFAULT,
   atMaxTheatreZoom,
@@ -332,7 +333,7 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
                             <span className={`theatre-callout-kind kind-${c.kind}`}>{mapCopy.kind[c.kind]}</span>{' '}
                             {mapLang === 'en' ? c.textEn : c.textPt}
                             <small className="theatre-callout-source">
-                              {mapCopy.sourcePrefix}: {c.sourceRef}
+                              {mapCopy.sourcePrefix}: {publicSourceRef(c.sourceRef, lang)}
                             </small>
                           </li>
                         ))}
@@ -393,7 +394,7 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
             </section>
           ) : (
             <div className="theatre-actions">
-              <button type="button" className="btn-secondary" onClick={skip} data-action="skip-theatre">
+              <button type="button" className="btn-secondary btn-large skip-theatre-btn" onClick={skip} data-action="skip-theatre">
                 {t('th.skip')}
               </button>
               <button type="button" className="btn-primary btn-large" onClick={advance} data-action="theatre-next-beat">
@@ -483,7 +484,7 @@ export function TheatreView({ state, onNext, onOpenTerm }: TheatreViewProps) {
                         <span className={`theatre-callout-kind kind-${c.kind}`}>{mapCopy.kind[c.kind]}</span>{' '}
                         {mapLang === 'en' ? c.textEn : c.textPt}
                         <small className="theatre-callout-source">
-                          {mapCopy.sourcePrefix}: {c.sourceRef}
+                          {mapCopy.sourcePrefix}: {publicSourceRef(c.sourceRef, lang)}
                         </small>
                       </li>
                     ))}

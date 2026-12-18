@@ -136,7 +136,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     memoSubject: 'Guinea — vulnerability of the southern border',
     memoParagraphs: [
       'Guinea is small, flat and crossed by rivers and rice paddies. PAIGC bases in Conakry are only a few days’ march from the border.',
-      'Governor-General Vasco Rodrigues asks for batteries, garrisons and river patrol craft. The General Staff warns the province has barely two thousand men.',
+      'Governor-General Vasco Rodrigues asks for batteries, garrisons and river patrol craft. The General Staff warns the province has just over five thousand men.',
     ],
     agenda: ['Tite: war reaches Guinea', 'The house of São Bento'],
   },
@@ -376,10 +376,10 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
   },
   20: {
     edition: 'Portugal · October 1967 · 10 centavos',
-    lead: 'SECTOR F: TETE BECOMES A MILITARY COMMAND',
-    sub: 'Joint order creates a new sector in Mozambique. November will bring floods in Lisbon.',
+    lead: 'SECTOR F: TETE PREPARES A NEW MILITARY COMMAND',
+    sub: 'Joint order proposes a new sector in Mozambique. November will bring floods in Lisbon.',
     items: [
-      { title: 'Mozambique', text: 'Sector F, in Tete, anticipates FRELIMO pressure on the Zambezi and Cahora Bassa.' },
+      { title: 'Mozambique', text: 'A joint order proposes creating Sector F, in Tete, to anticipate FRELIMO pressure on the Zambezi and Cahora Bassa.' },
       { title: 'Angola', text: 'Rebocho Vaz opens roads and villages in the East; UNITA consolidates itself in Moxico.' },
       { title: 'Lisbon', text: 'November rains threaten the city. Finance submits the 1968 Budget.' },
     ],
@@ -387,7 +387,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     memoRole: 'Confidential',
     memoSubject: 'Sector F (Tete) and the November floods',
     memoParagraphs: [
-      'A joint order from the Overseas and Defence ministers redefined counter-subversion and created Sector F, in Tete, to anticipate the front FRELIMO is preparing in Niassa and on the Zambezi.',
+      'A joint order from the Overseas and Defence ministers redefines counter-subversion and proposes creating Sector F, in Tete, to anticipate the front FRELIMO is preparing in Niassa and on the Zambezi.',
       'In November, catastrophic floods in the Lisbon region leave hundreds dead and thousands homeless. Students organise relief brigades — and PIDE watches them.',
     ],
     agenda: ['Sector F: Tete', 'The November floods', 'The house of São Bento'],
@@ -556,19 +556,19 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
   },
   30: {
     masthead: 'A Hora Nova',
-    edition: 'Portugal · May 1974 · 1$50',
+    edition: 'Portugal · April — September 1974 · 1$50',
     lead: 'THE COUNTRY CHANGES IN APRIL',
     sub: 'National Salvation Junta promises democratisation; Spínola becomes President in May. Provisional Government debates the Overseas territories.',
     items: [
       { title: 'Lisbon', text: 'On 25 April the Armed Forces Movement brought down the Government. The National Salvation Junta freed political prisoners and lifted censorship; 1 May filled the streets.' },
-      { title: 'Overseas', text: 'Law 7/74 of 27 July recognises the provinces’ right to self-determination and independence. Contacts with the PAIGC and FRELIMO begin in Algiers and Lusaka.' },
+      { title: 'Overseas', text: 'On 27 July Law 7/74 recognises the provinces’ right to self-determination and independence. Contacts with the PAIGC and FRELIMO begin in Algiers and Lusaka.' },
       { title: 'Government', text: 'The First Provisional Government, led by Palma Carlos, is divided over the pace of reforms and the place of the PCP. Spínola insists on a strong presidency.' },
     ],
     memoFrom: 'Presidency of the Council',
     memoRole: 'Confidential',
     memoSubject: 'The provisional Government, the PCP and decolonisation',
     memoParagraphs: [
-      'The revolution opens two wounds at once: parties and trade unions demand freedom and the PCP claims a place in the Government; in Lisbon, Spínola and the moderate military speak of “saving the Nation from chaos”. On 28 September, the President appeals to the “silent majority” and attempts a show of force — the barricades of the left and MFA officers stop him.',
+      'The revolution opened in April leaves two wounds at once: parties and trade unions demand freedom and the PCP claims a place in the Government; in Lisbon, Spínola and the moderate military speak of “saving the Nation from chaos”. On 28 September, the President appeals to the “silent majority” and attempts a show of force — the barricades of the left and MFA officers stop him.',
       'The Overseas territories will not wait: Law 7/74 has already promised independence. Negotiating quickly with the PAIGC and FRELIMO opens the door to a peaceful decolonisation; delaying or retreating feeds the war and the settlers.',
     ],
     agenda: ['The provisional Government and the PCP', 'Law 7/74 and decolonisation', 'The crisis of 28 September'],
@@ -600,7 +600,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     items: [
       { title: 'Constituent Assembly', text: 'The MFA–Parties Pact, signed on 11 April, guarantees elections to the Constituent Assembly on 25 April. That day, 91.7% of voters went to the polls: PS 37.9%, PPD 26.4%, PCP 12.5%, CDS 7.6%. Mário Soares’s PS claims the mandate, but the executive remains provisional.' },
       { title: 'Decolonisation', text: 'Mozambique becomes independent on 25 June, Cape Verde on 5 July and São Tomé and Príncipe on 12 July. Angola prepares for November; Timor is torn between parties.' },
-      { title: 'North', text: 'On 10 July the PS leaves the Fourth Provisional Government; on 17 July the PPD ministers follow. Violence against left-wing offices begins to spread in the North and Centre.' },
+      { title: 'North', text: 'On 10 July the PS and the PPD ministers leave the Fourth Provisional Government. Violence against left-wing offices begins to spread in the North and Centre.' },
     ],
     memoFrom: 'Presidency of the Council',
     memoRole: 'Confidential',
@@ -1299,7 +1299,7 @@ export const EN_SCENES: Record<string, EnScene> = {
     dateLabel: '23 January 1963',
     blocks: [
       '23 January 1963. Before dawn, the PAIGC attacks the barracks at Tite, south of Bissau. It is the first major attack of the armed struggle in Guinea: the small, flat province, crossed by rice paddies, wakes to war.',
-      'REPORT OF THE GUINEA COMMAND — “The attack was carried out by groups coming from the southern border, with automatic weapons and light mortars. The garrison resisted; there are dead and wounded. The supply bases are in Conakry. The province today has about two thousand men to cover rivers, rice paddies and an open border two hundred kilometres long.”',
+      'REPORT OF THE GUINEA COMMAND — “The attack was carried out by groups coming from the southern border, with automatic weapons and light mortars. The garrison resisted; there are dead and wounded. The supply bases are in Conakry. The province today has about five thousand men to cover rivers, rice paddies and an open border two hundred kilometres long.”',
       'Mr President, Guinea is too small for a long war and too flat to hide in. Either we send it means now, or we will have to explain in Lisbon why Bissau lies two days’ march from an enemy base.',
       'In Lisbon, the Council is divided. Guinea seems far away; the Navy says it is enough; the Army recalls that in Angola the same was said in 1961.',
     ],
@@ -1836,7 +1836,7 @@ export const EN_SCENES: Record<string, EnScene> = {
     eyebrow: 'Lisbon · 25 and 26 November 1967',
     dateLabel: 'November 1967',
     blocks: [
-      '25 and 26 November 1967. Torrential rain falls on the Lisbon region during the night. Streams and creeks overflow, houses collapse, streets fill with water and mud. Hundreds of people die — perhaps more than seven hundred — and thousands of houses are destroyed.',
+      '25 and 26 November 1967. Torrential rain falls on the Lisbon region during the night. Streams and creeks overflow, houses collapse, streets fill with water and mud. Hundreds of people die — perhaps up to seven hundred — and thousands of houses are destroyed.',
       'The following morning, Lisbon students organise relief brigades and collect food and clothing for the homeless. The PIDE watches: for the Government, the young people saving lives in the floods are the same ones protesting at the universities.',
     ],
     choices: {
@@ -1935,7 +1935,7 @@ export const EN_SCENES: Record<string, EnScene> = {
     ],
     choices: {
       caetano: {
-        label: 'Tomás appoints Marcelo Caetano and the continuity of the Government.',
+        label: 'Tomás appoints Marcelo Caetano to continue the Government.',
         aideLine: 'Mr President of the Republic, the Council of State and the military chiefs have been heard. Belém is ready to announce its decision.',
         outcome:
           'Tomás dismisses Salazar on grounds of health on 26 September and appoints Marcelo Caetano after hearing the Council of State and the military chiefs. On the 27th, Caetano takes office promising “continuity that is movement”. This is the documented succession; Salazar does not intervene.',
@@ -2286,12 +2286,12 @@ export const EN_SCENES: Record<string, EnScene> = {
     eyebrow: 'Lisbon · April 1975',
     dateLabel: 'The vote and representation',
     blocks: [
-      'On 25 April 1975, the country discusses the vote for the Constituent Assembly and the future of the executive. The date is a decision point, not a guarantee of a result.',
+      'In April 1975, the country prepares for the vote for the Constituent Assembly and the future of the executive. The campaign fills the streets with posters; in the factories, the barracks and the parishes people argue over whether the ballot of 25 April will take place and who will come out of it.',
       'On 25 April 1975, 91.7% of Portuguese voters go to the polls — the highest turnout ever. The PS is the most voted party, with 37.9%; the PPD obtains 26.4%, the PCP 12.5%, the CDS 7.6%. The result gives no majority to anyone and contradicts all those who said the country was communist or reactionary.',
       'The Constituent Assembly opens in June. The PS claims the mandate to form a Government; the executive remains provisional. The MFA and the PCP recall that the ballot box does not erase the conquests of April; the centre-right parties demand that the result be respected without tutelage. In the streets, the radical left speaks of “bourgeois democracy” and the Catholic right of “betrayal by the ballot box”.',
       'Because the elections of 25 April 1975 were postponed, there is no electoral result to recognise. The popular assemblies take over the discussion of the mandate and the Constituent Assembly; the executive remains provisional and the calendar of the constitutional Government will have to be revised.',
       'Mr President, 91.7% of the Portuguese voted. Anyone who wants to govern against this result will have to explain why they asked for the vote. Our mandate is clear: freedom, bread and democracy.',
-      'The Government can prioritise the vote, share power with the MFA and the PCP, or accelerate social reforms with popular legitimacy. The decision defines the road to a legitimate Constituent Assembly and to a constitutional Government, without anticipating the result.',
+      'The Government can prioritise the vote, share power with the MFA and the PCP, or accelerate social reforms with popular legitimacy. Each road opens a different path to the Constituent Assembly and to the constitutional Government; the Government’s choice will decide which one prevails.',
     ],
     choices: {
       respeitar_urnas: {
@@ -2356,7 +2356,7 @@ export const EN_SCENES: Record<string, EnScene> = {
     dateLabel: 'The Hot Summer',
     blocks: [
       'The summer of 1975 is the hottest in Portuguese political memory. In the North and Centre, headquarters of the PCP, the radical left and newspapers are attacked and burned; in Aveiro, Guimarães, Famalicão and Fafe there are deaths. Responsibility is attributed to clandestine anti-communist groups — with no proven single command, but with local convoys, support from parts of the clergy and contacts with foreign countries.',
-      'The PS left the Fourth Provisional Government on 10 July and the PPD on 17 July. Fonte Luminosa fills with demonstrators on 19 July; Braga holds a huge march against “communism” on 10 August. In the Army, the Document of the Nine (8 August) proposes a pluralist exit; Vasco Gonçalves falls at the end of the month and, in September, the Sixth Provisional Government under Pinheiro de Azevedo takes office.',
+      'On 10 July the PS and the PPD ministers leave the Fourth Provisional Government. Fonte Luminosa fills with demonstrators on 19 July; Braga holds a huge march against “communism” on 10 August. In the Army, the Document of the Nine (8 August) proposes a pluralist exit; Vasco Gonçalves falls at the end of the month and, in September, the Sixth Provisional Government under Pinheiro de Azevedo takes office.',
       '«The country is divided between the fear of revolution and the fear of reaction. Anyone who wants to govern must choose which fear to fight first — and with what means.» — confidential report of the Presidency of the Republic',
       'The Government can defend democratic legality and protect all parties, impose a state of emergency and occupy the conflict zones militarily, or mobilise workers and the left against “reaction”. The autumn will depend on this choice.',
     ],
@@ -2388,7 +2388,7 @@ export const EN_SCENES: Record<string, EnScene> = {
     dateLabel: 'Lisbon, the night of 25 November',
     blocks: [
       'On 25 November 1975, about a thousand paratroopers from Tancos occupy the Monsanto Air Region and other air bases. It is an attempted coup by the military left, supported by radical units and COPCON. Costa Gomes declares a state of siege in the Lisbon region and authorises a response; officers of the Group of the Nine prepare their intervention while the radical units assess their support.',
-      'For hours, Lisbon fears civil war. Radio stations split, barracks barricade themselves and the parties call for calm. The outcome depends on the Government’s response and the balance of force between moderate officers and the mutineers; no result can be treated as settled before the decision.',
+      'For hours, Lisbon fears civil war. Radio stations split, barracks barricade themselves and the parties call for calm. The outcome depends on the Government’s response and the balance of force between moderate officers and the mutineers; in the streets and the barracks, nobody yet knows who will control Lisbon by dawn.',
       'They told us we were going to save the revolution from a right-wing coup. When we realised we were taking air bases against our own chief, the crisis was still undecided. I do not know how this crisis will end; I only know that the officers have to decide quickly.',
       'The Government must choose how to answer 25 November: support the solution of the Group of the Nine and legality; negotiate a political exit with the mutineers; or side with the radical coup.',
     ],
@@ -2425,34 +2425,34 @@ export const EN_SCENES: Record<string, EnScene> = {
     eyebrow: 'Palace of São Bento · April 1976',
     dateLabel: 'The constitutional text and the future of the Government',
     blocks: [
-      'In April 1976, the constitutional text returns to the centre of political life. Its approval, the vote and the formation of the Government are linked decisions, but none can be treated as settled before each choice.',
-      'On 2 April 1976, the Constituent Assembly approves the Constitution of the Portuguese Republic. In the corridors of São Bento, deputies of every party crowd together and accuse one another; the final text is a difficult compromise between pluralist democracy and the conquests of April: popular sovereignty, fundamental rights, universal suffrage — and also nationalisations, agrarian reform and workers’ rights as “irreversible conquests”.',
-      'Because the elections of 1975 were postponed, there is no Constituent Assembly elected in that ballot. The constitutional text is discussed by parties, movements and popular assemblies, without its approval being presented as the result of a vote that did not occur.',
-      'The text enters into force on 25 April 1976, two years after the revolution. But the Constitution can still be read in three ways: as a pact of compromise between parties and Army; as a programme of transition to socialism; or as a conservative brake on nationalisations and agrarian reform.',
-      'Without an elected Constituent Assembly, the text cannot be treated as approved or enter into force through that ballot. The text remains under debate in three readings: a compromise pact, a programme of transition to socialism, or a conservative brake on nationalisations and agrarian reform.',
-      'Madam President, this Constitution is not the one each party wanted — it is the one the country managed to achieve. If we keep it, Portugal will have democracy; if we use it as a trench, we will once again be ruled by revolution or by order.',
-      'The Government prepares its position on the text and its political future. The historical calendar for the First Constitutional Government is 23 July 1976, not April; its formation depends on the vote and the result.',
+      'April 1976. The Constitution stands at the centre of Portuguese politics: in São Bento, deputies, MFA officers and social movements dispute every article of the text that will give the country a fundamental law. What is decided there will shape the regime that emerges from the PREC and the form of the next Government.',
+      'On 2 April 1976, the Constituent Assembly, elected on 25 April 1975, meets for the final vote on the constitutional text. After a year of debate, deputies of every party crowd the corridors and accuse one another; the country waits for the decisive moment of the legislature.',
+      'Because the elections of 1975 were postponed, there is no Constituent Assembly elected in that ballot. The constitutional text is discussed by parties, movements and popular assemblies; no approval can invoke a vote the country never cast.',
+      'Three readings contest the text: a pact between parties and Army enshrining pluralist democracy and the conquests of April; a programme of transition to socialism subjecting property to popular power; or a conservative revision to halt nationalisations and agrarian reform.',
+      'Without an elected Constituent Assembly, the text remains under debate between three readings: a pact between parties and Army, a programme of transition to socialism, or a conservative brake on nationalisations and agrarian reform.',
+      'Mr President of the Assembly, the country expects a fundamental law that serves everyone, not a faction. If we keep it, Portugal will have democracy; if we use it as a trench, we will once again be ruled by revolution or by order.',
+      'The Government prepares its position on the text and the future of the executive. The executive remains provisional and the legislative elections are set for 25 April; if the vote takes place, the First Constitutional Government will only take office after the ballot, on 23 July 1976.',
     ],
     choices: {
       constituicao_compromisso: {
         label: 'Defend the compromise text: pluralist democracy and the conquests of April.',
         outcome:
-          'The Government defends a compromise text between pluralist democracy and the conquests of April and seeks a legitimate Constituent Assembly to approve it. If the vote occurred, it presents the text as a national pact; if the elections were postponed, it makes public the need to reconstitute representation. The PS, the PPD and the CDS can recognise its legitimacy; the PCP and the radical military disagree about the scope of the text.',
+          'The Government defends a compromise text between pluralist democracy and the conquests of April. If the Constituent Assembly was elected, the text is approved as a national pact; if the elections were postponed, it makes public the need to reconstitute representation and the text remains under debate. The PS, the PPD and the CDS can recognise its legitimacy; the PCP and the radical military disagree about the scope of the text.',
       },
       constituicao_revolucionaria: {
         label: 'Impose a Constitution of transition to socialism.',
         outcome:
-          'The Government seeks to impose a text of transition to socialism and enshrine popular power. If there is a legitimate Constituent Assembly, the text will be submitted to a vote; if the elections were postponed, the transition will be discussed in the assemblies. The radical left celebrates; the centre and the right denounce a party Constitution; Western chancelleries turn off the tap.',
+          'The Government imposes a text of transition to socialism and enshrines popular power. If the Constituent Assembly was elected, the text is approved as a programme of transition; if the elections were postponed, the transition is discussed in the assemblies. The radical left celebrates; the centre and the right denounce a party Constitution; Western chancelleries turn off the tap.',
       },
       constituicao_revisao: {
         label: 'Revise the text to halt nationalisations and agrarian reform.',
         outcome:
-          'The Government seeks to revise the text to return property and limit nationalisations and agrarian reform. If there is a legitimate Constituent Assembly, it will submit the revision to a vote; if the elections were postponed, the revision will be limited to institutional debate. The Church and the retornados applaud; the left speaks of a constitutional coup and the PCP leaves the Assembly. Economic order improves, but the Constitution is born with a war of legitimacy inside it.',
+          'The Government revises the text to return property and limit nationalisations and agrarian reform. If the Constituent Assembly was elected, the revision is approved and the Constitution is born with a war of legitimacy inside it; if the elections were postponed, the revision is limited to institutional debate. The Church and the retornados applaud; the left speaks of a constitutional coup and the PCP leaves the Assembly.',
       },
     },
     interlude: {
       days: 'Days later',
-      line: 'Mr President, the text of the Constitution remains under discussion. There is still to decide how to apply it and what the calendar of the constitutional Government will be — if the vote allows, the reference date for the First Constitutional Government is 23 July 1976, not April.',
+      line: 'Mr President, the text of the Constitution remains under discussion. There is still to decide how to apply it and when the constitutional Government will take office; if the April elections go ahead, the First Constitutional Government will only be installed in July, on 23 July 1976.',
     },
   },
   p34_eleicoes_1976: {
@@ -2460,19 +2460,19 @@ export const EN_SCENES: Record<string, EnScene> = {
     eyebrow: 'Lisbon · 25 April 1976',
     dateLabel: 'The date of the vote and the institutional future',
     blocks: [
-      'On 25 April 1976, the country discusses the vote and the institutional future. The date can be used to hold elections or to decide how to redo an electoral calendar; the result is not given as settled.',
-      'On 25 April 1976, Portugal votes in the first free legislative elections in fifty years. The country fills with posters, rallies and debates; the retornados queue to register; women vote en masse. The PS wins without an absolute majority; the PPD, the CDS and the PCP enter Parliament. On 27 June, Ramalho Eanes is elected President of the Republic.',
-      'Because the elections of 1975 were postponed, 25 April 1976 is only a decision date about the vote. There is no PS electoral result to recognise and no completed electoral calendar; the country discusses how to redo representation.',
-      'The executive remains provisional after the ballot box. On 23 July 1976, Mário Soares takes office as Prime Minister and forms the First Constitutional Government, the first constitutional Government after the elections. But democracy is not yet guaranteed: the Council of the Revolution keeps powers of veto, moderate and radical military continue to compete for influence, and some propose a strong President to “put order” in the country. Does the Government come out of the ballot box — or remain under the tutelage of those who hold the weapons?',
-      'The executive remains provisional and the calendar of the constitutional government will have to be revised. Because the 1975 vote was postponed, no executive can be treated as formed on the basis of that cycle; democracy continues to depend on a valid decision and its application.',
+      'On 25 April 1976, the country reaches the decisive moment of the cycle opened in 1961. The executive remains provisional and the date of the vote has become the centre of political life: in Lisbon, parties, barracks and streets argue over whether the ballot will decide the Government or power will remain above it.',
+      'The date of 25 April 1976 is set for the first free legislative elections in fifty years. Parties prepare lists and rallies; the retornados queue to register; women sign up en masse. The PS, the PPD, the CDS and the PCP contest every vote, but in party offices and barracks nobody forgets that the result will only stand if those who hold the weapons accept it.',
+      'Because the elections of 1975 were postponed, on 25 April 1976 there is no ballot box: the country debates how to reconstitute national representation. The executive remains provisional and the calendar of the constitutional Government will have to be revised.',
+      'The Council of the Revolution keeps powers of veto, moderate and radical officers continue to compete for influence, and some propose a strong President to “put order” in the country. The ballot box will speak in April — the question is whether the Government born of it will be able to govern, or remain under the tutelage of those who hold the weapons.',
+      'Without elections in 1975, no party can claim a mandate the ballot box never gave; the executive remains provisional and democracy will depend on the decision the country manages to build.',
       'Mr President, my sword is at the service of the Constitution and of the popular vote. An Army that respects itself does not govern: it guarantees that a Government arising from a valid vote can govern. If so, Portugal will have a democracy; if not, it will have only another form of authoritarianism.',
-      'The Government decides how to close the cycle opened in 1961: prioritising the vote, keeping military tutelage, or strengthening the Presidency and the power of the barracks. The formation of a constitutional executive depends on a valid vote and its result.',
+      'The Government decides how to close the cycle opened in 1961: prioritising the vote, keeping military tutelage, or strengthening the Presidency and the power of the barracks. The country will learn whether the next executive is born of the ballot box or of the gun.',
     ],
     choices: {
       eleicoes_1976: {
         label: 'Accept the elections and hand the Government to the winner.',
         outcome:
-          'The Government opens the way to the vote and to transferring power. If the elections take place, the winner forms the executive and the Council of the Revolution loses powers; if they were postponed, the priority is to set a valid calendar, without treating a government as formed on the basis of a nonexistent vote. Democracy will be fragile and will depend on the application of institutions.',
+          'The Government opens the way to the vote and agrees to hand power to the winner. If the elections take place, the PS comes first with a relative majority, the PPD, the CDS and the PCP enter Parliament and, on 27 June, Ramalho Eanes is elected President of the Republic; on 23 July 1976, Mário Soares takes over as head of the First Constitutional Government. The Council of the Revolution loses powers and democracy, still fragile, comes to depend on the application of institutions. If the country descends into civil war, that Government will be born without authority over half the territory. If the elections were postponed, the priority is to set a valid calendar, without treating a government as formed on the basis of a nonexistent vote.',
       },
       tutela_militar: {
         label: 'Keep the Council of the Revolution as tutor of the Government.',
@@ -2482,7 +2482,7 @@ export const EN_SCENES: Record<string, EnScene> = {
       presidente_forte_1976: {
         label: 'Strengthen the Presidency and military power to “stabilise” the country.',
         outcome:
-          'The new President receives exceptional powers and governs with a militarised executive. If there is a valid vote, the parties know that the last word may remain in Belém; if the vote is postponed, the regime becomes even more tutelary. Order returns to the streets, but part of the country will never forgive this solution.',
+          'The President of the Republic receives exceptional powers and governs with a militarised executive. If there is a valid vote, the parties know that the last word may remain in Belém; if the vote is postponed, the regime becomes even more tutelary. Order returns to the streets, but part of the country will never forgive this solution.',
       },
     },
     interlude: {
@@ -3954,6 +3954,7 @@ export function successorInLang(def: SuccessorDef, id: SuccessorId, lang: Lang):
 
 export const EN_ROLES: Record<string, string> = {
   'Governador-Geral de Angola': 'Governor-General of Angola',
+  'Governador-Geral nomeado de Angola': 'Governor-General designate of Angola',
   'Governador-Geral e Comandante-Chefe de Angola': 'Governor-General and Commander-in-Chief of Angola',
   'Comandante das forças em Angola': 'Commander of forces in Angola',
   'Missionário no Norte de Angola': 'Missionary in northern Angola',
@@ -4502,7 +4503,7 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
     title: 'Supplies for winter in the East',
     summary: '135 thousand contos for ammunition, food and evacuations before the rainy season.',
     letter: [
-      'Mr President, before the rains I must supply the posts in the East and evacuate the wounded. I ask for 135 thousand contos for ammunition, food and transport.',
+      'Mr President, I have been appointed to govern Angola and take over the province with the rains at the door. Before taking office I must supply the posts in the East and evacuate the wounded. I ask for 135 thousand contos for ammunition, food and transport.',
       'If winter catches us without this, the posts will hold — the men, I am not so sure.',
     ],
     options: {
@@ -5932,7 +5933,7 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_prec_resultados: {
     title: 'The mandate and the Constituent Assembly',
-    summary: 'Organise representation and the road to a constitutional Government without anticipating the result.',
+    summary: 'Organise representation and prepare the road to a constitutional Government.',
     letter: [
       'Mr President, if the elections of 25 April 1975 take place, the PS may claim the mandate according to the result; if they were postponed, the popular assemblies will have to assume that role. The PPD, the CDS, the PCP and the MFA disagree about how to legitimise the Constituent Assembly.',
       'If there is a ballot, the constitutional Government will only be formed after the 1976 elections; if the vote is postponed, the calendar will have to be revised. The executive remains provisional in both cases, and the conquests of April cannot be erased by a partisan decision.',

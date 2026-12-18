@@ -153,6 +153,106 @@ describe('PREC alternative-path narration', () => {
     expect(EN_SCENES.p34_constituicao.interlude?.line).toContain('23 July 1976');
   });
 
+  it('keeps the non-postponed Constitution opening neutral and gives each choice its own path', () => {
+    const state = narrationState(34);
+    const openingPt = visibleBlocks('p34_constituicao', state, 'pt');
+    const openingEn = visibleBlocks('p34_constituicao', state, 'en');
+    for (const phrase of ['compromisso', 'aprova a Constituição', 'O texto entra em vigor', 'texto final é um compromisso']) {
+      expect(openingPt).not.toContain(phrase);
+    }
+    for (const phrase of ['compromise', 'approves the Constitution', 'enters into force']) {
+      expect(openingEn).not.toContain(phrase);
+    }
+    expect(openingPt).toContain('2 de Abril de 1976');
+    expect(openingPt).toContain('23 de Julho de 1976');
+    expect(openingPt).toContain('socialismo');
+    expect(openingPt).toContain('revisão conservadora');
+    expect(openingEn).toContain('2 April 1976');
+    expect(openingEn).toContain('23 July 1976');
+
+    const scene = sceneById('p34_constituicao')!;
+    expect(scene.choices.find((c) => c.id === 'constituicao_compromisso')?.outcome).toContain('texto de compromisso');
+    expect(scene.choices.find((c) => c.id === 'constituicao_revolucionaria')?.outcome).toContain('transição para o socialismo');
+    expect(scene.choices.find((c) => c.id === 'constituicao_revisao')?.outcome).toContain('revisão');
+
+    const revolutionary = narrationState(34, {
+      precConstituicaoRevolucionaria: true,
+      precEleicoes1976: true,
+      precNoveVitoria: true,
+    });
+    const conservative = narrationState(34, {
+      precConstituicaoConservadora: true,
+      precEleicoes1976: true,
+      precNoveVitoria: true,
+    });
+    const compromise = narrationState(34, {
+      precConstituicaoCompromisso: true,
+      precEleicoes1976: true,
+      precNoveVitoria: true,
+      precLegitimidade: 80,
+    });
+    expect(visibleBlocks('p34_constituicao', revolutionary, 'pt')).not.toMatch(/compromisso/i);
+    expect(visibleBlocks('p34_constituicao', revolutionary, 'en')).not.toMatch(/compromise/i);
+    expect(precReportNarrative(revolutionary, []).join(' ')).toContain('transição para o socialismo');
+    expect(JSON.stringify(getPrecEnding('republica-popular', revolutionary))).toContain('transição para o socialismo');
+    expect(precReportNarrative(conservative, []).join(' ')).toContain('revisão conservadora');
+    expect(precReportNarrative(compromise, []).join(' ')).toContain('texto de compromisso');
+    expect(getPrecEnding('democracia1976', compromise).paragraphs.join(' ')).toContain('23 de Julho de 1976');
+
+    for (const choiceId of ['constituicao_compromisso', 'constituicao_revolucionaria', 'constituicao_revisao']) {
+      const flag = {
+        constituicao_compromisso: 'precConstituicaoCompromisso',
+        constituicao_revolucionaria: 'precConstituicaoRevolucionaria',
+        constituicao_revisao: 'precConstituicaoConservadora',
+      }[choiceId]!;
+      const postponedPath = narrationState(34, { precEleicoesAdiadas: true, [flag]: true });
+      const postponedOpening = visibleBlocks('p34_constituicao', postponedPath, 'pt');
+      expect(postponedOpening, choiceId).not.toContain('Constituinte aprova');
+      expect(postponedOpening, choiceId).not.toContain('entra em vigor');
+      expect(postponedOpening, choiceId).toContain('23 de Julho de 1976');
+      for (const id of PREC_ENDING_IDS) {
+        const report = precReportNarrative(postponedPath, []).join(' ');
+        expect(report, `${choiceId}/${id}`).not.toContain('PS venceu');
+        const ending = getPrecEnding(id, postponedPath);
+        expect(JSON.stringify(ending), `${choiceId}/${id}`).not.toContain('Mário Soares formou');
+      }
+    }
+  });
+
+  it('keeps the non-postponed 1976 election opening neutral and moves results to outcomes and overrides', () => {
+    const state = narrationState(34);
+    const openingPt = visibleBlocks('p34_eleicoes_1976', state, 'pt');
+    const openingEn = visibleBlocks('p34_eleicoes_1976', state, 'en');
+    for (const phrase of ['O PS vence', 'PS vence', 'Mário Soares', 'Ramalho Eanes é eleito', '27 de Junho', '23 de Julho de 1976', 'I Governo Constitucional']) {
+      expect(openingPt).not.toContain(phrase);
+    }
+    for (const phrase of ['The PS wins', 'PS wins', 'Mário Soares', 'Ramalho Eanes is elected', '27 June', '23 July 1976', 'First Constitutional Government']) {
+      expect(openingEn).not.toContain(phrase);
+    }
+    const outcome = sceneById('p34_eleicoes_1976')!.choices.find((c) => c.id === 'eleicoes_1976')!.outcome;
+    expect(outcome).toContain('23 de Julho de 1976');
+    expect(outcome).toContain('I Governo Constitucional');
+    expect(EN_SCENES.p34_eleicoes_1976.choices.eleicoes_1976.outcome).toContain('23 July 1976');
+    expect(EN_SCENES.p34_eleicoes_1976.choices.eleicoes_1976.outcome).toContain('First Constitutional Government');
+
+    const civilWar = narrationState(34, {
+      precConstituicaoCompromisso: true,
+      precEleicoes1976: true,
+      precMobilizacaoEsquerda: true,
+      precOrdemRestaurada: true,
+    });
+    const openingCivil = visibleBlocks('p34_eleicoes_1976', civilWar, 'pt');
+    expect(openingCivil).not.toContain('O PS vence');
+    expect(openingCivil).not.toContain('Mário Soares');
+    const report = precReportNarrative(civilWar, []).join(' ');
+    expect(report).toContain('As eleições realizaram-se');
+    expect(report).toContain('divide-se');
+    expect(report).not.toContain('PS venceu');
+    const ending = getPrecEnding('guerra-civil', civilWar);
+    expect(ending.paragraphs.join(' ')).toContain('divide-se');
+    expect(ending.paragraphs.join(' ')).not.toContain('Mário Soares formou');
+  });
+
   it('does not assert a held election, a PS victory or a formed 1976 Government after postponement', () => {
     const state = narrationState(34, {
       precEleicoesAdiadas: true,

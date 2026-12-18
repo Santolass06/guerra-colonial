@@ -3,6 +3,7 @@ import { METER_KEYS, type GameState, type TheatreId } from '../sim/types';
 import { PREC_START_TURN } from '../sim/engine';
 import { useI18n, type I18nKey } from '../i18n';
 import { JOURNAL_PANEL_ID, buildJournalTurns, journalSentiments, journalTheatreName, meterBand } from './journalData';
+import { SentimentDetail } from './SentimentDetail';
 
 const JOURNAL_DESKTOP_QUERY = '(min-width: 1400px)';
 const FOCUSABLE =
@@ -219,7 +220,7 @@ export function Journal({ state, onClose }: JournalProps) {
             <h4 className="journal-subtitle">{t('jr.sentiments')}</h4>
             <ul className="journal-sentiment-list">
               {sentiments.map((row) => (
-                <li className="journal-sentiment" key={row.id} data-journal-sentiment={row.id} title={row.blurb}>
+                <li className="journal-sentiment" key={row.id} data-journal-sentiment={row.id}>
                   <div className="journal-sentiment-head">
                     <span>{row.name}</span>
                     <strong>
@@ -229,6 +230,7 @@ export function Journal({ state, onClose }: JournalProps) {
                   <span className="journal-bar" aria-hidden="true">
                     <i style={{ width: `${Math.max(0, Math.min(100, row.value))}%` }} />
                   </span>
+                  <SentimentDetail name={row.name} blurb={row.blurb} />
                 </li>
               ))}
             </ul>

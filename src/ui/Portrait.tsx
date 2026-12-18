@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 import { CreditLinks } from './CreditLinks';
 import { PhotoLightbox } from './PhotoLightbox';
 import { assetUrl } from './assetUrl';
+import { localizedCreditText } from './creditText';
 
 interface PortraitProps {
   id: string;
@@ -86,7 +87,7 @@ export function Portrait({ id, size = 'md', showName = false, showLinks = false,
         <figcaption>
           {showName && <span className="portrait-name">{p.name}</span>}
           {p.credit ? (
-            <span className="portrait-credit">{p.credit}</span>
+            <span className="portrait-credit">{localizedCreditText(p.credit, lang)}</span>
           ) : (
             <span className="portrait-credit portrait-illustration-label">{illustrationLabel}</span>
           )}

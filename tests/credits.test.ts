@@ -118,8 +118,17 @@ describe('credits data (PT/EN)', () => {
     expect(CREDITS.en.illustrationsNoCredit).toContain('no photographer credit');
     expect(CREDITS.pt.disclaimer).toContain('ficção histórica');
     expect(CREDITS.en.disclaimer).toContain('historical fiction');
-    expect(CREDITS.pt.contactWebsite).toContain('a confirmar');
-    expect(CREDITS.en.contactWebsite).toContain('to be confirmed');
+    for (const lang of ['pt', 'en'] as const) {
+      const copy = CREDITS[lang];
+      expect(copy.contactWebsite).not.toMatch(/\[|a confirmar|to be confirmed/i);
+      expect(copy.contactEmail).not.toMatch(/\[|a confirmar|to be confirmed/i);
+      expect(copy.contactWebsite).toContain('github.com/Santolass06/guerra-colonial');
+      expect(copy.contactEmail).toContain('github.com/Santolass06/guerra-colonial/issues');
+      const offlineLine = copy.accessibility.find((line) => /sem conta|no account/i.test(line));
+      expect(offlineLine, `${lang} offline/account accessibility line`).toBeDefined();
+      expect(offlineLine).toContain(lang === 'pt' ? 'versões para computador e Android' : 'desktop and Android builds');
+      expect(offlineLine).not.toMatch(/^Monojogador offline|^Offline single-player/);
+    }
     expect(CREDITS.pt.rtpNoMedia).toContain('Nenhum vídeo');
     expect(CREDITS.en.rtpNoMedia).toContain('No RTP video');
   });

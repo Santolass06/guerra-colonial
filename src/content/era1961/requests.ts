@@ -320,7 +320,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
       },
       {
         id: 'nao',
-        label: 'Recusar — não é Prioridade',
+        label: 'Recusar — não é prioridade',
         cost: 0,
         consequence: {
           delay: 2,
@@ -1093,13 +1093,13 @@ const ERA1961_REQUESTS: RequestDef[] = [
     id: 'req_final_deslandes',
     turn: 5,
     kind: 'verba',
-    from: 'General Venâncio Deslandes',
-    role: 'Governador-Geral e Comandante-Chefe de Angola',
-    portrait: 'deslandes',
+    from: 'Coronel Silvino Silvério Marques',
+    role: 'Governador-Geral nomeado de Angola',
+    portrait: 'silvino',
     title: 'Meios para o Inverno no Leste',
     summary: '135 milhares de contos para munições, mantimentos e evacuações antes da estação das chuvas.',
     letter: [
-      'Senhor Presidente, antes das chuvas tenho de abastecer os postos do Leste e evacuar os feridos. Peço 135 milhares de contos para munições, mantimentos e transporte.',
+      'Senhor Presidente, fui nomeado para governar Angola e assumo a província com as chuvas à porta. Antes de tomar posse tenho de abastecer os postos do Leste e evacuar os feridos. Peço 135 milhares de contos para munições, mantimentos e transporte.',
       'Se o Inverno nos apanhar sem isto, os postos aguentam-se — os homens, não sei.',
     ],
     options: [

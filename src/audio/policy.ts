@@ -72,11 +72,103 @@ export function normalizeAudioSettings(input: Partial<AudioSettings> | undefined
 export type TensionTier = 0 | 1 | 2;
 export type OutcomeTone = 'warm' | 'tense' | 'heavy';
 
+const PREC_START = 30;
+
+/** Tension pad only colours play cues, never title, report or epilogue music. */
+export function tensionAppliesToCue(cue: CueId): boolean {
+  return cue === 'prologue' || cue === 'briefing' || cue === 'scene' || cue === 'warroom';
+}
+
+function precTensionTier(state: GameState): TensionTier {
+  const f = state.flags;
+  const m = state.meters;
+  const s = state.sentiments;
+  const legit = typeof f.precLegitimidade === 'number' ? f.precLegitimidade : 50;
+  const comun = s.comunistas ?? 44;
+  const cons = s.conservadores ?? 38;
+  const ret = s.retornados ?? 42;
+  if (
+    legit < 30 ||
+    m.ordem < 35 ||
+    m.autoridade < 30 ||
+    m.opiniao < 30 ||
+    (comun >= 60 && cons >= 55) ||
+    f.precGuerraPerdida === true ||
+    f.precLeiMarcial === true ||
+    f.precEstadoSitio === true ||
+    f.precCriseFinanceira === true
+  ) {
+    return 2;
+  }
+  if (
+    legit < 45 ||
+    m.ordem < 48 ||
+    m.autoridade < 42 ||
+    m.opiniao < 40 ||
+    m.internacional < 30 ||
+    comun >= 55 ||
+    cons >= 50 ||
+    ret >= 55 ||
+    (comun >= 50 && cons >= 45) ||
+    f.precEstadoEmergencia === true ||
+    f.precMobilizacaoEsquerda === true ||
+    f.precRetornadosAbandonados === true
+  ) {
+    return 1;
+  }
+  return 0;
+}
+
 export function tensionTier(state: GameState): TensionTier {
+  if (state.turn >= PREC_START) return precTensionTier(state);
   const risk = coupRisk(state);
   if (risk >= 55 || state.meters.autoridade < 35 || state.meters.opiniao < 28) return 2;
   if (risk >= 45 || state.meters.internacional < 25) return 1;
   return 0;
+}
+
+/** Stable identity of the current scene/theatre beat, used to restart the same cue. */
+export function cueAnchorForState(state: GameState): string {
+  switch (state.phase) {
+    case 'scene': {
+      const sceneId = state.sceneQueue[state.sceneIndex] ?? '';
+      return `scene:${state.turn}:${state.sceneIndex}:${sceneId}`;
+    }
+    case 'theatre': {
+      const cue = state.theatreQueue[0];
+      return cue
+        ? `theatre:${state.turn}:${cue.opId}:${cue.sceneId}:${cue.phaseIndex}`
+        : `theatre:${state.turn}:none`;
+    }
+    case 'epilogue':
+      return `epilogue:${state.endingId ?? ''}`;
+    case 'briefing':
+    case 'warroom':
+    case 'report':
+      return `${state.phase}:${state.turn}`;
+    default:
+      return state.phase;
+  }
+}
+
+export const SFX_MIN_INTERVAL_MS: Record<SfxId, number> = {
+  click: 40,
+  paper: 100,
+  page: 150,
+  stamp: 100,
+  tick: 55,
+  choose: 90,
+  resolve: 250,
+  modal: 100,
+  boom: 400,
+};
+
+export function sfxAllowed(lastMs: number | undefined, nowMs: number, id: SfxId): boolean {
+  return lastMs === undefined || nowMs - lastMs >= SFX_MIN_INTERVAL_MS[id];
+}
+
+export function sfxSuppressedInReducedMode(id: SfxId): boolean {
+  return id === 'paper' || id === 'page' || id === 'stamp' || id === 'choose';
 }
 
 export function cueForPhase(phase: Phase, endingId: string | null): CueId {

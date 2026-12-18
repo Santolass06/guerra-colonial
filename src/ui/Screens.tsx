@@ -13,7 +13,7 @@ import { ERA1974_SENTIMENTS } from '../content/era1974/sentiments';
 import { SENTIMENT_BANDS, sentimentBand } from '../sim/sentiments';
 import { isExposureBand, progressLineFor } from '../sim/theatre';
 import { theatreProfileFor } from '../content/era1961/theatre';
-import { PREC_START_TURN, scenesForTurn } from '../sim/engine';
+import { PREC_START_TURN, reserveBridgeForTurn, scenesForTurn } from '../sim/engine';
 import { PREC_ENDING_IDS } from '../content/era1974/endings';
 import { briefingInLang, endingInLang, inboxInLang, successorInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
@@ -22,6 +22,7 @@ import { METER_KEYS } from '../sim/types';
 import { useI18n, type I18nKey } from '../i18n';
 import { chapterInLang, periodInLang } from './turnLabels';
 import { MapLauncher } from './StrategicMap';
+import { SentimentDetail } from './SentimentDetail';
 
 interface StartProps {
   hasSave: boolean;
@@ -181,6 +182,9 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const gu = state.theatres.guine;
   const mo = state.theatres.mocambique;
   const risk = coupRisk(state);
+  const bridge = reserveBridgeForTurn(state, state.turn);
+  const showBriefingBridge =
+    bridge.priorReserves !== null && (bridge.delayedConsequences !== 0 || bridge.other !== 0);
   const letters = state.inbox.filter((i) => i.turn === state.turn).map((raw) => ({ raw, ...inboxInLang(raw, state.requests[raw.requestId], lang) }));
   const isPrec = state.turn >= PREC_START_TURN;
   const upcomingScenes = scenesForTurn(state, state.turn).length;
@@ -243,6 +247,27 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
           </p>
         )}
         <MapLauncher state={state} />
+        {showBriefingBridge && bridge.priorReserves !== null && (
+          <p className="briefing-bridge" data-testid="briefing-reserve-bridge">
+            {t('wr.prevReportReserves')}: {Math.round(bridge.priorReserves).toLocaleString('pt-PT')}
+            {bridge.delayedConsequences !== 0 && (
+              <>
+                {' · '}
+                {t('wr.delayedConsequences')}:{' '}
+                {`${bridge.delayedConsequences < 0 ? '−' : '+'}${Math.abs(Math.round(bridge.delayedConsequences)).toLocaleString('pt-PT')}`}
+              </>
+            )}
+            {bridge.other !== 0 && (
+              <>
+                {' · '}
+                {t('wr.otherAdjustments')}:{' '}
+                {`${bridge.other < 0 ? '−' : '+'}${Math.abs(Math.round(bridge.other)).toLocaleString('pt-PT')}`}
+              </>
+            )}
+            {' · '}
+            {t('wr.resStart')}: {Math.round(state.reservas).toLocaleString('pt-PT')} {t('unit.thousandContos')}
+          </p>
+        )}
       </div>
 
       <div className="briefing-grid">
@@ -254,6 +279,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
           </div>
           <h2 className="newspaper-masthead">{b.masthead}</h2>
           <p className="newspaper-edition">{b.edition}</p>
+          <p className="newspaper-lookahead" data-testid="newspaper-lookahead">{t('br.lookAhead')}</p>
           <div className="rule-double" />
           <h3 className="newspaper-lead">{b.lead}</h3>
           <p className="newspaper-sub">{b.sub}</p>
@@ -348,7 +374,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
             <p className="situation-caption">{t('br.sentimentsNote')}</p>
             <ul className="sentiment-list">
               {sentimentRows.map((r) => (
-                <li key={r.id} className="sentiment-row" data-sentiment={r.id} data-band={r.band} title={r.blurb}>
+                <li key={r.id} className="sentiment-row" data-sentiment={r.id} data-band={r.band}>
                   <div className="sentiment-head">
                     <span className="sentiment-name">{r.name}</span>
                     <span className="sentiment-band">
@@ -358,6 +384,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
                   <div className="sentiment-bar" aria-hidden="true">
                     <span style={{ width: `${r.value}%` }} />
                   </div>
+                  <SentimentDetail name={r.name} blurb={r.blurb} />
                 </li>
               ))}
             </ul>
@@ -425,6 +452,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
             <p className="private-note" lang={privateFallback ? 'pt-PT' : undefined}>{priv.saudeNote}</p>
             <div className="bonds-block" data-testid="bonds" aria-label={t('br.ariaBonds')} lang={bondFallback ? 'pt-PT' : undefined}>
               <h4 className="bonds-title">{t('br.relacoes')}</h4>
+              <p className="bonds-note" data-testid="bonds-note">{t('br.bondsNote')}</p>
               <ul className="bonds-list">
                 {bonds.map((b) => (
                   <li key={b.id} className="bond-row" data-bond={b.id}>
@@ -531,6 +559,7 @@ export function EpilogueScreen({
           {ending.paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
+          {lang === 'en' && <p className="i18n-note" data-testid="epilogue-private-note">{t('ep.privateEnNote')}</p>}
           <p className="epilogue-private" data-testid="epilogue-private" lang={lang === 'en' ? 'pt-PT' : undefined}>{privateEpilogue(state)}</p>
         </div>
 

@@ -495,6 +495,62 @@ export function estimatedReservesAfter(state: GameState, orders: Orders): number
   );
 }
 
+/** Reserve change from delayed request letters applied when the turn opens. */
+export function delayedConsequenceReserveDelta(state: GameState, turn: number): number {
+  let delta = 0;
+  for (const req of REQUESTS) {
+    const ans = state.requests[req.id];
+    if (!ans) continue;
+    const opt = req.options.find((o) => o.id === ans);
+    if (!opt?.consequence) continue;
+    if (req.turn + opt.consequence.delay !== turn) continue;
+    delta += opt.consequence.effects?.reservas ?? 0;
+  }
+  return delta;
+}
+
+/** Reserve change from scene choices already taken in this turn before the council. */
+export function sceneChoiceReserveDelta(state: GameState, turn: number): number {
+  let delta = 0;
+  for (const entry of state.history) {
+    if (entry.turn !== turn) continue;
+    const scene = [...SCENES, ...ALT_SCENES, ...PREC_ALT_SCENES].find(
+      (s) => s.turn === turn && s.title === entry.title,
+    );
+    const choice = scene?.choices.find((c) => c.label === entry.choiceLabel);
+    delta += choice?.effects?.reservas ?? 0;
+  }
+  return delta;
+}
+
+export interface ReserveBridge {
+  priorReserves: number | null;
+  priorTurn: number | null;
+  delayedConsequences: number;
+  sceneDecisions: number;
+  other: number;
+}
+
+/** Bridge between the previous report's closing reserves and the current turn's reserves. */
+export function reserveBridgeForTurn(state: GameState, turn: number = state.turn): ReserveBridge {
+  const prior = [...state.reports].reverse().find((r) => r.turn < turn) ?? null;
+  const delayedConsequences = delayedConsequenceReserveDelta(state, turn);
+  const sceneDecisions = sceneChoiceReserveDelta(state, turn);
+  if (!prior) {
+    return { priorReserves: null, priorTurn: null, delayedConsequences, sceneDecisions, other: 0 };
+  }
+  const other = state.reservas - prior.after.reservas - delayedConsequences - sceneDecisions;
+  return {
+    priorReserves: prior.after.reservas,
+    priorTurn: prior.turn,
+    delayedConsequences,
+    sceneDecisions,
+    other,
+  };
+}
+
+
+
 function snapshot(s: GameState): Snapshot {
   return {
     reservas: s.reservas,
@@ -518,7 +574,24 @@ interface TheatreTurnResult {
 function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult {
   let s = state;
   const cues: { opId: string; sceneId: string; phaseIndex: number }[] = [];
+  const cueKeys = new Set<string>();
+  const pushCue = (cue: { opId: string; sceneId: string; phaseIndex: number }): void => {
+    const key = `${cue.opId}:${cue.sceneId}:${cue.phaseIndex}`;
+    if (cueKeys.has(key)) return;
+    cueKeys.add(key);
+    cues.push(cue);
+  };
   const notes: string[] = [];
+  const theatreNoteIndex = new Map<string, number>();
+  const pushTheatreNote = (opId: string, line: string, replace = false): void => {
+    const existing = theatreNoteIndex.get(opId);
+    if (existing !== undefined) {
+      if (replace) notes[existing] = line;
+      return;
+    }
+    theatreNoteIndex.set(opId, notes.length);
+    notes.push(line);
+  };
   const press: { paper: string; line: string }[] = [];
   const warnings: string[] = [];
 
@@ -541,7 +614,7 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
       if (s.turn >= (profile.leakTurn as number)) {
         s = applyEffect(s, profile.exposure?.effects);
         const exposureCue = exposureCueFor(profile, opId);
-        if (exposureCue) cues.push(exposureCue);
+        if (exposureCue) pushCue(exposureCue);
         progress[opId] = {
           ...prog,
           exposed: true,
@@ -554,7 +627,10 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
         );
         const leakPhase = profile.phases[exposureCue?.phaseIndex ?? profile.phases.length - 1];
         if (leakPhase) {
-          notes.push(`Teatro de Operações — ${profile.name}: ${leakPhase.title}. ${progressLineFor(profile, leakPhase, prog.grade, true)}`);
+          pushTheatreNote(
+            opId,
+            `Teatro de Operações — ${profile.name}: ${leakPhase.title}. ${progressLineFor(profile, leakPhase, prog.grade, true)}${prog.alternateHistory ? ' [História alternativa]' : ''}`,
+          );
         }
       }
       continue;
@@ -567,13 +643,16 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
     if (s.turn >= prog.startedTurn + phase.turnOffset) {
       s = applyEffect(s, phaseOutcomeEffects(phase, prog.grade));
       const scene = profile.scenes[phase.sceneId];
-      if (scene) cues.push({ opId, sceneId: scene.id, phaseIndex: prog.phaseIndex });
+      if (scene) pushCue({ opId, sceneId: scene.id, phaseIndex: prog.phaseIndex });
       const nextIndex = prog.phaseIndex + 1;
       progress[opId] = { ...prog, phaseIndex: nextIndex, status: nextIndex >= profile.phases.length ? 'concluida' : 'emCurso' };
       if (opId === 'op_tridente') {
         warnings.push(`${profile.name}: ${progressLineFor(profile, phase, prog.grade, prog.exposed)}`);
       }
-      notes.push(`Teatro de Operações — ${profile.name}: ${phase.title}. ${progressLineFor(profile, phase, prog.grade, prog.exposed)}`);
+      pushTheatreNote(
+        opId,
+        `Teatro de Operações — ${profile.name}: ${phase.title}. ${progressLineFor(profile, phase, prog.grade, prog.exposed)}${prog.alternateHistory ? ' [História alternativa]' : ''}`,
+      );
     }
   }
   s = { ...s, operationProgress: progress };
@@ -629,10 +708,10 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
       ...(leakProfile && immediateExposed ? { leakedAtTurn: s.turn } : {}),
     };
     s = { ...s, operationProgress: { ...s.operationProgress, [opId]: prog } };
-    if (scene0) cues.push({ opId, sceneId: scene0.id, phaseIndex: 0 });
+    if (scene0) pushCue({ opId, sceneId: scene0.id, phaseIndex: 0 });
     if (leakProfile && immediateExposed) {
       const exposureCue = exposureCueFor(profile, opId);
-      if (exposureCue) cues.push(exposureCue);
+      if (exposureCue) pushCue(exposureCue);
     }
     if (profile.secrecy === 'secreta') {
       notes.push(`Comunicado oficial — ${profile.name}: ${profile.coverStory ?? 'sem comentários.'}`);
@@ -642,7 +721,11 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
         notes.push(`${profile.name}: ${outcomeText} A cobertura aguentou-se; não há crédito público.`);
       }
     } else {
-      notes.push(`Teatro de Operações — ${profile.name}: ${outcome.title}. ${outcomeText}${alternateHistory ? ' [História alternativa]' : ''}`);
+      pushTheatreNote(
+        opId,
+        `Teatro de Operações — ${profile.name}: ${outcome.title}. ${outcomeText}${alternateHistory ? ' [História alternativa]' : ''}`,
+        true,
+      );
     }
     if (outcome.press && profile.secrecy !== 'secreta') {
       press.push({ paper: 'A Hora Nova', line: outcome.press });
@@ -1293,7 +1376,7 @@ function buildReport(
   if (state.turn === 3) narrative.push('Primavera de 1962: os estudantes descobriram a rua, os colonos descobriram o medo das reformas, e o Governo descobriu que já não bastava mandar tropas para Angola.');
   if (state.turn === 4) narrative.push('As universidades em Angola e em Moçambique são talvez a única boa notícia do ano. Em Angola, a FNLA e o MPLA já não são só grupos armados: têm projectos de Estado.');
   if (state.turn === 5) narrative.push('O ano de 1962 chega ao fim com o Governo a olhar para os dois lados do Ultramar: para as províncias, onde a guerra cresce; para Lisboa, onde as reformas dividem mais do que unem.');
-  if (state.turn === 6) narrative.push('A guerra abriu uma segunda frente: a Guiné. Com pouco mais de dois mil homens numa província plana e atravessada por rios, Lisboa descobre que não há mapa onde a guerra caiba inteira.');
+  if (state.turn === 6) narrative.push('A guerra abriu uma segunda frente: a Guiné. Com pouco mais de cinco mil homens numa província plana e atravessada por rios, Lisboa descobre que não há mapa onde a guerra caiba inteira.');
   if (state.turn === 7) narrative.push('Em Adis Abeba nasceu a OUA e, em Nova Iorque, a Resolução 180 pôs a diplomacia portuguesa entre a firmeza e a consulta. A declaração de 12 de Agosto fica na memória de todos — e a frase sobre o «acto solene e público» também.');
   if (state.turn === 8) narrative.push('Onze de Dezembro: a Resolução 183 pede uma amnistia e marca o fim do ano. A Guiné pegou fogo, a OUA existe, e a guerra já não é só Angola.');
   if (state.turn === 9) narrative.push('No sul da Guiné, a Operação Tridente levou mais de mil homens às ilhas de Como: setenta e um dias de ofensiva convencional — e a antiga lição de que a guerrilha regressa quando a força se retira.');
@@ -1307,7 +1390,7 @@ function buildReport(
   if (state.turn === 17) narrative.push('A 14 de Outubro, o Conselho de Segurança aprova a Resolução 226 sobre os territórios portugueses. Em Lisboa, o Governo responde com a mesma linha: a ONU não tem competência.');
   if (state.turn === 18) narrative.push('O País cresce a 6,9% ao ano e emigra: perto de um milhão de portugueses parte na década, muitos sem passaporte, para fugir à conscrição e à pobreza.');
   if (state.turn === 19) narrative.push('A Igreja divide-se: missionários e bispos denunciam a guerra e a PIDE vigia; em Lisboa, o Governo continua a contar com a hierarquia para justificar o Ultramar.');
-  if (state.turn === 20) narrative.push('Em Outubro, um despacho conjunto do Ultramar e da Defesa cria o Sector F, em Tete. A 25 e 26 de Novembro, cheias catastróficas arrasam a região de Lisboa: centenas de mortos, milhares de casas destruídas, estudantes nas brigadas de socorro.');
+  if (state.turn === 20) narrative.push('Em Outubro, um despacho conjunto do Ultramar e da Defesa propõe a criação do Sector F, em Tete. A 25 e 26 de Novembro, cheias catastróficas arrasam a região de Lisboa: centenas de mortos, milhares de casas destruídas, estudantes nas brigadas de socorro.');
   if (state.turn === 21) narrative.push('1968 começa com três frentes acesas e uma economia que cresce enquanto o País emigra. Em Lisboa, ninguém fala em sucessão — todos pensam nela.');
   if (state.turn === 22) narrative.push('A 2 de Maio, Spínola é nomeado Governador-Geral e Comandante-Chefe da Guiné; toma posse em Lisboa a 20 e chega a Bissau a 24. Em Julho, a FRELIMO reúne o II Congresso em Matchedje. A 3 de Agosto, Salazar cai de uma cadeira no Forte de Santo António, no Estoril.');
   if (state.turn === 23) narrative.push('A 16 de Setembro, Salazar sofre um AVC. A 26, Américo Tomás exonera-o e nomeia o sucessor; a 27, o novo Presidente do Conselho toma posse. A cadeira vazia é preenchida — e o País continua a fingir que ele ainda governa.');

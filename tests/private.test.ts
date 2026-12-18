@@ -126,6 +126,44 @@ describe('private life layer (A casa de São Bento)', () => {
     expect(privateEpilogue(worst)).toContain('vazia');
   });
 
+  it('frames late and PREC epilogues retrospectively after Salazar’s death in 1970', () => {
+    const fresh = createInitialState();
+    const rich = {
+      priv_t0: 'cozinha', priv_t3: 'semana', priv_t4: 'despedida', priv_t5: 'ceia',
+      priv_t7: 'ouvir', priv_t12: 'tratamento', priv_t23: 'verdade',
+    };
+    const prec: GameState = {
+      ...fresh,
+      phase: 'epilogue',
+      turn: 34,
+      endingId: 'democracia1976',
+      flags: { ...rich },
+    };
+    const precText = privateEpilogue(prec);
+    expect(precText).not.toContain('chega ao fim do ano');
+    expect(precText).not.toContain('Salazar chega');
+    expect(precText).not.toContain('a casa é povoada');
+    expect(precText).toContain('27 de Julho de 1970');
+    expect(precText).toContain('1974');
+    for (const name of ['D. Emília', 'Dr. Antero', 'D. Helena', 'Sr. Rebelo']) {
+      expect(precText).toContain(name);
+    }
+
+    const legacy: GameState = {
+      ...fresh,
+      phase: 'epilogue',
+      turn: 29,
+      endingId: 'punho',
+      flags: { ...rich },
+    };
+    const legacyText = privateEpilogue(legacy);
+    expect(legacyText).not.toContain('chega ao fim do ano');
+    expect(legacyText).toContain('27 de Julho de 1970');
+    expect(legacyText).toContain('povoada');
+    expect(legacyText).toContain('mapa das ruas de Lisboa');
+    expect(legacyText).not.toContain('o 25 de Abril abriu as portas');
+  });
+
   it('warns and costs authority when the President is exhausted by the final quarter', () => {
     const taxing: Record<string, string> = {
       priv_t0: 'gabinete',

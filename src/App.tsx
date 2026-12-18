@@ -30,6 +30,7 @@ import { TURN_INFO } from './content/era1961/briefings';
 import { getEnding, type EndingId } from './content/era1961/endings';
 import {
   audioDirector,
+  cueAnchorForState,
   cueForState,
   DEFAULT_AUDIO_SETTINGS,
   duckForState,
@@ -40,6 +41,14 @@ import {
   tensionTier,
   type AudioSettings,
 } from './audio';
+import {
+  clearOrdersDraft,
+  clearOrdersDraftsForOwner,
+  isDefaultOrders,
+  ordersDraftKey,
+  saveOrdersDraft,
+  type OrdersDraftScope,
+} from './ui/ordersDraft';
 import { TopBar } from './ui/TopBar';
 import { Journal } from './ui/Journal';
 import { ViewRail } from './ui/ViewRail';
@@ -127,11 +136,13 @@ export default function App() {
   const [saveNotice, setSaveNotice] = useState<I18nKey[]>(() => bootNoticeKeys(boot.campaign, boot.guided));
   const [activeSlot, setActiveSlotState] = useState<CampaignSlotId>(boot.activeSlot);
   const activeSlotRef = useRef<CampaignSlotId>(boot.activeSlot);
+  const draftRef = useRef<{ key: string; scope: OrdersDraftScope; orders: Orders; changed: boolean } | null>(null);
   const [savesOpen, setSavesOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [journalOpen, setJournalOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [confirmNew, setConfirmNew] = useState<null | 'campaign' | 'guided'>(null);
+  const [confirmLeaveOpen, setConfirmLeaveOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [archiveTarget, setArchiveTarget] = useState<string | null>(null);
@@ -170,6 +181,27 @@ export default function App() {
     },
     [persist],
   );
+
+  const draftPhase: 'warroom' | 'prec' = state.turn >= PREC_START_TURN ? 'prec' : 'warroom';
+  const draftScope = useMemo<OrdersDraftScope | null>(
+    () => (state.phase === 'warroom' && !state.guided ? { owner: activeSlot, turn: state.turn, phase: draftPhase } : null),
+    [state.phase, state.guided, state.turn, activeSlot, draftPhase],
+  );
+
+  const handleOrdersChange = useCallback(
+    (orders: Orders) => {
+      if (!draftScope) return;
+      const changed = !isDefaultOrders(orders, state);
+      draftRef.current = { key: ordersDraftKey(draftScope), scope: draftScope, orders, changed };
+      if (changed) saveOrdersDraft(undefined, draftScope, orders);
+      else clearOrdersDraft(undefined, draftScope);
+    },
+    [draftScope, state],
+  );
+
+  useEffect(() => {
+    if (!draftScope) draftRef.current = null;
+  }, [draftScope]);
 
   const updateAudio = useCallback((patch: Partial<AudioSettings>) => {
     const nextAudio = { ...audioSettingsRef.current, ...patch };
@@ -426,11 +458,16 @@ export default function App() {
     if (atMenu) track('menu_open');
   }, [atMenu]);
 
-  const overlayOpen = savesOpen || archiveOpen || settingsOpen || confirmNew !== null || helpOpen || creditsOpen;
+  const overlayOpen = savesOpen || archiveOpen || settingsOpen || confirmNew !== null || confirmLeaveOpen || helpOpen || creditsOpen;
 
   // Music director: one cue per phase, tension layer from state, duck under scenes and overlays.
   useEffect(() => {
-    audioDirector.setCue(cueForState(state), tensionTier(state), duckForState(state, overlayOpen));
+    audioDirector.setCue(
+      cueForState(state),
+      tensionTier(state),
+      duckForState(state, overlayOpen),
+      cueAnchorForState(state),
+    );
   }, [state, overlayOpen]);
 
   useEffect(() => {
@@ -528,6 +565,7 @@ export default function App() {
     setSettingsOpen(false);
     setSavesOpen(false);
     setConfirmNew(null);
+    setConfirmLeaveOpen(false);
     setHelpOpen(false);
     setCreditsOpen(false);
   }, []);
@@ -542,6 +580,8 @@ export default function App() {
     track('new_campaign_start');
     audioDirector.unlock();
     sfx('click');
+    clearOrdersDraftsForOwner(undefined, activeSlotRef.current);
+    draftRef.current = null;
     const fresh = startPrologue(createInitialState(1961));
     setSaved(null);
     closeStartOverlays();
@@ -554,6 +594,8 @@ export default function App() {
     track('new_guided_start');
     audioDirector.unlock();
     sfx('click');
+    clearOrdersDraftsForOwner(undefined, 'guided');
+    draftRef.current = null;
     const fresh: GameState = { ...startPrologue(createInitialState(1961)), guided: true };
     setGuidedSaved(null);
     closeStartOverlays();
@@ -634,6 +676,8 @@ export default function App() {
       audioDirector.unlock();
       sfx('click');
       setActiveSlot(slot);
+      clearOrdersDraftsForOwner(undefined, slot);
+      draftRef.current = null;
       const fresh = startPrologue(createInitialState(1961));
       setSaved(null);
       closeStartOverlays();
@@ -679,11 +723,15 @@ export default function App() {
     track('manual_save', { turn: state.turn, phase: state.phase, guided: Boolean(state.guided) });
     audioDirector.unlock();
     sfx('paper');
+    if (draftRef.current && draftScope && draftRef.current.key === ordersDraftKey(draftScope)) {
+      if (draftRef.current.changed) saveOrdersDraft(undefined, draftScope, draftRef.current.orders);
+      else clearOrdersDraft(undefined, draftScope);
+    }
     persist(state);
     showToast(translate(settings.lang, 'tb.saved'));
-  }, [persist, state, showToast, settings.lang]);
+  }, [persist, state, showToast, settings.lang, draftScope]);
 
-  const goMenu = useCallback(() => {
+  const performGoMenu = useCallback(() => {
     track('menu_open_click', { turn: state.turn, phase: state.phase, guided: Boolean(state.guided) });
     audioDirector.unlock();
     sfx('modal');
@@ -695,8 +743,25 @@ export default function App() {
     setHelpOpen(false);
     setCreditsOpen(false);
     setConfirmNew(null);
+    setConfirmLeaveOpen(false);
     setAtMenu(true);
   }, [persist, state]);
+
+  const goMenu = useCallback(() => {
+    const hasDraftWork =
+      Boolean(draftScope) &&
+      draftRef.current !== null &&
+      draftRef.current.key === ordersDraftKey(draftScope!) &&
+      draftRef.current.changed;
+    if (hasDraftWork && draftScope) {
+      saveOrdersDraft(undefined, draftScope, draftRef.current!.orders);
+      audioDirector.unlock();
+      sfx('modal');
+      setConfirmLeaveOpen(true);
+      return;
+    }
+    performGoMenu();
+  }, [draftScope, performGoMenu]);
 
   const onChoose = useCallback(
     (choiceId: string) => {
@@ -735,13 +800,15 @@ export default function App() {
   const onConfirmOrders = useCallback(
     (orders: Orders) => {
       sfx('resolve');
+      if (draftScope) clearOrdersDraft(undefined, draftScope);
+      draftRef.current = null;
       setState((prev) => {
         const res = resolveTurn(prev, orders);
         persist(res.state);
         return res.state;
       });
     },
-    [persist],
+    [persist, draftScope],
   );
 
   const onNextTurn = useCallback(() => {
@@ -855,6 +922,7 @@ export default function App() {
                 className="btn-ghost-dark"
                 onClick={() => setSettings((s) => ({ ...s, fontScale: stepFontScale(s.fontScale, -1) }))}
                 aria-label={tr('set.dec')}
+                title={tr('set.dec')}
                 disabled={atMinFontScale(settings.fontScale)}
                 data-testid="font-dec"
               >
@@ -868,6 +936,7 @@ export default function App() {
                 className="btn-ghost-dark"
                 onClick={() => setSettings((s) => ({ ...s, fontScale: stepFontScale(s.fontScale, 1) }))}
                 aria-label={tr('set.inc')}
+                title={tr('set.inc')}
                 disabled={atMaxFontScale(settings.fontScale)}
                 data-testid="font-inc"
               >
@@ -878,10 +947,11 @@ export default function App() {
                 className="btn-ghost-dark font-reset"
                 onClick={() => setSettings((s) => ({ ...s, fontScale: FONT_SCALE_DEFAULT }))}
                 aria-label={tr('set.reset')}
+                title={tr('set.reset')}
                 disabled={settings.fontScale === FONT_SCALE_DEFAULT}
                 data-testid="font-reset"
               >
-                100%
+                {tr('set.resetShort')}
               </button>
             </div>
           </div>
@@ -1038,6 +1108,27 @@ export default function App() {
           </div>
         </Modal>
       )}
+      {confirmLeaveOpen && (
+        <Modal labelledBy="leave-title" onClose={() => setConfirmLeaveOpen(false)} testId="leave-confirm-modal">
+          <h2 className="archive-title" id="leave-title">
+            {tr('cf.leaveTitle')}
+          </h2>
+          <p className="settings-note">{tr('cf.leaveNote')}</p>
+          <div className="confirm-actions">
+            <button type="button" className="btn-secondary" onClick={() => setConfirmLeaveOpen(false)}>
+              {tr('cf.cancel')}
+            </button>
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={performGoMenu}
+              data-testid="confirm-leave-menu"
+            >
+              {tr('cf.leaveConfirm')}
+            </button>
+          </div>
+        </Modal>
+      )}
       {confirmNew !== null && (
         <Modal labelledBy="confirm-title" onClose={() => setConfirmNew(null)} testId="confirm-modal">
           <h2 className="archive-title" id="confirm-title">
@@ -1125,9 +1216,21 @@ export default function App() {
         (state.guided ? (
           <GuidedCouncil state={state} onConfirm={onConfirmOrders} />
         ) : state.turn >= PREC_START_TURN ? (
-          <PrecCouncil state={state} onConfirm={onConfirmOrders} onOpenTerm={(id) => openArchive(id)} />
+          <PrecCouncil
+            state={state}
+            onConfirm={onConfirmOrders}
+            onOpenTerm={(id) => openArchive(id)}
+            draftScope={draftScope ?? undefined}
+            onOrdersChange={handleOrdersChange}
+          />
         ) : (
-          <WarRoom state={state} onConfirm={onConfirmOrders} onOpenTerm={(id) => openArchive(id)} />
+          <WarRoom
+            state={state}
+            onConfirm={onConfirmOrders}
+            onOpenTerm={(id) => openArchive(id)}
+            draftScope={draftScope ?? undefined}
+            onOrdersChange={handleOrdersChange}
+          />
         ))}
       {state.phase === 'report' && lastReport && <ReportView state={state} report={lastReport} onNext={onNextTurn} />}
       {state.phase === 'theatre' && (

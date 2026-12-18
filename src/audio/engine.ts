@@ -4,6 +4,9 @@ import {
   mixForCue,
   musicBusGain,
   normalizeAudioSettings,
+  sfxAllowed,
+  sfxSuppressedInReducedMode,
+  tensionAppliesToCue,
   type AudioSettings,
   type CueId,
   type OutcomeTone,
@@ -464,6 +467,8 @@ export class AudioDirector {
   private cue: CueId = 'title';
   private tension: TensionTier = 0;
   private ducked = false;
+  private cueAnchor: string | null = null;
+  private lastSfxAt: Partial<Record<SfxId, number>> = {};
   private activeCue: CueId | null = null;
   private cueGain: GainNode | null = null;
   private stingGains = new Set<GainNode>();
@@ -588,13 +593,16 @@ export class AudioDirector {
     set(this.sfxBus.gain, sfx);
   }
 
-  setCue(cue: CueId, tension: TensionTier, ducked: boolean): void {
+  setCue(cue: CueId, tension: TensionTier, ducked: boolean, restartKey?: string): void {
+    const anchorChanged =
+      restartKey !== undefined && this.cueAnchor !== null && restartKey !== this.cueAnchor;
+    if (restartKey !== undefined) this.cueAnchor = restartKey;
     this.cue = cue;
-    this.tension = tension;
+    this.tension = tensionAppliesToCue(cue) ? tension : 0;
     this.ducked = ducked;
     const ctx = this.ctx;
     if (!ctx || this.settings.mute || !this.activeCue) return;
-    if (this.activeCue !== cue) {
+    if (this.activeCue !== cue || anchorChanged) {
       this.startCue(cue);
     } else {
       this.applyMix();
@@ -715,7 +723,7 @@ export class AudioDirector {
     if (spec.drone != null && arranged.drone) {
       this.pad(ctx, out, [spec.drone], time, barDur, arranged.padGain * 0.55, 480);
     }
-    if (this.tension >= 1 && !arranged.coda) {
+    if (this.tension >= 1 && tensionAppliesToCue(cue) && !arranged.coda) {
       const tenseNotes = this.tension === 2 ? [chord[0] + 1, chord[0] + 6] : [chord[0] + 7];
       this.pad(ctx, out, tenseNotes, time, barDur, arranged.padGain * 0.16, 620);
     }
@@ -872,7 +880,10 @@ export class AudioDirector {
   sfx(id: SfxId): void {
     const ctx = this.ctx;
     if (!ctx || !this.sfxBus || this.settings.mute) return;
-    if (this.settings.reduced && (id === 'paper' || id === 'page' || id === 'stamp' || id === 'choose')) return;
+    if (this.settings.reduced && sfxSuppressedInReducedMode(id)) return;
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (!sfxAllowed(this.lastSfxAt[id], now, id)) return;
+    this.lastSfxAt[id] = now;
     try {
       const t = ctx.currentTime + 0.005;
       switch (id) {

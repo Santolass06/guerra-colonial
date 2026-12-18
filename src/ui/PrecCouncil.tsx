@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { GameState, Orders } from '../sim/types';
 import { emptyOrders, precRequestOptionError, validateOrders } from '../sim/engine';
 import { requestsForTurn } from '../content/era1961/requests';
@@ -12,16 +12,32 @@ import { RichText } from './RichText';
 import { sfx } from '../audio';
 import { MapLauncher } from './StrategicMap';
 import { turnInfoInLang } from './turnLabels';
+import { SentimentDetail } from './SentimentDetail';
+import { clearStaleOrdersDrafts, loadOrdersDraft, type OrdersDraftScope } from './ordersDraft';
 
 interface PrecCouncilProps {
   state: GameState;
   onConfirm: (orders: Orders) => void;
   onOpenTerm: (entryId: string) => void;
+  draftScope?: OrdersDraftScope;
+  onOrdersChange?: (orders: Orders) => void;
 }
 
-export function PrecCouncil({ state, onConfirm, onOpenTerm }: PrecCouncilProps) {
+export function PrecCouncil({ state, onConfirm, onOpenTerm, draftScope, onOrdersChange }: PrecCouncilProps) {
   const { lang, t } = useI18n();
-  const [orders, setOrders] = useState<Orders>(() => emptyOrders());
+  const [orders, setOrders] = useState<Orders>(() =>
+    draftScope ? loadOrdersDraft(undefined, draftScope, state) ?? emptyOrders() : emptyOrders(),
+  );
+
+  useEffect(() => {
+    if (!draftScope) return;
+    clearStaleOrdersDrafts(undefined, draftScope);
+  }, [draftScope]);
+
+  useEffect(() => {
+    onOrdersChange?.(orders);
+  }, [orders, onOrdersChange]);
+
   const info = turnInfoInLang(TURN_INFO[state.turn], lang);
   const turnRequests = useMemo(() => requestsForTurn(state.turn), [state.turn]);
   const displayRequests = useMemo(
@@ -45,6 +61,7 @@ export function PrecCouncil({ state, onConfirm, onOpenTerm }: PrecCouncilProps) 
     return {
       id: def.id,
       name: lang === 'en' ? def.nameEn : def.name,
+      blurb: lang === 'en' ? def.blurbEn : def.blurb,
       value,
       bandLabel: lang === 'en' ? SENTIMENT_BANDS[band].en : SENTIMENT_BANDS[band].pt,
     };
@@ -161,6 +178,7 @@ export function PrecCouncil({ state, onConfirm, onOpenTerm }: PrecCouncilProps) 
                   <div className="sentiment-bar" aria-hidden="true">
                     <span style={{ width: `${r.value}%` }} />
                   </div>
+                  <SentimentDetail name={r.name} blurb={r.blurb} />
                 </li>
               ))}
             </ul>
