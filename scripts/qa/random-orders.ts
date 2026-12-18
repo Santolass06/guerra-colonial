@@ -6,8 +6,8 @@ import {
   troopUpkeepCost,
 } from '../../src/sim/engine';
 import { BRANCH_KEYS, DOCTRINE_AXES, type GameState, type Orders } from '../../src/sim/types';
-import { requestsForTurn } from '../../src/content/era1961/requests';
 import { OPERATIONS, operationAvailable } from '../../src/content/era1961/operations';
+import { answerRequestsCompatibly } from './order-compatibility';
 
 export function randomInt(rng: () => number, maxInclusive: number): number {
   return Math.floor(rng() * (maxInclusive + 1));
@@ -35,10 +35,9 @@ export function randomShares(rng: () => number, keys: readonly string[]): Record
  * request load can sustain and trim operations/contingent rather than drift into permanent debt.
  */
 export function randomOrdersFor(s: GameState, rng: () => number, seed: number): Orders {
-  const o = emptyOrders();
-  for (const req of requestsForTurn(s.turn)) {
-    o.answers[req.id] = req.options[randomInt(rng, req.options.length - 1)].id;
-  }
+  const o = answerRequestsCompatibly(s, emptyOrders(), (optionIds) =>
+    optionIds[randomInt(rng, optionIds.length - 1)],
+  );
   o.ramos = randomShares(rng, BRANCH_KEYS) as Orders['ramos'];
   o.doutrina = randomShares(rng, DOCTRINE_AXES) as Orders['doutrina'];
   const prefCont = Math.max(

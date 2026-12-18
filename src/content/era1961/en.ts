@@ -5,6 +5,13 @@ import type { SceneDef } from '../../sim/types';
 import type { Lang } from '../../i18n';
 import type { InboxItem } from '../../sim/types';
 import type { RequestDef } from './requests';
+import {
+  PREC_ENDINGS,
+  PREC_OVERSEAS_ALTERNATIVE_SEEDS,
+  PREC_POSTPONED_ELECTION_PARAGRAPH,
+  PREC_POSTPONED_ELECTION_SECOND,
+  PREC_POSTPONED_PRESIDENCY_SEED,
+} from '../era1974/endings';
 
 /** English narrative layer (phase 2). Entries without a translation fall back to Portuguese. */
 
@@ -517,15 +524,15 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     sub: 'The Times publishes missionaries’ account; Guinea-Bissau declares independence; captains stir.',
     items: [
       { title: 'Mozambique', text: 'On 10 July The Times publishes the Wiriyamu allegations. The Government speaks of a campaign against Portugal.' },
-      { title: 'Guinea', text: 'On 24 September the PAIGC unilaterally declares Guinea-Bissau independent; the UN recognises it.' },
-      { title: 'Lisbon', text: 'Decree 353/73 on the captains’ careers triggers clandestine meetings at Alcáçovas. Oil prices soar in October.' },
+      { title: 'Guinea', text: 'On 24 September the PAIGC unilaterally declares Guinea-Bissau independent; international recognition comes later and is gradual.' },
+      { title: 'Lisbon', text: 'Decree 353/73 allows Q.E.O. officers to enter the permanent cadre and triggers clandestine meetings at Alcáçovas. Oil prices soar in October.' },
     ],
     memoFrom: 'Ministry of the Interior',
     memoRole: 'Confidential',
     memoSubject: 'Wiriyamu, the captains’ careers and the oil shock',
     memoParagraphs: [
       'In July the British press published missionaries’ allegations about Wiriyamu in Tete. Portugal denies them and accuses a foreign campaign; the international scandal does not stop.',
-      'Decree 353/73 on officers’ careers opens the door to regular-cadre officers and enrages the captains. The Captains’ Movement organises; the oil shock worsens the economy.',
+      'Decree 353/73 allows Q.E.O. officers to enter the permanent cadre and enrages the captains. The Captains’ Movement organises; the oil shock worsens the economy.',
     ],
     agenda: ['The Siege'],
   },
@@ -574,16 +581,16 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     items: [
       { title: 'Lisbon', text: 'On 11 March, paratroopers attacked RAL 1 and attempted a coup d’état. The attempt failed; Spínola took refuge in Spain. On the 14th, the Government nationalised the banks and created the Council of the Revolution.' },
       { title: 'Economy', text: 'Banks and large companies pass to the State; workers’ commissions multiply; agrarian reform advances in the Alentejo. Employers speak of chaos; the left speaks of victory.' },
-      { title: 'Constituent Assembly', text: 'The MFA–Parties Pact promises free elections to the Constituent Assembly on 25 April. The PCP, the PS, the PPD and the CDS prepare; the radical right denounces usurpation.' },
+      { title: 'Security', text: 'COPCON and the workers’ commissions demand more initiative; moderates fear that security will be handed to a military faction. The MFA remains divided.' },
     ],
     memoFrom: 'Council of the Revolution',
     memoRole: 'Confidential',
-    memoSubject: '11 March, the nationalisations and the April elections',
+    memoSubject: '11 March, the nationalisations and the Council of the Revolution',
     memoParagraphs: [
-      'The attempted coup of 11 March accelerated the revolution: the banks were nationalised on the 14th, the Council of the Revolution concentrated powers and the MFA saw its radical wing grow. The left demands going all the way; moderates warn that a revolution without elections loses its authority.',
-      'The election to the Constituent Assembly sets the course: respecting the vote can give the revolution legitimacy; postponing it or sharing power without elections opens the way to a people’s republic — or to armed reaction.',
+      'The attempted coup of 11 March accelerated the revolution: the banks were nationalised on the 14th, the Council of the Revolution concentrated powers and the MFA saw its radical wing grow. The left demands going all the way; moderates warn that radicalisation loses authority.',
+      'The Council of the Revolution and the MFA set the pace of economic transformation and order in the streets. The left wants to deepen the conquests; moderates ask for limits and a pluralist road to the future.',
     ],
-    agenda: ['11 March and the nationalisations', 'COPCON and order in the streets', 'The elections of 25 April'],
+    agenda: ['11 March and the nationalisations', 'COPCON and order in the streets', 'The Council of the Revolution and the MFA'],
   },
   32: {
     masthead: 'A Hora Nova',
@@ -591,15 +598,15 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     lead: 'CONSTITUENT ASSEMBLY: PS WINS WITH 37.9%',
     sub: 'Turnout of 91.7% in the first free elections in 50 years. PS ahead of PPD, PCP and CDS. Decolonisation accelerates; retornados arrive in their hundreds of thousands.',
     items: [
-      { title: 'Elections', text: 'On 25 April 1975, 91.7% of voters went to the polls: PS 37.9%, PPD 26.4%, PCP 12.5%, CDS 7.6%. Mário Soares’s PS claims the right to govern according to the result.' },
+      { title: 'Constituent Assembly', text: 'The MFA–Parties Pact, signed on 11 April, guarantees elections to the Constituent Assembly on 25 April. That day, 91.7% of voters went to the polls: PS 37.9%, PPD 26.4%, PCP 12.5%, CDS 7.6%. Mário Soares’s PS claims the mandate, but the executive remains provisional.' },
       { title: 'Decolonisation', text: 'Mozambique becomes independent on 25 June, Cape Verde on 5 July and São Tomé and Príncipe on 12 July. Angola prepares for November; Timor is torn between parties.' },
-      { title: 'North', text: 'In July, the PS and the PPD leave the Government after new anti-communist demonstrations in Lisbon (Fonte Luminosa) and Braga. Violence against left-wing offices begins to spread in the North and Centre.' },
+      { title: 'North', text: 'On 10 July the PS leaves the Fourth Provisional Government; on 17 July the PPD ministers follow. Violence against left-wing offices begins to spread in the North and Centre.' },
     ],
     memoFrom: 'Presidency of the Council',
     memoRole: 'Confidential',
     memoSubject: 'The mandate of the ballot box, the retornados and tension in the North',
     memoParagraphs: [
-      'The people voted mainly for the moderate left and the centre-right. Respecting the result gives the Constituent Assembly authority to write the Constitution; sharing power with the MFA and the radical left may save the revolution, but drives away voters and widens the fracture.',
+      'The people voted mainly for the moderate left and the centre-right. Respecting the result recognises the PS mandate and gives the Constituent Assembly authority to write the Constitution; the executive remains provisional until a constitutional Government is formed after the 1976 elections. Sharing power with the MFA and the radical left may save the revolution, but drives away voters and widens the fracture.',
       'The independence of the provinces throws hundreds of thousands of retornados into Portugal. Welcoming them with a national plan costs money and creates friction; leaving them to their fate poisons the North and the whole country.',
     ],
     agenda: ['The result at the ballot box', 'Decolonisation and the retornados', 'The Government and violence in the North'],
@@ -625,12 +632,12 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
   },
   34: {
     masthead: 'A Hora Nova',
-    edition: 'Portugal · April 1976 · 3$50',
-    lead: 'CONSTITUTION APPROVED; ELECTIONS ON 25 APRIL',
-    sub: 'Constituent Assembly approves on 2 April the text that enters into force on 25 April 1976. First free legislative elections mark the end of the PREC.',
+    edition: 'Portugal · July 1976 · 3$50',
+    lead: 'CONSTITUTION APPROVED; CONSTITUTIONAL GOVERNMENT IN JULY',
+    sub: 'The Constituent Assembly approves on 2 April the text that enters into force on 25 April 1976. The 25 April legislative elections open the way to Mário Soares’s First Constitutional Government in July 1976.',
     items: [
       { title: 'Constitution', text: 'On 2 April 1976, the Constituent Assembly approves the Constitution: pluralist democracy, universal suffrage, fundamental rights — and nationalisations, agrarian reform and workers’ rights as the conquests of April.' },
-      { title: 'Elections', text: 'On 25 April 1976, the country votes in the first free legislative elections in 50 years; the PS wins and Mário Soares prepares to lead the Government. On 27 June, Ramalho Eanes is elected President.' },
+      { title: 'Elections', text: 'On 25 April 1976, the country votes in the first free legislative elections in 50 years; the PS wins without an absolute majority and the executive remains provisional until 23 July. On 27 June, Ramalho Eanes is elected President. On 23 July 1976, Mário Soares forms the First Constitutional Government.' },
       { title: 'World', text: 'Angola becomes independent on 11 November 1975; East Timor proclaims independence on 28 November and is invaded by Indonesia on 7 December. The retornados keep arriving.' },
     ],
     memoFrom: 'Presidency of the Republic',
@@ -638,9 +645,9 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     memoSubject: 'The Constitution, the elections and the consolidation of the Republic',
     memoParagraphs: [
       'The Constitution was written as a fragile compromise between the parties, the MFA and social movements. Applying it with free elections and transfer of power consolidates democracy; changing it to halt the conquests of April restores the conservative order; subordinating it to revolutionary power or military tutelage opens a people’s republic or a new authoritarianism.',
-      'On 25 April 1976, the country can close the cycle opened in 1961 with genuine elections. How it governs until then decides the regime that emerges from the PREC.',
+      'On 25 April 1976, the country closes the cycle opened in 1961 with genuine elections; on 23 July 1976, Mário Soares forms the First Constitutional Government. How the new executive applies the Constitution decides the regime that emerges from the PREC.',
     ],
-    agenda: ['The 1976 Constitution', 'The elections of 25 April', 'The consolidation of the Republic'],
+    agenda: ['The 1976 Constitution', 'The elections of 25 April', 'The First Constitutional Government'],
   },
 };
 
@@ -661,7 +668,7 @@ export const EN_SCENES: Record<string, EnScene> = {
     blocks: [
       'The telephone rings before seven in the morning. On the other end, the restrained voice of a naval officer: the liner Santa Maria, the largest ship of the Colonial Company, never reached Miami. It left Lisbon on 9 January, called at La Guaira and Curaçao, and after that — silence.',
       'Over the following hours the picture fills in. In the early hours of 22 January, a commando of some twenty Portuguese and Spaniards seized the ship. At their head is Captain Henrique Galvão, a former officer of the regime exiled in Venezuela, speaking for a “Revolutionary Iberian Directorate of Liberation”. On board were some six hundred passengers and three hundred and fifty crew. The third officer tried to resist and was shot dead.',
-      'The ship has vanished into the Atlantic. Half the world’s press lives on the story: a course for Africa, a landing in Angola, a revolt against the Government. The Americans have sent aircraft to search. The telephone rings again: General Botelho Moniz, Minister of Defence, asking for instructions — and President Américo Tomás, asking what to tell the newspapers.',
+      'The ship has vanished into the Atlantic. Half the world’s press lives on the story: a course for Africa, a landing in Angola, a revolt against the Government. The Americans have sent aircraft to search. The telephone rings again: General Botelho Moniz, Minister of Defence, asking for instructions — and President Américo Tomás, a rear admiral, asking what to tell the newspapers.',
       'Mr President of the Council, this is not a robbery: it is a political affront mounted from abroad. If we answer with fire, we give Galvão the justification he wants. If we answer with silence, the world decides for us.',
     ],
     choices: {
@@ -796,22 +803,22 @@ export const EN_SCENES: Record<string, EnScene> = {
       um_a_um: {
         label: 'Hear each of them, one by one, and promise only what can be delivered.',
         outcome:
-          'Salazar receives them one by one, without press and without photographs. The priest leaves with a written promise; Manuel’s mother, with a handkerchief to her eyes; Captain Mendes, with a silence that lasts to the door. In Lisbon people remark that the President of the Council has wasted an entire afternoon listening to people who do not vote.',
+          'Salazar hears each case one by one, without press and without photographs. Each case ends with a written promise or with a silence that lasts to the door. In Lisbon people remark that the President of the Council has wasted an entire afternoon listening to people who do not vote.',
       },
       todos_juntos: {
         label: 'Receive them all together, at the office door, for the press photograph.',
         outcome:
-          'The photograph appears in every government newspaper: the President of the Council between a missionary, a mother from Coimbra and three anonymous heroes from the North. The country is moved. Those who were in the room leave with the strange feeling of having served as scenery.',
+          'The photograph of the group audience appears in every government newspaper. The country is moved. Those who were in the room leave with the strange feeling of having served as scenery.',
       },
       chefe_gabinete: {
         label: 'Send them to the Chief of Staff: the President of the Council does not receive complaints.',
         outcome:
-          'Dr Vasconcelos receives them in the adjoining office and takes note of everything. On the way out, Captain Mendes asks an usher whether the President of the Council receives letters from soldiers. The usher does not know how to answer. The story reaches Coimbra before the end of the week.',
+          'Dr Vasconcelos handles the requests in the adjoining office and takes note of everything. A question about letters from soldiers reaches an usher. The usher does not know how to answer. The story reaches Lisbon before the end of the week.',
       },
     },
     interlude: {
       days: 'Days later',
-      line: 'Mr President, those who came last week have already left. They left letters, promises and a photograph the press wants to publish.',
+      line: 'Mr President, the letters and audience requests have arrived. Answers remain to be given.',
     },
   },
   t1_chegada: {
@@ -922,7 +929,7 @@ export const EN_SCENES: Record<string, EnScene> = {
       prometer_mais: {
         label: 'Promise more resources to the works that are yielding results.',
         outcome:
-          'Salazar authorises a discreet reinforcement for the schools and camps that are already working. The money comes out of the reserves without passing through the Council. Father Torres writes to thank you; Dr Mbala sends word that the second classroom already has a plan.',
+          'Salazar authorises a discreet reinforcement for the works that are still standing. The money comes out of the reserves without passing through the Council. Thank-you letters reach the office; requests for new resources remain unanswered.',
       },
       rumo: {
         label: 'Hold the course: what has been decided stays decided.',
@@ -932,12 +939,12 @@ export const EN_SCENES: Record<string, EnScene> = {
       imprensa: {
         label: 'Call in the press to show the works that have been done.',
         outcome:
-          'The photograph of the children of Malanje with new books appears in three newspapers. The country is moved; Minister Moreira’s opponents ask why the works only appear when there are photographers. Dr Mbala smiles awkwardly for the camera.',
+          'The photograph of the visitors appears in three newspapers. The country is moved; Minister Moreira’s opponents ask why the works only appear when there are photographers. Those who were present leave with the feeling of having served as scenery.',
       },
     },
     interlude: {
       days: 'Days later',
-      line: 'Mr President, those who came this week have already left. Dr Mbala left a list of pupils; the priest left a blessing; the others left bills.',
+      line: 'Mr President, those who came this week have already left. Letters, requests and bills remain to be settled.',
     },
   },
   t2_balanco: {
@@ -982,23 +989,26 @@ export const EN_SCENES: Record<string, EnScene> = {
     choices: {
       reprimir: {
         label: 'Order first: the police hold the University City and Student Day is not celebrated.',
+        aideLine: 'Mr President, the police still occupy the University City. Students are detained and the rector wants to speak to you.',
         outcome:
           'The ban stands and Riot Police occupy the University City. The Government goes as far as authorising the celebrations for 7 and 8 April, but reverses course on 5 April; that day Marcelo Caetano resigns as rector. Academic mourning lasts until June; in May, a hunger strike begun by eighty-one students in the canteen ends with hundreds arrested when the police surround the building. Portuguese newspapers print not a line; the foreign press reports. In the corridors of Arts and Law, the names of those detained pass from hand to hand.',
       },
       recuar: {
         label: 'Back down: authorise the celebrations and receive Caetano at the office.',
+        aideLine: 'Mr President, the police have left the University City. Students welcome the decision and the rector wants to speak to you.',
         outcome:
           'The Government authorises the celebrations for 7 and 8 April and the police leave the University City. Caetano stays at the rectory and leaves it with more prestige than he entered: he thanks Salazar in private and promises nothing on freedom of association. The University is protected, not freer. Students sing and make speeches with no police at the gate. In the ranks of the regime’s hardline wing there is talk of weakness and of a rector who thinks himself head of the Government. The President of the Council has bought time — and perhaps an ally for the day the chair grows tight.',
       },
       negociar: {
         label: 'Ban the street, but negotiate an honourable exit with Caetano.',
+        aideLine: 'Mr President, the University City has been evacuated without arrests. The mixed commission is studying the associations’ rules and the rector wants a meeting with you.',
         outcome:
           'The University City is evacuated without charges, and a mixed commission studies the rules of the associations. Caetano does not resign, but he does not win either. Students return to classes with the feeling that they have won half-victories. In Lisbon and Coimbra, the movement stays alive, waiting for another occasion.',
       },
     },
     interlude: {
       days: 'Two days later',
-      line: 'Mr President, the University City is occupied by Riot Police. There are students detained and the rector wants to speak to you.',
+      line: 'Mr President, news from the University City has arrived and the rector wants to speak to you.',
     },
   },
   t3_o_que_o_norte_pede: {
@@ -1423,23 +1433,26 @@ export const EN_SCENES: Record<string, EnScene> = {
     choices: {
       aprovar: {
         label: 'Approve the plan: one thousand one hundred men, seventy-one days, the islands of Como.',
+        aideLine: 'Mr President, Tridente is under way. The General Staff is preparing the islands’ report; the Governor asks for assistance for the populations of the south.',
         outcome:
           'On 14 January Operation Tridente begins. For seventy-one days, the islands of Como are bombarded, assaulted and reconquered. The Portuguese reports speak of nine dead and forty-seven wounded, and of seventy-six guerrillas killed; the PAIGC withdraws to the interior and to Guinea-Conakry. When most of the forces withdraw, the guerrilla returns to the islands.',
       },
       quadricula: {
         label: 'Reject the offensive: stick to the grid and to the protection of the populations.',
+        aideLine: 'Mr President, Tridente remains in the drawer. The Governor thanks you for the garrisons and resources for the populations of the south.',
         outcome:
           'Instead of a conventional offensive, Guinea receives more garrisons and fewer men in column. Cavaleiro’s officers are left with the plan in the drawer; the Governor-General thanks you for the means for the populations of the south. The war in Guinea will be slower, cheaper and more like an occupation.',
       },
       adiar: {
         label: 'Postpone Tridente and wait for the PAIGC congress at Cassacá.',
+        aideLine: 'Mr President, the Tridente plan remains suspended. The General Staff asks for resources for the following quarter.',
         outcome:
           'The plan is suspended until after the PAIGC congress at Cassacá, where Amílcar Cabral is elected secretary-general and the party adopts a military structure. The PAIGC gains weeks of time; the General Staff gains an argument to ask for more means in the following quarter.',
       },
     },
     interlude: {
       days: 'Weeks later',
-      line: 'Mr President, the General Staff awaits your word on Tridente. The Governor of Guinea asks for means for the populations of the south.',
+      line: 'Mr President, the dispatches on Tridente have arrived. The Governor of Guinea awaits news about the south.',
     },
   },
   t10_comando_bissau: {
@@ -1790,29 +1803,32 @@ export const EN_SCENES: Record<string, EnScene> = {
     eyebrow: 'Tete · Mozambique',
     dateLabel: 'October 1967',
     blocks: [
-      'October 1967. A joint dispatch from the Ministers for Overseas Territories and Defence redefines the concepts of counter-subversion and creates Sector F, in Tete, in western Mozambique. FRELIMO has not yet reached the Zambezi, but it is advancing in Niassa and preparing to descend into the centre of the country.',
+      'October 1967. A joint dispatch from the Ministers for Overseas Territories and Defence redefines the concepts of counter-subversion and proposes creating Sector F, in Tete, in western Mozambique. FRELIMO has not yet reached the Zambezi, but it is advancing in Niassa and preparing to descend into the centre of the country.',
       'Mr President, Tete is today a peaceful province and a future battlefield. If we secure the border with Zambia and the Zambezi corridor, FRELIMO will not enter the centre; if we wait, it will find open roads all the way to Beira.',
     ],
     choices: {
       sector_f: {
         label: 'Create Sector F and send resources to Tete and Cahora Bassa.',
+        aideLine: 'Mr President, Sector F has been created. The Governor of Mozambique asks for resources for the garrisons and roads.',
         outcome:
           'Sector F is born with its own staff, engineers and garrisons along the Zambezi. The border with Zambia gains posts; the future Cahora Bassa dam, protection. FRELIMO will need more time to reach the centre.',
       },
       esperar: {
         label: 'Do not create new commands: let Tete wait for FRELIMO.',
+        aideLine: 'Mr President, the Sector F dispatch has not been applied. Tete remains dependent on Nampula and the Governor asks for instructions.',
         outcome:
           'The dispatch goes unapplied and Tete remains dependent on the Nampula command. The province is peaceful, but thin on resources. When FRELIMO comes down from Niassa, it will find roads and administration undefended.',
       },
       dialogo: {
         label: 'Use Tete to open roads and schools, not only barracks.',
+        aideLine: 'Mr President, Tete has received engineers and teachers. The Governor of Mozambique asks for resources for schools and roads.',
         outcome:
-          'Sector F is born with a novelty: engineers and teachers working alongside the garrisons. In Tete, villages that have never seen an administrator receive a road, a school and a health post. In Lisbon, some call it “patience”; others, “weakness”.',
+          'The dispatch is applied with a novelty: engineers and teachers working alongside the garrisons. In Tete, villages that have never seen an administrator receive a road, a school and a health post. In Lisbon, some call it “patience”; others, “weakness”.',
       },
     },
     interlude: {
       days: 'Weeks later',
-      line: 'Mr President, the Sector F dispatch is ready. The Governor of Mozambique asks whether he can count on resources.',
+      line: 'Mr President, the dispatches on Tete have arrived. The Governor of Mozambique awaits news about resources.',
     },
   },
   t20_cheias: {
@@ -1909,34 +1925,37 @@ export const EN_SCENES: Record<string, EnScene> = {
   },
   t23_cadeira_vazia: {
     title: 'The Empty Chair',
-    eyebrow: 'Fort of Santo António and São Bento · September 1968',
+    eyebrow: 'São Bento and Belém · September 1968',
     dateLabel: 'September 1968',
     blocks: [
-      'September 1968. Salazar is at the Cruz Vermelha Hospital after surgery for a cerebral haematoma. On 16 September, at 13:45, he suffers a stroke that leaves him gravely incapacitated. For the first time in thirty-six years, the chair of the President of the Council is empty.',
-      'Under the Constitution, only the President of the Republic can dismiss the President of the Council and appoint the successor. Américo Tomás hears the Council of State, the military chiefs and the notables. Marcelo Caetano, Franco Nogueira and General Deslandes are the names in circulation. The country holds its breath.',
-      'Professor, the country needs to know that it is still governed. If you must step aside for a while, tell me whom I should count on — and on what course. The decision is mine; but I always listen to those who have governed.',
-      'The conversation stays between the two of them. The day before, Salazar had written on a sheet, for himself: “The State cannot have two owners, nor can it be left with none.” The sheet stays in the drawer; the decision rests with Tomás, with the generals and with what the Government has built since 1961.',
+      'September 1968. Salazar is at the Cruz Vermelha Hospital after surgery for a cerebral haematoma. On 16 September, at 13:45, he suffers a stroke that leaves him gravely incapacitated: he can no longer speak or govern. The chair of the President of the Council is empty.',
+      'Under the Constitution, Américo Tomás must dismiss the President of the Council and appoint the successor. Tomás consults the Council of State, the military chiefs and the notables. Marcelo Caetano, Franco Nogueira and General Deslandes are the names under discussion; the decision cannot come from Salazar.',
+      'Tomás seeks continuity without turning the vacancy into a coup. Caetano represents the documented succession; Nogueira, Deslandes and Moreira are alternate-history hypotheses, not Salazar’s wish.',
+      'The decision rests with Belém. On 26 September Tomás dismisses Salazar on grounds of health and announces the chosen name; on the 27th, the successor takes office. Salazar does not speak, advise or choose in this succession.',
     ],
     choices: {
       caetano: {
-        label: 'Tell Tomás that, if need be, he can count on Marcelo Caetano and the continuity of the Government.',
+        label: 'Tomás appoints Marcelo Caetano and the continuity of the Government.',
+        aideLine: 'Mr President of the Republic, the Council of State and the military chiefs have been heard. Belém is ready to announce its decision.',
         outcome:
-          'Salazar pronounces Caetano’s name without enthusiasm and without hesitation: he is the man of the State, the jurist of continuity. Tomás thanks him and promises nothing: he will still hear the Council of State and the military chiefs. On 26 September he dismisses Salazar; on the 27th, the successor takes office promising “continuity that is movement”.',
+          'Tomás dismisses Salazar on grounds of health on 26 September and appoints Marcelo Caetano after hearing the Council of State and the military chiefs. On the 27th, Caetano takes office promising “continuity that is movement”. This is the documented succession; Salazar does not intervene.',
       },
       nogueira: {
-        label: 'Tell Tomás to trust Franco Nogueira and the hard line on the overseas provinces.',
+        label: 'Alternate history: Tomás appoints Franco Nogueira and the hard line on the overseas provinces.',
+        aideLine: 'Mr President of the Republic, the Council of State and the military chiefs have been heard. Belém is ready to announce its decision.',
         outcome:
-          'Salazar tells Tomás that the overseas provinces cannot be handed over to soft hands: Franco Nogueira knows what must be defended. Tomás listens and keeps the name. On 26 September he dismisses Salazar and decides after hearing the generals; on the 27th, the successor takes office.',
+          'Alternate history: Tomás dismisses Salazar on grounds of health on 26 September and appoints Franco Nogueira after hearing the generals. On the 27th, Nogueira takes office with a programme of total resistance. This is not the documented appointment; Salazar does not intervene.',
       },
       silencio: {
-        label: 'Name no one: the State cannot have two owners.',
+        label: 'Tomás decides after the consultation, without fixing a name before hearing the Council of State.',
+        aideLine: 'Mr President of the Republic, the Council of State and the military chiefs have been heard. Belém is ready to announce its decision.',
         outcome:
-          'Salazar names no one. He says only that the Constitution has its rules and that Tomás knows what he is doing. On 26 September he is dismissed on grounds of health; on the 27th, the successor takes office. The empty chair is filled without his hand.',
+          'Tomás hears the Council of State and the military chiefs and makes the choice. On 26 September he dismisses Salazar on grounds of health; on the 27th, the successor takes office. Caetano is the documented course; Nogueira, Deslandes and Moreira are alternate history. Salazar does not intervene.',
       },
     },
     interlude: {
       days: 'The following week',
-      line: 'Mr President, Tomás has summoned the Council of State. The country waits for a name.',
+      line: 'Mr President of the Republic, the Council of State and the military chiefs have been heard. Belém is ready to announce its decision.',
     },
   },
   t24_primavera: {
@@ -1944,9 +1963,9 @@ export const EN_SCENES: Record<string, EnScene> = {
     eyebrow: 'Lisbon · 1969',
     dateLabel: '1969',
     blocks: [
-      '1969. The new President of the Council promises “continuity that is movement”. In October there are elections: the National Union opens its lists to independent candidates and a Liberal Wing is born — Sá Carneiro, Miller Guerra, Balsemão — speaking of liberties, of the press and of a revision of the Constitution.',
-      'Adriano Moreira governs with the credit of the 1961–62 reforms: the Liberal Wing looks at him with hope; the settlers and the generals, with distrust.',
-      'The new Government speaks of order and continuity, not of a Spring. The October elections are a formality; PIDE watches those who speak of liberties.',
+      '1969. The new Government promises continuity. In October there are elections: the National Union opens its lists to independent candidates and a Liberal Wing is born — Sá Carneiro, Miller Guerra, Balsemão — speaking of liberties, of the press and of a revision of the Constitution.',
+      'Alternate history: Adriano Moreira governs with the credit of the 1961–62 reforms: the Liberal Wing looks at him with hope; the settlers and the generals, with distrust.',
+      'Alternate history: the new Government speaks of order and continuity, not of a Spring. The October elections are a formality; PIDE watches those who speak of liberties.',
       'In the three theatres, the war continues. In Lisbon, part of the country believes that this time the opening is for real; another part prepares to close it.',
     ],
     choices: {
@@ -1976,30 +1995,33 @@ export const EN_SCENES: Record<string, EnScene> = {
     eyebrow: 'Lisbon · 1970',
     dateLabel: '1970',
     blocks: [
-      '1970. In July, Operation Gordian Knot takes more than eight thousand men to the Maconde plateau; in November, Mar Verde attacks Conakry. On 27 July Salazar dies in São Bento, never having known that he had been replaced; the funeral in Vimieiro is national.',
-      'Gordian Knot is presented as a victory: the three FRELIMO bases are found abandoned and the guerrillas fall back to Tete. Mar Verde frees 26 prisoners, but Sékou Touré survives and Cabral is out of the country; the OAU and the UN condemn.',
-      'Mr President, Mar Verde failed in what mattered most: Touré governs and Cabral lives. Guinea is not decided in Conakry; it is decided in the tabancas. Let me negotiate before the war eats us all.',
+      '1970. Operation Gordian Knot is ready to take more than eight thousand men to the Maconde plateau; Mar Verde is being studied for an attack on Conakry. On 27 July Salazar dies in São Bento, never having known that he had been replaced; the funeral in Vimieiro is national.',
+      'Gordian Knot is presented as a possible victory: the three FRELIMO bases may be found abandoned and the guerrillas may fall back to Tete. Mar Verde promises to free 26 prisoners, but Sékou Touré may survive and Cabral may be out of the country; the OAU and the UN already condemn the adventure.',
+      'Mr President, Mar Verde could fail in what mattered most: Touré governs and Cabral lives. Guinea is not decided in Conakry; it is decided in the tabancas. Let me negotiate before the war eats us all.',
     ],
     choices: {
       autorizar: {
         label: 'Authorise the great operations and present Gordian Knot as a victory.',
+        aideLine: 'Mr President of the Council, Gordian Knot has been authorised and Mar Verde remains in preparation. The General Staff awaits the reports; the country is preparing Salazar’s funeral in Vimieiro.',
         outcome:
           'Gordian Knot fills the newspapers and Mar Verde is a secret until it ceases to be one. The country believes in a victory; in Tete and in Conakry, the war continues. The foreign press speaks of isolation and adventure.',
       },
       limitar: {
         label: 'Limit the operations: no Mar Verde and containment in Mozambique.',
+        aideLine: 'Mr President of the Council, Mar Verde has been cancelled and Gordian Knot is limited to presence actions. The General Staff is preparing the new deployment in Mozambique.',
         outcome:
           'The Government cancels Mar Verde and limits Gordian Knot to presence actions. The OAU has no new crime to denounce; the generals speak of weakness and FRELIMO continues to establish itself in Tete.',
       },
       negociar: {
         label: 'Keep the operations, but give Spínola a green light to negotiate with the PAIGC.',
+        aideLine: 'Mr President of the Council, the operations continue, but Spínola has been given the green light to listen to Conakry. The talks are secret.',
         outcome:
           'Spínola receives discreet authorisation to listen to Conakry. The talks do not stop the war, but they open a door that, two years later, Senghor will try to walk through.',
       },
     },
     interlude: {
       days: 'Months later',
-      line: 'Mr President, Gordian Knot is on every front page. Spínola asks to speak about Guinea.',
+      line: 'Mr President of the Council, the dispatches on Gordian Knot and Mar Verde have arrived. The General Staff awaits instructions about the next deployment.',
     },
   },
   t26_lei_3_71: {
@@ -2070,7 +2092,7 @@ export const EN_SCENES: Record<string, EnScene> = {
     dateLabel: '1973',
     blocks: [
       '1973. On 20 January, Amílcar Cabral is assassinated in Conakry. In July, the British newspaper The Times publishes the missionaries’ reports on Wiriyamu. On 24 September, Guinea-Bissau declares independence unilaterally. In October, the oil shock shakes the economy.',
-      'Decree 353/73 of 13 July allows permanent-cadre officers to transfer to the career, threatening the captains. In September, 136 captains and subaltern officers meet at Alcáçovas. The Captains’ Movement is born.',
+      'Decree 353/73 of 13 July allows officers of the Special Officers Cadre (Q.E.O.) to enter the permanent cadre, threatening the captains. In September, 136 captains and subaltern officers meet at Alcáçovas. The Captains’ Movement is born.',
       'The Government can correct the injustice of the military career, repress the captains or deny Wiriyamu. Each path changes what remains of the regime.',
     ],
     choices: {
@@ -2101,7 +2123,7 @@ export const EN_SCENES: Record<string, EnScene> = {
     dateLabel: '1974',
     blocks: [
       '1974. In February, Spínola’s “Portugal and the Future” calls the military solution into question. In March, Costa Gomes and Spínola are dismissed; the Captains’ Movement widens. On 25 April, the MFA columns take to the streets and the Government falls in Lisbon without much resistance.',
-      'COMMUNIQUÉ OF THE ARMED FORCES MOVEMENT — “The Armed Forces Movement, in fulfilment of its programme, hands power to the National Salvation Junta. Law 7/74 opens the way to the independence of the provinces. The outgoing Government remains responsible for the acts committed up to today.”',
+      'COMMUNIQUÉ OF THE ARMED FORCES MOVEMENT — “The Armed Forces Movement, in fulfilment of its programme, hands power to the National Salvation Junta. The outgoing Government remains responsible for the acts committed up to today.”',
       'On 27 July, Law 7/74 recognises the provinces’ right to self-determination and independence. Algiers (26 August) and Lusaka (7 September) negotiate with the PAIGC and FRELIMO. The country enters a revolution that no one knows where it will end.',
     ],
     choices: {
@@ -2143,9 +2165,9 @@ export const EN_SCENES: Record<string, EnScene> = {
     ],
     choices: {
       governo_amplo: {
-        label: 'Broad Government, with the PCP and the whole democratic left.',
+        label: 'Broad Government, with the PCP, PS, PPD and MDP.',
         outcome:
-          'The provisional Government takes office with the PCP included and a left-wing majority. In Lisbon, workers applaud; the moderate barracks and the Catholic press speak of a “faction government”. The revolution gains a working-class base and enemies inside the State itself.',
+          'The provisional Government takes office with ministers from the PCP, PS, PPD and MDP. In Lisbon, workers applaud; the moderate barracks and the Catholic press speak of a “faction government”. The revolution gains social support and enemies inside the State itself.',
       },
       governo_moderado: {
         label: 'Moderate Government, without the PCP, with Spínola and the right.',
@@ -2158,6 +2180,10 @@ export const EN_SCENES: Record<string, EnScene> = {
           'The Government is born under military tutelage: MFA officers in the ministries, the parties in the background. The Junta rules by communiqué and within a few weeks politics turns into conspiracy between captains and generals. Many Portuguese begin to ask when they will be able to vote.',
       },
     },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, the Provisional Government has been formed. The parties and the barracks are already counting the places allotted to them.',
+    },
   },
   p30_majoria_silencio: {
     title: 'The silent majority',
@@ -2165,7 +2191,7 @@ export const EN_SCENES: Record<string, EnScene> = {
     dateLabel: 'The “silent majority”',
     blocks: [
       'Spínola appeals to the “silent majority”: he says the country is tired of demonstrations, strikes and slogans, and invites the Portuguese to gather in Lisbon in support of his presidency. The left-wing parties and the MFA respond with barricades in the streets; Spínola’s demonstrators cannot reach the centre.',
-      'Behind the scenes, there is talk of a show of force with generals loyal to the President. The Council of the Revolution closes ranks: either Spínola prevails or he is replaced by Costa Gomes. The country is two steps away from an open political crisis.',
+      'Behind the scenes, there is talk of a show of force with generals loyal to the President. The National Salvation Junta and MFA officers weigh their support: either Spínola prevails or he is replaced by Costa Gomes. The country is two steps away from an open political crisis.',
       'I am not against freedom: I am against the country being governed by the street. If this Government does not let me use the powers the Junta gave me, then someone tell me who rules Portugal.',
       'The cabinet braces for the longest night since April. The answer it gives will decide who leaves Belém Palace and who governs.',
     ],
@@ -2185,6 +2211,10 @@ export const EN_SCENES: Record<string, EnScene> = {
         outcome:
           'Spínola resigns from the Presidency on 30 September; Costa Gomes, an officer respected across all quarters of the MFA, takes office. The crisis closes without shots and without clear winners. Left and right continue to distrust each other — but the country has gained a few weeks to breathe.',
       },
+    },
+    interlude: {
+      days: 'The following morning',
+      line: 'Mr President, Belém woke to barricades and demonstrators. President Spínola wants to speak to you before noon.',
     },
   },
   p31_onze_marco: {
@@ -2214,14 +2244,18 @@ export const EN_SCENES: Record<string, EnScene> = {
           'Otelo and COPCON take control of the streets and workers’ commissions arm themselves. The moderate parties lose power; the Church denounces a “left-wing military dictatorship”; conservative military and retornados take refuge in clandestinity. The State is divided into forces each calls its own.',
       },
     },
+    interlude: {
+      days: 'Two days later',
+      line: 'Mr President, RAL 1 held out and Spínola fled to Spain. The country is asking how far we are going with the nationalisations.',
+    },
   },
   p31_pacto_eleicoes: {
     title: 'The Pact and the elections',
     eyebrow: 'Belém Palace · April 1975',
     dateLabel: 'The MFA–Parties Pact and the election',
     blocks: [
-      'On 11 April 1975, the MFA and the main parties sign a pact that subjects the future Constitution to the conquests of April and guarantees free elections to the Constituent Assembly on 25 April. The parties prepare their lists; the PCP, the PS, the PPD and the CDS fill the streets with posters; but the radical wing of the MFA still distrusts “bourgeois elections”.',
-      'The campaign is quick and enthusiastic: for the first time in fifty years, the Portuguese freely choose their deputies. But some propose postponing the vote and replacing it with popular assemblies, and others want to elect the Constituent Assembly without any pact with the military.',
+      'On 11 April 1975, the MFA and the main parties discuss a pact that would subject the future Constitution to the conquests of April and guarantee free elections for the Constituent Assembly on 25 April. The parties prepare their lists; the PCP, the PS, the PPD and the CDS fill the streets with posters; but the radical wing of the MFA still distrusts “bourgeois elections”.',
+      'The planned campaign is quick and enthusiastic: for the first time in fifty years, the Portuguese could freely choose their deputies. However, some propose postponing the vote and replacing it with popular assemblies, and others want to hold the Constituent Assembly without any pact with the military.',
       'Mr President, let the people vote. If the MFA and the parties believe in the freedom they proclaim, 25 April 1975 will be the test — and the people will know how to reward them with their confidence.',
       'The Government decides whether the pact applies, whether the vote is held without it, or whether the elections are postponed. The choice will echo in every ballot box — and in every barracks.',
     ],
@@ -2242,33 +2276,43 @@ export const EN_SCENES: Record<string, EnScene> = {
           'The elections are postponed “until the people are mature”; workers’ and soldiers’ commissions organise assemblies. The revolutionary left applauds; the PS, the PPD, the CDS and the Church denounce a coup. The United States and Europe speak of people’s democracy; in Lisbon, people begin counting who has weapons.',
       },
     },
+    interlude: {
+      days: 'A few days later',
+      line: 'Mr President, the posters are already in the streets. Mário Soares wants to know whether the elections will really take place on 25 April.',
+    },
   },
   p32_constituinte: {
-    title: 'The Constituent Assembly',
-    eyebrow: 'Constituent Assembly · 25 April 1975',
-    dateLabel: 'The day of the ballot box',
+    title: 'The Constituent Assembly and the mandate',
+    eyebrow: 'Lisbon · April 1975',
+    dateLabel: 'The vote and representation',
     blocks: [
+      'On 25 April 1975, the country discusses the vote for the Constituent Assembly and the future of the executive. The date is a decision point, not a guarantee of a result.',
       'On 25 April 1975, 91.7% of Portuguese voters go to the polls — the highest turnout ever. The PS is the most voted party, with 37.9%; the PPD obtains 26.4%, the PCP 12.5%, the CDS 7.6%. The result gives no majority to anyone and contradicts all those who said the country was communist or reactionary.',
-      'The Constituent Assembly opens in June. The PS claims the right to govern; the MFA and the PCP recall that the ballot box does not erase the conquests of April; the centre-right parties demand that the result be respected without tutelage. In the streets, the radical left speaks of “bourgeois democracy” and the Catholic right of “betrayal by the ballot box”.',
+      'The Constituent Assembly opens in June. The PS claims the mandate to form a Government; the executive remains provisional. The MFA and the PCP recall that the ballot box does not erase the conquests of April; the centre-right parties demand that the result be respected without tutelage. In the streets, the radical left speaks of “bourgeois democracy” and the Catholic right of “betrayal by the ballot box”.',
+      'Because the elections of 25 April 1975 were postponed, there is no electoral result to recognise. The popular assemblies take over the discussion of the mandate and the Constituent Assembly; the executive remains provisional and the calendar of the constitutional Government will have to be revised.',
       'Mr President, 91.7% of the Portuguese voted. Anyone who wants to govern against this result will have to explain why they asked for the vote. Our mandate is clear: freedom, bread and democracy.',
-      'The Government can respect the result, share power with the MFA and the PCP, or accept the vote while accelerating social reforms. The month of July will be decided in this choice.',
+      'The Government can prioritise the vote, share power with the MFA and the PCP, or accelerate social reforms with popular legitimacy. The decision defines the road to a legitimate Constituent Assembly and to a constitutional Government, without anticipating the result.',
     ],
     choices: {
       respeitar_urnas: {
-        label: 'Respect the result and give the Government to the most voted party.',
+        label: 'Prioritise the vote and recognise a democratic mandate.',
         outcome:
-          'The PS forms a Government with the mandate of the ballot box and opens talks with the PPD and the CDS. The right and the Church recognise the legitimacy of the result; the radical left speaks of betrayal of the revolution. The Portuguese political centre takes root — and the Constituent Assembly gains the authority to write the fundamental law.',
+          'The Government prioritises the vote and opens talks with the democratic parties. If the elections take place, the mandate of the most voted party is recognised; if they were postponed, the priority is to reconstitute a legitimate Constituent Assembly. The executive remains provisional and the formation of the constitutional Government depends on the electoral calendar.',
       },
       partilhar_poder: {
-        label: 'Share power with the MFA and the PCP, despite the result.',
+        label: 'Share power with the MFA and the PCP.',
         outcome:
-          'The Government includes MFA officers and communists despite the vote. The left stays inside the institutions; the PS, the PPD and the CDS denounce fraud and some of their members go into opposition. The ballot box was respected on paper — and contradicted in practice.',
+          'The Government includes MFA officers and communists in the institutional solution. The left stays inside the institutions; the democratic parties denounce a decision without a clear mandate. If there was a vote, the result is invoked in dispute; if the elections were postponed, this composition cannot be presented as the expression of a vote.',
       },
       aprofundar_revolucao: {
-        label: 'Accept the vote and press ahead quickly with social reforms.',
+        label: 'Accelerate social reforms with popular legitimacy.',
         outcome:
-          'The Government respects the result of the ballot box, but launches nationalisations and agrarian reform without waiting for the Constitution. The centre applauds democracy and is alarmed by the haste; the left criticises the slowness; the right speaks of a “Chilean road to communism”.',
+          'The Government launches nationalisations and agrarian reform without waiting for the Constitution, presenting them as a response to popular will. If there was a vote, it invokes the ballot; if the elections were postponed, it seeks legitimacy in the assemblies. The centre applauds democracy and is alarmed by the haste; the left criticises the slowness; the right speaks of a “Chilean road to communism”.',
       },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, the question of the vote and the mandate remains unresolved. The executive awaits instructions for the Constituent Assembly and for the Government’s calendar.',
     },
   },
   p32_descolonizacao: {
@@ -2276,7 +2320,10 @@ export const EN_SCENES: Record<string, EnScene> = {
     eyebrow: 'Lisbon quays · June–July 1975',
     dateLabel: 'The return',
     blocks: [
-      'Mozambique becomes independent on 25 June; Cape Verde on 5 July; São Tomé and Príncipe on 12 July. In Angola, the three movements prepare for the independence set for 11 November. At Lisbon’s airports and quays, families born in Africa disembark every day: officials, traders, teachers, children who have never seen Portugal.',
+      'The negotiations in Algiers and Lusaka opened a calendar of independence: Mozambique on 25 June, Cape Verde on 5 July and São Tomé and Príncipe on 12 July; Angola prepares for 11 November. At Lisbon’s airports and quays, families born in Africa disembark: officials, traders, teachers and children who have never seen Portugal.',
+      'The Government retained the overseas provinces until there were guarantees for the Portuguese, and the war continues. The planes and ships arriving in Lisbon bring families from different trajectories: there are retornados from territories already independent and others fleeing zones still in conflict. Nobody can declare decolonisation completed.',
+      'Consultation with the populations was chosen before negotiating, but it did not produce a commonly accepted calendar. There are proclamations of independence, disputes yet to be resolved and families fleeing war zones. Decolonisation remains contested and incomplete; retornados of different trajectories arrive at the quays of Lisbon.',
+      'The calendar of decolonisation remains open. At Lisbon’s airports and quays, families born in Africa disembark every day: officials, traders, teachers and children who have never seen Portugal.',
       'Estimates speak of hundreds of thousands of retornados — and they keep arriving. Many have lost home and job; some bring what they could; others arrive with nothing. The country, which still does not know quite what regime it will have, must decide how to receive them.',
       'Mr President, we ask not for charity: we ask for a roof, work and respect. We fought, we built, and now we are strangers in our own land. What the Government does for us will say what the Portugal of April is.',
       'A national reception plan costs money and patience; screening centres and camps keep order but humiliate; leaving everything to families and to the misericórdias is the easiest — and the one that marks a generation most.',
@@ -2298,6 +2345,10 @@ export const EN_SCENES: Record<string, EnScene> = {
           'The State washes its hands: families, parishes and misericórdias do what they can. Many retornados sleep in boarding houses, garages and relatives’ homes; others leave for France. In the neighbourhoods of the North and the Lisbon outskirts, a resentment begins to grow that radical right-wing groups will capitalise on.',
       },
     },
+    interlude: {
+      days: 'The following week',
+      line: 'Mr President, the planes from Luanda keep arriving. There are families at the airport waiting for a place to sleep.',
+    },
   },
   p33_verao_quente: {
     title: 'The Hot Summer',
@@ -2305,7 +2356,7 @@ export const EN_SCENES: Record<string, EnScene> = {
     dateLabel: 'The Hot Summer',
     blocks: [
       'The summer of 1975 is the hottest in Portuguese political memory. In the North and Centre, headquarters of the PCP, the radical left and newspapers are attacked and burned; in Aveiro, Guimarães, Famalicão and Fafe there are deaths. Responsibility is attributed to clandestine anti-communist groups — with no proven single command, but with local convoys, support from parts of the clergy and contacts with foreign countries.',
-      'On 19 July, Fonte Luminosa fills with anti-communist demonstrators; on 10 August, Braga holds a huge march against “communism”. In the Army, the Document of the Nine (8 August) proposes a pluralist exit; Vasco Gonçalves falls at the end of the month and, in September, the Sixth Provisional Government under Pinheiro de Azevedo takes office.',
+      'The PS left the Fourth Provisional Government on 10 July and the PPD on 17 July. Fonte Luminosa fills with demonstrators on 19 July; Braga holds a huge march against “communism” on 10 August. In the Army, the Document of the Nine (8 August) proposes a pluralist exit; Vasco Gonçalves falls at the end of the month and, in September, the Sixth Provisional Government under Pinheiro de Azevedo takes office.',
       '«The country is divided between the fear of revolution and the fear of reaction. Anyone who wants to govern must choose which fear to fight first — and with what means.» — confidential report of the Presidency of the Republic',
       'The Government can defend democratic legality and protect all parties, impose a state of emergency and occupy the conflict zones militarily, or mobilise workers and the left against “reaction”. The autumn will depend on this choice.',
     ],
@@ -2326,89 +2377,117 @@ export const EN_SCENES: Record<string, EnScene> = {
           'Workers’ commissions and left-wing militias organise across the country; they answer attacks with occupations, pickets and violence. The Catholic North and the retornados feel even more besieged; moderate barracks begin to prepare a solution by force. The Hot Summer turns into street war.',
       },
     },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, party headquarters are burning in the North and the Government of Vasco Gonçalves is hanging by a thread. The Nine have already circulated their document.',
+    },
   },
   p33_25_novembro: {
     title: '25 November',
     eyebrow: 'Monsanto Air Region · 25 November 1975',
     dateLabel: 'Lisbon, the night of 25 November',
     blocks: [
-      'On 25 November 1975, about a thousand paratroopers from Tancos occupy the Monsanto Air Region and other air bases. It is an attempted coup by the military left, supported by radical units and COPCON. Costa Gomes declares a state of siege in the Lisbon region and authorises a response; officers of the Group of the Nine, with Ramalho Eanes among them, regain control.',
-      'For hours, Lisbon fears civil war. Radio stations split, barracks barricade themselves, the parties call for calm. The attempted coup fails; the paratroopers surrender. In the following days, Otelo and Fabião are removed, COPCON is dissolved and the Sixth Government resumes its functions. The radical left loses; the moderates win — and with them the possibility of the 1976 Constitution.',
-      'They told us we were going to save the revolution from a right-wing coup. When we realised we were taking air bases against our own chief, it was already too late. Nobody fired a shot at us; the President’s word was enough and the whole Army ended up on the other side.',
+      'On 25 November 1975, about a thousand paratroopers from Tancos occupy the Monsanto Air Region and other air bases. It is an attempted coup by the military left, supported by radical units and COPCON. Costa Gomes declares a state of siege in the Lisbon region and authorises a response; officers of the Group of the Nine prepare their intervention while the radical units assess their support.',
+      'For hours, Lisbon fears civil war. Radio stations split, barracks barricade themselves and the parties call for calm. The outcome depends on the Government’s response and the balance of force between moderate officers and the mutineers; no result can be treated as settled before the decision.',
+      'They told us we were going to save the revolution from a right-wing coup. When we realised we were taking air bases against our own chief, the crisis was still undecided. I do not know how this crisis will end; I only know that the officers have to decide quickly.',
       'The Government must choose how to answer 25 November: support the solution of the Group of the Nine and legality; negotiate a political exit with the mutineers; or side with the radical coup.',
     ],
     choices: {
       nove_vitoria: {
         label: 'Support the Group of the Nine and democratic legality.',
+        aideLine:
+          'Mr President, the officers of the Nine regain control of Lisbon. The paratroopers surrender and COPCON is being dissolved; the Government resumes its functions.',
         outcome:
           '25 November closes the radical PREC. Otelo is removed, COPCON is dissolved, the Government resumes its functions and the road to the 1976 Constitution stands open. The revolutionary left accuses the Nine of a moderate coup; the majority of the country, weary of violence, breathes. Portugal can now choose between pluralist democracy and new authoritarian temptations.',
       },
       negociar_25: {
         label: 'Negotiate a political exit with the mutineers, without winners.',
+        aideLine:
+          'Mr President, the Government is negotiating the surrender of the paratroopers. There are no clear winners: COPCON and the radical units keep influence and the agreement remains fragile.',
         outcome:
           'The Government negotiates the surrender of the paratroopers in exchange for guarantees for the radical military. Bloodshed is avoided, but nobody is truly defeated: COPCON and the radical units keep influence, the moderates distrust, and the country is left with a fragile agreement that pushes the decision to the Constituent Assembly.',
       },
       apoiar_radicais: {
         label: 'Support the radical military and the revolution against the Nine.',
+        aideLine:
+          'Mr President, the Government sided with the mutineers. Otelo and COPCON retain the lead, moderate officers have been removed and the Nine do not control Lisbon.',
         outcome:
           'The Government sides with the mutineers and 25 November wins. Otelo and COPCON take the lead; moderate officers are removed and the Group of the Nine dismantled. The country wakes up with a revolutionary power that promises bread and socialism — and with half the Army, the Church and the middle classes against it. Civil war draws closer.',
       },
     },
+    interlude: {
+      days: 'The following morning',
+      line: 'Mr President, the situation at the bases is still being verified. The Government has to decide how to answer 25 November before the crisis closes.',
+    },
   },
   p34_constituicao: {
     title: 'The Constitution',
-    eyebrow: 'Palace of São Bento · 2 April 1976',
-    dateLabel: 'The Constitution of the Republic',
+    eyebrow: 'Palace of São Bento · April 1976',
+    dateLabel: 'The constitutional text and the future of the Government',
     blocks: [
+      'In April 1976, the constitutional text returns to the centre of political life. Its approval, the vote and the formation of the Government are linked decisions, but none can be treated as settled before each choice.',
       'On 2 April 1976, the Constituent Assembly approves the Constitution of the Portuguese Republic. In the corridors of São Bento, deputies of every party crowd together and accuse one another; the final text is a difficult compromise between pluralist democracy and the conquests of April: popular sovereignty, fundamental rights, universal suffrage — and also nationalisations, agrarian reform and workers’ rights as “irreversible conquests”.',
+      'Because the elections of 1975 were postponed, there is no Constituent Assembly elected in that ballot. The constitutional text is discussed by parties, movements and popular assemblies, without its approval being presented as the result of a vote that did not occur.',
       'The text enters into force on 25 April 1976, two years after the revolution. But the Constitution can still be read in three ways: as a pact of compromise between parties and Army; as a programme of transition to socialism; or as a conservative brake on nationalisations and agrarian reform.',
+      'Without an elected Constituent Assembly, the text cannot be treated as approved or enter into force through that ballot. The text remains under debate in three readings: a compromise pact, a programme of transition to socialism, or a conservative brake on nationalisations and agrarian reform.',
       'Madam President, this Constitution is not the one each party wanted — it is the one the country managed to achieve. If we keep it, Portugal will have democracy; if we use it as a trench, we will once again be ruled by revolution or by order.',
-      'The Government prepares its position on the text and its own political future. What it decides will weigh on the first truly free election in fifty years.',
+      'The Government prepares its position on the text and its political future. The historical calendar for the First Constitutional Government is 23 July 1976, not April; its formation depends on the vote and the result.',
     ],
     choices: {
       constituicao_compromisso: {
         label: 'Defend the compromise text: pluralist democracy and the conquests of April.',
         outcome:
-          'The Government commits to the approval of the text produced by the Constituent Assembly and presents it to the country as a national pact. The PS, the PPD and the CDS recognise its legitimacy; the PCP regrets that it does not go further; the radical military speak of “bourgeois legality”. The Constitution is in a position to be upheld.',
+          'The Government defends a compromise text between pluralist democracy and the conquests of April and seeks a legitimate Constituent Assembly to approve it. If the vote occurred, it presents the text as a national pact; if the elections were postponed, it makes public the need to reconstitute representation. The PS, the PPD and the CDS can recognise its legitimacy; the PCP and the radical military disagree about the scope of the text.',
       },
       constituicao_revolucionaria: {
         label: 'Impose a Constitution of transition to socialism.',
         outcome:
-          'The text is rewritten to enshrine popular power and the transition to socialism. The radical left celebrates; the centre and the right denounce a party Constitution; Western chancelleries turn off the tap. The law becomes a trench, not a pact.',
+          'The Government seeks to impose a text of transition to socialism and enshrine popular power. If there is a legitimate Constituent Assembly, the text will be submitted to a vote; if the elections were postponed, the transition will be discussed in the assemblies. The radical left celebrates; the centre and the right denounce a party Constitution; Western chancelleries turn off the tap.',
       },
       constituicao_revisao: {
         label: 'Revise the text to halt nationalisations and agrarian reform.',
         outcome:
-          'The Government imposes a revision that returns property and limits nationalisations and agrarian reform. The Church and the retornados applaud; the left speaks of a constitutional coup and the PCP leaves the Assembly. Economic order improves, but the Constitution is born with a war of legitimacy inside it.',
+          'The Government seeks to revise the text to return property and limit nationalisations and agrarian reform. If there is a legitimate Constituent Assembly, it will submit the revision to a vote; if the elections were postponed, the revision will be limited to institutional debate. The Church and the retornados applaud; the left speaks of a constitutional coup and the PCP leaves the Assembly. Economic order improves, but the Constitution is born with a war of legitimacy inside it.',
       },
+    },
+    interlude: {
+      days: 'Days later',
+      line: 'Mr President, the text of the Constitution remains under discussion. There is still to decide how to apply it and what the calendar of the constitutional Government will be — if the vote allows, the reference date for the First Constitutional Government is 23 July 1976, not April.',
     },
   },
   p34_eleicoes_1976: {
     title: '25 April 1976',
     eyebrow: 'Lisbon · 25 April 1976',
-    dateLabel: 'The first anniversary after the Constitution',
+    dateLabel: 'The date of the vote and the institutional future',
     blocks: [
+      'On 25 April 1976, the country discusses the vote and the institutional future. The date can be used to hold elections or to decide how to redo an electoral calendar; the result is not given as settled.',
       'On 25 April 1976, Portugal votes in the first free legislative elections in fifty years. The country fills with posters, rallies and debates; the retornados queue to register; women vote en masse. The PS wins without an absolute majority; the PPD, the CDS and the PCP enter Parliament. On 27 June, Ramalho Eanes is elected President of the Republic.',
-      'But democracy is not yet guaranteed: the Council of the Revolution keeps powers of veto, moderate and radical military continue to compete for influence, and some propose a strong President to “put order” in the country. Does the Government come out of the ballot box — or remain under the tutelage of those who hold the weapons?',
-      'Mr President, my sword is at the service of the Constitution and of the popular vote. An Army that respects itself does not govern: it guarantees that the elected Government can govern. If so, Portugal will have a democracy; if not, it will have only another form of authoritarianism.',
-      'The Government decides how to close the cycle opened in 1961: handing power to the elected, keeping military tutelage, or strengthening the Presidency and the power of the barracks.',
+      'Because the elections of 1975 were postponed, 25 April 1976 is only a decision date about the vote. There is no PS electoral result to recognise and no completed electoral calendar; the country discusses how to redo representation.',
+      'The executive remains provisional after the ballot box. On 23 July 1976, Mário Soares takes office as Prime Minister and forms the First Constitutional Government, the first constitutional Government after the elections. But democracy is not yet guaranteed: the Council of the Revolution keeps powers of veto, moderate and radical military continue to compete for influence, and some propose a strong President to “put order” in the country. Does the Government come out of the ballot box — or remain under the tutelage of those who hold the weapons?',
+      'The executive remains provisional and the calendar of the constitutional government will have to be revised. Because the 1975 vote was postponed, no executive can be treated as formed on the basis of that cycle; democracy continues to depend on a valid decision and its application.',
+      'Mr President, my sword is at the service of the Constitution and of the popular vote. An Army that respects itself does not govern: it guarantees that a Government arising from a valid vote can govern. If so, Portugal will have a democracy; if not, it will have only another form of authoritarianism.',
+      'The Government decides how to close the cycle opened in 1961: prioritising the vote, keeping military tutelage, or strengthening the Presidency and the power of the barracks. The formation of a constitutional executive depends on a valid vote and its result.',
     ],
     choices: {
       eleicoes_1976: {
         label: 'Accept the elections and hand the Government to the winner.',
         outcome:
-          'The elected Government takes office and governs without tutelage; the Council of the Revolution loses powers; the defeated parties accept the result. On 25 April 1976, Portugal closes the cycle opened in 1961 with genuine elections. Democracy is fragile, indebted and surrounded by wounds — but it belongs to the Portuguese.',
+          'The Government opens the way to the vote and to transferring power. If the elections take place, the winner forms the executive and the Council of the Revolution loses powers; if they were postponed, the priority is to set a valid calendar, without treating a government as formed on the basis of a nonexistent vote. Democracy will be fragile and will depend on the application of institutions.',
       },
       tutela_militar: {
         label: 'Keep the Council of the Revolution as tutor of the Government.',
         outcome:
-          'The elected Government governs with a Council of the Revolution that can veto laws and dismiss ministers. The left tolerates it; the centre and the right speak of a “façade democracy”. The elections took place, but power still passes through barracks and military offices.',
+          'The Government tries to keep the Council of the Revolution as tutor of the executive. If there are elections, the vote will be limited by powers of veto and dismissal of ministers; if they were postponed, tutelage applies to the provisional executive. The left tolerates it; the centre and the right speak of a “façade democracy”.',
       },
       presidente_forte_1976: {
         label: 'Strengthen the Presidency and military power to “stabilise” the country.',
         outcome:
-          'The new President receives exceptional powers and governs with a militarised executive; the parties continue to exist, but they know the last word belongs to Belém. Order returns to the streets and the economy stabilises; Portuguese democracy is born with a tutor — and part of the country will never forgive it.',
+          'The new President receives exceptional powers and governs with a militarised executive. If there is a valid vote, the parties know that the last word may remain in Belém; if the vote is postponed, the regime becomes even more tutelary. Order returns to the streets, but part of the country will never forgive this solution.',
       },
+    },
+    interlude: {
+      days: 'Weeks later',
+      line: 'Mr President, the calendar of the vote and the form of the Government are still to be decided.',
     },
   },
   priv_t0: {
@@ -3091,7 +3170,7 @@ export const EN_SCENES: Record<string, EnScene> = {
   },
   priv_t22: {
     title: 'The room at Estoril',
-    eyebrow: 'Forte de Santo António · Estoril',
+    eyebrow: 'Santo António Fort · Estoril',
     dateLabel: 'August 1968',
     blocks: [
       'August 1968. After the fall from the chair on the veranda, Salazar insists on staying at Estoril. D. Emília has brought the soup in a thermos; Dr. Antero has turned up by car, his leather case under his arm.',
@@ -3554,7 +3633,7 @@ export const EN_ENDINGS: Record<EndingId, { kicker: string; title: string; parag
     ],
     seeds: [
       'Decolonisation and democracy: the 1975 Constituent Assembly and the Portugal born after 1974.',
-      'The empire of 1961 ends in 1975, with independence for Angola, Mozambique, Guinea, Cape Verde, São Tomé and Timor.',
+      'The empire of 1961 ends in 1975, with independence for Angola, Mozambique, Cape Verde, São Tomé and Timor.',
       'The wounds of thirteen years of war — the dead, the emigrants, the retornados — mark the decades that follow.',
     ],
   },
@@ -3614,7 +3693,7 @@ export const EN_ENDINGS: Record<EndingId, { kicker: string; title: string; parag
     kicker: 'End · Book VI · 1976',
     title: 'The Republic of Carnations',
     paragraphs: [
-      '1976. On 2 April the Constituent Assembly approves the Constitution of the Portuguese Republic; on 25 April, two years after 25 April 1974, it enters into force and the country votes in the first free legislative elections in fifty years. The PS wins; in June, Ramalho Eanes is elected President. The cycle opened in 1961 closes in a pluralist democracy, with the conquests of April — nationalisations, agrarian reform, workers’ rights — written into law.',
+      '1976. On 2 April the Constituent Assembly approves the Constitution of the Portuguese Republic; on 25 April, two years after 25 April 1974, it enters into force and the country votes in the first free legislative elections in fifty years. The PS wins; in June, Ramalho Eanes is elected President. The executive remains provisional until 23 July 1976, when Mário Soares forms the First Constitutional Government. The cycle opened in 1961 closes in a pluralist democracy, with the conquests of April — nationalisations, agrarian reform, workers’ rights — written into law.',
       'It was not a clean transition: there was violence in the Hot Summer, houses and offices destroyed, deaths, a 25 November on the edge of civil war, hundreds of thousands of retornados arriving from the independent provinces. Portuguese democracy is born with these wounds — and with the stubbornness of those who, in 1975, chose legality over the victory of a faction.',
     ],
     seeds: [
@@ -3679,7 +3758,7 @@ export const EN_ENDINGS: Record<EndingId, { kicker: string; title: string; parag
 
 export const EN_SUCCESSORS: Record<SuccessorId, { kicker: string; title: string; paragraphs: string[]; seeds: string[] }> = {
   caetano: {
-    kicker: 'The successor · continuity',
+    kicker: 'Documented succession · continuity',
     title: 'President of the Council · 27 September 1968',
     paragraphs: [
       'On 26 September 1968, Américo Tomás dismisses Salazar on grounds of health and appoints Marcelo Caetano, law professor, former rector and member of the Council of State. On the 27th, Caetano takes office promising “continuity that is movement” and a Government of “ordinary men”.',
@@ -3692,10 +3771,10 @@ export const EN_SUCCESSORS: Record<SuccessorId, { kicker: string; title: string;
     ],
   },
   moreira: {
-    kicker: 'The successor · reform with continuity',
-    title: 'President of the Council · 27 September 1968',
+    kicker: 'Alternate history · reform with continuity',
+    title: 'Alternate history · President of the Council · 27 September 1968',
     paragraphs: [
-      'After consulting the Council of State and the military chiefs, Américo Tomás chooses Adriano Moreira — the Overseas Minister who survived the battles of 1961–62 and whom the country identifies with social reform and the promise of progressive autonomy. On 27 September 1968, Moreira takes office with a mandate to reform without breaking.',
+      'Alternate history: after consulting the Council of State and the military chiefs, Américo Tomás chooses Adriano Moreira — the Overseas Minister who survived the battles of 1961–62 and whom the country identifies with social reform and the promise of progressive autonomy. On 27 September 1968, Moreira takes office with a mandate to reform without breaking.',
       'The new President of the Council inherits the Estado Novo and the three fronts, but also the credit of the reforms he made and the memory of not yielding to the settlers and the generals. PIDE and Tomás watch him; Salazar stays in São Bento, fed a fake newspaper telling him he still governs, until his death on 27 July 1970.',
     ],
     seeds: [
@@ -3705,10 +3784,10 @@ export const EN_SUCCESSORS: Record<SuccessorId, { kicker: string; title: string;
     ],
   },
   nogueira: {
-    kicker: 'The successor · the closed fist',
-    title: 'President of the Council · 27 September 1968',
+    kicker: 'Alternate history · the closed fist',
+    title: 'Alternate history · President of the Council · 27 September 1968',
     paragraphs: [
-      'The generals and the hardline wing impose on Américo Tomás the name of Alberto Franco Nogueira, Foreign Minister since 1961, the voice of “proudly alone” and an implacable opponent of any understanding with the UN or the movements. On 27 September 1968, Nogueira takes office with a programme of total resistance.',
+      'Alternate history: the generals and the hardline wing impose on Américo Tomás the name of Alberto Franco Nogueira, Foreign Minister since 1961, the voice of “proudly alone” and an implacable opponent of any understanding with the UN or the movements. On 27 September 1968, Nogueira takes office with a programme of total resistance.',
       'The new President of the Council governs with the Army, PIDE and the National Union, without a single political opening. The war continues on three fronts and the country deepens its isolation, leaning on South Africa and Rhodesia. Salazar stays in São Bento, fed a fake newspaper telling him he still governs, until his death on 27 July 1970.',
     ],
     seeds: [
@@ -3718,10 +3797,10 @@ export const EN_SUCCESSORS: Record<SuccessorId, { kicker: string; title: string;
     ],
   },
   deslandes: {
-    kicker: 'The successor · military tutelage',
-    title: 'President of the Council of a national salvation junta · 27 September 1968',
+    kicker: 'Alternate history · military tutelage',
+    title: 'Alternate history · President of the Council of a national salvation junta · 27 September 1968',
     paragraphs: [
-      'Lacking confidence in a Government that has lost the streets and the barracks, the military chiefs block Caetano’s path. Américo Tomás, with no viable alternative, calls on General Venâncio Deslandes — Chief of the General Staff — to lead a “national salvation junta” with PIDE and the ultras. On 27 September 1968, Deslandes takes office.',
+      'Alternate history: lacking confidence in a Government that has lost the streets and the barracks, the military chiefs block Caetano’s path. Américo Tomás, with no viable alternative, calls on General Venâncio Deslandes — Chief of the General Staff — to lead a “national salvation junta” with PIDE and the ultras. On 27 September 1968, Deslandes takes office.',
       'The new Government promises order, austerity and military victory. It rules by military decree, with the country on three fronts and an officer corps divided between obeying and plotting. Salazar stays in São Bento, fed a fake newspaper telling him he still governs, until his death on 27 July 1970.',
     ],
     seeds: [
@@ -3750,11 +3829,29 @@ export function briefingInLang(
   return { briefing: merged, translated: true };
 }
 
+export function interludeInLang(
+  scene: SceneDef,
+  lang: Lang,
+  fallback: { days: string; line: string },
+): { days: string; line: string; translated: boolean } {
+  const en = lang === 'en' ? EN_SCENES[scene.id]?.interlude : undefined;
+  const days = lang === 'en' ? en?.days ?? scene.daysLater ?? fallback.days : scene.daysLater ?? fallback.days;
+  return {
+    days,
+    line: lang === 'en' ? en?.line ?? fallback.line : fallback.line,
+    translated: lang === 'pt' || Boolean(en),
+  };
+}
+
 export function sceneInLang(scene: SceneDef, lang: Lang): { scene: SceneDef; translated: boolean; interlude?: { days: string; line: string } } {
   const en = lang === 'en' ? EN_SCENES[scene.id] : undefined;
   if (!en) return { scene, translated: lang === 'pt' };
   if (en.blocks.length !== scene.blocks.length) return { scene, translated: false };
-  const blocks = scene.blocks.map((b, i) => ({ ...b, text: en.blocks[i], speaker: b.kind === 'speech' ? b.speaker : b.speaker }));
+  const blocks = scene.blocks.map((b, i) => ({
+    ...b,
+    text: en.blocks[i],
+    ...(b.role ? { role: roleInLang(b.role, lang) } : {}),
+  }));
   const choices = scene.choices.map((c) => {
     const ec = en.choices[c.id];
     return ec ? { ...c, label: ec.label, outcome: ec.outcome, aideLine: ec.aideLine ?? c.aideLine } : c;
@@ -3790,20 +3887,57 @@ export function requirementTextInLang(op: OperationDef, lang: Lang, base: (op: O
   return parts.join(' · ');
 }
 
+const EN_PREC_DYNAMIC_TEXT: Record<string, string> = {
+  [PREC_POSTPONED_ELECTION_PARAGRAPH]:
+    '1976. The decision to postpone the 1975 elections was recorded: there was no elected Constituent Assembly in that ballot and no PS result to recognise. The constitutional cycle remains open and the Government’s calendar will have to be revised.',
+  [PREC_POSTPONED_ELECTION_SECOND]:
+    'No constitutional Government of 1976 can be treated as formed on the basis of that cycle. Democracy will depend on valid representation and the application of institutions, not on a result that does not exist.',
+  [PREC_POSTPONED_PRESIDENCY_SEED]:
+    'The 1975 vote was postponed; the electoral calendar and the formation of a constitutional executive remain to be defined.',
+  [PREC_OVERSEAS_ALTERNATIVE_SEEDS.retained]:
+    'The decision to retain the overseas provinces keeps the war going and prevents decolonisation from being declared completed; the retornados come from different trajectories.',
+  [PREC_OVERSEAS_ALTERNATIVE_SEEDS.referendum]:
+    'Consultation with the populations was chosen, but did not produce a commonly accepted calendar; decolonisation remains contested and incomplete.',
+};
+
 export function endingInLang(def: EndingDef, id: EndingId, lang: Lang): { ending: EndingDef; translated: boolean } {
   if (lang === 'en' && EN_ENDINGS[id]) {
     const en = EN_ENDINGS[id];
-    const extraParagraphs = def.paragraphs.slice(en.paragraphs.length);
-    const extraSeeds = def.seeds.slice(en.seeds.length);
+    const ptPrec = Object.prototype.hasOwnProperty.call(PREC_ENDINGS, id)
+      ? PREC_ENDINGS[id as keyof typeof PREC_ENDINGS]
+      : undefined;
+    if (!ptPrec) {
+      const extraParagraphs = def.paragraphs.slice(en.paragraphs.length);
+      const extraSeeds = def.seeds.slice(en.seeds.length);
+      return {
+        ending: {
+          ...def,
+          kicker: en.kicker,
+          title: en.title,
+          paragraphs: [...en.paragraphs, ...extraParagraphs],
+          seeds: [...en.seeds, ...extraSeeds],
+        },
+        translated: extraParagraphs.length === 0 && extraSeeds.length === 0,
+      };
+    }
+
+    let fullyTranslated = true;
+    const translate = (text: string, index: number, ptBase: string[], enBase: string[]): string => {
+      if (ptBase[index] === text && enBase[index]) return enBase[index];
+      const translated = EN_PREC_DYNAMIC_TEXT[text];
+      if (translated) return translated;
+      fullyTranslated = false;
+      return text;
+    };
     return {
       ending: {
         ...def,
         kicker: en.kicker,
         title: en.title,
-        paragraphs: [...en.paragraphs, ...extraParagraphs],
-        seeds: [...en.seeds, ...extraSeeds],
+        paragraphs: def.paragraphs.map((text, i) => translate(text, i, ptPrec.paragraphs, en.paragraphs)),
+        seeds: def.seeds.map((text, i) => translate(text, i, ptPrec.seeds, en.seeds)),
       },
-      translated: extraParagraphs.length === 0 && extraSeeds.length === 0,
+      translated: fullyTranslated,
     };
   }
   return { ending: def, translated: lang === 'pt' };
@@ -3841,6 +3975,29 @@ export const EN_ROLES: Record<string, string> = {
   'Pároco no Norte · grupo de sacerdotes': 'Parish priest in the North · group of priests',
   'Chefe do Estado-Maior do Exército': 'Chief of the Army General Staff',
   'Chefe de Gabinete': 'Chief of Staff',
+  'Secretária particular': 'Private secretary',
+  'Ministro da Defesa Nacional': 'Minister of National Defence',
+  'Subsecretário de Estado da Administração Ultramarina': 'Under-Secretary of State for Overseas Administration',
+  'Ministro do Ultramar': 'Minister for Overseas Territories',
+  'Professor do Instituto Superior de Estudos Ultramarinos': 'Professor at the Higher Institute of Overseas Studies',
+  'Oficial do Exército em Angola, de licença': 'Army officer in Angola, on leave',
+  'Reitor da Universidade de Lisboa': 'Rector of the University of Lisbon',
+  'Associação Comercial de Angola · parecer entregue ao Ministério': 'Angola Commercial Association · opinion submitted to the Ministry',
+  'Médico e amigo de Coimbra': 'Doctor and friend from Coimbra',
+  'Chefe do Estado-Maior-General das Forças Armadas': 'Chief of the General Staff of the Armed Forces',
+  'Porta-voz dos que chegam das províncias': 'Spokesperson for those arriving from the provinces',
+  'Testemunho citado no relatório reservado': 'Testimony quoted in the confidential report',
+  'Intervenção na Assembleia': 'Intervention in the Assembly',
+  'Governanta da residência de São Bento': 'Housekeeper at the São Bento residence',
+  'Secretária do Presidente do Conselho': 'Secretary to the President of the Council',
+  'Motorista do Presidente do Conselho': 'Driver of the President of the Council',
+  'Porta-voz da Causa do Rei': 'Spokesperson for the Cause of the King',
+  'Pároco no Porto': 'Parish priest in Oporto',
+  'Presidente da Associação de Colonos de Nova Lisboa': 'President of the Nova Lisboa Settlers’ Association',
+  'Advogada, porta-voz da Frente Democrática': 'Lawyer, spokesperson for the Democratic Front',
+  'Líder da Liga da Nação': 'Leader of the League of the Nation',
+  'Porta-voz do movimento cívico do Norte': 'Spokesperson for the civic movement in the North',
+  'Operária metalúrgica, porta-voz do plenário': 'Metalworker, spokesperson for the plenary',
 };
 
 export function roleInLang(role: string, lang: Lang): string {
@@ -5653,7 +5810,7 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
     title: 'The captains and Decree 353/73',
     summary: 'Decide whether the Government corrects the captains’ career or represses them.',
     letter: [
-      'Mr President, Decree 353/73 put permanent-service officers ahead of the captains. My comrades are furious — and it is not about politics: it is about justice.',
+      'Mr President, Decree 353/73 allows Q.E.O. officers to enter the permanent cadre and affects the captains’ career. My comrades are furious — and it is not about politics: it is about justice.',
       'Revise the decree. If you order the arrest of those who complain, no one in Lisbon will know whom to trust when the hour comes.',
     ],
     options: {
@@ -5774,19 +5931,19 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
     },
   },
   req_prec_resultados: {
-    title: 'The result at the ballot box',
-    summary: 'The PS won the Constituent Assembly with 37.9%; decide how to govern with the mandate of the ballot box.',
+    title: 'The mandate and the Constituent Assembly',
+    summary: 'Organise representation and the road to a constitutional Government without anticipating the result.',
     letter: [
-      'Mr President, 91.7% of the Portuguese voted on 25 April. The PS was the most voted party and claims the right to govern according to the result; the PPD and the CDS also have seats. The PCP and the MFA say that the ballot box cannot erase the conquests of the revolution.',
-      'If the Government respects the vote, the Constituent Assembly gains authority and democracy is born with roots. If it shares power with the MFA and the Communists against the result, or governs with a popular front, the revolution radicalises — and the centre and the right feel robbed.',
+      'Mr President, if the elections of 25 April 1975 take place, the PS may claim the mandate according to the result; if they were postponed, the popular assemblies will have to assume that role. The PPD, the CDS, the PCP and the MFA disagree about how to legitimise the Constituent Assembly.',
+      'If there is a ballot, the constitutional Government will only be formed after the 1976 elections; if the vote is postponed, the calendar will have to be revised. The executive remains provisional in both cases, and the conquests of April cannot be erased by a partisan decision.',
     ],
     options: {
       governar_ps: {
-        label: 'Govern according to the electoral result, with the PS at the head',
-        letterTitle: 'The PS governs with the mandate of the ballot box',
+        label: 'Prioritise the vote and prepare the constitutional Government',
+        letterTitle: 'The vote and the mandate',
         letterParagraphs: [
-          'Mr President, the Government adopted the PS programme and opened negotiations with the PPD and the CDS. The radical left speaks of betrayal of the revolution; the centre breathes.',
-          'The Constituent Assembly will write the Constitution with its eyes on the electorate. It is the slowest road — and the only one that gives legitimacy to what comes after.',
+          'Mr President, the Government prioritises the vote and opens talks with the democratic parties. If the elections take place, the mandate of the most voted party will be recognised; if they were postponed, the priority will be to reconstitute a legitimate Constituent Assembly.',
+          'The executive remains provisional. The Constituent Assembly will write the Constitution with the electorate in mind; the formation of the constitutional Government will depend on the electoral calendar.',
         ],
       },
       partilhar: { label: 'Share power with the MFA and the PCP' },
@@ -5795,9 +5952,9 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
   },
   req_prec_retornados: {
     title: 'Hundreds of thousands on their way home',
-    summary: 'Housing, work and documents for those arriving from the independent provinces.',
+    summary: 'Housing, work and documents for those arriving from the provinces and from transition zones.',
     letter: [
-      'Mr President, planes and ships arrive every day from Luanda, Lourenço Marques and Bissau. People born in Africa who do not know Lisbon, who lost home, job and country in a week. Estimates speak of hundreds of thousands — and they will keep arriving until decolonisation ends.',
+      'Mr President, planes and ships arrive every day from Luanda, Lourenço Marques and Bissau. People born in Africa who do not know Lisbon, who lost home, job and country in a week. Estimates speak of hundreds of thousands — and they will keep arriving until the calendar of decolonisation is resolved.',
       'A national reception plan gives them shelter and work, but costs millions and stirs the country. Screening camps save money and keep order, at the cost of yet another wound. Leaving everything to families and charitable societies is the cheapest — and the cruellest.',
     ],
     options: {
@@ -5806,7 +5963,7 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
         letterTitle: 'The retornados have shelter and work',
         letterParagraphs: [
           'Mr President, reception centres operate in Lisbon, Oporto and Setúbal; there are documents, temporary housing and work in public works. Many still wait, but they are no longer alone.',
-          'In schools there are children who arrived from Angola and speak of a land that no longer exists. Portugal is beginning to realise that they too are the country.',
+          'In schools there are children who arrived from Angola and speak of a land they left behind. Portugal is beginning to realise that they too are the country.',
         ],
       },
       campos: { label: 'Screening centres and temporary camps' },
@@ -5857,7 +6014,7 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
     title: 'The 1976 Constitution',
     summary: 'Set the constitutional compromise: the conquests of April, property and elections.',
     letter: [
-      'Mr President, the Constituent Assembly will vote on the text in April. There are three paths: a Constitution of compromise between pluralist democracy and the conquests of April; a Constitution of transition to socialism, which subordinates property to popular power; or a conservative revision, which halts the nationalisations and agrarian reform.',
+      'Mr President, the constitutional text will be discussed in April, with or without an elected Constituent Assembly. There are three paths: a Constitution of compromise between pluralist democracy and the conquests of April; a Constitution of transition to socialism, which subordinates property to popular power; or a conservative revision, which halts the nationalisations and agrarian reform.',
       'The text that emerges from here will govern Portugal for decades — or be merely a sheet of paper between two regimes.',
     ],
     options: {
@@ -5870,7 +6027,7 @@ export const EN_REQUESTS: Record<string, EnRequest> = {
     title: 'The elections of 25 April 1976',
     summary: 'Consolidate the regime with free elections or keep military tutelage and a strong Presidency.',
     letter: [
-      'Mr President, on 25 April 1976 we can close the cycle opened in 1961 with the first free legislative elections in fifty years. The country is tired of revolutions and bombs; it wants to vote and wants to see the Government respect the vote.',
+      'Mr President, on 25 April 1976 we can decide whether to close the cycle opened in 1961 with free legislative elections or with a further postponement of the vote. The country is tired of revolutions and bombs; it wants to vote and wants to see the Government respect the vote.',
       'Some propose keeping the Council of the Revolution as military tutelage, and others want a strong President with exceptional powers. The choice decides whether Portuguese democracy is born whole or under tutelage.',
     ],
     options: {

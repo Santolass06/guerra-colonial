@@ -199,6 +199,20 @@ export interface TheatreCue {
   phaseIndex: number;
 }
 
+export const CONTINGENTE_STEP = 5;
+export const MAX_CONTINGENTE_PER_TURN = 15;
+
+/** Shared contingent order rule: 0–15 thousand men in increments of 5. */
+export function isValidContingente(value: number): boolean {
+  return value >= 0 && value <= MAX_CONTINGENTE_PER_TURN && value % CONTINGENTE_STEP === 0;
+}
+
+/** Applies a WarRoom stepper delta without creating an order the engine rejects. */
+export function stepContingente(current: number, delta: number): number {
+  const next = current + delta;
+  return isValidContingente(next) ? next : current;
+}
+
 export interface Orders {
   /** requestId → chosen option id for every request presented this quarter. */
   answers: Record<string, string>;

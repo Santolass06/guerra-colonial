@@ -1,12 +1,11 @@
 import { useMemo, useState } from 'react';
 import {
-  BRANCH_BLURBS,
   BRANCH_KEYS,
-  BRANCH_LABELS,
+  CONTINGENTE_STEP,
   DOCTRINE_AXES,
-  DOCTRINE_BLURBS,
-  DOCTRINE_LABELS,
+  MAX_CONTINGENTE_PER_TURN,
   mixFit,
+  stepContingente,
   type BranchId,
   type DoctrineAxis,
   type GameState,
@@ -14,7 +13,6 @@ import {
 } from '../sim/types';
 import {
   baseNet,
-  CONTINGENTE_STEP,
   CONTINGENTE_UNIT_COST,
   emptyOrders,
   estimatedReservesAfter,
@@ -45,14 +43,13 @@ import {
 import type { FundingSource, IntelLevel, OperationPlan } from '../sim/types';
 import { deriveStrategicMap } from '../sim/strategicMap';
 import { MapLauncher, mapBandLabel, THEATRE_IDS, theatreDisplayName } from './StrategicMap';
+import { turnInfoInLang } from './turnLabels';
 
 interface WarRoomProps {
   state: GameState;
   onConfirm: (orders: Orders) => void;
   onOpenTerm: (entryId: string) => void;
 }
-
-const MAX_CONTINGENTE = 30;
 
 const PLAN_ERROR_KEYS: Record<string, I18nKey> = {
   'Fonte de recursos não permitida para esta operação': 'th.planError.funding',
@@ -75,7 +72,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
   };
   const [orders, setOrders] = useState<Orders>(() => emptyOrders());
   const [fineTuneOpen, setFineTuneOpen] = useState(false);
-  const info = TURN_INFO[state.turn];
+  const info = turnInfoInLang(TURN_INFO[state.turn], lang);
   const ang = state.theatres.angola;
   const mapModel = useMemo(() => deriveStrategicMap(state), [state]);
   const turnRequests = useMemo(() => requestsForTurn(state.turn), [state.turn]);
@@ -85,7 +82,14 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
   const reservesAfter = estimatedReservesAfter(state, orders);
   const tropasAfter = ang.tropas + orders.contingente;
   const fit = mixFit(orders.ramos, orders.doutrina);
-  const fitLabel = fit >= 1.05 ? 'Excelente' : fit >= 0.9 ? 'Boa' : fit >= 0.75 ? 'Razoável' : 'Fraca — doutrina e forças não combinam';
+  const fitLabel =
+    fit >= 1.05
+      ? t('wr.fitExcellent')
+      : fit >= 0.9
+        ? t('wr.fitGood')
+        : fit >= 0.75
+          ? t('wr.fitReasonable')
+          : t('wr.fitWeak');
   const committed = requestCommitment(orders);
 
   const opsThisTurn = useMemo(
@@ -98,7 +102,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
   };
 
   const setContingente = (delta: number) => {
-    setOrders((prev) => ({ ...prev, contingente: Math.max(0, Math.min(MAX_CONTINGENTE, prev.contingente + delta)) }));
+    setOrders((prev) => ({ ...prev, contingente: stepContingente(prev.contingente, delta) }));
   };
 
   const setDoctrine = (key: DoctrineAxis, value: number) => {
@@ -211,7 +215,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                         <span className="request-from">{rq.from}</span>
                         <span className="request-role">{rq.role}{lang === 'en' && !translated ? ' · PT' : ''}</span>
                       </div>
-                      <span className="request-ask-tag">{lang === 'en' ? (req.kind === 'verba' ? 'Asks for funds' : 'Asks for a decision') : req.kind === 'verba' ? 'Pede verba' : 'Pede decisão'}</span>
+                      <span className="request-ask-tag">{t(req.kind === 'verba' ? 'wr.askFunds' : 'wr.askDecision')}</span>
                     </div>
                     <h3 className="request-title">{rq.title}</h3>
                     <p className="request-summary">{rq.summary}</p>
@@ -333,14 +337,13 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
 
             <div className="contingente-row">
               <div className="contingente-info">
-                <h3>Contingente a enviar este trimestre</h3>
+                <h3>{t('wr.contingentTitle')}</h3>
                 <p>
-                  Tropas em Angola: <strong>{ang.tropas} mil</strong> → <strong>{tropasAfter} mil</strong>. Cada mil
-                  homens custa {CONTINGENTE_UNIT_COST} milhares de contos no envio e manutenção trimestral progressiva
-                  (mais cara acima de 40 mil homens).
+                  {t('wr.contingentTroops')} <strong>{ang.tropas} {t('wr.thousandMenShort')}</strong> →{' '}
+                  <strong>{tropasAfter} {t('wr.thousandMenShort')}</strong>. {t('wr.contingentCost')} {CONTINGENTE_UNIT_COST} {t('unit.thousandContos')} {t('wr.contingentUpkeep')}
                 </p>
               </div>
-              <div className="stepper stepper-big" role="group" aria-label="Contingente">
+              <div className="stepper stepper-big" role="group" aria-label={t('wr.contingentAria')}>
                 <button
                   type="button"
                   className="stepper-btn"
@@ -349,12 +352,12 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                     setContingente(-CONTINGENTE_STEP);
                   }}
                   disabled={orders.contingente <= 0}
-                  aria-label="Diminuir contingente"
+                  aria-label={t('wr.decreaseContingent')}
                 >
                   −
                 </button>
                 <span className="stepper-value" data-testid="contingente">
-                  +{orders.contingente} mil
+                  +{orders.contingente} {t('wr.thousandMenShort')}
                 </span>
                 <button
                   type="button"
@@ -363,8 +366,8 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                     sfx('tick');
                     setContingente(CONTINGENTE_STEP);
                   }}
-                  disabled={orders.contingente >= MAX_CONTINGENTE}
-                  aria-label="Aumentar contingente"
+                  disabled={orders.contingente >= MAX_CONTINGENTE_PER_TURN}
+                  aria-label={t('wr.increaseContingent')}
                 >
                   +
                 </button>
@@ -392,28 +395,27 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
             </div>
 
             <div id="warroom-finetune" className="mix-region">
-              <h3 className="subhead">Doutrina de emprego · repartição percentual</h3>
+              <h3 className="subhead">{t('wr.doctrineTitle')}</h3>
               <p className="panel-lead small">
-                Todas as vertentes são praticadas; a percentagem diz qual pesa mais neste trimestre. Forças e doutrina
-                devem combinar-se — a coerência do conjunto vale até +25% de eficácia (ou −20%, se falhar).
+                {t('wr.doctrineHelp')}
               </p>
               <div className="mix-list">
                 {DOCTRINE_AXES.map((axis) => (
                   <div className="mix-row" key={axis}>
                     <div className="mix-info">
                       <div className="mix-head">
-                        <span className="mix-name">{DOCTRINE_LABELS[axis]}</span>
+                        <span className="mix-name">{t(`wr.doctrine.${axis}`)}</span>
                         <span className="mix-value" data-doctrine={axis}>
                           {orders.doutrina[axis]}%
                         </span>
                       </div>
-                      <span className="mix-hint">{DOCTRINE_BLURBS[axis]}</span>
+                      <span className="mix-hint">{t(`wr.doctrineBlurb.${axis}`)}</span>
                       <span className="alloc-bar" aria-hidden="true">
                         <i style={{ width: `${orders.doutrina[axis]}%` }} />
                       </span>
                       {fineTuneOpen && (
                         <label className="mix-slider" htmlFor={`doctrine-slider-${axis}`}>
-                          <span className="sr-only">{`${DOCTRINE_LABELS[axis]} — ${t('wr.sliderSuffix')}`}</span>
+                          <span className="sr-only">{`${t(`wr.doctrine.${axis}`)} — ${t('wr.sliderSuffix')}`}</span>
                           <input
                             id={`doctrine-slider-${axis}`}
                             type="range"
@@ -451,24 +453,24 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
                 </div>
               )}
 
-              <h3 className="subhead">Ramos das Forças Armadas · repartição percentual</h3>
+              <h3 className="subhead">{t('wr.branchTitle')}</h3>
               <div className="mix-list">
                 {BRANCH_KEYS.map((b) => (
                   <div className="mix-row" key={b}>
                     <div className="mix-info">
                       <div className="mix-head">
-                        <span className="mix-name">{BRANCH_LABELS[b]}</span>
+                        <span className="mix-name">{t(`wr.branch.${b}`)}</span>
                         <span className="mix-value" data-branch={b}>
                           {orders.ramos[b]}%
                         </span>
                       </div>
-                      <span className="mix-hint">{BRANCH_BLURBS[b]}</span>
+                      <span className="mix-hint">{t(`wr.branchBlurb.${b}`)}</span>
                       <span className="alloc-bar" aria-hidden="true">
                         <i style={{ width: `${orders.ramos[b]}%` }} />
                       </span>
                       {fineTuneOpen && (
                         <label className="mix-slider" htmlFor={`branch-slider-${b}`}>
-                          <span className="sr-only">{`${BRANCH_LABELS[b]} — ${t('wr.sliderSuffix')}`}</span>
+                          <span className="sr-only">{`${t(`wr.branch.${b}`)} — ${t('wr.sliderSuffix')}`}</span>
                           <input
                             id={`branch-slider-${b}`}
                             type="range"
@@ -507,8 +509,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm }: WarRoomProps) {
               )}
             </div>
             <p className={`fit-line ${fit >= 0.75 ? 'is-good' : 'is-bad'}`}>
-              Coerência entre ramos e doutrina: <strong>{fitLabel}</strong> ({(fit * 100).toFixed(0)}%) · Exército: ocupação;
-              Força Aérea: mobilidade e acção psicológica; Fuzileiros: golpes de mão, não fazem acção psicológica.
+              {t('wr.fitLabel')} <strong>{fitLabel}</strong> ({(fit * 100).toFixed(0)}%) · {t('wr.fitHelp')}
             </p>
           </section>
 

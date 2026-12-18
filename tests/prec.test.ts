@@ -183,6 +183,7 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     expect(TURN_INFO).toHaveLength(35);
     expect(TURN_INFO.slice(30)).toEqual(PREC_TURN_INFO);
     expect(PREC_BRIEFINGS).toHaveLength(5);
+    const expectedPrecSceneCounts = [2, 1, 3, 2, 2];
     for (let t = 30; t <= 34; t++) {
       const b = getBriefing(createInitialState(), t);
       expect(b).toBe(PREC_BRIEFINGS[t - 30]);
@@ -191,8 +192,15 @@ describe('Livro VI — PREC (1974–76) integration', () => {
       expect(b.agenda.length).toBeGreaterThanOrEqual(1);
       expect(b.lead.length).toBeGreaterThan(10);
       expect(requestsForTurn(t)).toHaveLength(2);
-      expect(SCENES.filter((s) => s.turn === t)).toHaveLength(2);
+      expect(SCENES.filter((s) => s.turn === t)).toHaveLength(expectedPrecSceneCounts[t - 30]);
     }
+    expect(SCENES.find((s) => s.id === 'p31_pacto_eleicoes')?.turn).toBe(32);
+    expect(PREC_TURN_INFO[4].period).toContain('julho de 1976');
+    const marchBriefing = JSON.stringify(PREC_BRIEFINGS[1]);
+    const aprilBriefing = JSON.stringify(PREC_BRIEFINGS[2]);
+    expect(marchBriefing).not.toContain('Pacto MFA');
+    expect(marchBriefing).not.toContain('25 de Abril');
+    expect(aprilBriefing).toContain('Pacto MFA-Partidos');
     expect(REQUESTS).toHaveLength(65 + 10);
     expect(PREC_REQUESTS).toHaveLength(10);
     expect(new Set(PREC_REQUESTS.map((r) => r.id)).size).toBe(10);
@@ -230,6 +238,31 @@ describe('Livro VI — PREC (1974–76) integration', () => {
       if (blueprint.id === 'prec_democracia_1976') continue;
       expect(PREC_ALT_SCENES.some((s) => s.id === blueprint.id), `missing PREC alt scene ${blueprint.id}`).toBe(true);
     }
+  });
+
+  it('keeps the 1975 mandate provisional and places the Soares constitutional Government in July 1976', () => {
+    const sceneText = JSON.stringify(sceneById('p32_constituinte'));
+    const requestText = JSON.stringify(PREC_REQUESTS.find((r) => r.id === 'req_prec_resultados'));
+    expect(sceneText).toContain('executivo continua provisional');
+    expect(sceneText).not.toContain('O PS forma Governo');
+    expect(requestText).toContain('Governo constitucional só será formado depois das eleições de 1976');
+    expect(requestText).not.toContain('o Governo assumiu o programa do PS');
+    expect(PREC_BRIEFINGS[4].edition).toContain('julho de 1976');
+
+    const state = precState(34);
+    const democratic = {
+      ...state,
+      flags: {
+        ...state.flags,
+        precNoveVitoria: true,
+        precConstituicaoCompromisso: true,
+        precEleicoes1976: true,
+      },
+    };
+    const report = precReportNarrative(democratic, []).join(' ');
+    expect(report).toContain('23 de Julho');
+    expect(report).toContain('I Governo Constitucional');
+    expect(PREC_ENDINGS.democracia1976.paragraphs.join(' ')).toContain('23 de Julho');
   });
 
   it('carries the 1961–74 record into the PREC crisis at turn 30, while punho/junta keep their dark epilogues', () => {
@@ -311,8 +344,8 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     expect(s.phase).toBe('scene');
     expect(s.sceneQueue).toEqual(['p30_junta', 'p30_majoria_silencio']);
     expect(currentScene(s)?.id).toBe('p30_junta');
-    s = chooseOption(s, 'governo_moderado');
-    expect(s.flags.prec30governo).toBe('moderado');
+    s = chooseOption(s, 'governo_amplo');
+    expect(s.flags.prec30governo).toBe('amplo');
     s = advanceScene(s);
     s = chooseOption(s, 'compromisso_belém');
     expect(s.phase).toBe('scene');
@@ -587,25 +620,25 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     expect(f.precCopconForte).toBe(true);
   });
 
-  it('lets the later PREC scene or request choice win and keeps report and ending narrative in agreement', () => {
+  it('keeps compatible PREC scene/request synonyms and separate levers coherent', () => {
     const retornados = playPrecPeriod(
       precState(32),
       { p32_descolonizacao: 'integrar' },
-      { req_prec_retornados: 'campos' },
+      { req_prec_retornados: 'acolher' },
     );
-    expect(retornados.flags.precCamposRetornados).toBe(true);
-    expect(retornados.flags.precIntegracaoRetornados).toBeUndefined();
-    expect(retornados.flags.precAcolhimentoRetornados).toBeUndefined();
+    expect(retornados.flags.precIntegracaoRetornados).toBe(true);
+    expect(retornados.flags.precAcolhimentoRetornados).toBe(true);
+    expect(retornados.flags.precCamposRetornados).toBeUndefined();
     const retornadosReport = retornados.reports[retornados.reports.length - 1].narrative.join(' ');
-    expect(retornadosReport).toContain('centros de triagem e campos temporários');
-    expect(retornadosReport).not.toContain('centros de acolhimento');
+    expect(retornadosReport).toContain('centros de acolhimento');
+    expect(retornadosReport).not.toContain('centros de triagem e campos temporários');
     const retornadosSeeds = getPrecEnding('democracia1976', retornados).seeds.join(' ');
-    expect(retornadosSeeds).toContain('campos temporários');
-    expect(retornadosSeeds).not.toContain('plano nacional');
+    expect(retornadosSeeds).toContain('plano nacional');
+    expect(retornadosSeeds).not.toContain('campos temporários');
 
     const governo = playPrecPeriod(
       precState(32),
-      { p32_constituinte: 'partilhar_poder' },
+      { p32_constituinte: 'respeitar_urnas' },
       { req_prec_resultados: 'governar_ps' },
     );
     expect(governo.flags.precGovernoPS).toBe(true);
@@ -618,11 +651,11 @@ describe('Livro VI — PREC (1974–76) integration', () => {
 
     const governoInverso = playPrecPeriod(
       precState(32),
-      { p32_constituinte: 'respeitar_urnas' },
+      { p32_constituinte: 'partilhar_poder' },
       { req_prec_resultados: 'partilhar' },
     );
     expect(governoInverso.flags.precPartilhaPoder).toBe(true);
-    expect(governoInverso.flags.precPoderPartilhado).toBeUndefined();
+    expect(governoInverso.flags.precPoderPartilhado).toBe(true);
     expect(governoInverso.flags.precGovernoPS).toBeUndefined();
     expect(governoInverso.flags.precRespeitarEleicoes).toBeUndefined();
     const governoInversoReport = governoInverso.reports[governoInverso.reports.length - 1].narrative.join(' ');
@@ -631,7 +664,7 @@ describe('Livro VI — PREC (1974–76) integration', () => {
 
     const verao = playPrecPeriod(
       precState(33),
-      { p33_verao_quente: 'defender_legalidade' },
+      { p33_verao_quente: 'mobilizar_esquerda' },
       { req_prec_verao: 'mobilizar' },
     );
     expect(verao.flags.precMobilizacaoEsquerda).toBe(true);
@@ -654,7 +687,7 @@ describe('Livro VI — PREC (1974–76) integration', () => {
 
     const constituicao = playPrecPeriod(
       precState(34),
-      { p34_constituicao: 'constituicao_revolucionaria' },
+      { p34_constituicao: 'constituicao_revisao' },
       { req_prec_constituicao: 'revisao' },
     );
     expect(constituicao.flags.precConstituicaoConservadora).toBe(true);
@@ -666,11 +699,11 @@ describe('Livro VI — PREC (1974–76) integration', () => {
 
     const presidencia = playPrecPeriod(
       precState(34),
-      { p34_eleicoes_1976: 'tutela_militar' },
-      { req_prec_presidencia: 'eleicoes' },
+      { p34_eleicoes_1976: 'presidente_forte_1976' },
+      { req_prec_presidencia: 'presidente' },
     );
-    expect(presidencia.flags.precEleicoes1976).toBe(true);
-    expect(presidencia.flags.precTutelaMilitar).toBeUndefined();
+    expect(presidencia.flags.precPresidenteForte).toBe(true);
+    expect(presidencia.flags.precEleicoes1976).toBeUndefined();
     const presidenciaReport = presidencia.reports[presidencia.reports.length - 1].narrative.join(' ');
     expect(computePrecEndingId(presidencia)).toBe('presidencialismo-spinolista');
     expect(presidenciaReport).toContain('poderes excepcionais');
@@ -679,7 +712,7 @@ describe('Livro VI — PREC (1974–76) integration', () => {
 
     const tutela = playPrecPeriod(
       precState(34),
-      { p34_eleicoes_1976: 'eleicoes_1976' },
+      { p34_eleicoes_1976: 'tutela_militar' },
       { req_prec_presidencia: 'tutela' },
     );
     expect(tutela.flags.precTutelaMilitar).toBe(true);
@@ -690,39 +723,40 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     expect(tutelaReport).not.toContain('votou nas primeiras legislativas livres em cinquenta anos');
   });
 
-  it('lets the later t30 PCP request override the government-composition scene choice', () => {
+  it('keeps the t30 government composition and PCP request as separate compatible levers', () => {
     const excluded = playPrecPeriod(
       precState(30),
-      { p30_junta: 'governo_amplo' },
+      { p30_junta: 'governo_moderado' },
       { req_prec_pcp: 'excluir' },
     );
     expect(excluded.flags.precPcpFora).toBe(true);
     expect(excluded.flags.precPcpNoGoverno).toBeUndefined();
-    expect(excluded.flags.prec30governo).toBeUndefined();
+    expect(excluded.flags.prec30governo).toBe('moderado');
     const excludedReport = excluded.reports[excluded.reports.length - 1].narrative.join(' ');
     expect(excludedReport).toContain('tomou posse sem o PCP');
     expect(excludedReport).not.toContain('tomou posse com ministros comunistas');
 
     const included = playPrecPeriod(
       precState(30),
-      { p30_junta: 'governo_moderado' },
+      { p30_junta: 'governo_amplo' },
       { req_prec_pcp: 'incluir' },
     );
     expect(included.flags.precPcpNoGoverno).toBe(true);
     expect(included.flags.precPcpFora).toBeUndefined();
-    expect(included.flags.prec30governo).toBeUndefined();
+    expect(included.flags.prec30governo).toBe('amplo');
     const includedReport = included.reports[included.reports.length - 1].narrative.join(' ');
     expect(includedReport).toContain('tomou posse com ministros comunistas');
     expect(includedReport).not.toContain('tomou posse sem o PCP');
   });
 
-  it('resolves t31 economy and COPCON duplicate levers coherently with the later request decisions', () => {
+  it('keeps t31 political, economy and security levers coherent when compatible', () => {
     const frozen = playPrecPeriod(
       precState(31),
-      { p31_onze_marco: 'nacionalizar' },
+      { p31_onze_marco: 'militarizar_11_marco' },
       { req_prec_economia: 'travar' },
     );
     expect(frozen.flags.precReformaTravada).toBe(true);
+    expect(frozen.flags.precCopconForte).toBe(true);
     expect(frozen.flags.precNacionalizacao).toBeUndefined();
     expect(frozen.flags.prec11MarModerado).toBeUndefined();
     const frozenReport = frozen.reports[frozen.reports.length - 1].narrative.join(' ');
@@ -732,20 +766,22 @@ describe('Livro VI — PREC (1974–76) integration', () => {
 
     const moderated = playPrecPeriod(
       precState(31),
-      { p31_onze_marco: 'nacionalizar' },
-      { req_prec_economia: 'moderar' },
+      { p31_onze_marco: 'moderar_11_marco' },
+      { req_prec_economia: 'moderar', req_prec_seguranca: 'limitar' },
     );
     expect(moderated.flags.prec11MarModerado).toBe(true);
     expect(moderated.flags.precReformaModerada).toBe(true);
+    expect(moderated.flags.precCopconLimitado).toBe(true);
     expect(moderated.flags.precNacionalizacao).toBeUndefined();
     const moderatedReport = moderated.reports[moderated.reports.length - 1].narrative.join(' ');
     expect(moderatedReport).toContain('nacionalizações limitadas');
+    expect(moderatedReport).toContain('O COPCON ficou submetido ao Conselho da Revolução');
     expect(moderatedReport).not.toContain('A resposta ao 11 de Março foi a nacionalização da banca');
     expect(moderatedReport).not.toContain('As nacionalizações e a reforma agrária foram suspensas');
 
     const dissolved = playPrecPeriod(
       precState(31),
-      { p31_onze_marco: 'militarizar_11_marco' },
+      { p31_onze_marco: 'moderar_11_marco' },
       { req_prec_seguranca: 'dissolver', req_prec_economia: 'moderar' },
     );
     expect(dissolved.flags.precCopconDissolvido).toBe(true);
@@ -756,8 +792,8 @@ describe('Livro VI — PREC (1974–76) integration', () => {
 
     const limited = playPrecPeriod(
       precState(31),
-      { p31_onze_marco: 'militarizar_11_marco' },
-      { req_prec_seguranca: 'limitar' },
+      { p31_onze_marco: 'moderar_11_marco' },
+      { req_prec_seguranca: 'limitar', req_prec_economia: 'moderar' },
     );
     expect(limited.flags.precCopconLimitado).toBe(true);
     expect(limited.flags.precCopconForte).toBeUndefined();

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { GameState, Orders } from '../sim/types';
-import { emptyOrders, validateOrders } from '../sim/engine';
+import { emptyOrders, precRequestOptionError, validateOrders } from '../sim/engine';
 import { requestsForTurn } from '../content/era1961/requests';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { requestInLang } from '../content/era1961/en';
@@ -11,6 +11,7 @@ import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { sfx } from '../audio';
 import { MapLauncher } from './StrategicMap';
+import { turnInfoInLang } from './turnLabels';
 
 interface PrecCouncilProps {
   state: GameState;
@@ -21,7 +22,7 @@ interface PrecCouncilProps {
 export function PrecCouncil({ state, onConfirm, onOpenTerm }: PrecCouncilProps) {
   const { lang, t } = useI18n();
   const [orders, setOrders] = useState<Orders>(() => emptyOrders());
-  const info = TURN_INFO[state.turn];
+  const info = turnInfoInLang(TURN_INFO[state.turn], lang);
   const turnRequests = useMemo(() => requestsForTurn(state.turn), [state.turn]);
   const displayRequests = useMemo(
     () => turnRequests.map((raw) => ({ raw, ...requestInLang(raw, lang) })),
@@ -114,23 +115,29 @@ export function PrecCouncil({ state, onConfirm, onOpenTerm }: PrecCouncilProps) 
                       role="group"
                       aria-label={`${lang === 'en' ? 'Decision' : 'Decisão'}: ${rq.title}`}
                     >
-                      {rq.options.map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          className={`request-option ${chosen === opt.id ? 'is-selected' : ''}`}
-                          onClick={() => {
-                            sfx('choose');
-                            setAnswer(req.id, opt.id);
-                          }}
-                          aria-pressed={chosen === opt.id}
-                          data-request={req.id}
-                          data-option={opt.id}
-                        >
-                          <strong>{opt.label}</strong>
-                          <span>{t('wr.political')}</span>
-                        </button>
-                      ))}
+                      {rq.options.map((opt) => {
+                        const conflict = precRequestOptionError(state, orders, req.id, opt.id);
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            className={`request-option ${chosen === opt.id ? 'is-selected' : ''}`}
+                            disabled={conflict !== null}
+                            onClick={() => {
+                              if (conflict) return;
+                              sfx('choose');
+                              setAnswer(req.id, opt.id);
+                            }}
+                            aria-pressed={chosen === opt.id}
+                            data-request={req.id}
+                            data-option={opt.id}
+                            data-conflict={conflict ? 'true' : undefined}
+                          >
+                            <strong>{opt.label}</strong>
+                            <span>{conflict ?? t('wr.political')}</span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </article>
                 );

@@ -7325,3 +7325,106 @@ body.reduce-motion .theatre-point.is-active circle {
     font-size: 1.3rem;
   }
 }
+
+/* ---------- mobile reflow at enlarged text ---------- */
+@media (max-width: 760px) {
+  .prologue-screen,
+  .briefing-screen,
+  .epilogue-screen,
+  .topbar {
+    overflow-wrap: anywhere;
+  }
+
+  .prologue-screen *,
+  .briefing-screen *,
+  .epilogue-screen *,
+  .topbar * {
+    min-width: 0;
+  }
+
+  body[data-text-scale='large'] .topbar {
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    gap: 0.1rem;
+  }
+
+  body[data-text-scale='large'] .topbar-meters {
+    gap: 0.12rem;
+  }
+
+  .warroom-screen .request-card,
+  .warroom-screen .request-head,
+  .warroom-screen .request-who,
+  .warroom-screen .request-from,
+  .warroom-screen .request-role,
+  .warroom-screen .request-ask-tag,
+  .warroom-screen .inbox-head,
+  .warroom-screen .inbox-head > div,
+  .warroom-screen .inbox-letter,
+  .warroom-screen .sentiment-row,
+  .warroom-screen .sentiment-head {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .letter-head,
+  .letter-meta,
+  .newspaper-top,
+  .sentiment-head,
+  .successor-head,
+  .request-head,
+  .inbox-head {
+    flex-wrap: wrap;
+  }
+
+  .sentiment-band,
+  .request-ask-tag,
+  .bond-level,
+  .panel-tag,
+  .topbar .chip-label,
+  .topbar .chip-sub,
+  .topbar-actions .btn-ghost,
+  .topbar-actions .guided-pill,
+  .prologue-screen button,
+  .briefing-screen button,
+  .epilogue-screen button {
+    white-space: normal;
+  }
+
+  .prologue-screen button,
+  .briefing-screen button,
+  .epilogue-screen button {
+    max-width: 100%;
+  }
+
+  .request-who,
+  .inbox-head > div {
+    flex: 1 1 auto;
+  }
+
+  /* Rotated cards create a few pixels of scrollable overflow on narrow screens. */
+  .memo-card,
+  .inbox-letter {
+    transform: none;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .topbar-actions .btn-ghost {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .topbar-actions .guided-pill {
+    flex: 0 1 auto;
+    white-space: normal;
+  }
+}

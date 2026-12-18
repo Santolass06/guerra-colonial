@@ -703,9 +703,9 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(p.status).toBe('emCurso');
     expect(p.phaseIndex).toBe(1);
     expect(res.state.flags.grifoFeito).toBe(true);
-    expect(res.state.theatres.guine.controlo).toBeCloseTo(base.theatres.guine.controlo + 0.6, 5);
+    expect(res.state.theatres.guine.controlo).toBeCloseTo(base.theatres.guine.controlo + 0.625, 5);
     expect(res.state.theatres.guine.guerrilha).toBeCloseTo(
-      base.theatres.guine.guerrilha - 0.9 - 0.6 * 0.012,
+      base.theatres.guine.guerrilha - 0.9 - 0.6 * 0.012 - 0.05,
       4,
     );
     expect(res.report.press.some((x) => /Grifo/i.test(x.line))).toBe(false);
@@ -768,7 +768,7 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(res.state.flags.maroscaExposta).toBeUndefined();
     expect(res.state.flags.escandaloWiriyamu).toBeUndefined();
     expect(res.state.flags.bodeExpiatorio).toBeUndefined();
-    expect(res.state.theatres.mocambique.controlo).toBeCloseTo(baseline.theatres.mocambique.controlo + 0.8, 5);
+    expect(res.state.theatres.mocambique.controlo).toBeCloseTo(baseline.theatres.mocambique.controlo + 0.825, 5);
     expect(res.state.theatres.mocambique.apoio).toBeCloseTo(baseline.theatres.mocambique.apoio - 1.5, 5);
     expect(res.state.meters.internacional).toBeCloseTo(baseline.meters.internacional, 5);
     const narrative27 = res.report.narrative.join(' ');
@@ -1645,7 +1645,7 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(res7.state.flags.aldeamentos).toBe(true);
   });
 
-  it('runs Guiné patrols preserving the legacy per-turn delta, re-selectable in turns 6-8, with no historical phase-one delta', () => {
+  it('runs Guiné patrols with own-theatre effort, re-selectable in turns 6-8, with no historical phase-one delta', () => {
     const profile = theatreProfileFor('op_guine_patrulhas')!;
     expect(profile.outcomes.historico.effects).toEqual({
       guine: { controlo: 2.2, guerrilha: -1.4, apoio: 0.6 },
@@ -1666,8 +1666,8 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(p.status).toBe('emCurso');
     expect(p.phaseIndex).toBe(1);
     expect(res.state.flags.guinePatrulhasFeita).toBe(true);
-    expect(res.state.theatres.guine.controlo - base.state.theatres.guine.controlo).toBeCloseTo(2.2, 5);
-    expect(res.state.theatres.guine.guerrilha - base.state.theatres.guine.guerrilha).toBeCloseTo(-1.4 - 2.2 * 0.012, 5);
+    expect(res.state.theatres.guine.controlo - base.state.theatres.guine.controlo).toBeCloseTo(2.225, 5);
+    expect(res.state.theatres.guine.guerrilha - base.state.theatres.guine.guerrilha).toBeCloseTo(-1.4 - 2.2 * 0.012 - 0.05, 5);
     expect(res.state.theatres.guine.apoio - base.state.theatres.guine.apoio).toBeCloseTo(0.6, 5);
     expect(res.report.narrative.join(' ')).toContain('Teatro de Operações — Patrulhas navais e fluviais na Guiné');
     expect(res.report.warnings.join(' ')).toContain('Patrulhas da Guiné');
@@ -1800,7 +1800,7 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(res16.report.narrative.join(' ')).toContain('Unidades especiais e custos');
   });
 
-  it('runs Tete with sectorF on all outcomes, historical Mozambique deltas, warnings and no historical phase-one delta', () => {
+  it('runs Tete with sectorF on all outcomes, historical profile deltas plus own effort, warnings and no historical phase-one delta', () => {
     const profile = theatreProfileFor('op_tete')!;
     for (const grade of OP_GRADES) {
       expect(profile.outcomes[grade].effects?.flags?.sectorF, `tete ${grade} flag`).toBe(true);
@@ -1822,8 +1822,8 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(p.phaseIndex).toBe(1);
     expect(res.state.flags.sectorF).toBe(true);
     expect(res.state.reservas).toBe(base.state.reservas - 190);
-    expect(res.state.theatres.mocambique.controlo - base.state.theatres.mocambique.controlo).toBeCloseTo(0.9, 5);
-    expect(res.state.theatres.mocambique.guerrilha - base.state.theatres.mocambique.guerrilha).toBeCloseTo(-0.2 - 0.9 * 0.012, 5);
+    expect(res.state.theatres.mocambique.controlo - base.state.theatres.mocambique.controlo).toBeCloseTo(0.925, 5);
+    expect(res.state.theatres.mocambique.guerrilha - base.state.theatres.mocambique.guerrilha).toBeCloseTo(-0.2 - 0.9 * 0.012 - 0.05, 5);
     expect(res.state.theatres.mocambique.apoio - base.state.theatres.mocambique.apoio).toBeCloseTo(0.3, 5);
     const warnings = res.report.warnings.join(' ');
     expect(warnings).toContain('Sector F');

@@ -67,8 +67,8 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
       points: ['mueda', 'tete'],
       routes: ['r_planalto_tete'],
       sceneId: 'nogordio_tete',
-      situationPt: 'As bases do planalto continuam vazias; a FRELIMO evita a batalha, conserva quadros e transfere o esforço para Tete e para o sul, ameaçando o corredor do Zambeze.',
-      situationEn: 'The plateau bases stay empty; FRELIMO avoids battle, keeps its cadres and shifts its effort to Tete and the south, threatening the Zambezi corridor.',
+      situationPt: 'A fase de Tete prepara a observação das picadas, das rotas de regresso e do corredor do Zambeze, sem antecipar o balanço do cerco.',
+      situationEn: 'The Tete phase prepares to watch the trails, withdrawal routes and Zambezi corridor without anticipating the outcome of the cordon.',
       progress: {
         falha: 'Com o planalto aberto, a FRELIMO mantém-se no Norte e reforça a frente de Tete sem pressão.',
         parcial: 'Os postos do planalto aguentam, mas a FRELIMO reaparece nas picadas e transfere quadros para Tete.',
@@ -138,7 +138,7 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
       dateLabel: '1 de julho — 6 de agosto de 1970',
       title: 'Nó Górdio — o cerco',
       mapId: 'cabo_delgado',
-      callouts: [
+      calloutsByGrade: { historico: [
         {
           pointId: 'gungunhana',
           kind: 'data',
@@ -153,10 +153,14 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
           textEn: 'More than 8,000 men: commandos, paratroopers, marines, light infantry, artillery, cavalry, engineers and aircraft.',
           sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.13',
         },
+      ] },
+      callouts: [
+        { pointId: 'gungunhana', kind: 'data', textPt: 'Objectivos do cerco: A Gungunhana, B Moçambique e C Nampula, no planalto dos Macondes.', textEn: 'Cordon objectives: A Gungunhana, B Moçambique and C Nampula, on the Maconde plateau.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.13' },
+        { pointId: 'mueda', kind: 'efectivo', textPt: 'Mais de 8 000 homens, com comandos, pára-quedistas, fuzileiros, caçadores, artilharia, cavalaria, engenheiros e aviação.', textEn: 'More than 8,000 men: commandos, paratroopers, marines, light infantry, artillery, cavalry, engineers and aircraft.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.13' }
       ],
       highlightPoints: ['mueda', 'nangololo', 'miteda', 'gungunhana', 'base_moz', 'nampula'],
       highlightRoutes: ['r_mueda_gungunhana', 'r_mueda_moz', 'r_mueda_nampula'],
-      blocks: [
+      blocksByGrade: { historico: [
         {
           kind: 'narrator',
           text: '1 de Julho de 1970. Mais de oito mil homens — cinco companhias de comandos, quatro de pára-quedistas, dois destacamentos de fuzileiros, caçadores, artilharia, cavalaria, engenheiros e aviação — fecham um cordão de cerca de cento e quarenta quilómetros no planalto dos Macondes. A operação chama-se Nó Górdio. O objectivo é destruir as bases A Gungunhana, B Moçambique e C Nampula e quebrar o mito da FRELIMO.',
@@ -182,6 +186,20 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
           kind: 'narrator',
           text: 'Até 6 de Agosto, o cordão consolida-se. Vinte e dois militares e quatro civis portugueses morreram, além dos mortos em minas. As baixas da FRELIMO são contestadas (67 a 104 mortos segundo fontes portuguesas). O Ministro do Ultramar fala de «êxito momentâneo»; Kaúlza fala de vitória.',
         },
+      ] },
+      blocks: [
+        {
+          kind: 'narrator',
+          text: '1 de Julho de 1970. Mais de oito mil homens — cinco companhias de comandos, quatro de pára-quedistas, dois destacamentos de fuzileiros, caçadores, artilharia, cavalaria, engenheiros e aviação — fecham um cordão de cerca de cento e quarenta quilómetros no planalto dos Macondes. A operação chama-se Nó Górdio. O objectivo é destruir as bases A Gungunhana, B Moçambique e C Nampula e quebrar o mito da FRELIMO.',
+        },
+        {
+          kind: 'speech',
+          speaker: 'General Kaúlza de Arriaga',
+          role: 'Comandante-Chefe · Moçambique',
+          portrait: 'kaulza',
+          text: 'Senhor Presidente, desta vez não vamos atrás de emboscadas: vamos fechar o planalto e apertar o nó até ao fim. Se a FRELIMO aceitar a batalha, destrói-se; se fugir, perde as bases e o povo. O Mundo vai ver que Portugal ainda sabe ganhar no mato.',
+        },
+        { kind: 'document', text: 'ORDEM DO CERCO (texto ilustrativo) — objectivos A Gungunhana, B Moçambique e C Nampula; as colunas préparam o avanço e o balanço fica reservado ao fecho da operação.' }
       ],
     },
     nogordio_tete: {
@@ -193,7 +211,7 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
       dateLabel: '1970–1971',
       title: 'Nó Górdio — a FRELIMO desloca-se para Tete',
       mapId: 'cabo_delgado',
-      callouts: [
+      calloutsByGrade: { historico: [
         {
           routeId: 'r_planalto_tete',
           kind: 'data',
@@ -208,10 +226,14 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
           textEn: 'Overseas Minister: “momentary success”; critics: an empty space was encircled and FRELIMO pushed into Tete.',
           sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.13',
         },
+      ] },
+      callouts: [
+        { routeId: 'r_planalto_tete', kind: 'data', textPt: 'Rota de deslocamento entre o planalto e Tete, com observação das picadas e do corredor do Zambeze.', textEn: 'Movement route between the plateau and Tete, watching the trails and the Zambezi corridor.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.13' },
+        { pointId: 'tete', kind: 'fonte', textPt: 'Tete e o corredor do Zambeze: área de operações da fase seguinte.', textEn: 'Tete and the Zambezi corridor: operational area for the following phase.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.13' }
       ],
       highlightPoints: ['mueda', 'tete'],
       highlightRoutes: ['r_planalto_tete'],
-      blocks: [
+      blocksByGrade: { historico: [
         {
           kind: 'narrator',
           text: 'Nos meses seguintes, as bases do planalto continuam vazias. A FRELIMO evita a batalha decisiva, conserva quadros e transfere o esforço para Tete e para o sul, onde a frente se abre lentamente e ameaça o corredor do Zambeze e Cahora Bassa.',
@@ -226,6 +248,11 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
           kind: 'narrator',
           text: 'O Governo apresenta Nó Górdio como prova de que a guerra pode ser ganha; os críticos, dentro e fora do Exército, respondem que se cercou um vazio e se empurrou a FRELIMO para uma província mais perigosa. A operação entra na lenda — e a guerra continua.',
         },
+      ] },
+      blocks: [
+        { kind: 'narrator', text: 'A fase de Tete prepara a observação das picadas, das rotas de regresso e do corredor do Zambeze. O comando acompanha o planalto e as aproximações para o sul sem antecipar o balanço da operação.' },
+        { kind: 'speech', text: 'Vamos verificar as picadas e as rotas antes de mover a força. O mapa diz uma coisa; o terreno pode dizer outra.', speaker: 'Alferes Lopes', role: 'Comandos · personagem ficcional' },
+        { kind: 'document', text: 'NOTAS DE PLANEAMENTO (texto ilustrativo) — planalto dos Macondes, Tete e corredor do Zambeze; as fontes e os factos da fase serão apresentados na verificação.' }
       ],
     },
   },

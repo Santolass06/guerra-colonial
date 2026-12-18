@@ -8,6 +8,19 @@ export type PrecEndingId =
   | 'guerra-civil'
   | 'presidencialismo-spinolista';
 
+export const PREC_POSTPONED_ELECTION_PARAGRAPH =
+  '1976. A opção de adiar as eleições de 1975 ficou registrada: não houve uma Constituinte eleita nesse sufrágio nem um resultado do PS a reconhecimento. O ciclo constitucional ficou aberto e o calendário do governo terá de ser revisto.';
+export const PREC_POSTPONED_ELECTION_SECOND =
+  'Não se pode dar por formado um Governo constitucional de 1976 com base nesse ciclo. A democracia dependerá de uma representatividade válida e da aplicação das instituições, não de um resultado que não existe.';
+export const PREC_POSTPONED_PRESIDENCY_SEED =
+  'O sufrágio de 1975 foi adiado; o calendário eleitoral e a formação de um executivo constitucional ficam por definir.';
+export const PREC_OVERSEAS_ALTERNATIVE_SEEDS = {
+  retained:
+    'A opção de reter as províncias ultramarinas mantém a guerra e impede dar por concluída a descolonização; os retornados vêm de trajectórias diferentes.',
+  referendum:
+    'A consulta às populações foi escolhida, mas não produziu um calendário comum aceite; a descolonização continua contestada e inconclusa.',
+} as const;
+
 export const PREC_ENDING_IDS: PrecEndingId[] = [
   'democracia1976',
   'republica-popular',
@@ -22,7 +35,7 @@ export const PREC_ENDINGS: Record<PrecEndingId, EndingDef> = {
     kicker: 'Fim · Livro VI · 1976',
     title: 'A República dos Cravos',
     paragraphs: [
-      '1976. A 2 de Abril, a Assembleia Constituinte aprova a Constituição da República Portuguesa; a 25 de Abril, dois anos depois do 25 de Abril de 1974, entra em vigor e o País vota nas primeiras eleições legislativas livres em cinquenta anos. O PS vence; em Junho, Ramalho Eanes é eleito Presidente. O ciclo aberto em 1961 fecha-se numa democracia pluralista, com as conquistas de Abril — nacionalizações, reforma agrária, direitos dos trabalhadores — inscritas na lei.',
+      '1976. A 2 de Abril, a Assembleia Constituinte aprova a Constituição da República Portuguesa; a 25 de Abril, dois anos depois do 25 de Abril de 1974, entra em vigor e o País vota nas primeiras eleições legislativas livres em cinquenta anos. O PS vence; em Junho, Ramalho Eanes é eleito Presidente. O executivo continua provisional até 23 de Julho de 1976, quando Mário Soares forma o I Governo Constitucional. O ciclo aberto em 1961 fecha-se numa democracia pluralista, com as conquistas de Abril — nacionalizações, reforma agrária, direitos dos trabalhadores — inscritas na lei.',
       'Não foi uma transição limpa: houve violência no Verão Quente, casas e sedes destruídas, mortos, um 25 de Novembro à beira da guerra civil, centenas de milhares de retornados a chegar das províncias independentes. A democracia portuguesa nasce com essas feridas — e com a teimosia dos que, em 1975, escolheram a legalidade em vez da vitória de uma facção.',
     ],
     seeds: [
@@ -245,8 +258,113 @@ export function normalizePrecFinalFlags(flags: GameState['flags']): void {
   }
 }
 
+export interface PrecFinalNarrativeOverrides {
+  constitution?: string;
+  presidency?: string;
+  seed?: string;
+}
+
+/** Describe mixed final decisions without changing the selected ending family. */
+export function precFinalNarrativeOverrides(
+  state: GameState,
+  ending: PrecEndingId,
+): PrecFinalNarrativeOverrides {
+  const flags = state.flags;
+  const path = flags.precCaminho;
+  if (path && path !== 'open') return {};
+  if (computePrecEndingId(state) !== ending || ruleFamily(state) === null) return {};
+  const constitution =
+    flags.precConstituicaoCompromisso === true
+      ? 'compromisso'
+      : flags.precConstituicaoRevolucionaria === true
+        ? 'revolucionaria'
+        : flags.precConstituicaoConservadora === true
+          ? 'conservadora'
+          : null;
+  const presidency =
+    flags.precEleicoes1976 === true
+      ? 'eleicoes'
+      : flags.precTutelaMilitar === true
+        ? 'tutela'
+        : flags.precPresidenteForte === true
+          ? 'presidente'
+          : null;
+  if (!constitution || !presidency) return {};
+
+  const overrides: PrecFinalNarrativeOverrides = {};
+  if (flags.precEleicoesAdiadas === true) {
+    return {
+      constitution: PREC_POSTPONED_ELECTION_PARAGRAPH,
+      presidency: PREC_POSTPONED_ELECTION_SECOND,
+      seed: PREC_POSTPONED_PRESIDENCY_SEED,
+    };
+  }
+  if (ending === 'presidencialismo-spinolista') {
+    if (constitution === 'compromisso') {
+      overrides.constitution = 'A Constituição de compromisso foi aprovada, mas o regime final mantém o poder acima dos partidos.';
+    } else if (constitution === 'revolucionaria') {
+      overrides.constitution = 'A Constituição de transição para o socialismo foi aprovada, mas o executivo militarizado limita o poder popular.';
+    } else {
+      overrides.constitution = 'A revisão conservadora foi aprovada, mas o regime final mantém o poder acima dos partidos.';
+    }
+  }
+  if (ending === 'republica-popular' && constitution !== 'revolucionaria') {
+    overrides.constitution = constitution === 'compromisso'
+      ? 'A Constituição de compromisso foi aprovada, mas o poder popular limita o seu cumprimento.'
+      : 'A revisão conservadora foi aprovada, mas o poder popular limita o seu cumprimento.';
+  }
+  if (ending === 'ordem-conservadora' && constitution !== 'conservadora') {
+    overrides.constitution = constitution === 'compromisso'
+      ? 'A Constituição de compromisso foi aprovada, mas um Governo conservador limita o seu cumprimento.'
+      : 'A Constituição revolucionária foi aprovada, mas um Governo conservador limita o poder popular.';
+  }
+  if (ending === 'guerra-civil') {
+    overrides.constitution = 'A decisão constitucional foi tomada, mas o País divide-se em zonas de influência e o texto não consegue unir as facções.';
+  }
+  if (presidency === 'eleicoes' && ending !== 'democracia1976') {
+    if (ending === 'republica-popular') {
+      overrides.presidency = 'As eleições realizaram-se, mas o poder popular mantém a dianteira e o sufrágio não produz uma alternância democrática plena.';
+    } else if (ending === 'ordem-conservadora') {
+      overrides.presidency = 'As eleições realizaram-se, mas as forças conservadoras e um Governo forte limitam o alcance do voto.';
+      overrides.seed = 'As eleições realizaram-se, mas a ordem conservadora e um Governo forte limitam a democracia.';
+    } else if (ending === 'guerra-civil') {
+      overrides.presidency = 'As eleições realizaram-se, mas o País divide-se e o Governo não consegue impor a sua autoridade em todo o território.';
+    } else {
+      overrides.presidency = 'As eleições realizaram-se, mas o poder fica acima do Parlamento, com um Presidente forte ou uma tutela militar.';
+    }
+  }
+  return overrides;
+}
+
 export function getPrecEnding(id: PrecEndingId, state: GameState): EndingDef {
   const def = PREC_ENDINGS[id];
+  const flags = state.flags;
+  const overrides = precFinalNarrativeOverrides(state, id);
+  const postponed = flags.precEleicoesAdiadas === true;
+  const paragraphs = [...def.paragraphs];
+  const seeds = [...def.seeds];
+  if (!postponed && overrides.constitution) paragraphs[0] = overrides.constitution;
+  if (!postponed && overrides.presidency) paragraphs[1] = overrides.presidency;
+  if (!postponed && overrides.seed) seeds[0] = overrides.seed;
+
+  const overseas = flags.precReterUltramar === true
+    ? 'retained'
+    : flags.precReferendoUltramar === true
+      ? 'referendum'
+      : null;
+  if (postponed && id === 'democracia1976') {
+    paragraphs[0] = PREC_POSTPONED_ELECTION_PARAGRAPH;
+    paragraphs[1] = PREC_POSTPONED_ELECTION_SECOND;
+  }
+  if (postponed && id === 'presidencialismo-spinolista') {
+    seeds[0] = PREC_POSTPONED_PRESIDENCY_SEED;
+  }
+  if (overseas) {
+    const overseasSeed = PREC_OVERSEAS_ALTERNATIVE_SEEDS[overseas];
+    if (id === 'democracia1976' || id === 'presidencialismo-spinolista') seeds[1] = overseasSeed;
+    else seeds.push(overseasSeed);
+  }
+
   const extra: string[] = [];
   const democratic = id === 'democracia1976';
   const popular = id === 'republica-popular';
@@ -262,5 +380,5 @@ export function getPrecEnding(id: PrecEndingId, state: GameState): EndingDef {
     if (state.flags.precCamposRetornados === true) extra.push('Os centros de triagem e os campos temporários marcaram uma geração de retornados.');
   }
   if (monarchistOrStrongman && state.flags.precCoroaAceita === true) extra.push('A Coroa voltou a sentar-se no Palácio — não por herança, mas por acordo entre elites assustadas.');
-  return { ...def, paragraphs: [...def.paragraphs], seeds: [...def.seeds, ...extra] };
+  return { ...def, paragraphs, seeds: [...seeds, ...extra] };
 }

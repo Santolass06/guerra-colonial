@@ -35,7 +35,7 @@ export const INTERLUDES: Record<string, InterludeDef> = {
   t1_gente: {
     who: 'secretary',
     days: 'Dias depois',
-    line: 'Senhor Presidente, os que vieram na semana passada já partiram. Deixaram cartas, promessas e uma fotografia que a imprensa quer publicar.',
+    line: 'Senhor Presidente, chegaram as cartas e os pedidos das audiências. Ficam respostas por dar.',
   },
   t1_chegada: {
     who: 'aide',
@@ -55,7 +55,7 @@ export const INTERLUDES: Record<string, InterludeDef> = {
   t2_rostos: {
     who: 'aide',
     days: 'Dias depois',
-    line: 'Senhor Presidente, quem veio esta semana já partiu. O Dr. Mbala deixou uma lista de alunos; o padre deixou uma bênção; os outros deixaram contas.',
+    line: 'Senhor Presidente, quem veio esta semana já partiu. Ficaram cartas, pedidos e contas por resolver.',
   },
   t2_balanco: {
     who: 'secretary',
@@ -65,7 +65,7 @@ export const INTERLUDES: Record<string, InterludeDef> = {
   t3_estudantes: {
     who: 'aide',
     days: 'Dois dias depois',
-    line: 'Senhor Presidente, a Cidade Universitária está ocupada pela Polícia de Choque. Há estudantes detidos e o reitor quer falar consigo.',
+    line: 'Senhor Presidente, chegaram notícias da Cidade Universitária e o reitor pede para falar consigo.',
   },
   t3_o_que_o_norte_pede: {
     who: 'secretary',
@@ -145,7 +145,7 @@ export const INTERLUDES: Record<string, InterludeDef> = {
   t9_tridente: {
     who: 'aide',
     days: 'Semanas depois',
-    line: 'Senhor Presidente, o Estado-Maior espera a sua palavra sobre Tridente. O Governador da Guiné pede meios para as populações do sul.',
+    line: 'Senhor Presidente, chegaram os despachos sobre Tridente. O Governador da Guiné espera notícias sobre o sul.',
   },
   t10_comando_bissau: {
     who: 'aide',
@@ -212,7 +212,7 @@ export const INTERLUDES: Record<string, InterludeDef> = {
   t17_226: { who: 'secretary', days: 'Dias depois', line: 'Senhor Presidente, a Resolução 226 está na sua mesa. Franco Nogueira espera instruções para Nova Iorque.' },
   t18_emigracao: { who: 'aide', days: 'Semanas depois', line: 'Senhor Presidente, as estatísticas da emigração chegaram esta manhã. Há aldeias onde já não há homens para a tropa.' },
   t19_igreja: { who: 'secretary', days: 'Semanas depois', line: 'Senhor Presidente, a hierarquia pede audiência e há cartas de missionários do Ultramar à espera de resposta.' },
-  t20_tete: { who: 'aide', days: 'Semanas depois', line: 'Senhor Presidente, o despacho do Sector F está pronto. O Governador de Moçambique pergunta se pode contar com meios.' },
+  t20_tete: { who: 'aide', days: 'Semanas depois', line: 'Senhor Presidente, chegaram os despachos sobre Tete. O Governador de Moçambique espera notícias sobre os meios.' },
   t20_cheias: { who: 'secretary', days: 'Dias depois', line: 'Senhor Presidente, Lisboa está de luto. Os estudantes organizaram brigadas de socorro e a PIDE pergunta o que há-de fazer.' },
   t22_spinola: { who: 'aide', days: 'Semanas depois', line: 'Senhor Presidente, Spínola chegou a Bissau e já percorre o interior. Pede meios e tempo; os generais em Lisboa desconfiam.' },
   t22_queda: { who: 'secretary', days: 'Dias depois', line: 'Senhor Presidente, a queda no Estoril está em segredo. O Dr. Antero insistiu em vê-lo hoje.' },
@@ -227,7 +227,7 @@ export const INTERLUDES: Record<string, InterludeDef> = {
   priv_t22: { who: 'aide', days: 'Na manhã seguinte', line: 'Senhor Presidente, o Dr. Antero esteve no Estoril. D. Emília pergunta se Vossa Excelência quer ver o médico de Lisboa.' },
   priv_t23: { who: 'secretary', days: 'Na manhã seguinte', line: 'Senhor Presidente, D. Emília perguntou se quer que lhe leia o jornal outra vez.' },
   t24_primavera: { who: 'aide', days: 'Meses depois', line: 'Senhor Presidente do Conselho, as eleições de Outubro estão marcadas. A Ala Liberal fala de liberdades; os ultras falam de traição.' },
-  t25_grandes_operacoes: { who: 'aide', days: 'Meses depois', line: 'Senhor Presidente do Conselho, Nó Górdio é apresentado como vitória e Mar Verde como lição. O País enterrou Salazar em Vimieiro.' },
+  t25_grandes_operacoes: { who: 'aide', days: 'Meses depois', line: 'Senhor Presidente do Conselho, chegaram os despachos sobre Nó Górdio e Mar Verde. O Estado-Maior aguarda instruções sobre o próximo dispositivo.' },
   t26_lei_3_71: { who: 'secretary', days: 'Meses depois', line: 'Senhor Presidente do Conselho, a Lei 3/71 está publicada. A Ala Liberal saiu da Assembleia; a ONU continua a votar resoluções.' },
   t27_senghor: { who: 'aide', days: 'Meses depois', line: 'Senhor Presidente do Conselho, o plano de Senghor está em cima da mesa. Spínola aguarda uma resposta; o PAIGC espera em Conacri.' },
   t28_cerco: { who: 'aide', days: 'Meses depois', line: 'Senhor Presidente do Conselho, Cabral morreu, a Guiné declarou-se independente e os capitães reuniram-se em Alcáçovas. O petróleo disparou.' },
@@ -290,7 +290,7 @@ export const INTERLUDES: Record<string, InterludeDef> = {
   p32_constituinte: {
     who: 'aide',
     days: 'Dias depois',
-    line: 'Senhor Presidente, 91,7% dos portugueses votaram. Agora ninguém sabe o que fazer com um resultado que não dá maioria a ninguém.',
+    line: 'Senhor Presidente, a questão do sufrágio e do mandato continua por resolver. O executivo espera instruções para a Constituinte e para o calendário do Governo.',
   },
   p32_descolonizacao: {
     who: 'secretary',
@@ -305,17 +305,17 @@ export const INTERLUDES: Record<string, InterludeDef> = {
   p33_25_novembro: {
     who: 'aide',
     days: 'Na manhã seguinte',
-    line: 'Senhor Presidente, os pára-quedistas renderam-se. O COPCON está a ser dissolvido e os oficiais dos Nove controlam Lisboa.',
+    line: 'Senhor Presidente, a situação nas bases continua a ser verificada. O Governo tem de decidir como responder ao 25 de Novembro antes que a crise se feche.',
   },
   p34_constituicao: {
     who: 'secretary',
     days: 'Dias depois',
-    line: 'Senhor Presidente, o texto da Constituição está fechado. Falta apenas decidir como o vamos aplicar — e quem vai governar em Abril.',
+    line: 'Senhor Presidente, o texto da Constituição continua em discussão. Falta decidir como o aplicar e qual será o calendário do Governo constitucional — se o sufrágio permitir, a referência para o I Governo Constitucional é 23 de Julho de 1976, não Abril.',
   },
   p34_eleicoes_1976: {
     who: 'aide',
     days: 'Semanas depois',
-    line: 'Senhor Presidente, o País votou em liberdade. O PS venceu e Ramalho Eanes prepara-se para assumir a Presidência.',
+    line: 'Senhor Presidente, o calendário do sufrágio e a forma do governo ainda estão por decidir.',
   },
 };
 

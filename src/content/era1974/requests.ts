@@ -242,16 +242,16 @@ export const PREC_REQUESTS: RequestDef[] = [
     from: 'Mário Soares',
     role: 'Secretário-Geral do PS',
     portrait: 'soares',
-    title: 'O resultado das urnas',
-    summary: 'O PS venceu a Constituinte com 37,9%; decidir como governar com o mandato das urnas.',
+    title: 'O mandato e a Constituinte',
+    summary: 'Organizar a representatividade e o caminho para o Governo constitucional, sem antecipar o resultado.',
     letter: [
-      'Senhor Presidente, 91,7% dos portugueses votaram a 25 de Abril. O PS foi o partido mais votado e reivindica governar segundo o resultado; o PPD e o CDS também têm assento. O PCP e o MFA dizem que as urnas não podem apagar as conquistas da revolução.',
-      'Se o Governo respeitar o voto, a Constituinte ganha autoridade e a democracia nasce com raízes. Se partilhar o poder com o MFA e os comunistas contra o resultado, ou se governar com a frente popular, a revolução radicaliza-se — e o centro e a direita sentem-se roubados.',
+      'Senhor Presidente, se as eleições de 25 de Abril de 1975 se realizarem, o PS poderá reivindicar o mandato segundo o resultado; se foram adiadas, as assembleias populares terão de assumir essa função. O PPD, o CDS, o PCP e o MFA discordam sobre a forma de legitimar a Constituinte.',
+      'Se houver urnas, o Governo constitucional só será formado depois das eleições de 1976; se o sufrágio estiver adiado, o calendário terá de ser revisto. O executivo continua provisional em ambos os casos, e as conquistas de Abril não podem ser apagadas por uma decisão partidária.',
     ],
     options: [
       {
         id: 'governar_ps',
-        label: 'Governar segundo o resultado eleitoral, com o PS à frente',
+        label: 'Dar prioridade ao sufrágio e preparar o Governo constitucional',
         cost: 0,
         effects: {
           meters: { opiniao: 2, internacional: 1 },
@@ -262,13 +262,13 @@ export const PREC_REQUESTS: RequestDef[] = [
           delay: 1,
           effects: { meters: { opiniao: 1 }, sentiments: { republicanos: 1 } },
           letter: {
-            title: 'O PS governa com o mandato das urnas',
+            title: 'O sufrágio e o mandato',
             from: 'Mário Soares',
             role: 'Secretário-Geral do PS',
             portrait: 'soares',
             paragraphs: [
-              'Senhor Presidente, o Governo assumiu o programa do PS e abriu negociações com o PPD e o CDS. A esquerda radical fala de traição à revolução; o centro respira.',
-              'A Constituinte vai escrever a Constituição com os olhos no eleitorado. É o caminho mais lento — e o único que dá legitimidade ao que vier depois.',
+              'Senhor Presidente, o Governo dá prioridade ao sufrágio e abre conversações com os partidos democráticos. Se as eleições se realizarem, o mandato do partido mais votado será reconhecido; se foram adiadas, a prioridade será reconstituir uma Constituinte legítima.',
+              'O executivo continua provisional. A Constituinte vai escrever a Constituição com os olhos no eleitorado; a formação do Governo constitucional dependerá do calendário eleitoral.',
             ],
           },
         },
@@ -303,9 +303,9 @@ export const PREC_REQUESTS: RequestDef[] = [
     role: 'Associação de retornados das províncias',
     portrait: 'retornados',
     title: 'Centenas de milhares a caminho de casa',
-    summary: 'Alojamento, trabalho e documentos para quem chega das províncias independentes.',
+    summary: 'Alojamento, trabalho e documentos para quem chega das províncias e de zonas em transição.',
     letter: [
-      'Senhor Presidente, chegam todos os dias aviões e navios de Luanda, de Lourenço Marques, de Bissau. Gente que nasceu em África e não conhece Lisboa, que perdeu casa, emprego e país numa semana. As estimativas falam de centenas de milhares — e continuarão a chegar enquanto a descolonização não terminar.',
+      'Senhor Presidente, chegam todos os dias aviões e navios de Luanda, de Lourenço Marques, de Bissau. Gente que nasceu em África e não conhece Lisboa, que perdeu casa, emprego e país numa semana. As estimativas falam de centenas de milhares — e continuarão a chegar enquanto o calendário da descolonização não estiver resolvido.',
       'Um plano nacional de acolhimento dá-lhes tecto e trabalho, mas custa milhões e mexe com o País. Campos de triagem poupam dinheiro e mantêm a ordem, à custa de mais uma ferida. Deixar tudo às famílias e às misericórdias é o mais barato — e o mais cruel.',
     ],
     options: [
@@ -328,7 +328,7 @@ export const PREC_REQUESTS: RequestDef[] = [
             portrait: 'retornados',
             paragraphs: [
               'Senhor Presidente, os centros de acolhimento funcionam em Lisboa, Porto e Setúbal; há documentos, alojamento temporário e trabalho nas obras públicas. Muitos ainda esperam, mas já não estão sozinhos.',
-              'Nas escolas há crianças que chegaram de Angola e falam de uma terra que já não existe. Portugal começa a perceber que também elas são o País.',
+              'Nas escolas há crianças que chegaram de Angola e falam de uma terra que deixaram para trás. Portugal começa a perceber que também elas são o País.',
             ],
           },
         },
@@ -478,7 +478,7 @@ export const PREC_REQUESTS: RequestDef[] = [
     ],
   },
 
-  // ---------------------------------------------------------------- TURN 34 (1975 Dez–1976 Abr)
+  // ---------------------------------------------------------------- TURN 34 (1975 Dez–1976 Jul)
   {
     id: 'req_prec_constituicao',
     turn: 34,
@@ -489,7 +489,7 @@ export const PREC_REQUESTS: RequestDef[] = [
     title: 'A Constituição de 1976',
     summary: 'Fixar o compromisso constitucional: conquistas de Abril, propriedade e eleições.',
     letter: [
-      'Senhor Presidente, a Assembleia Constituinte vai votar o texto em Abril. Há três caminhos: uma Constituição de compromisso entre a democracia pluralista e as conquistas de Abril; uma Constituição de transição para o socialismo, que subordina a propriedade ao poder popular; ou uma revisão conservadora, que trave as nacionalizações e a reforma agrária.',
+      'Senhor Presidente, o texto constitucional será discutido em Abril, com ou sem uma Constituinte eleita. Há três caminhos: uma Constituição de compromisso entre a democracia pluralista e as conquistas de Abril; uma Constituição de transição para o socialismo, que subordina a propriedade ao poder popular; ou uma revisão conservadora, que trave as nacionalizações e a reforma agrária.',
       'O texto que sair daqui vai governar Portugal durante décadas — ou ser apenas uma folha de papel entre dois regimes.',
     ],
     options: [
@@ -535,7 +535,7 @@ export const PREC_REQUESTS: RequestDef[] = [
     title: 'As eleições de 25 de Abril de 1976',
     summary: 'Consolidar o regime com eleições livres ou manter a tutela militar e uma Presidência forte.',
     letter: [
-      'Senhor Presidente, a 25 de Abril de 1976 podemos fechar o ciclo aberto em 1961 com as primeiras eleições legislativas livres em cinquenta anos. O País está cansado de revoluções e de bombas; quer votar e quer ver o Governo respeitar o voto.',
+      'Senhor Presidente, a 25 de Abril de 1976 podemos decidir se fecha o ciclo aberto em 1961 com eleições legislativas livres ou com um novo adiamento do sufrágio. O País está cansado de revoluções e de bombas; quer votar e quer ver o Governo respeitar o voto.',
       'Há quem proponha manter o Conselho da Revolução como tutela militar, e quem queira um Presidente forte com poderes excepcionais. A escolha decide se a democracia portuguesa nasce inteira ou tutelada.',
     ],
     options: [

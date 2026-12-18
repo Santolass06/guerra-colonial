@@ -1,8 +1,13 @@
 import type { GameState, TurnReport } from '../sim/types';
 import { getBriefing, TURN_INFO } from '../content/era1961/briefings';
 import { computeSuccessor, getEnding, coupRisk, SUCCESSORS, type EndingId, type SuccessorId } from '../content/era1961/endings';
-import { privateEpilogue, privateStats } from '../content/era1961/private';
-import { bondStats } from '../content/era1961/relations';
+import {
+  privateEpilogue,
+  privateStats,
+  privateStatsInLang,
+  privateStatsNeedsFallback,
+} from '../content/era1961/private';
+import { bondStats, bondStatsInLang, bondStatsNeedsFallback } from '../content/era1961/relations';
 import { ERA1961_SENTIMENTS } from '../content/era1961/sentiments';
 import { ERA1974_SENTIMENTS } from '../content/era1974/sentiments';
 import { SENTIMENT_BANDS, sentimentBand } from '../sim/sentiments';
@@ -180,8 +185,29 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const isPrec = state.turn >= PREC_START_TURN;
   const upcomingScenes = scenesForTurn(state, state.turn).length;
   const ptLang = lang === 'en' ? 'pt-PT' : undefined;
-  const priv = privateStats(state);
-  const bonds = bondStats(state);
+  const privPt = privateStats(state);
+  const bondsPt = bondStats(state);
+  const priv = privateStatsInLang(privPt, lang);
+  const bonds = bondStatsInLang(bondsPt, lang);
+  const privateFallback = !isPrec && lang === 'en' && privateStatsNeedsFallback(privPt);
+  const bondFallback = !isPrec && lang === 'en' && bondStatsNeedsFallback(bondsPt);
+  // OperationPhaseDef progress records are PT-only; situationEn is not a progress translation.
+  const theatreProgressFallback =
+    !isPrec &&
+    lang === 'en' &&
+    Object.values(state.operationProgress).some((prog) => {
+      const profile = theatreProfileFor(prog.opId);
+      if (!profile) return false;
+      const phase = profile.phases[Math.max(0, Math.min(prog.phaseIndex - 1, profile.phases.length - 1))];
+      return Boolean(phase && progressLineFor(profile, phase, prog.grade, prog.exposed));
+    });
+  const auxiliaryFallback = privateFallback || bondFallback || theatreProgressFallback;
+  const fallbackNotice =
+    lang === 'en'
+      ? [!briefTranslated ? t('br.enNote') : '', auxiliaryFallback ? t('br.auxFallback') : '']
+          .filter(Boolean)
+          .join(' ') || null
+      : null;
   const sentimentConfig = isPrec ? ERA1974_SENTIMENTS : ERA1961_SENTIMENTS;
   const sentimentRows = sentimentConfig.sentiments.map((def) => {
     const value = Math.round(state.sentiments[def.id] ?? def.start);
@@ -199,12 +225,6 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const headName = typeof succFlag === 'string' && succFlag in SUCCESSORS ? SUCCESSORS[succFlag as SuccessorId].name : null;
   const climate =
     risk >= 60 ? t('br.climate3') : risk >= 50 ? t('br.climate2') : risk >= 40 ? t('br.climate1') : t('br.climate0');
-  const privLabel = (v: string): string => {
-    const map: Record<string, I18nKey> = { 'Com vigor': 'pv.vigor', Cansado: 'pv.cansado', Debilitado: 'pv.debilitado', Esgotado: 'pv.esgotado', Povoada: 'pv.povoada', Aquecida: 'pv.aquecida', Silenciosa: 'pv.silenciosa', Vazia: 'pv.vazia' };
-    const key = map[v];
-    return key ? t(key) : v;
-  };
-
   return (
     <main id="main-content" tabIndex={-1} className="briefing-screen">
       <div className="briefing-heading">
@@ -216,7 +236,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
             {t('gd.note')}
           </p>
         )}
-        {lang === 'en' && !briefTranslated && <p className="i18n-note" data-testid="en-note">{t('br.enNote')}</p>}
+        {lang === 'en' && fallbackNotice && <p className="i18n-note" data-testid="en-note">{fallbackNotice}</p>}
         {!isPrec && headName && (
           <p className="briefing-head-of-gov" data-testid="head-of-government">
             {t('br.head')}: <strong>{headName}</strong> · {t('br.succ')}
@@ -228,9 +248,9 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
       <div className="briefing-grid">
         <div className="briefing-main">
         <section className="newspaper" aria-label={t('br.ariaNewspaper')}>
-          <div className="newspaper-top" lang={ptLang}>
-            <span>Ano XXXV · N.º 10.412</span>
-            <span>Preço: 10 centavos</span>
+          <div className="newspaper-top">
+            <span>{t('br.newspaperVolume')}</span>
+            <span>{t('br.newspaperPrice')}</span>
           </div>
           <h2 className="newspaper-masthead">{b.masthead}</h2>
           <p className="newspaper-edition">{b.edition}</p>
@@ -246,7 +266,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               </div>
             ))}
           </div>
-          <p className="newspaper-foot" lang={ptLang}>Certificada pela Censura · Não se responsabiliza o jornal por doutrinas subversivas</p>
+          <p className="newspaper-foot">{t('br.newspaperFooter')}</p>
         </section>
           <section className="panel agenda-card">
             <h3 className="panel-title">{t('br.agenda')}</h3>
@@ -282,9 +302,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               <div><span>{t('br.apoio')}</span><strong>{Math.round(ang.apoio)}</strong></div>
               <div><span>{t('br.tropas')}</span><strong>{lang === 'en' ? `${ang.tropas}k` : `${ang.tropas} mil`}</strong></div>
             </div>
-            <p className="situation-caption" lang={ptLang}>
-              Controlo: presença do Estado (0–100%) · Guerrilha: força da insurgência · Apoio: colaboração das populações · Tropas: milhares de homens em Angola.
-            </p>
+            <p className="situation-caption">{t('br.angolaCaption')}</p>
             <p className={`situation-note ${risk >= 50 ? 'is-danger' : ''}`}>
               <strong>{t('br.climate')}</strong> {climate}
             </p>
@@ -292,7 +310,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
           )}
 
           {!isPrec && state.turn >= 6 && (
-            <section className="panel situation-card guine-card" aria-label="Situação na Guiné" data-testid="guine-card">
+            <section className="panel situation-card guine-card" aria-label={t('br.guine')} data-testid="guine-card">
               <h3 className="panel-title">{t('br.guine')}</h3>
               <div className="situation-grid">
                 <div><span>{t('br.controlo')}</span><strong>{Math.round(gu.controlo)}%</strong></div>
@@ -300,20 +318,16 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
                 <div><span>{t('br.apoio')}</span><strong>{Math.round(gu.apoio)}</strong></div>
                 <div><span>{t('br.tropas')}</span><strong>{lang === 'en' ? `${gu.tropas}k` : `${gu.tropas} mil`}</strong></div>
               </div>
-              <p className="situation-caption" lang={ptLang}>
-                Segunda frente aberta em Tite (23 de janeiro de 1963). As bases do PAIGC em Conacri alimentam a infiltração pelas bolanhas e pelos rios.
-              </p>
-              <p className={`situation-note ${gu.controlo < 70 ? 'is-danger' : ''}`} lang={ptLang}>
+              <p className="situation-caption">{t('br.guineCaption')}</p>
+              <p className={`situation-note ${gu.controlo < 70 ? 'is-danger' : ''}`}>
                 <strong>Bissau:</strong>{' '}
-                {gu.controlo < 70
-                  ? 'o controlo do território recua; as guarnições do sul pedem meios e as patrulhas fluviais fazem falta.'
-                  : 'as guarnições do sul aguentam; as bolanhas e os rios continuam a ser a chave da província.'}
+                {gu.controlo < 70 ? t('br.guineNoteLow') : t('br.guineNoteHigh')}
               </p>
             </section>
           )}
 
           {!isPrec && state.turn >= 11 && (
-            <section className="panel situation-card mocambique-card" aria-label="Situação em Moçambique" data-testid="mocambique-card">
+            <section className="panel situation-card mocambique-card" aria-label={t('br.moz')} data-testid="mocambique-card">
               <h3 className="panel-title">{t('br.moz')}</h3>
               <div className="situation-grid">
                 <div><span>{t('br.controlo')}</span><strong>{Math.round(mo.controlo)}%</strong></div>
@@ -321,14 +335,10 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
                 <div><span>{t('br.apoio')}</span><strong>{Math.round(mo.apoio)}</strong></div>
                 <div><span>{t('br.tropas')}</span><strong>{lang === 'en' ? `${mo.tropas}k` : `${mo.tropas} mil`}</strong></div>
               </div>
-              <p className="situation-caption" lang={ptLang}>
-                Terceira frente aberta pela FRELIMO em Chai e Cóbue (25 de setembro de 1964). O planalto dos Macondes, em Cabo Delgado, é o principal teatro.
-              </p>
-              <p className={`situation-note ${mo.controlo < 74 ? 'is-danger' : ''}`} lang={ptLang}>
-                <strong>Norte:</strong>{' '}
-                {mo.controlo < 74
-                  ? 'o controlo do planalto recua; a FRELIMO entra pelo Rovuma e pelo Niassa e a população afasta-se.'
-                  : 'os principais postos aguentam; a população do planalto continua a ser a verdadeira aposta.'}
+              <p className="situation-caption">{t('br.mozCaption')}</p>
+              <p className={`situation-note ${mo.controlo < 74 ? 'is-danger' : ''}`}>
+                <strong>{t('br.north')}</strong>{' '}
+                {mo.controlo < 74 ? t('br.mozNoteLow') : t('br.mozNoteHigh')}
               </p>
             </section>
           )}
@@ -354,7 +364,7 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
           </section>
 
           {!isPrec && Object.keys(state.operationProgress).length > 0 && (
-            <section className="panel sentiments-card theatre-card" aria-label={t('th.briefingTitle')} data-testid="theatre-card">
+            <section className="panel sentiments-card theatre-card" aria-label={t('th.briefingTitle')} data-testid="theatre-card" lang={ptLang}>
               <h3 className="panel-title">{t('th.briefingTitle')}</h3>
               {Object.values(state.operationProgress)
                 .sort((a, b) => b.startedTurn - a.startedTurn)
@@ -404,16 +414,16 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
             <dl className="private-stats">
               <div>
                 <dt>{t('br.saude')}</dt>
-                <dd data-testid="private-saude">{privLabel(priv.saudeLabel)}</dd>
+                <dd data-testid="private-saude">{priv.saudeLabel}</dd>
               </div>
               <div>
                 <dt>{t('br.casaStat')}</dt>
-                <dd data-testid="private-casa">{privLabel(priv.casaLabel)}</dd>
+                <dd data-testid="private-casa">{priv.casaLabel}</dd>
               </div>
             </dl>
-            <p className="private-note" lang={ptLang}>{priv.casaNote}</p>
-            <p className="private-note" lang={ptLang}>{priv.saudeNote}</p>
-            <div className="bonds-block" data-testid="bonds" aria-label={t('br.ariaBonds')} lang={ptLang}>
+            <p className="private-note" lang={privateFallback ? 'pt-PT' : undefined}>{priv.casaNote}</p>
+            <p className="private-note" lang={privateFallback ? 'pt-PT' : undefined}>{priv.saudeNote}</p>
+            <div className="bonds-block" data-testid="bonds" aria-label={t('br.ariaBonds')} lang={bondFallback ? 'pt-PT' : undefined}>
               <h4 className="bonds-title">{t('br.relacoes')}</h4>
               <ul className="bonds-list">
                 {bonds.map((b) => (

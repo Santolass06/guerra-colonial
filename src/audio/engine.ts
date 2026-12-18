@@ -1,14 +1,29 @@
 import {
   DEFAULT_AUDIO_SETTINGS,
+  MASTER_LIMITER_SETTINGS,
   mixForCue,
+  musicBusGain,
   normalizeAudioSettings,
   type AudioSettings,
   type CueId,
+  type OutcomeTone,
   type SfxId,
   type TensionTier,
 } from './policy';
 
 const midi = (n: number): number => 440 * Math.pow(2, (n - 69) / 12);
+
+type CueForm =
+  | 'theme'
+  | 'office'
+  | 'news'
+  | 'dialogue'
+  | 'war'
+  | 'report'
+  | 'opening'
+  | 'elegy'
+  | 'closed'
+  | 'fracture';
 
 interface CueSpec {
   bpm: number;
@@ -21,6 +36,24 @@ interface CueSpec {
   pulse?: boolean;
   drone?: number | null;
   onceBars?: number;
+  form?: CueForm;
+  codaFromBar?: number;
+  padCutoff?: number;
+  feltCutoff?: number;
+  pluckCutoff?: number;
+  pulseGain?: number;
+  pulseCutoff?: number;
+}
+
+export interface CueBarArrangement {
+  chord: number[];
+  melody: (number | null)[];
+  padGain: number;
+  feltGain: number;
+  pluckGain: number;
+  pulse: boolean;
+  drone: boolean;
+  coda: boolean;
 }
 
 const DmAdd9 = [50, 53, 57, 64];
@@ -48,8 +81,12 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
     melody: MOTIF,
     padGain: 1,
     feltGain: 1,
-    pluckGain: 0,
+    pluckGain: 0.18,
     drone: null,
+    form: 'theme',
+    padCutoff: 900,
+    feltCutoff: 1800,
+    pluckCutoff: 2400,
   },
   prologue: {
     bpm: 66,
@@ -64,10 +101,14 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
       [null, null, null],
       [69, null, null],
     ],
-    padGain: 0.9,
+    padGain: 0.65,
     feltGain: 0.85,
-    pluckGain: 0.25,
+    pluckGain: 0.18,
     drone: 38,
+    form: 'office',
+    padCutoff: 560,
+    feltCutoff: 1400,
+    pluckCutoff: 1800,
   },
   briefing: {
     bpm: 70,
@@ -82,10 +123,17 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
       [null, null, null],
       [null, null, null],
     ],
-    padGain: 0.6,
-    feltGain: 0.55,
-    pluckGain: 0.5,
+    padGain: 0.45,
+    feltGain: 0.4,
+    pluckGain: 0.4,
+    pulse: true,
     drone: null,
+    form: 'news',
+    padCutoff: 650,
+    feltCutoff: 1600,
+    pluckCutoff: 3000,
+    pulseGain: 0.035,
+    pulseCutoff: 750,
   },
   scene: {
     bpm: 58,
@@ -100,10 +148,13 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
       [null, null, null],
       [69, null, null],
     ],
-    padGain: 0.55,
-    feltGain: 0.5,
+    padGain: 0.4,
+    feltGain: 0.42,
     pluckGain: 0,
     drone: 38,
+    form: 'dialogue',
+    padCutoff: 520,
+    feltCutoff: 1200,
   },
   warroom: {
     bpm: 64,
@@ -118,11 +169,17 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
       [null, 67, null],
       [null, null, null],
     ],
-    padGain: 0.72,
-    feltGain: 0.35,
-    pluckGain: 0.2,
+    padGain: 0.5,
+    feltGain: 0.3,
+    pluckGain: 0.25,
     pulse: true,
     drone: 38,
+    form: 'war',
+    padCutoff: 420,
+    feltCutoff: 1000,
+    pluckCutoff: 1500,
+    pulseGain: 0.045,
+    pulseCutoff: 420,
   },
   report: {
     bpm: 60,
@@ -133,11 +190,15 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
       [71, null, null],
       [69, null, null],
     ],
-    padGain: 0.85,
-    feltGain: 0.85,
+    padGain: 0.7,
+    feltGain: 0.75,
     pluckGain: 0,
     drone: 38,
-    onceBars: 4,
+    onceBars: 19,
+    form: 'report',
+    codaFromBar: 10,
+    padCutoff: 600,
+    feltCutoff: 1100,
   },
   'epilogue-abertura': {
     bpm: 66,
@@ -152,37 +213,48 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
       [45, 50, 52, 57],
     ],
     melody: [
-      [69, null, null],
-      [74, null, 76],
-      [74, null, 73],
-      [74, null, null],
-      [null, null, null],
       [69, null, 71],
-      [73, null, null],
-      [74, null, null],
+      [74, null, 76],
+      [78, null, 76],
+      [74, null, 71],
+      [69, null, 74],
+      [76, null, 78],
+      [74, null, 71],
+      [69, null, null],
     ],
-    padGain: 1,
-    feltGain: 0.9,
-    pluckGain: 0.3,
+    padGain: 0.8,
+    feltGain: 0.85,
+    pluckGain: 0.35,
     drone: 38,
+    onceBars: 24,
+    form: 'opening',
+    codaFromBar: 17,
+    padCutoff: 900,
+    feltCutoff: 2000,
+    pluckCutoff: 2600,
   },
   'epilogue-guerra': {
     bpm: 52,
     chords: [DmAdd9, GOverD, BbMaj7, A7Sus4],
     melody: [
-      [69, null, null],
-      [null, 74, null],
-      [72, null, null],
-      [71, null, null],
-      [69, null, null],
-      [null, null, 67],
-      [69, null, null],
+      [57, null, null],
+      [60, null, 59],
+      [57, null, null],
+      [55, null, null],
+      [57, null, 60],
+      [59, null, null],
+      [57, null, null],
       [null, null, null],
     ],
-    padGain: 0.95,
-    feltGain: 0.8,
+    padGain: 0.75,
+    feltGain: 0.7,
     pluckGain: 0,
     drone: 38,
+    onceBars: 19,
+    form: 'elegy',
+    codaFromBar: 13,
+    padCutoff: 480,
+    feltCutoff: 1000,
   },
   'epilogue-punho': {
     bpm: 54,
@@ -193,19 +265,24 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
       [45, 50, 52, 57],
     ],
     melody: [
-      [57, null, null],
+      [45, null, null],
+      [52, null, null],
+      [50, null, null],
       [null, null, null],
-      [62, null, 60],
-      [null, null, null],
-      [57, null, null],
-      [null, 59, null],
-      [null, null, null],
+      [45, null, null],
+      [48, null, null],
+      [47, null, null],
       [null, null, null],
     ],
-    padGain: 1,
-    feltGain: 0.85,
+    padGain: 0.65,
+    feltGain: 0.6,
     pluckGain: 0,
     drone: 26,
+    onceBars: 18,
+    form: 'closed',
+    codaFromBar: 12,
+    padCutoff: 400,
+    feltCutoff: 800,
   },
   'epilogue-golpe': {
     bpm: 56,
@@ -216,27 +293,166 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
       [45, 50, 51, 55],
     ],
     melody: [
-      [69, null, null],
-      [null, 73, null],
-      [72, null, 70],
-      [null, 67, null],
-      [69, null, null],
+      [69, null, 70],
+      [68, null, null],
+      [69, null, 68],
       [null, null, null],
-      [null, null, null],
+      [69, null, 70],
+      [73, null, 72],
+      [69, null, null],
       [null, null, null],
     ],
-    padGain: 1,
-    feltGain: 0.75,
+    padGain: 0.6,
+    feltGain: 0.55,
     pluckGain: 0,
+    pulse: true,
     drone: 37,
+    onceBars: 20,
+    form: 'fracture',
+    codaFromBar: 14,
+    padCutoff: 420,
+    feltCutoff: 900,
+    pulseGain: 0.025,
+    pulseCutoff: 380,
   },
 };
 
+export interface CueArrangement {
+  bpm: number;
+  /** Null means a looping cue; otherwise this is the exact number of scheduled bars. */
+  bars: number | null;
+  barDurationSeconds: number;
+  /** Includes the final pad/oscillator tail. Null for looping cues. */
+  durationSeconds: number | null;
+  fadeInSeconds: number;
+}
+
+export function cueFadeInSeconds(cue: CueId): number {
+  const spec = CUE_SPECS[cue];
+  if (spec.form === 'fracture') return 0.9;
+  if (spec.pulse) return 0.7;
+  return spec.onceBars !== undefined ? 1.8 : 1.2;
+}
+
+export function cueArrangement(cue: CueId): CueArrangement {
+  const spec = CUE_SPECS[cue];
+  const barDurationSeconds = (60 / spec.bpm) * 3;
+  const bars = spec.onceBars ?? null;
+  return {
+    bpm: spec.bpm,
+    bars,
+    barDurationSeconds,
+    durationSeconds: bars === null ? null : bars * barDurationSeconds + 2.1,
+    fadeInSeconds: cueFadeInSeconds(cue),
+  };
+}
+
+/**
+ * Deterministic arrangement development, kept pure so the form can be tested
+ * without a browser audio context. Cycles answer, omit and rest; finite cues
+ * thin to a pad-only coda instead of looping at full density.
+ */
+export function arrangeCueBar(cue: CueId, barIndex: number): CueBarArrangement {
+  const spec = CUE_SPECS[cue];
+  const form = spec.form ?? 'theme';
+  const index = Math.max(0, Math.floor(barIndex));
+  const phraseBar = index % 8;
+  const cycle = Math.floor(index / 8);
+  let chord = [...spec.chords[index % spec.chords.length]];
+  let melody = [...spec.melody[index % spec.melody.length]];
+  let padGain = spec.padGain;
+  let feltGain = spec.feltGain;
+  let pluckGain = spec.pluckGain;
+  let pulse = spec.pulse === true;
+
+  // Cadence inversions and a semitone shadow develop the harmony without
+  // simply transposing the same loop for every cue.
+  if (phraseBar === 3 || (form === 'opening' && phraseBar % 2 === 1)) {
+    chord = [...chord.slice(1), chord[0] + 12];
+  }
+  if (form === 'fracture' && phraseBar % 2 === 0) chord.push(chord[0] + 1);
+
+  // Three deterministic cycle behaviours: answer, varied recurrence, then
+  // a more spacious statement. Strong beats stay anchored to the motif.
+  if (cycle % 3 === 1) {
+    melody = melody.map((note, beat) =>
+      note != null && beat !== 0 && cycle % 2 === 1 ? (note >= 72 ? note - 12 : note + 12) : note,
+    );
+  } else if (cycle % 3 === 2) {
+    melody = melody.map((note, beat) =>
+      note != null && beat !== 0 && (phraseBar + beat) % 4 === 0 ? null : note,
+    );
+  }
+  if (phraseBar === 6 || (phraseBar === 7 && cycle % 2 === 0)) melody = [null, null, null];
+
+  switch (form) {
+    case 'office':
+      if (phraseBar === 2 || phraseBar === 6) melody = [null, null, null];
+      pluckGain *= phraseBar % 2 === 0 ? 1 : 0.45;
+      break;
+    case 'news':
+      pulse = true;
+      if (phraseBar % 2 === 1) melody = [null, melody[1], null];
+      pluckGain *= 1.15;
+      break;
+    case 'dialogue':
+      if (phraseBar === 2 || phraseBar === 6) {
+        melody = [null, null, null];
+        feltGain *= 0.5;
+      }
+      break;
+    case 'war':
+      pulse = true;
+      if (phraseBar % 2 === 1) pluckGain *= 0.6;
+      break;
+    case 'opening':
+      if (phraseBar % 2 === 1) pluckGain = Math.max(pluckGain, 0.3);
+      break;
+    case 'elegy':
+      if (phraseBar % 2 === 1) melody = [null, null, null];
+      pluckGain = 0;
+      pulse = false;
+      break;
+    case 'closed':
+      if (phraseBar >= 4) melody = [null, null, null];
+      pluckGain = 0;
+      pulse = false;
+      break;
+    case 'fracture':
+      if (phraseBar % 3 === 1) melody = [null, null, null];
+      melody = melody.map((note, beat) => (note != null && beat !== 0 ? note + 1 : note));
+      pulse = phraseBar % 2 === 0;
+      break;
+    case 'theme':
+    case 'report':
+      break;
+  }
+
+  let coda = false;
+  let drone = true;
+  if (spec.codaFromBar !== undefined && index >= spec.codaFromBar) {
+    coda = true;
+    const remaining = Math.max(0, (spec.onceBars ?? index + 1) - 1 - index);
+    const fade = Math.min(1, remaining / 6);
+    feltGain *= fade;
+    pluckGain = 0;
+    pulse = false;
+    padGain *= 0.35 + fade * 0.65;
+    drone = fade > 0.25;
+    if (fade === 0) melody = [null, null, null];
+  }
+
+  return { chord, melody, padGain, feltGain, pluckGain, pulse, drone, coda };
+}
+
+// Audible outcome responses without pushing the busiest cue past its
+// short-term master ceiling when the sting and SFX overlap.
+const STING_MAKEUP: Record<OutcomeTone, number> = { warm: 1.7, tense: 2.3, heavy: 2.5 };
 const cueGainFor = (cue: CueId, ducked: boolean, tension: TensionTier): number => mixForCue(cue, ducked, tension).musicGain;
 
 type Ctx = AudioContext;
 
-class AudioDirector {
+export class AudioDirector {
   private ctx: Ctx | null = null;
   private master: GainNode | null = null;
   private musicBus: GainNode | null = null;
@@ -250,6 +466,7 @@ class AudioDirector {
   private ducked = false;
   private activeCue: CueId | null = null;
   private cueGain: GainNode | null = null;
+  private stingGains = new Set<GainNode>();
   private timer: ReturnType<typeof setInterval> | null = null;
   private nextBarTime = 0;
   private bar = 0;
@@ -277,13 +494,18 @@ class AudioDirector {
       this.ctx = ctx;
       const master = ctx.createGain();
       const comp = ctx.createDynamicsCompressor();
-      comp.threshold.value = -14;
-      comp.knee.value = 18;
-      comp.ratio.value = 3;
-      comp.attack.value = 0.01;
-      comp.release.value = 0.25;
+      const limiterOutput = ctx.createGain();
+      limiterOutput.gain.value = MASTER_LIMITER_SETTINGS.outputTrim;
+      // Safety limiter with post-gain headroom. The lower threshold accounts
+      // for Web Audio compressor makeup; outputTrim provides hot-mix headroom.
+      comp.threshold.value = MASTER_LIMITER_SETTINGS.threshold;
+      comp.knee.value = MASTER_LIMITER_SETTINGS.knee;
+      comp.ratio.value = MASTER_LIMITER_SETTINGS.ratio;
+      comp.attack.value = MASTER_LIMITER_SETTINGS.attack;
+      comp.release.value = MASTER_LIMITER_SETTINGS.release;
       master.connect(comp);
-      comp.connect(ctx.destination);
+      comp.connect(limiterOutput);
+      limiterOutput.connect(ctx.destination);
 
       const musicBus = ctx.createGain();
       const musicFilter = ctx.createBiquadFilter();
@@ -315,20 +537,36 @@ class AudioDirector {
   }
 
   unlock(): void {
+    // A muted first gesture must not create a context or leave a cue armed.
+    if (this.settings.mute) return;
     const ctx = this.ensure();
     if (!ctx) return;
+    const start = () => {
+      if (this.settings.mute || this.ctx !== ctx) return;
+      if (!this.activeCue || this.activeCue !== this.cue) this.startCue(this.cue);
+    };
     if (ctx.state === 'suspended') {
-      void ctx.resume().catch(() => undefined);
-    }
-    if (!this.activeCue || this.activeCue !== this.cue) {
-      this.startCue(this.cue);
+      void ctx.resume().then(start).catch(() => undefined);
+    } else {
+      start();
     }
   }
 
   setSettings(input: AudioSettings): void {
+    const wasMuted = this.settings.mute;
     this.settings = normalizeAudioSettings(input);
     this.applySettings(false);
-    if (this.activeCue) this.applyMix();
+    if (this.settings.mute) {
+      this.stopActiveCue();
+      this.stopStings();
+      return;
+    }
+    if (this.activeCue) {
+      this.applyMix();
+    } else if (wasMuted && this.ctx?.state === 'running') {
+      // The context was already unlocked; unmute starts the current cue afresh.
+      this.startCue(this.cue);
+    }
   }
 
   private applySettings(immediate: boolean): void {
@@ -336,7 +574,7 @@ class AudioDirector {
     if (!ctx || !this.master || !this.musicBus || !this.sfxBus) return;
     const t = ctx.currentTime;
     const master = this.settings.mute ? 0 : this.settings.master;
-    const music = this.settings.music * (this.settings.reduced ? 0.4 : 1);
+    const music = musicBusGain(this.settings);
     const sfx = this.settings.sfx * (this.settings.reduced ? 0.5 : 1);
     const set = (param: AudioParam, value: number) => {
       if (immediate) param.setValueAtTime(value, t);
@@ -355,8 +593,7 @@ class AudioDirector {
     this.tension = tension;
     this.ducked = ducked;
     const ctx = this.ctx;
-    if (!ctx) return;
-    if (!this.activeCue) return;
+    if (!ctx || this.settings.mute || !this.activeCue) return;
     if (this.activeCue !== cue) {
       this.startCue(cue);
     } else {
@@ -370,7 +607,7 @@ class AudioDirector {
     const t = ctx.currentTime;
     const g = cueGainFor(this.activeCue, this.ducked, this.tension);
     this.cueGain.gain.cancelScheduledValues(t);
-    this.cueGain.gain.setTargetAtTime(g * (0.94 + this.tension * 0.03), t, 0.35);
+    this.cueGain.gain.setTargetAtTime(g, t, 0.35);
     this.musicFilter.frequency.cancelScheduledValues(t);
     this.musicFilter.frequency.setTargetAtTime(this.ducked ? 1400 : 16000, t, 0.3);
   }
@@ -382,9 +619,39 @@ class AudioDirector {
     }
   }
 
+  private stopActiveCue(): void {
+    this.stopTimer();
+    const oldGain = this.cueGain;
+    this.cueGain = null;
+    this.activeCue = null;
+    if (!oldGain) return;
+    try {
+      if (this.ctx) {
+        const t = this.ctx.currentTime;
+        oldGain.gain.cancelScheduledValues(t);
+        oldGain.gain.setValueAtTime(0, t);
+      }
+      oldGain.disconnect();
+    } catch {
+      /* already disconnected */
+    }
+  }
+
+  private stopStings(): void {
+    for (const gain of this.stingGains) {
+      try {
+        gain.disconnect();
+      } catch {
+        /* already disconnected */
+      }
+    }
+    this.stingGains.clear();
+  }
+
   private startCue(cue: CueId): void {
     const ctx = this.ctx;
-    if (!ctx || !this.musicBus) return;
+    if (!ctx || !this.musicBus || this.settings.mute) return;
+    this.stopStings();
     const oldGain = this.cueGain;
     this.stopTimer();
     if (oldGain) {
@@ -407,61 +674,64 @@ class AudioDirector {
     this.activeCue = cue;
     this.bar = 0;
     this.nextBarTime = ctx.currentTime + 0.08;
+    const spec = CUE_SPECS[cue];
     this.applyMix();
-    // fade in
+    // Rhythmic cues cut in quickly; reflective one-shots get more air.
+    const fadeIn = cueFadeInSeconds(cue);
     const target = cueGainFor(cue, this.ducked, this.tension);
     gain.gain.setValueAtTime(0, ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(target, ctx.currentTime + 1.2);
+    gain.gain.linearRampToValueAtTime(target, ctx.currentTime + fadeIn);
 
-    const spec = CUE_SPECS[cue];
     const beat = 60 / spec.bpm;
     const barDur = beat * 3;
 
     const tick = () => {
       const c = this.ctx;
-      if (!c || this.activeCue !== cue) return;
+      if (!c || this.settings.mute || this.activeCue !== cue) return;
       while (this.nextBarTime < c.currentTime + 0.7) {
         if (spec.onceBars !== undefined && this.bar >= spec.onceBars) {
           this.stopTimer();
           break;
         }
-        this.scheduleBar(spec, gain, this.bar, this.nextBarTime, beat);
+        this.scheduleBar(cue, spec, gain, this.bar, this.nextBarTime, beat);
         this.bar++;
         this.nextBarTime += barDur;
       }
     };
     tick();
-    this.timer = setInterval(tick, 220);
+    if (this.activeCue === cue && (spec.onceBars === undefined || this.bar < spec.onceBars)) {
+      this.timer = setInterval(tick, 220);
+    }
   }
 
-  private scheduleBar(spec: CueSpec, out: GainNode, barIndex: number, time: number, beat: number): void {
+  private scheduleBar(cue: CueId, spec: CueSpec, out: GainNode, barIndex: number, time: number, beat: number): void {
     const ctx = this.ctx;
     if (!ctx) return;
     const barDur = beat * 3;
-    const chord = spec.chords[barIndex % spec.chords.length];
-    this.pad(ctx, out, chord, time, barDur, spec.padGain * 0.9);
-    if (spec.drone != null) {
-      this.pad(ctx, out, [spec.drone], time, barDur, spec.padGain * 0.55, 480);
+    const arranged = arrangeCueBar(cue, barIndex);
+    const { chord, melody } = arranged;
+    const cycle = Math.floor(barIndex / 8);
+    this.pad(ctx, out, chord, time, barDur, arranged.padGain * 0.9, spec.padCutoff ?? 760);
+    if (spec.drone != null && arranged.drone) {
+      this.pad(ctx, out, [spec.drone], time, barDur, arranged.padGain * 0.55, 480);
     }
-    if (this.tension >= 1) {
+    if (this.tension >= 1 && !arranged.coda) {
       const tenseNotes = this.tension === 2 ? [chord[0] + 1, chord[0] + 6] : [chord[0] + 7];
-      this.pad(ctx, out, tenseNotes, time, barDur, spec.padGain * 0.25, 620);
+      this.pad(ctx, out, tenseNotes, time, barDur, arranged.padGain * 0.16, 620);
     }
-    const cycle = Math.floor(barIndex / spec.melody.length);
-    const row = spec.melody[barIndex % spec.melody.length];
     for (let b = 0; b < 3; b++) {
-      let note = row[b];
+      const note = melody[b];
       const t = time + b * beat + (cycle % 2 === 1 ? 0.018 : 0);
-      if (note != null) {
-        // Subtle variation on repeated cycles: move the echo an octave, never on the strong beat.
-        if (cycle % 2 === 1 && b !== 0) note = note >= 72 ? note - 12 : note + 12;
-        this.felt(ctx, out, note, t, 1.7 + beat, spec.feltGain * (b === 0 ? 1 : 0.82));
+      if (note != null && arranged.feltGain > 0) {
+        this.felt(ctx, out, note, t, 1.7 + beat, arranged.feltGain * (b === 0 ? 1 : 0.82), spec.feltCutoff);
       }
-      if (spec.pluckGain > 0 && (b === 0 || (b === 2 && barIndex % 2 === 1))) {
+      if (arranged.pluckGain > 0 && (b === 0 || (b === 2 && barIndex % 2 === 1))) {
         const pn = b === 0 ? chord[chord.length - 1] : chord[1];
-        this.pluck(ctx, out, pn, t + (b === 2 ? 0.02 : 0), spec.pluckGain);
+        this.pluck(ctx, out, pn, t + (b === 2 ? 0.02 : 0), arranged.pluckGain, spec.pluckCutoff);
       }
-      if (spec.pulse && barIndex % 2 === 0) this.pulse(ctx, out, t, beat * 0.45);
+      if (arranged.pulse && barIndex % 2 === 0 && (b === 0 || b === 2)) {
+        this.pulse(ctx, out, t, beat * 0.45, spec.pulseGain, spec.pulseCutoff);
+      }
     }
   }
 
@@ -494,7 +764,7 @@ class AudioDirector {
     }
   }
 
-  private felt(ctx: Ctx, out: GainNode, note: number, time: number, dur: number, vel: number): void {
+  private felt(ctx: Ctx, out: GainNode, note: number, time: number, dur: number, vel: number, cutoff = 2300): void {
     const f = midi(note);
     const env = ctx.createGain();
     env.gain.setValueAtTime(0.0001, time);
@@ -502,8 +772,8 @@ class AudioDirector {
     env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(2300, time);
-    filter.frequency.exponentialRampToValueAtTime(900, time + dur * 0.8);
+    filter.frequency.setValueAtTime(cutoff, time);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(300, cutoff * 0.4), time + dur * 0.8);
     filter.connect(env);
     env.connect(out);
     const osc = ctx.createOscillator();
@@ -523,7 +793,7 @@ class AudioDirector {
     upper.stop(time + dur + 0.05);
   }
 
-  private pluck(ctx: Ctx, out: GainNode, note: number, time: number, vel: number): void {
+  private pluck(ctx: Ctx, out: GainNode, note: number, time: number, vel: number, cutoff = 1900): void {
     const f = midi(note + 12);
     const env = ctx.createGain();
     env.gain.setValueAtTime(0.0001, time);
@@ -531,7 +801,7 @@ class AudioDirector {
     env.gain.exponentialRampToValueAtTime(0.0001, time + 0.9);
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.value = 1900;
+    filter.frequency.value = cutoff;
     filter.connect(env);
     env.connect(out);
     const osc = ctx.createOscillator();
@@ -542,23 +812,60 @@ class AudioDirector {
     osc.stop(time + 1.0);
   }
 
-  private pulse(ctx: Ctx, out: GainNode, time: number, dur: number): void {
+  private pulse(ctx: Ctx, out: GainNode, time: number, dur: number, gain = 0.05, cutoff = 600): void {
     const osc = ctx.createOscillator();
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(196, time);
     osc.frequency.exponentialRampToValueAtTime(147, time + dur);
     const env = ctx.createGain();
     env.gain.setValueAtTime(0.0001, time);
-    env.gain.exponentialRampToValueAtTime(0.05, time + 0.02);
+    env.gain.exponentialRampToValueAtTime(gain, time + 0.02);
     env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.value = 600;
+    filter.frequency.value = cutoff;
     osc.connect(filter);
     filter.connect(env);
     env.connect(out);
     osc.start(time);
     osc.stop(time + dur + 0.05);
+  }
+
+  /** Short procedural response to a choice outcome, routed through the music bus. */
+  sting(tone: OutcomeTone): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.musicBus || this.settings.mute || ctx.state === 'closed') return;
+    try {
+      const t = ctx.currentTime + 0.01;
+      const out = ctx.createGain();
+      out.gain.value = (this.settings.reduced ? 0.45 : 0.7) * STING_MAKEUP[tone];
+      out.connect(this.musicBus);
+      this.stingGains.add(out);
+      if (tone === 'warm') {
+        this.pad(ctx, out, [55, 59, 62, 69], t, 2.4, 0.55, 900);
+        this.felt(ctx, out, 69, t, 1.4, 0.65);
+        this.felt(ctx, out, 74, t + 0.35, 1.5, 0.55);
+      } else if (tone === 'tense') {
+        this.pad(ctx, out, DmAdd9, t, 1.4, 0.45, 620);
+        this.pad(ctx, out, A7Sus4, t + 1.2, 1.6, 0.35, 620);
+        this.felt(ctx, out, 69, t, 1.2, 0.5);
+        this.felt(ctx, out, 71, t + 0.8, 1.4, 0.45);
+      } else {
+        this.pad(ctx, out, [38, 39, 45], t, 2.8, 0.7, 420);
+        this.felt(ctx, out, 69, t, 1.1, 0.45);
+        this.felt(ctx, out, 74, t + 0.3, 1.2, 0.35);
+      }
+      window.setTimeout(() => {
+        this.stingGains.delete(out);
+        try {
+          out.disconnect();
+        } catch {
+          /* already disconnected */
+        }
+      }, 5200);
+    } catch {
+      /* never break the game for audio */
+    }
   }
 
   // ---------------- SFX ----------------

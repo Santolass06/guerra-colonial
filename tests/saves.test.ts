@@ -46,8 +46,8 @@ import {
   writeGuided,
   writeSlot,
 } from '../src/sim/persist';
-import { requestsForTurn } from '../src/content/era1961/requests';
 import type { GameState, Orders } from '../src/sim/types';
+import { answerRequestsCompatibly } from '../scripts/qa/order-compatibility';
 
 class MemoryStorage implements Storage {
   private map = new Map<string, string>();
@@ -78,11 +78,7 @@ class MemoryStorage implements Storage {
 }
 
 function answered(state: GameState, o: Orders): Orders {
-  const answers = { ...o.answers };
-  for (const req of requestsForTurn(state.turn)) {
-    if (!answers[req.id]) answers[req.id] = req.options[req.options.length - 1].id;
-  }
-  return { ...o, answers };
+  return answerRequestsCompatibly(state, o, (optionIds) => optionIds[optionIds.length - 1]);
 }
 
 function playTo(phase: 'prologue' | 'briefing' | 'scene' | 'warroom' | 'report'): GameState {

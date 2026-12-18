@@ -330,7 +330,7 @@ export const EN_CODEX: Record<string, EnCodexEntry> = {
     name: 'Silvino Silvério Marques',
     kicker: 'Governor-General of Angola · 1962–1966',
     paragraphs: [
-      'Colonel (later general) Silvino Silvério Marques took office as Governor-General and High Commissioner of Angola on 5 November 1962, succeeding Deslandes, and remained there until October 1966.',
+      'Colonel (later general) Silvino Silvério Marques was appointed Governor-General and High Commissioner of Angola on 4 October 1962, formally took office on 24 October and arrived in Angola on 5 November, in the succession following Deslandes; he remained in office until October 1966.',
       'He governed the military consolidation in the North and the launch of the aldeamentos and cultivation fields. His letters and requests in this game are historical fiction built on the documented situation of 1963.',
     ],
     fiction: 'Dialogue and correspondence fictionalised from the office and documented context; there is no documentary record of these letters.',
@@ -614,7 +614,7 @@ export const EN_CODEX: Record<string, EnCodexEntry> = {
     kicker: '1974–1976 · between revolution and the Constitution',
     paragraphs: [
       'PREC designates the revolutionary period opened by 25 April 1974 and politically closed with 25 November 1975 and the Constitution of 1976. In the broad sense it runs from April 1974 to the entry into force of the Constitution, on 25 April 1976; in the strict sense, it is the radical phase that begins after 11 March 1975, peaks in the Hot Summer and ends with 25 November 1975.',
-      'It is marked by Spínola\'s fall (28 September 1974), the attempted coup of 11 March 1975, the nationalisations of banking and industry, the Council of the Revolution, the election of the Constituent Assembly on 25 April 1975, decolonisation, the political violence of the Hot Summer, 25 November and the Constitution of 1976. The game treats this period as Book VI, with its own currents and alternate events.',
+      'It is marked by the Spínola crisis of 28 September 1974, his resignation from the Presidency on 30 September, the attempted coup of 11 March 1975, the nationalisations of banking and industry, the Council of the Revolution, the election of the Constituent Assembly on 25 April 1975, decolonisation, the political violence of the Hot Summer, 25 November and the Constitution of 1976. The game treats this period as Book VI, with its own currents and alternate events.',
     ],
   },
   'onze-marco': {

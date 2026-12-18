@@ -67,8 +67,8 @@ export const TRIDENTE_PROFILE: OperationProfile = {
       points: ['cachil', 'como'],
       routes: ['r_como_cachil'],
       sceneId: 'tridente_retirada',
-      situationPt: 'O grosso do BCav 490 reembarca; uma companhia fica em Cachil, enquanto o PAIGC observa as praias vazias do outro lado do canal.',
-      situationEn: 'The bulk of BCav 490 re-embarks; one company stays at Cachil while the PAIGC watches the empty beaches across the channel.',
+      situationPt: 'O grosso do BCav 490 prepara a reembarque; uma companhia prepara a guarnição de Cachil, com morteiros e pouca água doce, enquanto o PAIGC observa o canal.',
+      situationEn: 'The bulk of BCav 490 prepares to re-embark; one company prepares the Cachil garrison with mortars and little fresh water while the PAIGC watches the channel.',
       progress: {
         falha: 'Sem base sólida, a retirada foi confusa; o PAIGC voltou ainda mais depressa.',
         parcial: 'Cachil aguentou pouco tempo; o PAIGC regressou às ilhas meses depois.',
@@ -143,7 +143,7 @@ export const TRIDENTE_PROFILE: OperationProfile = {
       dateLabel: '14–20 de janeiro de 1964',
       title: 'Tridente — o desembarque',
       mapId: 'guine_como',
-      callouts: [
+      calloutsByGrade: { historico: [
         {
           pointId: 'como',
           kind: 'terreno',
@@ -158,10 +158,14 @@ export const TRIDENTE_PROFILE: OperationProfile = {
           textEn: 'About 1,100 men: BCav 490, DFE marines, paratroopers, artillery and aircraft; 851 air missions over 71 days.',
           sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.7',
         },
+      ] },
+      callouts: [
+        { pointId: 'como', kind: 'terreno', textPt: 'Ilhas de estuário entre mangais e bolanhas: Caiar, Como e Catungo são os objectivos da fase de desembarque.', textEn: 'Estuary islands of mangroves and rice flats: Caiar, Como and Catungo are the objectives of the landing phase.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.7' },
+        { routeId: 'r_catio_como', kind: 'efectivo', textPt: 'Força planeada: cerca de 1 100 homens, com BCav 490, fuzileiros DFE, pára-quedistas, artilharia e apoio aéreo e naval.', textEn: 'Planned force: about 1,100 men, with BCav 490, DFE marines, paratroopers, artillery and air and naval support.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.7' }
       ],
       highlightPoints: ['catio', 'caiar', 'como', 'catungo'],
       highlightRoutes: ['r_catio_caiar', 'r_catio_como', 'r_como_catungo'],
-      blocks: [
+      blocksByGrade: { historico: [
         {
           kind: 'narrator',
           text: '14 de janeiro de 1964. Às primeiras horas da manhã, as lanchas de desembarque deixam Catió e cortam as águas do sul da Guiné em direcção às ilhas de Caiar, Como e Catungo. Vão cerca de mil e cem homens: o Batalhão de Cavalaria 490, fuzileiros dos destacamentos DFE, pára-quedistas, artilharia e aviação. A operação chama-se Tridente.',
@@ -188,6 +192,26 @@ export const TRIDENTE_PROFILE: OperationProfile = {
           kind: 'narrator',
           text: 'No fim, uma companhia fica guarnecida em Cachil. O Governo fala de reconquista; os oficiais mais velhos olham para o mapa e perguntam quanto tempo é que a guarnição aguenta sem o grosso da força.',
         },
+      ] },
+      blocks: [
+        {
+          kind: 'narrator',
+          text: '14 de janeiro de 1964. Às primeiras horas da manhã, as lanchas de desembarque deixam Catió e cortam as águas do sul da Guiné em direcção às ilhas de Caiar, Como e Catungo. Vão cerca de mil e cem homens: o Batalhão de Cavalaria 490, fuzileiros dos destacamentos DFE, pára-quedistas, artilharia e aviação. A operação chama-se Tridente.',
+        },
+        {
+          kind: 'speech',
+          speaker: 'Tenente-Coronel Fernando Cavaleiro',
+          role: 'Comando da operação · Cavalaria 490',
+          portrait: 'cavaleiro',
+          text: 'A maré vaza às cinco e meia. Os fuzileiros vão à frente, a cavalaria desembarca atrás e ninguém pára na praia: quem pára na praia é morto pela metralhadora do outro lado. Objectivo: Caiar, Como, Catungo. Em três dias quero as três ilhas cercadas.',
+        },
+        {
+          kind: 'speech',
+          speaker: 'Tenente Alpoim Calvão',
+          role: 'Comando dos fuzileiros · DFE 8',
+          portrait: 'calvao',
+          text: 'Os fuzileiros entram primeiro. Se as lanchas chegarem à areia sem sermos vistos, tomamos as bases antes do café. Se o PAIGC nos esperar, o Exército que traga artilharia — e Deus que ajude os que ficarem na praia.',
+        }
       ],
     },
     tridente_retirada: {
@@ -199,7 +223,7 @@ export const TRIDENTE_PROFILE: OperationProfile = {
       dateLabel: 'Março–Abril de 1964',
       title: 'Tridente — Cachil e a retirada',
       mapId: 'guine_como',
-      callouts: [
+      calloutsByGrade: { historico: [
         {
           pointId: 'cachil',
           kind: 'baixas',
@@ -214,10 +238,14 @@ export const TRIDENTE_PROFILE: OperationProfile = {
           textEn: 'March–April 1964: the bulk withdraws; the PAIGC infiltrates back into the islands and threatens Catió and Bedanda.',
           sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.7',
         },
+      ] },
+      callouts: [
+        { pointId: 'cachil', kind: 'efectivo', textPt: 'Guarnição de Cachil: uma companhia, morteiros e pouca água doce; a fase prepara a reembarque do grosso.', textEn: 'Cachil garrison: one company, mortars and little fresh water; the phase prepares the main force’s re-embarkation.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.7' },
+        { pointId: 'como', kind: 'data', textPt: 'Canal de Cachil: o PAIGC observa as praias e as vias de regresso planificadas para esta fase.', textEn: 'Cachil channel: the PAIGC watches the beaches and the withdrawal routes planned for this phase.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.7' }
       ],
       highlightPoints: ['cachil', 'como', 'catio'],
       highlightRoutes: ['r_como_cachil'],
-      blocks: [
+      blocksByGrade: { historico: [
         {
           kind: 'narrator',
           text: 'Março de 1964. As lanchas levam de volta o grosso do Batalhão de Cavalaria 490 e os fuzileiros. Em Cachil fica uma companhia, com morteiros e pouca água doce. Do outro lado do canal, os guerrilheiros do PAIGC observam as praias vazias.',
@@ -232,6 +260,11 @@ export const TRIDENTE_PROFILE: OperationProfile = {
           kind: 'narrator',
           text: 'O PAIGC não tarda: regressa às ilhas por infiltração, instala-se em Cantanhez e Quitafine e volta a ameaçar Catió e Bedanda. A vitória de Tridente durou o tempo de uma estação; a guerra no sul da Guiné continua.',
         },
+      ] },
+      blocks: [
+        { kind: 'narrator', text: 'Março de 1964. A fase de Cachil prepara a reembarque do grosso do Batalhão de Cavalaria 490 e dos fuzileiros. Uma companhia prepara a guarnição de Cachil, com morteiros e pouca água doce, enquanto o comando observa o canal.' },
+        { kind: 'speech', text: 'Vamos verificar as picadas e as rotas antes de mover a força. O mapa diz uma coisa; o terreno pode dizer outra.', speaker: 'Alferes Sousa', role: 'Guarnição de Cachil · personagem ficcional' },
+        { kind: 'document', text: 'ORDEM DE RETIRADA (texto ilustrativo) — guarnição de Cachil, vias de regresso e observação das praias; o balanço desta fase fica reservado ao fecho da operação.' }
       ],
     },
   },

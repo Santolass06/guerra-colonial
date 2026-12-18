@@ -2826,7 +2826,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
     portrait: 'mendes',
     title: 'Os capitães e o decreto 353/73',
     summary: 'Decidir se o Governo corrige a carreira dos capitães ou os reprime.',
-    letter: ['Senhor Presidente do Conselho, o decreto 353/73 passou os oficiais do quadro permanente à frente dos capitães. Os meus camaradas estão furiosos — e não é de política: é de justiça.', 'Reveja o decreto. Se mandar prender os que se queixam, ninguém em Lisboa saberá em quem confiar quando a hora chegar.'],
+    letter: ['Senhor Presidente do Conselho, o decreto 353/73 permite aos oficiais do Q.E.O. passarem para o quadro permanente e afecta a carreira dos capitães. Os meus camaradas estão furiosos — e não é de política: é de justiça.', 'Reveja o decreto. Se mandar prender os que se queixam, ninguém em Lisboa saberá em quem confiar quando a hora chegar.'],
     options: [
       { id: 'rever', label: 'Rever o decreto e negociar com os capitães', cost: 0, effects: { flags: { carreiraMilitar1973: true }, meters: { exercito: 0.6, autoridade: -0.3 } } },
       { id: 'reprimir', label: 'Reprimir o Movimento dos Capitães', cost: 0, effects: { flags: { reprimir1973: true }, meters: { autoridade: 0.4, exercito: -0.6, ordem: 0.2 } } },

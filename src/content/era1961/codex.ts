@@ -426,7 +426,7 @@ export const CODEX: CodexEntry[] = [
     name: 'Silvino Silvério Marques',
     kicker: 'Governador-Geral de Angola · 1962–1966',
     paragraphs: [
-      'Coronel (depois general) Silvino Silvério Marques tomou posse como Governador-Geral e Alto-Comissário de Angola em 5 de Novembro de 1962, sucedendo a Deslandes, e ali permaneceu até Outubro de 1966.',
+      'Coronel (depois general) Silvino Silvério Marques foi nomeado Governador-Geral e Alto-Comissário de Angola a 4 de Outubro de 1962, tomou posse a 24 de Outubro e chegou a Angola a 5 de Novembro, no contexto da sucessão de Deslandes; permaneceu no cargo até Outubro de 1966.',
       'Governou a consolidação militar no Norte e o arranque dos aldeamentos e campos de cultivo. As suas cartas e pedidos neste jogo são ficção histórica construída sobre a situação documentada de 1963.',
     ],
     fiction: 'Diálogo e correspondência ficcionados a partir do cargo e do contexto documentado; não há registo documental destas cartas.',
@@ -800,7 +800,7 @@ export const CODEX: CodexEntry[] = [
     kicker: '1974–1976 · entre a revolução e a Constituição',
     paragraphs: [
       'O PREC designa o período revolucionário aberto pelo 25 de Abril de 1974 e fechado politicamente com o 25 de Novembro de 1975 e a Constituição de 1976. Em sentido amplo vai de Abril de 1974 à entrada em vigor da Constituição, a 25 de Abril de 1976; em sentido restrito, é a fase radical que começa depois do 11 de Março de 1975, atinge o auge no Verão Quente e termina com o 25 de Novembro de 1975.',
-      'Marcam-no a queda de Spínola (28 de Setembro de 1974), a tentativa de golpe de 11 de Março de 1975, as nacionalizações da banca e da indústria, o Conselho da Revolução, a eleição da Assembleia Constituinte a 25 de Abril de 1975, a descolonização, a violência política do Verão Quente, o 25 de Novembro e a Constituição de 1976. O jogo trata este período como Livro VI, com as suas próprias correntes e acontecimentos alternativos.',
+      'Marcam-no a crise de Spínola de 28 de Setembro de 1974, a sua demissão da Presidência a 30 de Setembro, a tentativa de golpe de 11 de Março de 1975, as nacionalizações da banca e da indústria, o Conselho da Revolução, a eleição da Assembleia Constituinte a 25 de Abril de 1975, a descolonização, a violência política do Verão Quente, o 25 de Novembro e a Constituição de 1976. O jogo trata este período como Livro VI, com as suas próprias correntes e acontecimentos alternativos.',
     ],
     aliases: ['Processo Revolucionário Em Curso'],
   },

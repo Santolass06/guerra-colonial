@@ -1,4 +1,5 @@
 import type { GameState } from '../../sim/types';
+import type { Lang } from '../../i18n';
 
 export interface Bond {
   id: 'emilia' | 'guedes' | 'helena' | 'mendes';
@@ -115,4 +116,81 @@ export function bondStats(state: GameState): Bond[] {
     { id: 'helena', name: 'D. Helena de Sousa', role: 'Secretária do Presidente do Conselho', portrait: 'secretary', level: helenaLevel, note: helenaNote },
     { id: 'mendes', name: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', level: mendesLevel, note: mendesNote },
   ];
+}
+
+const BOND_ROLE_EN: Record<string, string> = {
+  'Governanta de São Bento': 'Housekeeper at São Bento',
+  'Médico e amigo de Coimbra': 'Doctor and friend from Coimbra',
+  'Secretária do Presidente do Conselho': 'Secretary to the President of the Council',
+  'Oficial do Exército em Angola': 'Army officer in Angola',
+};
+
+const BOND_LEVEL_EN: Record<string, string> = {
+  'Íntima': 'Intimate',
+  Leal: 'Loyal',
+  Cordial: 'Cordial',
+  Distante: 'Distant',
+  'Amigo de sempre': 'Old friend',
+  'Amigo próximo': 'Close friend',
+  Amigo: 'Friend',
+  Afastado: 'Estranged',
+  'Lealdade incondicional': 'Unconditional loyalty',
+  Lealdade: 'Loyalty',
+  Profissional: 'Professional',
+  Confiança: 'Trust',
+  Respeito: 'Respect',
+  Decepcionado: 'Disappointed',
+};
+
+const BOND_NOTE_EN: Record<string, string> = {
+  'D. Emília é a única pessoa em São Bento que lhe diz a verdade sem medo — e a que o conhece melhor.':
+    'D. Emília is the only person at São Bento who tells him the truth without fear — and who knows him best.',
+  'D. Emília serve, arruma e fica; às vezes senta-se à mesa como se fosse família.':
+    'D. Emília serves, tidies up and stays; sometimes she sits at the table as if she were family.',
+  'D. Emília cumpre o seu ofício com discrição; a casa é arrumada e silenciosa.':
+    'D. Emília performs her duties discreetly; the house is tidy and quiet.',
+  'D. Emília já quase não fala com o Presidente do Conselho além do necessário.':
+    'D. Emília rarely speaks to the President of the Council beyond what is necessary.',
+  'O Dr. Antero continua a tratá-lo pelo nome, a ralhar com ele e a aparecer sem ser chamado.':
+    'Dr. Antero still calls him by name, teases him and turns up uninvited.',
+  'O Dr. Antero aparece de vez em quando do Fundão, com o estojo de couro e uma história nova.':
+    'Dr. Antero appears from time to time from Fundão, with his leather case and a new story.',
+  'O Dr. Antero telefona e manda postais; as visitas são cada vez mais raras.':
+    'Dr. Antero telephones and sends postcards; visits are becoming rarer.',
+  'O Dr. Antero deixou de aparecer em São Bento. A amizade ficou reduzida a um cartão de Natal.':
+    'Dr. Antero no longer appears at São Bento. The friendship has been reduced to a Christmas card.',
+  'D. Helena de Sousa já não é só a secretária: é das poucas pessoas em quem o Presidente do Conselho confia sem reservas.':
+    'D. Helena de Sousa is no longer just the secretary: she is one of the few people the President of the Council trusts without reservation.',
+  'D. Helena escreve-lhe as cartas com cuidado e fica até tarde quando é preciso.':
+    'D. Helena writes his letters carefully and stays late when necessary.',
+  'D. Helena cumpre o horário, escreve impecavelmente e não fala mais do que o serviço.':
+    'D. Helena keeps office hours, writes impeccably and says nothing beyond her duties.',
+  'D. Helena entrega as cartas e sai; há semanas que não lhe dirige uma palavra que não seja de serviço.':
+    'D. Helena delivers the letters and leaves; for weeks she has not said a word to him that is not about her duties.',
+  'O capitão Mendes escreve-lhe como a um chefe que ouve: as cartas dele falam de homens, não de estatísticas.':
+    'Captain Mendes writes to him as to a chief who listens: his letters speak of men, not statistics.',
+  'O capitão Mendes cumpre as ordens e escreve quando é preciso.':
+    'Captain Mendes follows orders and writes when necessary.',
+  'O capitão Mendes escreve pouco; quando escreve, é para tratar do serviço.':
+    'Captain Mendes writes little; when he writes, it is about his duties.',
+  'O capitão Mendes deixou de escrever. As cartas que chegam do Leste já não vêm assinadas por ele.':
+    'Captain Mendes has stopped writing. The letters arriving from the East no longer carry his signature.',
+};
+
+/** Localize bond roles, levels and notes while preserving names, ids and portraits. */
+export function bondStatsInLang(bonds: Bond[], lang: Lang): Bond[] {
+  if (lang === 'pt') return bonds;
+  return bonds.map((bond) => ({
+    ...bond,
+    role: BOND_ROLE_EN[bond.role] ?? bond.role,
+    level: BOND_LEVEL_EN[bond.level] ?? bond.level,
+    note: BOND_NOTE_EN[bond.note] ?? bond.note,
+  }));
+}
+
+/** Whether any current PT bond field still lacks an EN entry. */
+export function bondStatsNeedsFallback(bonds: Bond[]): boolean {
+  return bonds.some(
+    (bond) => !BOND_ROLE_EN[bond.role] || !BOND_LEVEL_EN[bond.level] || !BOND_NOTE_EN[bond.note],
+  );
 }

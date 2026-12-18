@@ -203,7 +203,7 @@ export function getEnding(id: EndingId, state: GameState): EndingDef {
       ],
       seeds: [
         'Descolonização e democracia: a Assembleia Constituinte de 1975 e o Portugal que nasce depois de 1974.',
-        'O império de 1961 termina em 1975, com independências em Angola, Moçambique, Guiné, Cabo Verde, São Tomé e Timor.',
+        'O império de 1961 termina em 1975, com independências em Angola, Moçambique, Cabo Verde, São Tomé e Timor.',
         'As feridas de treze anos de guerra — os mortos, os emigrantes, os retornados — marcam as décadas seguintes.',
       ],
     },
@@ -306,7 +306,7 @@ export const SUCCESSORS: Record<SuccessorId, SuccessorDef> = {
     name: 'Marcelo Caetano',
     title: 'Presidente do Conselho · 27 de setembro de 1968',
     portrait: 'caetano',
-    kicker: 'O sucessor · a continuidade',
+    kicker: 'Sucessão documentada · a continuidade',
     paragraphs: [
       'A 26 de setembro de 1968, Américo Tomás exonera Salazar por razões de saúde e nomeia Marcelo Caetano, professor de Direito, antigo reitor e membro do Conselho de Estado. A 27, Caetano toma posse com a promessa de «continuidade que é movimento» e de um Governo de «homens comuns».',
       'Caetano herda o Estado Novo inteiro — três frentes de guerra, a PIDE, a censura e o compromisso de defender as províncias ultramarinas. Promete uma «evolução na continuidade» e uma Primavera que os ultras e o Presidente Tomás tratarão de limitar. Salazar fica em São Bento, informado por um jornal falso de que ainda governa, até morrer a 27 de Julho de 1970.',
@@ -320,11 +320,11 @@ export const SUCCESSORS: Record<SuccessorId, SuccessorDef> = {
   moreira: {
     id: 'moreira',
     name: 'Adriano Moreira',
-    title: 'Presidente do Conselho · 27 de setembro de 1968',
+    title: 'História alternativa · Presidente do Conselho · 27 de setembro de 1968',
     portrait: 'moreira',
-    kicker: 'O sucessor · a reforma com continuidade',
+    kicker: 'História alternativa · a reforma com continuidade',
     paragraphs: [
-      'Depois de consultar o Conselho de Estado e os chefes militares, Américo Tomás escolhe Adriano Moreira — o ministro do Ultramar que sobreviveu às batalhas de 1961–62 e que o País identifica com as reformas sociais e com a promessa de autonomia progressiva. A 27 de setembro de 1968, Moreira toma posse com um mandato para reformar sem romper.',
+      'História alternativa: depois de consultar o Conselho de Estado e os chefes militares, Américo Tomás escolhe Adriano Moreira — o ministro do Ultramar que sobreviveu às batalhas de 1961–62 e que o País identifica com as reformas sociais e com a promessa de autonomia progressiva. A 27 de setembro de 1968, Moreira toma posse com um mandato para reformar sem romper.',
       'O novo Presidente do Conselho herda o Estado Novo e as três frentes de guerra, mas também o crédito das reformas que fez e a memória de não ter cedido às pressões dos colonos e dos generais. A PIDE e Tomás vigiam-no; Salazar fica em São Bento, informado por um jornal falso de que ainda governa, até morrer a 27 de Julho de 1970.',
     ],
     seeds: [
@@ -336,11 +336,11 @@ export const SUCCESSORS: Record<SuccessorId, SuccessorDef> = {
   nogueira: {
     id: 'nogueira',
     name: 'Alberto Franco Nogueira',
-    title: 'Presidente do Conselho · 27 de setembro de 1968',
+    title: 'História alternativa · Presidente do Conselho · 27 de setembro de 1968',
     portrait: 'nogueira',
-    kicker: 'O sucessor · o punho fechado',
+    kicker: 'História alternativa · o punho fechado',
     paragraphs: [
-      'Os generais e a ala dura impõem a Américo Tomás o nome de Alberto Franco Nogueira, ministro dos Negócios Estrangeiros desde 1961, voz de «orgulhosamente sós» e adversário implacável de qualquer entendimento com a ONU ou com os movimentos. A 27 de setembro de 1968, Nogueira toma posse com um programa de resistência total.',
+      'História alternativa: os generais e a ala dura impõem a Américo Tomás o nome de Alberto Franco Nogueira, ministro dos Negócios Estrangeiros desde 1961, voz de «orgulhosamente sós» e adversário implacável de qualquer entendimento com a ONU ou com os movimentos. A 27 de setembro de 1968, Nogueira toma posse com um programa de resistência total.',
       'O novo Presidente do Conselho governa com o Exército, a PIDE e a União Nacional, sem uma única abertura política. A guerra continua em três frentes e o País aprofunda o isolamento, encostado à África do Sul e à Rodésia. Salazar fica em São Bento, informado por um jornal falso de que ainda governa, até morrer a 27 de Julho de 1970.',
     ],
     seeds: [
@@ -352,11 +352,11 @@ export const SUCCESSORS: Record<SuccessorId, SuccessorDef> = {
   deslandes: {
     id: 'deslandes',
     name: 'General Venâncio Deslandes',
-    title: 'Presidente do Conselho de uma junta de salvação nacional · 27 de setembro de 1968',
+    title: 'História alternativa · Presidente do Conselho de uma junta de salvação nacional · 27 de setembro de 1968',
     portrait: 'deslandes',
-    kicker: 'O sucessor · a tutela militar',
+    kicker: 'História alternativa · a tutela militar',
     paragraphs: [
-      'Sem confiança num Governo que perdeu a rua e os quartéis, os chefes militares fecham o caminho a Caetano. Américo Tomás, sem alternativa que se imponha, chama o general Venâncio Deslandes — chefe do Estado-Maior-General das Forças Armadas — para liderar uma «junta de salvação nacional» com o PIDE e os ultras. A 27 de setembro de 1968, Deslandes toma posse.',
+      'História alternativa: sem confiança num Governo que perdeu a rua e os quartéis, os chefes militares fecham o caminho a Caetano. Américo Tomás, sem alternativa que se imponha, chama o general Venâncio Deslandes — chefe do Estado-Maior-General das Forças Armadas — para liderar uma «junta de salvação nacional» com o PIDE e os ultras. A 27 de setembro de 1968, Deslandes toma posse.',
       'O novo Governo promete ordem, austeridade e vitória militar. Governa por despacho militar, com o País em três frentes e uma oficialidade dividida entre obedecer e conspirar. Salazar fica em São Bento, informado por um jornal falso de que ainda governa, até morrer a 27 de Julho de 1970.',
     ],
     seeds: [
@@ -368,11 +368,28 @@ export const SUCCESSORS: Record<SuccessorId, SuccessorDef> = {
 };
 
 export function computeSuccessor(state: GameState, endingId?: InterimId): SuccessorId {
+  // The rewritten t23 scene records Tomás's nomination directly. A recorded
+  // nomination is the decision shown by the scene, including alternate paths.
+  const recorded = state.flags.sucessor1968;
+  if (
+    recorded === 'caetano' ||
+    recorded === 'moreira' ||
+    recorded === 'nogueira' ||
+    recorded === 'deslandes'
+  ) {
+    return recorded;
+  }
   const interim = endingId ?? interimOutcome(state);
   if (interim === 'golpe') return 'deslandes';
-  // The t23 «A Cadeira Vazia» advice is authoritative unless the Estado Novo collapses into a coup junta.
-  if (state.flags.aconselhouCaetano === true) return 'caetano';
-  if (state.flags.aconselhouNogueira === true) return 'nogueira';
+  // Older saves used `aconselhou*` for Salazar's old advice. New scenes write
+  // them only as legacy mirrors; `sucessor1968` is the authoritative decision.
+  // A silence flag means Tomás deferred to the consultation, not Salazar's advice.
+  if (state.flags.aconselhouSilencio !== true) {
+    if (state.flags.aconselhouCaetano === true) return 'caetano';
+    if (state.flags.aconselhouNogueira === true) return 'nogueira';
+  }
+  // With no explicit nomination, Tomás's decision follows the political and
+  // military balance of the record.
   if (interim === 'punho') return 'nogueira';
   if (interim === 'abertura') {
     const reformRecord =

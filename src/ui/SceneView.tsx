@@ -4,8 +4,8 @@ import { currentChoice, currentScene } from '../sim/engine';
 import { SPEAKER_PORTRAITS } from '../content/era1961/portraits';
 import { AIDES, DEFAULT_INTERLUDE, INTERLUDES } from '../content/era1961/interludes';
 import { GUIDED_SCENE_CHOICES } from '../content/guided';
-import { useI18n } from '../i18n';
-import { roleInLang, sceneInLang } from '../content/era1961/en';
+import { useI18n, type Lang } from '../i18n';
+import { interludeInLang, roleInLang, sceneInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 
@@ -17,12 +17,8 @@ interface SceneViewProps {
 }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
-const AIDE_ROLE_EN: Record<string, string> = {
-  'Chefe de Gabinete': 'Chief of Staff',
-  'Secretária particular': 'Private secretary',
-};
 
-function Block({ block, onOpenTerm }: { block: SceneBlock; onOpenTerm: (id: string) => void }) {
+function Block({ block, onOpenTerm, lang }: { block: SceneBlock; onOpenTerm: (id: string) => void; lang: Lang }) {
   if (block.kind === 'speech') {
     const pid = block.portrait ?? SPEAKER_PORTRAITS[block.speaker ?? ''];
     return (
@@ -31,7 +27,7 @@ function Block({ block, onOpenTerm }: { block: SceneBlock; onOpenTerm: (id: stri
         <div className="speech-block">
           <div className="speech-head">
             <span className="speech-speaker">{block.speaker}</span>
-            {block.role && <span className="speech-role">{block.role}</span>}
+            {block.role && <span className="speech-role">{roleInLang(block.role, lang)}</span>}
           </div>
           <p className="speech-text">
             «<RichText text={block.text} onTerm={onOpenTerm} />»
@@ -72,7 +68,8 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
 
   const sceneId = rawScene?.id ?? '';
   const loc = rawScene ? sceneInLang(rawScene, lang) : null;
-  const blockCount = loc?.scene.blocks.length ?? 0;
+  const visibleBlocks = (loc?.scene.blocks ?? []).filter((block) => !block.when || block.when(state));
+  const blockCount = visibleBlocks.length;
   const chosenId = choice?.id ?? null;
 
   useEffect(() => {
@@ -88,9 +85,8 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
   // Beat reveal: keep the reading position and announce the newest beat through the live container.
   // When the last beat is revealed, move focus to choices or the guided CTA (never leave it on body).
   useLayoutEffect(() => {
-    if (revealed <= 1) return;
-    lastBlockRef.current?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
     if (!rawScene) return;
+    if (revealed > 1) lastBlockRef.current?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
     if (revealed >= blockCount) {
       if (guided) guidedRef.current?.focus({ preventScroll: true });
       else choicesRef.current?.focus({ preventScroll: true });
@@ -108,23 +104,23 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
 
   if (!rawScene || !loc) return null;
   const scene = loc.scene;
-  const interludeEn = loc.interlude;
+  const inter = INTERLUDES[scene.id] ?? DEFAULT_INTERLUDE;
+  const interlude = interludeInLang(scene, lang, inter);
   const chosen = choice ? scene.choices.find((c) => c.id === choice.id) ?? choice : null;
   const guidedChoice =
     scene.choices.find((c) => c.id === GUIDED_SCENE_CHOICES[rawScene.id]) ?? scene.choices[0] ?? null;
   const statusText = chosen
     ? outcomeStep === 0
-      ? `${t('sc.interludeStatus')}: ${(scene.daysLater ?? interludeEn?.days ?? (INTERLUDES[scene.id] ?? DEFAULT_INTERLUDE).days)}`
+      ? `${t('sc.interludeStatus')}: ${interlude.days}`
       : `${t('sc.outcomeStatus')}: ${scene.title}`
     : '';
 
   // ----- Interlude "some days later" + consequence (not an automatic report) -----
   if (chosen) {
-    const inter = INTERLUDES[scene.id] ?? DEFAULT_INTERLUDE;
     const who = inter.who;
     const person = AIDES[who];
-    const days = scene.daysLater ?? interludeEn?.days ?? inter.days;
-    const interLine = interludeEn?.line ?? inter.line;
+    const days = interlude.days;
+    const interLine = interlude.line;
     const decisionLine = guided ? (
       <p className="guided-decision" data-testid="guided-decision">
         <span>{t('gd.historyDecision')}:</span> {chosen.label}
@@ -134,6 +130,9 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
       <main id="main-content" tabIndex={-1} className="scene-screen" ref={topRef}>
         <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">{statusText}</div>
         {lang === 'en' && !loc.translated && <p className="i18n-note" data-testid="en-note">{t('sc.enNote')}</p>}
+        {lang === 'en' && !interlude.translated && (
+          <p className="i18n-note" data-testid="interlude-fallback">{t('sc.interludeEnNote')}</p>
+        )}
         {outcomeStep === 0 ? (
           <article className="interlude-card" key="interlude" aria-labelledby="interlude-heading">
             <h2 className="interlude-days" id="interlude-heading" ref={interludeRef} tabIndex={-1}>{days}</h2>
@@ -146,7 +145,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
               <Portrait id={who} size="lg" />
               <div className="interlude-text">
                 <p className="speech-speaker">{person.name}</p>
-                <p className="speech-role">{lang === 'en' ? AIDE_ROLE_EN[person.role] ?? roleInLang(person.role, lang) : person.role}</p>
+                <p className="speech-role">{roleInLang(person.role, lang)}</p>
                 {decisionLine}
                 <p className="interlude-line">«{chosen.aideLine ?? interLine}»</p>
                 <div className="interlude-actions">
@@ -183,8 +182,8 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
   }
 
   // ----- Scene played beat by beat (Suzerain-style) -----
-  const shown = scene.blocks.slice(0, revealed);
-  const hasMore = revealed < scene.blocks.length;
+  const shown = visibleBlocks.slice(0, revealed);
+  const hasMore = revealed < visibleBlocks.length;
 
   return (
     <main id="main-content" tabIndex={-1} className="scene-screen" ref={topRef}>
@@ -210,7 +209,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
         <div className="scene-blocks" aria-live="polite" aria-relevant="additions">
           {shown.map((b, i) => (
             <div key={i} ref={i === shown.length - 1 ? lastBlockRef : undefined} className="beat">
-              <Block block={b} onOpenTerm={onOpenTerm} />
+              <Block block={b} onOpenTerm={onOpenTerm} lang={lang} />
             </div>
           ))}
         </div>
@@ -220,7 +219,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
             <button
               type="button"
               className="btn-secondary btn-large beat-btn"
-              onClick={() => setRevealed((r) => Math.min(scene.blocks.length, r + 1))}
+              onClick={() => setRevealed((r) => Math.min(visibleBlocks.length, r + 1))}
               data-action="next-beat"
             >
               {t('sc.next')}

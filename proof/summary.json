@@ -1,9 +1,8 @@
 {
   "shots": 323,
-  "scenes": 83,
+  "scenes": 82,
   "altEvents": [
-    "Os colonos levantados",
-    "A Marcha da Maioria Silenciosa"
+    "Os colonos levantados"
   ],
   "log": [
     "quarantine clear stays clear while corrupt primary raw remains untouched",
@@ -178,7 +177,7 @@
     "scene: O Plano de Senghor (1+ beats, Meses depois) -> negociar",
     "Marosca secret plan panel ok: cover toggle Elevado <-> Crítico, historical plan restored",
     "turn 27 resolved (requests answered: 2)",
-    "theatre: Marosca — a madrugada de Tete (5 beats) -> Verificação da fase Progresso verificado: A 16 de Dezembro de 1972, a 6.ª Companhia de Comandos atacou Wiriyamu, Chawola e Joawo; não havia guerrilheiros nem armas. O pri",
+    "theatre: Marosca — a madrugada de Tete (3 beats) -> Verificação da fase Progresso verificado: A 16 de Dezembro de 1972, a 6.ª Companhia de Comandos ataca Wiriyamu, Chawola e Joawo; os factos e as vítimas são registados na ",
     "scene: O Cerco (1+ beats, Meses depois) -> reformar_carreira",
     "turn 28 resolved (requests answered: 2)",
     "theatre: Marosca — o que se soube em Londres (5 beats) -> Verificação da fase Progresso verificado: A 10 de Julho de 1973, The Times publica «Portuguese massacre reported by priests» (cerca de 400 mortos), dias antes da visita d",
@@ -186,19 +185,17 @@
     "scene: O 25 de Abril (1+ beats, Depois de Abril) -> acordo",
     "turn 29 resolved (requests answered: 2)",
     "PREC briefing ok: Livro VI · A Junta e a maioria silenciosa · currents: 6",
-    "scene: A Junta de Salvação Nacional (1+ beats, Dias depois) -> governo_moderado",
+    "scene: A Junta de Salvação Nacional (1+ beats, Dias depois) -> governo_amplo",
     "scene: A maioria silenciosa (1+ beats, Dias depois) -> compromisso_belém",
     "turn 30 resolved (requests answered: 2)",
     "PREC inbox letters at turn 31: 2",
     "scene: Onze de Março (1+ beats, Duas semanas depois) -> moderar_11_marco",
-    "scene: O Pacto e as eleições (1+ beats, Dias depois) -> pacto_eleicoes",
     "turn 31 resolved (requests answered: 2)",
     "PREC alternative event UI ok: «Todo o Poder aos Trabalhadores» queued before regular scenes on injected save",
-    "scene: A Assembleia Constituinte (1+ beats, Dias depois) -> respeitar_urnas",
+    "scene: O Pacto e as eleições (1+ beats, Dias depois) -> pacto_eleicoes",
+    "scene: A Constituinte e o mandato (1+ beats, Dias depois) -> respeitar_urnas",
     "scene: O regresso (1+ beats, Dias depois) -> integrar",
     "turn 32 resolved (requests answered: 2)",
-    "alternative event fired: A Marcha da Maioria Silenciosa",
-    "scene: A Marcha da Maioria Silenciosa (1+ beats, Dias depois) -> pacto_norte_alt",
     "scene: O Verão Quente (1+ beats, Dias depois) -> defender_legalidade",
     "scene: 25 de Novembro (1+ beats, Dias depois) -> nove_vitoria",
     "turn 33 resolved (requests answered: 2)",
@@ -217,7 +214,7 @@
     "non-active corrupt slot with valid backup loads from backup and repairs primary",
     "mobile 390x844 @132% warroom fine-tune ok: 6 sliders in viewport, 44px toggle, no overflow",
     "mobile 390x844 @132% rail hidden, map launcher opens 4-card modal with text alternative, Escape restores focus, no overflow",
-    "mobile 390x844 @132% topbar compact ok: {\"height\":231.015625,\"buttons\":6,\"minButtonHeight\":44,\"skipLink\":true,\"chips\":7}",
+    "mobile 390x844 @132% topbar compact ok: {\"height\":257.078125,\"buttons\":6,\"minButtonHeight\":44,\"skipLink\":true,\"chips\":7}",
     "mobile 390x844 @132% journal overlay ok: dialog semantics, fits viewport, scroll lock, Escape restores focus to toggle",
     "mobile 390x844 @132% overflow events: []",
     "mobile 390x844 @200% WarRoom reflow ok: {\"overflow\":false,\"clippedOptions\":0,\"topbarPosition\":\"static\"}"

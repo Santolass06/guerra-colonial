@@ -684,11 +684,11 @@ async function main() {
       'O Plano de Senghor': picks.t27_senghor,
       'O Cerco': picks.t28_cerco,
       'O 25 de Abril': picks.t29_abril,
-      'A Junta de Salvação Nacional': 'governo_moderado',
+      'A Junta de Salvação Nacional': 'governo_amplo',
       'A maioria silenciosa': 'compromisso_belém',
       'Onze de Março': 'moderar_11_marco',
       'O Pacto e as eleições': 'pacto_eleicoes',
-      'A Assembleia Constituinte': 'respeitar_urnas',
+      'A Constituinte e o mandato': 'respeitar_urnas',
       'O regresso': 'integrar',
       'O Verão Quente': 'defender_legalidade',
       '25 de Novembro': 'nove_vitoria',
@@ -2154,7 +2154,6 @@ async function main() {
   await shot('82-briefing-prec-1975-marco');
   await page.getByRole('button', { name: /Continuar o período/ }).click();
   await resolveScene('83-scene-onze-marco');
-  await resolveScene();
   await ordersForTurn(31);
 
   // Turn 32 (Apr–Jul 1975 — O 25 de Abril de 1975)
@@ -2197,7 +2196,8 @@ async function main() {
   await page.waitForTimeout(400);
   await shot('85-briefing-prec-1975-abril');
   await page.getByRole('button', { name: /Continuar o período/ }).click();
-  await resolveScene('86-scene-constituinte');
+  await resolveScene('86-scene-pacto-eleicoes');
+  await resolveScene('86b-scene-constituinte');
   await resolveScene();
   await ordersForTurn(32);
 
@@ -2210,7 +2210,7 @@ async function main() {
   await resolveScene();
   await ordersForTurn(33);
 
-  // Turn 34 (Dec 1975–Apr 1976 — A Constituição)
+  // Turn 34 (Dec 1975–Jul 1976 — A Constituição)
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(450);
   await shot('89-briefing-prec-1976');

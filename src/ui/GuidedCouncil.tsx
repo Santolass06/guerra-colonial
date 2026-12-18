@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
 import type { GameState, OperationDef, Orders } from '../sim/types';
-import { PREC_START_TURN, guidedOrdersFor, validateOrders } from '../sim/engine';
+import { PREC_START_TURN, guidedOrdersFor, precRequestOptionError, validateOrders } from '../sim/engine';
 import { requestsForTurn } from '../content/era1961/requests';
 import { OPERATIONS } from '../content/era1961/operations';
 import { opInLang, requestInLang } from '../content/era1961/en';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { useI18n } from '../i18n';
 import { MapLauncher } from './StrategicMap';
+import { turnInfoInLang } from './turnLabels';
 
 interface GuidedCouncilProps {
   state: GameState;
@@ -15,7 +16,7 @@ interface GuidedCouncilProps {
 
 export function GuidedCouncil({ state, onConfirm }: GuidedCouncilProps) {
   const { lang, t } = useI18n();
-  const info = TURN_INFO[state.turn];
+  const info = turnInfoInLang(TURN_INFO[state.turn], lang);
   const isPrec = state.turn >= PREC_START_TURN;
   const orders = useMemo(() => guidedOrdersFor(state), [state]);
   const errors = useMemo(() => validateOrders(state, orders), [state, orders]);
@@ -25,15 +26,17 @@ export function GuidedCouncil({ state, onConfirm }: GuidedCouncilProps) {
         const loc = requestInLang(raw, lang);
         const chosenId = orders.answers[raw.id] ?? '';
         const chosen = loc.request.options.find((o) => o.id === chosenId);
+        const conflict = chosenId ? precRequestOptionError(state, orders, raw.id, chosenId) : null;
         return {
           id: raw.id,
           from: loc.request.from,
           title: loc.request.title,
           chosenId,
           choiceLabel: chosen?.label ?? chosenId,
+          conflict,
         };
       }),
-    [state.turn, lang, orders],
+    [state, lang, orders],
   );
   const launchedOps = useMemo(() => {
     const found = orders.operacoes
@@ -55,6 +58,9 @@ export function GuidedCouncil({ state, onConfirm }: GuidedCouncilProps) {
         <p className="guided-note" role="note" data-testid="guided-council-note">
           {t('gd.note')}
         </p>
+        {lang === 'en' && (errors.length > 0 || decisions.some((d) => d.conflict)) && (
+          <p className="i18n-note" data-testid="en-note">{t('wr.enNote')}</p>
+        )}
         <MapLauncher state={state} />
       </div>
 
@@ -74,6 +80,11 @@ export function GuidedCouncil({ state, onConfirm }: GuidedCouncilProps) {
                       <span>{t('gd.historyDecision')}</span>
                       <strong>{d.choiceLabel}</strong>
                     </p>
+                    {d.conflict && (
+                      <p className="warn-line" role="alert" data-guided-conflict={d.id}>
+                        {d.conflict}
+                      </p>
+                    )}
                   </li>
                 ))}
               </ol>

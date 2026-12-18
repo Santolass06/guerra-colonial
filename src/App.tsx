@@ -5,6 +5,7 @@ import {
   afterReport,
   chooseOption,
   createInitialState,
+  currentChoice,
   currentScene,
   enterScenes,
   resolveTurn,
@@ -31,8 +32,11 @@ import {
   audioDirector,
   cueForState,
   DEFAULT_AUDIO_SETTINGS,
+  duckForState,
   normalizeAudioSettings,
+  outcomeTone,
   sfx,
+  sting,
   tensionTier,
   type AudioSettings,
 } from './audio';
@@ -135,6 +139,9 @@ export default function App() {
   const [saveToast, setSaveToast] = useState<string | null>(null);
   const toastTimer = useRef<number | null>(null);
   const [settings, setSettings] = useState<Settings>(() => loadSettings());
+  const audioSettingsRef = useRef(settings.audio);
+  audioSettingsRef.current = settings.audio;
+  const outcomeKeyRef = useRef<string | null>(null);
   const lastAdvanceRef = useRef(-Infinity);
   const lastTheatreRef = useRef(-Infinity);
   const lastCouncilRef = useRef(-Infinity);
@@ -164,6 +171,24 @@ export default function App() {
     [persist],
   );
 
+  const updateAudio = useCallback((patch: Partial<AudioSettings>) => {
+    const nextAudio = { ...audioSettingsRef.current, ...patch };
+    audioSettingsRef.current = nextAudio;
+    // Apply in the gesture as well as in the effect: unlock may happen immediately after this.
+    audioDirector.setSettings(nextAudio);
+    setSettings((s) => ({ ...s, audio: { ...s.audio, ...patch } }));
+  }, []);
+
+  const toggleMute = useCallback(() => {
+    const nextMute = !audioSettingsRef.current.mute;
+    updateAudio({ mute: nextMute });
+    if (!nextMute) {
+      // This call stays inside the original key/click gesture for autoplay policy.
+      audioDirector.unlock();
+      sfx('modal');
+    }
+  }, [updateAudio]);
+
   useEffect(() => {
     document.documentElement.style.setProperty('--font-scale', String(settings.fontScale));
     document.documentElement.lang = settings.lang === 'en' ? 'en' : 'pt-PT';
@@ -176,6 +201,19 @@ export default function App() {
       /* ignore */
     }
   }, [settings]);
+
+  useEffect(() => {
+    const unlock = () => audioDirector.unlock();
+    const options: AddEventListenerOptions = { capture: true, once: true };
+    window.addEventListener('pointerdown', unlock, options);
+    window.addEventListener('keydown', unlock, options);
+    window.addEventListener('touchend', unlock, options);
+    return () => {
+      window.removeEventListener('pointerdown', unlock, { capture: true });
+      window.removeEventListener('keydown', unlock, { capture: true });
+      window.removeEventListener('touchend', unlock, { capture: true });
+    };
+  }, []);
 
   useEffect(() => {
     if (telemetryInitRef.current) return;
@@ -392,8 +430,20 @@ export default function App() {
 
   // Music director: one cue per phase, tension layer from state, duck under scenes and overlays.
   useEffect(() => {
-    audioDirector.setCue(cueForState(state), tensionTier(state), state.phase === 'scene' || state.phase === 'theatre' || overlayOpen);
+    audioDirector.setCue(cueForState(state), tensionTier(state), duckForState(state, overlayOpen));
   }, [state, overlayOpen]);
+
+  useEffect(() => {
+    const choice = currentChoice(state);
+    if (!choice || !state.chosenChoiceId) {
+      outcomeKeyRef.current = null;
+      return;
+    }
+    const key = `${state.turn}:${state.sceneIndex}:${state.chosenChoiceId}`;
+    if (outcomeKeyRef.current === key) return;
+    outcomeKeyRef.current = key;
+    sting(outcomeTone(choice.effects, tensionTier(state)));
+  }, [state]);
 
   // Screen-reader live message + document title for every phase/scene.
   const liveMessage = useMemo(() => {
@@ -451,6 +501,8 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     const h = document.querySelector<HTMLElement>('main h1');
+    const active = document.activeElement as HTMLElement | null;
+    if (active && active !== document.body && active.closest('main') && active !== h) return;
     if (h) {
       h.setAttribute('tabindex', '-1');
       h.focus({ preventScroll: true });
@@ -462,12 +514,12 @@ export default function App() {
       const target = e.target as HTMLElement | null;
       const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
       if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'm') {
-        setSettings((s) => ({ ...s, audio: { ...s.audio, mute: !s.audio.mute } }));
+        toggleMute();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [toggleMute]);
 
   const closeStartOverlays = useCallback(() => {
     setAtMenu(false);
@@ -648,6 +700,7 @@ export default function App() {
 
   const onChoose = useCallback(
     (choiceId: string) => {
+      audioDirector.unlock();
       sfx('choose');
       setState((prev) => {
         const next = chooseOption(prev, choiceId);
@@ -747,10 +800,6 @@ export default function App() {
     () => (state.reports.length > 0 ? state.reports[state.reports.length - 1] : null),
     [state.reports],
   );
-
-  const updateAudio = useCallback((patch: Partial<AudioSettings>) => {
-    setSettings((s) => ({ ...s, audio: { ...s.audio, ...patch } }));
-  }, []);
 
   const overlays = (
     <>
@@ -861,10 +910,7 @@ export default function App() {
               role="switch"
               aria-checked={settings.audio.mute}
               aria-label={tr('set.mute')}
-              onClick={() => {
-                updateAudio({ mute: !settings.audio.mute });
-                if (settings.audio.mute) sfx('modal');
-              }}
+              onClick={toggleMute}
               data-testid="audio-mute"
             >
               {settings.audio.mute ? tr('set.on') : tr('set.off')}

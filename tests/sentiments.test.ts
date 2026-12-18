@@ -30,6 +30,7 @@ import { ALT_SCENES } from '../src/content/era1961/altEvents';
 import { ERA1974_SENTIMENTS, PREC_ALT_EVENTS } from '../src/content/era1974/sentiments';
 import { CODEX } from '../src/content/era1961/codex';
 import { requestsForTurn } from '../src/content/era1961/requests';
+import { answerRequestsCompatibly } from '../scripts/qa/order-compatibility';
 import { isValidGameState } from '../src/sim/persist';
 import { mulberry32 } from '../src/sim/rng';
 import type { GameState } from '../src/sim/types';
@@ -70,10 +71,9 @@ function randomPlay(seed: number): { state: GameState; altSeen: string[] } {
       for (const id of s.sceneQueue) if (id.startsWith('alt_') || id.startsWith('prec_')) altSeen.push(id);
       s = runScenesRandom(s, rng, picks);
     }
-    const o = emptyOrders();
-    for (const req of requestsForTurn(t)) {
-      o.answers[req.id] = req.options[Math.floor(rng() * req.options.length)].id;
-    }
+    const o = answerRequestsCompatibly(s, emptyOrders(), (optionIds) =>
+      optionIds[Math.floor(rng() * optionIds.length)],
+    );
     const res = resolveTurn(s, o);
     s = afterReport(res.state);
   }

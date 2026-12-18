@@ -20,7 +20,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'O navio desapareceu no Atlântico. A imprensa de meio mundo vive do caso. Fala-se de um rumo para África, de um desembarque em Angola, de uma revolta contra o Governo. Os americanos puseram aviões à procura. O telefone volta a tocar: é o Ministro da Defesa, general Botelho Moniz, a pedir instruções — e o Presidente da República, almirante Américo Tomás, a perguntar o que se responde aos jornais.',
+        text: 'O navio desapareceu no Atlântico. A imprensa de meio mundo vive do caso. Fala-se de um rumo para África, de um desembarque em Angola, de uma revolta contra o Governo. Os americanos puseram aviões à procura. O telefone volta a tocar: é o Ministro da Defesa, general Botelho Moniz, a pedir instruções — e o Presidente da República, contra-almirante Américo Tomás, a perguntar o que se responde aos jornais.',
       },
       {
         kind: 'speech',
@@ -253,31 +253,31 @@ export const SCENES: SceneDef[] = [
         kind: 'speech',
         speaker: 'Padre Manuel Torres',
         role: 'Missionário no Norte de Angola',
-        when: (s) => Boolean(s.flags.req_missoes) && s.flags.req_missoes !== 'nao',
+        when: (s) => s.flags.ans_req_missoes === 'sim' || s.flags.ans_req_missoes === 'parcial',
         text: 'Senhor Presidente, vim de Uíge para lhe agradecer em nome de três missões. Os telhados estão novos e as crianças já têm quinino. Não lhe prometo que rezem por si — mas esta semana ninguém passou medo sozinho.',
       },
       {
         kind: 'narrator',
-        when: (s) => s.flags.req_missoes === 'nao',
+        when: (s) => s.flags.ans_req_missoes === 'nao',
         text: 'O Padre Manuel Torres não chegou a ser recebido: a missão de Quibaxe foi queimada poucos dias antes e ele ficou no Norte a enterrar três catequistas. Chegou uma carta sua, escrita a lápis, que o chefe de gabinete leu em voz alta.',
       },
       {
         kind: 'speech',
         speaker: 'D. Aida Ramalho',
         role: 'Mãe de um universitário convocado',
-        when: (s) => s.flags.req_estudantes_sim === true,
+        when: (s) => s.flags.ans_req_estudantes === 'sim',
         text: 'Senhor Presidente, sou a mãe do Manuel. Vim de Coimbra só para lhe dizer obrigada. Ele fez os exames, passou, e apresentou-se no quartel como prometi. Sei que os oficiais resmungaram; eu também resmungo todos os dias contra a guerra — mas hoje não.',
       },
       {
         kind: 'speech',
         speaker: 'Capitão Álvaro Mendes',
         role: 'Oficial do Exército em Angola, de licença',
-        when: (s) => s.flags.req_helicopteros === 'nao',
+        when: (s) => s.flags.ans_req_helicopteros === 'nao',
         text: 'Senhor Presidente, vim de licença e pedi para o ver. O senhor não me conhece: sou o capitão Mendes, do Norte. Não venho pedir nada — os meus feridos já morreram ou sararam. Vim só dizer-lhe que os números que lhe chegam à mesa têm nomes, e que os nomes ficam.',
       },
       {
         kind: 'narrator',
-        when: (s) => s.flags.req_helicopteros === 'sim',
+        when: (s) => s.flags.ans_req_helicopteros === 'sim',
         text: 'O capitão Mendes não veio: mandou um bilhete do Norte, em papel de carta militar, a agradecer os helicópteros. «Hoje dois feridos chegaram a Luanda em duas horas», escreveu. «Os meus homens já não olham para o céu como se fosse mentira.»',
       },
     ],
@@ -288,21 +288,21 @@ export const SCENES: SceneDef[] = [
         label: 'Ouvir cada um, um por um, e prometer apenas o que se pode cumprir.',
         effects: { meters: { opiniao: 1, autoridade: 0.5 } },
         outcome:
-          'Salazar recebe-os um a um, sem imprensa e sem fotografias. O padre sai com uma promessa escrita; a mãe do Manuel, com um lenço nos olhos; o capitão Mendes, com um silêncio que dura até à porta. Em Lisboa comenta-se que o Presidente do Conselho perdeu uma tarde inteira a ouvir gente que não vota.',
+          'Salazar ouve cada caso um a um, sem imprensa e sem fotografias. Cada caso termina com uma promessa escrita ou com um silêncio que dura até à porta. Em Lisboa comenta-se que o Presidente do Conselho perdeu uma tarde inteira a ouvir gente que não vota.',
       },
       {
         id: 'todos_juntos',
         label: 'Recebê-los todos juntos, à porta do gabinete, para a fotografia da imprensa.',
         effects: { meters: { opiniao: 0.5, autoridade: 1 } },
         outcome:
-          'A fotografia sai em todos os jornais da situação: o Presidente do Conselho entre um missionário, uma mãe de Coimbra e três heróis anónimos do Norte. O País comove-se. Os que estavam na sala, esses, saem com a sensação estranha de terem servido de cenário.',
+          'A fotografia da audiência colectiva sai em todos os jornais da situação. O País comove-se. Os que estavam na sala, esses, saem com a sensação estranha de terem servido de cenário.',
       },
       {
         id: 'chefe_gabinete',
         label: 'Mandá-los ao chefe de gabinete: o Presidente do Conselho não recebe queixas.',
         effects: { meters: { autoridade: 0.5, opiniao: -1 } },
         outcome:
-          'O Dr. Vasconcelos recebe-os no gabinete ao lado e toma nota de tudo. À saída, o capitão Mendes pergunta a um contínuo se o senhor Presidente do Conselho recebe cartas de soldados. O contínuo não sabe responder. A história chega a Coimbra antes do fim da semana.',
+          'O Dr. Vasconcelos trata dos pedidos no gabinete ao lado e toma nota de tudo. Uma pergunta sobre cartas de soldados chega a um contínuo. O contínuo não sabe responder. A história chega a Lisboa antes do fim da semana.',
       },
     ],
   },
@@ -527,7 +527,7 @@ export const SCENES: SceneDef[] = [
         label: 'Prometer mais meios às obras que estão a resultar.',
         effects: { reservas: -30, angola: { apoio: 1 } },
         outcome:
-          'Salazar autoriza um reforço discreto para as escolas e os acampamentos que já funcionam. O dinheiro sai das reservas sem passar pelo Conselho. O Padre Torres escreve a agradecer; o Dr. Mbala manda dizer que a segunda sala já tem planta.',
+          'Salazar autoriza um reforço discreto para as obras que ainda estão de pé. O dinheiro sai das reservas sem passar pelo Conselho. As cartas de agradecimento chegam ao gabinete; os pedidos de novas verbas ficam por responder.',
       },
       {
         id: 'rumo',
@@ -541,7 +541,7 @@ export const SCENES: SceneDef[] = [
         label: 'Chamar a imprensa para mostrar as obras que se fizeram.',
         effects: { meters: { opiniao: 0.8, autoridade: -0.3 } },
         outcome:
-          'A fotografia das crianças de Malanje com livros novos sai em três jornais. O País comove-se; os adversários do Ministro Moreira perguntam por que razão as obras só aparecem quando há fotógrafos. O Dr. Mbala sorri sem jeito para a câmara.',
+          'A fotografia dos visitantes sai em três jornais. O País comove-se; os adversários do Ministro Moreira perguntam por que razão as obras só aparecem quando há fotógrafos. Os que estavam presentes saem com a sensação de terem servido de cenário.',
       },
     ],
   },
@@ -628,6 +628,7 @@ export const SCENES: SceneDef[] = [
           meters: { ordem: 2, autoridade: -1, opiniao: -2, internacional: -1 },
           flags: { repressaoEstudantil: true },
         },
+        aideLine: 'Senhor Presidente, a polícia mantém a Cidade Universitária ocupada. Há estudantes detidos e o reitor quer falar consigo.',
         outcome:
           'A proibição mantém-se e a Polícia de Choque ocupa a Cidade Universitária. O Governo chega a autorizar as celebrações para 7 e 8 de abril, mas volta atrás a 5 de abril; nesse dia Marcelo Caetano demite-se de reitor. O luto académico dura até junho; em maio, uma greve de fome iniciada por oitenta e um estudantes na cantina termina com centenas de detidos quando a polícia cerca o edifício. Os jornais portugueses não dão uma linha; a imprensa estrangeira noticia. Nos corredores de Letras e de Direito, os nomes dos detidos passam de mão em mão.',
       },
@@ -638,6 +639,7 @@ export const SCENES: SceneDef[] = [
           meters: { autoridade: -1, opiniao: 3, ordem: -1 },
           flags: { aberturaUniversitaria: true, caetanoAliado: true },
         },
+        aideLine: 'Senhor Presidente, a polícia já saiu da Cidade Universitária. Os estudantes receptionam a decisão e o reitor quer falar consigo.',
         outcome:
           'O Governo autoriza as celebrações para 7 e 8 de abril e a polícia deixa a Cidade Universitária. Caetano fica na reitoria e sai dela com mais prestígio do que entrou: agradece a Salazar em privado e não promete nada sobre a liberdade de associação. A Universidade fica protegida, não mais livre. Os estudantes cantam e discursam sem polícia à porta. Nas fileiras da ala dura do regime fala-se de fraqueza e de um reitor que se julga chefe do Governo. O Presidente do Conselho comprou tempo — e talvez um aliado para o dia em que a cadeira apertar.',
       },
@@ -649,6 +651,7 @@ export const SCENES: SceneDef[] = [
           meters: { ordem: 1, opiniao: 0, autoridade: 0 },
           flags: { caetanoNegociado: true },
         },
+        aideLine: 'Senhor Presidente, a Cidade Universitária foi evacuada sem prisões. A comissão mista estuda o regimento e o reitor pede uma reunião consigo.',
         outcome:
           'A Cidade Universitária é evacuada sem cargas, e uma comissão mista estuda o regimento das associações. Caetano não se demite, mas também não ganha. Os estudantes voltam às aulas com a sensação de que ganharam meias vitórias. Em Lisboa e em Coimbra, o movimento continua vivo, à espera de outra ocasião.',
       },
@@ -1416,6 +1419,7 @@ export const SCENES: SceneDef[] = [
         id: 'aprovar',
         label: 'Aprovar o plano: mil e cem homens, setenta e um dias, ilhas de Como.',
         effects: { reservas: -30, guine: { controlo: 1, guerrilha: -0.5 }, meters: { exercito: 0.5 }, flags: { tridenteAprovado: true } },
+        aideLine: 'Senhor Presidente, Tridente está em curso. O Estado-Maior prepara o balanço das ilhas; o Governador pede assistência às populações do sul.',
         outcome:
           'A 14 de Janeiro começa a Operação Tridente. Durante setenta e um dias, as ilhas de Como são bombardeadas, assaltadas e reconquistadas. Os relatórios portugueses falam de nove mortos e quarenta e sete feridos, e de setenta e seis guerrilheiros mortos; o PAIGC recua para o interior e para a Guiné-Conacri. Quando a maior parte das forças se retira, a guerrilha regressa às ilhas.',
       },
@@ -1423,6 +1427,7 @@ export const SCENES: SceneDef[] = [
         id: 'quadricula',
         label: 'Recusar a ofensiva: ficar pela quadrícula e pela protecção das populações.',
         effects: { guine: { controlo: 0.5, apoio: 0.6 }, meters: { exercito: -0.2 }, flags: { tridenteRecusado: true } },
+        aideLine: 'Senhor Presidente, Tridente ficou na gaveta. O Governador agradece as guarnições e os meios para as populações do sul.',
         outcome:
           'Em vez de uma ofensiva convencional, a Guiné recebe mais guarnições e menos homens em coluna. Os oficiais de Cavaleiro ficam com o plano na gaveta; o Governador-Geral agradece os meios para as populações do sul. A guerra na Guiné será mais lenta, mais barata e mais parecida com uma ocupação.',
       },
@@ -1430,6 +1435,7 @@ export const SCENES: SceneDef[] = [
         id: 'adiar',
         label: 'Adiar Tridente e esperar pelo congresso do PAIGC em Cassacá.',
         effects: { guine: { guerrilha: 0.6 }, meters: { autoridade: 0.2 }, flags: { tridenteAdiado: true } },
+        aideLine: 'Senhor Presidente, o plano de Tridente continua suspenso. O Estado-Maior pede meios para o trimestre seguinte.',
         outcome:
           'O plano fica suspenso até depois do congresso do PAIGC em Cassacá, onde Amílcar Cabral sai eleito secretário-geral e o partido adopta uma estrutura militar. O PAIGC ganha semanas de tempo; o Estado-Maior ganha um argumento para pedir mais meios no trimestre seguinte.',
       },
@@ -1974,7 +1980,7 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'Outubro de 1967. Um despacho conjunto dos ministros do Ultramar e da Defesa redefine os conceitos de contra-subversão e cria o Sector F, em Tete, no oeste de Moçambique. A FRELIMO ainda não chegou ao Zambeze, mas avança no Niassa e prepara-se para descer para o centro do País.',
+        text: 'Outubro de 1967. Um despacho conjunto dos ministros do Ultramar e da Defesa redefine os conceitos de contra-subversão e propõe a criação do Sector F, em Tete, no oeste de Moçambique. A FRELIMO ainda não chegou ao Zambeze, mas avança no Niassa e prepara-se para descer para o centro do País.',
       },
       {
         kind: 'speech',
@@ -1990,6 +1996,7 @@ export const SCENES: SceneDef[] = [
         id: 'sector_f',
         label: 'Criar o Sector F e enviar meios para Tete e Cahora Bassa.',
         effects: { reservas: -40, mocambique: { controlo: 1.2, apoio: 0.3 }, flags: { sectorF: true } },
+        aideLine: 'Senhor Presidente, o Sector F está criado. O Governador de Moçambique pede meios para as guarnições e as estradas.',
         outcome:
           'O Sector F nasce com estado-maior próprio, engenheiros e guarnições ao longo do Zambeze. A fronteira da Zâmbia passa a ter postos; a futura barragem de Cahora Bassa, uma protecção. A FRELIMO vai precisar de mais tempo para chegar ao centro.',
       },
@@ -1997,6 +2004,7 @@ export const SCENES: SceneDef[] = [
         id: 'esperar',
         label: 'Não criar novos comandos: Tete que espere pela FRELIMO.',
         effects: { mocambique: { controlo: -0.8 }, meters: { autoridade: 0.2 } },
+        aideLine: 'Senhor Presidente, o despacho do Sector F ficou por aplicar. Tete continua dependente de Nampula e o Governador pede instruções.',
         outcome:
           'O despacho fica por aplicar e Tete continua dependente do comando de Nampula. A província é tranquila, mas fina de meios. Quando a FRELIMO descer do Niassa, encontrará estradas e administração por proteger.',
       },
@@ -2004,8 +2012,9 @@ export const SCENES: SceneDef[] = [
         id: 'dialogo',
         label: 'Aproveitar Tete para abrir estradas e escolas, não só quartéis.',
         effects: { reservas: -30, mocambique: { controlo: 0.4, apoio: 0.7 }, meters: { internacional: 0.3 }, flags: { teteDesenvolvimento: true } },
+        aideLine: 'Senhor Presidente, Tete recebeu engenheiros e professores. O Governador de Moçambique pede meios para as escolas e as estradas.',
         outcome:
-          'O Sector F nasce com uma novidade: engenheiros e professores a trabalhar ao lado das guarnições. Em Tete, povoações que nunca viram administrador recebem estrada, escola e posto de saúde. Em Lisboa, alguns chamam-lhe «paciência»; outros, «fraqueza».',
+          'O despacho é aplicado com uma novidade: engenheiros e professores a trabalhar ao lado das guarnições. Em Tete, povoações que nunca viram administrador recebem estrada, escola e posto de saúde. Em Lisboa, alguns chamam-lhe «paciência»; outros, «fraqueza».',
       },
     ],
   },
@@ -2149,52 +2158,54 @@ export const SCENES: SceneDef[] = [
   {
     id: 't23_cadeira_vazia',
     turn: 23,
-    eyebrow: 'Forte de Santo António e São Bento · Setembro de 1968',
+    eyebrow: 'São Bento e Belém · Setembro de 1968',
     dateLabel: 'Setembro de 1968',
     title: 'A Cadeira Vazia',
     blocks: [
       {
         kind: 'narrator',
-        text: 'Setembro de 1968. Salazar está no Hospital da Cruz Vermelha depois de operado a um hematoma cerebral. A 16 de Setembro, às 13h45, sofre um acidente vascular cerebral que o deixa gravemente incapacitado. Pela primeira vez em trinta e seis anos, a cadeira do Presidente do Conselho está vazia.',
+        text: 'Setembro de 1968. Salazar está no Hospital da Cruz Vermelha depois de operado a um hematoma cerebral. A 16 de Setembro, às 13h45, sofre um acidente vascular cerebral que o deixa gravemente incapacitado: já não pode falar nem governar. A cadeira do Presidente do Conselho está vazia.',
       },
       {
         kind: 'narrator',
-        text: 'Pela Constituição, só o Presidente da República pode exonerar o Presidente do Conselho e nomear o sucessor. Américo Tomás ouve o Conselho de Estado, os chefes militares e os notáveis. Marcelo Caetano, Franco Nogueira e o general Deslandes são os nomes que correm. O País prende a respiração.',
-      },
-      {
-        kind: 'speech',
-        speaker: 'Américo Tomás',
-        role: 'Presidente da República',
-        portrait: 'tomas',
-        text: 'Professor, o País precisa de saber que continua governado. Se o senhor tiver de se afastar por uns tempos, diga-me com quem devo contar — e com que rumo. A decisão é minha; mas ouço sempre quem governou.',
+        text: 'Pela Constituição, cabe a Américo Tomás exonerar o Presidente do Conselho e nomear o sucessor. Tomás consulta o Conselho de Estado, os chefes militares e os notáveis. Marcelo Caetano, Franco Nogueira e o general Deslandes são os nomes em discussão; a decisão não pode sair de Salazar.',
       },
       {
         kind: 'narrator',
-        text: 'A conversa fica entre os dois. Na véspera, Salazar tinha escrito numa folha, para si próprio: «O Estado não pode ter dois donos, nem pode ficar sem nenhum.» A folha fica na gaveta; a decisão fica com Tomás, com os generais e com o que o Governo construiu desde 1961.',
+        text: 'Tomás procura uma solução de continuidade que não transforme a vacância do cargo num golpe. Caetano representa a sucessão documentada; Nogueira, Deslandes e Moreira são hipóteses de história alternativa, não a vontade de Salazar.',
+      },
+      {
+        kind: 'narrator',
+        text: 'A decisão fica em Belém. A 26 de Setembro, Tomás exonera Salazar por razões de saúde e anuncia o nome escolhido; a 27, o sucessor toma posse. Salazar não fala, não aconselha e não escolhe nesta sucessão.',
       },
     ],
     daysLater: 'Na semana seguinte',
+    // Tomás decides. The `aconselhou*` keys are legacy mirrors for older saves,
+    // not Salazar's advice; `sucessor1968` records his explicit nomination.
     choices: [
       {
         id: 'caetano',
-        label: 'Dizer a Tomás que, se for preciso, conte com Marcelo Caetano e a continuidade do Governo.',
-        effects: { flags: { aconselhouCaetano: true }, meters: { autoridade: 0.2 } },
+        label: 'Tomás nomeia Marcelo Caetano e a continuidade do Governo.',
+        effects: { flags: { sucessor1968: 'caetano', aconselhouCaetano: true }, meters: { autoridade: 0.2 } },
+        aideLine: 'Senhor Presidente da República, o Conselho de Estado e os chefes militares foram ouvidos. Belém está pronto a anunciar a decisão.',
         outcome:
-          'Salazar pronuncia o nome de Caetano sem entusiasmo e sem hesitação: é o homem do Estado, o jurista da continuidade. Tomás agradece e não promete nada: ouvirá ainda o Conselho de Estado e os chefes militares. A 26 de Setembro exonera Salazar; a 27, o sucessor toma posse com a promessa de «continuidade que é movimento».',
+          'Tomás exonera Salazar por razões de saúde a 26 de Setembro e nomeia Marcelo Caetano depois de ouvir o Conselho de Estado e os chefes militares. A 27, Caetano toma posse com a promessa de «continuidade que é movimento». Esta é a sucessão documentada; Salazar não intervém.',
       },
       {
         id: 'nogueira',
-        label: 'Dizer a Tomás que confie em Franco Nogueira e na linha dura do Ultramar.',
-        effects: { flags: { aconselhouNogueira: true }, meters: { autoridade: 0.3 } },
+        label: 'História alternativa: Tomás nomeia Franco Nogueira e a linha dura do Ultramar.',
+        effects: { flags: { sucessor1968: 'nogueira', aconselhouNogueira: true }, meters: { autoridade: 0.3 } },
+        aideLine: 'Senhor Presidente da República, o Conselho de Estado e os chefes militares foram ouvidos. Belém está pronto a anunciar a decisão.',
         outcome:
-          'Salazar diz a Tomás que o Ultramar não pode ser entregue a mãos moles: Franco Nogueira sabe o que é preciso defender. Tomás ouve e guarda o nome. A 26 de Setembro exonera Salazar e decide depois de ouvir os generais; a 27, o sucessor toma posse.',
+          'História alternativa: Tomás exonera Salazar por razões de saúde a 26 de Setembro e nomeia Franco Nogueira depois de ouvir os generais. A 27, Nogueira toma posse com um programa de resistência total. Não é a designação documentada; Salazar não intervém.',
       },
       {
         id: 'silencio',
-        label: 'Não indicar ninguém: o Estado não pode ter dois donos.',
+        label: 'Tomás decide depois da consulta, sem fixar o nome antes de ouvir o Conselho de Estado.',
         effects: { flags: { aconselhouSilencio: true }, meters: { autoridade: 0.1 } },
+        aideLine: 'Senhor Presidente da República, o Conselho de Estado e os chefes militares foram ouvidos. Belém está pronto a anunciar a decisão.',
         outcome:
-          'Salazar não indica ninguém. Diz apenas que a Constituição tem as suas regras e que Tomás sabe o que faz. A 26 de Setembro é exonerado por razões de saúde; a 27, o sucessor toma posse. A cadeira vazia é preenchida sem a sua mão.',
+          'Tomás ouve o Conselho de Estado e os chefes militares e faz a escolha. A 26 de Setembro exonera Salazar por razões de saúde; a 27, o sucessor toma posse. Caetano é o rumo documentado; Nogueira, Deslandes e Moreira são história alternativa. Salazar não intervém.',
       },
     ],
   },
@@ -2207,17 +2218,17 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: '1969. O novo Presidente do Conselho promete «continuidade que é movimento». Em Outubro há eleições: a União Nacional abre as listas a candidatos independentes e nasce uma Ala Liberal — Sá Carneiro, Miller Guerra, Balsemão — que fala de liberdades, de imprensa e de uma revisão da Constituição.',
+        text: '1969. O novo Governo promete continuidade. Em Outubro há eleições: a União Nacional abre as listas a candidatos independentes e nasce uma Ala Liberal — Sá Carneiro, Miller Guerra, Balsemão — que fala de liberdades, de imprensa e de uma revisão da Constituição.',
       },
       {
         kind: 'narrator',
         when: (s) => s.flags.sucessor1968 === 'moreira',
-        text: 'Adriano Moreira governa com o crédito das reformas de 1961–62: a Ala Liberal olha para ele com esperança; os colonos e os generais, com desconfiança.',
+        text: 'História alternativa: Adriano Moreira governa com o crédito das reformas de 1961–62: a Ala Liberal olha para ele com esperança; os colonos e os generais, com desconfiança.',
       },
       {
         kind: 'narrator',
         when: (s) => s.flags.sucessor1968 === 'nogueira' || s.flags.sucessor1968 === 'deslandes',
-        text: 'O novo Governo fala de ordem e de continuidade, não de Primavera. As eleições de Outubro são uma formalidade; a PIDE vigia quem fala de liberdades.',
+        text: 'História alternativa: o novo Governo fala de ordem e de continuidade, não de Primavera. As eleições de Outubro são uma formalidade; a PIDE vigia quem fala de liberdades.',
       },
       {
         kind: 'narrator',
@@ -2258,18 +2269,18 @@ export const SCENES: SceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: '1970. Em Julho, a Operação Nó Górdio leva mais de oito mil homens ao planalto dos Macondes; em Novembro, Mar Verde ataca Conacri. A 27 de Julho morre Salazar em São Bento, sem nunca ter sabido que fora substituído; o funeral em Vimieiro é nacional.',
+        text: '1970. Nó Górdio está preparado para levar mais de oito mil homens ao planalto dos Macondes; Mar Verde está em estudo para atacar Conacri. A 27 de Julho morre Salazar em São Bento, sem nunca ter sabido que fora substituído; o funeral em Vimieiro é nacional.',
       },
       {
         kind: 'narrator',
-        text: 'Nó Górdio é apresentado como vitória: as três bases da FRELIMO são encontradas abandonadas e a guerrilha recua para Tete. Mar Verde liberta 26 prisioneiros, mas Sékou Touré sobrevive e Cabral está fora do País; a OUA e a ONU condenam.',
+        text: 'Nó Górdio é apresentado como uma possível vitória: as três bases da FRELIMO podem estar abandonadas e a guerrilha pode recuar para Tete. Mar Verde promete libertar 26 prisioneiros, mas Sékou Touré pode sobreviver e Cabral pode estar fora do País; a OUA e a ONU já condenam a aventura.',
       },
       {
         kind: 'speech',
         speaker: 'Brigadeiro António de Spínola',
         role: 'Governador-Geral e Comandante-Chefe da Guiné',
         portrait: 'spinola',
-        text: 'Senhor Presidente, Mar Verde falhou o essencial: Touré governa e Cabral vive. A Guiné não se decide em Conacri, decide-se nas tabancas. Deixe-me negociar antes que a guerra nos coma a todos.',
+        text: 'Senhor Presidente, Mar Verde pode falhar o essencial: Touré governa e Cabral vive. A Guiné não se decide em Conacri, decide-se nas tabancas. Deixe-me negociar antes que a guerra nos coma a todos.',
       },
     ],
     daysLater: 'Meses depois',
@@ -2278,6 +2289,7 @@ export const SCENES: SceneDef[] = [
         id: 'autorizar',
         label: 'Autorizar as grandes operações e apresentar Nó Górdio como vitória.',
         effects: { meters: { exercito: 0.4, autoridade: 0.5, internacional: -0.7, opiniao: 0.2 } },
+        aideLine: 'Senhor Presidente do Conselho, Nó Górdio foi autorizado e Mar Verde mantém-se em preparação. O Estado-Maior aguarda os relatórios; o País prepara o funeral de Salazar em Vimieiro.',
         outcome:
           'Nó Górdio enche os jornais e Mar Verde é segredo até deixar de o ser. O País acredita numa vitória; em Tete e em Conacri, a guerra continua. A imprensa estrangeira fala de isolamento e de aventura.',
       },
@@ -2285,6 +2297,7 @@ export const SCENES: SceneDef[] = [
         id: 'limitar',
         label: 'Limitar as operações: nada de Mar Verde e contenção em Moçambique.',
         effects: { meters: { autoridade: -0.2, internacional: 0.3, exercito: -0.1, economia: 0.2 } },
+        aideLine: 'Senhor Presidente do Conselho, Mar Verde foi cancelada e Nó Górdio fica limitada a acções de presença. O Estado-Maior prepara o novo dispositivo em Moçambique.',
         outcome:
           'O Governo cancela Mar Verde e limita Nó Górdio a acções de presença. A OUA não tem um novo crime para denunciar; os generais falam de fraqueza e a FRELIMO continua a instalar-se em Tete.',
       },
@@ -2292,6 +2305,7 @@ export const SCENES: SceneDef[] = [
         id: 'negociar',
         label: 'Manter as operações, mas dar a Spínola sinal verde para negociar com o PAIGC.',
         effects: { flags: { sinais1970: true }, meters: { internacional: 0.6, autoridade: -0.3 } },
+        aideLine: 'Senhor Presidente do Conselho, as operações mantêm-se, mas Spínola recebe sinal verde para ouvir Conacri. As conversas decorrem em segredo.',
         outcome:
           'Spínola recebe autorização discreta para ouvir Conacri. As conversas não param a guerra, mas abrem uma porta que, dois anos mais tarde, Senghor tentará atravessar.',
       },
@@ -2403,7 +2417,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'O decreto 353/73, de 13 de Julho, permite a passagem dos oficiais do quadro permanente à carreira, ameaçando os capitães. Em Setembro, 136 capitães e subalternos reúnem-se em Alcáçovas. Nasceu o Movimento dos Capitães.',
+        text: 'O decreto 353/73, de 13 de Julho, permite aos oficiais do Quadro Especial de Oficiais (Q.E.O.) passarem para o quadro permanente, ameaçando os capitães. Em Setembro, 136 capitães e subalternos reúnem-se em Alcáçovas. Nasceu o Movimento dos Capitães.',
       },
       {
         kind: 'narrator',
@@ -2448,7 +2462,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'document',
-        text: 'COMUNICADO DO MOVIMENTO DAS FORÇAS ARMADAS — «O Movimento das Forças Armadas, no cumprimento do seu programa, entrega o poder à Junta de Salvação Nacional. A Lei 7/74 abre o caminho à independência das províncias. O Governo cessante fica responsável pelos actos praticados até hoje.»',
+        text: 'COMUNICADO DO MOVIMENTO DAS FORÇAS ARMADAS — «O Movimento das Forças Armadas, no cumprimento do seu programa, entrega o poder à Junta de Salvação Nacional. O Governo cessante fica responsável pelos actos praticados até hoje.»',
       },
       {
         kind: 'narrator',

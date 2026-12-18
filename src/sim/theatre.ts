@@ -94,10 +94,14 @@ export interface OperationSceneDef {
   eyebrow: string;
   dateLabel: string;
   title: string;
+  hiddenTitle?: string;
   mapId: string;
   highlightPoints: string[];
   highlightRoutes: string[];
+  /** Grade-neutral setup callouts. Historical or exposed callouts belong in a variant. */
   callouts?: OperationCallout[];
+  calloutsByGrade?: Partial<Record<OpGrade, OperationCallout[]>>;
+  /** Grade-neutral setup blocks. Outcome narration belongs in a grade/exposure variant. */
   blocks: SceneBlock[];
   blocksByGrade?: Partial<Record<OpGrade, SceneBlock[]>>;
   hiddenBlocks?: SceneBlock[];
@@ -108,6 +112,7 @@ export interface OperationSceneDef {
 export interface OperationPhaseDef {
   id: string;
   title: string;
+  hiddenTitle?: string;
   turnOffset: number;
   points: string[];
   routes: string[];
@@ -399,19 +404,28 @@ export function phaseOutcomeEffects(phase: OperationPhaseDef, grade: OpGrade): E
   return phase.effectsByGrade?.[grade] ?? phase.effects;
 }
 
+const HIDDEN_PROGRESS_FALLBACK =
+  'A operação permanece sob cobertura; o balanço detalhado fica reservado à verificação.';
+const HIDDEN_OUTCOME_FALLBACK =
+  'A operação permanece sob cobertura e não há crédito público.';
+
 export function progressLineFor(
   profile: OperationProfile,
   phase: OperationPhaseDef,
   grade: OpGrade,
   exposed: boolean,
 ): string {
-  if (profile.secrecy === 'secreta' && !exposed) return phase.progressHidden?.[grade] ?? phase.progress[grade];
+  if (profile.secrecy === 'secreta' && !exposed) {
+    return phase.progressHidden?.[grade] ?? HIDDEN_PROGRESS_FALLBACK;
+  }
   return phase.progress[grade];
 }
 
 export function outcomeTextFor(profile: OperationProfile, grade: OpGrade, exposed: boolean): string {
   const outcome = profile.outcomes[grade];
-  if (profile.secrecy === 'secreta' && !exposed) return outcome.outcomeHidden ?? outcome.outcome;
+  if (profile.secrecy === 'secreta' && !exposed) {
+    return outcome.outcomeHidden ?? HIDDEN_OUTCOME_FALLBACK;
+  }
   return outcome.outcome;
 }
 
@@ -422,12 +436,32 @@ export function sceneBlocksFor(
   grade?: OpGrade,
 ): SceneBlock[] {
   const hidden = profile.secrecy === 'secreta' && !exposed;
+  const hasGradeVariants = scene.blocksByGrade !== undefined;
   if (hidden) {
     if (grade && scene.hiddenBlocksByGrade?.[grade]) return scene.hiddenBlocksByGrade[grade];
+    // `blocks` is the setup-only default when grade variants exist. Never use a
+    // public grade variant here: a hidden operation must not narrate its exposure.
     if (scene.hiddenBlocks) return scene.hiddenBlocks;
+    return hasGradeVariants ? scene.blocks : [];
   }
   if (grade && scene.blocksByGrade?.[grade]) return scene.blocksByGrade[grade];
-  if (hidden && scene.hiddenBlocks) return scene.hiddenBlocks;
+  // Without an authored grade variant, do not fall back to the static historical
+  // outcome. The view uses the grade-aware progress line instead.
+  if (grade && grade !== 'historico' && !hasGradeVariants) return [];
   return scene.blocks;
+}
+
+export function calloutsFor(
+  profile: OperationProfile,
+  scene: OperationSceneDef,
+  exposed: boolean,
+  grade?: OpGrade,
+): OperationCallout[] {
+  const hidden = profile.secrecy === 'secreta' && !exposed;
+  const hasGradeVariants = scene.calloutsByGrade !== undefined;
+  if (hidden) return hasGradeVariants ? scene.callouts ?? [] : [];
+  if (grade && scene.calloutsByGrade?.[grade]) return scene.calloutsByGrade[grade];
+  if (grade && grade !== 'historico' && !hasGradeVariants) return [];
+  return scene.callouts ?? [];
 }
 

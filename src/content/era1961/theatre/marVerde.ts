@@ -65,8 +65,8 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       points: ['soga', 'desembarque', 'porto', 'paigc', 'radio', 'aeroporto'],
       routes: ['r_soga_desembarque', 'r_desembarque_porto', 'r_desembarque_paigc', 'r_paigc_radio', 'r_radio_aeroporto'],
       sceneId: 'marverde_assalto',
-      situationPt: 'Da Ilha de Soga, lanchas e barcos de desembarque aproximam-se de Conacri; às 01:30 os fuzileiros entram na cidade, entre a sede do PAIGC, o porto, a rádio e o aeroporto.',
-      situationEn: 'From Soga Island, landing craft and boats close in on Conakry; at 01:30 the marines enter the city, moving on PAIGC headquarters, the port, the radio station and the airport.',
+      situationPt: 'Da Ilha de Soga, lanchas e barcos de desembarque preparam a aproximação a Conacri; às 01:30, os objectivos são a sede do PAIGC, o porto, a rádio e o aeroporto.',
+      situationEn: 'From Soga Island, landing craft and boats prepare to approach Conakry; at 01:30 the objectives are PAIGC headquarters, the port, the radio station and the airport.',
       progress: {
         falha: 'A força foi repelida na praia e em Conacri; os prisioneiros não foram libertados e houve perdas graves.',
         parcial: 'Vinte e seis prisioneiros foram libertados, mas com perdas pesadas e instalações do PAIGC intactas; Touré sobreviveu e Cabral estava fora do País.',
@@ -75,6 +75,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         excepcional: 'História alternativa: Touré é deposto e uma junta guineense pede negociações; o PAIGC perde Conacri como base segura.',
       },
       progressHidden: {
+        falha: 'A força é repelida na praia e em Conacri; os prisioneiros não são libertados. O resultado interno regista a falha e a cobertura reservada evita, por agora, a comunicação pública.',
         parcial: 'Vinte e seis prisioneiros foram libertados, mas com perdas pesadas e instalações do PAIGC intactas; Touré sobreviveu, Cabral estava fora do País e a cobertura aguentou-se sem crédito público.',
         historico: '26 prisioneiros libertados (incl. Lobato); Touré sobreviveu; Cabral estava ausente; MiGs inoperantes; rádio não calada; retirada às 04:30 com 3 mortos e 9 feridos portugueses; a cobertura aguentou-se sem crédito público.',
         sucesso: '26 prisioneiros libertados e a sede do PAIGC e lanchas destruídas; Touré sobreviveu e Cabral estava ausente; a cobertura aguentou-se e não há crédito público.',
@@ -84,12 +85,13 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
     {
       id: 'marverde_eco',
       title: 'O que se soube em Conacri e em Nova Iorque',
+      hiddenTitle: 'A cobertura reservada',
       turnOffset: 1,
       points: ['paigc', 'radio', 'desembarque'],
       routes: ['r_desembarque_paigc'],
       sceneId: 'marverde_eco',
-      situationPt: 'Em Conacri, a missão especial da ONU recolhe testemunhos enquanto Lisboa mantém a negação; a 8 de Dezembro, o Conselho de Segurança vota a Resolução 290.',
-      situationEn: 'In Conakry a UN special mission gathers testimony while Lisbon keeps up its denial; on 8 December the Security Council votes on Resolution 290.',
+      situationPt: 'Em Conacri e em Lisboa, a fase reservada reúne os factos da noite e as versões oficiais; os canais de informação serão apresentados na verificação da cobertura.',
+      situationEn: 'In Conakry and Lisbon, the reserved phase gathers the facts of the night and the official versions; information channels will be presented during verification of the cover.',
       progress: {
         falha: 'A falha expôs tudo: o Conselho de Segurança condena Portugal e a OUA segue em Lagos.',
         parcial: 'A notícia da operação espalha-se; Lisboa nega, mas a missão especial da ONU recolhe testemunhos em Conacri.',
@@ -98,9 +100,10 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         excepcional: 'História alternativa: com Conacri em convulsão, a ONU e a OUA dividem-se; a URSS e Cuba exigem uma resposta e o risco de guerra regional sobe.',
       },
       progressHidden: {
+        falha: 'A falha fica registada na cadeia reservada; não há comunicado público nem resolução externa neste caminho.',
         parcial: 'A cobertura aguentou-se: Lisboa mantém a negação, não há crédito público nem resolução em Nova Iorque; em Conacri, a Guiné lança uma purga e acusa Portugal sem provas.',
         historico: 'A cobertura aguentou-se: Lisboa mantém a negação, não há crédito público nem resolução em Nova Iorque; em Conacri, a Guiné lança uma grande purga.',
-        sucesso: 'A cobertura aguentou-se: Lisboa mantém a negação, não há resolução em Nova Iorque nem crédito público; a imprensa internacional não confirma a autoria portuguesa.',
+        sucesso: 'A cobertura aguentou-se: Lisboa mantém a negação, não há resolução em Nova Iorque nem crédito público.',
         excepcional: 'História alternativa: a cobertura aguentou-se e não há crédito público; com Conacri em convulsão, a URSS e Cuba exigem uma resposta e o risco de guerra regional sobe.',
       },
     },
@@ -111,6 +114,8 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       title: 'Falhanço em Conacri',
       outcome:
         'A força é repelida na praia e nas ruas de Conacri. Os 26 prisioneiros não são libertados; oficiais e fuzileiros ficam em mãos guineenses. A operação é imediatamente exposta e Lisboa fica sem cobertura.',
+      outcomeHidden:
+        'A força é repelida na praia e nas ruas de Conacri. Os 26 prisioneiros não são libertados; oficiais e fuzileiros ficam em mãos guineenses. O resultado interno regista a falha e a cobertura reservada evita, por agora, a comunicação pública.',
       effects: {
         guine: { controlo: -0.5, guerrilha: 0.2 },
         meters: { internacional: -1.3, exercito: -1.0 },
@@ -177,7 +182,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       dateLabel: 'Conacri, 01:30',
       title: 'Mar Verde — a noite de Conacri',
       mapId: 'conakry',
-      callouts: [
+      calloutsByGrade: { historico: [
         {
           pointId: 'soga',
           kind: 'efectivo',
@@ -192,12 +197,16 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           textEn: 'Night of 21–22 November 1970: PAIGC headquarters and neighbouring houses are attacked and boats destroyed in the port.',
           sourceRef: 'research/history/2026-12-16-operations-dossier.md §5.4',
         },
+      ] },
+      callouts: [
+        { pointId: 'soga', kind: 'efectivo', textPt: 'Cerca de 400 homens partem da Ilha de Soga para libertar 26 prisioneiros em Conacri: DFE 21, comandos e exilados da FNLG.', textEn: 'About 400 men sail from Soga Island to free 26 prisoners in Conakry: DFE 21, commandos and FNLG exiles.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §5.2' },
+        { pointId: 'paigc', kind: 'data', textPt: 'Objectivos da noite: sede do PAIGC, porto, rádio e aeroporto; balanço fica reservado ao fecho da fase.', textEn: 'Objectives for the night: PAIGC headquarters, port, radio and airport; the outcome is reserved for the close of the phase.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §5.4' }
       ],
       highlightPoints: ['soga', 'desembarque', 'porto', 'paigc', 'radio', 'aeroporto'],
       highlightRoutes: ['r_soga_desembarque', 'r_desembarque_porto', 'r_desembarque_paigc', 'r_paigc_radio', 'r_radio_aeroporto'],
       coverStory:
         'Comunicado oficial: Portugal nega qualquer envolvimento; a acção é atribuída a oposicionistas guineenses.',
-      // Grade-neutral default used only when no grade is supplied; grade-specific blocks below carry the outcome.
+      // Grade-neutral setup default; grade-specific blocks below carry the outcome.
       blocks: [
         {
           kind: 'narrator',
@@ -210,20 +219,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           portrait: 'calvao',
           text: 'Não vamos fazer uma guerra: vamos entrar, cortar a cabeça e sair antes de o dia nascer. A rádio tem de calar-se, o aeroporto tem de cair e os prisioneiros têm de sair daquela casa. Se Touré não estiver onde pensamos, saímos com os nossos e com os presos. Nada de heroísmos.',
         },
-        {
-          kind: 'narrator',
-          text: 'À 01:30, os fuzileiros desembarcam e entram na cidade. A central eléctrica é atingida, a sede do PAIGC e casas vizinhas são atacadas e lanchas do PAIGC são destruídas no porto. A noite de Conacri corre entre o fogo e as versões que cada lado começa a contar.',
-        },
-        {
-          kind: 'speech',
-          speaker: 'Comando da FNLG',
-          role: 'Exilados guineenses · personagem ficcional',
-          text: 'Devíamos ter gente nas ruas à nossa espera. Não há ninguém. Se ficarmos mais uma hora, os quartéis fecham-nos o caminho e não sai nenhum.',
-        },
-        {
-          kind: 'narrator',
-          text: 'Às 04:30, a força retira-se de Conacri. Em Lisboa, o Governo nega qualquer envolvimento e não reclama crédito público.',
-        },
+        { kind: 'narrator', text: 'A força prepara a aproximação à costa e os objectivos em Conacri. Balanço do assalto, da retirada e da cobertura será apresentado na verificação.' }
       ],
       blocksByGrade: {
         falha: [
@@ -371,8 +367,9 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
       eyebrow: 'Nova Iorque · Lisboa · Conacri',
       dateLabel: 'Dezembro de 1970 — 1971',
       title: 'Mar Verde — o que se soube',
+      hiddenTitle: 'Mar Verde — a cobertura reservada',
       mapId: 'conakry',
-      callouts: [
+      calloutsByGrade: { historico: [
         {
           pointId: 'radio',
           kind: 'fonte',
@@ -387,27 +384,20 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           textEn: 'Lisbon denies any involvement and claims no public credit; in Conakry the regime launches a wide purge.',
           sourceRef: 'research/history/2026-12-16-operations-dossier.md §5.7',
         },
+      ] },
+      callouts: [
+        { pointId: 'radio', kind: 'fonte', textPt: 'Conacri e Lisboa: factos da operação e versões oficiais reservados à verificação da cobertura.', textEn: 'Conakry and Lisbon: operation facts and official versions reserved for verification of the cover.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §5.8' },
+        { pointId: 'desembarque', kind: 'fonte', textPt: 'Canais de informação de Nova Iorque e Lagos associados à fase de Conacri.', textEn: 'Information channels in New York and Lagos associated with the Conakry phase.', sourceRef: 'research/history/2026-12-16-operations-dossier.md §5.7' }
       ],
       highlightPoints: ['paigc', 'radio', 'desembarque'],
       highlightRoutes: ['r_desembarque_paigc'],
       coverStory:
         'Comunicado oficial: Portugal nega qualquer envolvimento; a acção é atribuída a oposicionistas guineenses.',
-      // Grade-neutral defaults; grade-specific exposed/hidden blocks below carry the actual outcome.
+      // Grade-neutral setup defaults; grade-specific exposed/hidden blocks below carry the actual outcome.
       blocks: [
-        {
-          kind: 'narrator',
-          text: 'Em Conacri, a noite de 21–22 de novembro de 1970 deixa versões contraditórias. A missão especial da ONU recolhe testemunhos; em Lisboa, o Governo nega qualquer envolvimento e atribui a acção a oposicionistas guineenses.',
-        },
-        {
-          kind: 'speech',
-          speaker: 'Delegado português',
-          role: 'Representação de Portugal na ONU · personagem ficcional',
-          text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português rejeita as acusações e exige provas.',
-        },
-        {
-          kind: 'narrator',
-          text: 'Em Lisboa, a versão oficial mantém-se: o Governo nega qualquer envolvimento e não reclama crédito público. O que se passou naquela noite só anos mais tarde começará a ser escrito com o nome que teve: Mar Verde.',
-        },
+        { kind: 'narrator', text: 'Em Conacri e em Lisboa, a fase reservada reúne os factos da noite e as versões oficiais. Balanço da cobertura e os canais de informação serão apresentados na verificação.' },
+        { kind: 'document', text: 'NOTAS RESERVADAS (texto ilustrativo) — registos de Conacri e contactos diplomáticos; não há comunicado público assumido neste cenário inicial.' },
+        { kind: 'narrator', text: 'Os registos de Conacri e os contactos diplomáticos são organizados para a verificação; a cobertura será avaliada separadamente do resultado da operação.' }
       ],
       hiddenBlocks: [
         {
@@ -417,7 +407,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         {
           kind: 'speech',
           speaker: 'Delegado português',
-          role: 'Representação de Portugal na ONU · personagem ficcional',
+          role: 'Representação portuguesa · personagem ficcional',
           text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português nega as acusações e exige provas.',
         },
         {
@@ -434,7 +424,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Delegado português',
-            role: 'Representação de Portugal na ONU · personagem ficcional',
+            role: 'Representação portuguesa · personagem ficcional',
             text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português rejeita as acusações de um regime que prende e mata os seus próprios cidadãos.',
           },
           {
@@ -450,7 +440,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Delegado português',
-            role: 'Representação de Portugal na ONU · personagem ficcional',
+            role: 'Representação portuguesa · personagem ficcional',
             text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português rejeita as acusações de um regime que prende e mata os seus próprios cidadãos.',
           },
           {
@@ -466,7 +456,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Delegado português',
-            role: 'Representação de Portugal na ONU · personagem ficcional',
+            role: 'Representação portuguesa · personagem ficcional',
             text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português rejeita as acusações de um regime que prende e mata os seus próprios cidadãos.',
           },
           {
@@ -482,7 +472,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Delegado português',
-            role: 'Representação de Portugal na ONU · personagem ficcional',
+            role: 'Representação portuguesa · personagem ficcional',
             text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português rejeita as acusações de um regime que prende e mata os seus próprios cidadãos.',
           },
           {
@@ -498,7 +488,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Delegado português',
-            role: 'Representação de Portugal na ONU · personagem ficcional',
+            role: 'Representação portuguesa · personagem ficcional',
             text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português nega as acusações da junta e recusa comentar a situação interna guineense.',
           },
           {
@@ -516,7 +506,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Delegado português',
-            role: 'Representação de Portugal na ONU · personagem ficcional',
+            role: 'Representação portuguesa · personagem ficcional',
             text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português rejeita as acusações de um regime que prende e mata os seus próprios cidadãos.',
           },
           {
@@ -532,7 +522,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Delegado português',
-            role: 'Representação de Portugal na ONU · personagem ficcional',
+            role: 'Representação portuguesa · personagem ficcional',
             text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português rejeita as acusações de um regime que prende e mata os seus próprios cidadãos.',
           },
           {
@@ -548,7 +538,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Delegado português',
-            role: 'Representação de Portugal na ONU · personagem ficcional',
+            role: 'Representação portuguesa · personagem ficcional',
             text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português rejeita as acusações de um regime que prende e mata os seus próprios cidadãos.',
           },
           {
@@ -564,7 +554,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Delegado português',
-            role: 'Representação de Portugal na ONU · personagem ficcional',
+            role: 'Representação portuguesa · personagem ficcional',
             text: 'Portugal não organizou, não financiou e não participou em qualquer acção militar em Conacri. O Governo português nega as acusações da junta e recusa comentar a situação interna guineense.',
           },
           {

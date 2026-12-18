@@ -6,9 +6,13 @@ import { ERA1974_SENTIMENTS, driftEra1974Sentiments } from '../content/era1974/s
 import {
   computePrecEndingId,
   normalizePrecFinalFlags,
+  precFinalNarrativeOverrides,
   precPathAt34,
 } from '../content/era1974/endings';
-import { applyFlagsResolvingPrecConflicts } from '../content/era1974/flags';
+import {
+  applyFlagsResolvingPrecConflicts,
+  precSceneRequestConflict,
+} from '../content/era1974/flags';
 import { precReportNarrative, precReportPress, precReportWarnings } from '../content/era1974/reports';
 import { OPERATIONS, MAX_OPERATIONS, operationBlockedReason } from '../content/era1961/operations';
 import { theatreProfileFor } from '../content/era1961/theatre';
@@ -49,8 +53,11 @@ import { clamp, hashSeed, mulberry32 } from './rng';
 import { altScenesForTurn, clampSentiments, initialSentiments, sentimentMoves } from './sentiments';
 import {
   BRANCH_KEYS,
+  CONTINGENTE_STEP,
   DOCTRINE_AXES,
+  MAX_CONTINGENTE_PER_TURN,
   METER_KEYS,
+  isValidContingente,
   mixFit,
   type BranchId,
   type Choice,
@@ -66,11 +73,11 @@ import {
   type TurnReport,
 } from './types';
 
+export { CONTINGENTE_STEP, MAX_CONTINGENTE_PER_TURN };
+
 export const STATE_VERSION = 4;
 export const EXTRA_POOL = 800;
-export const CONTINGENTE_STEP = 5;
 export const CONTINGENTE_UNIT_COST = 25;
-export const MAX_CONTINGENTE_PER_TURN = 15;
 export const MAX_TROPAS_ANGOLA = 60;
 export const TROOP_UPKEEP = 12;
 export const BASE_NET = 600;
@@ -231,6 +238,78 @@ export function sceneById(id: string): SceneDef | undefined {
   return SCENES.find((s) => s.id === id) ?? ALT_SCENES.find((s) => s.id === id) ?? PREC_ALT_SCENES.find((s) => s.id === id);
 }
 
+export interface PrecSceneDecision {
+  sceneId: string;
+  choiceId: string;
+  sceneTitle: string;
+  choiceLabel: string;
+}
+
+/** Recover the choices already narrated this turn; requests are resolved afterwards. */
+export function precSceneDecisions(state: GameState): PrecSceneDecision[] {
+  if (state.turn < PREC_START_TURN) return [];
+  const decisions: PrecSceneDecision[] = [];
+  for (const scene of SCENES) {
+    if (scene.turn !== state.turn) continue;
+    const entry = state.history.find((item) => item.turn === state.turn && item.title === scene.title);
+    let choice = entry ? scene.choices.find((item) => item.label === entry.choiceLabel) : undefined;
+    if (!choice && state.playedScenes.includes(scene.id)) {
+      choice = scene.choices.find((item) => {
+        const flags = Object.entries(item.effects?.flags ?? {});
+        return flags.length > 0 && flags.every(([key, value]) => state.flags[key] === value);
+      });
+    }
+    if (choice) {
+      decisions.push({
+        sceneId: scene.id,
+        choiceId: choice.id,
+        sceneTitle: scene.title,
+        choiceLabel: choice.label,
+      });
+    }
+  }
+  return decisions;
+}
+
+interface PrecConflict {
+  message: string;
+}
+
+function precConflicts(
+  state: GameState,
+  answers: Record<string, string>,
+  onlyRequestId?: string,
+): PrecConflict[] {
+  const conflicts: PrecConflict[] = [];
+  const seen = new Set<string>();
+  for (const decision of precSceneDecisions(state)) {
+    for (const req of requestsForTurn(state.turn)) {
+      if (onlyRequestId && req.id !== onlyRequestId) continue;
+      const optionId = answers[req.id];
+      const option = req.options.find((item) => item.id === optionId);
+      if (!option || !precSceneRequestConflict(decision.sceneId, decision.choiceId, req.id, option.id)) continue;
+      const key = `${decision.sceneId}:${decision.choiceId}:${req.id}:${option.id}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      conflicts.push({
+        message: `Decisão PREC incompatível: «${decision.sceneTitle}» — «${decision.choiceLabel}» não pode ser combinada com «${req.title}» — «${option.label}».`,
+      });
+    }
+  }
+  return conflicts;
+}
+
+/** Reason to disable one request option in the council, or null when it is compatible. */
+export function precRequestOptionError(
+  state: GameState,
+  orders: Orders,
+  requestId: string,
+  optionId: string,
+): string | null {
+  const answers = { ...orders.answers, [requestId]: optionId };
+  return precConflicts(state, answers, requestId)[0]?.message ?? null;
+}
+
 export function currentScene(state: GameState): SceneDef | null {
   if (state.phase !== 'scene' || state.sceneIndex >= state.sceneQueue.length) return null;
   return sceneById(state.sceneQueue[state.sceneIndex]) ?? null;
@@ -342,12 +421,11 @@ export function validateOrders(state: GameState, orders: Orders): string[] {
   for (const id of Object.keys(orders.answers)) {
     if (!turnRequests.some((r) => r.id === id)) errors.push('Resposta a pedido desconhecido.');
   }
-  if (state.turn >= PREC_START_TURN) return errors;
-  if (
-    orders.contingente < 0 ||
-    orders.contingente > MAX_CONTINGENTE_PER_TURN ||
-    orders.contingente % CONTINGENTE_STEP !== 0
-  ) {
+  if (state.turn >= PREC_START_TURN) {
+    errors.push(...precConflicts(state, orders.answers).map((conflict) => conflict.message));
+    return errors;
+  }
+  if (!isValidContingente(orders.contingente)) {
     errors.push(`O contingente deve ser um múltiplo de 5, entre 0 e ${MAX_CONTINGENTE_PER_TURN} mil homens.`);
   }
   if (
@@ -493,7 +571,7 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
       const nextIndex = prog.phaseIndex + 1;
       progress[opId] = { ...prog, phaseIndex: nextIndex, status: nextIndex >= profile.phases.length ? 'concluida' : 'emCurso' };
       if (opId === 'op_tridente') {
-        warnings.push('A retirada da maior parte das forças de Tridente deixou as ilhas de Como outra vez expostas ao regresso do PAIGC.');
+        warnings.push(`${profile.name}: ${progressLineFor(profile, phase, prog.grade, prog.exposed)}`);
       }
       notes.push(`Teatro de Operações — ${profile.name}: ${phase.title}. ${progressLineFor(profile, phase, prog.grade, prog.exposed)}`);
     }
@@ -569,53 +647,73 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
     if (outcome.press && profile.secrecy !== 'secreta') {
       press.push({ paper: 'A Hora Nova', line: outcome.press });
     }
+    // Keep the authored historical caveat only for the historical grade. Other
+    // grades use the profile's own outcome (including hidden exposure text).
+    const gradeAwareWarning = (historicalWarning: string): string =>
+      scored.grade === 'historico'
+        ? historicalWarning
+        : `${profile.name}: ${outcomeTextFor(profile, scored.grade, immediateExposed)}`;
     if (opId === 'op_mar_verde' && scored.grade !== 'falha') {
-      if (immediateExposed) {
+      if (scored.grade === 'excepcional') {
+        const exceptionalOutcome = outcomeTextFor(profile, scored.grade, immediateExposed);
         warnings.push(
-          scored.grade === 'excepcional'
-            ? 'Mar Verde derrubou Sékou Touré (história alternativa): uma junta guineense pede negociações, mas a operação foi exposta e a OUA e a ONU condenam Portugal.'
-            : 'Mar Verde libertou 26 prisioneiros, mas Sékou Touré sobreviveu e Cabral não estava em Conacri: a OUA e a ONU condenam Portugal (Internacional −1,2).',
+          immediateExposed
+            ? `${exceptionalOutcome} A operação foi exposta; a OUA e a ONU condenam Portugal.`
+            : exceptionalOutcome,
         );
-      } else {
+      } else if (scored.grade === 'historico') {
         warnings.push(
-          scored.grade === 'excepcional'
-            ? 'Mar Verde derrubou Sékou Touré (história alternativa): uma junta guineense pede negociações; a cobertura aguentou-se e não há crédito público.'
+          immediateExposed
+            ? 'Mar Verde libertou 26 prisioneiros, mas Sékou Touré sobreviveu e Cabral não estava em Conacri: a OUA e a ONU condenam Portugal (Internacional −1,2).'
             : 'Mar Verde libertou 26 prisioneiros e a cobertura aguentou-se: não há crédito público nem campanha internacional contra Portugal.',
         );
+      } else {
+        warnings.push(`${profile.name}: ${outcomeTextFor(profile, scored.grade, immediateExposed)}`);
       }
     }
     if (opId === 'op_norte' && scored.grade !== 'falha') {
-      warnings.push('Viriato reocupou Nambuangongo, mas a povoação foi encontrada deserta: napalm e operações no Dembos deixaram entre 150 e 300 mil deslocados e as baixas civis nunca foram contadas.');
+      warnings.push(gradeAwareWarning('Viriato reocupou Nambuangongo, mas a povoação foi encontrada deserta: napalm e operações no Dembos deixaram entre 150 e 300 mil deslocados e as baixas civis nunca foram contadas.'));
     }
     if (opId === 'op_grifo' && scored.grade === 'historico') {
       warnings.push('Operação Grifo: a emboscada no corredor do Guileje foi dura — o capitão Luís Tinoco de Faria morreu e três guerrilheiros foram abatidos; sem crédito político.');
     }
     if (scored.grade === 'falha' && profile.secrecy !== 'publica') {
-      warnings.push(`${profile.name} falhou: ${outcome.outcome}`);
+      warnings.push(`${profile.name} falhou: ${outcomeTextFor(profile, scored.grade, immediateExposed)}`);
     }
     if (opId === 'op_no_gordio' && scored.grade !== 'falha') {
-      warnings.push('Nó Górdio tomou os objectivos, mas as bases da FRELIMO estavam abandonadas: a população saiu e a guerrilha desloca-se para Tete.');
+      warnings.push(gradeAwareWarning('Nó Górdio tomou os objectivos, mas as bases da FRELIMO estavam abandonadas: a população saiu e a guerrilha desloca-se para Tete.'));
     }
     if (opId === 'op_fronteira' && scored.grade !== 'falha') {
-      warnings.push('Fronteira Norte: a «barragem» contínua nunca foi montada — o terreno, a mata e a falta de homens tornam-na impossível; as buscas a sanzalas e colheitas deixam refugiados pelo caminho.');
+      warnings.push(gradeAwareWarning('Fronteira Norte: a «barragem» contínua nunca foi montada — o terreno, a mata e a falta de homens tornam-na impossível; as buscas a sanzalas e colheitas deixam refugiados pelo caminho.'));
     }
     if (opId === 'op_aldeamentos' && scored.grade !== 'falha') {
-      warnings.push('Aldeamentos no Norte: a concentração forçada protege as povoações mas afasta as populações — o apoio popular cai com a coerção, a fome e o abandono.');
+      warnings.push(gradeAwareWarning('Aldeamentos no Norte: a concentração forçada protege as povoações mas afasta as populações — o apoio popular cai com a coerção, a fome e o abandono.'));
     }
     if (opId === 'op_guine_patrulhas' && scored.grade !== 'falha') {
-      warnings.push('Patrulhas da Guiné: as lanchas e os fuzileiros seguram os rios e as bolanhas, mas as marés, a fronteira aberta e as buscas a canoas e arrozais deixam o PAIGC passar e a população desconfiada.');
+      warnings.push(gradeAwareWarning('Patrulhas da Guiné: as lanchas e os fuzileiros seguram os rios e as bolanhas, mas as marés, a fronteira aberta e as buscas a canoas e arrozais deixam o PAIGC passar e a população desconfiada.'));
     }
     if (opId === 'op_africanizacao' && scored.grade !== 'falha') {
-      warnings.push('Recrutamento local em Angola: o Exército fica mais africano e alivia a metrópole, mas o soldo desigual, a coerção no recrutamento e a violência das Flechas pesam no apoio das populações.');
+      warnings.push(gradeAwareWarning('Recrutamento local em Angola: o Exército fica mais africano e alivia a metrópole, mas o soldo desigual, a coerção no recrutamento e a violência das Flechas pesam no apoio das populações.'));
     }
     if (opId === 'op_tete' && scored.grade !== 'falha') {
-      warnings.push('Sector F: Tete e o corredor do Zambeze ficam guarnecidos antes da ofensiva da FRELIMO, mas a frente abre a 8 de Março de 1968 e Cahora Bassa só começa em 1969; o reordenamento das populações do Zambeze vai pesar no apoio.');
-      if (plan.funding === 'estrangeiro') {
+      warnings.push(gradeAwareWarning('Sector F: Tete e o corredor do Zambeze ficam guarnecidos antes da ofensiva da FRELIMO, mas a frente abre a 8 de Março de 1968 e Cahora Bassa só começa em 1969; o reordenamento das populações do Zambeze vai pesar no apoio.'));
+      if (plan.funding === 'estrangeiro' && (scored.grade === 'historico' || scored.grade === 'parcial')) {
         warnings.push('Sector F: o financiamento estrangeiro ligado a Cahora Bassa (Zamco e África do Sul) alivia o Tesouro, mas amarra Portugal ao apartheid e alimenta a campanha internacional contra a barragem.');
       }
     }
   }
   return { state: { ...s, theatreQueue: [...s.theatreQueue, ...cues] }, notes, press, warnings };
+}
+
+/**
+ * Effort for the simplified Guinea/Mozambique drift. Keep the legacy scale:
+ * 35k own troops are one garrison unit and ten operation bonus points are one
+ * unit. The linear coefficients keep the drift conservative and monotonic.
+ */
+function theatreEffort(tropas: number, ops: OperationDef[]): number {
+  const garrison = Math.max(0, tropas) / 35;
+  const operationBonus = ops.reduce((sum, op) => sum + op.effortBonus, 0) / 10;
+  return garrison + operationBonus;
 }
 
 export function resolveTurn(state: GameState, orders: Orders): { state: GameState; report: TurnReport } {
@@ -656,6 +754,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     .map((id) => OPERATIONS.find((o) => o.id === id))
     .filter((o): o is OperationDef => Boolean(o));
   const angolaOps = ops.filter((o) => (o.theatre ?? 'angola') === 'angola');
+  const guineOps = ops.filter((o) => o.theatre === 'guine');
   const mozOps = ops.filter((o) => o.theatre === 'mocambique');
   for (const op of ops) {
     if (op.flag && !theatreProfileFor(op.id)) flags[op.flag] = true;
@@ -697,33 +796,35 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   meters.opiniao += war.guerrilhaDelta < 0 ? 0.3 : -0.2;
   if (state.turn >= 6) meters.internacional -= 0.2;
 
-  // Guinea theatre: PAIGC insurgency from Conakry bases; operations and patrols hold the south.
+  // Guinea theatre: PAIGC insurgency from Conakry bases; only Guinea's own
+  // troops and operations contribute to its effort.
   const pendingWarnings: string[] = [];
   const gu = { ...working.theatres.guine };
   const guineActive = state.turn >= 6;
-  const guarnicao = Math.max(0, Math.min(1, (ang.tropas - 10) / 35));
   if (guineActive) {
+    const effort = theatreEffort(gu.tropas, guineOps);
     gu.guerrilha = clamp(
-      gu.guerrilha + 1.8 - guarnicao * 0.5 + (100 - gu.controlo) * 0.012,
+      gu.guerrilha + 1.8 - effort * 0.5 + (100 - gu.controlo) * 0.012,
       4,
       100,
     );
-    gu.controlo = clamp(gu.controlo + guarnicao * 0.25 - (gu.guerrilha > 24 ? 0.9 : 0.4), 8, 98);
+    gu.controlo = clamp(gu.controlo + effort * 0.25 - (gu.guerrilha > 24 ? 0.9 : 0.4), 8, 98);
     gu.apoio = clamp(gu.apoio - 0.4, 4, 100);
   }
 
-  // Mozambique theatre: FRELIMO opens the third front in September 1964; Águia sweeps the Maconde plateau.
+  // Mozambique theatre: FRELIMO opens the third front in September 1964.
+  // Resolve its drift from Mozambique's own state and operations as well.
   const mo = { ...working.theatres.mocambique };
   const mozActive = state.turn >= 11;
   if (mozActive) {
-    const aguia = mozOps.some((o) => o.id === 'op_aguia');
+    const effort = theatreEffort(mo.tropas, mozOps);
     mo.guerrilha = clamp(
-      mo.guerrilha + 1.9 - (aguia ? 0.5 : 0) - guarnicao * 0.5 + (100 - mo.controlo) * 0.012,
+      mo.guerrilha + 1.9 - effort * 0.5 + (100 - mo.controlo) * 0.012,
       4,
       100,
     );
     mo.controlo = clamp(
-      mo.controlo - (mo.guerrilha > 22 ? 0.9 : 0.4) + (aguia ? 0.6 : 0) + guarnicao * 0.25,
+      mo.controlo - (mo.guerrilha > 22 ? 0.9 : 0.4) + effort * 0.25,
       8,
       98,
     );
@@ -891,6 +992,9 @@ export function convertToPrec(state: GameState): GameState {
 
 /** Livro VI (PREC): political resolution — requests, currents, meters; no war model. */
 function resolvePrecTurn(state: GameState, orders: Orders): { state: GameState; report: TurnReport } {
+  // Keep this guard here as well as in validateOrders: no caller can silently rewrite a scene.
+  const errors = validateOrders(state, orders);
+  if (errors.length > 0) throw new Error(errors.join(' '));
   const before = snapshot(state);
   let working: GameState = state;
   const turnRequests = requestsForTurn(state.turn);
@@ -940,6 +1044,8 @@ function resolvePrecTurn(state: GameState, orders: Orders): { state: GameState; 
   };
   if (state.turn === LAST_TURN) {
     const ending = computePrecEndingId(nextState);
+    // Explicit mixed settlements already describe both answers; locked/fallback paths keep the old labels.
+    const preserveMixedAnswers = Object.keys(precFinalNarrativeOverrides(nextState, ending)).length > 0;
     const labelFor = (reqId: string, optId: string): string | undefined => {
       const req = turnRequests.find((r) => r.id === reqId);
       return req?.options.find((o) => o.id === optId)?.label;
@@ -950,26 +1056,28 @@ function resolvePrecTurn(state: GameState, orders: Orders): { state: GameState; 
       const item = req ? committedItems.find((x) => x.title === req.title) : undefined;
       if (item) item.answer = text;
     };
-    if (ending === 'democracia1976') {
-      setItemText('req_prec_constituicao', labelFor('req_prec_constituicao', 'compromisso'));
-      setItemText('req_prec_presidencia', labelFor('req_prec_presidencia', 'eleicoes'));
-    } else if (ending === 'guerra-civil') {
-      setItemText('req_prec_constituicao', 'Constituinte suspensa pela crise institucional');
-      setItemText('req_prec_presidencia', 'Eleições adiadas; o País divide-se');
-    } else if (ending === 'republica-popular') {
-      setItemText('req_prec_constituicao', labelFor('req_prec_constituicao', 'revolucionaria'));
-      setItemText('req_prec_presidencia', 'Eleições subordinadas ao poder popular ou adiadas');
-    } else if (ending === 'ordem-conservadora') {
-      setItemText('req_prec_constituicao', labelFor('req_prec_constituicao', 'revisao'));
-      setItemText('req_prec_presidencia', 'Eleições adiadas ou limitadas; Governo forte');
-    } else {
-      setItemText('req_prec_constituicao', 'Constituição outorgada ou aprovada sob tutela');
-      setItemText(
-        'req_prec_presidencia',
-        nextState.flags.precTutelaMilitar === true
-          ? labelFor('req_prec_presidencia', 'tutela')
-          : labelFor('req_prec_presidencia', 'presidente'),
-      );
+    if (!preserveMixedAnswers) {
+      if (ending === 'democracia1976') {
+        setItemText('req_prec_constituicao', labelFor('req_prec_constituicao', 'compromisso'));
+        setItemText('req_prec_presidencia', labelFor('req_prec_presidencia', 'eleicoes'));
+      } else if (ending === 'guerra-civil') {
+        setItemText('req_prec_constituicao', 'Constituinte suspensa pela crise institucional');
+        setItemText('req_prec_presidencia', 'Eleições adiadas; o País divide-se');
+      } else if (ending === 'republica-popular') {
+        setItemText('req_prec_constituicao', labelFor('req_prec_constituicao', 'revolucionaria'));
+        setItemText('req_prec_presidencia', 'Eleições subordinadas ao poder popular ou adiadas');
+      } else if (ending === 'ordem-conservadora') {
+        setItemText('req_prec_constituicao', labelFor('req_prec_constituicao', 'revisao'));
+        setItemText('req_prec_presidencia', 'Eleições adiadas ou limitadas; Governo forte');
+      } else {
+        setItemText('req_prec_constituicao', 'Constituição outorgada ou aprovada sob tutela');
+        setItemText(
+          'req_prec_presidencia',
+          nextState.flags.precTutelaMilitar === true
+            ? labelFor('req_prec_presidencia', 'tutela')
+            : labelFor('req_prec_presidencia', 'presidente'),
+        );
+      }
     }
   }
   const info = TURN_INFO[state.turn];

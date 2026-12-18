@@ -23,7 +23,8 @@ import { OPERATIONS } from '../src/content/era1961/operations';
 import { ALT_SCENES } from '../src/content/era1961/altEvents';
 import { PREC_ALT_SCENES } from '../src/content/era1974/altEvents';
 import { GUIDED_ORDERS, GUIDED_REQUEST_CHOICES, GUIDED_SCENE_CHOICES } from '../src/content/guided';
-import { METER_KEYS, type GameState } from '../src/sim/types';
+import { precSceneRequestConflict } from '../src/content/era1974/flags';
+import { CONTINGENTE_STEP, MAX_CONTINGENTE_PER_TURN, METER_KEYS, type GameState } from '../src/sim/types';
 
 const ALT_IDS = new Set([...ALT_SCENES, ...PREC_ALT_SCENES].map((s) => s.id));
 
@@ -96,6 +97,56 @@ describe('guided mode ("A História Original")', () => {
     }
   });
 
+  it('keeps the canonical first Provisional Government inclusive of the PCP', () => {
+    expect(GUIDED_SCENE_CHOICES.p30_junta).toBe('governo_amplo');
+    expect(GUIDED_REQUEST_CHOICES.req_prec_pcp).toBe('incluir');
+    const choice = sceneById('p30_junta')?.choices.find((c) => c.id === 'governo_amplo');
+    expect(choice).toBeDefined();
+    for (const party of ['PCP', 'PS', 'PPD', 'MDP']) {
+      expect(choice!.label).toContain(party);
+      expect(choice!.outcome).toContain(party);
+    }
+  });
+
+  it('uses the documented 11 March nationalisation package without a manifest conflict', () => {
+    expect(GUIDED_SCENE_CHOICES.p31_onze_marco).toBe('nacionalizar');
+    expect(GUIDED_REQUEST_CHOICES.req_prec_economia).toBe('aprofundar');
+    expect(GUIDED_REQUEST_CHOICES.req_prec_seguranca).toBe('limitar');
+    expect(sceneById('p31_pacto_eleicoes')?.turn).toBe(32);
+    expect(
+      precSceneRequestConflict(
+        'p31_onze_marco',
+        GUIDED_SCENE_CHOICES.p31_onze_marco,
+        'req_prec_economia',
+        GUIDED_REQUEST_CHOICES.req_prec_economia,
+      ),
+    ).toBe(false);
+  });
+
+  it('keeps every guided PREC scene/request policy pair compatible', () => {
+    const pairs = [
+      ['p30_junta', 'req_prec_pcp'],
+      ['p31_onze_marco', 'req_prec_economia'],
+      ['p31_onze_marco', 'req_prec_seguranca'],
+      ['p32_constituinte', 'req_prec_resultados'],
+      ['p32_descolonizacao', 'req_prec_retornados'],
+      ['p33_verao_quente', 'req_prec_verao'],
+      ['p34_constituicao', 'req_prec_constituicao'],
+      ['p34_eleicoes_1976', 'req_prec_presidencia'],
+    ] as const;
+    for (const [sceneId, requestId] of pairs) {
+      expect(
+        precSceneRequestConflict(
+          sceneId,
+          GUIDED_SCENE_CHOICES[sceneId],
+          requestId,
+          GUIDED_REQUEST_CHOICES[requestId],
+        ),
+        `${sceneId} × ${requestId}`,
+      ).toBe(false);
+    }
+  });
+
   it('answers every request across turns 0–34 with a valid option', () => {
     let count = 0;
     for (let turn = 0; turn <= LAST_TURN; turn++) {
@@ -113,9 +164,9 @@ describe('guided mode ("A História Original")', () => {
     for (let turn = 0; turn < PREC_START_TURN; turn++) {
       const policy = GUIDED_ORDERS[turn];
       expect(policy, `missing guided orders for turn ${turn}`).toBeDefined();
-      expect(policy.contingente % 5).toBe(0);
+      expect(policy.contingente % CONTINGENTE_STEP).toBe(0);
       expect(policy.contingente).toBeGreaterThanOrEqual(0);
-      expect(policy.contingente).toBeLessThanOrEqual(30);
+      expect(policy.contingente).toBeLessThanOrEqual(MAX_CONTINGENTE_PER_TURN);
       const ramos = policy.ramos ?? emptyOrders().ramos;
       const doutrina = policy.doutrina ?? emptyOrders().doutrina;
       expect(Object.values(ramos).reduce((a, b) => a + b, 0)).toBe(100);
@@ -193,8 +244,12 @@ describe('guided mode ("A História Original")', () => {
     expect(state.guided).toBe(true);
     expect(state.reports).toHaveLength(35);
     expect(state.endingId).toBe('democracia1976');
+    expect(state.flags.sucessor1968).toBe('caetano');
     expect(state.flags.precGuerraPerdida).toBeUndefined();
     expect(state.flags.precCriseFinanceira).toBeUndefined();
+    expect(state.flags.precNacionalizacao).toBe(true);
+    expect(state.flags.precReformaAgraria).toBe(true);
+    expect(state.flags.prec11MarModerado).toBeUndefined();
     expect(Number(state.flags.precLegitimidade)).toBeGreaterThanOrEqual(55);
     expect(state.reservas).toBeGreaterThan(0);
     expect(state.theatres.angola.controlo).toBeGreaterThan(50);

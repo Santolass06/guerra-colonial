@@ -1,4 +1,5 @@
 import type { GameState, SceneDef } from '../../sim/types';
+import type { Lang } from '../../i18n';
 
 /**
  * Private-life layer: the house of São Bento, the small household and old friendships.
@@ -135,6 +136,58 @@ export function privateStats(state: GameState): PrivateStats {
           ? 'D. Emília serve o jantar e retira-se sem ruído. A casa tem o tamanho exacto de um homem só.'
           : 'A casa está vazia mesmo quando há alguém. Só a luz do gabinete fica acesa até tarde.';
   return { saude, casa, saudeLabel, casaLabel, saudeNote, casaNote };
+}
+
+const PRIVATE_LABEL_EN: Record<string, string> = {
+  'Com vigor': 'Vigorous',
+  Cansado: 'Tired',
+  Debilitado: 'Frail',
+  Esgotado: 'Exhausted',
+  Povoada: 'Full of life',
+  Aquecida: 'Warm',
+  Silenciosa: 'Silent',
+  Vazia: 'Empty',
+};
+
+const PRIVATE_NOTE_EN: Record<string, string> = {
+  'Dorme cinco horas e acorda inteiro. D. Emília diz que há anos não o via assim.':
+    'He sleeps five hours and wakes refreshed. D. Emília says she has not seen him like this in years.',
+  'O passo é o de sempre; o cansaço aparece nas mãos, ao fim da tarde.':
+    'His pace is the same as ever; the tiredness shows in his hands by late afternoon.',
+  'O Dr. Antero insiste em consultas semanais. Salazar ouve-o e não promete nada.':
+    'Dr. Antero insists on weekly check-ups. Salazar listens to him but promises nothing.',
+  'O esgotamento já se nota nos despachos e na paciência. A casa inteira fala baixo.':
+    'The exhaustion is visible in the dispatches and in his patience. The whole house speaks softly.',
+  'Há vozes à mesa da cozinha e uma flor na jarra. A casa de São Bento parece menos um posto de trabalho e mais uma casa.':
+    'There are voices at the kitchen table and a flower in the vase. São Bento looks less like a work post and more like a home.',
+  'D. Emília põe a mesa para mais do que um prato, por precaução. Às vezes acerta.':
+    'D. Emília lays the table for more than one plate, as a precaution. Sometimes she is right.',
+  'D. Emília serve o jantar e retira-se sem ruído. A casa tem o tamanho exacto de um homem só.':
+    'D. Emília serves dinner and withdraws without a sound. The house is exactly the size of one man.',
+  'A casa está vazia mesmo quando há alguém. Só a luz do gabinete fica acesa até tarde.':
+    'The house is empty even when someone is there. Only the office light stays on late.',
+};
+
+/** Localize the finite labels and notes produced by privateStats without changing its numeric model. */
+export function privateStatsInLang(stats: PrivateStats, lang: Lang): PrivateStats {
+  if (lang === 'pt') return stats;
+  return {
+    ...stats,
+    saudeLabel: PRIVATE_LABEL_EN[stats.saudeLabel] ?? stats.saudeLabel,
+    casaLabel: PRIVATE_LABEL_EN[stats.casaLabel] ?? stats.casaLabel,
+    saudeNote: PRIVATE_NOTE_EN[stats.saudeNote] ?? stats.saudeNote,
+    casaNote: PRIVATE_NOTE_EN[stats.casaNote] ?? stats.casaNote,
+  };
+}
+
+/** Whether any current PT private-stat field still lacks an EN entry. */
+export function privateStatsNeedsFallback(stats: PrivateStats): boolean {
+  return (
+    !PRIVATE_LABEL_EN[stats.saudeLabel] ||
+    !PRIVATE_LABEL_EN[stats.casaLabel] ||
+    !PRIVATE_NOTE_EN[stats.saudeNote] ||
+    !PRIVATE_NOTE_EN[stats.casaNote]
+  );
 }
 
 export function privateEpilogue(state: GameState): string {

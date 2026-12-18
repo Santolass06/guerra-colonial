@@ -736,15 +736,15 @@ export function getBriefing(state: GameState, turn: number): Briefing {
       sub: 'The Times publica relato de missionários; Guiné-Bissau declara independência; capitães agitam-se.',
       items: [
         { title: 'Moçambique', text: 'A 10 de Julho, o The Times publica as denúncias de Wiriyamu. O Governo fala em campanha contra Portugal.' },
-        { title: 'Guiné', text: 'A 24 de Setembro, o PAIGC declara unilateralmente a independência da Guiné-Bissau; a ONU reconhece.' },
-        { title: 'Lisboa', text: 'O decreto 353/73 sobre a carreira dos capitães provoca reuniões clandestinas em Alcáçovas. O petróleo dispara em Outubro.' },
+        { title: 'Guiné', text: 'A 24 de Setembro, o PAIGC declara unilateralmente a independência da Guiné-Bissau; o reconhecimento internacional será posterior e gradual.' },
+        { title: 'Lisboa', text: 'O decreto 353/73 permite aos oficiais do Q.E.O. passarem para o quadro permanente e provoca reuniões clandestinas em Alcáçovas. O petróleo dispara em Outubro.' },
       ],
       memoFrom: 'Ministério do Interior',
       memoRole: 'Confidencial',
       memoSubject: 'Wiriyamu, a carreira dos capitães e o choque do petróleo',
       memoParagraphs: [
         'A imprensa britânica publicou em Julho as denúncias de missionários sobre Wiriyamu, em Tete. Portugal nega e acusa uma campanha estrangeira; o escândalo internacional não pára.',
-        'O decreto 353/73 sobre a carreira dos capitães abre a porta aos oficiais do quadro permanente e enfurece os capitães. O Movimento dos Capitães organiza-se; o choque do petróleo agrava a economia.',
+        'O decreto 353/73 permite aos oficiais do Q.E.O. passarem para o quadro permanente e enfurece os capitães. O Movimento dos Capitães organiza-se; o choque do petróleo agrava a economia.',
       ],
       agenda: ['O Cerco'],
     },

@@ -1,4 +1,4 @@
-import type { GameState, Phase } from '../sim/types';
+import type { Effect, GameState, Phase } from '../sim/types';
 import { coupRisk } from '../content/era1961/endings';
 
 export type CueId =
@@ -40,6 +40,20 @@ export const DEFAULT_AUDIO_SETTINGS: AudioSettings = {
   reduced: false,
 };
 
+export const MUSIC_MAKEUP_GAIN = 8;
+export const MASTER_LIMITER_SETTINGS = {
+  threshold: -6,
+  knee: 0,
+  ratio: 20,
+  attack: 0.001,
+  release: 0.25,
+  outputTrim: 0.72,
+} as const;
+
+export function musicBusGain(settings: AudioSettings): number {
+  return settings.music * MUSIC_MAKEUP_GAIN * (settings.reduced ? 0.4 : 1);
+}
+
 export function normalizeAudioSettings(input: Partial<AudioSettings> | undefined | null): AudioSettings {
   const p = input ?? {};
   const clamp01 = (v: unknown, fallback: number): number => {
@@ -56,6 +70,7 @@ export function normalizeAudioSettings(input: Partial<AudioSettings> | undefined
 }
 
 export type TensionTier = 0 | 1 | 2;
+export type OutcomeTone = 'warm' | 'tense' | 'heavy';
 
 export function tensionTier(state: GameState): TensionTier {
   const risk = coupRisk(state);
@@ -105,6 +120,29 @@ export function cueForState(state: GameState): CueId {
   return cueForPhase(state.phase, state.endingId);
 }
 
+/** Release the reading duck when a choice outcome is on screen. */
+export function duckForState(state: GameState, overlayOpen: boolean): boolean {
+  if (overlayOpen || state.phase === 'theatre') return true;
+  return state.phase === 'scene' && !state.chosenChoiceId;
+}
+
+/** Map the existing meter effects to the three procedural outcome stings. */
+export function outcomeTone(effects: Effect | undefined, afterTier: TensionTier = 0): OutcomeTone {
+  const meters = effects?.meters ?? {};
+  const net = Object.values(meters).reduce((sum, delta) => sum + (delta ?? 0), 0);
+  if ((afterTier === 2 && net <= 0) || net <= -5) return 'heavy';
+  if (
+    net < 0 ||
+    (meters.autoridade ?? 0) <= -3 ||
+    (meters.exercito ?? 0) <= -3 ||
+    (meters.ordem ?? 0) <= -3
+  ) {
+    return 'tense';
+  }
+  if (net >= 3) return 'warm';
+  return 'tense';
+}
+
 export interface MixParams {
   musicGain: number;
   ducked: boolean;
@@ -112,20 +150,23 @@ export interface MixParams {
 }
 
 export function mixForCue(cue: CueId, ducked: boolean, tension: TensionTier): MixParams {
+  // Calibrated cue trims for the procedural voices. Values above unity are
+  // intentional: the music bus supplies makeup gain and the master limiter
+  // provides headroom for stacked voices and outcome stings.
   const base: Record<CueId, number> = {
-    title: 0.72,
-    prologue: 0.62,
-    briefing: 0.5,
-    scene: 0.3,
-    warroom: 0.46,
-    report: 0.45,
-    'epilogue-abertura': 0.66,
-    'epilogue-guerra': 0.6,
-    'epilogue-punho': 0.56,
-    'epilogue-golpe': 0.5,
+    title: 0.94,
+    prologue: 0.83,
+    briefing: 1.95,
+    scene: 2.37,
+    warroom: 2.1,
+    report: 1.05,
+    'epilogue-abertura': 0.96,
+    'epilogue-guerra': 1.24,
+    'epilogue-punho': 1.46,
+    'epilogue-golpe': 1.44,
   };
   const g = base[cue];
-  const duckFactor = ducked ? 0.55 : 1;
-  const tensionFactor = cue === 'scene' || cue === 'briefing' ? 1 : 1 + tension * 0.06;
-  return { musicGain: g * duckFactor * tensionFactor, ducked, tension };
+  const duckFactor = ducked ? 0.35 : 1;
+  // Tension adds a quiet pad layer; it must not also raise the cue gain.
+  return { musicGain: g * duckFactor, ducked, tension };
 }

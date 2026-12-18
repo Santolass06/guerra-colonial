@@ -5,7 +5,7 @@ export const PREC_TURN_INFO: { period: string; chapter: string; short: string }[
   { period: 'outubro de 1974 — março de 1975', chapter: 'Livro VI · O 11 de Março', short: 'Out 74–Mar 75' },
   { period: 'abril — julho de 1975', chapter: 'Livro VI · O 25 de Abril de 1975', short: 'Abr–Jul 1975' },
   { period: 'julho — novembro de 1975', chapter: 'Livro VI · O Verão Quente', short: 'Jul–Nov 1975' },
-  { period: 'dezembro de 1975 — abril de 1976', chapter: 'Livro VI · A Constituição', short: 'Dez 75–Abr 1976' },
+  { period: 'dezembro de 1975 — julho de 1976', chapter: 'Livro VI · A Constituição', short: 'Dez 75–Jul 1976' },
 ];
 
 /**
@@ -57,18 +57,18 @@ export const PREC_BRIEFINGS: Briefing[] = [
         text: 'A banca e grandes empresas passam para o Estado; as comissões de trabalhadores multiplicam-se; a reforma agrária avança no Alentejo. Os patrões falam em caos; a esquerda fala em vitória.',
       },
       {
-        title: 'Constituinte',
-        text: 'O Pacto MFA-Partidos promete eleições livres para a Assembleia Constituinte a 25 de Abril. O PCP, o PS, o PPD e o CDS preparam-se; a direita radical denuncia usurpação.',
+        title: 'Segurança',
+        text: 'O COPCON e as comissões de trabalhadores pedem mais iniciativa para a revolução; os moderados temem que a segurança fique entregue a uma facção militar. O MFA permanece dividido.',
       },
     ],
     memoFrom: 'Conselho da Revolução',
     memoRole: 'Confidencial',
-    memoSubject: 'O 11 de Março, as nacionalizações e as eleições de Abril',
+    memoSubject: 'O 11 de Março, as nacionalizações e o Conselho da Revolução',
     memoParagraphs: [
-      'A tentativa de golpe de 11 de Março acelerou a revolução: a banca foi nacionalizada a 14, o Conselho da Revolução concentrou poderes e o MFA viu crescer a sua ala radical. A esquerda exige que se vá até ao fim; os moderados avisam que uma revolução sem eleições perde a autoridade.',
-      'A eleição para a Assembleia Constituinte marca o rumo: respeitar o voto pode dar legitimidade à revolução; adiá-lo ou partilhar o poder sem eleições abre caminho a uma república popular — ou à reacção armada.',
+      'A tentativa de golpe de 11 de Março acelerou a revolução: a banca foi nacionalizada a 14, o Conselho da Revolução concentrou poderes e o MFA viu crescer a sua ala radical. A esquerda exige que se vá até ao fim; os moderados avisam que a radicalização perde a autoridade.',
+      'O Conselho da Revolução e o MFA decidem o ritmo da transformação económica e da ordem nas ruas. A esquerda quer approfondir as conquistas; os moderados pedem limites e uma via pluralista para o futuro.',
     ],
-    agenda: ['O 11 de Março e as nacionalizações', 'O COPCON e a ordem nas ruas', 'As eleições de 25 de Abril'],
+    agenda: ['O 11 de Março e as nacionalizações', 'O COPCON e a ordem nas ruas', 'O Conselho da Revolução e o MFA'],
   },
   {
     masthead: 'A Hora Nova',
@@ -77,8 +77,8 @@ export const PREC_BRIEFINGS: Briefing[] = [
     sub: 'Afluência de 91,7% nas primeiras eleições livres em 50 anos. PS à frente do PPD, PCP e CDS. Descolonização acelera-se; retornados chegam às centenas de milhares.',
     items: [
       {
-        title: 'Eleições',
-        text: 'A 25 de Abril de 1975, 91,7% dos eleitores foram às urnas: PS 37,9%, PPD 26,4%, PCP 12,5%, CDS 7,6%. O PS de Mário Soares reivindica governar segundo o resultado.',
+        title: 'Constituinte',
+        text: 'O Pacto MFA-Partidos, assinado a 11 de Abril, garante as eleições para a Assembleia Constituinte a 25 de Abril. Nesse dia, 91,7% dos eleitores votaram: PS 37,9%, PPD 26,4%, PCP 12,5%, CDS 7,6%. O PS de Mário Soares reivindica o mandato, mas o executivo continua provisional.',
       },
       {
         title: 'Descolonização',
@@ -86,14 +86,14 @@ export const PREC_BRIEFINGS: Briefing[] = [
       },
       {
         title: 'Norte',
-        text: 'Em Julho, o PS e o PPD deixam o Governo depois de novas demonstrações anticomunistas em Lisboa (Fonte Luminosa) e em Braga. A violência contra sedes de esquerda começa a alastrar no Norte e no Centro.',
+        text: 'A 10 de Julho, o PS deixa o IV Governo Provisório; a 17, os ministros do PPD fazem o mesmo. A violência contra sedes de esquerda começa a alastrar no Norte e no Centro.',
       },
     ],
     memoFrom: 'Presidência do Conselho',
     memoRole: 'Reservado',
     memoSubject: 'O mandato das urnas, os retornados e a tensão no Norte',
     memoParagraphs: [
-      'O povo votou maioritariamente à esquerda moderada e ao centro-direita. Respeitar o resultado é dar à Constituinte autoridade para escrever a Constituição; partilhar o poder com o MFA e a esquerda radical pode salvar a revolução, mas afasta eleitores e alarga a fractura.',
+      'O povo votou maioritariamente à esquerda moderada e ao centro-direita. Respeitar o resultado reconhece o mandato do PS e dá à Constituinte autoridade para escrever a Constituição; o executivo continua provisional até à formação de um Governo constitucional após as eleições de 1976. Partilhar o poder com o MFA e a esquerda radical pode salvar a revolução, mas afasta eleitores e alarga a fractura.',
       'A independência das províncias lança centenas de milhares de retornados em Portugal. Acolhê-los com um plano nacional custa dinheiro e cria fricção; deixá-los entregues à sorte envenena o Norte e o país inteiro.',
     ],
     agenda: ['O resultado das urnas', 'A descolonização e os retornados', 'O Governo e a violência no Norte'],
@@ -128,9 +128,9 @@ export const PREC_BRIEFINGS: Briefing[] = [
   },
   {
     masthead: 'A Hora Nova',
-    edition: 'Portugal · abril de 1976 · 3$50',
-    lead: 'CONSTITUIÇÃO APROVADA; ELEIÇÕES A 25 DE ABRIL',
-    sub: 'Assembleia Constituinte aprova a 2 de Abril o texto que entra em vigor a 25 de Abril de 1976. Primeiras legislativas livres marcam o fim do PREC.',
+    edition: 'Portugal · julho de 1976 · 3$50',
+    lead: 'CONSTITUIÇÃO APROVADA; GOVERNO CONSTITUCIONAL EM JULHO',
+    sub: 'Assembleia Constituinte aprova a 2 de Abril o texto que entra em vigor a 25 de Abril de 1976. As legislativas de 25 de Abril abrem caminho ao I Governo Constitucional de Mário Soares, em Julho de 1976.',
     items: [
       {
         title: 'Constituição',
@@ -138,7 +138,7 @@ export const PREC_BRIEFINGS: Briefing[] = [
       },
       {
         title: 'Eleições',
-        text: 'A 25 de Abril de 1976, o País vota nas primeiras legislativas livres em 50 anos; o PS vence e Mário Soares prepara-se para chefiar o Governo. A 27 de Junho, Ramalho Eanes é eleito Presidente.',
+        text: 'A 25 de Abril de 1976, o País vota nas primeiras legislativas livres em 50 anos; o PS vence sem maioria absoluta e o executivo continua provisional até 23 de Julho. A 27 de Junho, Ramalho Eanes é eleito Presidente. A 23 de Julho de 1976, Mário Soares forma o I Governo Constitucional.',
       },
       {
         title: 'Mundo',
@@ -150,8 +150,8 @@ export const PREC_BRIEFINGS: Briefing[] = [
     memoSubject: 'A Constituição, as eleições e a consolidação da República',
     memoParagraphs: [
       'A Constituição foi escrita num compromisso frágil entre os partidos, o MFA e os movimentos sociais. Aplicá-la com eleições livres e transferência de poder consolida a democracia; alterá-la para travar as conquistas de Abril restaura a ordem conservadora; subordiná-la ao poder revolucionário ou à tutela militar abre uma república popular ou um novo autoritarismo.',
-      'A 25 de Abril de 1976, o País pode fechar o ciclo aberto em 1961 com eleições verdadeiras. A forma como governar até lá decide o regime que sai do PREC.',
+      'A 25 de Abril de 1976, o País fecha o ciclo aberto em 1961 com eleições verdadeiras; a 23 de Julho de 1976, Mário Soares forma o I Governo Constitucional. A forma como o novo executivo aplica a Constituição decide o regime que sai do PREC.',
     ],
-    agenda: ['A Constituição de 1976', 'As eleições de 25 de Abril', 'A consolidação da República'],
+    agenda: ['A Constituição de 1976', 'As eleições de 25 de Abril', 'O I Governo Constitucional'],
   },
 ];

@@ -25,10 +25,11 @@ import {
 } from '../src/sim/engine';
 import { requestsForTurn, REQUESTS } from '../src/content/era1961/requests';
 import { isBankrupt, debtSeverity, legacyLegitimacy, warCollapseScore, isMilitaryCollapsed, counterInsurgencyCredit, coercionRecord } from '../src/sim/legacy';
-import { METER_KEYS, type DoctrineAxis, type GameState, type Orders } from '../src/sim/types';
+import { CONTINGENTE_STEP, METER_KEYS, stepContingente, type DoctrineAxis, type GameState, type Orders } from '../src/sim/types';
 import { computeEndingId, computeSuccessor, coupRisk, interimOutcome, reformScore } from '../src/content/era1961/endings';
 import { PREC_ENDING_IDS } from '../src/content/era1974/endings';
 import { SCENES } from '../src/content/era1961/scenes';
+import { answerRequestsCompatibly } from '../scripts/qa/order-compatibility';
 
 type LegacyOrderInput = Partial<Omit<Orders, 'doutrina' | 'operacoes'>> & {
   doutrina?: string | Record<DoctrineAxis, number>;
@@ -51,16 +52,11 @@ function orders(partial: LegacyOrderInput = {}): Orders {
   return { ...base, ...rest, answers: { ...(partial.answers ?? {}) }, ramos: { ...base.ramos, ...(partial.ramos ?? {}) }, doutrina: doutrinaMix, operacoes: ops };
 }
 
-/** Answer every pending request of the current quarter with the preferred option (or the last one). */
+/** Answer every pending request with a preferred compatible option. */
 function withAnswers(state: GameState, o: Orders, prefer = 'nao'): Orders {
-  const answers = { ...o.answers };
-  for (const req of requestsForTurn(state.turn)) {
-    if (!answers[req.id]) {
-      const opt = req.options.find((x) => x.id === prefer) ?? req.options[req.options.length - 1];
-      answers[req.id] = opt.id;
-    }
-  }
-  return { ...o, answers };
+  return answerRequestsCompatibly(state, o, (optionIds) =>
+    optionIds.includes(prefer) ? prefer : optionIds[0],
+  );
 }
 
 function runScenes(state: GameState, picks: Record<string, string>): GameState {
@@ -441,6 +437,11 @@ describe('simulation core', () => {
     expect(computeSuccessor({ ...base, flags: { aconselhouCaetano: true } }, 'punho')).toBe('caetano');
     expect(computeSuccessor({ ...base, flags: { aconselhouNogueira: true } }, 'golpe')).toBe('deslandes');
     expect(computeSuccessor({ ...base, flags: { aconselhouNogueira: true } }, 'punho')).toBe('nogueira');
+    // New scenes record Tomás's explicit nomination directly; old advice flags
+    // above remain covered as legacy-save compatibility.
+    expect(computeSuccessor({ ...base, flags: { sucessor1968: 'caetano' } }, 'golpe')).toBe('caetano');
+    expect(computeSuccessor({ ...base, flags: { sucessor1968: 'moreira' } }, 'golpe')).toBe('moreira');
+    // hardAt23 deliberately uses the legacy flags to verify old saves.
     const hardAt23 = {
       ...base,
       phase: 'report' as const,
@@ -532,13 +533,27 @@ describe('balance H1 mechanics', () => {
     expect(MAX_CONTINGENTE_PER_TURN).toBe(15);
     expect(MAX_TROPAS_ANGOLA).toBe(60);
     const s = warState();
-    expect(validateOrders(s, withAnswers(s, orders({ contingente: 20 }))).length).toBeGreaterThan(0);
-    expect(validateOrders(s, withAnswers(s, orders({ contingente: 7 }))).length).toBeGreaterThan(0);
+    expect(validateOrders(s, withAnswers(s, orders({ contingente: 15 })))).toEqual([]);
+    for (const contingente of [20, 30]) {
+      expect(validateOrders(s, withAnswers(s, orders({ contingente })))).not.toEqual([]);
+    }
+    expect(validateOrders(s, withAnswers(s, orders({ contingente: 7 })))).not.toEqual([]);
     const nearCap = { ...s, theatres: { ...s.theatres, angola: { ...s.theatres.angola, tropas: 50 } } };
     expect(validateOrders(nearCap, withAnswers(nearCap, orders({ contingente: 15 }))).some((e) => e.includes('60'))).toBe(true);
     expect(validateOrders(nearCap, withAnswers(nearCap, orders({ contingente: 10 })))).toEqual([]);
     const overCap = { ...s, theatres: { ...s.theatres, angola: { ...s.theatres.angola, tropas: 64 } } };
     expect(validateOrders(overCap, withAnswers(overCap, orders({ contingente: 0 })))).toEqual([]);
+  });
+
+  it('keeps every WarRoom stepper order valid for the engine', () => {
+    const s = warState();
+    let uiValue = 0;
+    for (let click = 0; click < 10; click++) {
+      uiValue = stepContingente(uiValue, CONTINGENTE_STEP);
+      expect(validateOrders(s, withAnswers(s, orders({ contingente: uiValue })))).toEqual([]);
+    }
+    expect(uiValue).toBe(MAX_CONTINGENTE_PER_TURN);
+    expect(stepContingente(uiValue, CONTINGENTE_STEP)).toBe(MAX_CONTINGENTE_PER_TURN);
   });
 
   it('tracks consecutive deficit quarters, crisis clearance and bankruptcy without a death spiral', () => {
@@ -587,7 +602,7 @@ describe('balance H1 mechanics', () => {
     );
   });
 
-  it('applies survived-deficit arrears to war effort (max -24%) and garrison effects on Guinea/Mozambique', () => {
+  it('applies survived-deficit arrears to war effort and keeps other theatres independent of Angola troops', () => {
     const base = {
       tropas: 25,
       comando: 60,
@@ -616,11 +631,11 @@ describe('balance H1 mechanics', () => {
     const deployedState = {
       ...warState(),
       turn: 6,
-      theatres: { ...warState().theatres, angola: { ...warState().theatres.angola, tropas: 45 } },
+      theatres: { ...warState().theatres, angola: { ...warState().theatres.angola, tropas: 40 } },
     };
-    const deployed = resolveTurn(deployedState, withAnswers(deployedState, orders({ contingente: 0 }), 'nao'));
-    expect(deployed.state.theatres.guine.controlo).toBeGreaterThanOrEqual(passive.state.theatres.guine.controlo);
-    expect(deployed.state.theatres.mocambique.controlo).toBeGreaterThanOrEqual(passive.state.theatres.mocambique.controlo);
+    const deployed = resolveTurn(deployedState, withAnswers(deployedState, orders({ contingente: 15 }), 'nao'));
+    expect(deployed.state.theatres.guine).toEqual(passive.state.theatres.guine);
+    expect(deployed.state.theatres.mocambique).toEqual(passive.state.theatres.mocambique);
   });
 
   it('scales legacy request costs x1.5 to 5 and keeps every numeric label/summary coherent', () => {
