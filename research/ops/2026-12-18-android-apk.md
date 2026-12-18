@@ -198,3 +198,25 @@ Rebuilt from clean `1dcdb58` with `scripts/build-android-apk.sh --release` (fron
 | Telemetry | dev telemetry disabled |
 | Source checks | `check` 31 suites / 254 tests, a11y 0/11; `proof` 323 shots / 83 scenes / 35 turns / 2 alt / 0 errors / 0 overflow on `1dcdb58` |
 | Device test | not run in this environment (no physical device/KVM); static apksigner/zipalign/aapt2 + web proof/Pages live checks |
+
+## Final APK — commit `eadbad0` (audit reconciliation fixes; supersedes `1dcdb58`)
+
+Rebuilt from the clean merged `master` commit `eadbad0` (fast-forward merge of `audit-fixes`; full SHA `eadbad071bb0398997c17dd7288a9143075e2507`) with `scripts/build-android-apk.sh --release` on 2026-12-18. Frontend build ran with `VITE_TELEMETRY` unset (dev telemetry disabled); release Rust profile; debug-signed sideload artefact; no product/Tauri source changes. No device/emulator test was possible in this environment (no physical device; KVM unavailable) — static signature/alignment/badging checks + full web proof/Pages live checks only.
+
+| Field | Value |
+| --- | --- |
+| Repo copy (git-ignored) | `dist-android/quinto-imperio-android-release.apk` |
+| Share copy | `/tmp/opencode/quinto-imperio-android-eadbad0.apk` |
+| Size | **29,384,745 bytes** (28.0 MiB) |
+| SHA-256 | `e693a668cae3ccaed864a3104c999836d9398a2ff16df726021417c0b73773ee` |
+| Package / label | `pt.quintoimperio.jogo` / `Quinto Império` |
+| Version | `versionName 0.1.0`, `versionCode 1000` |
+| minSdk / targetSdk | 24 (Android 7.0+) / 37 |
+| ABIs | `arm64-v8a`, `x86_64` |
+| Signature | APK Signature Scheme v2 verified (`Verifies`; `C=US, O=Android, CN=Android Debug`, debug-signed sideload) |
+| zipalign | `Verification successful` (4-byte aligned) |
+| Telemetry | dev telemetry disabled (frontend build with `VITE_TELEMETRY` unset) |
+| Source checks | `npm run check`: typecheck clean, ESLint 0, Vitest **45 suites / 369 tests**, build, a11y 0/11; `npm run proof`: **323 screenshots, 82 scenes, 35 turns, 1 natural alternative event (`Os colonos levantados`), 0 console errors, 0 overflow** on `eadbad0` |
+| Live Pages | `https://santolass06.github.io/guerra-colonial/` deployed from `eadbad0`; Playwright live check: bundle contains all fix strings, start + credits modal (23 rows, repo/contact URL, no placeholders), images 200 under `/guerra-colonial/...`, turn-0 briefing «PORTUGAL · QUARTA-FEIRA, 25 DE JANEIRO DE 1961 · 10 CENTAVOS» with look-ahead caption + strategic map launcher, 0 console errors, 0 failed requests |
+
+Install on tablet: copy `/tmp/opencode/quinto-imperio-android-eadbad0.apk` (or `dist-android/quinto-imperio-android-release.apk`) to the tablet, open it in Files, allow «Install unknown apps» for the file manager, then install; or `adb install -r /tmp/opencode/quinto-imperio-android-eadbad0.apk`. This is a debug-signed sideload build for testing; Play Store/public production needs a real upload keystore (deferred per D20).

@@ -23,7 +23,7 @@ After the 2026-12-18 reconciliation (`research/qa/2026-12-18-review-reconciliati
 - `npm run check`: typecheck clean, ESLint **0 warnings**, Vitest **45 suites / 369 tests pass**, Vite build OK, a11y **0 failures / 11 checks**.
 - `npm run proof` (fresh `dist`): **323 screenshots, 82 scenes, 35 turns, 1 natural alternative event (`Os colonos levantados`), 0 console errors, 0 overflow** — 0 console errors, 0 horizontal overflow.
 - Independent cell checks before Lead integration: 30 targeted test files / 297 tests; browser audit on private port 4198 at 390×844, 1024×768 and 390×844@132% (≥44 px touch targets, no overflow, topbar 257 px with 6 buttons ≥44 px); 300 random balance runs.
-- Merge/artifacts: `audit-fixes` merged fast-forward into `master`; preview worktree rebuilt at the merged commit with `VITE_TELEMETRY=1` on `http://127.0.0.1:4174/`; GitHub Pages verified live; final Android APK rebuilt from the clean merged code commit (record, SHA-256 and install steps in `research/ops/2026-12-18-android-apk.md`).
+- Merge/artifacts: `audit-fixes` merged fast-forward into `master` at `eadbad0`; preview worktree rebuilt at `eadbad0` with `VITE_TELEMETRY=1` on `http://127.0.0.1:4174/`; GitHub Pages (`eadbad0`) verified live with Playwright (fix strings/credits/briefing/images/0 errors, 0 failed requests); final Android APK rebuilt from clean merged `eadbad0` — 29,384,745 bytes, SHA-256 `e693a668cae3ccaed864a3104c999836d9398a2ff16df726021417c0b73773ee` (`/tmp/opencode/quinto-imperio-android-eadbad0.apk`; record, hash and install steps in `research/ops/2026-12-18-android-apk.md`).
 
 ### Remaining open (documented, not merge blockers)
 
