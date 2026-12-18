@@ -4,6 +4,26 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 
 > **Version label note.** `0.2.0` below is a **release-candidate working name** for the Lisbon core web demo/feedback build dated 2026-12-17. It is **not a tagged release**; `package.json` and `src-tauri/tauri.conf.json` remain at `0.1.0` unless the Lead updates them. Dates are 2026-12-17.
 
+## [0.5.1] — Deep-audit remediation on branch `audit-fixes` (2026-12-18, not merged/tagged)
+
+Second independent review (`research/qa/2026-12-18-deep-independent-audit.md`, overall 6/10 then-current) identified structural issues beyond the blind player review (`research/qa/2026-12-18-blind-independent-evaluation.md`, 8.0/10). A separate agent implemented remediation on branch `audit-fixes`; the Lead independently verified and committed it as `0fc988e` and wrote the reconciliation (`research/qa/2026-12-18-review-reconciliation.md`) + takeover guide (`HANDOFF.md`). **Branch is not merged to `master`; residual/new defects listed below must be resolved first.**
+
+### Fixed on branch (verified: 41 suites / 334 tests, tsc, ESLint 0, proof 323 shots / 82 scenes / 1 alt / 0 errors / 0 overflow)
+
+- **PREC scene/request coherence:** `PREC_POLICY_KEY_MANIFEST` + conflict checks in `validateOrders`/`resolvePrecTurn`, incompatible options disabled in `PrecCouncil` with reasons, guided conflict checks; postponed-election, 25 November, overseas-retention/referendum, mixed final settlements and press headlines made path-aware; 1976 constitutional government chronology corrected to July 1976; first Provisional Government PCP inclusion, Tomás-decides succession scene (`sucessor1968` + alternate-history successor badges), PREC scene turn relocation (`p31_pacto_eleicoes` turn 32).
+- **Mechanics:** Guinea/Mozambique use their own troops + operations (`theatreEffort`) rather than Angola-derived garrison; shared contingent rule `0–15` in steps of 5 (`sim/types.ts`, WarRoom steps now valid for engine); scripture/content tests for PREC conflicts, theatre coherence, war model, succession, legacy narration, scene blocks, EN tail/private/bonds.
+- **Theatre narration:** grade/exposure-aware blocks and callouts for Marosca/Nó Górdio/Mar Verde/Tridente, hidden titles/outcomes and neutral setup fallback; no static historical exposure text on hidden outcomes; documentary restraint retained for Marosca/Wiriyamu.
+- **Audio:** report cue 19 bars (~59 s), epilogues finite 60–70 s one-shots with codas, arrangement development, outcome ducking + warm/tense/heavy stings, mute/unlock gesture fixes, makeup gain + master limiter, tests; human listening/LUFS verification still pending.
+- **UI/a11y/mobile:** mobile ≤760px reflow CSS fixes 200% overflow for prologue/briefing/epilogue (verified 390=390), topbar wraps at 390×132% (6 buttons visible, ≥44px, height 257px), EN speech roles/interlude days/PREC interludes/private stats/bonds/council labels/WarRoom/briefing auxiliary text + fallback notices; new tests (`i18n-tail`, `i18n-private-bonds`, `audio-arrangement`, etc.).
+
+### Known defects in branch (from Lead reconciliation; fix before merge)
+
+- PT copy defects introduced: `légitimité` ×3, `approfondir`, `receptionam`, `a reconhecimento` ×4; fourth-wall editorial lines («23 de Julho de 1976, não Abril»); unsourced «PPD a 17 [Julho]» contrary to dossier.
+- Remaining narrative/historical gaps: non-postponed `p34_constituicao` still asserts compromise before revision choices; free 1976 election narrated before possible `guerra-civil`; Law 7/74 in May 1974 briefing; Sector F October briefing; Guinea «cerca de dois mil homens» vs 5,070→9,650; floods «mais de setecentas» vs up to 700; Deslandes turn-5 request framing; 1961–74 look-ahead briefings; raw `research/history/...` source paths visible; photo credit strings PT in EN; `alt_causa_do_rei` 1/80 natural; dead-flag cleanup.
+- Blind-review open items: WarRoom draft lost on reload despite Guardar / Menu confirmation (B1); 1976 epilogue Salazar contradiction (B3); treasury/reserved-funds/contingent arithmetic (B4); credits placeholders + false offline claim (B6); touch targets <44px (B8); duplicated theatre entries/repetition (B9); copy nits (B10). B2 (topbar clipping) and B5 (stepper limit) fixed.
+- Audio residuals: tension layer still added globally in `scheduleBar`, same-CueId transitions not restarted, no rate limiting, no LUFS measurement/human listening; relationships still display-only (needs CEO decision); deep audit's mobile/topbar findings are fixed.
+- Docs/artifacts on `master`/Pages/preview/APK remain at `1dcdb58`/`241f681` until branch is merged and rebuilt.
+
 ## [0.5.0] — V1/V2 visual block: rail, interactive strategic map, staff maps & phase detail (2026-12-18, working label; not tagged)
 
 ### Added / Changed
