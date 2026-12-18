@@ -178,3 +178,23 @@ Rebuilt from the clean committed tree `2172b1f` with `scripts/build-android-apk.
 | zipalign | `Verification successful` (4-byte aligned) |
 | Telemetry | dev telemetry disabled (`env -u VITE_TELEMETRY npm run build`) |
 | Source checks | `npm run check` 29 suites / 249 tests, ESLint 0, build, a11y 0/11 on `2172b1f`; `npm run proof` 323 shots / 83 scenes / 35 turns / 0 console errors / 0 overflow on `2172b1f` |
+
+## Final APK — commit `1dcdb58` (accurate strategic map outlines + Portugal dateline; supersedes `2172b1f`)
+
+Rebuilt from clean `1dcdb58` with `scripts/build-android-apk.sh --release` (frontend with `VITE_TELEMETRY` unset). Live GitHub Pages deploy of `1dcdb58` verified with Playwright: start menu grouped (3 boxed main actions fresh / 4 utility links), newspaper edition «PORTUGAL · quarta-feira, 25 de janeiro de 1961 · 10 centavos», strategic map modal 4 cards (Portugal, Angola, Guiné, Moçambique) with Natural Earth paths (964/655/3157/983 chars), text alternative contains Portugal, 0 failed requests, 0 console errors; images remain 200 under `/guerra-colonial/...`.
+
+| Field | Value |
+| --- | --- |
+| Repo copy (git-ignored) | `dist-android/quinto-imperio-android-release.apk` |
+| Share copy | `/tmp/opencode/quinto-imperio-android-1dcdb58.apk` |
+| Size | **29,350,249 bytes** (28.0 MiB) |
+| SHA-256 | `1b5fb7e46440790d2c2635ebc07a202654f6639fd18880700ebc93590f0f605f` |
+| Package / label | `pt.quintoimperio.jogo` / `Quinto Império` |
+| Version | `versionName 0.1.0`, `versionCode 1000` |
+| minSdk / targetSdk | 24 (Android 7.0+) / 37 |
+| ABIs | `arm64-v8a`, `x86_64` |
+| Signature | APK Signature Scheme v2, Android debug certificate (sideload) |
+| zipalign | `Verification successful` (4-byte aligned) |
+| Telemetry | dev telemetry disabled |
+| Source checks | `check` 31 suites / 254 tests, a11y 0/11; `proof` 323 shots / 83 scenes / 35 turns / 2 alt / 0 errors / 0 overflow on `1dcdb58` |
+| Device test | not run in this environment (no physical device/KVM); static apksigner/zipalign/aapt2 + web proof/Pages live checks |
