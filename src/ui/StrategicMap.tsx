@@ -20,6 +20,7 @@ import { useI18n, type I18nKey, type Lang } from '../i18n';
 import { Modal } from './Modal';
 import { MapGlyph } from './MapGlyph';
 import { journalTheatreName } from './journalData';
+import { STRATEGIC_MAP_GEO } from '../content/era1961/strategicMapGeo.generated';
 
 export type StrategicMapVariant = 'rail' | 'expanded';
 type BandLayer = 'estado' | 'guerrilha' | 'apoio';
@@ -61,36 +62,8 @@ export function mapBandRange(layer: BandLayer, band: Band): string {
 }
 
 export function theatreDisplayName(id: TheatreId | 'lisboa', lang: Lang): string {
-  return id === 'lisboa' ? (lang === 'en' ? 'Lisbon' : 'Lisboa') : journalTheatreName(id, lang);
+  return id === 'lisboa' ? 'Portugal' : journalTheatreName(id, lang);
 }
-
-interface SilhouetteShape {
-  body: string;
-  extra?: string;
-  islands?: [number, number][];
-}
-
-const SILHOUETTES: Record<TheatreId | 'lisboa', SilhouetteShape> = {
-  lisboa: {
-    body: 'M6 58 C20 54 30 52 44 54 L44 32 L52 24 L60 32 L60 27 L70 17 L80 27 L80 36 L98 40 L114 58 C90 66 34 66 6 58 Z',
-    extra: 'M8 67 C38 73 84 73 112 67',
-  },
-  angola: {
-    body: 'M16 15 L44 12 L60 16 L78 18 L86 12 L96 16 L92 24 L76 28 L68 40 L60 54 L52 64 L44 72 L32 64 L26 50 L18 40 L12 28 Z',
-    extra: 'M10 6 L20 6 L20 12 L10 12 Z',
-  },
-  guine: {
-    body: 'M34 16 L50 14 L64 20 L72 32 L68 46 L62 58 L54 70 L42 66 L34 56 L26 44 L20 34 L24 24 Z',
-    islands: [
-      [13, 27],
-      [8, 35],
-      [18, 40],
-    ],
-  },
-  mocambique: {
-    body: 'M30 12 L46 10 L58 18 L56 30 L64 40 L84 46 L100 56 L104 68 L94 74 L76 70 L62 60 L50 52 L38 46 L26 38 L20 26 Z',
-  },
-};
 
 interface WashSpec {
   fill: string;
@@ -208,18 +181,19 @@ function SilhouetteSvg({
   frontClosed: boolean;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const shape = SILHOUETTES[theatre];
+  const geo = theatre === 'lisboa' ? STRATEGIC_MAP_GEO.portugal : STRATEGIC_MAP_GEO[theatre];
   const spec = washSpec(layer, band, isLisboa, frontClosed);
   const patternId = `map-pat-${uid}`;
   const hasPattern = Boolean(spec.pattern);
   return (
     <svg
       className="map-silhouette-svg"
-      viewBox="0 0 120 80"
+      viewBox={geo.viewBox}
       aria-hidden="true"
       focusable="false"
       preserveAspectRatio="xMidYMid meet"
       data-silhouette={theatre}
+      data-geo="natural-earth-10m"
     >
       {hasPattern && (
         <defs>
@@ -230,26 +204,15 @@ function SilhouetteSvg({
         </defs>
       )}
       <path
-        d={shape.body}
+        d={geo.path}
+        fillRule="evenodd"
         fill={spec.outlineOnly ? 'none' : hasPattern ? `url(#${patternId})` : spec.fill}
         stroke={spec.stroke}
         strokeWidth={spec.outlineOnly ? 1.8 : 1.4}
         strokeDasharray={spec.dashed ? '4 2' : undefined}
         strokeLinejoin="round"
+        className="map-silhouette-path"
       />
-      {shape.extra && (
-        <path
-          d={shape.extra}
-          fill={theatre === 'angola' ? spec.fill : 'none'}
-          stroke={spec.stroke}
-          strokeWidth="1.1"
-          strokeDasharray={theatre === 'angola' ? undefined : '6 3'}
-          strokeLinecap="round"
-        />
-      )}
-      {shape.islands?.map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r="2" fill={spec.fill === 'none' ? 'none' : spec.fill} stroke={spec.stroke} strokeWidth="1" />
-      ))}
     </svg>
   );
 }

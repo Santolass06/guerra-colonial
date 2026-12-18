@@ -458,18 +458,19 @@ Licence summary of the 367 crates matched in the local cargo registry cache on 2
 
 **Crates not matched in the local cache (10 — licence to be confirmed from crates.io/Cargo.lock before release):** `combine` 4.6.10, `libredox` 0.1.25, `link-section` 0.19.5, `objc2` 0.6.5, `redox_users` 0.5.3, `tracing` 0.1.45, `wasm-bindgen-futures` 0.4.80, `windows-link` 0.101.0, `windows-sys` 0.101.0, `winreg` 0.56.0. [Engineering/Legal: generate a complete per-crate notice bundle (e.g. `cargo-about`/`cargo-licenses`) from `Cargo.lock` and bundle it with desktop packages; the summary above covers the cache-verified set.]
 
-## 7a. Natural Earth — public-domain cartographic data (theatre base maps)
+## 7a. Natural Earth — public-domain cartographic data (theatre + strategic maps)
 
 Five of the six Theatre of Operations base maps (`angola_norte`, `guine`, `guine_como`, `cabo_delgado`, `tete_zambeze`) derive their coastline, land fill, international borders, major rivers and lakes/reservoirs from **Natural Earth 1:10m**, which is in the **public domain** (<https://www.naturalearthdata.com/about/terms-of-use/>). The Conacri inset remains an original hand-authored schematic. No maps were copied or traced from copyrighted sources.
 
 - **Upstream files (accessed 2026-12-17):** `ne_10m_admin_0_countries.geojson`, `ne_10m_coastline.geojson`, `ne_10m_admin_0_boundary_lines_land.geojson`, `ne_10m_rivers_lake_centerlines.geojson`, `ne_10m_lakes.geojson` from `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/`.
 - **Vendored extract:** `research/assets/geo/ne_extract.geojson` (62 clipped, simplified pieces, ~146 KB; only the map bounding boxes). See `research/assets/geo/README.md`.
 - **Build script (no runtime dependency):** `scripts/build-theatre-maps.mjs` — clips, Douglas–Peucker simplifies and projects to the 1000×640 viewBox; generates `src/content/era1961/theatre/geo.generated.ts` (≈17 KB gzip added).
-- **Credit line:** *Base cartography: Natural Earth (public domain), naturalearthdata.com; simplified and projected for this game.* Shown in-game in `Credits.tsx` («Cartografia dos mapas de operações»).
+- **Strategic map country outlines:** the four national silhouettes in the strategic map (Portugal, Angola, Guiné-Bissau, Moçambique) are projected unchanged-aspect from Natural Earth 1:10m admin-0 countries (Portugal mainland; Angola includes Cabinda; Guiné-Bissau includes the Bijagós islands). Vendored extract `research/assets/geo/ne_countries.geojson` (86 KB, 4 features, simplified 0.002°); build script `scripts/build-strategic-map-geo.mjs` generates `src/content/era1961/strategicMapGeo.generated.ts` (≈7 KB raw / 3.2 KB gzip).
+- **Credit line:** *Base cartography: Natural Earth (public domain), naturalearthdata.com; simplified and projected for this game.* Shown in-game in `Credits.tsx` («Cartografia dos mapas de operações e do mapa estratégico»).
 
 ## 8. No other third-party assets
 
-No copied web images, stock photos without the credits above, icon packs, CDN scripts, remote webfonts, stock audio, sample libraries, embedded video/audio or AI-generated third-party assets were found in the repository. UI icons and SVGs are original code; the operations maps are original schematic layouts whose base coastlines, borders, rivers and lakes use the public-domain Natural Earth extract noted in §7a (credited in `Credits.tsx`). Narrative text is authored in-house from research dossiers.
+No copied web images, stock photos without the credits above, icon packs, CDN scripts, remote webfonts, stock audio, sample libraries, embedded video/audio or AI-generated third-party assets were found in the repository. UI icons and SVGs are original code; the operations maps and the strategic map are original layouts whose base coastlines, borders, rivers, lakes and country outlines use the public-domain Natural Earth extracts noted in §7a (credited in `Credits.tsx`). Narrative text is authored in-house from research dossiers.
 
 ## 9. Original content and licence status
 

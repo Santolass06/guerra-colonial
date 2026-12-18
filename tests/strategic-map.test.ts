@@ -368,6 +368,10 @@ describe('map marker registry and flag gating', () => {
     expect(allCategories).toEqual(new Set(CATEGORY_ORDER));
     const text = model.textAlternative;
     const lisboaSection = text.find((section) => section.id === 'lisboa')!;
+    expect(lisboaSection.headingPt).toContain('Portugal');
+    expect(lisboaSection.headingEn).toContain('Portugal');
+    expect(lisboaSection.headingPt).not.toContain('Lisboa');
+    expect(lisboaSection.headingEn).not.toContain('Lisbon');
     expect(lisboaSection.lines.length).toBe(MAP_MARKERS.filter((entry) => entry.theatre === 'lisboa').length);
     for (const entry of MAP_MARKERS) {
       const section = text.find((item) => item.id === entry.theatre);
@@ -414,7 +418,7 @@ describe('map marker registry and flag gating', () => {
     ).toEqual(new Set(['aldeamento', 'coacao']));
   });
 
-  it('keeps metropolitan decisions on Lisboa and theatre flags on their own theatre', () => {
+  it('keeps national decisions on Portugal (lisboa model key) and theatre flags on their own theatre', () => {
     const state = withFlags(createInitialState(), {
       censura1961: true,
       req_escola_sim: true,

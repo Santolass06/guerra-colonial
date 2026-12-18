@@ -10,7 +10,7 @@ import type { RequestDef } from './requests';
 
 export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
   0: {
-    edition: 'Lisbon · Wednesday, 25 January 1961 · 10 centavos',
+    edition: 'Portugal · Wednesday, 25 January 1961 · 10 centavos',
     lead: 'THE SANTA MARIA IS STILL MISSING',
     sub: 'Liner never reached Miami. Government calls it piracy; Navy and allies search the Atlantic.',
     items: [
@@ -28,7 +28,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['The Baixa do Cassange revolt', 'The situation in northern Angola', 'Rumours of a military conspiracy'],
   },
   1: {
-    edition: 'Lisbon · May 1961 · 10 centavos',
+    edition: 'Portugal · May 1961 · 10 centavos',
     items: [
       { title: 'United Nations', text: 'Security Council votes in the coming days on a resolution on Angola. Portuguese delegation studies its response.' },
       { title: 'Angola', text: 'Settlers ask for weapons and protection. Farms abandoned in the North; roads cut.' },
@@ -44,7 +44,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['The first troops in Angola', 'Security Council Resolution 163'],
   },
   2: {
-    edition: 'Lisbon · September 1961 · 10 centavos',
+    edition: 'Portugal · September 1961 · 10 centavos',
     lead: 'GOVERNMENT PREPARES FOR 1962',
     sub: 'A year marked by war in Angola and international pressure. Budget to be debated in the Council.',
     items: [
@@ -62,7 +62,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Goa', 'The year’s balance and the message to the country'],
   },
   3: {
-    edition: 'Lisbon · February 1962 · 10 centavos',
+    edition: 'Portugal · February 1962 · 10 centavos',
     lead: 'UNIVERSITIES: STUDENT DAY BANNED',
     sub: 'Government keeps the ban. Rector of Lisbon protests and threatens to resign. Campus talks of academic mourning.',
     items: [
@@ -80,7 +80,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['The University City', 'The Rural Labour Code and the settlers'],
   },
   4: {
-    edition: 'Lisbon · June 1962 · 10 centavos',
+    edition: 'Portugal · June 1962 · 10 centavos',
     lead: 'NEW PUSH FOR EDUCATION OVERSEAS',
     sub: 'Decree creating the General University Studies in Angola and Mozambique ready for publication.',
     items: [
@@ -98,7 +98,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['General University Studies and literacy', 'The guerrillas learn: what force to build?'],
   },
   5: {
-    edition: 'Lisbon · October 1962 · 10 centavos',
+    edition: 'Portugal · October 1962 · 10 centavos',
     lead: 'OVERSEAS COUNCIL MEETS ON THE ORGANIC LAW',
     sub: 'Unitarist, federalist and autonomist currents divide the chamber. Decision rests with the President of the Council.',
     items: [
@@ -116,7 +116,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['The Overseas Council: unity, autonomy or federation', 'The future of Minister Adriano Moreira'],
   },
   6: {
-    edition: 'Lisbon · January 1963 · 10 centavos',
+    edition: 'Portugal · January 1963 · 10 centavos',
     lead: 'GUINEA: GOVERNMENT REINFORCES BISSAU DEFENCES',
     sub: 'Intelligence warns the PAIGC is preparing attacks from Conakry. Lisbon speaks of “intimidation manoeuvres”.',
     items: [
@@ -134,7 +134,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Tite: war reaches Guinea', 'The house of São Bento'],
   },
   7: {
-    edition: 'Lisbon · May 1963 · 10 centavos',
+    edition: 'Portugal · May 1963 · 10 centavos',
     lead: 'AFRICA UNITED IN ADDIS ABABA',
     sub: 'Thirty-two states found the Organisation of African Unity. Liberation Committee promises arms to the movements.',
     items: [
@@ -152,7 +152,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['The voice of Africa', 'Not for sale', 'The house of São Bento'],
   },
   8: {
-    edition: 'Lisbon · September 1963 · 10 centavos',
+    edition: 'Portugal · September 1963 · 10 centavos',
     lead: 'SECURITY COUNCIL ADOPTS RESOLUTION 183',
     sub: '11 December: text calls for amnesty and reaffirms self-determination; France abstains.',
     items: [
@@ -170,7 +170,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['11 December: Resolution 183', 'Christmas 1963'],
   },
   9: {
-    edition: 'Lisbon · January 1964 · 10 centavos',
+    edition: 'Portugal · January 1964 · 10 centavos',
     lead: 'OFFENSIVE PREPARED IN GUINEA',
     sub: 'Operation Tridente will take more than a thousand men to the Como islands. PAIGC holds congress at Cassacá.',
     items: [
@@ -188,7 +188,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Tridente: the Como islands', 'The house of São Bento'],
   },
   10: {
-    edition: 'Lisbon · May 1964 · 10 centavos',
+    edition: 'Portugal · May 1964 · 10 centavos',
     lead: 'BISSAU: NEW GOVERNOR AND COMMANDER-IN-CHIEF',
     sub: 'Brigadier Arnaldo Schulz unites civil and military powers in Guinea. PAIGC elected Cabral at Cassacá.',
     items: [
@@ -206,7 +206,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Unified command in Bissau', 'The house of São Bento'],
   },
   11: {
-    edition: 'Lisbon · September 1964 · 10 centavos',
+    edition: 'Portugal · September 1964 · 10 centavos',
     lead: 'MOZAMBIQUE ON ALERT: FRELIMO THREATENS ATTACKS',
     sub: 'Eduardo Mondlane’s movement prepares attacks in Cabo Delgado and Niassa. Zambia becomes independent in October.',
     items: [
@@ -224,7 +224,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Chai: 25 September', 'The house of São Bento'],
   },
   12: {
-    edition: 'Lisbon · January 1965 · 10 centavos',
+    edition: 'Portugal · January 1965 · 10 centavos',
     lead: 'EXILED OPPOSITION STIRS ABROAD',
     sub: 'Humberto Delgado gives interviews and prepares a new movement against the Government.',
     items: [
@@ -242,7 +242,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['13 February', 'Proudly alone', 'The house of São Bento'],
   },
   13: {
-    edition: 'Lisbon · June 1965 · 10 centavos',
+    edition: 'Portugal · June 1965 · 10 centavos',
     lead: 'OPERATION ÁGUIA ON THE MACONDE PLATEAU',
     sub: 'Agrupamento 23 attacks the plateau between the Rovuma and the Messalo. Américo Tomás prepares re-election in July.',
     items: [
@@ -260,7 +260,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Águia: the Maconde plateau', 'The house of São Bento'],
   },
   14: {
-    edition: 'Lisbon · October 1965 · 10 centavos',
+    edition: 'Portugal · October 1965 · 10 centavos',
     lead: 'RHODESIA PREPARES UNILATERAL INDEPENDENCE',
     sub: 'Ian Smith defies London. Lisbon torn between sanctions and Salisbury’s neighbourhood.',
     items: [
@@ -278,7 +278,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['11 November: Rhodesian UDI', 'The house of São Bento'],
   },
   15: {
-    edition: 'Lisbon · January 1966 · 10 centavos',
+    edition: 'Portugal · January 1966 · 10 centavos',
     lead: 'WAR ENTERS ITS SIXTH YEAR',
     sub: 'Three open fronts, desertions and emigration. In eastern Angola a new movement is spoken of.',
     items: [
@@ -296,7 +296,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Tchocué do Muangai: UNITA', 'The house of São Bento'],
   },
   16: {
-    edition: 'Lisbon · May 1966 · 10 centavos',
+    edition: 'Portugal · May 1966 · 10 centavos',
     lead: 'ARMY OPENS DOORS TO LOCAL SOLDIERS',
     sub: 'Local recruitment grows in Angola; Government studies a tax to fund the Overseas territories.',
     items: [
@@ -314,7 +314,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Soldiers of the land', 'The house of São Bento'],
   },
   17: {
-    edition: 'Lisbon · October 1966 · 10 centavos',
+    edition: 'Portugal · October 1966 · 10 centavos',
     lead: 'SECURITY COUNCIL VOTES RESOLUTION 226',
     sub: 'Text again condemns Portugal’s overseas policy. New York awaits a reply.',
     items: [
@@ -332,7 +332,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Resolution 226', 'The house of São Bento'],
   },
   18: {
-    edition: 'Lisbon · February 1967 · 10 centavos',
+    edition: 'Portugal · February 1967 · 10 centavos',
     lead: 'THE COUNTRY GROWS AND EMIGRATES',
     sub: 'Economy grows 6.9% a year; nearly a million Portuguese leave during the decade.',
     items: [
@@ -350,7 +350,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Those who leave', 'The house of São Bento'],
   },
   19: {
-    edition: 'Lisbon · June 1967 · 10 centavos',
+    edition: 'Portugal · June 1967 · 10 centavos',
     lead: 'CHURCH DIVIDED OVER THE WAR',
     sub: 'Missionaries denounce violence; PIDE watches; hierarchy defends the Overseas territories.',
     items: [
@@ -368,7 +368,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['The divided Church', 'The house of São Bento'],
   },
   20: {
-    edition: 'Lisbon · October 1967 · 10 centavos',
+    edition: 'Portugal · October 1967 · 10 centavos',
     lead: 'SECTOR F: TETE BECOMES A MILITARY COMMAND',
     sub: 'Joint order creates a new sector in Mozambique. November will bring floods in Lisbon.',
     items: [
@@ -386,7 +386,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Sector F: Tete', 'The November floods', 'The house of São Bento'],
   },
   21: {
-    edition: 'Lisbon · April 1968 · 10 centavos',
+    edition: 'Portugal · April 1968 · 10 centavos',
     lead: 'SCHULZ LEAVES BISSAU; SPÍNOLA NAMED',
     sub: 'Brigadier Spínola replaces Schulz as Governor-General and Commander-in-Chief of Guinea in May.',
     items: [
@@ -404,7 +404,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Spínola in Bissau', 'The house of São Bento'],
   },
   22: {
-    edition: 'Lisbon · July 1968 · 10 centavos',
+    edition: 'Portugal · July 1968 · 10 centavos',
     lead: 'SUMMER IN ESTORIL: SALAZAR RESTS',
     sub: 'President of the Council holidays at Forte de Santo António. Government denies rumours about his health.',
     items: [
@@ -422,7 +422,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['The fall at Estoril', 'The house of São Bento'],
   },
   23: {
-    edition: 'Lisbon · September 1968 · 10 centavos',
+    edition: 'Portugal · September 1968 · 10 centavos',
     lead: 'HOSPITAL DA CRUZ VERMELHA: SALAZAR OPERATED ON',
     sub: 'Government calls for calm. President of the Republic holds quiet consultations.',
     items: [
@@ -440,7 +440,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['The Empty Chair', 'The house of São Bento'],
   },
   24: {
-    edition: 'Lisbon · 1969 · 10 centavos',
+    edition: 'Portugal · 1969 · 10 centavos',
     lead: 'OCTOBER ELECTIONS: LIBERAL WING STANDS',
     sub: 'New President of the Council promises “continuity that is movement”. War continues on three fronts.',
     items: [
@@ -458,7 +458,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['The Spring'],
   },
   25: {
-    edition: 'Lisbon · 1970 · 10 centavos',
+    edition: 'Portugal · 1970 · 10 centavos',
     lead: 'GREAT OPERATIONS IN MOZAMBIQUE AND GUINEA',
     sub: 'Nó Górdio on the Maconde plateau; Mar Verde against Conakry. Salazar dies in São Bento.',
     items: [
@@ -476,7 +476,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['The Year of Great Operations'],
   },
   26: {
-    edition: 'Lisbon · 1971 · 10 centavos',
+    edition: 'Portugal · 1971 · 10 centavos',
     lead: 'CONSTITUTIONAL REVISION: “PROGRESSIVE AUTONOMY”',
     sub: 'Law 3/71 writes autonomy into the Constitution and rejects every liberal proposal. The Liberal Wing splits.',
     items: [
@@ -494,7 +494,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Progressive Autonomy'],
   },
   27: {
-    edition: 'Lisbon · 1972 · 10 centavos',
+    edition: 'Portugal · 1972 · 10 centavos',
     lead: 'SENGHOR PRESENTS PEACE PLAN FOR GUINEA',
     sub: 'Meeting at Cap Skiring with Spínola. Lisbon studies its reply; UN recognises the PAIGC.',
     items: [
@@ -512,7 +512,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['Senghor’s Plan'],
   },
   28: {
-    edition: 'Lisbon · 1973 · 10 centavos',
+    edition: 'Portugal · 1973 · 10 centavos',
     lead: 'WIRIYAMU REACHES THE BRITISH PRESS',
     sub: 'The Times publishes missionaries’ account; Guinea-Bissau declares independence; captains stir.',
     items: [
@@ -530,7 +530,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
     agenda: ['The Siege'],
   },
   29: {
-    edition: 'Lisbon · 1974 · 10 centavos',
+    edition: 'Portugal · 1974 · 10 centavos',
     lead: 'THE COUNTRY CHANGES IN APRIL',
     sub: 'Armed Forces Movement brings down the Government; junta opens the way to decolonisation.',
     items: [
@@ -549,7 +549,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
   },
   30: {
     masthead: 'A Hora Nova',
-    edition: 'Lisbon · May 1974 · 1$50',
+    edition: 'Portugal · May 1974 · 1$50',
     lead: 'THE COUNTRY CHANGES IN APRIL',
     sub: 'National Salvation Junta promises democratisation; Spínola becomes President in May. Provisional Government debates the Overseas territories.',
     items: [
@@ -568,7 +568,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
   },
   31: {
     masthead: 'A Hora Nova',
-    edition: 'Lisbon · March 1975 · 2$00',
+    edition: 'Portugal · March 1975 · 2$00',
     lead: 'SPÍNOLA’S COUP FAILS ON 11 MARCH',
     sub: 'Soldiers linked to Spínola try to seize power; Spínola flees to Spain. Government responds with the nationalisation of the banks and a Council of the Revolution.',
     items: [
@@ -587,7 +587,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
   },
   32: {
     masthead: 'A Hora Nova',
-    edition: 'Lisbon · July 1975 · 2$50',
+    edition: 'Portugal · July 1975 · 2$50',
     lead: 'CONSTITUENT ASSEMBLY: PS WINS WITH 37.9%',
     sub: 'Turnout of 91.7% in the first free elections in 50 years. PS ahead of PPD, PCP and CDS. Decolonisation accelerates; retornados arrive in their hundreds of thousands.',
     items: [
@@ -606,7 +606,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
   },
   33: {
     masthead: 'A Hora Nova',
-    edition: 'Lisbon · September 1975 · 3$00',
+    edition: 'Portugal · September 1975 · 3$00',
     lead: 'HOT SUMMER: ATTACKS AND MARCHES DIVIDE THE COUNTRY',
     sub: 'Left-wing party and newspaper offices attacked in the North and Centre; responsibility attributed to clandestine anti-communist groups. Braga, Fonte Luminosa, the Document of the Nine and the fall of Vasco Gonçalves.',
     items: [
@@ -625,7 +625,7 @@ export const EN_BRIEFINGS: Record<number, Partial<Briefing>> = {
   },
   34: {
     masthead: 'A Hora Nova',
-    edition: 'Lisbon · April 1976 · 3$50',
+    edition: 'Portugal · April 1976 · 3$50',
     lead: 'CONSTITUTION APPROVED; ELECTIONS ON 25 APRIL',
     sub: 'Constituent Assembly approves on 2 April the text that enters into force on 25 April 1976. First free legislative elections mark the end of the PREC.',
     items: [

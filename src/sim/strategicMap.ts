@@ -307,8 +307,8 @@ function lisboaSection(markers: MapMarker[]): MapTextSection {
   const lines = markers.length === 0 ? [NO_MARKERS_LINE] : markers.map(markerLine);
   return {
     id: 'lisboa',
-    headingPt: 'Lisboa — decisões metropolitanas',
-    headingEn: 'Lisbon — metropolitan decisions',
+    headingPt: 'Portugal — decisões nacionais',
+    headingEn: 'Portugal — national decisions',
     lines,
   };
 }

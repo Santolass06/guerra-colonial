@@ -16,7 +16,7 @@ export const PREC_TURN_INFO: { period: string; chapter: string; short: string }[
 export const PREC_BRIEFINGS: Briefing[] = [
   {
     masthead: 'A Hora Nova',
-    edition: 'Lisboa · maio de 1974 · 1$50',
+    edition: 'Portugal · maio de 1974 · 1$50',
     lead: 'O PAÍS MUDA EM ABRIL',
     sub: 'Junta de Salvação Nacional promete democratização; Spínola chega à Presidência em Maio. Governo provisório discute o Ultramar.',
     items: [
@@ -44,7 +44,7 @@ export const PREC_BRIEFINGS: Briefing[] = [
   },
   {
     masthead: 'A Hora Nova',
-    edition: 'Lisboa · março de 1975 · 2$00',
+    edition: 'Portugal · março de 1975 · 2$00',
     lead: 'GOLPE DE SPÍNOLA FRACASSA A 11 DE MARÇO',
     sub: 'Militares ligados a Spínola tentam tomar o poder; Spínola foge para Espanha. Governo responde com nacionalizações da banca e Conselho da Revolução.',
     items: [
@@ -72,7 +72,7 @@ export const PREC_BRIEFINGS: Briefing[] = [
   },
   {
     masthead: 'A Hora Nova',
-    edition: 'Lisboa · julho de 1975 · 2$50',
+    edition: 'Portugal · julho de 1975 · 2$50',
     lead: 'CONSTITUINTE: PS VENCE COM 37,9%',
     sub: 'Afluência de 91,7% nas primeiras eleições livres em 50 anos. PS à frente do PPD, PCP e CDS. Descolonização acelera-se; retornados chegam às centenas de milhares.',
     items: [
@@ -100,7 +100,7 @@ export const PREC_BRIEFINGS: Briefing[] = [
   },
   {
     masthead: 'A Hora Nova',
-    edition: 'Lisboa · setembro de 1975 · 3$00',
+    edition: 'Portugal · setembro de 1975 · 3$00',
     lead: 'VERÃO QUENTE: ATENTADOS E MARCHAS DIVIDEM O PAÍS',
     sub: 'Sedes de partidos e jornais de esquerda atacadas no Norte e Centro; autoria atribuída a grupos anticomunistas clandestinos. Braga, Fonte Luminosa, Documento dos Nove e queda de Vasco Gonçalves.',
     items: [
@@ -128,7 +128,7 @@ export const PREC_BRIEFINGS: Briefing[] = [
   },
   {
     masthead: 'A Hora Nova',
-    edition: 'Lisboa · abril de 1976 · 3$50',
+    edition: 'Portugal · abril de 1976 · 3$50',
     lead: 'CONSTITUIÇÃO APROVADA; ELEIÇÕES A 25 DE ABRIL',
     sub: 'Assembleia Constituinte aprova a 2 de Abril o texto que entra em vigor a 25 de Abril de 1976. Primeiras legislativas livres marcam o fim do PREC.',
     items: [

@@ -706,6 +706,8 @@ async function main() {
   await page.waitForSelector('.briefing-screen');
   await page.waitForTimeout(500);
   await shot('05-briefing-1961-I');
+  const briefEditionPt = (await page.locator('.newspaper-edition').innerText()).trim();
+  if (!briefEditionPt.toLowerCase().startsWith('portugal ·')) throw new Error('turn-0 newspaper edition should start with Portugal: ' + briefEditionPt);
   const briefCue = await page.locator('[data-testid="briefing-scene-cue"]').innerText();
   if (!briefCue.includes('4 cenas')) throw new Error('briefing scene cue missing or wrong: ' + briefCue);
   const briefCtaText = await page.locator('.briefing-cta button').innerText();
@@ -720,6 +722,7 @@ async function main() {
   await page.keyboard.press('Escape');
   await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
   if ((await page.locator('.newspaper-lead').innerText()) !== 'THE SANTA MARIA IS STILL MISSING') throw new Error('turn-0 briefing lead not in English');
+  if (!(await page.locator('.newspaper-edition').innerText()).trim().toLowerCase().startsWith('portugal ·')) throw new Error('turn-0 EN newspaper edition should start with Portugal');
   if (!(await page.locator('.briefing-screen h1').innerText()).includes('January — April 1961')) throw new Error('turn-0 briefing period not in English');
   if ((await page.locator('[data-testid="en-note"]').count()) !== 0) throw new Error('translated turn-0 briefing should not show fallback notice');
   const memoEn = await page.locator('.memo-subject').innerText();
@@ -1517,10 +1520,13 @@ async function main() {
     openCards: document.querySelectorAll('[data-testid="rail-strategic-map"] .map-card[data-front-open="true"]').length,
     closedCards: document.querySelectorAll('[data-testid="rail-strategic-map"] .map-card[data-front-open="false"]').length,
     status: document.querySelector('[data-testid="rail-map-status"]')?.textContent?.trim() ?? '',
+    geos: document.querySelectorAll('[data-testid="rail-strategic-map"] [data-geo="natural-earth-10m"]').length,
+    geoPathChars: [...document.querySelectorAll('[data-testid="rail-strategic-map"] .map-silhouette-path')].map((el) => el.getAttribute('d')?.length ?? 0),
   }));
   if (
     railMap.focus !== 'rail-tab-mapa' || railMap.selected !== 'true' || !railMap.map || railMap.layers !== 4 ||
-    railMap.pressed !== 'true' || railMap.cards !== 4 || railMap.openCards !== 1 || railMap.closedCards !== 2 || !railMap.status
+    railMap.pressed !== 'true' || railMap.cards !== 4 || railMap.openCards !== 1 || railMap.closedCards !== 2 || !railMap.status ||
+    railMap.geos !== 4 || railMap.geoPathChars.length !== 4 || railMap.geoPathChars.some((n) => n < 400)
   ) {
     throw new Error('rail strategic map failed: ' + JSON.stringify(railMap));
   }
@@ -1560,6 +1566,7 @@ async function main() {
       heading: document.getElementById(labelId)?.textContent?.trim() ?? '',
       focusOnHeading: document.activeElement?.id === labelId,
       cards: m?.querySelectorAll('.map-card').length ?? 0,
+      geos: m?.querySelectorAll('[data-testid="modal-strategic-map"] [data-geo="natural-earth-10m"]').length ?? 0,
       map: Boolean(m?.querySelector('[data-testid="modal-strategic-map"]')),
       layers: m?.querySelectorAll('[data-testid^="modal-map-layer-"]').length ?? 0,
       legendRows: m?.querySelectorAll('[data-testid="modal-map-legend"] .map-legend-row').length ?? 0,
@@ -1571,7 +1578,7 @@ async function main() {
   });
   if (
     strategicModal.role !== 'dialog' || strategicModal.ariaModal !== 'true' || !strategicModal.heading ||
-    !strategicModal.focusOnHeading || strategicModal.cards !== 4 || !strategicModal.map || strategicModal.layers !== 4 ||
+    !strategicModal.focusOnHeading || strategicModal.cards !== 4 || strategicModal.geos !== 4 || !strategicModal.map || strategicModal.layers !== 4 ||
     strategicModal.legendRows !== 9 || strategicModal.legendCats !== 8 || !strategicModal.textAlt ||
     !strategicModal.fits || strategicModal.bodyOverflow !== 'hidden'
   ) {
@@ -1584,7 +1591,7 @@ async function main() {
     status: document.querySelector('[data-testid="modal-map-status"]')?.textContent?.trim() ?? '',
     textAlt: document.querySelector('details[open][data-testid="modal-map-text-alt"]')?.textContent ?? '',
   }));
-  if (modalLayer.pressed !== 'true' || !modalLayer.status.includes('Guerrilha') || !modalLayer.textAlt.includes('Angola') || !modalLayer.textAlt.includes('Lisboa')) {
+  if (modalLayer.pressed !== 'true' || !modalLayer.status.includes('Guerrilha') || !modalLayer.textAlt.includes('Angola') || !modalLayer.textAlt.includes('Portugal')) {
     throw new Error('strategic map modal layer/text alternative failed: ' + JSON.stringify(modalLayer));
   }
   await shot('13a2-strategic-map-modal');

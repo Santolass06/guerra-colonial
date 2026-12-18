@@ -116,7 +116,7 @@ export function Credits({ onClose }: { onClose: () => void }) {
 
         <section aria-labelledby="credits-maps" data-testid="credits-natural-earth">
           <h3 id="credits-maps">
-            {lang === 'en' ? 'Operations map cartography' : 'Cartografia dos mapas de operações'}
+            {lang === 'en' ? 'Operations and strategic map cartography' : 'Cartografia dos mapas de operações e do mapa estratégico'}
           </h3>
           {lang === 'en' ? (
             <>
@@ -124,8 +124,11 @@ export function Credits({ onClose }: { onClose: () => void }) {
                 The six maps of the Theatre of Operations are original staff-map style schematics drawn for the game. In
                 five of them — Angola Norte, Guiné, Ilhas de Como, Cabo Delgado and Tete–Zambeze — coastlines, borders,
                 main rivers and reservoirs derive from public-domain Natural Earth 1:10m data, simplified and projected by{' '}
-                <code>scripts/build-theatre-maps.mjs</code>. The Conacri inset is a hand-drawn original schematic. No maps
-                were copied and none claims survey precision or a scale bar.
+                <code>scripts/build-theatre-maps.mjs</code>. The Conacri inset is a hand-drawn original schematic. The
+                strategic map's four national outlines (Portugal, Angola, Guiné-Bissau, Moçambique) are projected unchanged
+                from the same public-domain Natural Earth 1:10m country layer by{' '}
+                <code>scripts/build-strategic-map-geo.mjs</code>. No maps were copied and none claims survey precision or
+                a scale bar.
               </p>
               <ul className="credits-list">
                 <li>
@@ -142,7 +145,10 @@ export function Credits({ onClose }: { onClose: () => void }) {
                 para o jogo. Em cinco deles — Angola Norte, Guiné, Ilhas de Como, Cabo Delgado e Tete–Zambeze — a linha de
                 costa, as fronteiras, os rios principais e as albufeiras derivam de dados de domínio público do Natural
                 Earth 1:10m, simplificados e projectados por <code>scripts/build-theatre-maps.mjs</code>. O mapa de Conacri
-                é um esquema original desenhado à mão. Não há mapas copiados nem escalas de precisão topográfica.
+                é um esquema original desenhado à mão. Os quatro contornos nacionais do mapa estratégico (Portugal, Angola,
+                Guiné-Bissau, Moçambique) são projectados sem deformação a partir da mesma camada de países do Natural Earth
+                1:10m por <code>scripts/build-strategic-map-geo.mjs</code>. Não há mapas copiados nem escalas de precisão
+                topográfica.
               </p>
               <ul className="credits-list">
                 <li>

@@ -7,7 +7,7 @@
   ],
   "log": [
     "quarantine clear stays clear while corrupt primary raw remains untouched",
-    "credits modal ok: 18 portraits + 5 places, 40 external links, bundled notices 200/41717b, focus trap/Escape/restore",
+    "credits modal ok: 18 portraits + 5 places, 40 external links, bundled notices 200/42313b, focus trap/Escape/restore",
     "start modal focus restore ok: Settings, Help, Credits; Help reachable from start",
     "guided mode ok: separate start button, no choices, historical decision badge, guided briefing, read-only council, report and guided-only resume",
     "credits modal EN ok",

@@ -62,7 +62,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
   const base: Briefing[] = [
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · quarta-feira, 25 de janeiro de 1961 · 10 centavos',
+      edition: 'Portugal · quarta-feira, 25 de janeiro de 1961 · 10 centavos',
       lead: 'O SANTA MARIA CONTINUA DESAPARECIDO',
       sub: 'Paquete não chegou a Miami. Governo fala em pirataria; Marinha e aliados procuram o navio no Atlântico.',
       items: [
@@ -90,7 +90,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · maio de 1961 · 10 centavos',
+      edition: 'Portugal · maio de 1961 · 10 centavos',
       lead: f.rapidamenteEmForca ? 'CONTINGENTES PORTUGUESES JÁ EM LUANDA' : 'REFORÇOS A CAMINHO DE ANGOLA',
       sub: f.aberturaAbril1961
         ? 'Governo de abertura: Botelho Moniz mantém-se na Defesa; Moreira no Ultramar, Franco Nogueira nas Necessidades.'
@@ -120,7 +120,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · setembro de 1961 · 10 centavos',
+      edition: 'Portugal · setembro de 1961 · 10 centavos',
       lead: 'GOVERNO PREPARA O ANO DE 1962',
       sub: 'Ano marcado pela guerra em Angola e pela pressão internacional. Orçamento será discutido no Conselho.',
       items: [
@@ -148,7 +148,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · fevereiro de 1962 · 10 centavos',
+      edition: 'Portugal · fevereiro de 1962 · 10 centavos',
       lead: 'UNIVERSIDADES: PROIBIÇÃO DO DIA DO ESTUDANTE',
       sub: 'Governo mantém proibição. Reitor de Lisboa protesta contra a proibição e ameaça demitir-se. Meios universitários falam em luto académico.',
       items: [
@@ -176,7 +176,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · junho de 1962 · 10 centavos',
+      edition: 'Portugal · junho de 1962 · 10 centavos',
       lead: 'NOVO IMPULSO NO ENSINO NO ULTRAMAR',
       sub: 'Decreto que cria os Estudos Gerais em Angola e em Moçambique pronto para publicação.',
       items: [
@@ -204,7 +204,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · outubro de 1962 · 10 centavos',
+      edition: 'Portugal · outubro de 1962 · 10 centavos',
       lead: 'CONSELHO ULTRAMARINO REÚNE PARA REVER LEI ORGÂNICA',
       sub: 'Correntes unitarista, federalista e autonomista dividem o plenário. Decisão cabe ao Presidente do Conselho.',
       items: [
@@ -232,7 +232,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · janeiro de 1963 · 10 centavos',
+      edition: 'Portugal · janeiro de 1963 · 10 centavos',
       lead: 'GUINÉ: GOVERNO REFORÇA DEFESAS DE BISSAU',
       sub: 'Serviços de informação avisam que o PAIGC prepara ataques a partir de Conacri. Lisboa fala em "manobras de intimidação".',
       items: [
@@ -260,7 +260,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · maio de 1963 · 10 centavos',
+      edition: 'Portugal · maio de 1963 · 10 centavos',
       lead: 'ÁFRICA UNIDA EM ADIS ABEBA',
       sub: 'Trinta e dois Estados fundam a Organização da Unidade Africana. Comité de Libertação promete armas aos movimentos.',
       items: [
@@ -288,7 +288,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · setembro de 1963 · 10 centavos',
+      edition: 'Portugal · setembro de 1963 · 10 centavos',
       lead: 'CONSELHO DE SEGURANÇA APROVA RESOLUÇÃO 183',
       sub: 'Onze de Dezembro: texto pede amnistia e reafirma a autodeterminação; França abstém-se.',
       items: [
@@ -316,7 +316,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · janeiro de 1964 · 10 centavos',
+      edition: 'Portugal · janeiro de 1964 · 10 centavos',
       lead: 'PREPARA-SE OFENSIVA NA GUINÉ',
       sub: 'Operação Tridente levará mais de mil homens às ilhas de Como. PAIGC reúne congresso em Cassacá.',
       items: [
@@ -344,7 +344,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · maio de 1964 · 10 centavos',
+      edition: 'Portugal · maio de 1964 · 10 centavos',
       lead: 'BISSAU: NOVO GOVERNADOR E COMANDANTE-CHEFE',
       sub: 'Brigadeiro Arnaldo Schulz reúne poderes civis e militares na Guiné. PAIGC elegeu Cabral em Cassacá.',
       items: [
@@ -372,7 +372,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · setembro de 1964 · 10 centavos',
+      edition: 'Portugal · setembro de 1964 · 10 centavos',
       lead: 'MOÇAMBIQUE EM ALERTA: FRELIMO AMEAÇA ATACAR',
       sub: 'Movimento de Eduardo Mondlane prepara ataques em Cabo Delgado e no Niassa. Zâmbia fica independente em Outubro.',
       items: [
@@ -400,7 +400,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · janeiro de 1965 · 10 centavos',
+      edition: 'Portugal · janeiro de 1965 · 10 centavos',
       lead: 'OPOSIÇÃO EM EXÍLIO AGITA O ESTRANGEIRO',
       sub: 'Humberto Delgado concede entrevistas e prepara novo movimento contra o Governo.',
       items: [
@@ -428,7 +428,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · junho de 1965 · 10 centavos',
+      edition: 'Portugal · junho de 1965 · 10 centavos',
       lead: 'OPERAÇÃO ÁGUIA NO PLANALTO DOS MACONDES',
       sub: 'Agrupamento 23 ataca o planalto entre o Rovuma e o Messalo. Américo Tomás prepara reeleição em Julho.',
       items: [
@@ -456,7 +456,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · outubro de 1965 · 10 centavos',
+      edition: 'Portugal · outubro de 1965 · 10 centavos',
       lead: 'RODÉSIA PREPARA INDEPENDÊNCIA UNILATERAL',
       sub: 'Ian Smith desafia Londres. Lisboa dividida entre as sanções e a vizinhança de Salisbury.',
       items: [
@@ -484,7 +484,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · janeiro de 1966 · 10 centavos',
+      edition: 'Portugal · janeiro de 1966 · 10 centavos',
       lead: 'GUERRA ENTRA NO SEXTO ANO',
       sub: 'Três frentes abertas, deserções e emigração. No Leste de Angola fala-se de um novo movimento.',
       items: [
@@ -503,7 +503,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · maio de 1966 · 10 centavos',
+      edition: 'Portugal · maio de 1966 · 10 centavos',
       lead: 'EXÉRCITO ABRE PORTAS A SOLDADOS DA TERRA',
       sub: 'Recrutamento local cresce em Angola; Governo estuda imposto para financiar o Ultramar.',
       items: [
@@ -522,7 +522,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · outubro de 1966 · 10 centavos',
+      edition: 'Portugal · outubro de 1966 · 10 centavos',
       lead: 'CONSELHO DE SEGURANÇA VOTA RESOLUÇÃO 226',
       sub: 'Texto volta a condenar a política ultramarina de Portugal. Nova Iorque espera resposta.',
       items: [
@@ -541,7 +541,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · fevereiro de 1967 · 10 centavos',
+      edition: 'Portugal · fevereiro de 1967 · 10 centavos',
       lead: 'O PAÍS CRESCE E EMIGRA',
       sub: 'Economia cresce 6,9% ao ano; perto de um milhão de portugueses parte na década.',
       items: [
@@ -560,7 +560,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · junho de 1967 · 10 centavos',
+      edition: 'Portugal · junho de 1967 · 10 centavos',
       lead: 'IGREJA DIVIDIDA SOBRE A GUERRA',
       sub: 'Missionários denunciam violências; PIDE vigia; hierarquia defende o Ultramar.',
       items: [
@@ -579,7 +579,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · outubro de 1967 · 10 centavos',
+      edition: 'Portugal · outubro de 1967 · 10 centavos',
       lead: 'SECTOR F: TETE PASSA A COMANDO MILITAR',
       sub: 'Despacho conjunto cria novo sector em Moçambique. Novembro trará cheias em Lisboa.',
       items: [
@@ -598,7 +598,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · abril de 1968 · 10 centavos',
+      edition: 'Portugal · abril de 1968 · 10 centavos',
       lead: 'SCHULZ SAI DE BISSAU; SPÍNOLA NOMEADO',
       sub: 'Brigadeiro Spínola substitui Schulz como Governador-Geral e Comandante-Chefe da Guiné em Maio.',
       items: [
@@ -617,7 +617,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · julho de 1968 · 10 centavos',
+      edition: 'Portugal · julho de 1968 · 10 centavos',
       lead: 'VERÃO EM ESTORIL: SALAZAR DESCANSA',
       sub: 'Presidente do Conselho passa férias no Forte de Santo António. Governo nega boatos sobre a sua saúde.',
       items: [
@@ -636,7 +636,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · setembro de 1968 · 10 centavos',
+      edition: 'Portugal · setembro de 1968 · 10 centavos',
       lead: 'HOSPITAL DA CRUZ VERMELHA: SALAZAR OPERADO',
       sub: 'Governo pede serenidade. Presidente da República conduz consultas discretas.',
       items: [
@@ -655,7 +655,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · 1969 · 10 centavos',
+      edition: 'Portugal · 1969 · 10 centavos',
       lead: 'ELEIÇÕES EM OUTUBRO: ALA LIBERAL APRESENTA-SE',
       sub: 'Novo Presidente do Conselho promete «continuidade que é movimento». Guerra continua nas três frentes.',
       items: [
@@ -674,7 +674,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · 1970 · 10 centavos',
+      edition: 'Portugal · 1970 · 10 centavos',
       lead: 'GRANDES OPERAÇÕES EM MOÇAMBIQUE E NA GUINÉ',
       sub: 'Nó Górdio no planalto dos Macondes; Mar Verde contra Conacri. Morre Salazar em São Bento.',
       items: [
@@ -693,7 +693,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · 1971 · 10 centavos',
+      edition: 'Portugal · 1971 · 10 centavos',
       lead: 'REVISÃO CONSTITUCIONAL: «AUTONOMIA PROGRESSIVA»',
       sub: 'Lei 3/71 escreve a autonomia na Constituição e rejeita todas as propostas liberais. Ala Liberal divide-se.',
       items: [
@@ -712,7 +712,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · 1972 · 10 centavos',
+      edition: 'Portugal · 1972 · 10 centavos',
       lead: 'SENGHOR APRESENTA PLANO DE PAZ PARA A GUINÉ',
       sub: 'Encontro em Cap Skiring com Spínola. Lisboa estuda resposta; ONU reconhece o PAIGC.',
       items: [
@@ -731,7 +731,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · 1973 · 10 centavos',
+      edition: 'Portugal · 1973 · 10 centavos',
       lead: 'WIRIYAMU CHEGA À IMPRENSA BRITÂNICA',
       sub: 'The Times publica relato de missionários; Guiné-Bissau declara independência; capitães agitam-se.',
       items: [
@@ -750,7 +750,7 @@ export function getBriefing(state: GameState, turn: number): Briefing {
     },
     {
       masthead: 'Diário da Nação',
-      edition: 'Lisboa · 1974 · 10 centavos',
+      edition: 'Portugal · 1974 · 10 centavos',
       lead: 'O PAÍS MUDA EM ABRIL',
       sub: 'Movimento das Forças Armadas derruba o Governo; junta abre caminho à descolonização.',
       items: [
