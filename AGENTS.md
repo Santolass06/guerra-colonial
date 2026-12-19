@@ -4,7 +4,7 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 
 ## Resume protocol (after any context compaction)
 
-1. Read, in order: `HANDOFF.md` (takeover snapshot, state, open work), `plan/agent-playbook.md`, `plan/CONTEXT.md`, `plan/lessons.md`, `plan/studio-charter.md`, `plan/decisions.md`, and the latest audit reconciliation (`research/qa/2026-12-18-review-reconciliation.md`).
+1. Read, in order: `HANDOFF.md` (takeover snapshot, state, open work), `plan/agent-playbook.md`, `plan/CONTEXT.md`, `plan/lessons.md`, `plan/studio-charter.md`, `plan/decisions.md`, the previous audit reconciliation (`research/qa/2026-12-18-review-reconciliation.md`), and the active core-closure audit (`research/qa/2026-12-19-core-closure-audit.md`, D24).
 2. Check `git status` and `git log -5`; never trust memory over repo docs.
 3. Continue autonomously; stop only for a blocking CEO decision. Update `plan/CONTEXT.md`, `plan/lessons.md`, `README.md` after each block.
 
@@ -33,3 +33,5 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 6. **Evidence gate before commit:** `npm run check` + `npm run proof` (if gameplay/UI/content changed), update docs (`README.md`, `plan/CONTEXT.md`, `plan/lessons.md`), commit and push with the CEO identity, report the commit hash and results.
 7. **One home per fact:** state → `plan/CONTEXT.md`; mistakes → `plan/lessons.md`; decisions → `plan/decisions.md`; behaviour/roles → `plan/agent-playbook.md`; designs → `plan/*.md`; schedules/release → `plan/release-*.md`; licences/credits → `research/sources/` + `plan/publishing-*.md`; UX/a11y reviews → `research/ux/`.
 8. **Quality bar:** `plan/quality-bar.md`; ask the CEO only about blocking product/taste/budget/licence decisions — otherwise decide, record and continue.
+9. **Current priority (D24, 2026-12-19):** close the existing core before D18 seats or D17 eras. Follow `research/qa/2026-12-19-core-closure-audit.md` and its CC-1 gate; do not treat feature completeness as closure.
+10. **Generated-copy hygiene:** after repeated CJK/foreign-script slips, proofread and scan CEO-facing questions/options and product copy for unintended CJK or other foreign-script characters before sending; log incidents in `plan/lessons.md`.
