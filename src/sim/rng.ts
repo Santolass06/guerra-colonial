@@ -12,6 +12,11 @@ export function hashSeed(seed: number, ...parts: (number | string)[]): number {
   return h >>> 0;
 }
 
+export function canonicalRecord(value: Record<string, unknown>): string {
+  const sorted = Object.fromEntries(Object.keys(value).sort().map((key) => [key, value[key]]));
+  return JSON.stringify(sorted);
+}
+
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {

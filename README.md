@@ -8,11 +8,11 @@
 
 [![CI](https://github.com/Santolass06/guerra-colonial/actions/workflows/ci.yml/badge.svg)](https://github.com/Santolass06/guerra-colonial/actions/workflows/ci.yml)
 [![Playable demo](https://img.shields.io/badge/%E2%96%B6%20demo-play%20in%20browser-243b31)](https://santolass06.github.io/guerra-colonial/)
-![Tests](https://img.shields.io/badge/tests-369%20passing%20%C2%B7%2045%20suites-3f6a4a)
+![Tests](https://img.shields.io/badge/tests-386%20passing%20%C2%B7%2047%20suites-3f6a4a)
 ![Languages](https://img.shields.io/badge/PT%20pre--1990%20%C2%B7%20EN-bilingual-8a6d2f)
 ![Desktop](https://img.shields.io/badge/desktop-Tauri%20v2-4b3a2a)
 
-> **Core status (2026-12-19):** the Lisbon campaign is feature-complete but not closure-signed. The CEO has paused new seats/eras while audio, period visual fidelity, interaction/information density and evidence/rights gates are addressed. See the [core-closure audit](research/qa/2026-12-19-core-closure-audit.md) and [D24–D25](plan/decisions.md) for the closure gate and the CEO’s chosen direction.
+> **Core status (2026-12-19):** the Lisbon campaign is feature-complete but not closure-signed. Cycle 1 on `core-closure-prototype` implements the RNG/proof/Archive trust fixes and a measured four-preset, two-step War Room prototype; CEO playtest is pending. Audio, theatre pacing, period visual fidelity and evidence/rights gates remain open. See the [core-closure audit](research/qa/2026-12-19-core-closure-audit.md), [cycle-1 evidence](research/qa/2026-12-19-core-closure-cycle-1.md) and [D24–D25](plan/decisions.md).
 
 **[▶ Play the browser demo](https://santolass06.github.io/guerra-colonial/)** · [Português](#português) · [Documentation](plan/CONTEXT.md) · [Credits & notices](THIRD-PARTY-NOTICES.md)
 
@@ -59,7 +59,7 @@ The whole game is in **Portuguese before the 1990 orthographic agreement**, with
 | **Atmosphere & persistence** | Original procedural score and SFX in Web Audio (mute, music/effects volume, reduced sound), Tauri v2 desktop wrapper. **Three campaign save slots** plus a separate guided save, opened from the start-screen **Jogos guardados / Saved games** screen: automatic last-valid backup, corrupt-save quarantine (never deleted), backup recovery, future-version refusal without touching data, JSON export/import, versioned saves with sequential migrations. **War-room and PREC drafts** auto-save per slot/turn and restore on reload/Continuar; Guardar flushes the draft and leaving with unfinished decisions asks for confirmation; submitting or starting a new game clears it. |
 | **Transparent treasury** | WarRoom and Briefing show the reserve bridge from the previous report (prior reserves → delayed letter consequences → scene decisions → other adjustments → current reserves), keep secret funds in a labelled separate block outside the total, and break the contingent down into existing troops / this-quarter reinforcement / total with 5k-step and send-cost previews. |
 | **Visual V1/V2 — rail, strategic map & staff maps** | Persistent right rail on briefing, war-room and report screens (**Diário · Mapa · Situação**) on wide desktop, collapsing to a mobile map launcher and the existing Journal drawer. The interactive strategic map has four layers (**Estado · Guerrilha · Apoio · Decisões**), accurate Natural Earth 1:10m country outlines (Portugal, Angola with Cabinda, Guiné-Bissau with the Bijagós islands, Moçambique), honest theatre-wide bands with patterns, text labels and numbers, decision markers from 25 real flags plus operations and garrisons, a derived coercion warning, a 2×2 expanded map with legend and visible text alternative. Six Theatre of Operations maps redrawn as 1961 staff-map schematics (Natural Earth public-domain geometry for five, hand-authored Conacri inset), with **28 phase situation lines** and **56 documented callouts** with source references. |
-| **Reading & controls** | Click any portrait or place photograph to enlarge it in a lightbox with credit and licence; toggle the **Diário de decisões** panel showing standings, past choices and their effects; in the WarRoom keep the default 50/30/20 allocation or open **Ajustar finamente** sliders (any doctrine may be zeroed; percentages always sum 100, with reset); zoom the Theatre de Operações map 100–200% or open it enlarged with its legend; newspaper briefings carry a visible period-opening note; callout sources use public dossier labels and credits are localised in English. |
+| **Reading & controls** | Click any portrait or place photograph to enlarge it in a lightbox with credit and licence; toggle the **Diário de decisões** panel showing standings, past choices and their effects; the prototype WarRoom separates **Pedidos** from **Forças e operações**, collapses full letters behind **Ler carta**, and offers four coherent presets (**Equilibrado**, **Golpe rápido**, **Ocupação e controlo**, **Acção psicológica**) before optional **Ajustar finamente** sliders; zoom the Theatre de Operações map 100–200% or open it enlarged with its legend; newspaper briefings carry a visible period-opening note; callout sources use public dossier labels and credits are localised in English. |
 
 ### Screens
 
@@ -92,11 +92,11 @@ npm run preview    # serve dist/ at http://127.0.0.1:4173
 ```bash
 npm run check      # typecheck + ESLint 0 warnings + Vitest + build + a11y audit
 npm run proof      # full Playwright playthrough: screenshots + proof/summary.json
-npm test           # Vitest only (45 suites, 369 tests)
+npm test           # Vitest only (47 suites, 386 tests)
 npm run desktop:build   # Tauri v2 desktop bundle (Rust toolchain required)
 ```
 
-The Playwright proof plays the campaign turn by turn in the browser — 35 turns, 82 scenes (81 scripted + 1 alternative event on this run), 14 operations, PREC, epilogue, guided mode, language switch, modals, save recovery (corrupt quarantine, backup fallback, future-version refusal), the three-slot Saved games screen (load, delete, switch), autosave reload, photo lightbox, toggleable journal, rail tabs (Diário · Mapa · Situação), strategic-map layer switching and expanded map with text alternative, theatre map zoom/expand and new phase callouts/legend, fine-tune sliders and mobile 390×844 at 132% and 200% — and fails on any console error or horizontal overflow. The latest run is recorded in [`proof/summary.json`](proof/summary.json), with screenshots in [`proof/`](proof/).
+The Playwright proof plays the campaign turn by turn in the browser — 35 turns, 82 scenes (81 scripted + 1 alternative event on this run), 14 operations, PREC, epilogue, guided mode, language switch, modals, save recovery (corrupt quarantine, backup fallback, future-version refusal), the three-slot Saved games screen (load, delete, switch), autosave reload, photo lightbox, toggleable journal, rail tabs (Diário · Mapa · Situação), strategic-map layer switching and expanded map with text alternative, theatre map zoom/expand and new phase callouts/legend, presets/two-step War Room/collapsed letters/fine-tune sliders and mobile 390×844 at 132% and 200%. It fails on console errors, horizontal overflow and the new Archive shrink/collision/internal-clipping guards. The latest run (**325 screenshots, 0 errors, 0 overflow**) is recorded in [`proof/summary.json`](proof/summary.json), with screenshots in [`proof/`](proof/) and measurements in the [cycle-1 report](research/qa/2026-12-19-core-closure-cycle-1.md).
 
 **Quality & planning docs:** [`HANDOFF.md`](HANDOFF.md) · [`plan/quality-bar.md`](plan/quality-bar.md) · [`plan/verification-plan-2026-12-17.md`](plan/verification-plan-2026-12-17.md) · [`research/qa/`](research/qa/) (independent Game Tester Parts I–IV and exhaustive hypothesis testing) · [`research/ux/`](research/ux/) (UX & accessibility review) · [`research/history/`](research/history/) (dossiers and verification passes).
 
@@ -116,7 +116,7 @@ src/ui/          screens, modals, maps, portraits, guided council
 src/audio/       procedural Web Audio score and effects
 src-tauri/       Tauri v2 desktop shell
 scripts/         proof.mjs, a11y-audit.mjs, QA harnesses
-tests/           Vitest (45 suites, 369 tests)
+tests/           Vitest (47 suites, 386 tests)
 plan/            context, playbook, decisions, designs, verification, release docs
 research/        history dossiers, QA reports, UX review, sources, media manifests
 proof/           Playwright screenshots and summary.json

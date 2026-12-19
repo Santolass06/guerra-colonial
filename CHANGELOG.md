@@ -4,6 +4,26 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 
 > **Version label note.** `0.2.0` below is a **release-candidate working name** for the Lisbon core web demo/feedback build dated 2026-12-17. It is **not a tagged release**; `package.json` and `src-tauri/tauri.conf.json` remain at `0.1.0` unless the Lead updates them. Dates are 2026-12-17.
 
+## [Unreleased] — Core-closure cycle 1 prototype (2026-12-19, `core-closure-prototype`; not tagged or pushed)
+
+### Fixed / Changed
+
+- **Deterministic orders:** `canonicalRecord` sorts `answers`/`ramos`/`doutrina` keys before turn-RNG hashing; shuffled-key state/report regression added and proven to fail against the old behaviour.
+- **War Room prototype:** four presets write both branches and doctrine; accessible two-step **Pedidos** / **Forças e operações**, sticky decision summary, collapsed «Ler carta» letters, compact closed fine-tune, custom-preset state, all validation errors, duplicate Angola stats and option-cost chips removed. Orders/save shapes are unchanged.
+- **Archive:** natural-height flex items preserve 44 px targets without collisions; mobile outer-scroll/wrapping repairs 200% close-button and content clipping.
+- **Proof:** overflow now affects exit status; Archive checks cover shrink, touch targets, oversized items, text collisions, internal horizontal overflow and close visibility at desktop/mobile 132%/200%; backdrop animation completion is awaited before evidence capture; War Room density measurements are logged.
+
+### Evidence
+
+- `npm run check`: **47 suites / 386 tests**, ESLint 0, build OK, a11y **0/11**.
+- `npm run proof`: **325 screenshots / 82 scenes / 35 turns / 1 natural alt / 0 console errors / 0 overflow**, exit 0.
+- Comparable desktop turn-0 default density: 4,260 px / 8,565 chars before → larger prototype step 2,922 px / 3,917 chars (about 31% less height, 54% fewer visible chars). This is not a CEO taste/task-success sign-off.
+- Full measurements, preset values, mutation evidence and open limits: `research/qa/2026-12-19-core-closure-cycle-1.md`.
+
+### Still open
+
+CEO playtest; theatre pacing/exposure truth; audio quality/loudness/listening; period visual fidelity and rights register; EN theatre tail; reproducible balance/performance/docs evidence; proof-directory hygiene; manual device/screen-reader checks. The core is **not closure-signed** and D18/D17 remain paused.
+
 ## [0.6.0] — Audit-fix completion and merge to master (2026-12-18, working label; not tagged)
 
 After the 2026-12-18 reconciliation (`research/qa/2026-12-18-review-reconciliation.md`) the CEO directed that the branch-introduced defects and residual open items be fixed on `audit-fixes` before merge; relationship bonds remain narrative-only; audio is validated objectively (no human listening now); post-merge priority keeps D18 seats before D17 eras. Two non-overlapping cells (Content/History/Prose and UI/Save/Treasury/Audio) implemented the fix set; Lead integrated residual copy/consistency edits, extended proof, verified the full gate and merged fast-forward into `master`.

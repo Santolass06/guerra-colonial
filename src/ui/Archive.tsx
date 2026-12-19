@@ -61,7 +61,7 @@ export function Archive({ onClose, initialEntryId }: ArchiveProps) {
   };
 
   return (
-    <Modal labelledBy="archive-title" onClose={onClose} className="archive-modal" testId="archive-modal">
+    <Modal labelledBy="archive-title" onClose={onClose} className="archive-modal" backdropClassName="archive-backdrop" testId="archive-modal">
       <div className="archive-head">
         <div>
           <p className="section-eyebrow">{t('arc.eyebrow')}</p>

@@ -64,6 +64,79 @@ async function main() {
     if (m.sw > m.iw || m.sx !== 0) overflow.push({ name, ...m });
   };
 
+  const checkArchiveListOn = async (p, label) => {
+    await p.waitForFunction(() => {
+      const backdrop = document.querySelector('.archive-backdrop');
+      return backdrop && getComputedStyle(backdrop).opacity === '1';
+    });
+    const result = await p.evaluate(() => {
+      const list = document.querySelector('.archive-list');
+      if (!list) return null;
+      const listRect = list.getBoundingClientRect();
+      const clip = (rect) => {
+        const top = Math.max(rect.top, listRect.top);
+        const bottom = Math.min(rect.bottom, listRect.bottom);
+        const left = Math.max(rect.left, listRect.left);
+        const right = Math.min(rect.right, listRect.right);
+        return bottom - top > 1 && right - left > 1 ? { top, bottom, left, right } : null;
+      };
+      const items = [...list.querySelectorAll('.archive-item')];
+      const texts = [];
+      items.forEach((item, index) => {
+        for (const el of item.querySelectorAll('strong, span')) {
+          const style = getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') continue;
+          const rect = clip(el.getBoundingClientRect());
+          if (rect) texts.push({ index, text: (el.textContent ?? '').trim().slice(0, 40), ...rect });
+        }
+      });
+      const collisions = [];
+      for (let i = 0; i < texts.length; i++) {
+        for (let j = i + 1; j < texts.length; j++) {
+          const a = texts[i];
+          const b = texts[j];
+          if (a.index === b.index) continue;
+          if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) {
+            collisions.push([a.text, b.text]);
+          }
+        }
+      }
+      const modal = document.querySelector('.archive-modal');
+      const close = document.querySelector('.archive-head > button');
+      const modalRect = modal?.getBoundingClientRect();
+      const closeRect = close?.getBoundingClientRect();
+      const horizontalOverflow = [
+        ['modal', modal],
+        ['head', document.querySelector('.archive-head')],
+        ['entry', document.querySelector('.archive-entry')],
+      ].filter(([, el]) => el && el.scrollWidth > el.clientWidth + 1).map(([name]) => name);
+      const closeVisible = Boolean(
+        modalRect && closeRect &&
+        closeRect.left >= modalRect.left - 1 && closeRect.right <= modalRect.right + 1 &&
+        closeRect.top >= modalRect.top - 1 && closeRect.bottom <= modalRect.bottom + 1,
+      );
+      return {
+        items: items.length,
+        shrunk: items.filter((item) => item.scrollHeight > item.clientHeight + 1).length,
+        under44: items.filter((item) => item.getBoundingClientRect().height < 43).length,
+        oversizedItems: items.filter((item) => item.getBoundingClientRect().height > list.clientHeight + 1).length,
+        collisions,
+        horizontalOverflow,
+        closeVisible,
+        scrolls: list.scrollHeight > list.clientHeight + 1,
+      };
+    });
+    if (!result) throw new Error(`archive list missing@${label}`);
+    if (
+      result.shrunk > 0 || result.under44 > 0 || result.oversizedItems > 0 || result.collisions.length > 0 ||
+      result.horizontalOverflow.length > 0 || !result.closeVisible
+    ) {
+      throw new Error(`archive list layout@${label}: ` + JSON.stringify(result));
+    }
+    log.push(`archive list ok@${label}: ${result.items} items, 0 shrunk, 0 under 44px, 0 oversized, 0 collisions, 0 internal overflow, close visible, scroll=${result.scrolls}`);
+  };
+  const checkArchiveList = (label) => checkArchiveListOn(page, label);
+
   const setRange = async (locator, value) => {
     await locator.focus();
     await page.keyboard.press(value <= 50 ? 'Home' : 'End');
@@ -559,6 +632,7 @@ async function main() {
       log.push(`term link ok: "${term}" -> archive entry "${openedTitle}"`);
       await page.waitForTimeout(250);
       await shot('03c-term-link-archive');
+      await checkArchiveList('03c-term-link-archive');
       await page.keyboard.press('Escape');
       await page.waitForSelector('.archive-modal', { state: 'detached' });
       await page.waitForTimeout(80);
@@ -996,6 +1070,29 @@ async function main() {
     }
   };
 
+  const wrStepOn = async (p, n) => {
+    const tab = p.locator(`[data-testid="wr-step-${n}"]`);
+    if ((await tab.count()) === 0) {
+      if ((await p.locator('.prec-room, .guided-council').count()) > 0) return;
+      throw new Error(`War Room step ${n} tab missing`);
+    }
+    if ((await tab.getAttribute('aria-selected')) !== 'true') {
+      await tab.click();
+      await p.waitForTimeout(120);
+    }
+  };
+  const wrStep = (n) => wrStepOn(page, n);
+  const measureSurfaceOn = async (p, label) => {
+    const result = await p.evaluate(() => ({
+      height: document.documentElement.scrollHeight,
+      chars: document.body.innerText.length,
+      visibleControls: [...document.querySelectorAll('button, input')].filter((el) => el.getClientRects().length > 0).length,
+    }));
+    log.push(`surface ${label}: ${JSON.stringify(result)}`);
+    return result;
+  };
+  const measureSurface = (label) => measureSurfaceOn(page, label);
+
   const ordersForTurn = async (turn) => {
     await page.waitForSelector('.warroom-screen');
     await page.waitForTimeout(350);
@@ -1020,6 +1117,7 @@ async function main() {
       if (wrLayout.metersRole !== 'group' || wrLayout.metersLabel !== 'Indicadores nacionais') throw new Error('topbar meters semantics missing: ' + JSON.stringify(wrLayout));
       if (wrLayout.sub.includes('operações')) throw new Error('turn-0 copy mentions operations when none are available: ' + wrLayout.sub);
       log.push('warroom clarity ok: budget above requests/sticky, resolve counter, live warnings, meters group');
+      await measureSurface('warroom-t0-step1-desktop');
       const budgetAudit = await page.evaluate(() => {
         const dl = document.querySelector('.budget-list');
         const secret = document.querySelector('[data-testid="budget-secret-funds"]');
@@ -1041,6 +1139,8 @@ async function main() {
         throw new Error('budget secret-funds/contingent clarity failed: ' + JSON.stringify(budgetAudit));
       }
       // B1: war-room draft survives Guardar + Menu confirmation + Continuar; reset clears it.
+      await wrStep(2);
+      await measureSurface('warroom-t0-step2-desktop');
       await page.getByRole('button', { name: 'Aumentar contingente' }).click();
       await page.waitForTimeout(120);
       const draftSaved = await page.evaluate(() => ({
@@ -1076,6 +1176,7 @@ async function main() {
       if (!draftRestored.contingent.includes('+5') || !draftRestored.breakdown.includes('+5')) {
         throw new Error('warroom draft not restored after Continuar: ' + JSON.stringify(draftRestored));
       }
+      await wrStep(2);
       await page.getByRole('button', { name: 'Diminuir contingente' }).click();
       await page.waitForTimeout(150);
       const draftCleared = await page.evaluate(() => ({
@@ -1086,15 +1187,20 @@ async function main() {
         throw new Error('warroom default orders did not clear draft: ' + JSON.stringify(draftCleared));
       }
       log.push('warroom B1 draft ok: auto-save +5k, Guardar, leave confirm modal, cancel stays, Continuar restores +5k, reset clears');
+      await wrStep(1);
       await shot('08-warroom-requests');
       // Default allocation (50/30/20) plus optional fine-tune sliders: collapsed by default,
       // expand to ignore one doctrine (0%) and reach 50/50/0, test branch zeroing, then reset/collapse.
       const mixBefore = await readWarRoomMix();
       const fineTuneBefore = await page.evaluate(() => {
         const toggle = document.querySelector('[data-testid="warroom-finetune-toggle"]');
+        const checked = document.querySelector('[data-preset]:checked');
         return {
           presets: document.querySelectorAll('[data-preset]').length,
           presetRow: document.querySelectorAll('[data-testid="warroom-presets"]').length,
+          checkedPreset: checked ? checked.getAttribute('data-preset') : null,
+          custom: Boolean(document.querySelector('[data-testid="preset-custom"]')),
+          mixSummary: Boolean(document.querySelector('[data-testid="mix-summary"]')),
           toggleExpanded: toggle?.getAttribute('aria-expanded') ?? '',
           controls: toggle?.getAttribute('aria-controls') ?? '',
           controlsExists: Boolean(document.getElementById(toggle?.getAttribute('aria-controls') ?? '')),
@@ -1102,15 +1208,18 @@ async function main() {
         };
       });
       if (
-        fineTuneBefore.presets !== 0 || fineTuneBefore.presetRow !== 0 ||
+        fineTuneBefore.presets !== 4 || fineTuneBefore.presetRow !== 1 ||
+        fineTuneBefore.checkedPreset !== 'equilibrado' || fineTuneBefore.custom || !fineTuneBefore.mixSummary ||
         fineTuneBefore.toggleExpanded !== 'false' || !fineTuneBefore.controlsExists || fineTuneBefore.sliders !== 0 ||
         mixBefore.ramos.exercito !== '50%' || mixBefore.ramos.forcaAerea !== '30%' || mixBefore.ramos.fuzileiros !== '20%' ||
         mixBefore.doutrina.mobilidade !== '50%' || mixBefore.doutrina.ocupacao !== '30%' || mixBefore.doutrina.psicossocial !== '20%'
       ) {
         throw new Error('warroom default mix/fine-tune initial state wrong: ' + JSON.stringify({ fineTuneBefore, mixBefore }));
       }
+      await wrStep(2);
       await page.locator('[data-testid="warroom-finetune-toggle"]').click();
       await page.waitForTimeout(120);
+      await measureSurface('warroom-t0-finetune-desktop');
       const fineTuneOpen = await page.evaluate(() => {
         const toggle = document.querySelector('[data-testid="warroom-finetune-toggle"]');
         const sliders = [...document.querySelectorAll('[data-doctrine-slider], [data-branch-slider]')];
@@ -1193,12 +1302,70 @@ async function main() {
         throw new Error('warroom fine-tune did not collapse: ' + JSON.stringify(fineTuneClosed));
       }
       log.push('warroom fine-tune ok: default 50/30/20, 6 labelled sliders, ignore doctrine 0% -> 60/40/0 -> 50/50/0, branch 60/40/0, resets + collapse');
+      await page.locator('[data-preset="golpeRapido"]').click();
+      await page.waitForTimeout(120);
+      const presetStrike = await readWarRoomMix();
+      const presetStrikeState = await page.evaluate(() => ({
+        checked: document.querySelector('[data-preset]:checked')?.getAttribute('data-preset') ?? null,
+        custom: Boolean(document.querySelector('[data-testid="preset-custom"]')),
+        defaultNote: document.querySelector('.finetune-default')?.textContent ?? '',
+      }));
+      if (
+        presetStrike.ramos.exercito !== '25%' || presetStrike.ramos.forcaAerea !== '40%' || presetStrike.ramos.fuzileiros !== '35%' ||
+        presetStrike.doutrina.mobilidade !== '60%' || presetStrike.doutrina.ocupacao !== '25%' || presetStrike.doutrina.psicossocial !== '15%' ||
+        presetStrikeState.checked !== 'golpeRapido' || presetStrikeState.custom || presetStrikeState.defaultNote !== ''
+      ) {
+        throw new Error('warroom preset golpe rápido failed: ' + JSON.stringify({ presetStrike, presetStrikeState }));
+      }
+      await page.locator('[data-testid="warroom-finetune-toggle"]').click();
+      await setRange(page.locator('[data-branch-slider="exercito"]'), 30);
+      const presetCustomState = await page.evaluate(() => ({
+        checked: document.querySelector('[data-preset]:checked')?.getAttribute('data-preset') ?? null,
+        custom: Boolean(document.querySelector('[data-testid="preset-custom"]')),
+      }));
+      if (presetCustomState.checked !== null || !presetCustomState.custom) {
+        throw new Error('warroom custom preset state missing after manual slider: ' + JSON.stringify(presetCustomState));
+      }
+      await page.locator('[data-preset="equilibrado"]').click();
+      await page.waitForTimeout(120);
+      const presetBalanced = await readWarRoomMix();
+      const presetBalancedState = await page.evaluate(() => ({
+        checked: document.querySelector('[data-preset]:checked')?.getAttribute('data-preset') ?? null,
+        custom: Boolean(document.querySelector('[data-testid="preset-custom"]')),
+        defaultNote: document.querySelector('.finetune-default')?.textContent ?? '',
+      }));
+      if (
+        presetBalanced.ramos.exercito !== '50%' || presetBalanced.ramos.forcaAerea !== '30%' || presetBalanced.ramos.fuzileiros !== '20%' ||
+        presetBalanced.doutrina.mobilidade !== '50%' || presetBalanced.doutrina.ocupacao !== '30%' || presetBalanced.doutrina.psicossocial !== '20%' ||
+        presetBalancedState.checked !== 'equilibrado' || presetBalancedState.custom || !presetBalancedState.defaultNote.includes('50%')
+      ) {
+        throw new Error('warroom preset equilibrado restore failed: ' + JSON.stringify({ presetBalanced, presetBalancedState }));
+      }
+      await page.locator('[data-testid="warroom-finetune-toggle"]').click();
+      await page.waitForTimeout(100);
+      log.push('warroom presets ok: golpe rápido 25/40/35 + 60/25/15, manual slider -> custom, equilibrado restores 50/30/20');
+      await wrStep(1);
+      const lettersCollapsed = await page.evaluate(() => {
+        const letters = [...document.querySelectorAll('details[data-testid^="request-letter-"]')];
+        return { count: letters.length, open: letters.filter((d) => d.open).length };
+      });
+      if (lettersCollapsed.count === 0 || lettersCollapsed.open !== 0) {
+        throw new Error('request letters not collapsed by default: ' + JSON.stringify(lettersCollapsed));
+      }
       // Archive opened from a term link mid-WarRoom restores focus to that term trigger.
       const warTerm = page.locator('.warroom-screen .term-link').first();
       if ((await warTerm.count()) > 0) {
+        const termLetter = warTerm.locator('xpath=ancestor::details[1]');
+        if ((await termLetter.count()) > 0 && !(await termLetter.evaluate((el) => el.open))) {
+          await termLetter.locator('summary').click();
+          await page.waitForTimeout(80);
+          if (!(await termLetter.evaluate((el) => el.open))) throw new Error('request letter did not expand via «Ler carta»');
+          log.push('warroom collapsed letters ok: all closed by default, «Ler carta» expands the term letter');
+        }
         const warTermText = (await warTerm.innerText()).trim();
         await warTerm.click();
         await page.waitForSelector('.archive-modal');
+        await checkArchiveList('08-warroom-term-archive');
         await page.keyboard.press('Escape');
         await page.waitForSelector('.archive-modal', { state: 'detached' });
         await page.waitForTimeout(80);
@@ -1217,15 +1384,20 @@ async function main() {
       if (reqTitleEn !== 'The track between Uíge and Sanza Pombo') throw new Error('turn-0 request not in English: ' + reqTitleEn);
       const optEn = await page.locator('[data-request-card="req_estrada"] .request-option').first().innerText();
       if (!optEn.includes('Grant the 225 thousand contos')) throw new Error('turn-0 request option not in English: ' + optEn.slice(0, 80));
+      const warEnStep1 = await page.locator('.warroom-screen').innerText();
+      if (!warEnStep1.includes('Reserved funds available') || !warEnStep1.includes('Requests answered')) {
+        throw new Error('EN warroom budget labels missing on step 1');
+      }
+      await wrStep(2);
       const warEnText = await page.locator('.warroom-screen').innerText();
       const warEnTextLower = warEnText.toLowerCase();
       if (
-        !warEnText.includes('Reserved funds available') || !warEnText.includes('Requests answered') ||
         !warEnText.includes('requests still unanswered') || !warEnTextLower.includes('default allocation: 50% / 30% / 20%') ||
         !warEnTextLower.includes('fine-tune')
       ) {
         throw new Error('EN warroom budget/fine-tune labels missing');
       }
+      await wrStep(1);
       await shot('08b-warroom-requests-en');
       await page.getByRole('button', { name: 'Settings' }).click();
       await page.waitForSelector('[data-testid="settings-modal"]');
@@ -1271,6 +1443,7 @@ async function main() {
       log.push('text scale 200% WarRoom + reset 100% ok: ' + JSON.stringify(war200));
     }
     // Answer every request of the quarter.
+    await wrStep(1);
     const cards = page.locator('[data-request-card]');
     const n = await cards.count();
     for (let i = 0; i < n; i++) {
@@ -1281,6 +1454,7 @@ async function main() {
       else await cards.nth(i).locator(`[data-request="${reqId}"]`).first().click();
       await page.waitForTimeout(80);
     }
+    await wrStep(2);
     const cont = turn === 0 ? 3 : turn <= 2 ? 1 : 0;
     for (let i = 0; i < cont; i++) await page.getByRole('button', { name: 'Aumentar contingente' }).click();
     if (turn === 1) {
@@ -1760,6 +1934,7 @@ async function main() {
   await page.waitForSelector('.archive-modal');
   await page.waitForTimeout(350);
   await shot('12-archive');
+  await checkArchiveList('12-archive');
   // Archive portrait zoom: keyboard Enter opens the nested lightbox, Escape closes only the lightbox
   // and restores focus to the portrait trigger inside the still-open Archive.
   const archivePortrait = page.locator('.archive-entry [data-testid="portrait-zoom"]');
@@ -1794,6 +1969,7 @@ async function main() {
   await page.locator('.archive-tab').nth(2).click();
   await page.waitForTimeout(250);
   await shot('12b-archive-timeline');
+  await checkArchiveList('12b-archive-timeline');
   // A codex entry in «Cronologia e lugares» carries a credited place photograph.
   await page.locator('.archive-item', { hasText: 'Abrilada' }).click();
   const place = page.locator('.place-photo img');
@@ -1877,6 +2053,7 @@ async function main() {
   // RTP credited outbound reference (no media copied): Instituições e termos -> RTP Arquivos.
   await page.locator('.archive-tab').nth(1).click();
   await page.waitForTimeout(200);
+  await checkArchiveList('12e-archive-institutions');
   await page.locator('.archive-item').filter({ has: page.locator('strong', { hasText: 'RTP Arquivos' }) }).first().click();
   await page.waitForSelector('[data-testid="media-credit"] a');
   const rtpLink = await page.locator('[data-testid="media-credit"] a').first().getAttribute('href');
@@ -2637,9 +2814,13 @@ async function main() {
   await mpage.waitForTimeout(400);
   await mpage.screenshot({ path: `${OUT}/19-mobile-warroom-132.png`, fullPage: false });
   await checkMobile('warroom@132%');
+  await measureSurfaceOn(mpage, 'warroom-mobile-step1-132');
+  await wrStepOn(mpage, 2);
+  await measureSurfaceOn(mpage, 'warroom-mobile-step2-132');
   await mpage.locator('[data-testid="warroom-finetune-toggle"]').scrollIntoViewIfNeeded();
   await mpage.locator('[data-testid="warroom-finetune-toggle"]').click();
   await mpage.waitForTimeout(150);
+  await measureSurfaceOn(mpage, 'warroom-mobile-finetune-132');
   await checkMobile('warroom-finetune@132%');
   const mobileFineTune = await mpage.evaluate(() => {
     const sliders = [...document.querySelectorAll('[data-doctrine-slider], [data-branch-slider]')];
@@ -2768,6 +2949,14 @@ async function main() {
     throw new Error('mobile journal close failed: ' + JSON.stringify(mobileJournalClosed));
   }
   log.push('mobile 390x844 @132% journal overlay ok: dialog semantics, fits viewport, scroll lock, Escape restores focus to toggle');
+  await mpage.getByRole('button', { name: 'Arquivo', exact: true }).click();
+  await mpage.waitForSelector('.archive-modal');
+  await checkArchiveListOn(mpage, 'mobile-archive@132%');
+  await checkMobile('archive@132%');
+  await mpage.screenshot({ path: `${OUT}/19f-mobile-archive-132.png` });
+  shots.push(`${OUT}/19f-mobile-archive-132.png`);
+  await mpage.keyboard.press('Escape');
+  await mpage.waitForSelector('.archive-modal', { state: 'detached' });
   shots.push(`${OUT}/17-mobile-start.png`, `${OUT}/17c-mobile-saves-132.png`, `${OUT}/17b-mobile-credits-132.png`, `${OUT}/18-mobile-scene.png`, `${OUT}/19-mobile-warroom-132.png`, `${OUT}/19c-mobile-journal-132.png`);
   log.push('mobile 390x844 @132% overflow events: ' + JSON.stringify(mobileOverflow));
   if (mobileOverflow.length) overflow.push(...mobileOverflow);
@@ -2782,6 +2971,7 @@ async function main() {
   await mpage.getByRole('button', { name: 'Continuar', exact: true }).click();
   await mpage.waitForSelector('.warroom-screen');
   await mpage.waitForTimeout(300);
+  await measureSurfaceOn(mpage, 'warroom-mobile-step1-200');
   const mobile200 = await mpage.evaluate(() => ({
     overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
     clippedOptions: [...document.querySelectorAll('.request-option')].filter((el) => el.scrollWidth > el.clientWidth + 1).length,
@@ -2791,6 +2981,15 @@ async function main() {
   await mpage.screenshot({ path: `${OUT}/19b-mobile-warroom-200.png`, fullPage: false });
   shots.push(`${OUT}/19b-mobile-warroom-200.png`);
   log.push('mobile 390x844 @200% WarRoom reflow ok: ' + JSON.stringify(mobile200));
+  await mpage.getByRole('button', { name: 'Arquivo', exact: true }).click();
+  await mpage.waitForSelector('.archive-modal');
+  await checkArchiveListOn(mpage, 'mobile-archive@200%');
+  const mobileArchive200Overflow = await mpage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  if (mobileArchive200Overflow) throw new Error('mobile 200% Archive horizontal overflow');
+  await mpage.screenshot({ path: `${OUT}/19g-mobile-archive-200.png` });
+  shots.push(`${OUT}/19g-mobile-archive-200.png`);
+  await mpage.keyboard.press('Escape');
+  await mpage.waitForSelector('.archive-modal', { state: 'detached' });
   await mobile.close();
 
   await browser.close();
@@ -2807,7 +3006,7 @@ async function main() {
     `shots: ${shots.length}; scenes: ${sceneCount}; alt events: ${altFired.length}; console errors: ${consoleErrors.length}; overflow: ${overflow.length}`,
   );
   if (overflow.length) console.log('OVERFLOW:', JSON.stringify(overflow));
-  if (consoleErrors.length > 0) process.exitCode = 1;
+  if (consoleErrors.length > 0 || overflow.length > 0) process.exitCode = 1;
 }
 
 main()

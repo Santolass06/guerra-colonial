@@ -49,7 +49,7 @@ import {
   reformRequestScore,
   warCollapseScore,
 } from './legacy';
-import { clamp, hashSeed, mulberry32 } from './rng';
+import { canonicalRecord, clamp, hashSeed, mulberry32 } from './rng';
 import { altScenesForTurn, clampSentiments, initialSentiments, sentimentMoves } from './sentiments';
 import {
   BRANCH_KEYS,
@@ -805,7 +805,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   if (state.turn >= PREC_START_TURN) return resolvePrecTurn(state, orders);
 
   const before = snapshot(state);
-  const rand = mulberry32(hashSeed(state.rngSeed, state.turn, orders.contingente, JSON.stringify(orders.doutrina), JSON.stringify(orders.ramos), orders.operacoes.join(','), JSON.stringify(orders.answers)));
+  const rand = mulberry32(hashSeed(state.rngSeed, state.turn, orders.contingente, canonicalRecord(orders.doutrina), canonicalRecord(orders.ramos), orders.operacoes.join(','), canonicalRecord(orders.answers)));
   const r1 = 0.85 + rand() * 0.3;
   const r2 = 0.85 + rand() * 0.3;
   const r3 = 0.85 + rand() * 0.3;

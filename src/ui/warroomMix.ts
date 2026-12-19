@@ -1,4 +1,64 @@
 import { PERCENT_STEP } from '../sim/engine';
+import { BRANCH_KEYS, DOCTRINE_AXES, type BranchId, type DoctrineAxis } from '../sim/types';
+
+export type WarRoomPresetId = 'equilibrado' | 'golpeRapido' | 'ocupacaoControlo' | 'accaoPsicologica';
+
+export interface WarRoomPreset {
+  id: WarRoomPresetId;
+  ramos: Record<BranchId, number>;
+  doutrina: Record<DoctrineAxis, number>;
+}
+
+export const WARROOM_PRESETS: readonly WarRoomPreset[] = [
+  {
+    id: 'equilibrado',
+    ramos: { exercito: 50, forcaAerea: 30, fuzileiros: 20 },
+    doutrina: { mobilidade: 50, ocupacao: 30, psicossocial: 20 },
+  },
+  {
+    id: 'golpeRapido',
+    ramos: { exercito: 25, forcaAerea: 40, fuzileiros: 35 },
+    doutrina: { mobilidade: 60, ocupacao: 25, psicossocial: 15 },
+  },
+  {
+    id: 'ocupacaoControlo',
+    ramos: { exercito: 60, forcaAerea: 25, fuzileiros: 15 },
+    doutrina: { mobilidade: 25, ocupacao: 55, psicossocial: 20 },
+  },
+  {
+    id: 'accaoPsicologica',
+    ramos: { exercito: 45, forcaAerea: 45, fuzileiros: 10 },
+    doutrina: { mobilidade: 20, ocupacao: 35, psicossocial: 45 },
+  },
+];
+
+export function warRoomPreset(id: WarRoomPresetId): WarRoomPreset {
+  const preset = WARROOM_PRESETS.find((p) => p.id === id);
+  if (!preset) throw new Error(`unknown war room preset: ${id}`);
+  return preset;
+}
+
+export function applyWarRoomPreset<M extends { ramos: Record<BranchId, number>; doutrina: Record<DoctrineAxis, number> }>(
+  mix: M,
+  preset: WarRoomPreset,
+): M {
+  return { ...mix, ramos: { ...preset.ramos }, doutrina: { ...preset.doutrina } };
+}
+
+export function matchWarRoomPreset(
+  ramos: Record<BranchId, number>,
+  doutrina: Record<DoctrineAxis, number>,
+): WarRoomPresetId | null {
+  for (const preset of WARROOM_PRESETS) {
+    if (
+      BRANCH_KEYS.every((k) => ramos[k] === preset.ramos[k]) &&
+      DOCTRINE_AXES.every((k) => doutrina[k] === preset.doutrina[k])
+    ) {
+      return preset.id;
+    }
+  }
+  return null;
+}
 
 function clampShare(value: number): number {
   if (!Number.isFinite(value)) return 0;

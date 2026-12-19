@@ -401,3 +401,17 @@ describe('B10 copy and accessible sentiment explanations', () => {
     expect(TURN_INFO[0].period.length).toBeGreaterThan(3);
   });
 });
+
+describe('Archive layout guard', () => {
+  it('keeps archive items at natural height inside the scrolling list', () => {
+    const css = readFileSync('src/ui/styles.css', 'utf8');
+    const rules = [...css.matchAll(/\.archive-item\s*\{([^}]*)\}/g)].map((match) => match[1]);
+    const touchRule = rules[rules.length - 1];
+    expect(touchRule).toContain('min-height: 44px');
+    expect(touchRule).toMatch(/flex-shrink:\s*0|flex:\s*none/);
+    expect(css).toMatch(/\.archive-list\s*\{[^}]*overflow-y:\s*auto/);
+    expect(css).toMatch(/\.archive-modal\s*\{[^}]*overflow-y:\s*auto/);
+    expect(css).toMatch(/\.archive-entry-head\s*\{[^}]*flex-wrap:\s*wrap/);
+    expect(readFileSync('src/ui/Archive.tsx', 'utf8')).toContain('backdropClassName="archive-backdrop"');
+  });
+});

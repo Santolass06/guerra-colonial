@@ -4,7 +4,7 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 
 ## Resume protocol (after any context compaction)
 
-1. Read, in order: `HANDOFF.md` (takeover snapshot, state, open work), `plan/agent-playbook.md`, `plan/CONTEXT.md`, `plan/lessons.md`, `plan/studio-charter.md`, `plan/decisions.md`, the previous audit reconciliation (`research/qa/2026-12-18-review-reconciliation.md`), and the active core-closure audit (`research/qa/2026-12-19-core-closure-audit.md`, D24).
+1. Read, in order: `HANDOFF.md` (takeover snapshot, state, open work), `plan/agent-playbook.md`, `plan/CONTEXT.md`, `plan/lessons.md`, `plan/studio-charter.md`, `plan/decisions.md`, the previous audit reconciliation (`research/qa/2026-12-18-review-reconciliation.md`), the active core-closure audit (`research/qa/2026-12-19-core-closure-audit.md`, D24), and the latest implementation evidence (`research/qa/2026-12-19-core-closure-cycle-1.md`).
 2. Check `git status` and `git log -5`; never trust memory over repo docs.
 3. Continue autonomously; stop only for a blocking CEO decision. Update `plan/CONTEXT.md`, `plan/lessons.md`, `README.md` after each block.
 
@@ -13,7 +13,7 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 - `src/sim/`: headless deterministic engine (turns 0–34, feelings/sentiments, persistence, prec resolution).
 - `src/content/era1961/`, `src/content/era1974/`: PT narrative (scenes, requests, briefings, endings, codex, alt events).
 - `src/ui/`, `src/i18n.tsx`, `src/audio/`: React UI (incl. `PrecCouncil.tsx`), PT/EN dictionary, procedural audio.
-- `tests/`: Vitest (45 suites / 369 tests, incl. `prec`, `prec-conflicts`, `prec-narration`, `war-model`, `theatre-coherence`, `audio-*`, `i18n-*`, `guided`, `saves`, `strategic-map`, `agent-docs`); `scripts/proof.mjs`: Playwright proof; `scripts/a11y-audit.mjs`; `scripts/telemetry-summary.mjs`: dev-phase local telemetry summary (D21).
+- `tests/`: Vitest (47 suites / 386 tests, incl. `prec`, `prec-conflicts`, `prec-narration`, `war-model`, `theatre-coherence`, `audio-*`, `i18n-*`, `guided`, `saves`, `strategic-map`, `determinism-orders`, `warroom-prototype`, `agent-docs`); `scripts/proof.mjs`: Playwright proof with exit-enforced overflow and Archive layout guards; `scripts/a11y-audit.mjs`; `scripts/telemetry-summary.mjs`: dev-phase local telemetry summary (D21).
 - `plan/`: context, playbook, lessons, decisions, charter, designs, verification plans, release/publishing docs; `research/`: history, QA, sources, drafts, ux, ops, assets; `proof/`: screenshots + `summary.json`; `HANDOFF.md` root takeover guide.
 
 ## Commands

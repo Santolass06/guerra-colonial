@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { createInitialState, emptyOrders, PERCENT_STEP } from '../src/sim/engine';
-import { BRANCH_KEYS, DOCTRINE_AXES, type GameState, type MeterKey, type TurnReport } from '../src/sim/types';
-import { defaultMix, rebalanceMix } from '../src/ui/warroomMix';
+import { createInitialState, emptyOrders, PERCENT_STEP, validateOrders } from '../src/sim/engine';
+import { BRANCH_KEYS, DOCTRINE_AXES, mixFit, type GameState, type MeterKey, type Orders, type TurnReport } from '../src/sim/types';
+import {
+  applyWarRoomPreset,
+  defaultMix,
+  matchWarRoomPreset,
+  rebalanceMix,
+  WARROOM_PRESETS,
+  warRoomPreset,
+} from '../src/ui/warroomMix';
 import {
   THEATRE_ZOOM_DEFAULT,
   THEATRE_ZOOM_LEVELS,
@@ -20,7 +27,7 @@ import {
 } from '../src/ui/journalData';
 import { dictionaryEntry } from '../src/i18n';
 import { TURN_INFO } from '../src/content/era1961/briefings';
-import { requestById } from '../src/content/era1961/requests';
+import { requestById, requestsForTurn } from '../src/content/era1961/requests';
 import { requestInLang } from '../src/content/era1961/en';
 import { periodInLang } from '../src/ui/turnLabels';
 
@@ -166,6 +173,63 @@ describe('WarRoom fine-tune mix helpers', () => {
           expect(out[key], label).toBe(value);
         }
       }
+    }
+  });
+});
+
+describe('WarRoom presets', () => {
+  it('defines four coherent presets summing to 100 in steps of 5 for both groups', () => {
+    expect(WARROOM_PRESETS.map((p) => p.id)).toEqual(['equilibrado', 'golpeRapido', 'ocupacaoControlo', 'accaoPsicologica']);
+    for (const preset of WARROOM_PRESETS) {
+      expectValidMix(preset.ramos, BRANCH_KEYS, `${preset.id} ramos`);
+      expectValidMix(preset.doutrina, DOCTRINE_AXES, `${preset.id} doutrina`);
+    }
+  });
+
+  it('keeps Equilibrado at the 50/30/20 defaults and reaches the operation gates with the themed presets', () => {
+    const equilibrado = warRoomPreset('equilibrado');
+    expect(equilibrado.ramos).toEqual(emptyOrders().ramos);
+    expect(equilibrado.doutrina).toEqual(emptyOrders().doutrina);
+    const golpe = warRoomPreset('golpeRapido');
+    expect(golpe.doutrina.mobilidade).toBeGreaterThanOrEqual(30);
+    expect(golpe.ramos.fuzileiros).toBeGreaterThanOrEqual(30);
+    expect(warRoomPreset('ocupacaoControlo').doutrina.ocupacao).toBeGreaterThanOrEqual(40);
+    expect(warRoomPreset('accaoPsicologica').doutrina.psicossocial).toBeGreaterThanOrEqual(35);
+  });
+
+  it('applies a preset to both groups without touching the rest of the orders', () => {
+    const base: Orders = { ...emptyOrders(), answers: { req_estrada: 'sim' }, contingente: 10, operacoes: ['op_norte'] };
+    const out = applyWarRoomPreset(base, warRoomPreset('golpeRapido'));
+    expect(out.ramos).toEqual({ exercito: 25, forcaAerea: 40, fuzileiros: 35 });
+    expect(out.doutrina).toEqual({ mobilidade: 60, ocupacao: 25, psicossocial: 15 });
+    expect(out.answers).toEqual({ req_estrada: 'sim' });
+    expect(out.contingente).toBe(10);
+    expect(out.operacoes).toEqual(['op_norte']);
+    expect(base.ramos).toEqual(emptyOrders().ramos);
+    expect(base.doutrina).toEqual(emptyOrders().doutrina);
+    expect(out.ramos).not.toBe(warRoomPreset('golpeRapido').ramos);
+    expect(out.doutrina).not.toBe(warRoomPreset('golpeRapido').doutrina);
+  });
+
+  it('detects the active preset and reports a custom state after manual changes', () => {
+    for (const preset of WARROOM_PRESETS) {
+      expect(matchWarRoomPreset(preset.ramos, preset.doutrina)).toBe(preset.id);
+    }
+    expect(matchWarRoomPreset(emptyOrders().ramos, emptyOrders().doutrina)).toBe('equilibrado');
+    const shiftedRamos = rebalanceMix(emptyOrders().ramos, BRANCH_KEYS, 'exercito', 45);
+    expect(matchWarRoomPreset(shiftedRamos, emptyOrders().doutrina)).toBeNull();
+    const shiftedDoutrina = rebalanceMix(emptyOrders().doutrina, DOCTRINE_AXES, 'mobilidade', 55);
+    expect(matchWarRoomPreset(emptyOrders().ramos, shiftedDoutrina)).toBeNull();
+    expect(matchWarRoomPreset({ exercito: 34, forcaAerea: 33, fuzileiros: 33 }, emptyOrders().doutrina)).toBeNull();
+  });
+
+  it('produces mixes the engine accepts with sane coherence for every preset', () => {
+    const state: GameState = { ...createInitialState(), phase: 'warroom', turn: 0 };
+    for (const preset of WARROOM_PRESETS) {
+      const orders = applyWarRoomPreset(emptyOrders(), preset);
+      for (const req of requestsForTurn(0)) orders.answers[req.id] = req.options[0].id;
+      expect(validateOrders(state, orders), preset.id).toEqual([]);
+      expect(mixFit(orders.ramos, orders.doutrina), preset.id).toBeGreaterThanOrEqual(0.9);
     }
   });
 });
@@ -328,6 +392,26 @@ describe('UX feedback i18n keys', () => {
       'wr.resetDefault',
       'wr.resetDoctrine',
       'wr.resetBranches',
+      'wr.presetsLegend',
+      'wr.preset.equilibrado',
+      'wr.preset.golpeRapido',
+      'wr.preset.ocupacaoControlo',
+      'wr.preset.accaoPsicologica',
+      'wr.presetDesc.equilibrado',
+      'wr.presetDesc.golpeRapido',
+      'wr.presetDesc.ocupacaoControlo',
+      'wr.presetDesc.accaoPsicologica',
+      'wr.presetCustom',
+      'wr.readLetter',
+      'wr.stepsAria',
+      'wr.stepRequests',
+      'wr.stepForces',
+      'wr.nextStep',
+      'wr.prevStep',
+      'wr.summaryAria',
+      'wr.resAfterShort',
+      'wr.fitShort',
+      'wr.mixSummaryAria',
       'th.mapControls',
       'th.mapRegion',
       'th.zoomOut',
@@ -383,6 +467,9 @@ describe('UX feedback i18n keys', () => {
     expect(dictionaryEntry('tb.journal')).toEqual({ pt: 'Diário', en: 'Journal' });
     expect(dictionaryEntry('wr.finetuneToggle')).toEqual({ pt: 'Ajustar finamente', en: 'Fine-tune' });
     expect(dictionaryEntry('wr.resetDefault')).toEqual({ pt: 'Repor predefinição', en: 'Reset default' });
+    expect(dictionaryEntry('wr.readLetter')).toEqual({ pt: 'Ler carta', en: 'Read letter' });
+    expect(dictionaryEntry('wr.preset.golpeRapido')).toEqual({ pt: 'Golpe rápido', en: 'Rapid strike' });
+    expect(dictionaryEntry('wr.preset.accaoPsicologica')).toEqual({ pt: 'Acção psicológica', en: 'Psychological action' });
     expect(dictionaryEntry('th.mapExpand')).toEqual({ pt: 'Ampliar', en: 'Enlarge' });
     expect(dictionaryEntry('th.zoomReset')).toEqual({ pt: 'Repor 100%', en: 'Reset 100%' });
     expect(dictionaryEntry('lightbox.zoomPortrait')).toEqual({ pt: 'Ampliar retrato', en: 'Enlarge portrait' });
