@@ -24,6 +24,7 @@ import {
   writeGuided,
   writeSlot,
   type CampaignSlotId,
+  type RecoveryTarget,
   type LoadGuidedResult,
   type LoadSlotResult,
 } from './sim/persist';
@@ -64,6 +65,7 @@ import { TheatreView } from './ui/TheatreView';
 import { theatreProfileFor } from './content/era1961/theatre';
 import { ReportView } from './ui/ReportView';
 import { Modal } from './ui/Modal';
+import { ErrorBoundary } from './ui/ErrorBoundary';
 import { SavesModal } from './ui/SavesModal';
 import { I18nProvider, translate, type I18nKey, type Lang } from './i18n';
 import { FONT_SCALE_DEFAULT, atMaxFontScale, atMinFontScale, clampFontScale, stepFontScale } from './ui/textScale';
@@ -293,6 +295,7 @@ export default function App() {
     const prev = telemetryPrevRef.current;
     telemetryPrevRef.current = state;
     const now = Date.now();
+    const phaseStartedAt = telemetryPhaseStartRef.current;
     const guided = Boolean(state.guided);
     if (!prev) {
       if (state.phase !== 'start') {
@@ -389,8 +392,7 @@ export default function App() {
             };
           })
         : [];
-      const turnDurationMs =
-        telemetryPhaseStartRef.current.turn === rep.turn ? now - telemetryPhaseStartRef.current.t : undefined;
+      const turnDurationMs = phaseStartedAt.turn === rep.turn ? now - phaseStartedAt.t : undefined;
       track('turn_resolved', {
         turn: rep.turn,
         reportTitle: rep.title,
@@ -1192,25 +1194,30 @@ export default function App() {
       {liveMessage}
     </div>
   );
+  const recoveryTarget: RecoveryTarget | undefined = state.phase === 'start' || atMenu
+    ? undefined
+    : { mode: state.guided ? 'guided' : 'campaign', slot: activeSlot };
 
   if (state.phase === 'start' || atMenu) {
     return (
       <I18nProvider lang={settings.lang}>
-        {liveRegion}
-        <StartScreen
-          hasSave={saved !== null}
-          hasGuidedSave={guidedSaved !== null}
-          saveNotices={saveNotice}
-          onNew={requestNewGame}
-          onContinue={continueGame}
-          onGuided={startGuided}
-          onOpenSaves={openSaves}
-          onOpenArchive={() => openArchive(null)}
-          onOpenSettings={openSettings}
-          onOpenHelp={openHelp}
-          onOpenCredits={openCredits}
-        />
-        {overlays}
+        <ErrorBoundary resetTarget={recoveryTarget}>
+          {liveRegion}
+          <StartScreen
+            hasSave={saved !== null}
+            hasGuidedSave={guidedSaved !== null}
+            saveNotices={saveNotice}
+            onNew={requestNewGame}
+            onContinue={continueGame}
+            onGuided={startGuided}
+            onOpenSaves={openSaves}
+            onOpenArchive={() => openArchive(null)}
+            onOpenSettings={openSettings}
+            onOpenHelp={openHelp}
+            onOpenCredits={openCredits}
+          />
+          {overlays}
+        </ErrorBoundary>
       </I18nProvider>
     );
   }
@@ -1220,6 +1227,7 @@ export default function App() {
 
   return (
     <I18nProvider lang={settings.lang}>
+    <ErrorBoundary resetTarget={recoveryTarget}>
     <div className={`app app-${state.phase}${journalOpen ? ' app-with-journal' : ''}${railVisible ? ' app-with-rail' : ''}`}>
       <a className="skip-link" href="#main-content">
         {tr('a11y.skip')}
@@ -1295,6 +1303,7 @@ export default function App() {
         </div>
       )}
     </div>
+    </ErrorBoundary>
     </I18nProvider>
   );
 }

@@ -126,6 +126,7 @@ export interface SceneBlock {
   kind?: 'narrator' | 'speech' | 'document' | 'report';
   /** Portrait key (people) or place key shown alongside the block. */
   portrait?: string;
+  introEntryId?: string;
   /** Optional condition: block only appears when it returns true for the current state. */
   when?: (s: GameState) => boolean;
 }
@@ -158,6 +159,7 @@ export interface OperationDef {
   extraCivDead: number;
   extraGuerDead: number;
   flag?: string;
+  oneShot?: boolean;
   note: string;
   requires?: {
     axis?: Partial<Record<DoctrineAxis, number>>;
@@ -213,6 +215,29 @@ export function stepContingente(current: number, delta: number): number {
   return isValidContingente(next) ? next : current;
 }
 
+export const TAX_PRESETS = ['reduced', 'current', 'increased'] as const;
+
+export type TaxPreset = (typeof TAX_PRESETS)[number];
+
+export interface TaxPolicy {
+  companies: TaxPreset;
+  population: TaxPreset;
+}
+
+export function isTaxPolicy(value: unknown): value is TaxPolicy {
+  if (typeof value !== 'object' || value === null) return false;
+  const policy = value as Record<string, unknown>;
+  const keys = Object.keys(policy);
+  return (
+    keys.length === 2 &&
+    keys.every((key) => key === 'companies' || key === 'population') &&
+    typeof policy.companies === 'string' &&
+    TAX_PRESETS.includes(policy.companies as TaxPreset) &&
+    typeof policy.population === 'string' &&
+    TAX_PRESETS.includes(policy.population as TaxPreset)
+  );
+}
+
 export interface Orders {
   /** requestId → chosen option id for every request presented this quarter. */
   answers: Record<string, string>;
@@ -222,6 +247,7 @@ export interface Orders {
   operacoes: string[];
   /** Optional operation plans for operations that have a theatre profile; omitted = historical plan. */
   opPlans?: Record<string, OperationPlan>;
+  nextTaxPolicy?: TaxPolicy;
 }
 
 export interface InboxItem {
@@ -306,4 +332,6 @@ export interface GameState {
   theatreQueue: TheatreCue[];
   /** Guided mode ("A História Original"): fixed historical decisions, no choices, no alternative events. */
   guided?: boolean;
+  taxPolicy?: TaxPolicy;
+  turnOpeningEconomy?: number;
 }

@@ -326,7 +326,7 @@ function randomPrecRunWithSnapshot(seed: number): { at34: string; final: string 
     o.doutrina = randomShares(['mobilidade', 'ocupacao', 'psicossocial']) as Orders['doutrina'];
     const { OPERATIONS, operationAvailable } = opsMod;
     const tropas = s.theatres.angola.tropas + o.contingente;
-    const avail = OPERATIONS.filter((op) => operationAvailable(op, s.turn, tropas, s.flags, o));
+    const avail = OPERATIONS.filter((op) => operationAvailable(op, s.turn, tropas, s.flags, o, s.operationProgress));
     const max = Math.min(2, avail.length);
     const want = max > 0 ? randomInt(max) : 0;
     for (let i = 0; i < want; i++) o.operacoes.push(avail[i].id);

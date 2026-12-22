@@ -24,7 +24,7 @@ export const PREC_REQUESTS: RequestDef[] = [
     title: 'O PCP no Governo provisório?',
     summary: 'Decidir se o primeiro Governo provisório inclui ministros comunistas.',
     letter: [
-      'Senhor Presidente, a revolução tem de se governar. O Partido Comunista exige entrar no Governo; parte do MFA e das ruas apoia-o, mas os militares moderados e a Igreja vêem nisso a porta aberta à subversão.',
+      'Senhor Presidente, a revolução tem de se governar. O Partido Comunista exige entrar no Governo; parte do MFA e das ruas apoia-o, mas os militares moderados e a Igreja veem nisso a porta aberta à subversão.',
       'Incluir o PCP dá à revolução uma base operária e evita que os comunistas fiquem como oposição permanente. Excluí-lo tranquiliza o centro e a direita, mas atira para a rua quem tem a maior organização do País.',
     ],
     options: [
@@ -536,7 +536,7 @@ export const PREC_REQUESTS: RequestDef[] = [
     summary: 'Consolidar o regime com eleições livres ou manter a tutela militar e uma Presidência forte.',
     letter: [
       'Senhor Presidente, a 25 de Abril de 1976 podemos decidir se fecha o ciclo aberto em 1961 com eleições legislativas livres ou com um novo adiamento do sufrágio. O País está cansado de revoluções e de bombas; quer votar e quer ver o Governo respeitar o voto.',
-      'Há quem proponha manter o Conselho da Revolução como tutela militar, e quem queira um Presidente forte com poderes excepcionais. A escolha decide se a democracia portuguesa nasce inteira ou tutelada.',
+      'Há quem proponha manter o Conselho da Revolução como tutela militar, e quem queira um Presidente forte com poderes excecionais. A escolha decide se a democracia portuguesa nasce inteira ou tutelada.',
     ],
     options: [
       {

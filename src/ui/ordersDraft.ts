@@ -2,6 +2,7 @@ import {
   BRANCH_KEYS,
   CONTINGENTE_STEP,
   DOCTRINE_AXES,
+  isTaxPolicy,
   isValidContingente,
   type BranchId,
   type DoctrineAxis,
@@ -10,8 +11,8 @@ import {
   type OperationPlan,
   type Orders,
 } from '../sim/types';
-import { emptyOrders, MAX_TROPAS_ANGOLA, PERCENT_STEP, PREC_START_TURN } from '../sim/engine';
-import { MAX_OPERATIONS, OPERATIONS } from '../content/era1961/operations';
+import { emptyOrders, MAX_TROPAS_ANGOLA, nextTaxPolicyFor, PERCENT_STEP, PREC_START_TURN, taxPolicyFor } from '../sim/engine';
+import { MAX_OPERATIONS, OPERATIONS, operationBlockedReason } from '../content/era1961/operations';
 import { requestsForTurn } from '../content/era1961/requests';
 import { theatreProfileFor } from '../content/era1961/theatre';
 
@@ -121,7 +122,17 @@ export function sanitizeOrders(raw: unknown, state: GameState): Orders | null {
   if (Array.isArray(raw.operacoes)) {
     for (const id of raw.operacoes) {
       if (typeof id !== 'string' || operacoes.includes(id) || operacoes.length >= MAX_OPERATIONS) continue;
-      if (!opsThisTurn.some((o) => o.id === id)) continue;
+      const op = opsThisTurn.find((candidate) => candidate.id === id);
+      if (!op) continue;
+      const reason = operationBlockedReason(
+        op,
+        state.turn,
+        state.theatres.angola.tropas + contingente,
+        state.flags,
+        { ramos, doutrina },
+        state.operationProgress,
+      );
+      if (reason) continue;
       operacoes.push(id);
     }
   }
@@ -134,7 +145,8 @@ export function sanitizeOrders(raw: unknown, state: GameState): Orders | null {
     opPlans[id] = sanitizePlan(plansRaw[id], profile) ?? profile.historicalPlan;
   }
 
-  return { answers, contingente, ramos, doutrina, operacoes, opPlans };
+  const nextTaxPolicy = isTaxPolicy(raw.nextTaxPolicy) ? raw.nextTaxPolicy : undefined;
+  return { answers, contingente, ramos, doutrina, operacoes, opPlans, ...(nextTaxPolicy ? { nextTaxPolicy } : {}) };
 }
 
 export function loadOrdersDraft(
@@ -233,6 +245,9 @@ export function isDefaultOrders(orders: Orders, state: GameState): boolean {
   if (Object.keys(orders.answers).length > 0) return false;
   if (state.turn >= PREC_START_TURN) return true;
   if (orders.contingente !== 0 || orders.operacoes.length > 0) return false;
+  const activeTaxPolicy = taxPolicyFor(state);
+  const nextTaxPolicy = nextTaxPolicyFor(state, orders);
+  if (nextTaxPolicy.companies !== activeTaxPolicy.companies || nextTaxPolicy.population !== activeTaxPolicy.population) return false;
   const base = emptyOrders();
   for (const key of BRANCH_KEYS) if (orders.ramos[key] !== base.ramos[key]) return false;
   for (const key of DOCTRINE_AXES) if (orders.doutrina[key] !== base.doutrina[key]) return false;

@@ -320,7 +320,7 @@ function playFull(label: string, p: ProfileSim, seed = 1961) {
     if (t < PREC_START_TURN) {
       o.contingente = p.contingente ? p.contingente(t, s) : 0;
       const tropas = s.theatres.angola.tropas + o.contingente;
-      const avail = OPERATIONS.filter(op => operationAvailable(op, t, tropas, s.flags, o));
+      const avail = OPERATIONS.filter(op => operationAvailable(op, t, tropas, s.flags, o, s.operationProgress));
       if (p.ops === 'all') { for (const op of avail) if (o.operacoes.length < 2) o.operacoes.push(op.id); }
       else if (p.ops === 'historical') {
         for (const id of ['op_norte','op_fronteira','op_aldeamentos','op_guine_patrulhas','op_tridente','op_aguia','op_grifo','op_tete','op_mar_verde','op_no_gordio']) {

@@ -711,7 +711,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
             portrait: 'deslandes',
             paragraphs: [
               'Senhor Presidente, o posto médico de Uíge abriu com um enfermeiro, uma parteira e duzentas consultas no primeiro mês. Duas escolas rurais começaram as aulas debaixo de telha nova.',
-              'Os sobas das sanzalas vizinhas vieram trazer-me galinhas e milho. Não é votos: é a primeira vez que eles vêem o Estado a fazer alguma coisa por eles.',
+              'Os sobas das sanzalas vizinhas vieram trazer-me galinhas e milho. Não é votos: é a primeira vez que eles veem o Estado a fazer alguma coisa por eles.',
             ],
           },
         },
@@ -914,7 +914,7 @@ const ERA1961_REQUESTS: RequestDef[] = [
     title: 'Uma carta do meu filho',
     summary: 'Responder publicamente às cartas das mães dos soldados.',
     letter: [
-      'Senhor Presidente, o meu Manuel escreve-me de Angola que os rapazes lêem os jornais e não encontram uma palavra sobre eles. As mães de Coimbra perguntam-me se o senhor as ouve.',
+      'Senhor Presidente, o meu Manuel escreve-me de Angola que os rapazes leem os jornais e não encontram uma palavra sobre eles. As mães de Coimbra perguntam-me se o senhor as ouve.',
       'Peço-lhe uma coisa que não custa dinheiro: que fale ao País dos soldados que estão em África — e não só dos que voltam.',
     ],
     options: [

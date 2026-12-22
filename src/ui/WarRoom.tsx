@@ -16,19 +16,27 @@ import {
   CONTINGENTE_UNIT_COST,
   emptyOrders,
   estimatedReservesAfter,
+  fiscalMeterEffects,
+  fiscalRevenue,
+  fiscalSentimentEffects,
   forecastOperationContext,
+  nextTaxPolicyFor,
+  openingEconomyFor,
   operationCosts,
   requestCommitment,
   reserveBridgeForTurn,
+  taxPolicyFor,
   troopUpkeepCost,
   validateOrders,
 } from '../sim/engine';
 import { MAX_OPERATIONS, OPERATIONS, operationBlockedReason, requirementText } from '../content/era1961/operations';
 import { requestsForTurn } from '../content/era1961/requests';
 import { TURN_INFO } from '../content/era1961/briefings';
+import { ERA1961_SENTIMENTS } from '../content/era1961/sentiments';
 import { sfx } from '../audio';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
+import { followElement } from './scrollFollow';
 import {
   applyWarRoomPreset,
   defaultMix,
@@ -48,7 +56,7 @@ import {
   planTreasuryCost,
   validateOperationPlan,
 } from '../sim/theatre';
-import type { FundingSource, IntelLevel, OperationPlan } from '../sim/types';
+import { TAX_PRESETS, type FundingSource, type IntelLevel, type OperationPlan, type TaxPolicy, type TaxPreset } from '../sim/types';
 import { deriveStrategicMap } from '../sim/strategicMap';
 import { MapLauncher, mapBandLabel, THEATRE_IDS, theatreDisplayName } from './StrategicMap';
 import { turnInfoInLang } from './turnLabels';
@@ -83,15 +91,24 @@ function signedAmount(n: number): string {
   return `${n < 0 ? '−' : '+'}${fmt(Math.abs(n))}`;
 }
 
+function signedDecimal(n: number, lang: 'pt' | 'en'): string {
+  const value = Math.abs(n).toLocaleString(lang === 'pt' ? 'pt-PT' : 'en-GB', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  return `${n < 0 ? '−' : '+'}${value}`;
+}
+
 export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChange }: WarRoomProps) {
   const { lang, t } = useI18n();
   const planErrorLabel = (reason: string): string => {
     const key = PLAN_ERROR_KEYS[reason];
     return key ? t(key) : reason;
   };
-  const [orders, setOrders] = useState<Orders>(() =>
-    draftScope ? loadOrdersDraft(undefined, draftScope, state) ?? emptyOrders() : emptyOrders(),
-  );
+  const [orders, setOrders] = useState<Orders>(() => {
+    const restored = draftScope ? loadOrdersDraft(undefined, draftScope, state) : null;
+    return { ...(restored ?? emptyOrders()), nextTaxPolicy: restored?.nextTaxPolicy ?? taxPolicyFor(state) };
+  });
   const [fineTuneOpen, setFineTuneOpen] = useState(false);
   const [step, setStep] = useState<1 | 2>(1);
   const tabRequestsRef = useRef<HTMLButtonElement>(null);
@@ -113,6 +130,20 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
   const answeredCount = turnRequests.filter((r) => Boolean(orders.answers[r.id])).length;
   const errors = validateOrders(state, orders);
   const reservesAfter = estimatedReservesAfter(state, orders);
+  const activeTaxPolicy = taxPolicyFor(state);
+  const nextTaxPolicy = nextTaxPolicyFor(state, orders);
+  const taxChanged =
+    activeTaxPolicy.companies !== nextTaxPolicy.companies || activeTaxPolicy.population !== nextTaxPolicy.population;
+  const currentRevenue = baseNet(state);
+  const councilBaselineRevenue = fiscalRevenue(state.meters.economia, activeTaxPolicy, state.flags);
+  const nextRevenue = fiscalRevenue(state.meters.economia, nextTaxPolicy, state.flags);
+  const policyRevenueDelta = nextRevenue - councilBaselineRevenue;
+  const revenueEconomy = openingEconomyFor(state);
+  const fiscalMeters = Object.entries(fiscalMeterEffects(nextTaxPolicy));
+  const fiscalSentiments = Object.entries(fiscalSentimentEffects(nextTaxPolicy)).flatMap(([id, value]) => {
+    const definition = ERA1961_SENTIMENTS.sentiments.find((sentiment) => sentiment.id === id);
+    return definition ? [{ id, value, label: lang === 'pt' ? definition.name : definition.nameEn }] : [];
+  });
   const tropasAfter = ang.tropas + orders.contingente;
   const fit = mixFit(orders.ramos, orders.doutrina);
   const fitLabel =
@@ -131,13 +162,18 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
     (bridge.delayedConsequences !== 0 || bridge.sceneDecisions !== 0 || bridge.other !== 0);
 
   const opsThisTurn = useMemo(
-    () => OPERATIONS.filter((o) => state.turn >= o.fromTurn && state.turn <= o.toTurn),
-    [state.turn],
+    () => OPERATIONS.filter((o) =>
+      (state.turn >= o.fromTurn && state.turn <= o.toTurn) || state.operationProgress[o.id]?.status === 'emCurso',
+    ),
+    [state.turn, state.operationProgress],
   );
 
   const goToStep = (next: 1 | 2, focusTab = false) => {
     setStep(next);
-    if (focusTab) (next === 1 ? tabRequestsRef : tabForcesRef).current?.focus();
+    if (focusTab) (next === 1 ? tabRequestsRef : tabForcesRef).current?.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
+      followElement(document.getElementById(next === 1 ? 'wr-panel-requests' : 'wr-panel-forces'), 'start');
+    });
   };
 
   const onStepKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -149,6 +185,14 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
 
   const setAnswer = (requestId: string, optionId: string) => {
     setOrders((prev) => ({ ...prev, answers: { ...prev.answers, [requestId]: optionId } }));
+  };
+
+  const setTaxPolicy = (sector: keyof TaxPolicy, preset: TaxPreset) => {
+    sfx('tick');
+    setOrders((prev) => ({
+      ...prev,
+      nextTaxPolicy: { ...nextTaxPolicyFor(state, prev), [sector]: preset },
+    }));
   };
 
   const setContingente = (delta: number) => {
@@ -319,7 +363,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
                 </>
               )}
               <div><dt>{t('wr.resStart')}</dt><dd>{fmt(state.reservas)}</dd></div>
-              <div><dt>{t('wr.net')}{state.flags.impostoTransaccoes === true ? t('wr.netIT') : ''}</dt><dd className="pos">+{fmt(baseNet(state))}</dd></div>
+              <div><dt>{t('wr.net')} ({t('wr.netEconomy')} {Math.round(revenueEconomy)}){state.flags.impostoTransaccoes === true ? t('wr.netIT') : ''}</dt><dd className="pos" data-testid="current-revenue">+{fmt(currentRevenue)}</dd></div>
               <div><dt>{t('wr.budgetAnsweredLabel')} ({answeredCount})</dt><dd className="neg">−{fmt(committed)}</dd></div>
               <div><dt>{t('wr.budgetContingenteLabel')} ({orders.contingente} {t('wr.thousandMen')} × {CONTINGENTE_UNIT_COST})</dt><dd className="neg">−{fmt(contingenteCost)}</dd></div>
               <div><dt>{t('wr.budgetUpkeepLabel')} ({tropasAfter} {t('wr.thousandMenShort')}, {t('wr.progressive')})</dt><dd className="neg">−{fmt(upkeep)}</dd></div>
@@ -340,6 +384,78 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
               <p className="warn-line" role="status" aria-live="polite">{t('wr.warnNegative')}</p>
             )}
           </section>
+
+          <details
+            className="panel fiscal-policy"
+            data-testid="fiscal-policy"
+            data-tax-changed={taxChanged}
+            data-current-revenue={currentRevenue}
+            data-next-revenue={nextRevenue}
+            data-policy-delta={policyRevenueDelta}
+            data-opening-economy={revenueEconomy}
+            data-council-economy={state.meters.economia}
+            onToggle={(event) => {
+              const panel = event.currentTarget;
+              if (panel.open) requestAnimationFrame(() => followElement(panel, 'start'));
+            }}
+          >
+            <summary className="fiscal-summary">
+              <span>{t('wr.taxTitle')}</span>
+              <strong>
+                {t('wr.taxSector.companies')}: {t(`wr.tax.${nextTaxPolicy.companies}` as I18nKey)} ·{' '}
+                {t('wr.taxSector.population')}: {t(`wr.tax.${nextTaxPolicy.population}` as I18nKey)}
+              </strong>
+            </summary>
+            <div className="fiscal-policy-body">
+              <p className="panel-lead">{t('wr.taxDelay')}</p>
+              {(['companies', 'population'] as const).map((sector) => (
+                <div className="fiscal-group" key={sector}>
+                  <span className="fiscal-group-label" id={`fiscal-${sector}-label`}>{t(`wr.taxSector.${sector}` as I18nKey)}</span>
+                  <div className="fiscal-options" role="group" aria-labelledby={`fiscal-${sector}-label`}>
+                    {TAX_PRESETS.map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        className={`fiscal-option ${nextTaxPolicy[sector] === preset ? 'is-selected' : ''}`}
+                        aria-pressed={nextTaxPolicy[sector] === preset}
+                        data-testid={`tax-${sector}-${preset}`}
+                        onClick={() => setTaxPolicy(sector, preset)}
+                      >
+                        {t(`wr.tax.${preset}` as I18nKey)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <div className="fiscal-forecast" aria-live="polite" data-testid="fiscal-forecast">
+                <p data-testid="fiscal-next-revenue">
+                  <strong>{t('wr.taxNextRevenue')}:</strong> {fmt(nextRevenue)} {t('unit.thousandContos')}
+                </p>
+                <p data-testid="fiscal-policy-delta">
+                  <strong>{t('wr.taxPolicyDelta')}:</strong> {signedAmount(policyRevenueDelta)}
+                </p>
+                <p>{t('wr.taxEstimateNote')}</p>
+                {state.flags.impostoTransaccoes === true && <p>{t('wr.taxLegacyIT')}</p>}
+                <h3>{t('wr.taxEffects')}</h3>
+                {fiscalMeters.length > 0 || fiscalSentiments.length > 0 ? (
+                  <ul className="fiscal-effects">
+                    {fiscalMeters.map(([key, value]) => (
+                      <li key={key} data-fiscal-meter={key}>
+                        {t(`m.${key}` as I18nKey)} <strong>{signedDecimal(value, lang)}</strong>
+                      </li>
+                    ))}
+                    {fiscalSentiments.map(({ id, value, label }) => (
+                      <li key={id} data-fiscal-sentiment={id}>
+                        {label} <strong>{signedDecimal(value, lang)}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p data-testid="fiscal-no-effects">{t('wr.taxNoEffects')}</p>
+                )}
+              </div>
+            </div>
+          </details>
 
           <section className="panel requests-panel" aria-label={t('wr.requests')}>
             <header className="panel-head">
@@ -367,7 +483,16 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
                     </div>
                     <h3 className="request-title">{rq.title}</h3>
                     <p className="request-summary">{rq.summary}</p>
-                    <details className="request-letter-details" data-testid={`request-letter-${req.id}`}>
+                    <details
+                      className="request-letter-details"
+                      data-testid={`request-letter-${req.id}`}
+                      onToggle={(event) => {
+                        const letter = event.currentTarget.querySelector<HTMLElement>('.request-letter');
+                        if (event.currentTarget.open && letter) {
+                          requestAnimationFrame(() => followElement(letter, 'start'));
+                        }
+                      }}
+                    >
                       <summary className="request-letter-summary">{t('wr.readLetter')}</summary>
                       <div className="request-letter">
                         {rq.letter.map((p, i) => (
@@ -757,11 +882,31 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
                 <div className="ops-list">
                   {opsThisTurn.map((op) => {
                     const loc = opInLang(op, lang);
-                    const blocked = operationBlockedReason(op, state.turn, tropasAfter, state.flags, orders);
+                    const progress = state.operationProgress[op.id];
+                    const blocked = operationBlockedReason(op, state.turn, tropasAfter, state.flags, orders, state.operationProgress);
                     const selected = orders.operacoes.includes(op.id);
                     const maxed = !selected && orders.operacoes.length >= MAX_OPERATIONS;
                     const disabled = !selected && (blocked !== null || maxed);
-                    const blockedEn = blocked ? blocked.replace('Fora do período disponível', 'Outside the available period').replace(/^Requer (.+) mil homens em Angola$/, 'Requires $1k men in Angola').replace(/^Requer (.+)$/, 'Requires $1') : blocked;
+                    const blockedEn = blocked
+                      ? blocked === 'Operação em curso'
+                        ? 'Operation in progress'
+                        : blocked === 'Já foi lançada'
+                          ? 'Already launched'
+                          : blocked.replace('Fora do período disponível', 'Outside the available period').replace(/^Requer (.+) mil homens em Angola$/, 'Requires $1k men in Angola').replace(/^Requer (.+)$/, 'Requires $1')
+                      : blocked;
+                    const statusNote = progress?.status === 'emCurso'
+                      ? lang === 'en'
+                        ? 'In progress — further phases are automatic; no new authorisation or payment.'
+                        : 'Em curso — as fases seguintes são automáticas; não requer nova autorização nem pagamento.'
+                      : op.oneShot && progress?.status === 'concluida'
+                        ? lang === 'en'
+                          ? 'Concluded — cannot be repeated.'
+                          : 'Concluída — não pode ser repetida.'
+                        : !blocked && progress?.status === 'concluida'
+                          ? lang === 'en'
+                            ? 'Available to renew — new authorisation and cost.'
+                            : 'Disponível para renovar — nova autorização e custo.'
+                          : null;
                     return (
                       <button
                         key={op.id}
@@ -782,21 +927,21 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
                         <p>{loc.blurb}</p>
                         <span className="op-req">{lang === 'en' ? 'Requirements' : 'Requisitos'}: {requirementTextInLang(op, lang, requirementText)}</span>
                         <span className="op-note">
-                          {lang === 'en'
-                            ? selected
-                              ? 'Authorised — click to withdraw.'
-                              : blocked
-                                ? `Unavailable: ${blockedEn}.`
+                          {statusNote ?? (lang === 'en'
+                            ? blocked
+                              ? `Unavailable: ${blockedEn}.`
+                              : selected
+                                ? 'Authorised — click to withdraw.'
                                 : maxed
                                   ? `Limit of ${MAX_OPERATIONS} operations per quarter reached.`
                                   : 'Available.'
-                            : selected
-                              ? 'Autorizada — clique para retirar.'
-                              : blocked
-                                ? `Indisponível: ${blocked}.`
+                            : blocked
+                              ? `Indisponível: ${blocked}.`
+                              : selected
+                                ? 'Autorizada — clique para retirar.'
                                 : maxed
                                   ? `Limite de ${MAX_OPERATIONS} operações por trimestre atingido.`
-                                  : 'Disponível.'}
+                                  : 'Disponível.')}
                         </span>
                       </button>
                     );

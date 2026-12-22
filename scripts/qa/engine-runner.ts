@@ -103,7 +103,7 @@ export function runProfile(p: Profile): RunSummary {
             !['op_norte', 'op_fronteira', 'op_aldeamentos', 'op_guine_patrulhas', 'op_tridente', 'op_aguia', 'op_grifo', 'op_africanizacao', 'op_tete'].includes(op.id)
           )
             continue;
-          if (operationAvailable(op, t, tAfter, s.flags, o)) o.operacoes.push(op.id);
+          if (operationAvailable(op, t, tAfter, s.flags, o, s.operationProgress)) o.operacoes.push(op.id);
         }
       }
     }

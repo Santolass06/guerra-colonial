@@ -104,7 +104,7 @@ const profiles: Profile[] = [
       const mk = mkOrders(s, { answers: baseAnswers(s, GRANT_FIRST), contingente: cont, doutrina: { mobilidade: t<3?60:10, ocupacao: t<3?20:80, psicossocial: t<3?20:10 }, ramos: { exercito: 70, forcaAerea: 20, fuzileiros: 10 } });
       for (const id of ['op_norte','op_fronteira','op_aldeamentos','op_guine_patrulhas','op_tridente','op_aguia','op_grifo','op_tete','op_mar_verde','op_no_gordio']) {
         const op = OPERATIONS.find(o => o.id === id)!;
-        if (operationAvailable(op, t, tAfter, s.flags, mk) && ops.length < 2) ops.push(id);
+        if (operationAvailable(op, t, tAfter, s.flags, mk, s.operationProgress) && ops.length < 2) ops.push(id);
       }
       return { ...mk, operacoes: ops };
     },
@@ -116,7 +116,7 @@ const profiles: Profile[] = [
       const mk = mkOrders(s, { answers: baseAnswers(s, GRANT_FIRST), contingente: cont, doutrina: { mobilidade: 0, ocupacao: 100, psicossocial: 0 }, ramos: { exercito: 100, forcaAerea: 0, fuzileiros: 0 } });
       const tAfter = s.theatres.angola.tropas + cont;
       const ops: string[] = [];
-      for (const op of OPERATIONS) if (operationAvailable(op, t, tAfter, s.flags, mk) && ops.length < 2) ops.push(op.id);
+      for (const op of OPERATIONS) if (operationAvailable(op, t, tAfter, s.flags, mk, s.operationProgress) && ops.length < 2) ops.push(op.id);
       return { ...mk, operacoes: ops };
     },
   },
@@ -126,7 +126,7 @@ const profiles: Profile[] = [
       const mk = mkOrders(s, { answers: baseAnswers(s, GRANT_FIRST), contingente: 0, doutrina: { mobilidade: 0, ocupacao: 100, psicossocial: 0 }, ramos: { exercito: 100, forcaAerea: 0, fuzileiros: 0 } });
       const tAfter = s.theatres.angola.tropas;
       const ops: string[] = [];
-      for (const op of OPERATIONS) if (operationAvailable(op, t, tAfter, s.flags, mk) && ops.length < 2) ops.push(op.id);
+      for (const op of OPERATIONS) if (operationAvailable(op, t, tAfter, s.flags, mk, s.operationProgress) && ops.length < 2) ops.push(op.id);
       return { ...mk, operacoes: ops };
     },
   },
@@ -137,7 +137,7 @@ const profiles: Profile[] = [
       const mk = mkOrders(s, { answers: baseAnswers(s, CHEAPEST), contingente: cont, doutrina: { mobilidade: 0, ocupacao: 100, psicossocial: 0 }, ramos: { exercito: 100, forcaAerea: 0, fuzileiros: 0 } });
       const tAfter = s.theatres.angola.tropas + cont;
       const ops: string[] = [];
-      for (const op of OPERATIONS) if (operationAvailable(op, t, tAfter, s.flags, mk) && ops.length < 2) ops.push(op.id);
+      for (const op of OPERATIONS) if (operationAvailable(op, t, tAfter, s.flags, mk, s.operationProgress) && ops.length < 2) ops.push(op.id);
       return { ...mk, operacoes: ops };
     },
   },

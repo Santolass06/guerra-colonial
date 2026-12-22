@@ -47,6 +47,7 @@ import {
   writeSlot,
 } from '../src/sim/persist';
 import type { GameState, Orders } from '../src/sim/types';
+import { ErrorBoundary } from '../src/ui/ErrorBoundary';
 import { answerRequestsCompatibly } from '../scripts/qa/order-compatibility';
 
 class MemoryStorage implements Storage {
@@ -719,5 +720,46 @@ describe('epilogue summary', () => {
     expect(summary.endingTitle).toBeTruthy();
     expect(summary.endingTitleEn).toBeTruthy();
     expect(summary.reserves).toBe(s.reservas);
+  });
+});
+
+describe('ErrorBoundary recovery reset', () => {
+  beforeEach(() => {
+    vi.stubGlobal('window', { location: { reload: vi.fn() } });
+  });
+
+  it('deletes only the guided save in guided mode', () => {
+    expect(writeSlot('slot2', playTo('briefing'))).toBe(true);
+    expect(writeGuided(guidedState())).toBe(true);
+    setActiveSlot('slot2');
+    const boundary = new ErrorBoundary({ children: null, resetTarget: { mode: 'guided', slot: 'slot2' } });
+    (boundary as unknown as { reset: () => void }).reset();
+    expect(loadGuided().status).toBe('empty');
+    expect(loadSlot('slot2').status).toBe('ok');
+    expect(quarantineList().map((entry) => entry.key)).toEqual([GUIDED_SAVE_KEY]);
+    expect(window.location.reload).toHaveBeenCalledOnce();
+  });
+
+  it('deletes only the selected campaign slot in campaign mode', () => {
+    expect(writeSlot('slot1', playTo('briefing'))).toBe(true);
+    expect(writeSlot('slot2', playTo('briefing'))).toBe(true);
+    expect(writeGuided(guidedState())).toBe(true);
+    setActiveSlot('slot2');
+    const boundary = new ErrorBoundary({ children: null, resetTarget: { mode: 'campaign', slot: 'slot2' } });
+    (boundary as unknown as { reset: () => void }).reset();
+    expect(loadSlot('slot2').status).toBe('empty');
+    expect(loadSlot('slot1').status).toBe('ok');
+    expect(loadGuided().status).toBe('ok');
+    expect(quarantineList().map((entry) => entry.key)).toEqual([SLOT_KEYS.slot2]);
+  });
+
+  it('never deletes a save when no recovery target is available', () => {
+    expect(writeSlot('slot1', playTo('briefing'))).toBe(true);
+    expect(writeGuided(guidedState())).toBe(true);
+    const boundary = new ErrorBoundary({ children: null });
+    (boundary as unknown as { reset: () => void }).reset();
+    expect(loadSlot('slot1').status).toBe('ok');
+    expect(loadGuided().status).toBe('ok');
+    expect(quarantineList()).toEqual([]);
   });
 });

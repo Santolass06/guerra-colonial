@@ -1,0 +1,128 @@
+[
+  {
+    "legacy": "perspectiv",
+    "replacement": "perspetiv",
+    "source": "https://dicionario.priberam.org/pt-pt/perspetiva",
+    "note": "Priberam marks perspetiva for Portugal and perspectiva for Brazil."
+  },
+  {
+    "legacy": "excepc",
+    "replacement": "excec",
+    "source": "https://dicionario.priberam.org/pt-pt/excecional https://dicionario.priberam.org/pt-pt/excecionalmente",
+    "note": "Portugal uses the excecional family. The stem does not match excepção/excepções, which Priberam retains for Portugal."
+  },
+  {
+    "legacy": "aspect",
+    "replacement": "aspet",
+    "source": "https://dicionario.priberam.org/pt-pt/aspeto",
+    "note": "Priberam marks aspeto for Portugal and aspecto for Brazil."
+  },
+  {
+    "legacy": "sub-sector",
+    "replacement": "subsector",
+    "source": "https://dicionario.priberam.org/pt-pt/subsector",
+    "note": "Normalise the hyphenated pre-AO form to the Portugal spelling subsector."
+  },
+  {
+    "legacy": "sub-setor",
+    "replacement": "subsector",
+    "source": "https://dicionario.priberam.org/pt-pt/subsector",
+    "note": "Normalise the hyphenated Brazil-derived form to the Portugal spelling subsector."
+  },
+  {
+    "legacy": "subsetor",
+    "replacement": "subsector",
+    "source": "https://dicionario.priberam.org/pt-pt/subsector",
+    "note": "Priberam marks subsector for Portugal and subsetor for Brazil."
+  },
+  {
+    "legacy": "recep",
+    "replacement": "rece",
+    "source": "https://dicionario.priberam.org/pt-pt/receção https://dicionario.priberam.org/pt-pt/recetivo",
+    "note": "Portugal uses receção and recetivo; Brazil retains recepção and receptivo."
+  },
+  {
+    "legacy": "óptic",
+    "replacement": "ótic",
+    "source": "https://dicionario.priberam.org/pt-pt/ótico",
+    "note": "Priberam marks ótico for Portugal and óptico for Brazil; this does not alter óptimo, which Portugal retains."
+  },
+  {
+    "legacy": "vêem",
+    "replacement": "veem",
+    "source": "https://ciberduvidas.iscte-iul.pt/artigos/rubricas/acordo/o-que-nao-muda-com-o-acordo-ortografico-1990/1507",
+    "note": "Base K removes the accent from terminal -êem verb forms in Portugal and Brazil."
+  },
+  {
+    "legacy": "lêem",
+    "replacement": "leem",
+    "source": "https://ciberduvidas.iscte-iul.pt/artigos/rubricas/acordo/o-que-nao-muda-com-o-acordo-ortografico-1990/1507",
+    "note": "Base K removes the accent from terminal -êem verb forms in Portugal and Brazil."
+  },
+  {
+    "legacy": "dêem",
+    "replacement": "deem",
+    "source": "https://ciberduvidas.iscte-iul.pt/artigos/rubricas/acordo/o-que-nao-muda-com-o-acordo-ortografico-1990/1507",
+    "note": "Base K removes the accent from terminal -êem verb forms in Portugal and Brazil."
+  },
+  {
+    "legacy": "crêem",
+    "replacement": "creem",
+    "source": "https://ciberduvidas.iscte-iul.pt/artigos/rubricas/acordo/o-que-nao-muda-com-o-acordo-ortografico-1990/1507",
+    "note": "Base K removes the accent from terminal -êem verb forms in Portugal and Brazil."
+  },
+  {
+    "legacy": "relêem",
+    "replacement": "releem",
+    "source": "https://ciberduvidas.iscte-iul.pt/artigos/rubricas/acordo/o-que-nao-muda-com-o-acordo-ortografico-1990/1507",
+    "note": "Base K removes the accent from terminal -êem verb forms in Portugal and Brazil."
+  },
+  {
+    "legacy": "prevêem",
+    "replacement": "preveem",
+    "source": "https://ciberduvidas.iscte-iul.pt/artigos/rubricas/acordo/o-que-nao-muda-com-o-acordo-ortografico-1990/1507",
+    "note": "Base K removes the accent from terminal -êem verb forms in Portugal and Brazil."
+  },
+  {
+    "legacy": "heróic",
+    "replacement": "heroic",
+    "source": "https://dicionario.priberam.org/pt-pt/heroico https://www.flip.pt/Acordo-Ortografico/Texto/Base-IX-Da-acentuacao-grafica-das-paroxitonas/",
+    "note": "Apply the common post-AO90 paroxytone form heroico; no Portugal-specific retention is marked."
+  },
+  {
+    "legacy": "decep",
+    "replacement": "dece",
+    "source": "https://dicionario.priberam.org/pt-pt/dececionado https://dicionario.priberam.org/pt-pt/deceção",
+    "note": "Portugal uses dececionado and deceção; Brazil retains decepcionado and decepção."
+  },
+  {
+    "legacy": "percep",
+    "replacement": "perce",
+    "source": "https://dicionario.priberam.org/pt-pt/perceção https://dicionario.priberam.org/pt-pt/percetível",
+    "note": "Portugal uses perceção and percetível; Brazil retains percepção and perceptível."
+  },
+  {
+    "legacy": "concep",
+    "replacement": "conce",
+    "source": "https://dicionario.priberam.org/pt-pt/conceção https://dicionario.priberam.org/pt-pt/concetual",
+    "note": "Portugal uses conceção and concetual; Brazil retains concepção and conceptual."
+  },
+  {
+    "legacy": "intercep",
+    "replacement": "interce",
+    "source": "https://dicionario.priberam.org/pt-pt/interceção https://dicionario.priberam.org/pt-pt/intercetar",
+    "note": "Portugal uses interceção and intercetar; Brazil retains intercepção and interceptar."
+  },
+  {
+    "legacy": "respectiv",
+    "replacement": "respetiv",
+    "source": "https://dicionario.priberam.org/pt-pt/respetivo",
+    "note": "Use the Portugal form recorded at the source; do not apply the Brazil form."
+  },
+  {
+    "legacy": "detect",
+    "replacement": "detet",
+    "source": "https://dicionario.priberam.org/pt-pt/detetar",
+    "note": "Priberam marks detetar for Portugal and detectar for Brazil."
+  }
+]

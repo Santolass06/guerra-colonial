@@ -8,7 +8,6 @@ import { OP_GRADES, type OperationCallout } from '../src/sim/theatre';
 const MAP_IDS = ['angola_norte', 'cabo_delgado', 'conakry', 'guine', 'guine_como', 'tete_zambeze'];
 const CALLOUT_KINDS: OperationCallout['kind'][] = ['terreno', 'efectivo', 'baixas', 'data', 'fonte'];
 const DOC_REF = /^research\/history\/2026-12-16-operations-dossier\.md §(4\.\d+|5\.\d+)$/;
-const AO90 = /\b(objetiv\w*|ação|ações|atual\w*|ativid\w*|direto|direta|diretamente|diretor|projeto|projetos|exceção|exceções|setor|setores|contato|contatos|correto|correta|adotar|adotou|exato|exata|ótimo|ótima|efetiv\w*)\b/i;
 
 describe('theatre maps v2 — base maps and geometry', () => {
   it('defines exactly the six theatre base maps with 1000x640 viewBox, cartouche and honesty note', () => {
@@ -225,7 +224,6 @@ describe('phase narrative detail — situations and documented callouts across a
         expect(phase.situationPt?.trim().length, `${p.opId}/${phase.id} situationPt`).toBeGreaterThan(35);
         expect(phase.situationEn?.trim().length, `${p.opId}/${phase.id} situationEn`).toBeGreaterThan(35);
         expect(phase.situationPt, `${p.opId}/${phase.id} PT=EN`).not.toBe(phase.situationEn);
-        expect(phase.situationPt).not.toMatch(AO90);
         for (const grade of OP_GRADES) {
           expect(phase.situationPt, `${p.opId}/${phase.id} duplicates progress ${grade}`).not.toBe(phase.progress[grade]);
         }
@@ -261,7 +259,6 @@ describe('phase narrative detail — situations and documented callouts across a
           expect(c.textPt.trim().length, `${where} textPt`).toBeGreaterThan(30);
           expect(c.textEn.trim().length, `${where} textEn`).toBeGreaterThan(30);
           expect(c.textPt, `${where} PT=EN`).not.toBe(c.textEn);
-          expect(c.textPt, `${where} AO90`).not.toMatch(AO90);
           expect(c.sourceRef, `${where} sourceRef`).toMatch(DOC_REF);
           opCallouts++;
           total++;

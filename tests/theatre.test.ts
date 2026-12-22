@@ -641,6 +641,7 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
 
   it('runs Viriato as a public two-phase operation without duplicating the legacy Angola war baseline', () => {
     const state = stateAt(1);
+    const op = OPERATIONS.find((candidate) => candidate.id === 'op_norte')!;
     const viriatoOrders = { ...ordersFor(state, 'op_norte'), contingente: 10 };
     const baselineOrders = { ...ordersFor(state, null), contingente: 10 };
     expect(validateOrders(state, viriatoOrders)).toEqual([]);
@@ -674,6 +675,9 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(briefing2.turn).toBe(2);
 
     const s2 = { ...briefing2, phase: 'warroom' as const };
+    const duplicateOrders = ordersFor(s2, 'op_norte');
+    expect(validateOrders(s2, duplicateOrders)).toContain('Operação Viriato — reocupação do Norte: Operação em curso.');
+    expect(() => resolveTurn(s2, duplicateOrders)).toThrow('Operação em curso');
     const base2 = resolveTurn({ ...s2, operationProgress: {} }, ordersFor(s2, null)).state;
     const res2 = resolveTurn(s2, ordersFor(s2, null));
     expect(res2.state.flags.viriatoProclamada).toBe(true);
@@ -684,6 +688,7 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(res2.state.meters).toEqual(base2.meters);
     expect(res2.state.theatres).toEqual(base2.theatres);
     expect(res2.state.reservas).toBe(base2.reservas);
+    expect(operationBlockedReason(op, 2, 99, res2.state.flags, ordersFor(s2, null), res2.state.operationProgress)).toBe('Já foi lançada');
     expect(nextTheatreCue(afterReport(res2.state)).phase).toBe('briefing');
     expect(nextTheatreCue(afterReport(res2.state)).turn).toBe(3);
   });
@@ -1563,7 +1568,8 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(res.state.flags.fronteiraInterditada).toBeUndefined();
     expect(res.state.flags.fronteiraAtivaAte).toBeUndefined();
     expect(res.state.theatres.angola.controlo).toBeGreaterThan(base.state.theatres.angola.controlo);
-    expect(operationBlockedReason(op, 4, 99, res.state.flags, ordersFor(state, null))).toBe('Já foi lançada');
+    expect(operationBlockedReason(op, 4, 99, res.state.flags, ordersFor(state, null), res.state.operationProgress)).toBe('Operação em curso');
+    expect(operationBlockedReason(op, 4, 99, res.state.flags, ordersFor(state, null), {})).toBe('Já foi lançada');
     expect(res.state.theatreQueue).toEqual([{ opId: 'op_fronteira', sceneId: 'fronteira_postos', phaseIndex: 0 }]);
     expect(res.report.warnings.join(' ')).toContain('barragem');
     expect(profile.outcomes.historico.effects).toEqual({
@@ -1580,6 +1586,7 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     const s4 = { ...b4, phase: 'warroom' as const };
     const res4 = resolveTurn(s4, ordersFor(s4, null));
     expect(res4.state.operationProgress.op_fronteira.status).toBe('concluida');
+    expect(operationBlockedReason(op, 4, 99, res4.state.flags, ordersFor(s4, null), res4.state.operationProgress)).toBe('Já foi lançada');
     expect(res4.state.theatreQueue).toEqual([{ opId: 'op_fronteira', sceneId: 'fronteira_interdicao', phaseIndex: 1 }]);
     expect(res4.report.narrative.join(' ')).toContain('Interdição e contra-infiltração');
 
@@ -1600,7 +1607,8 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     const failRes = resolveTurn(weak, failOrders);
     expect(failRes.state.operationProgress.op_fronteira.grade).toBe('falha');
     expect(failRes.state.flags.opFronteiraFeita).toBe(true);
-    expect(operationBlockedReason(op, 4, 99, failRes.state.flags, ordersFor(weak, null))).toBe('Já foi lançada');
+    expect(operationBlockedReason(op, 4, 99, failRes.state.flags, ordersFor(weak, null), failRes.state.operationProgress)).toBe('Operação em curso');
+    expect(operationBlockedReason(op, 4, 99, failRes.state.flags, ordersFor(weak, null), {})).toBe('Já foi lançada');
   });
 
   it('runs Aldeamentos with coercion cost, aldeamentos flag on every outcome and phase-one harvests', () => {
@@ -1645,7 +1653,7 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(res7.state.flags.aldeamentos).toBe(true);
   });
 
-  it('runs Guiné patrols with own-theatre effort, re-selectable in turns 6-8, with no historical phase-one delta', () => {
+  it('runs Guiné patrols with own-theatre effort, renewable after conclusion in turns 6-8, with no historical phase-one delta', () => {
     const profile = theatreProfileFor('op_guine_patrulhas')!;
     expect(profile.outcomes.historico.effects).toEqual({
       guine: { controlo: 2.2, guerrilha: -1.4, apoio: 0.6 },
@@ -1686,6 +1694,9 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
         op_guine_patrulhas: { ...s7.operationProgress.op_guine_patrulhas, status: 'concluida' as const, phaseIndex: 2 },
       },
     };
+    const duplicate7 = ordersFor(s7, 'op_guine_patrulhas');
+    expect(validateOrders(s7, duplicate7).join(' ')).toContain('Operação em curso');
+    expect(() => resolveTurn(s7, duplicate7)).toThrow('Operação em curso');
     const res7 = resolveTurn(s7, ordersFor(s7, null));
     const base7 = resolveTurn(s7Done, ordersFor(s7, null));
     expect(res7.state.operationProgress.op_guine_patrulhas.status).toBe('concluida');
@@ -1696,30 +1707,33 @@ describe('Teatro de Operações — pilots (Tridente, Mar Verde)', () => {
     expect(res7.state.reservas).toBe(base7.state.reservas);
     expect(res7.report.narrative.join(' ')).toContain('Bolanhas e Cacheu/Geba');
 
-    const reselectOrders = ordersFor(s7, 'op_guine_patrulhas');
-    expect(validateOrders(s7, reselectOrders)).toEqual([]);
-    const reselect = resolveTurn(s7, reselectOrders);
-    const rp = reselect.state.operationProgress.op_guine_patrulhas;
-    expect(rp.grade).toBe('historico');
-    expect(rp.startedTurn).toBe(7);
-    expect(rp.status).toBe('emCurso');
-    expect(rp.phaseIndex).toBe(1);
-    expect(reselect.state.theatreQueue).toEqual([
-      { opId: 'op_guine_patrulhas', sceneId: 'guine_bolanhas', phaseIndex: 1 },
-      { opId: 'op_guine_patrulhas', sceneId: 'guine_rios', phaseIndex: 0 },
-    ]);
-    expect(isValidGameState(reselect.state)).toBe(true);
-    const b8First = nextTheatreCue(afterReport(reselect.state));
-    expect(b8First.phase).toBe('theatre');
-    const b8 = nextTheatreCue(b8First);
+    const b8 = nextTheatreCue(afterReport(res7.state));
     expect(b8.phase).toBe('briefing');
     expect(b8.turn).toBe(8);
     const s8 = { ...b8, phase: 'warroom' as const };
-    const res8 = resolveTurn(s8, ordersFor(s8, null));
-    expect(res8.state.operationProgress.op_guine_patrulhas.status).toBe('concluida');
-    expect(res8.state.theatreQueue).toEqual([{ opId: 'op_guine_patrulhas', sceneId: 'guine_bolanhas', phaseIndex: 1 }]);
+    const reselectOrders = ordersFor(s8, 'op_guine_patrulhas');
+    expect(validateOrders(s8, reselectOrders)).toEqual([]);
+    const base8 = resolveTurn(s8, ordersFor(s8, null));
+    const reselect = resolveTurn(s8, reselectOrders);
+    const rp = reselect.state.operationProgress.op_guine_patrulhas;
+    expect(rp.grade).toBe('historico');
+    expect(rp.startedTurn).toBe(8);
+    expect(rp.status).toBe('emCurso');
+    expect(rp.phaseIndex).toBe(1);
+    expect(reselect.state.theatreQueue).toEqual([
+      { opId: 'op_guine_patrulhas', sceneId: 'guine_rios', phaseIndex: 0 },
+    ]);
+    expect(reselect.state.reservas).toBe(base8.state.reservas - operationCosts(reselectOrders));
+    expect(isValidGameState(reselect.state)).toBe(true);
+    const b9 = nextTheatreCue(afterReport(reselect.state));
+    expect(b9.phase).toBe('briefing');
+    expect(b9.turn).toBe(9);
+    const s9 = { ...b9, phase: 'warroom' as const };
+    const res9 = resolveTurn(s9, ordersFor(s9, null));
+    expect(res9.state.operationProgress.op_guine_patrulhas.status).toBe('concluida');
+    expect(res9.state.theatreQueue).toEqual([{ opId: 'op_guine_patrulhas', sceneId: 'guine_bolanhas', phaseIndex: 1 }]);
     const op = OPERATIONS.find((o) => o.id === 'op_guine_patrulhas')!;
-    expect(operationBlockedReason(op, 9, 99, {}, ordersFor(s8, null))).toBe('Fora do período disponível');
+    expect(operationBlockedReason(op, 9, 99, {}, ordersFor(s9, null), {})).toBe('Fora do período disponível');
   });
 
   it('runs Africanização preserving the legacy +0.15 Exército bonus, flag on all outcomes and no historical phase-one delta', () => {

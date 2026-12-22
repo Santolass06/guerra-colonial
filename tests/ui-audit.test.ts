@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import {
   advanceScene,
   afterReport,
+  baseNet,
   chooseOption,
   createInitialState,
   currentScene,
@@ -160,7 +161,7 @@ describe('B4 treasury and contingent transparency', () => {
       const expectedAfter = estimatedReservesAfter(s, orders);
       expect(expectedAfter).toBe(
         s.reservas +
-          (600 + (s.flags.impostoTransaccoes === true ? 120 : 0)) -
+          baseNet(s) -
           requestCommitment(orders) -
           orders.contingente * 25 -
           troopUpkeepCost(s.theatres.angola.tropas + orders.contingente) -
@@ -224,7 +225,7 @@ describe('B4 treasury and contingent transparency', () => {
   });
 });
 
-describe('B9 unique theatre report entries with coherent grade and alternate flag', () => {
+describe('B9 operation reauthorization gates', () => {
   const stateAt = (turn: number): GameState => {
     const base = createInitialState(1961);
     return {
@@ -239,7 +240,7 @@ describe('B9 unique theatre report entries with coherent grade and alternate fla
   };
 
   for (const opId of ['op_sanzalas', 'op_comandos'] as const) {
-    it(`dedupes ${opId} when a pending phase and a re-authorised launch share a report`, () => {
+    it(`blocks ${opId} while pending and renews once after conclusion`, () => {
       const state = stateAt(2);
       const profile = theatreProfileFor(opId)!;
       const historicalOrders: Orders = {
@@ -250,7 +251,7 @@ describe('B9 unique theatre report entries with coherent grade and alternate fla
         opPlans: { [opId]: profile.historicalPlan },
       };
       const first = resolveTurn(state, answerFirst(state, historicalOrders));
-      expect(first.state.operationProgress[opId].alternateHistory).toBe(false);
+      expect(first.state.operationProgress[opId].status).toBe('emCurso');
       const firstLines = first.report.narrative.filter((line) =>
         line.includes(`Teatro de Operações — ${profile.name}`),
       );
@@ -259,39 +260,93 @@ describe('B9 unique theatre report entries with coherent grade and alternate fla
 
       let next = afterReport(first.state);
       while (next.phase === 'theatre') next = nextTheatreCue(next);
-      expect(next.phase).toBe('briefing');
-      expect(next.turn).toBe(3);
       const nextWarroom: GameState = { ...next, phase: 'warroom' };
       const alternateOrders: Orders = {
         ...historicalOrders,
         opPlans: { [opId]: { ...profile.historicalPlan, intel: 'reforcada' } },
       };
-      const relaunchOrders = answerFirst(nextWarroom, alternateOrders);
-      expect(validateOrders(nextWarroom, relaunchOrders)).toEqual([]);
-      const relaunched = resolveTurn(nextWarroom, relaunchOrders);
-      const progress = relaunched.state.operationProgress[opId];
+      const duplicateOrders = answerFirst(nextWarroom, alternateOrders);
+      expect(validateOrders(nextWarroom, duplicateOrders).join(' ')).toContain('Operação em curso');
+      expect(() => resolveTurn(nextWarroom, duplicateOrders)).toThrow('Operação em curso');
+
+      const pending = resolveTurn(
+        nextWarroom,
+        answerFirst(nextWarroom, { ...historicalOrders, operacoes: [], opPlans: {} }),
+      );
+      expect(pending.state.operationProgress[opId].status).toBe('concluida');
+      let afterPending = afterReport(pending.state);
+      while (afterPending.phase === 'theatre') afterPending = nextTheatreCue(afterPending);
+      const renewalWarroom: GameState = { ...afterPending, phase: 'warroom' };
+      const renewalOrders = answerFirst(renewalWarroom, alternateOrders);
+      expect(validateOrders(renewalWarroom, renewalOrders)).toEqual([]);
+
+      const baseline = resolveTurn(
+        renewalWarroom,
+        answerFirst(renewalWarroom, { ...renewalOrders, operacoes: [], opPlans: {} }),
+      );
+      const renewed = resolveTurn(renewalWarroom, renewalOrders);
+      const progress = renewed.state.operationProgress[opId];
+      expect(renewed.state.reservas).toBe(baseline.state.reservas - operationCosts(renewalOrders));
       expect(progress.alternateHistory).toBe(true);
-      const relaunchLines = relaunched.report.narrative.filter((line) =>
+      expect(progress.status).toBe('emCurso');
+      expect(renewed.state.theatreQueue.filter((cue) => cue.opId === opId)).toHaveLength(1);
+      const renewalLines = renewed.report.narrative.filter((line) =>
         line.includes(`Teatro de Operações — ${profile.name}`),
       );
-      expect(relaunchLines).toHaveLength(1);
-      expect(relaunchLines[0]).toContain('[História alternativa]');
-      expect(relaunchLines[0].split('[História alternativa]')).toHaveLength(2);
-      expect(
-        relaunched.state.theatreQueue.filter((cue) => cue.opId === opId),
-      ).toHaveLength(2);
+      expect(renewalLines).toHaveLength(1);
+      expect(renewalLines[0]).toContain('[História alternativa]');
 
-      let afterRelaunch = afterReport(relaunched.state);
-      while (afterRelaunch.phase === 'theatre') afterRelaunch = nextTheatreCue(afterRelaunch);
-      const phaseWarroom: GameState = { ...afterRelaunch, phase: 'warroom' };
-      const phaseReport = resolveTurn(phaseWarroom, answerFirst(phaseWarroom)).report;
-      const phaseLines = phaseReport.narrative.filter((line) =>
+      let afterRenewal = afterReport(renewed.state);
+      while (afterRenewal.phase === 'theatre') afterRenewal = nextTheatreCue(afterRenewal);
+      const phaseWarroom: GameState = { ...afterRenewal, phase: 'warroom' };
+      const phaseResult = resolveTurn(phaseWarroom, answerFirst(phaseWarroom));
+      expect(phaseResult.state.operationProgress[opId].status).toBe('concluida');
+      const phaseLines = phaseResult.report.narrative.filter((line) =>
         line.includes(`Teatro de Operações — ${profile.name}`),
       );
       expect(phaseLines).toHaveLength(1);
       expect(phaseLines[0].includes('[História alternativa]')).toBe(progress.alternateHistory);
     });
   }
+
+  it('shows pending, concluded and renewal states in PT and EN', () => {
+    const progressFor = (opId: string, status: 'emCurso' | 'concluida'): GameState['operationProgress'][string] => {
+      const profile = theatreProfileFor(opId)!;
+      return {
+        opId,
+        plan: profile.historicalPlan,
+        startedTurn: 1,
+        resolvedTurn: 1,
+        score: 50,
+        grade: 'historico',
+        alternateHistory: false,
+        phaseIndex: status === 'emCurso' ? 1 : profile.phases.length,
+        status,
+        exposed: false,
+        exposureRisk: 0,
+      };
+    };
+    const pendingState = { ...stateAt(2), operationProgress: { op_norte: progressFor('op_norte', 'emCurso') } };
+    const pendingPt = render(createElement(WarRoom, { state: pendingState, onConfirm: noop, onOpenTerm: noop }), 'pt');
+    const pendingEn = render(createElement(WarRoom, { state: pendingState, onConfirm: noop, onOpenTerm: noop }), 'en');
+    expect(pendingPt).toContain('Em curso — as fases seguintes são automáticas; não requer nova autorização nem pagamento.');
+    expect(pendingEn).toContain('In progress — further phases are automatic; no new authorisation or payment.');
+    expect(pendingPt).toMatch(/<button(?=[^>]*disabled)(?=[^>]*data-op="op_norte")[^>]*>/);
+
+    const outsideState = { ...stateAt(3), operationProgress: { op_norte: progressFor('op_norte', 'emCurso') } };
+    const outsideHtml = render(createElement(WarRoom, { state: outsideState, onConfirm: noop, onOpenTerm: noop }), 'pt');
+    expect(outsideHtml).toContain('data-op="op_norte"');
+    expect(outsideHtml).toContain('Em curso — as fases seguintes são automáticas; não requer nova autorização nem pagamento.');
+    expect(outsideHtml).toMatch(/<button(?=[^>]*disabled)(?=[^>]*data-op="op_norte")[^>]*>/);
+
+    const concludedState = { ...stateAt(2), operationProgress: { op_norte: progressFor('op_norte', 'concluida') } };
+    expect(render(createElement(WarRoom, { state: concludedState, onConfirm: noop, onOpenTerm: noop }), 'pt')).toContain('Concluída — não pode ser repetida.');
+    expect(render(createElement(WarRoom, { state: concludedState, onConfirm: noop, onOpenTerm: noop }), 'en')).toContain('Concluded — cannot be repeated.');
+
+    const renewalState = { ...stateAt(8), operationProgress: { op_guine_patrulhas: progressFor('op_guine_patrulhas', 'concluida') } };
+    expect(render(createElement(WarRoom, { state: renewalState, onConfirm: noop, onOpenTerm: noop }), 'pt')).toContain('Disponível para renovar — nova autorização e custo.');
+    expect(render(createElement(WarRoom, { state: renewalState, onConfirm: noop, onOpenTerm: noop }), 'en')).toContain('Available to renew — new authorisation and cost.');
+  });
 });
 
 describe('B10 copy and accessible sentiment explanations', () => {

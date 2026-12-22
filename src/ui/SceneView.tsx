@@ -7,7 +7,9 @@ import { GUIDED_SCENE_CHOICES } from '../content/guided';
 import { useI18n, type Lang } from '../i18n';
 import { interludeInLang, roleInLang, sceneInLang } from '../content/era1961/en';
 import { Portrait } from './Portrait';
+import { CharacterIntro } from './CharacterIntro';
 import { RichText } from './RichText';
+import { followElement } from './scrollFollow';
 
 interface SceneViewProps {
   state: GameState;
@@ -21,14 +23,18 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 function Block({ block, onOpenTerm, lang }: { block: SceneBlock; onOpenTerm: (id: string) => void; lang: Lang }) {
   if (block.kind === 'speech') {
     const pid = block.portrait ?? SPEAKER_PORTRAITS[block.speaker ?? ''];
+    const intro = block.introEntryId ? <CharacterIntro entryId={block.introEntryId} onOpenTerm={onOpenTerm} /> : null;
     return (
-      <div className="speech-row">
-        {pid && <Portrait id={pid} size="md" />}
+      <div className={`speech-row${intro ? ' has-character-intro' : ''}`}>
+        {pid && !intro && <Portrait id={pid} size="md" />}
         <div className="speech-block">
-          <div className="speech-head">
-            <span className="speech-speaker">{block.speaker}</span>
-            {block.role && <span className="speech-role">{roleInLang(block.role, lang)}</span>}
-          </div>
+          {intro}
+          {!intro && (
+            <div className="speech-head">
+              <span className="speech-speaker">{block.speaker}</span>
+              {block.role && <span className="speech-role">{roleInLang(block.role, lang)}</span>}
+            </div>
+          )}
           <p className="speech-text">
             «<RichText text={block.text} onTerm={onOpenTerm} />»
           </p>
@@ -86,10 +92,11 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
   // When the last beat is revealed, move focus to choices or the guided CTA (never leave it on body).
   useLayoutEffect(() => {
     if (!rawScene) return;
-    if (revealed > 1) lastBlockRef.current?.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+    if (revealed > 1) followElement(lastBlockRef.current);
     if (revealed >= blockCount) {
       if (guided) guidedRef.current?.focus({ preventScroll: true });
       else choicesRef.current?.focus({ preventScroll: true });
+      if (revealed > 1) followElement(guided ? guidedRef.current : choicesRef.current, 'start');
     }
   }, [revealed, blockCount, guided, rawScene]);
 
@@ -99,7 +106,7 @@ export function SceneView({ state, onChoose, onContinue, onOpenTerm }: SceneView
     const target = outcomeStep === 0 ? interludeRef.current : outcomeRef.current;
     if (!target) return;
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: 'start', behavior: 'auto' });
+    followElement(target, 'start');
   }, [chosenId, outcomeStep]);
 
   if (!rawScene || !loc) return null;

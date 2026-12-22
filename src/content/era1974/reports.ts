@@ -169,7 +169,7 @@ export function precReportNarrative(
               : ending === 'presidencialismo-spinolista'
                 ? f.precTutelaMilitar === true
                   ? 'As eleições realizaram-se, mas o Conselho da Revolução mantém poderes de veto e tutela sobre o Governo. A democracia nasce de fachada: vota-se, mas quem manda ainda passa por quartéis e gabinetes militares.'
-                  : 'O novo Presidente recebeu poderes excepcionais e governa com um executivo militarizado. A ordem voltou às ruas e a economia estabilizou; a democracia nasceu com um tutor.'
+                  : 'O novo Presidente recebeu poderes excecionais e governa com um executivo militarizado. A ordem voltou às ruas e a economia estabilizou; a democracia nasceu com um tutor.'
                 : 'A 25 de Abril de 1976, o País votou nas primeiras legislativas livres em cinquenta anos; o PS venceu. A 27 de Junho, Ramalho Eanes foi eleito Presidente; o executivo continua provisional até 23 de Julho de 1976, quando Mário Soares formou o I Governo Constitucional. O ciclo aberto em 1961 fechou-se com eleições verdadeiras.'
       );
       out.push(presidencyText);

@@ -110,7 +110,7 @@ export function ordersForTurn(
     for (const op of OPERATIONS) {
       if (o.operacoes.length >= MAX_OPERATIONS) break;
       if (opts.ops === 'historical' && !HISTORICAL_OPS.includes(op.id)) continue;
-      if (operationAvailable(op, turn, troopsAfter, s.flags, o)) o.operacoes.push(op.id);
+      if (operationAvailable(op, turn, troopsAfter, s.flags, o, s.operationProgress)) o.operacoes.push(op.id);
     }
   } else if (typeof opts.ops === 'function') {
     for (const id of opts.ops(turn, s, o)) {

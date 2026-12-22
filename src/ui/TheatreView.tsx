@@ -6,6 +6,7 @@ import { SPEAKER_PORTRAITS } from '../content/era1961/portraits';
 import { useI18n, type I18nKey } from '../i18n';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
+import { followElement } from './scrollFollow';
 import { THEATRE_MAP_COPY, TheatreMap } from './TheatreMap';
 import { Modal } from './Modal';
 import { publicSourceRef } from './sourceRef';
@@ -73,6 +74,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
   const verifyRef = useRef<HTMLHeadingElement>(null);
   const mapScrollRef = useRef<HTMLDivElement>(null);
   const expandTriggerRef = useRef<HTMLButtonElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
 
   const cueKey = cue ? `${cue.opId}:${cue.sceneId}:${cue.phaseIndex}` : '';
   useEffect(() => {
@@ -95,7 +97,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
     const target = verifyRef.current;
     if (!target) return;
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: 'start', behavior: 'auto' });
+    followElement(target, 'start');
   }, [verified]);
 
   useLayoutEffect(() => {
@@ -103,8 +105,12 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
     const target = h1Ref.current;
     if (!target) return;
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: 'start', behavior: 'auto' });
+    followElement(target, 'start');
   }, [showFull]);
+
+  useLayoutEffect(() => {
+    if (revealed > 1 && !verified) followElement(actionsRef.current);
+  }, [revealed, verified]);
 
   if (!cue) return null;
   const profile = theatreProfileFor(cue.opId);
@@ -450,7 +456,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                   </p>
                 </div>
               )}
-              <div className="theatre-actions">
+              <div className="theatre-actions" ref={actionsRef}>
                 <button type="button" className="btn-primary btn-large" onClick={onNext} data-action="next-theatre">
                   {t('sc.continue')}
                 </button>
@@ -458,7 +464,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
               </div>
             </section>
           ) : (
-            <div className="theatre-actions">
+            <div className="theatre-actions" ref={actionsRef}>
               <button type="button" className="btn-secondary btn-large skip-theatre-btn" onClick={skip} data-action="skip-theatre">
                 {t('th.skip')}
               </button>

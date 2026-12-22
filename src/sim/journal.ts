@@ -179,7 +179,7 @@ const OP_GRADE_LABELS: Record<OpGrade, { pt: string; en: string }> = {
   parcial: { pt: 'Parcial', en: 'Partial' },
   historico: { pt: 'Histórico', en: 'Historical' },
   sucesso: { pt: 'Sucesso', en: 'Success' },
-  excepcional: { pt: 'Excepcional', en: 'Exceptional' },
+  excepcional: { pt: 'Excecional', en: 'Exceptional' },
 };
 
 const REQUEST_ORDER = new Map(REQUESTS.map((req, index) => [req.id, index]));

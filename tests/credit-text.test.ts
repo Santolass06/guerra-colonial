@@ -4,7 +4,7 @@ import { PORTRAITS } from '../src/content/era1961/portraits';
 import { PLACE_CREDITS, PORTRAIT_CREDITS } from '../src/content/credits';
 import { localizedCreditText } from '../src/ui/creditText';
 
-const PORT_TOKENS = /Fotografia:|domínio público|redimensionada|vista actual|autor desconhecido|autor anónimo|recortada|convertida de TIFF|adaptação sob|vista de \d{4}/;
+const PORT_TOKENS = /Fotografia:|domínio público|redimensionada|vista actual|autor desconhecido|autor anónimo|recortada|convertida de TIFF|adaptação sob|vista de \d{4}|carimbo de|agosto|imagem original|sem alterações/;
 
 describe('localized photo credits (EN)', () => {
   it('translates the complete portrait and place credit vocabulary', () => {
@@ -23,6 +23,10 @@ describe('localized photo credits (EN)', () => {
     expect(localizedCreditText('Fotografia: David Stanley · CC BY 2.0 · vista de 2015', 'en')).toBe(
       'Photograph: David Stanley · CC BY 2.0 · 2015 view',
     );
+    expect(localizedCreditText(PLACES['pide-carimbo'].credit, 'en')).toBe(
+      'Photograph: Xicodaponte · CC BY-SA 4.0 · exit stamp dated 28 August 1968',
+    );
+    expect(localizedCreditText(PLACES['pide-carimbo'].changeNote, 'en')).toBe('original image, unmodified');
     expect(localizedCreditText('redimensionada', 'en')).toBe('resized');
     expect(localizedCreditText('recortada e redimensionada', 'en')).toBe('cropped and resized');
     expect(localizedCreditText('redimensionada; adaptação sob a mesma licença', 'en')).toBe(
@@ -72,10 +76,11 @@ describe('localized photo credits (EN)', () => {
       expect(en, `${place.id}: ${en}`).not.toMatch(PORT_TOKENS);
       const changeEn = localizedCreditText(place.changeNote, 'en');
       expect(changeEn, `${place.id} change`).not.toMatch(PORT_TOKENS);
+      expect(changeEn, `${place.id} change`).not.toBe(place.changeNote);
       changes += 1;
     }
-    expect(credits).toBe(23);
-    expect(changes).toBe(17);
+    expect(credits).toBe(24);
+    expect(changes).toBe(18);
   });
 
   it('keeps the separate EN credits rows free of Portuguese credit tokens', () => {

@@ -456,12 +456,23 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
               <ul className="bonds-list">
                 {bonds.map((b) => (
                   <li key={b.id} className="bond-row" data-bond={b.id}>
-                    <div className="bond-head">
-                      <span className="bond-name">{b.name}</span>
-                      <span className="bond-level">{b.level}</span>
+                    <Portrait id={b.portrait} size="sm" entryId={b.archiveId} onOpenEntry={onOpenTerm} />
+                    <div className="bond-content">
+                      <div className="bond-head">
+                        <button
+                          type="button"
+                          className="bond-name bond-archive-link"
+                          onClick={() => onOpenTerm(b.archiveId)}
+                          data-bond-archive={b.archiveId}
+                          aria-label={`${b.name}: ${t('tb.archive')}`}
+                        >
+                          {b.name}
+                        </button>
+                        <span className="bond-level">{b.level}</span>
+                      </div>
+                      <span className="bond-role">{b.role}</span>
+                      <p className="bond-note">{b.note}</p>
                     </div>
-                    <span className="bond-role">{b.role}</span>
-                    <p className="bond-note">{b.note}</p>
                   </li>
                 ))}
               </ul>

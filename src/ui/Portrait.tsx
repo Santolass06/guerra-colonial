@@ -13,6 +13,8 @@ interface PortraitProps {
   /** Show source/licence links and change note under the credit (Archive entry); off for inline scene portraits. */
   showLinks?: boolean;
   className?: string;
+  entryId?: string;
+  onOpenEntry?: (entryId: string) => void;
 }
 
 /**
@@ -20,7 +22,7 @@ interface PortraitProps {
  * illustrations (fictional characters or real people without a free photo) never do.
  * The image opens a full-size lightbox (name, credit/illustration label, source/licence links).
  */
-export function Portrait({ id, size = 'md', showName = false, showLinks = false, className }: PortraitProps) {
+export function Portrait({ id, size = 'md', showName = false, showLinks = false, className, entryId, onOpenEntry }: PortraitProps) {
   const { lang, t } = useI18n();
   const [zoomOpen, setZoomOpen] = useState(false);
   const p = PORTRAITS[id];
@@ -42,18 +44,24 @@ export function Portrait({ id, size = 'md', showName = false, showLinks = false,
       ? 'Illustration'
       : 'Ilustração';
   const zoomLabel = `${t(art ? 'lightbox.zoomIllustration' : 'lightbox.zoomPortrait')}: ${p.name}`;
+  const archiveOpen = Boolean(entryId && onOpenEntry);
+  const openLabel = archiveOpen ? `${p.name}: ${t('tb.archive')}` : zoomLabel;
   return (
     <>
       <figure className={`portrait portrait-${size} ${className ?? ''}`} data-portrait={id}>
         <button
           type="button"
-          className="portrait-zoom"
-          onClick={() => setZoomOpen(true)}
-          aria-label={zoomLabel}
+          className={archiveOpen ? 'portrait-archive' : 'portrait-zoom'}
+          onClick={() => {
+            if (entryId && onOpenEntry) onOpenEntry(entryId);
+            else setZoomOpen(true);
+          }}
+          aria-label={openLabel}
           aria-haspopup="dialog"
-          title={t('lightbox.hint')}
-          data-testid="portrait-zoom"
-          data-portrait-zoom={id}
+          title={archiveOpen ? t('tb.archive') : t('lightbox.hint')}
+          data-testid={archiveOpen ? 'portrait-archive' : 'portrait-zoom'}
+          data-portrait-zoom={archiveOpen ? undefined : id}
+          data-portrait-archive={archiveOpen ? entryId : undefined}
         >
           {p.src ? (
             <img src={assetUrl(p.src)} alt={alt} loading="lazy" className={art ? 'portrait-art' : undefined} />
@@ -80,9 +88,11 @@ export function Portrait({ id, size = 'md', showName = false, showLinks = false,
               </svg>
             </span>
           )}
-          <span className="zoom-cue" aria-hidden="true">
-            ⤢
-          </span>
+          {archiveOpen ? (
+            <span className="archive-cue" aria-hidden="true">{t('tb.archive')}</span>
+          ) : (
+            <span className="zoom-cue" aria-hidden="true">⤢</span>
+          )}
         </button>
         <figcaption>
           {showName && <span className="portrait-name">{p.name}</span>}
@@ -101,7 +111,7 @@ export function Portrait({ id, size = 'md', showName = false, showLinks = false,
           )}
         </figcaption>
       </figure>
-      {zoomOpen && p.src && (
+      {zoomOpen && !archiveOpen && p.src && (
         <PhotoLightbox
           image={{
             title: p.name,

@@ -3,6 +3,7 @@ import type { Lang } from '../../i18n';
 
 export interface Bond {
   id: 'emilia' | 'guedes' | 'helena' | 'mendes';
+  archiveId: string;
   name: string;
   role: string;
   portrait: string;
@@ -100,7 +101,7 @@ export function bondStats(state: GameState): Bond[] {
   const a1973 = ans(state, 'req_mendes_1973');
   if (a1973 === 'rever') mendes += 2;
   else if (a1973 === 'reprimir') mendes -= 2;
-  const mendesLevel = levelFrom(mendes, [[6, 'Confiança'], [3, 'Respeito'], [1, 'Cordial'], [-99, 'Decepcionado']]);
+  const mendesLevel = levelFrom(mendes, [[6, 'Confiança'], [3, 'Respeito'], [1, 'Cordial'], [-99, 'Dececionado']]);
   const mendesNote =
     mendesLevel === 'Confiança'
       ? 'O capitão Mendes escreve-lhe como a um chefe que ouve: as cartas dele falam de homens, não de estatísticas.'
@@ -111,10 +112,10 @@ export function bondStats(state: GameState): Bond[] {
           : 'O capitão Mendes deixou de escrever. As cartas que chegam do Leste já não vêm assinadas por ele.';
 
   return [
-    { id: 'emilia', name: 'D. Emília Pais', role: 'Governanta de São Bento', portrait: 'emilia', level: emiliaLevel, note: emiliaNote },
-    { id: 'guedes', name: 'Dr. Antero Guedes', role: 'Médico e amigo de Coimbra', portrait: 'guedes', level: guedesLevel, note: guedesNote },
-    { id: 'helena', name: 'D. Helena de Sousa', role: 'Secretária do Presidente do Conselho', portrait: 'secretary', level: helenaLevel, note: helenaNote },
-    { id: 'mendes', name: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', level: mendesLevel, note: mendesNote },
+    { id: 'emilia', archiveId: 'emilia', name: 'D. Emília Pais', role: 'Governanta de São Bento', portrait: 'emilia', level: emiliaLevel, note: emiliaNote },
+    { id: 'guedes', archiveId: 'guedes', name: 'Dr. Antero Guedes', role: 'Médico e amigo de Coimbra', portrait: 'guedes', level: guedesLevel, note: guedesNote },
+    { id: 'helena', archiveId: 'secretary', name: 'D. Helena de Sousa', role: 'Secretária do Presidente do Conselho', portrait: 'secretary', level: helenaLevel, note: helenaNote },
+    { id: 'mendes', archiveId: 'mendes', name: 'Capitão Álvaro Mendes', role: 'Oficial do Exército em Angola', portrait: 'mendes', level: mendesLevel, note: mendesNote },
   ];
 }
 
@@ -139,7 +140,7 @@ const BOND_LEVEL_EN: Record<string, string> = {
   Profissional: 'Professional',
   Confiança: 'Trust',
   Respeito: 'Respect',
-  Decepcionado: 'Disappointed',
+  Dececionado: 'Disappointed',
 };
 
 const BOND_NOTE_EN: Record<string, string> = {

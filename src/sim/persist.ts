@@ -1,4 +1,4 @@
-import { BRANCH_KEYS, DOCTRINE_AXES, METER_KEYS, type GameState, type MeterKey, type OperationPlan, type Orders, type Phase } from './types';
+import { BRANCH_KEYS, DOCTRINE_AXES, METER_KEYS, isTaxPolicy, type GameState, type MeterKey, type OperationPlan, type Orders, type Phase } from './types';
 import { STATE_VERSION, LAST_TURN, currentScene, sceneById } from './engine';
 import { SCENES } from '../content/era1961/scenes';
 import { ALT_SCENES } from '../content/era1961/altEvents';
@@ -35,6 +35,10 @@ export const ENVELOPE_VERSION = 1;
 export const STATE_VERSION_CURRENT = STATE_VERSION;
 
 export type CampaignSlotId = 'slot1' | 'slot2' | 'slot3';
+export interface RecoveryTarget {
+  mode: 'campaign' | 'guided';
+  slot: CampaignSlotId;
+}
 export const CAMPAIGN_SLOTS: readonly CampaignSlotId[] = ['slot1', 'slot2', 'slot3'];
 export const SLOT_KEYS: Record<CampaignSlotId, string> = {
   slot1: 'guerra-colonial-save-v1',
@@ -183,6 +187,7 @@ function isValidOrders(v: unknown): v is Orders {
     if (!isRecord(v.opPlans)) return false;
     for (const p of Object.values(v.opPlans)) if (!isValidPlan(p)) return false;
   }
+  if (v.nextTaxPolicy !== undefined && !isTaxPolicy(v.nextTaxPolicy)) return false;
   return true;
 }
 
@@ -211,6 +216,8 @@ export function isValidGameState(v: unknown): v is GameState {
   if (v.version !== STATE_VERSION) return false;
   if (typeof v.phase !== 'string' || !PHASES.includes(v.phase as Phase)) return false;
   if (v.guided !== undefined && typeof v.guided !== 'boolean') return false;
+  if (v.taxPolicy !== undefined && !isTaxPolicy(v.taxPolicy)) return false;
+  if (v.turnOpeningEconomy !== undefined && (!isFiniteNumber(v.turnOpeningEconomy) || v.turnOpeningEconomy < 0 || v.turnOpeningEconomy > 100)) return false;
   if (v.phase === 'start') return false;
   if (!Number.isInteger(v.turn) || (v.turn as number) < -1 || (v.turn as number) > LAST_TURN) return false;
   if (!Number.isInteger(v.sceneIndex) || (v.sceneIndex as number) < 0) return false;
@@ -673,6 +680,10 @@ export function deleteGuided(): boolean {
   const removedPrimary = storageRemove(storage, GUIDED_SAVE_KEY);
   const removedBackup = storageRemove(storage, backupKeyFor(GUIDED_SAVE_KEY));
   return removedPrimary && removedBackup;
+}
+
+export function deleteRecoverySave(target: RecoveryTarget): boolean {
+  return target.mode === 'guided' ? deleteGuided() : deleteSlot(target.slot);
 }
 
 function exportStoredKey(key: string): string | null {

@@ -151,22 +151,22 @@ function opTest(id: string, turn: number, doutrina: Partial<Orders['doutrina']>,
   const op = OPERATIONS.find((o) => o.id === id)!;
   const checks: string[] = [];
   // blocked: out of period (if possible)
-  if (op.fromTurn > 0) checks.push('before=' + operationBlockedReason(op, op.fromTurn - 1, 99, {}, withDoctrine(st, nat, doutrina, ramos, [])));
-  if (op.toTurn < LAST_TURN) checks.push('after=' + operationBlockedReason(op, op.toTurn + 1, 99, {}, withDoctrine(st, nat, doutrina, ramos, [])));
+  if (op.fromTurn > 0) checks.push('before=' + operationBlockedReason(op, op.fromTurn - 1, 99, {}, withDoctrine(st, nat, doutrina, ramos, []), {}));
+  if (op.toTurn < LAST_TURN) checks.push('after=' + operationBlockedReason(op, op.toTurn + 1, 99, {}, withDoctrine(st, nat, doutrina, ramos, []), {}));
   // blocked: troops
-  if (op.minTroops > 0) checks.push('troops=' + operationBlockedReason(op, turn, op.minTroops - 1, {}, withDoctrine(st, nat, doutrina, ramos, [])));
+  if (op.minTroops > 0) checks.push('troops=' + operationBlockedReason(op, turn, op.minTroops - 1, {}, withDoctrine(st, nat, doutrina, ramos, []), {}));
   // blocked: each axis/branch requirement below threshold
   for (const [k, v] of Object.entries(op.requires?.axis ?? {})) {
     const d = { ...doutrina, [k]: (v as number) - 5 };
-    checks.push(`${k}=` + operationBlockedReason(op, turn, 99, {}, withDoctrine(st, nat, d, ramos, [])));
+    checks.push(`${k}=` + operationBlockedReason(op, turn, 99, {}, withDoctrine(st, nat, d, ramos, []), {}));
   }
   for (const [k, v] of Object.entries(op.requires?.branch ?? {})) {
     const r = { ...ramos, [k]: (v as number) - 5 };
-    checks.push(`${k}=` + operationBlockedReason(op, turn, 99, {}, withDoctrine(st, nat, doutrina, r, [])));
+    checks.push(`${k}=` + operationBlockedReason(op, turn, 99, {}, withDoctrine(st, nat, doutrina, r, []), {}));
   }
   const oOk = withDoctrine(st, nat, doutrina, ramos, [id]);
   const oBase = withDoctrine(st, nat, doutrina, ramos, []);
-  check(operationAvailable(op, turn, st.theatres.angola.tropas + oOk.contingente, st.flags, oOk), `${id}: not available at turn ${turn}`);
+  check(operationAvailable(op, turn, st.theatres.angola.tropas + oOk.contingente, st.flags, oOk, st.operationProgress), `${id}: not available at turn ${turn}`);
   check(validateOrders(st, oOk).length === 0, `${id}: orders invalid at turn ${turn}: ${validateOrders(st, oOk).join(' ')}`);
   check(oOk.operacoes.length === 1, `${id}: could not select (max ops?)`);
   const res = resolveTurn(st, oOk);
@@ -194,8 +194,8 @@ opTest('op_fronteira', 3, {}, {}, (s) => {
   check(s.flags.opFronteiraFeita === true, 'op_fronteira flag opFronteiraFeita missing');
   check(s.flags.fronteiraInterditada === undefined && s.flags.fronteiraAtivaAte === undefined, 'op_fronteira legacy interdiction flags still set');
   const op = OPERATIONS.find((o) => o.id === 'op_fronteira')!;
-  const reason = operationBlockedReason(op, 4, 99, s.flags, withDoctrine(warroom[4], nat, {}, {}, []));
-  check(reason === 'Já foi lançada', `op_fronteira second launch reason = ${reason}`);
+  const reason = operationBlockedReason(op, 4, 99, s.flags, withDoctrine(warroom[4], nat, {}, {}, []), s.operationProgress);
+  check(reason === 'Operação em curso', `op_fronteira pending launch reason = ${reason}`);
   return `opFronteiraFeita=true; second launch (turn 4): ${reason}`;
 });
 opTest('op_aldeamentos', 5, occupy, {}, (s) => {

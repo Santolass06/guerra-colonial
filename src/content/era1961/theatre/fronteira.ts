@@ -55,9 +55,9 @@ export const FRONTEIRA_PROFILE: OperationProfile = {
       situationEn: 'After the 1961 reoccupation, the posts of Noqui, Maquela, Cuimba and São Salvador fly the flag again; the garrisons patrol tracks and fords, without enough men for a continuous cordon.',
       progress: {
         falha: 'Os postos ficam isolados e as patrulhas não saem das guarnições; a infiltração passa entre eles sem ser notada.',
-        parcial: 'Alguns postos são reforçados e uma ou outra coluna é interceptada, mas a fronteira continua aberta em quase toda a linha.',
-        historico: 'Postos reforçados e algumas colunas interceptadas ao longo da fronteira do Congo; a «barragem» contínua nunca é montada — o terreno, a mata e a falta de homens tornam-na impossível. A infiltração continua, mas mais lenta e mais cara para a UPA/FNLA.',
-        sucesso: 'Os postos coordenam-se com patrulhas e guias locais; várias colunas são interceptadas e o atravessamento da fronteira torna-se mais arriscado para a UPA/FNLA.',
+        parcial: 'Alguns postos são reforçados e uma ou outra coluna é intercetada, mas a fronteira continua aberta em quase toda a linha.',
+        historico: 'Postos reforçados e algumas colunas intercetadas ao longo da fronteira do Congo; a «barragem» contínua nunca é montada — o terreno, a mata e a falta de homens tornam-na impossível. A infiltração continua, mas mais lenta e mais cara para a UPA/FNLA.',
+        sucesso: 'Os postos coordenam-se com patrulhas e guias locais; várias colunas são intercetadas e o atravessamento da fronteira torna-se mais arriscado para a UPA/FNLA.',
         excepcional: 'História alternativa: postos, patrulhas, informação e apoio às populações fecham os principais corredores da fronteira; a UPA/FNLA perde abastecimento e a infiltração quase pára no trimestre.',
       },
     },
@@ -73,7 +73,7 @@ export const FRONTEIRA_PROFILE: OperationProfile = {
       progress: {
         falha: 'A interdição não se traduz em resultados: as colunas da UPA/FNLA contornam os postos e reabastecem as bases no interior.',
         parcial: 'A pressão sobre os corredores reduz algumas infiltrações, mas o contrabando de armas e os refugiados continuam a cruzar a fronteira.',
-        historico: 'A fronteira continua porosa: algumas colunas e carregamentos são interceptados, mas a UPA/FNLA reabre rotas e a infiltração prossegue. A operação reduz o apoio externo durante um trimestre; a barragem contínua nunca existiu e as buscas a sanzalas e colheitas deixam refugiados pelo caminho.',
+        historico: 'A fronteira continua porosa: algumas colunas e carregamentos são intercetados, mas a UPA/FNLA reabre rotas e a infiltração prossegue. A operação reduz o apoio externo durante um trimestre; a barragem contínua nunca existiu e as buscas a sanzalas e colheitas deixam refugiados pelo caminho.',
         sucesso: 'Os corredores principais ficam sob vigilância e a UPA/FNLA infiltra-se menos e mais devagar; as buscas e a destruição de colheitas continuam a alimentar o êxodo para o Congo.',
         excepcional: 'História alternativa: a rede de postos, patrulhas e informação corta o reabastecimento da UPA/FNLA durante meses; o custo humano é contido e a fronteira deixa de ser uma auto-estrada para as armas.',
       },
@@ -103,19 +103,19 @@ export const FRONTEIRA_PROFILE: OperationProfile = {
       grade: 'parcial',
       title: 'Fronteira vigiada a meio',
       outcome:
-        'Alguns postos são reforçados e uma ou outra coluna é interceptada, mas a fronteira continua aberta em quase toda a linha. A UPA/FNLA muda de rota e a operação reduz pouco o apoio externo; nas sanzalas, as buscas e a destruição de colheitas deixam mais desconfiança do que segurança.',
+        'Alguns postos são reforçados e uma ou outra coluna é intercetada, mas a fronteira continua aberta em quase toda a linha. A UPA/FNLA muda de rota e a operação reduz pouco o apoio externo; nas sanzalas, as buscas e a destruição de colheitas deixam mais desconfiança do que segurança.',
       effects: {
         angola: { controlo: 0.2, guerrilha: -0.2, apoio: -0.3 },
         meters: { opiniao: -0.2 },
         flags: { opFronteiraFeita: true },
       },
-      press: '«FRONTEIRA: ALGUMAS COLUNAS INTERCEPTADAS» — A Hora Nova',
+      press: '«FRONTEIRA: ALGUMAS COLUNAS INTERCETADAS» — A Hora Nova',
     },
     historico: {
       grade: 'historico',
       title: 'Fronteira: postos e patrulhas',
       outcome:
-        'Os postos da fronteira norte são reforçados e algumas colunas são interceptadas, mas a «barragem da fronteira Norte» — estudada pelo comando — nunca é montada: o terreno, a mata e a falta de homens tornam-na impossível. A infiltração continua e a operação reduz o apoio externo da UPA/FNLA apenas durante um trimestre; as buscas e a destruição de colheitas deixam refugiados e ressentimento.',
+        'Os postos da fronteira norte são reforçados e algumas colunas são intercetadas, mas a «barragem da fronteira Norte» — estudada pelo comando — nunca é montada: o terreno, a mata e a falta de homens tornam-na impossível. A infiltração continua e a operação reduz o apoio externo da UPA/FNLA apenas durante um trimestre; as buscas e a destruição de colheitas deixam refugiados e ressentimento.',
       effects: {
         angola: { controlo: 0.3, guerrilha: -0.3, apoio: -0.3 },
         meters: { opiniao: -0.2 },
@@ -127,13 +127,13 @@ export const FRONTEIRA_PROFILE: OperationProfile = {
       grade: 'sucesso',
       title: 'Fronteira: corredores sob vigilância',
       outcome:
-        'Os postos coordenam-se com patrulhas e guias locais e várias colunas são interceptadas; atravessar a fronteira torna-se mais arriscado para a UPA/FNLA. O apoio externo cai durante o trimestre e o Governo apresenta a operação como prova de que o Norte está a ser fechado — sem admitir que a barragem contínua nunca existiu.',
+        'Os postos coordenam-se com patrulhas e guias locais e várias colunas são intercetadas; atravessar a fronteira torna-se mais arriscado para a UPA/FNLA. O apoio externo cai durante o trimestre e o Governo apresenta a operação como prova de que o Norte está a ser fechado — sem admitir que a barragem contínua nunca existiu.',
       effects: {
         angola: { controlo: 0.5, guerrilha: -0.6, apoio: -0.2 },
         meters: { opiniao: 0.3, exercito: 0.3 },
         flags: { opFronteiraFeita: true },
       },
-      press: '«FRONTEIRA NORTE SOB CONTROLO: COLUNAS DA UPA INTERCEPTADAS» — A Hora Nova',
+      press: '«FRONTEIRA NORTE SOB CONTROLO: COLUNAS DA UPA INTERCETADAS» — A Hora Nova',
     },
     excepcional: {
       grade: 'excepcional',
@@ -233,7 +233,7 @@ export const FRONTEIRA_PROFILE: OperationProfile = {
       blocks: [
         {
           kind: 'narrator',
-          text: '1962. A interdição faz-se como se pode: patrulhas a pé, emboscadas nas picadas, controlo de vaus e guias locais. Não há arame nem linha contínua — a «barragem da fronteira Norte» ficou no papel. As colunas que atravessam são por vezes interceptadas; as que passam deixam armas, panfletos e recrutas às sanzalas do interior.',
+          text: '1962. A interdição faz-se como se pode: patrulhas a pé, emboscadas nas picadas, controlo de vaus e guias locais. Não há arame nem linha contínua — a «barragem da fronteira Norte» ficou no papel. As colunas que atravessam são por vezes intercetadas; as que passam deixam armas, panfletos e recrutas às sanzalas do interior.',
         },
         {
           kind: 'speech',
@@ -243,7 +243,7 @@ export const FRONTEIRA_PROFILE: OperationProfile = {
         },
         {
           kind: 'report',
-          text: 'RELATÓRIO DO COMANDO DA FRONTEIRA NORTE (texto ilustrativo). Postos guarnecidos: Noqui, Maquela, Cuimba, São Salvador, Sacandica, Tomboco. Colunas interceptadas no trimestre: 4. Barragem contínua: não montada — terreno e falta de efectivos. Observações: buscas a sanzalas e destruição de colheitas provocaram fuga de famílias para o Congo; a infiltração prossegue por picadas secundárias.',
+          text: 'RELATÓRIO DO COMANDO DA FRONTEIRA NORTE (texto ilustrativo). Postos guarnecidos: Noqui, Maquela, Cuimba, São Salvador, Sacandica, Tomboco. Colunas intercetadas no trimestre: 4. Barragem contínua: não montada — terreno e falta de efectivos. Observações: buscas a sanzalas e destruição de colheitas provocaram fuga de famílias para o Congo; a infiltração prossegue por picadas secundárias.',
         },
         {
           kind: 'narrator',

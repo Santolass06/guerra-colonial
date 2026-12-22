@@ -47,7 +47,7 @@ export const GRIFO_PROFILE: OperationProfile = {
       situationPt: 'Antes do amanhecer, um pelotão da AB2 sai de Mejo e monta uma emboscada no corredor do Guileje, junto ao Rio Tenhege; o grupo do PAIGC aproxima-se perto das 10:00.',
       situationEn: 'Before dawn a platoon of AB2 leaves Mejo and sets an ambush in the Guileje corridor near the Tenhege river; the PAIGC group approaches around 10:00.',
       progress: {
-        falha: 'O grupo do PAIGC detectou a emboscada cedo e abriu fogo primeiro; o pelotão foi cercado e retirou-se com o capitão morto e vários feridos, sem abater mais do que um guerrilheiro.',
+        falha: 'O grupo do PAIGC detetou a emboscada cedo e abriu fogo primeiro; o pelotão foi cercado e retirou-se com o capitão morto e vários feridos, sem abater mais do que um guerrilheiro.',
         parcial: 'A emboscada foi montada tarde e mal coberta; dois guerrilheiros foram abatidos, mas o PAIGC reagiu e obrigou o pelotão a retirar-se com o capitão gravemente ferido.',
         historico: 'O pelotão da AB2 emboscou o grupo do PAIGC no corredor do Guileje; três guerrilheiros foram abatidos, mas o PAIGC reagiu com metralhadoras pesadas e o capitão Luís Tinoco de Faria morreu antes do meio-dia. Sem crédito político.',
         sucesso: 'Com informação reforçada, a emboscada apanhou o grupo do PAIGC em profundidade: a coluna foi desfeita, houve armas apreendidas e o capitão Tinoco de Faria sobreviveu. Resultado discreto, sem manchetes.',
@@ -82,7 +82,7 @@ export const GRIFO_PROFILE: OperationProfile = {
       grade: 'falha',
       title: 'Grifo falhado: emboscada desfeita',
       outcome:
-        'O grupo do PAIGC detectou a emboscada antes de entrar na zona de fogo e respondeu com metralhadoras pesadas. O pelotão retirou-se com o capitão morto e vários feridos, sem qualquer ganho de terreno. Sem comunicado e sem crédito, a operação é apenas mais uma conta dura no corredor do Guileje.',
+        'O grupo do PAIGC detetou a emboscada antes de entrar na zona de fogo e respondeu com metralhadoras pesadas. O pelotão retirou-se com o capitão morto e vários feridos, sem qualquer ganho de terreno. Sem comunicado e sem crédito, a operação é apenas mais uma conta dura no corredor do Guileje.',
       effects: {
         guine: { controlo: -0.4, guerrilha: 0.2 },
         meters: { exercito: -0.4 },
@@ -103,7 +103,7 @@ export const GRIFO_PROFILE: OperationProfile = {
       grade: 'historico',
       title: 'Grifo: 28 de abril de 1966',
       outcome:
-        'A 28 de Abril de 1966, um pelotão da companhia AB2 emboscou no corredor do Guileje um grupo do PAIGC que se infiltrava da Guiné-Conacri. Os guerrilheiros detectaram a emboscada e reagiram com metralhadoras pesadas; três foram abatidos. O capitão Luís Tinoco de Faria, ferido ao mudar de posição, morreu antes do meio-dia, e o pelotão retirou-se sob fogo até Mejo. A operação não teve efeito estratégico nem crédito político, e o BCP 12 só seria criado em Outubro.',
+        'A 28 de Abril de 1966, um pelotão da companhia AB2 emboscou no corredor do Guileje um grupo do PAIGC que se infiltrava da Guiné-Conacri. Os guerrilheiros detetaram a emboscada e reagiram com metralhadoras pesadas; três foram abatidos. O capitão Luís Tinoco de Faria, ferido ao mudar de posição, morreu antes do meio-dia, e o pelotão retirou-se sob fogo até Mejo. A operação não teve efeito estratégico nem crédito político, e o BCP 12 só seria criado em Outubro.',
       effects: {
         guine: { controlo: 0.6, guerrilha: -0.9 },
         flags: { grifoFeito: true },
@@ -148,7 +148,7 @@ export const GRIFO_PROFILE: OperationProfile = {
         {
           pointId: 'emboscada',
           kind: 'data',
-          textPt: '28 de Abril de 1966: a emboscada é detectada; sob fogo de metralhadoras, o capitão Tinoco de Faria morre ao meio-dia.',
+          textPt: '28 de Abril de 1966: a emboscada é detetada; sob fogo de metralhadoras, o capitão Tinoco de Faria morre ao meio-dia.',
           textEn: '28 April 1966: the ambush is spotted; under heavy machine-gun fire, Captain Tinoco de Faria dies around midday.',
           sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.9',
         },
@@ -175,7 +175,7 @@ export const GRIFO_PROFILE: OperationProfile = {
         },
         {
           kind: 'narrator',
-          text: 'Perto das 10:00, um grupo do PAIGC aproxima-se, detecta a emboscada e abre fogo de reconhecimento. Os pára-quedistas respondem e abatem três guerrilheiros. A reacção é rápida e bem dirigida: metralhadoras pesadas varrem o mato em tiro rasante. O capitão Tinoco de Faria é atingido quando muda de posição e fica gravemente ferido. O pelotão combate em retirada, a transportar os feridos, e é emboscado outra vez junto ao Rio Tenhege. O capitão morre perto do meio-dia.',
+          text: 'Perto das 10:00, um grupo do PAIGC aproxima-se, deteta a emboscada e abre fogo de reconhecimento. Os pára-quedistas respondem e abatem três guerrilheiros. A reacção é rápida e bem dirigida: metralhadoras pesadas varrem o mato em tiro rasante. O capitão Tinoco de Faria é atingido quando muda de posição e fica gravemente ferido. O pelotão combate em retirada, a transportar os feridos, e é emboscado outra vez junto ao Rio Tenhege. O capitão morre perto do meio-dia.',
         },
         {
           kind: 'report',

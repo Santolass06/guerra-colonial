@@ -1,69 +1,124 @@
 import { describe, expect, it } from 'vitest';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { findUnexpectedLegacy, legacyHits, readVisibleFragments, scanProductSources } from '../scripts/qa/orthography-policy';
+import ruleData from '../research/sources/orthography-pt-pt-rules.json';
 
-/**
- * House style: pre-1990 Portuguese orthography (the "antigo acordo").
- * Scans all product source files for post-AO90 spellings so they cannot creep back in.
- */
-const FORBIDDEN: { pattern: RegExp; fix: string }[] = [
-  { pattern: /\bobjetiv\w*/gi, fix: 'objectiv-' },
-  { pattern: /\bobjeto(s)?\b/gi, fix: 'objecto(s)' },
-  { pattern: /\bação\b|\bações\b/gi, fix: 'acção/acções' },
-  { pattern: /\bato(s)?\b/gi, fix: 'acto(s)' },
-  { pattern: /\bator(es)?\b/gi, fix: 'actor(es)' },
-  { pattern: /\batual\w*/gi, fix: 'actual- (except ' + "'atual' none)" },
-  { pattern: /\bativ(o|a|os|as|idade|idades|ar)\b/gi, fix: 'activ-' },
-  { pattern: /\bdire(t[oa]s?|tamente|tor(es)?|ção|ções|tório|tórios)\b/gi, fix: 'direct-' },
-  { pattern: /\brebatiz\w*/gi, fix: 'rebaptiz-' },
-  { pattern: /\bcoletiv\w*|\bcoleção|\bcoleções/gi, fix: 'colectiv-/colecção' },
-  { pattern: /\bseleç\w*|\bselecion\w*/gi, fix: 'selecção/seleccion-' },
-  { pattern: /\befetiv\w*/gi, fix: 'efectiv-' },
-  { pattern: /\bprojet\w*|\bprojeção/gi, fix: 'project-' },
-  { pattern: /\bperspetiv\w*/gi, fix: 'perspectiv-' },
-  { pattern: /\bexceç\w*|\bexcecion\w*/gi, fix: 'excepç-/excepcion-' },
-  { pattern: /\baspeto(s)?\b/gi, fix: 'aspecto(s)' },
-  { pattern: /\bsetor(es)?\b/gi, fix: 'sector(es)' },
-  { pattern: /\breceção\b/gi, fix: 'recepção' },
-  { pattern: /\bconex(ão|ões)\b/gi, fix: 'connexão/connexões' },
-  { pattern: /\bcorret(o|a|os|as|amente)\b/gi, fix: 'correct-' },
-  { pattern: /\badot(a|am|ou|ar|ado|ada|ámos)\b|\badoção\b/gi, fix: 'adopt-' },
-  { pattern: /\bótim[oa]s?\b/gi, fix: 'óptim-' },
-  { pattern: /\bsuscetível\b/gi, fix: 'susceptível' },
-  { pattern: /\breaç(ão|ões)\b/gi, fix: 'reacção/reacções' },
-  { pattern: /\bexat(o|a|os|as|amente)\b/gi, fix: 'exact-' },
-  { pattern: /\bcontat(o|os|ar|ou)\b/gi, fix: 'contact-' },
-  { pattern: /\bótic[oa]s?\b/gi, fix: 'óptic-' },
-];
-
-function walk(dir: string): string[] {
-  const out: string[] = [];
-  for (const entry of readdirSync(dir)) {
-    const p = join(dir, entry);
-    if (statSync(p).isDirectory()) out.push(...walk(p));
-    else if (/\.(ts|tsx)$/.test(entry)) out.push(p);
+function visibleValues(source: string, file = 'fixture.ts'): string[] {
+  const dir = mkdtempSync(join(tmpdir(), 'guerra-orthography-'));
+  const path = join(dir, file);
+  try {
+    writeFileSync(path, source);
+    return readVisibleFragments(path).fragments.map((fragment) => fragment.value);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
-  return out;
 }
 
-describe('orthography (pre-AO90 house style)', () => {
-  it('contains no post-AO90 spellings in product sources', () => {
-    const files = walk('src');
-    const hits: string[] = [];
-    for (const file of files) {
-      const lines = readFileSync(file, 'utf8').split('\n');
-      lines.forEach((line, i) => {
-        for (const { pattern, fix } of FORBIDDEN) {
-          // "atual" regex also flags words like "atualizar"; that is intended (actualizar).
-          const m = line.match(pattern);
-          if (m) {
-            // allow "atual" inside identifiers? report everything; product strings must be fixed.
-            hits.push(`${file}:${i + 1} [${fix}] -> ${m.join(', ')} :: ${line.trim().slice(0, 90)}`);
-          }
-        }
-      });
+describe('orthography (AO90 PT-PT house style)', () => {
+  it('keeps every migration rule sourced and unique', () => {
+    expect(ruleData.length).toBeGreaterThan(10);
+    expect(new Set(ruleData.map((rule) => rule.legacy)).size).toBe(ruleData.length);
+    for (const rule of ruleData) {
+      expect(rule.source).toMatch(/^https:\/\//);
+      expect(rule.note.trim().length).toBeGreaterThan(20);
+      expect(rule.replacement).not.toBe(rule.legacy);
     }
-    if (hits.length) console.log('AO90 spellings found:\n' + hits.slice(0, 25).join('\n'));
-    expect(hits).toEqual([]);
+  });
+
+  it('finds no forms outside the sourced PT-PT policy in visible product copy', () => {
+    const scan = scanProductSources('src');
+    const unexpected = scan.hits.filter((hit) => hit.exception === null);
+    expect(scan.files).toBeGreaterThan(30);
+    expect(scan.fragments).toBeGreaterThan(500);
+    expect(unexpected.map((hit) => `${hit.file}:${hit.line} ${hit.form} -> ${hit.replacement} :: ${hit.excerpt}`)).toEqual([]);
+    expect(scan.warnings).toEqual([]);
+    expect(scan.unusedExceptions).toEqual([]);
+  });
+
+  it('applies the PT-PT recommended forms without rewriting retained PT spellings', () => {
+    const hits = legacyHits('Excepcional, recepção, concepção, Decepcionado, interceptadas, respectivos, detectada, heróica, vêem, acção, objectivo, protecção, inspecção, facto, contacto, sector, expectativa, eléctrica.');
+    expect(hits.map((hit) => [hit.form, hit.replacement])).toEqual([
+      ['Excepcional', 'Excecional'],
+      ['recepção', 'receção'],
+      ['concepção', 'conceção'],
+      ['Decepcionado', 'Dececionado'],
+      ['interceptadas', 'intercetadas'],
+      ['respectivos', 'respetivos'],
+      ['detectada', 'detetada'],
+      ['heróica', 'heroica'],
+      ['vêem', 'veem'],
+    ]);
+    expect(legacyHits('sub-sectores sub-setores subsetores').map((hit) => [hit.form, hit.replacement])).toEqual([
+      ['sub-sectores', 'subsectores'],
+      ['sub-setores', 'subsectores'],
+      ['subsetores', 'subsectores'],
+    ]);
+  });
+
+  it('preserves only registered historical fragments and rejects the same form outside them', () => {
+    const exceptions = [{
+      file: 'fixture.ts',
+      fragment: 'Discurso histórico: «recepção».',
+      forms: ['recepção'],
+      source: 'synthetic historical quotation',
+      note: 'fixture',
+    }];
+    expect(findUnexpectedLegacy('Discurso histórico: «recepção».', 'fixture.ts', exceptions)).toEqual([]);
+    expect(findUnexpectedLegacy('A recepção continua.', 'fixture.ts', exceptions)).toHaveLength(1);
+    expect(findUnexpectedLegacy('Factos e contactos num sector.', 'fixture.ts', exceptions)).toEqual([]);
+  });
+
+  it('scans nested visible copy and PT lookup keys but not IDs, outcomes or EN values', () => {
+    const values = visibleValues(`
+      const id = 'inspeccao';
+      const exceptionalOutcome = 'excepcional';
+      const casaNote = ready ? 'tamanho exacto' : 'outra opção';
+      const labels = { psicossocial: 'Acção psicológica' };
+      const label = lang === 'en' ? 'Objective' : 'Objectivo';
+      const COPY = { pt: 'Protecção', en: 'Protection' };
+      const BOND_LEVEL_EN = { Decepcionado: 'Disappointed' };
+    `);
+    expect(values).toEqual(expect.arrayContaining([
+      'tamanho exacto',
+      'outra opção',
+      'Acção psicológica',
+      'Objectivo',
+      'Protecção',
+      'Decepcionado',
+    ]));
+    expect(values).not.toEqual(expect.arrayContaining([
+      'inspeccao',
+      'excepcional',
+      'Objective',
+      'Protection',
+      'Disappointed',
+    ]));
+  });
+
+  it('scans JSX copy and accessible names but not data selectors', () => {
+    const values = visibleValues(
+      'export const View = () => <button aria-label="Acção" title="Objectivo" data-id="inspeccao">Protecção</button>;',
+      'fixture.tsx',
+    );
+    expect(values).toEqual(expect.arrayContaining(['Acção', 'Objectivo', 'Protecção']));
+    expect(values).not.toContain('inspeccao');
+  });
+
+  it('scans visible note receivers and JSX expression containers but not expression data selectors', () => {
+    const values = visibleValues(`
+      const notes: string[] = [];
+      notes.push('recepção');
+      export const View = () => <section>
+        <p>{'Excepcional'}</p>
+        <button aria-label={'concepção'} data-id={'inspeccao'}>{'Protecção'}</button>
+      </section>;
+    `, 'fixture.tsx');
+    expect(values).toEqual(expect.arrayContaining(['recepção', 'Excepcional', 'concepção', 'Protecção']));
+    expect(values).not.toContain('inspeccao');
+    expect(values.flatMap((value) => legacyHits(value).map((hit) => hit.form))).toEqual(
+      expect.arrayContaining(['recepção', 'Excepcional', 'concepção']),
+    );
   });
 });

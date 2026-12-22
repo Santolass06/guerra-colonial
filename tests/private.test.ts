@@ -77,7 +77,7 @@ describe('private life layer (A casa de São Bento)', () => {
     expect(low.find((b) => b.id === 'emilia')?.level).toBe('Distante');
     expect(low.find((b) => b.id === 'guedes')?.level).toBe('Afastado');
     expect(low.find((b) => b.id === 'helena')?.level).toBe('Distante');
-    expect(low.find((b) => b.id === 'mendes')?.level).toBe('Decepcionado');
+    expect(low.find((b) => b.id === 'mendes')?.level).toBe('Dececionado');
   });
 
   it('authors one private scene per turn, each with deltas for every choice, interlude and codex-worthy cast', () => {

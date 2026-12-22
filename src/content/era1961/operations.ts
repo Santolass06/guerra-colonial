@@ -1,4 +1,4 @@
-import type { BranchId, DoctrineAxis, OperationDef, Orders } from '../../sim/types';
+import type { BranchId, DoctrineAxis, GameState, OperationDef, Orders } from '../../sim/types';
 import { yearOfTurn } from './briefings';
 
 export const MAX_OPERATIONS = 2;
@@ -19,6 +19,7 @@ export const OPERATIONS: OperationDef[] = [
     extraGuerDead: 210,
     note: 'Disponível em 1961, com pelo menos 12 mil homens em Angola e Mobilidade ≥ 30%.',
     flag: 'viriatoFeita',
+    oneShot: true,
     requires: { axis: { mobilidade: 30 } },
   },
   {
@@ -69,6 +70,7 @@ export const OPERATIONS: OperationDef[] = [
     extraCivDead: 250,
     extraGuerDead: 90,
     flag: 'opFronteiraFeita',
+    oneShot: true,
     note: 'Disponível em 1962, com pelo menos 20 mil homens; só pode ser lançada uma vez. Reduz a recuperação da guerrilha no trimestre seguinte.',
   },
   {
@@ -270,12 +272,15 @@ export function operationBlockedReason(
   troopsAfterOrders: number,
   flags: Record<string, number | string | boolean>,
   orders: Pick<Orders, 'ramos' | 'doutrina'>,
+  operationProgress: GameState['operationProgress'],
 ): string | null {
+  const progress = operationProgress[op.id];
+  if (progress?.status === 'emCurso') return 'Operação em curso';
+  if (op.oneShot && (progress || (op.flag && flags[op.flag] === true))) return 'Já foi lançada';
   if (turn < op.fromTurn || turn > op.toTurn) return 'Fora do período disponível';
   if ((op.theatre ?? 'angola') === 'angola' && troopsAfterOrders < op.minTroops) {
     return `Requer ${op.minTroops} mil homens em Angola`;
   }
-  if (op.id === 'op_fronteira' && flags.opFronteiraFeita === true) return 'Já foi lançada';
   if (op.requires?.axis) {
     for (const [k, v] of Object.entries(op.requires.axis)) {
       if (orders.doutrina[k as DoctrineAxis] < (v ?? 0)) {
@@ -301,6 +306,7 @@ export function operationAvailable(
   troopsAfterOrders: number,
   flags: Record<string, number | string | boolean>,
   orders: Pick<Orders, 'ramos' | 'doutrina'>,
+  operationProgress: GameState['operationProgress'],
 ): boolean {
-  return operationBlockedReason(op, turn, troopsAfterOrders, flags, orders) === null;
+  return operationBlockedReason(op, turn, troopsAfterOrders, flags, orders, operationProgress) === null;
 }

@@ -1,6 +1,6 @@
 # Third-party notices / Avisos de terceiros — Quinto Império — História de Semi-Ficção Portuguesa
 
-**Date:** 2026-12-17 · **Repo snapshot:** HEAD `af623b4` (with parallel theatre working-tree edits, which do not add third-party assets). **Owner:** Legal, Publishing & Licensing cell. **Scope:** web and Tauri desktop builds of the game.
+**Date:** 2026-12-22 · **Repo snapshot:** `core-closure-prototype` working tree, cycle 3 (uncommitted; third-party assets are limited to those registered below). **Owner:** Legal, Publishing & Licensing cell. **Scope:** web and Tauri desktop builds of the game.
 
 > **Status / licence notice.** This file is **informational** and collects third-party attributions and licence texts required for distribution. It is **not a licence for the game's own original content** (code, narrative, original SVG illustrations, UI, procedural audio, maps). No root `LICENSE`/EULA exists yet; absent one, the project's original content is all rights reserved and the licence/ownership decision is pending with the CEO and counsel. Nothing here limits or supersedes the terms of any third-party licence. This is not legal advice. [counsel/CEO to confirm before release.]
 
@@ -393,7 +393,7 @@ All photographs are downloaded from Wikimedia Commons; licence tags were checked
 
 **Open provenance items (CEO/counsel).** `spinola` RTP-origin question (D16); `delgado` and `cabral` PD rationale to archive; `cabral.jpg` is PNG-in-JPG; photographs of real people do not imply endorsement by the depicted persons or their estates.
 
-## 4. Place photographs (5 distributed)
+## 4. Place and archival document photographs (6 distributed)
 
 Source: `src/content/era1961/places.ts` and `research/sources/places-manifest.json`.
 
@@ -404,6 +404,9 @@ Source: `src/content/era1961/places.ts` and `research/sources/places-manifest.js
 | `goa` | Goa — Panaji (Nova Goa) | Fotografia: Fredericknoronha · CC BY-SA 4.0 · vista actual | Fredericknoronha | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Goa,_India._A_view_of_Panjim.jpg> | <https://creativecommons.org/licenses/by-sa/4.0/> | Redimensionada / resized; credit + licence link + change indication; adaptation under same licence |
 | `bissau` | Bissau — cidade, junto ao rio Geba | Fotografia: VOA Português · domínio público · vista de 2014 | VOA Português | Public domain (VOA / US federal government work per Commons) | <https://commons.wikimedia.org/wiki/File:Cidade_de_Bissau,_por_altura_das_Elei%C3%A7%C3%B5es_Gerais_de_13_de_Abril_de_2014.jpg> | [to verify] (PD template URL not recorded in manifest) | Redimensionada / resized; archive Commons PD page before release |
 | `maputo` | Maputo (Lourenço Marques) — baía e cidade | Fotografia: Andrew Moir · CC BY 2.0 · vista actual | Andrew Moir from Cape Town, South Africa | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Maputo_skyline_from_cruiseship_East_Africa_-_Flickr_-_moron_noodle.jpg> | <https://creativecommons.org/licenses/by/2.0/> | Redimensionada / resized; credit + licence link + change indication |
+| `pide-carimbo` | PIDE — carimbo de saída, Barca d'Alva, 28 de agosto de 1968 | Fotografia: Xicodaponte · CC BY-SA 4.0 · carimbo de 28 de agosto de 1968 | Xicodaponte | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Carimbo_PIDE.png> | <https://creativecommons.org/licenses/by-sa/4.0/> | Imagem original, sem alterações; attribution + licence link + share-alike redistribution |
+
+The `pide-carimbo.png` file is an unmodified photograph of a PIDE passport stamp at Barca d'Alva on 28 August 1968. It is distributed under CC BY-SA 4.0 with the author, source and licence links above and in the in-game Credits screen. It is a historical document image, not a claim that the stamp is an official modern logo.
 
 ## 5. Original artwork, illustrations, UI and audio (project-owned; no third-party photographer/artist credit)
 
@@ -412,7 +415,7 @@ Source: `src/content/era1961/places.ts` and `research/sources/places-manifest.js
 - **Monogram portraits:** inline SVG in `src/ui/Portrait.tsx` (original project code).
 - **Maps, emblem, UI icons:** original schematic SVG base maps in `src/content/era1961/theatre/maps.ts` (simplified schematics, not survey maps; no tiles, OSM or Google data), `TopBar.tsx` emblem, original UI/year icons and styles in `src/ui/`.
 - **Favicon and app icons:** `public/favicon.svg` (project original) and `src-tauri/icons/*` generated from it via `cargo tauri icon`. No third-party icon set.
-- **Audio:** music (10 cues) and 9 sound effects are original procedural Web Audio synthesis in `src/audio/engine.ts` + `policy.ts` (oscillators, filters, locally generated noise buffer); **no audio files, samples, recordings, lyrics or anthems** from third parties. If recorded score/voice is added later, update this notice per `plan/sound-brief.md` §6.2.
+- **Audio:** music (12 cues) and 9 sound effects are original procedural Web Audio synthesis in `src/audio/engine.ts` + `policy.ts` (oscillators, filters, locally generated noise buffer); **no audio files, samples, recordings, lyrics or anthems** from third parties. If recorded score/voice is added later, update this notice per `plan/sound-brief.md` §6.2.
 
 ## 6. Credited external references — RTP (links only, no RTP media embedded)
 

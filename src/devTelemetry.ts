@@ -78,17 +78,18 @@ function scheduleFlush(): void {
 
 function flushBeacon(): void {
   if (!enabled || queue.length === 0) return;
-  const events = queue;
-  queue = [];
-  if (timer) {
-    clearTimeout(timer);
-    timer = null;
-  }
   try {
-    const payload = JSON.stringify({ sessionId: ensureSession(), events });
+    const payload = JSON.stringify({ sessionId: ensureSession(), events: queue });
     if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-      navigator.sendBeacon('/api/telemetry', new Blob([payload], { type: 'application/json' }));
-      return;
+      const accepted = navigator.sendBeacon('/api/telemetry', new Blob([payload], { type: 'application/json' }));
+      if (accepted) {
+        queue = [];
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        return;
+      }
     }
   } catch {
     /* ignore */
@@ -100,6 +101,16 @@ export function telemetryEnabled(): boolean {
   return enabled;
 }
 
+export function telemetryErrorDetails(error: unknown): Record<string, unknown> {
+  if (error instanceof Error) return { message: error.message, stack: error.stack };
+  if (typeof error === 'object' && error !== null && 'message' in error) {
+    const message = (error as { message?: unknown }).message;
+    const stack = (error as { stack?: unknown }).stack;
+    return { message: String(message), ...(typeof stack === 'string' ? { stack } : {}) };
+  }
+  return { message: String(error) };
+}
+
 export function initTelemetry(meta: Record<string, unknown> = {}): void {
   if (!enabled) return;
   const sid = ensureSession();
@@ -109,6 +120,18 @@ export function initTelemetry(meta: Record<string, unknown> = {}): void {
     window.addEventListener('pagehide', flushBeacon);
     window.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') flushBeacon();
+    });
+    window.addEventListener('error', (event) => {
+      track('client_error', {
+        kind: 'window_error',
+        ...telemetryErrorDetails(event.error ?? event.message),
+        source: event.filename,
+        line: event.lineno,
+        column: event.colno,
+      });
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+      track('client_error', { kind: 'unhandledrejection', ...telemetryErrorDetails(event.reason) });
     });
   }
   queue.push({

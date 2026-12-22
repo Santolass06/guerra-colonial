@@ -57,6 +57,15 @@ export const PLACES: Record<string, PlaceDef> = {
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
     changeNote: 'redimensionada',
   },
+  'pide-carimbo': {
+    id: 'pide-carimbo',
+    name: "PIDE — carimbo de saída, Barca d'Alva",
+    src: '/places/pide-carimbo.png',
+    credit: "Fotografia: Xicodaponte · CC BY-SA 4.0 · carimbo de 28 de agosto de 1968",
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Carimbo_PIDE.png',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    changeNote: 'imagem original, sem alterações',
+  },
 };
 
 /** Codex entries that show a place photograph. */
@@ -67,4 +76,5 @@ export const CODEX_PLACES: Record<string, string> = {
   goa: 'goa',
   guine: 'bissau',
   mocambique: 'maputo',
+  pide: 'pide-carimbo',
 };

@@ -11,6 +11,8 @@ const REPLACEMENTS: [RegExp, string][] = [
   [/domínio público/g, 'public domain'],
   [/vista actual/g, 'current view'],
   [/\bvista de (\d{4})\b/g, '$1 view'],
+  [/carimbo de 28 de agosto de 1968/g, 'exit stamp dated 28 August 1968'],
+  [/imagem original, sem alterações/g, 'original image, unmodified'],
   [/redimensionada/g, 'resized'],
   [/recortada/g, 'cropped'],
   [/Fotografia:/g, 'Photograph:'],

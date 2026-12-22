@@ -134,7 +134,7 @@ const GRADE_LABELS: Record<OpGrade, { pt: string; en: string }> = {
   parcial: { pt: 'Parcial', en: 'Partial' },
   historico: { pt: 'Histórico', en: 'Historical' },
   sucesso: { pt: 'Sucesso', en: 'Success' },
-  excepcional: { pt: 'Excepcional', en: 'Exceptional' },
+  excepcional: { pt: 'Excecional', en: 'Exceptional' },
 };
 
 const NO_MARKERS_LINE = { pt: 'Sem marcas activas', en: 'No active markers' };

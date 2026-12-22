@@ -707,7 +707,7 @@ export const PREC_SCENES: SceneDef[] = [
           flags: { precPresidenteForte: true },
         },
         outcome:
-          'O Presidente da República recebe poderes excepcionais e governa com um executivo militarizado. Se houver um voto válido, os partidos sabem que a última palavra pode ficar em Belém; se o sufrágio estiver adiado, o regime fica ainda mais tutelado. A ordem volta às ruas, mas uma parte do País nunca perdoará esta solução.',
+          'O Presidente da República recebe poderes excecionais e governa com um executivo militarizado. Se houver um voto válido, os partidos sabem que a última palavra pode ficar em Belém; se o sufrágio estiver adiado, o regime fica ainda mais tutelado. A ordem volta às ruas, mas uma parte do País nunca perdoará esta solução.',
       },
     ],
   },

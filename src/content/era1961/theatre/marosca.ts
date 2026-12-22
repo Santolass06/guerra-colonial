@@ -122,7 +122,7 @@ export const MAROSCA_PROFILE: OperationProfile = {
     falha: {
       grade: 'falha',
       title: 'Marosca falhada',
-      outcome: 'História alternativa: a acção é detectada antes de atingir as povoações ou reduz-se a um incidente sem alvo. Raimundo não é encontrado e não há massacre, mas a operação é imediatamente exposta; o comando de Tete e o Exército pagam o escândalo e a cobertura oficial não se aguenta.',
+      outcome: 'História alternativa: a acção é detetada antes de atingir as povoações ou reduz-se a um incidente sem alvo. Raimundo não é encontrado e não há massacre, mas a operação é imediatamente exposta; o comando de Tete e o Exército pagam o escândalo e a cobertura oficial não se aguenta.',
       outcomeHidden: 'História alternativa: a operação é abortada antes de atingir as povoações; Raimundo não é encontrado. O resultado interno regista a falha e a cobertura reservada mantém-se por agora.',
       effects: {
         mocambique: { controlo: -0.5, apoio: -0.8 },

@@ -4,6 +4,7 @@ import { CREDITS, CREDITS_VERSION, PLACE_CREDITS, PORTRAIT_CREDITS, RTP_LINKS, t
 import { PORTRAITS } from '../src/content/era1961/portraits';
 import { PLACES } from '../src/content/era1961/places';
 import { dictionaryEntry } from '../src/i18n';
+import { legacyHitsInValue } from '../scripts/qa/orthography-policy';
 
 const PORTRAIT_IDS = [
   'salazar', 'tomas', 'moreira', 'galvao', 'delgado', 'cabral', 'neto', 'roberto', 'moniz',
@@ -47,8 +48,8 @@ describe('credits data (PT/EN)', () => {
     }
   });
 
-  it('lists the 5 place photographs with URLs matching place metadata', () => {
-    expect(PLACE_CREDITS).toHaveLength(5);
+  it('lists the 6 place and archival document photographs with URLs matching metadata', () => {
+    expect(PLACE_CREDITS).toHaveLength(6);
     expect(PLACE_CREDITS.map((r) => r.id).sort()).toEqual(Object.keys(PLACES).sort());
     for (const row of PLACE_CREDITS) {
       const place = PLACES[row.id];
@@ -63,13 +64,18 @@ describe('credits data (PT/EN)', () => {
     expect(PLACE_CREDITS.find((r) => r.id === 'bissau')!.licenseUrl).toBeUndefined();
   });
 
-  it('includes the CC BY-SA adaptation note and same-licence link for the four share-alike photographs', () => {
+  it('includes CC BY-SA adaptation notes and preserves the unmodified PIDE document terms', () => {
     const shareAlike = [...PORTRAIT_CREDITS, ...PLACE_CREDITS].filter((r) => r.credit.en.includes('CC BY-SA'));
-    expect(shareAlike.map((r) => r.id).sort()).toEqual(['goa', 'otelo', 'roberto', 'soares']);
+    expect(shareAlike.map((r) => r.id).sort()).toEqual(['goa', 'otelo', 'pide-carimbo', 'roberto', 'soares']);
     for (const row of shareAlike) {
-      expect(row.change?.pt, `${row.id} PT adaptation note`).toMatch(/adaptação sob a mesma licença/);
-      expect(row.change?.en, `${row.id} EN adaptation note`).toMatch(/adaptation under the same/);
       expect(row.licenseUrl, `${row.id} licence URL`).toMatch(/by-sa/);
+      if (row.id === 'pide-carimbo') {
+        expect(row.change?.pt).toBe('imagem original, sem alterações');
+        expect(row.change?.en).toBe('original image, unmodified');
+      } else {
+        expect(row.change?.pt, `${row.id} PT adaptation note`).toMatch(/adaptação sob a mesma licença/);
+        expect(row.change?.en, `${row.id} EN adaptation note`).toMatch(/adaptation under the same/);
+      }
     }
   });
 
@@ -133,10 +139,9 @@ describe('credits data (PT/EN)', () => {
     expect(CREDITS.en.rtpNoMedia).toContain('No RTP video');
   });
 
-  it('avoids internal author strings, post-AO90 spellings and RTP media embeds', () => {
+  it('avoids internal author strings, policy-breaking spellings and RTP media embeds', () => {
     expect(JSON.stringify(CREDITS)).not.toMatch(/Studio Director/i);
-    const bad = /\b(objetiv\w*|ação|ações|atual\w*|ativid\w*|direto|direta|diretamente|diretor|projeto|projetos|exceção|exceções|setor|setores|contato|contatos|correto|correta|adotar|adotou|exato|exata|ótimo|ótima)\b/i;
-    expect(JSON.stringify(CREDITS.pt)).not.toMatch(bad);
+    expect(legacyHitsInValue(CREDITS.pt, 'src/content/credits.ts')).toEqual([]);
     expect(CREDITS_VERSION).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(RTP_LINKS).toHaveLength(5);
     for (const link of RTP_LINKS) {

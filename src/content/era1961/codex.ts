@@ -181,7 +181,7 @@ export const CODEX: CodexEntry[] = [
     name: 'A Abrilada',
     kicker: '13 de abril de 1961',
     paragraphs: [
-      'Tentativa de golpe militar liderada pelo Ministro da Defesa, general Botelho Moniz, com apoio de oficiais superiores e contactos com o embaixador americano. O plano foi detectado sobretudo por oficiais leais, com destaque para a Aeronáutica de Kaúlza de Arriaga. Salazar reage de imediato: os ministros implicados são exonerados, a seu pedido, e, no mesmo dia, Salazar assume a Defesa, Mário Silva o Exército e Adriano Moreira o Ultramar. A 4 de maio, Franco Nogueira assume os Negócios Estrangeiros.',
+      'Tentativa de golpe militar liderada pelo Ministro da Defesa, general Botelho Moniz, com apoio de oficiais superiores e contactos com o embaixador americano. O plano foi detetado sobretudo por oficiais leais, com destaque para a Aeronáutica de Kaúlza de Arriaga. Salazar reage de imediato: os ministros implicados são exonerados, a seu pedido, e, no mesmo dia, Salazar assume a Defesa, Mário Silva o Exército e Adriano Moreira o Ultramar. A 4 de maio, Franco Nogueira assume os Negócios Estrangeiros.',
     ],
   },
   {
@@ -755,7 +755,7 @@ export const CODEX: CodexEntry[] = [
     name: 'Nacionalistas e integralismo',
     kicker: 'A direita radical · do Integralismo Lusitano à Liga da Nação',
     paragraphs: [
-      'O Integralismo Lusitano, fundado em 1914, foi o principal movimento monárquico-corporativo português e influenciou sectores do Estado Novo, sobretudo na juventude e na concepção do Ultramar. Depois de 1934, os integralistas dividiram-se entre os que se acomodaram ao regime e os que continuaram a sonhar com uma direita revolucionária.',
+      'O Integralismo Lusitano, fundado em 1914, foi o principal movimento monárquico-corporativo português e influenciou sectores do Estado Novo, sobretudo na juventude e na conceção do Ultramar. Depois de 1934, os integralistas dividiram-se entre os que se acomodaram ao regime e os que continuaram a sonhar com uma direita revolucionária.',
       'Nos anos sessenta e setenta, franjas nacionalistas radicais — oficiais descontentes, antigos integralistas e jovens da União Nacional — reagiram a qualquer abertura política ou negociação no Ultramar com a linguagem da «entrega» e da «traição». Quando o regime parecia ceder, podiam organizar-se em ligas de rua e pressionar o Governo pela direita.',
     ],
     aliases: ['integralismo', 'Liga da Nação'],
@@ -900,7 +900,7 @@ export const CODEX: CodexEntry[] = [
     aliases: ['Puma', 'SA-330', 'SA 330'],
     paragraphs: [
       'Helicóptero médio de transporte francês, desenvolvido pela Sud Aviation (depois Aérospatiale) como SA 330 Puma, com dois motores e capacidade para cerca de 16 a 20 militares, seis macas ou cerca de três toneladas de carga. No virar da década de 60 para 70, a Força Aérea Portuguesa recebeu treze exemplares; o primeiro voo operacional em Angola ocorreu em Outubro de 1970.',
-      'Os Puma operaram sobretudo em Angola (Esquadra 94, no Norte e no Leste) e em Moçambique (a partir de 1971), em transporte de forças especiais, intercepção de colunas da guerrilha junto às fronteiras, evacuação sanitária e apoio logístico; à Guiné não chegaram durante a guerra. Mais autónomos do que os Alouette e capazes de voar de noite, eram poucos e continuavam vulneráveis a armas antiaéreas. No jogo representam o salto de mobilidade aérea português nos últimos anos do conflito.',
+      'Os Puma operaram sobretudo em Angola (Esquadra 94, no Norte e no Leste) e em Moçambique (a partir de 1971), em transporte de forças especiais, interceção de colunas da guerrilha junto às fronteiras, evacuação sanitária e apoio logístico; à Guiné não chegaram durante a guerra. Mais autónomos do que os Alouette e capazes de voar de noite, eram poucos e continuavam vulneráveis a armas antiaéreas. No jogo representam o salto de mobilidade aérea português nos últimos anos do conflito.',
     ],
   },
   {

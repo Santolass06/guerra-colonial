@@ -706,7 +706,7 @@ describe('Livro VI — PREC (1974–76) integration', () => {
     expect(presidencia.flags.precEleicoes1976).toBeUndefined();
     const presidenciaReport = presidencia.reports[presidencia.reports.length - 1].narrative.join(' ');
     expect(computePrecEndingId(presidencia)).toBe('presidencialismo-spinolista');
-    expect(presidenciaReport).toContain('poderes excepcionais');
+    expect(presidenciaReport).toContain('poderes excecionais');
     expect(presidenciaReport).not.toContain('democracia nasce de fachada');
     expect(presidenciaReport).not.toContain('votou nas primeiras legislativas livres');
 
@@ -1216,7 +1216,7 @@ describe('PREC locked-path final report coherence (Game Tester Part IV M1)', () 
     expect(computePrecEndingId(state)).toBe('presidencialismo-spinolista');
     const text = precReportNarrative(state, []).join(' ');
     expect(text).toContain('outorgada ou aprovada sob tutela');
-    expect(text).toContain('poderes excepcionais');
+    expect(text).toContain('poderes excecionais');
     expect(text).not.toContain('texto de compromisso');
   });
 

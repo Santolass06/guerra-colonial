@@ -70,7 +70,10 @@ import {
   type Orders,
   type SceneDef,
   type Snapshot,
+  type TaxPolicy,
+  type TaxPreset,
   type TurnReport,
+  isTaxPolicy,
 } from './types';
 
 export { CONTINGENTE_STEP, MAX_CONTINGENTE_PER_TURN };
@@ -85,10 +88,68 @@ export const LEGACY_LAST_TURN = 29;
 export const PREC_START_TURN = 30;
 export const LAST_TURN = 34;
 export const PERCENT_STEP = 5;
+export const DEFAULT_TAX_POLICY: TaxPolicy = { companies: 'current', population: 'current' };
 
-/** Net quarterly treasury inflow (thousands of contos), including the 1966 transaction tax if enacted. */
-export function baseNet(state: Pick<GameState, 'flags'>): number {
-  return BASE_NET + (state.flags.impostoTransaccoes === true ? 120 : 0);
+const COMPANY_REVENUE: Record<TaxPreset, number> = { reduced: -60, current: 0, increased: 90 };
+const POPULATION_REVENUE: Record<TaxPreset, number> = { reduced: -45, current: 0, increased: 75 };
+const COMPANY_ECONOMY: Record<TaxPreset, number> = { reduced: 0.6, current: 0, increased: -0.6 };
+const POPULATION_METER_EFFECTS: Record<TaxPreset, Partial<Record<MeterKey, number>>> = {
+  reduced: { opiniao: 0.5, ordem: 0.3 },
+  current: {},
+  increased: { opiniao: -0.7, ordem: -0.4 },
+};
+const COMPANY_SENTIMENT_EFFECTS: Record<TaxPreset, Record<string, number>> = {
+  reduced: { africanistas: 0.15 },
+  current: {},
+  increased: { africanistas: -0.15 },
+};
+const POPULATION_SENTIMENT_EFFECTS: Record<TaxPreset, Record<string, number>> = {
+  reduced: { republicanos: -0.1, socialistas: -0.15 },
+  current: {},
+  increased: { republicanos: 0.2, socialistas: 0.3 },
+};
+
+export function taxPolicyFor(state: Pick<GameState, 'taxPolicy'>): TaxPolicy {
+  return state.taxPolicy ?? DEFAULT_TAX_POLICY;
+}
+
+export function nextTaxPolicyFor(state: GameState, orders: Orders): TaxPolicy {
+  return orders.nextTaxPolicy ?? taxPolicyFor(state);
+}
+
+export function fiscalMeterEffects(policy: TaxPolicy): Partial<Record<MeterKey, number>> {
+  const effects: Partial<Record<MeterKey, number>> = {};
+  const economy = COMPANY_ECONOMY[policy.companies];
+  if (economy !== 0) effects.economia = economy;
+  for (const [key, value] of Object.entries(POPULATION_METER_EFFECTS[policy.population])) {
+    if (value) effects[key as MeterKey] = value;
+  }
+  return effects;
+}
+
+export function fiscalSentimentEffects(policy: TaxPolicy): Record<string, number> {
+  const effects: Record<string, number> = {};
+  for (const table of [COMPANY_SENTIMENT_EFFECTS[policy.companies], POPULATION_SENTIMENT_EFFECTS[policy.population]]) {
+    for (const [id, value] of Object.entries(table)) effects[id] = (effects[id] ?? 0) + value;
+  }
+  return effects;
+}
+
+export function openingEconomyFor(state: Pick<GameState, 'meters' | 'turnOpeningEconomy'>): number {
+  return state.turnOpeningEconomy ?? state.meters.economia;
+}
+
+export function fiscalRevenue(economy: number, policy: TaxPolicy, flags: GameState['flags']): number {
+  return (
+    Math.max(450, BASE_NET + 3 * (economy - 56)) +
+    COMPANY_REVENUE[policy.companies] +
+    POPULATION_REVENUE[policy.population] +
+    (flags.impostoTransaccoes === true ? 120 : 0)
+  );
+}
+
+export function baseNet(state: Pick<GameState, 'flags' | 'meters' | 'taxPolicy' | 'turnOpeningEconomy'>): number {
+  return fiscalRevenue(openingEconomyFor(state), taxPolicyFor(state), state.flags);
 }
 
 /** Quarterly upkeep of the Angola contingent; larger armies become progressively more expensive. */
@@ -198,6 +259,9 @@ export function enterScenes(state: GameState, turn: number): GameState {
       flags: { ...state.flags, precCaminho: precPathAt34(state), precBaseGov: baseGov },
     };
   }
+  if (turn >= 0 && state.turnOpeningEconomy === undefined) {
+    state = { ...state, turnOpeningEconomy: state.meters.economia };
+  }
   const queue = scenesForTurn(state, turn).map((s) => s.id);
   if (queue.length === 0) {
     if (turn === -1) return beginTurn(state, 0);
@@ -231,7 +295,7 @@ export function beginTurn(state: GameState, turn: number): GameState {
     }
     s = { ...next, inbox: [...next.inbox, ...items] };
   }
-  return { ...s, phase: 'briefing', turn, sceneQueue: [], sceneIndex: 0, chosenChoiceId: null };
+  return { ...s, phase: 'briefing', turn, sceneQueue: [], sceneIndex: 0, chosenChoiceId: null, turnOpeningEconomy: s.meters.economia };
 }
 
 export function sceneById(id: string): SceneDef | undefined {
@@ -422,8 +486,12 @@ export function validateOrders(state: GameState, orders: Orders): string[] {
     if (!turnRequests.some((r) => r.id === id)) errors.push('Resposta a pedido desconhecido.');
   }
   if (state.turn >= PREC_START_TURN) {
+    if (orders.nextTaxPolicy !== undefined) errors.push('A política fiscal não se aplica ao período revolucionário.');
     errors.push(...precConflicts(state, orders.answers).map((conflict) => conflict.message));
     return errors;
+  }
+  if (orders.nextTaxPolicy !== undefined && !isTaxPolicy(orders.nextTaxPolicy)) {
+    errors.push('Política fiscal inválida.');
   }
   if (!isValidContingente(orders.contingente)) {
     errors.push(`O contingente deve ser um múltiplo de 5, entre 0 e ${MAX_CONTINGENTE_PER_TURN} mil homens.`);
@@ -447,7 +515,7 @@ export function validateOrders(state: GameState, orders: Orders): string[] {
       errors.push('Operação desconhecida.');
       continue;
     }
-    const reason = operationBlockedReason(op, state.turn, tropas, state.flags, orders);
+    const reason = operationBlockedReason(op, state.turn, tropas, state.flags, orders, state.operationProgress);
     if (reason) errors.push(`${op.name}: ${reason}.`);
     const profile = theatreProfileFor(id);
     if (profile) {
@@ -483,15 +551,23 @@ export function operationSecretCosts(orders: Orders): number {
   }, 0);
 }
 
-export function estimatedReservesAfter(state: GameState, orders: Orders): number {
-  const tropasAfter = state.theatres.angola.tropas + orders.contingente;
+function reservesAfterOrders(state: GameState, orders: Orders, reserves: number, tropasAfter: number): number {
   return (
-    state.reservas +
+    reserves +
     baseNet(state) -
     requestCommitment(orders) -
     orders.contingente * CONTINGENTE_UNIT_COST -
     troopUpkeepCost(tropasAfter) -
     operationCosts(orders)
+  );
+}
+
+export function estimatedReservesAfter(state: GameState, orders: Orders): number {
+  return reservesAfterOrders(
+    state,
+    orders,
+    state.reservas,
+    state.theatres.angola.tropas + orders.contingente,
   );
 }
 
@@ -849,6 +925,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   if (errors.length > 0) throw new Error(errors.join(' '));
   if (state.turn >= PREC_START_TURN) return resolvePrecTurn(state, orders);
 
+  const activeTaxPolicy = taxPolicyFor(state);
   const before = snapshot(state);
   const rand = mulberry32(hashSeed(state.rngSeed, state.turn, orders.contingente, canonicalRecord(orders.doutrina), canonicalRecord(orders.ramos), orders.operacoes.join(','), canonicalRecord(orders.answers)));
   const r1 = 0.85 + rand() * 0.3;
@@ -950,13 +1027,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     mo.apoio = clamp(mo.apoio - 0.5, 4, 100);
   }
 
-  const reservasAfter =
-    working.reservas +
-    baseNet(working) -
-    committed -
-    orders.contingente * CONTINGENTE_UNIT_COST -
-    troopUpkeepCost(ang.tropas) -
-    operationCosts(orders);
+  const reservasAfter = reservesAfterOrders(state, orders, working.reservas, ang.tropas);
   const secretFundsAfter = clamp((working.secretFunds ?? 180) + 35 - operationSecretCosts(orders), 0, 400);
   const warnings: string[] = [...pendingWarnings];
   const prevDeficitRun = deficitQuarters(working);
@@ -1005,6 +1076,9 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     warnings.push('O esgotamento do Presidente do Conselho começa a notar-se: os despachos arrastam-se e a autoridade ressente-se (Autoridade −0,5).');
   }
 
+  for (const [key, value] of Object.entries(fiscalMeterEffects(activeTaxPolicy))) {
+    meters[key as MeterKey] += value;
+  }
   for (const k of METER_KEYS) meters[k] = clamp(meters[k], 0, 100);
 
   const casualties = {
@@ -1012,7 +1086,11 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     civis: working.casualties.civis + war.civisMortos,
     guerrilha: working.casualties.guerrilha + war.guerrilhaMortos,
   };
-  const sentiments = clampSentiments(working.sentiments, driftEra1961Sentiments({ ...working, meters, flags }));
+  const sentimentDrift = driftEra1961Sentiments({ ...working, meters, flags });
+  for (const [id, value] of Object.entries(fiscalSentimentEffects(activeTaxPolicy))) {
+    sentimentDrift[id] = (sentimentDrift[id] ?? 0) + value;
+  }
+  const sentiments = clampSentiments(working.sentiments, sentimentDrift);
 
   const nextState: GameState = {
     ...working,
@@ -1026,6 +1104,7 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
     casualties,
     lastOrders: orders,
     requests: { ...working.requests, ...orders.answers },
+    taxPolicy: nextTaxPolicyFor(state, orders),
   };
 
   const report = buildReport(nextState, before, orders, ops, war, warnings, committedItems, committed);

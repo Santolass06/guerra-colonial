@@ -142,8 +142,9 @@ describe('orders draft helper', () => {
     expect(sanitized.contingente).toBe(0);
     expect(sanitized.ramos).toEqual(emptyOrders().ramos);
     expect(sanitized.doutrina).toEqual(emptyOrders().doutrina);
-    expect(sanitized.operacoes).toEqual(['op_comandos', 'op_norte']);
-    expect(sanitized.opPlans?.op_comandos).toEqual(profile.historicalPlan);
+    expect(sanitized.operacoes).toEqual(['op_norte']);
+    expect(sanitized.opPlans?.op_comandos).toBeUndefined();
+    expect(sanitized.opPlans?.op_norte).toEqual(theatreProfileFor('op_norte')!.historicalPlan);
 
     const valid = sampleOrders(state);
     expect(sanitizeOrders(valid, state)).toEqual(valid);
@@ -160,6 +161,44 @@ describe('orders draft helper', () => {
       state,
     )!;
     expect(manyOps.operacoes).toEqual(['op_comandos', 'op_sanzalas']);
+  });
+
+  it('drops blocked operations when restoring a draft but preserves concluded renewals', () => {
+    const state = stateAt(2);
+    const storage = new MemoryStorage();
+    const orders = sampleOrders(state);
+    const profile = theatreProfileFor('op_comandos')!;
+    const progress: GameState['operationProgress'][string] = {
+      opId: 'op_comandos',
+      plan: profile.historicalPlan,
+      startedTurn: 2,
+      resolvedTurn: 2,
+      score: 50,
+      grade: 'historico',
+      alternateHistory: false,
+      phaseIndex: 1,
+      status: 'emCurso',
+      exposed: false,
+      exposureRisk: 0,
+    };
+    expect(saveOrdersDraft(storage, legacyScope, orders)).toBe(true);
+    const pendingState = { ...state, operationProgress: { op_comandos: progress } };
+    expect(loadOrdersDraft(storage, legacyScope, pendingState)?.operacoes).toEqual([]);
+
+    const concludedState = {
+      ...state,
+      operationProgress: { op_comandos: { ...progress, status: 'concluida' as const, phaseIndex: 2 } },
+    };
+    expect(loadOrdersDraft(storage, legacyScope, concludedState)?.operacoes).toEqual(['op_comandos']);
+
+    const viriatoOrders: Orders = {
+      ...orders,
+      operacoes: ['op_norte'],
+      opPlans: { op_norte: theatreProfileFor('op_norte')!.historicalPlan },
+    };
+    expect(saveOrdersDraft(storage, legacyScope, viriatoOrders)).toBe(true);
+    const flagState = { ...state, flags: { ...state.flags, viriatoFeita: true } };
+    expect(loadOrdersDraft(storage, legacyScope, flagState)?.operacoes).toEqual([]);
   });
 
   it('ignores and clears corrupt JSON, wrong version and signature mismatch without throwing', () => {

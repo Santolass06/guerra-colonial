@@ -1,10 +1,11 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { METER_KEYS, type GameState, type MeterKey } from '../sim/types';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { PREC_START_TURN } from '../sim/engine';
 import { useI18n, type I18nKey } from '../i18n';
 import { chapterInLang, periodInLang } from './turnLabels';
 import { JOURNAL_PANEL_ID } from './journalData';
+import { treasuryRevealed } from './treasury';
 
 interface TopBarProps {
   state: GameState;
@@ -43,6 +44,12 @@ export function TopBar({
     : chapterInLang(info.chapter, lang);
   const period = isPrologue ? (lang === 'en' ? 'Lisbon' : 'Lisboa') : periodInLang(info.period, lang);
   const barRef = useRef<HTMLElement>(null);
+  const [treasuryOpen, setTreasuryOpen] = useState(false);
+  const revealTreasury = treasuryRevealed(state);
+
+  useEffect(() => {
+    setTreasuryOpen(revealTreasury);
+  }, [revealTreasury]);
 
   // Keep scroll padding in sync with the real sticky header height; unpin it when it gets too tall
   // (mobile already makes it static via CSS; high text scale would otherwise cover focused controls).
@@ -88,16 +95,32 @@ export function TopBar({
       {!isPrologue && (
         <div className="topbar-meters" role="group" aria-label={t('tb.meters')}>
           {state.turn < PREC_START_TURN && (
-            <div
-              className="chip chip-treasury"
-              role="group"
-              aria-label={`${t('m.treasury')}: ${Math.round(state.reservas).toLocaleString('pt-PT')} ${t('unit.thousandContos')}`}
+            <details
+              className={`chip chip-treasury ${treasuryOpen ? 'is-open' : 'is-collapsed'}`}
+              open={treasuryOpen}
+              onToggle={(event) => setTreasuryOpen(event.currentTarget.open)}
               title={t('tb.treasuryTitle')}
+              data-testid="treasury-chip"
             >
-              <span className="chip-label" aria-hidden="true">{t('m.treasury')}</span>
-              <span className="chip-value" aria-hidden="true">{Math.round(state.reservas).toLocaleString('pt-PT')}</span>
-              <span className="chip-sub" aria-hidden="true">{t('unit.thousandContos')}</span>
-            </div>
+              <summary className="treasury-summary" aria-label={t('tb.treasuryTitle')}>
+                <span className="chip-label">{t('m.treasury')}</span>
+                <span className="treasury-toggle-icon" aria-hidden="true">{treasuryOpen ? '−' : '+'}</span>
+              </summary>
+              {treasuryOpen && (
+                <div className="treasury-detail">
+                  {revealTreasury ? (
+                    <>
+                      <span className="chip-value" data-testid="treasury-value">
+                        {Math.round(state.reservas).toLocaleString('pt-PT')}
+                      </span>
+                      <span className="chip-sub">{t('unit.thousandContos')}</span>
+                    </>
+                  ) : (
+                    <span className="chip-sub">{t('wr.resAfter')}</span>
+                  )}
+                </div>
+              )}
+            </details>
           )}
           {METER_KEYS.map((k: MeterKey) => (
             <div

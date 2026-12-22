@@ -26,6 +26,7 @@ describe('audio policy', () => {
     expect(cueForPhase('briefing', null)).toBe('briefing');
     expect(cueForPhase('scene', null)).toBe('scene');
     expect(cueForPhase('warroom', null)).toBe('warroom');
+    expect(cueForPhase('theatre', null)).toBe('theatre');
     expect(cueForPhase('report', null)).toBe('report');
     expect(cueForPhase('epilogue', 'abertura')).toBe('epilogue-abertura');
     expect(cueForPhase('epilogue', 'guerra')).toBe('epilogue-guerra');
@@ -56,8 +57,15 @@ describe('audio policy', () => {
     expect(mixForCue('warroom', false, 0).musicGain).toBeGreaterThan(mixForCue('warroom', true, 0).musicGain);
   });
 
+  it('gives theatre and PREC distinct routing and calibrated gains', () => {
+    expect(mixForCue('theatre', false, 0).musicGain).toBe(1.85);
+    expect(mixForCue('prec', false, 0).musicGain).toBe(1.7);
+    expect(mixForCue('theatre', false, 0).musicGain).not.toBe(mixForCue('scene', false, 0).musicGain);
+    expect(mixForCue('prec', false, 0).musicGain).not.toBe(mixForCue('warroom', false, 0).musicGain);
+  });
+
   it('keeps tension timbral instead of raising the cue gain', () => {
-    for (const cue of ['title', 'scene', 'warroom', 'epilogue-golpe'] as const) {
+    for (const cue of ['title', 'scene', 'warroom', 'theatre', 'prec', 'epilogue-golpe'] as const) {
       expect(mixForCue(cue, false, 2).musicGain).toBe(mixForCue(cue, false, 0).musicGain);
     }
   });
@@ -102,7 +110,7 @@ describe('audio policy', () => {
   });
 
   it('restricts the tension pad to play cues, never title, report or epilogues', () => {
-    for (const cue of ['prologue', 'briefing', 'scene', 'warroom'] as const) {
+    for (const cue of ['prologue', 'briefing', 'scene', 'warroom', 'theatre', 'prec'] as const) {
       expect(tensionAppliesToCue(cue)).toBe(true);
     }
     for (const cue of [
@@ -143,6 +151,8 @@ describe('audio policy', () => {
     const legacyLooking = { ...prec, meters: { ...prec.meters, exercito: 20 } };
     expect(tensionTier(legacyLooking)).toBe(0);
     expect(cueForState(base)).toBe('title');
+    expect(cueForState(prec)).toBe('prec');
+    expect(cueForState({ ...prec, turn: 29 })).toBe('warroom');
   });
 
   it('changes the cue anchor between scenes and theatre beats but keeps it stable within a beat', () => {

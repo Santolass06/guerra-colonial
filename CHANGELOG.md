@@ -4,6 +4,35 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 
 > **Version label note.** `0.2.0` below is a **release-candidate working name** for the Lisbon core web demo/feedback build dated 2026-12-17. It is **not a tagged release**; `package.json` and `src-tauri/tauri.conf.json` remain at `0.1.0` unless the Lead updates them. Dates are 2026-12-17.
 
+## [Unreleased] — Core-closure cycle 3 working tree (2026-12-22, `core-closure-prototype`; not tagged or pushed)
+
+### Fixed / Changed
+
+- **Operations and recurring characters:** block re-authorisation while an operation is in progress; make Viriato/Fronteira one-shot while preserving deliberate repeatable-operation lifecycles. Add localised first-contact cards for D. Emília and Dr. Antero and correct briefing bond names/portraits to open their Archive entries.
+- **D27 fiscal prototype:** opening-turn Economy now drives quarterly revenue. Companies and Population have Reduce/Keep/Increase presets whose revenue, meter and historical-current effects begin the following quarter. Optional validated save/draft fields keep old saves readable with Keep/Keep defaults; PREC rejects fiscal orders. Forecast and resolution share one snapshot/calculation. Tuning and CEO playtest remain open.
+- **Audio prototype:** distinct 4/4 theatre and PREC arrangements, cue-specific gains and a shared beat iterator, with routing/timing/legacy regression tests. No offline LUFS/true-peak render, scheduler catch-up fix, deterministic variation or human listening approval is claimed.
+- **Archive and reading flow:** hover/focus term preview versus click-to-open full entry, shared scroll following for new scene/theatre/War Room content, collapsible treasury with reserves revealed only after decisions, and a credited unmodified PIDE stamp image. Existing strategic map and photo lightbox are preserved.
+- **Crash instrumentation:** global error/rejection and ErrorBoundary telemetry, non-destructive recovery action and nonzero turn-duration measurement. The CEO classified the earlier crash as not reproduced; its root cause remains undetermined and no simulation fix is claimed.
+- **Independent-review hardening:** mode-aware ErrorBoundary recovery prevents guided resets from deleting campaign saves; beacon fallback retains queued telemetry; prologue/turn-0 Economy capture has one explicit point; PIDE EN credit/change notes and orthography JSX/notes scanning gaps are covered by failing-first regressions. Focused re-review: **SHIP**.
+- **D26 PT-PT orthography:** CEO selected the AO90 variant recommended for Portugal. A sourced rule register and AST scanner replace the inverse pre-AO90 guards; final migration applied 54 replacements in 18 files with no structural, English-value or ID changes. Policy/sources: `research/sources/orthography-pt-pt.md` and `orthography-pt-pt-rules.json`.
+
+### Evidence
+
+- `npm run check`: **exit 0** — typecheck, ESLint **0 warnings**, **54 suites / 438 tests**, production build and a11y **0 failures / 11 checks**.
+- `npm run proof`: **exit 0** — **343 screenshots / 82 scenes / 35 turns / 1 natural alternative event / 0 console errors / 0 overflow**. `proof/summary.json` and screenshots refreshed.
+- Desktop fiscal/current/next-turn and mobile fiscal 132%/200% captures visually inspected; opened-panel sticky-overlay collision fixed and guarded by a browser hit-test.
+- Independent character-presentation and fiscal reviews: **SHIP**; low fiscal findings addressed. Independent whole-diff review: **SHIP**; final check/proof rerun is green and the local checkpoint remains pending.
+- Fiscal stress simulation: in 20 free-spending seeds/policy, deficit occurred with increased taxes in 0/20, current policy in 7/20 and reduced taxes in 18/20. This is trade-off evidence, not balance sign-off.
+
+### Still open
+
+Local checkpoint, interactive theatre-map redesign, human audio evaluation and objective loudness/scheduler/variation work, fiscal tuning, curated Archive art/layout and visual-rights register, `spinola` replacement, Resolution 183 exact source, EN theatre tail, manual/platform exclusions, CEO playtest and CC-1 acceptance. The core is **not closure-signed** and no push is authorised.
+
+## [Unreleased] — Core-closure cycle 2 prototype (2026-12-22, `core-closure-prototype`; not tagged or pushed)
+
+- Current-phase theatre summaries with optional full map and global skip; shared exposure forecast/resolution states and post-request/prior-operation parity.
+- Evidence at that checkpoint: `npm run check` **49 suites / 399 tests**, a11y 0/11; `npm run proof` **330 screenshots / 82 scenes / 35 turns / 1 alt / 0 console errors / 0 overflow**. Details: `research/qa/2026-12-22-core-closure-cycle-2.md`.
+
 ## [Unreleased] — Core-closure cycle 1 prototype (2026-12-19, `core-closure-prototype`; not tagged or pushed)
 
 ### Fixed / Changed

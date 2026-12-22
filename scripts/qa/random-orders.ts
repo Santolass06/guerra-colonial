@@ -61,7 +61,7 @@ export function randomOrdersFor(s: GameState, rng: () => number, seed: number): 
     }
   }
   const tropas = s.theatres.angola.tropas + o.contingente;
-  const avail = OPERATIONS.filter((op) => operationAvailable(op, s.turn, tropas, s.flags, o));
+  const avail = OPERATIONS.filter((op) => operationAvailable(op, s.turn, tropas, s.flags, o, s.operationProgress));
   const max = Math.min(2, avail.length);
   const want = max > 0 ? randomInt(rng, max) : 0;
   for (let i = 0; i < want; i++) o.operacoes.push(avail[i].id);
@@ -78,7 +78,7 @@ export function randomOrdersFor(s: GameState, rng: () => number, seed: number): 
       const tropasAfter = s.theatres.angola.tropas + o.contingente;
       o.operacoes = o.operacoes.filter((id) => {
         const op = OPERATIONS.find((x) => x.id === id);
-        return Boolean(op && operationAvailable(op, s.turn, tropasAfter, s.flags, o));
+        return Boolean(op && operationAvailable(op, s.turn, tropasAfter, s.flags, o, s.operationProgress));
       });
       continue;
     }

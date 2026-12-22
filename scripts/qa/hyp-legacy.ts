@@ -234,7 +234,7 @@ function runStrategy(st: typeof strategies[number]) {
         for (const op of OPERATIONS) {
           if (o.operacoes.length >= 2) break;
           if (st.ops === 'historical' && !['op_norte', 'op_fronteira', 'op_aldeamentos', 'op_guine_patrulhas', 'op_tridente', 'op_aguia', 'op_grifo', 'op_africanizacao', 'op_tete'].includes(op.id)) continue;
-          if (operationAvailable(op, t, troopsAfter, s.flags, o)) o.operacoes.push(op.id);
+          if (operationAvailable(op, t, troopsAfter, s.flags, o, s.operationProgress)) o.operacoes.push(op.id);
         }
       }
     }
@@ -284,7 +284,7 @@ function runFullProfile(name: string, picks: PickSpec, answers: AnswerSpec, rule
     if (t < PREC_START_TURN) {
       o.contingente = rules.contingente ? rules.contingente(t) : (t === 0 ? 15 : t === 1 ? 5 : 0);
       if (rules.ops === 'historical') {
-        for (const op of OPERATIONS) { if (o.operacoes.length >= 2) break; if (operationAvailable(op, t, s.theatres.angola.tropas + o.contingente, s.flags, o)) o.operacoes.push(op.id); }
+        for (const op of OPERATIONS) { if (o.operacoes.length >= 2) break; if (operationAvailable(op, t, s.theatres.angola.tropas + o.contingente, s.flags, o, s.operationProgress)) o.operacoes.push(op.id); }
       }
     }
     const errs = validateOrders(s, o);
@@ -364,7 +364,7 @@ for (let seed = 1; seed <= N; seed++) {
       o.ramos = randomShares(rng, BRANCH_KEYS) as Orders['ramos'];
       o.doutrina = randomShares(rng, DOCTRINE_AXES) as Orders['doutrina'];
       const troopsAfter = s.theatres.angola.tropas + o.contingente;
-      const avail = OPERATIONS.filter((op) => operationAvailable(op, t, troopsAfter, s.flags, o));
+      const avail = OPERATIONS.filter((op) => operationAvailable(op, t, troopsAfter, s.flags, o, s.operationProgress));
       const want = avail.length ? randomInt(rng, Math.min(2, avail.length) + 1) : 0;
       for (let i = 0; i < want; i++) o.operacoes.push(avail[i].id);
     }

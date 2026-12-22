@@ -30,8 +30,8 @@ type CueForm =
 
 interface CueSpec {
   bpm: number;
+  beatsPerBar?: number;
   chords: number[][];
-  /** melody[bar % melody.length][beat 0..2] = MIDI note or null */
   melody: (number | null)[][];
   padGain: number;
   feltGain: number;
@@ -65,6 +65,9 @@ const BbMaj7 = [46, 50, 53, 57];
 const A7Sus4 = [45, 50, 52, 55];
 const Fmaj7 = [53, 57, 60, 64];
 const Em7b5 = [52, 55, 58, 62];
+const Cmaj9 = [48, 52, 55, 59];
+const Am7 = [45, 48, 52, 55];
+const G6 = [43, 47, 50, 52];
 
 const MOTIF = [
   [69, null, null],
@@ -183,6 +186,58 @@ const CUE_SPECS: Record<CueId, CueSpec> = {
     pluckCutoff: 1500,
     pulseGain: 0.045,
     pulseCutoff: 420,
+  },
+  theatre: {
+    bpm: 72,
+    beatsPerBar: 4,
+    chords: [DmAdd9, Fmaj7, Cmaj9, A7Sus4, GOverD, Em7b5, Fmaj7, A7Sus4],
+    melody: [
+      [69, null, 74, null],
+      [null, 72, null, 71],
+      [67, null, null, 69],
+      [null, 74, 72, null],
+      [69, null, 67, null],
+      [null, null, 64, null],
+      [65, null, 69, null],
+      [null, 71, null, null],
+    ],
+    padGain: 0.42,
+    feltGain: 0.36,
+    pluckGain: 0.28,
+    pulse: true,
+    drone: 38,
+    form: 'war',
+    padCutoff: 620,
+    feltCutoff: 1500,
+    pluckCutoff: 2200,
+    pulseGain: 0.032,
+    pulseCutoff: 520,
+  },
+  prec: {
+    bpm: 80,
+    beatsPerBar: 4,
+    chords: [DmAdd9, BbMaj7, Fmaj7, Cmaj9, DmAdd9, G6, Am7, A7Sus4],
+    melody: [
+      [69, null, null, 72],
+      [74, null, 71, null],
+      [null, 69, null, 67],
+      [null, null, 74, null],
+      [72, null, 69, null],
+      [null, 67, null, 64],
+      [65, null, 69, 71],
+      [null, null, null, null],
+    ],
+    padGain: 0.46,
+    feltGain: 0.32,
+    pluckGain: 0.32,
+    pulse: true,
+    drone: null,
+    form: 'news',
+    padCutoff: 720,
+    feltCutoff: 1700,
+    pluckCutoff: 2600,
+    pulseGain: 0.028,
+    pulseCutoff: 680,
   },
   report: {
     bpm: 60,
@@ -337,9 +392,13 @@ export function cueFadeInSeconds(cue: CueId): number {
   return spec.onceBars !== undefined ? 1.8 : 1.2;
 }
 
+export function cueBeatIndexes(cue: CueId): number[] {
+  return Array.from({ length: CUE_SPECS[cue].beatsPerBar ?? 3 }, (_, beat) => beat);
+}
+
 export function cueArrangement(cue: CueId): CueArrangement {
   const spec = CUE_SPECS[cue];
-  const barDurationSeconds = (60 / spec.bpm) * 3;
+  const barDurationSeconds = (60 / spec.bpm) * cueBeatIndexes(cue).length;
   const bars = spec.onceBars ?? null;
   return {
     bpm: spec.bpm,
@@ -361,6 +420,7 @@ export function arrangeCueBar(cue: CueId, barIndex: number): CueBarArrangement {
   const index = Math.max(0, Math.floor(barIndex));
   const phraseBar = index % 8;
   const cycle = Math.floor(index / 8);
+  const rests = (): (number | null)[] => Array.from({ length: cueBeatIndexes(cue).length }, () => null);
   let chord = [...spec.chords[index % spec.chords.length]];
   let melody = [...spec.melody[index % spec.melody.length]];
   let padGain = spec.padGain;
@@ -386,21 +446,25 @@ export function arrangeCueBar(cue: CueId, barIndex: number): CueBarArrangement {
       note != null && beat !== 0 && (phraseBar + beat) % 4 === 0 ? null : note,
     );
   }
-  if (phraseBar === 6 || (phraseBar === 7 && cycle % 2 === 0)) melody = [null, null, null];
+  if (phraseBar === 6 || (phraseBar === 7 && cycle % 2 === 0)) melody = rests();
 
   switch (form) {
     case 'office':
-      if (phraseBar === 2 || phraseBar === 6) melody = [null, null, null];
+      if (phraseBar === 2 || phraseBar === 6) melody = rests();
       pluckGain *= phraseBar % 2 === 0 ? 1 : 0.45;
       break;
     case 'news':
       pulse = true;
-      if (phraseBar % 2 === 1) melody = [null, melody[1], null];
+      if (phraseBar % 2 === 1) {
+        const answer = rests();
+        answer[1] = melody[1];
+        melody = answer;
+      }
       pluckGain *= 1.15;
       break;
     case 'dialogue':
       if (phraseBar === 2 || phraseBar === 6) {
-        melody = [null, null, null];
+        melody = rests();
         feltGain *= 0.5;
       }
       break;
@@ -412,17 +476,17 @@ export function arrangeCueBar(cue: CueId, barIndex: number): CueBarArrangement {
       if (phraseBar % 2 === 1) pluckGain = Math.max(pluckGain, 0.3);
       break;
     case 'elegy':
-      if (phraseBar % 2 === 1) melody = [null, null, null];
+      if (phraseBar % 2 === 1) melody = rests();
       pluckGain = 0;
       pulse = false;
       break;
     case 'closed':
-      if (phraseBar >= 4) melody = [null, null, null];
+      if (phraseBar >= 4) melody = rests();
       pluckGain = 0;
       pulse = false;
       break;
     case 'fracture':
-      if (phraseBar % 3 === 1) melody = [null, null, null];
+      if (phraseBar % 3 === 1) melody = rests();
       melody = melody.map((note, beat) => (note != null && beat !== 0 ? note + 1 : note));
       pulse = phraseBar % 2 === 0;
       break;
@@ -442,7 +506,7 @@ export function arrangeCueBar(cue: CueId, barIndex: number): CueBarArrangement {
     pulse = false;
     padGain *= 0.35 + fade * 0.65;
     drone = fade > 0.25;
-    if (fade === 0) melody = [null, null, null];
+    if (fade === 0) melody = rests();
   }
 
   return { chord, melody, padGain, feltGain, pluckGain, pulse, drone, coda };
@@ -691,7 +755,7 @@ export class AudioDirector {
     gain.gain.linearRampToValueAtTime(target, ctx.currentTime + fadeIn);
 
     const beat = 60 / spec.bpm;
-    const barDur = beat * 3;
+    const barDur = beat * cueBeatIndexes(cue).length;
 
     const tick = () => {
       const c = this.ctx;
@@ -715,7 +779,7 @@ export class AudioDirector {
   private scheduleBar(cue: CueId, spec: CueSpec, out: GainNode, barIndex: number, time: number, beat: number): void {
     const ctx = this.ctx;
     if (!ctx) return;
-    const barDur = beat * 3;
+    const barDur = beat * cueBeatIndexes(cue).length;
     const arranged = arrangeCueBar(cue, barIndex);
     const { chord, melody } = arranged;
     const cycle = Math.floor(barIndex / 8);
@@ -727,7 +791,7 @@ export class AudioDirector {
       const tenseNotes = this.tension === 2 ? [chord[0] + 1, chord[0] + 6] : [chord[0] + 7];
       this.pad(ctx, out, tenseNotes, time, barDur, arranged.padGain * 0.16, 620);
     }
-    for (let b = 0; b < 3; b++) {
+    for (const b of cueBeatIndexes(cue)) {
       const note = melody[b];
       const t = time + b * beat + (cycle % 2 === 1 ? 0.018 : 0);
       if (note != null && arranged.feltGain > 0) {

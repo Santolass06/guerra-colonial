@@ -7,6 +7,8 @@ export type CueId =
   | 'briefing'
   | 'scene'
   | 'warroom'
+  | 'theatre'
+  | 'prec'
   | 'report'
   | 'epilogue-abertura'
   | 'epilogue-guerra'
@@ -76,7 +78,7 @@ const PREC_START = 30;
 
 /** Tension pad only colours play cues, never title, report or epilogue music. */
 export function tensionAppliesToCue(cue: CueId): boolean {
-  return cue === 'prologue' || cue === 'briefing' || cue === 'scene' || cue === 'warroom';
+  return cue === 'prologue' || cue === 'briefing' || cue === 'scene' || cue === 'warroom' || cue === 'theatre' || cue === 'prec';
 }
 
 function precTensionTier(state: GameState): TensionTier {
@@ -186,7 +188,7 @@ export function cueForPhase(phase: Phase, endingId: string | null): CueId {
     case 'report':
       return 'report';
     case 'theatre':
-      return 'scene';
+      return 'theatre';
     case 'epilogue': {
       const map: Record<string, CueId> = {
         abril: 'epilogue-abertura',
@@ -209,6 +211,7 @@ export function cueForPhase(phase: Phase, endingId: string | null): CueId {
 }
 
 export function cueForState(state: GameState): CueId {
+  if (state.phase === 'warroom' && state.turn >= PREC_START) return 'prec';
   return cueForPhase(state.phase, state.endingId);
 }
 
@@ -251,6 +254,8 @@ export function mixForCue(cue: CueId, ducked: boolean, tension: TensionTier): Mi
     briefing: 1.95,
     scene: 2.37,
     warroom: 2.1,
+    theatre: 1.85,
+    prec: 1.7,
     report: 1.05,
     'epilogue-abertura': 0.96,
     'epilogue-guerra': 1.24,

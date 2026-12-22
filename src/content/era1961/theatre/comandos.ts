@@ -54,7 +54,7 @@ export const COMANDOS_PROFILE: OperationProfile = {
       situationPt: 'Lanchas e botes do DFE 1 aproximam-se de noite da costa perto de Ambriz; os fuzileiros sobem a mata em silêncio até ao acampamento da UPA no interior.',
       situationEn: 'DFE 1 launches and boats approach the coast near Ambriz at night; the marines move silently through the bush towards the UPA camp inland.',
       progress: {
-        falha: 'O desembarque é detectado e o acampamento está vazio; os fuzileiros retiram-se sob fogo sem material nem prisioneiros.',
+        falha: 'O desembarque é detetado e o acampamento está vazio; os fuzileiros retiram-se sob fogo sem material nem prisioneiros.',
         parcial: 'O acampamento é atingido, mas a UPA reage a tempo e parte dos homens escapa pela mata com armas e documentos.',
         historico: 'Fuzileiros do DFE 1 desembarcam de noite perto de Ambriz e assaltam um acampamento da UPA no interior; capturam armas e documentação, mas a maior parte dos guerrilheiros dispersa-se na mata e há civis apanhados no fogo.',
         sucesso: 'O assalto é rápido e limpo: o acampamento é tomado, capturam-se armas e documentos e não se registam baixas civis.',
@@ -91,7 +91,7 @@ export const COMANDOS_PROFILE: OperationProfile = {
       grade: 'falha',
       title: 'Golpe de mão falhado',
       outcome:
-        'O desembarque é detectado e o acampamento está vazio; os fuzileiros retiram-se sob fogo sem material nem prisioneiros. A operação fica em silêncio, mas o custo em homens e munições pesa no comando.',
+        'O desembarque é detetado e o acampamento está vazio; os fuzileiros retiram-se sob fogo sem material nem prisioneiros. A operação fica em silêncio, mas o custo em homens e munições pesa no comando.',
       effects: { angola: { guerrilha: 0.4, apoio: -0.3 }, meters: { exercito: -0.5, opiniao: -0.2 } },
     },
     parcial: {

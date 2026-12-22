@@ -397,6 +397,7 @@ export const PRIVATE_SCENES: SceneDef[] = [
         speaker: 'D. Emília Pais',
         role: 'Governanta da residência de São Bento',
         portrait: 'emilia',
+        introEntryId: 'emilia',
         text: 'Vossa Excelência não jantou. Guardei a sopa no fogareiro e pus a toalha na mesa da cozinha, que é mais quente do que a sala. Se quiser, chamo o Dr. Antero — ele ligou duas vezes esta noite.',
       },
       {
@@ -445,6 +446,7 @@ export const PRIVATE_SCENES: SceneDef[] = [
         speaker: 'Dr. Antero Guedes',
         role: 'Médico e amigo de Coimbra',
         portrait: 'guedes',
+        introEntryId: 'guedes',
         text: 'Vossa Excelência pode mandar-me embora, mas primeiro deixe-me ouvir esse coração. Tem sessenta e dois anos, não tem trinta. E não me venha dizer que a Pátria não pode esperar dez minutos.',
       },
       {

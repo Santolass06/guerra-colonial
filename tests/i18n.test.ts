@@ -11,6 +11,7 @@ import { requestsForTurn } from '../src/content/era1961/requests';
 import type { RequestDef } from '../src/content/era1961/requests';
 import type { InboxItem } from '../src/sim/types';
 import { createInitialState } from '../src/sim/engine';
+import { findUnexpectedLegacy } from '../scripts/qa/orthography-policy';
 
 describe('i18n (PT/EN)', () => {
   it('has a non-empty Portuguese and English string for every key', () => {
@@ -25,11 +26,10 @@ describe('i18n (PT/EN)', () => {
     }
   });
 
-  it('keeps pre-AO90 orthography in Portuguese entries and avoids placeholder leaks', () => {
-    const bad = /\b(objetiv\w*|ação|ações|atual\w*|ativid\w*|direto|direta|diretamente|diretor|projeto|projetos|exceção|exceções|setor|setores|contato|contatos|correto|correta|adotar|adotou|exato|exata|ótimo|ótima)\b/i;
+  it('keeps AO90 PT-PT orthography in Portuguese entries and avoids placeholder leaks', () => {
     for (const k of dictionaryKeys()) {
       const e = dictionaryEntry(k)!;
-      expect(bad.test(e.pt), `AO90 spelling in pt for ${k}: ${e.pt}`).toBe(false);
+      expect(findUnexpectedLegacy(e.pt, 'src/i18n.tsx'), `spelling outside D26 in pt for ${k}: ${e.pt}`).toEqual([]);
       expect(e.pt).not.toMatch(/\{[a-z]+\}/);
       expect(e.en).not.toMatch(/\{[a-z]+\}/);
     }
@@ -81,7 +81,7 @@ describe('English narrative layer (phase 2)', () => {
       expect(loc.note.length).toBeGreaterThan(20);
       const req = requirementTextInLang(op, 'en', requirementText);
       expect(req.length).toBeGreaterThan(3);
-      expect(req).not.toMatch(/mil homens|Requer|Mobilidade|Ocupação|Acção/);
+      expect(req).not.toMatch(/mil homens|Requer|Mobilidade|Ocupação|Acção|Ação/);
       if (op.requires?.axis) {
         expect(req).toMatch(/Mobility|Occupation|Psychological action/);
       }

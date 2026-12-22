@@ -433,7 +433,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'Goa é o símbolo de um império que o regime diz do Minho a Timor. Quatro dias antes, Lisboa enviou ao governador-geral, general Vassalo e Silva, uma ordem expressa: resistir até ao fim e não admitir tréguas nem negociação — «apenas poderá haver soldados e marinheiros vitoriosos ou mortos». Em Lisboa, os jornais preparam edições que falam de resistência heróica.',
+        text: 'Goa é o símbolo de um império que o regime diz do Minho a Timor. Quatro dias antes, Lisboa enviou ao governador-geral, general Vassalo e Silva, uma ordem expressa: resistir até ao fim e não admitir tréguas nem negociação — «apenas poderá haver soldados e marinheiros vitoriosos ou mortos». Em Lisboa, os jornais preparam edições que falam de resistência heroica.',
       },
       {
         kind: 'speech',
@@ -852,13 +852,13 @@ export const SCENES: SceneDef[] = [
   {
     id: 't4_recepcao',
     turn: 4,
-    eyebrow: 'Palácio Foz · Recepção da União Nacional',
+    eyebrow: 'Palácio Foz · Receção da União Nacional',
     dateLabel: 'Julho de 1962',
     title: 'Um brinde no Palácio Foz',
     blocks: [
       {
         kind: 'narrator',
-        text: 'A União Nacional dá uma recepção no Palácio Foz. Salazar raramente comparece a festas; esta noite, aconselhado pelo chefe de gabinete, aparece. Copos de vinho do Porto, generais de gala, deputados e a imprensa da situação à porta. Lá dentro, três jornalistas estrangeiros conseguiram convite.',
+        text: 'A União Nacional dá uma receção no Palácio Foz. Salazar raramente comparece a festas; esta noite, aconselhado pelo chefe de gabinete, aparece. Copos de vinho do Porto, generais de gala, deputados e a imprensa da situação à porta. Lá dentro, três jornalistas estrangeiros conseguiram convite.',
       },
       {
         kind: 'speech',
@@ -895,7 +895,7 @@ export const SCENES: SceneDef[] = [
         label: 'Sair cedo, sem discurso: o gabinete espera.',
         effects: { meters: { autoridade: 1, opiniao: -1, internacional: -1 }, flags: { recepcaoAusente: true } },
         outcome:
-          'Salazar cumprimenta meia sala e retira-se antes do brinde. A recepção continua sem ele; a imprensa da situação fala de «trabalho que não espera». Lá fora, os jornais estrangeiros registam apenas uma ausência e perguntam o que ela significa.',
+          'Salazar cumprimenta meia sala e retira-se antes do brinde. A receção continua sem ele; a imprensa da situação fala de «trabalho que não espera». Lá fora, os jornais estrangeiros registam apenas uma ausência e perguntam o que ela significa.',
       },
     ],
   },
@@ -1313,7 +1313,7 @@ export const SCENES: SceneDef[] = [
       },
       {
         kind: 'narrator',
-        text: 'A Rua grita «Portugal não está para venda» e os jornais da situação falam de firmeza. Em Nova Iorque, os delegados africanos lêem a declaração com atenção e anotam a única frase que abre uma porta: a do acto solene e público.',
+        text: 'A Rua grita «Portugal não está para venda» e os jornais da situação falam de firmeza. Em Nova Iorque, os delegados africanos leem a declaração com atenção e anotam a única frase que abre uma porta: a do acto solene e público.',
       },
     ],
     daysLater: 'Na semana seguinte',

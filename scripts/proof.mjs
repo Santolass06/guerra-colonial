@@ -65,6 +65,19 @@ async function main() {
     if (m.sw > m.iw || m.sx !== 0) overflow.push({ name, ...m });
   };
   const shot = (name, opts = {}) => shotOn(page, name, opts);
+  const waitForFollowedOn = async (p, selector, full = true) => {
+    await p.waitForFunction(({ target, entire }) => {
+      const element = document.querySelector(target);
+      if (!element) return false;
+      const rect = element.getBoundingClientRect();
+      const topbar = document.documentElement.classList.contains('topbar-unpinned')
+        ? 0
+        : document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0;
+      const visible = rect.top >= topbar - 2 && rect.top < innerHeight && rect.bottom > topbar;
+      return visible && (!entire || rect.bottom <= innerHeight + 2);
+    }, { target: selector, entire: full });
+  };
+  const waitForFollowed = (selector, full = true) => waitForFollowedOn(page, selector, full);
 
   const checkArchiveListOn = async (p, label) => {
     await p.waitForFunction(() => {
@@ -304,7 +317,7 @@ async function main() {
   if (startBrand.subtitle !== 'História de Semi-Ficção Portuguesa') throw new Error('start subtitle mismatch: ' + startBrand.subtitle);
   if (startBrand.kicker !== 'Livros I–VI · 1961–1976') throw new Error('start campaign line mismatch: ' + startBrand.kicker);
 
-  // Credits modal from the start screen: bilingual sections, 23 photo/place rows, links, scroll,
+  // Credits modal from the start screen: bilingual sections, 24 photo/place rows, links, scroll,
   // bundled third-party notices file reachable, focus trap, Escape close and focus restored.
   const creditsBtn = page.locator('[data-testid="open-credits"]');
   if ((await creditsBtn.count()) !== 1) throw new Error('credits start button missing');
@@ -332,8 +345,8 @@ async function main() {
   if (!creditsInfo || creditsInfo.role !== 'dialog' || creditsInfo.ariaModal !== 'true') throw new Error('credits modal semantics missing');
   if (!creditsInfo.labelExists) throw new Error('credits aria-labelledby does not resolve');
   if (!creditsInfo.focusInside) throw new Error('credits focus did not enter dialog');
-  if (creditsInfo.rows !== 23 || creditsInfo.portraitRows !== 18 || creditsInfo.placeRows !== 5) {
-    throw new Error('credits rows expected 18 portraits + 5 places = 23, got ' + JSON.stringify(creditsInfo));
+  if (creditsInfo.rows !== 24 || creditsInfo.portraitRows !== 18 || creditsInfo.placeRows !== 6) {
+    throw new Error('credits rows expected 18 portraits + 6 place/document images = 24, got ' + JSON.stringify(creditsInfo));
   }
   if (creditsInfo.photoLinks < 18) throw new Error('credits photo source/licence links missing: ' + creditsInfo.photoLinks);
   if (!creditsInfo.scrollable) throw new Error('credits body is not scrollable');
@@ -372,7 +385,7 @@ async function main() {
   await page.waitForSelector('[data-testid="credits-modal"]', { state: 'detached' });
   const creditsRestored = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
   if (creditsRestored !== 'open-credits') throw new Error('credits focus not restored to trigger: ' + creditsRestored);
-  log.push(`credits modal ok: 18 portraits + 5 places, ${creditsInfo.photoLinks} external links, bundled notices ${noticesCheck.status}/${noticesCheck.len}b, focus trap/Escape/restore`);
+  log.push(`credits modal ok: 18 portraits + 6 place/document images, ${creditsInfo.photoLinks} external links, bundled notices ${noticesCheck.status}/${noticesCheck.len}b, focus trap/Escape/restore`);
   // U4: closing Settings/Help from the start screen restores focus to the trigger (no jump to main h1).
   for (const [trigger, modal] of [['start-settings', '[data-testid="settings-modal"]'], ['start-help', '[data-testid="help-modal"]']]) {
     await page.locator(`[data-testid="${trigger}"]`).focus();
@@ -593,10 +606,13 @@ async function main() {
   const advanceBeats = async () => {
     let guard = 0;
     while ((await page.locator('[data-action="next-beat"]').count()) > 0) {
+      const before = await page.locator('.beat').count();
       await page.locator('[data-action="next-beat"]').first().click();
-      await page.waitForTimeout(140);
+      await page.waitForFunction((count) => document.querySelectorAll('.beat').length > count, before);
+      await waitForFollowed('.scene-blocks .beat:last-child');
       if (++guard > 20) throw new Error('beat loop stuck');
     }
+    await waitForFollowed('.choices, [data-testid="guided-scene-cta"]');
   };
   // Alternative events (triggered by historical sentiments) are queued before a turn's regular scenes.
   const altPicks = {
@@ -624,14 +640,81 @@ async function main() {
     if (choiceFocus.tag !== 'DIV' || !choiceFocus.cls.includes('choices')) {
       throw new Error('focus did not move to the choices group after last beat in ' + title + ': ' + JSON.stringify(choiceFocus));
     }
-    // Term-linking proof: click a terminology link inside the scene and check the Archive opens on that entry.
+    const character = title === 'A casa de São Bento'
+      ? { id: 'emilia', name: 'D. Emília Pais' }
+      : title === 'O café do Dr. Antero'
+        ? { id: 'guedes', name: 'Dr. Antero Guedes' }
+        : null;
+    if (character) {
+      const intro = page.locator(`[data-testid="character-intro"][data-entry-id="${character.id}"]`);
+      if ((await intro.count()) !== 1) throw new Error('first-contact character card missing for ' + character.id);
+      const introText = await intro.innerText();
+      if (!introText.includes(character.name) || !introText.toLowerCase().includes('personagem ficcional')) {
+        throw new Error('first-contact character presentation incomplete for ' + character.id + ': ' + introText.slice(0, 180));
+      }
+      await shot(photoName ? photoName.replace(/-scene-/, '-character-') : `character-${character.id}`);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForFunction(() => innerWidth === 390 && document.documentElement.scrollWidth <= innerWidth + 1);
+      const mobileIntro = await intro.evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        const button = el.querySelector('[data-testid="character-intro-archive"]')?.getBoundingClientRect();
+        return {
+          left: rect.left,
+          right: rect.right,
+          viewport: innerWidth,
+          buttonHeight: button?.height ?? 0,
+          buttonWidth: button?.width ?? 0,
+          overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        };
+      });
+      if (
+        mobileIntro.left < -1 || mobileIntro.right > mobileIntro.viewport + 1 || mobileIntro.overflow ||
+        mobileIntro.buttonHeight < 44 || mobileIntro.buttonWidth < 44
+      ) {
+        throw new Error('mobile character intro/target failed: ' + JSON.stringify(mobileIntro));
+      }
+      await shot(photoName ? photoName.replace(/-scene-/, '-character-mobile-') : `character-${character.id}-mobile`);
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.waitForFunction(() => innerWidth === 1440);
+      await intro.locator('[data-testid="character-intro-archive"]').click();
+      await page.waitForSelector('.archive-modal');
+      const openedTitle = (await page.locator('.archive-entry h3').innerText()).trim();
+      if (openedTitle !== character.name) {
+        throw new Error(`character Archive mismatch: ${character.id} -> ${openedTitle}`);
+      }
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('.archive-modal', { state: 'detached' });
+      const restored = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
+      if (restored !== 'character-intro-archive') throw new Error('character Archive focus not restored: ' + restored);
+      log.push(`character introduction ok: ${character.id} card -> Archive biography -> focus restored`);
+    }
+    // Hover previews a term without opening the Archive; click opens the same full entry.
     if (!termLinkTested && (await page.locator('.scene-card .term-link').count()) > 0) {
       termLinkTested = true;
-      const term = await page.locator('.scene-card .term-link').first().innerText();
-      await page.locator('.scene-card .term-link').first().click();
+      const termLocator = page.locator('.scene-card .term-link').first();
+      const term = await termLocator.innerText();
+      await termLocator.hover();
+      await page.waitForSelector('[data-testid="term-preview"]');
+      const preview = await page.locator('[data-testid="term-preview"]').evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        return {
+          entryId: el.getAttribute('data-entry-id'),
+          title: el.querySelector('.term-preview-title')?.textContent?.trim() ?? '',
+          archiveOpen: Boolean(document.querySelector('.archive-modal')),
+          insideViewport: rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth + 1 && rect.bottom <= innerHeight + 1,
+        };
+      });
+      if (!preview.entryId || !preview.title || preview.archiveOpen || !preview.insideViewport) {
+        throw new Error('term hover preview failed: ' + JSON.stringify(preview));
+      }
+      await shot('03b-term-preview');
+      await termLocator.click();
       await page.waitForSelector('.archive-modal');
       const openedTitle = await page.locator('.archive-entry h3').innerText();
-      log.push(`term link ok: "${term}" -> archive entry "${openedTitle}"`);
+      if (openedTitle.trim() !== preview.title) {
+        throw new Error(`term preview/click mismatch: "${preview.title}" -> "${openedTitle}"`);
+      }
+      log.push(`term preview/click ok: "${term}" -> "${preview.entryId}" / "${openedTitle}"`);
       await page.waitForTimeout(250);
       await shot('03c-term-link-archive');
       await checkArchiveList('03c-term-link-archive');
@@ -641,16 +724,46 @@ async function main() {
       const restoredTerm = await page.evaluate(() => (document.activeElement?.textContent ?? '').trim());
       if (restoredTerm !== term.trim()) throw new Error('archive focus not restored to term link: ' + restoredTerm + ' vs ' + term);
     }
+    if (title === 'A revolta da Baixa do Cassange') {
+      const beforeChoice = await page.locator('[data-testid="treasury-chip"]').evaluate((el) => ({
+        open: el.open,
+        value: el.querySelector('[data-testid="treasury-value"]')?.textContent ?? null,
+      }));
+      if (beforeChoice.open || beforeChoice.value !== null) {
+        throw new Error('treasury exposed reserves before the turn-0 decision: ' + JSON.stringify(beforeChoice));
+      }
+    }
     await page.locator(`[data-choice="${pick}"]`).click();
     // Interlude "some days later" with the fictional aide, then the consequence.
     await page.waitForSelector('.interlude-card');
-    await page.waitForTimeout(60);
+    await waitForFollowed('#interlude-heading');
     const interludeFocus = await page.evaluate(() => ({ tag: document.activeElement?.tagName, id: document.activeElement?.id }));
     if (interludeFocus.tag !== 'H2' || interludeFocus.id !== 'interlude-heading') {
       throw new Error('interlude heading not focused in ' + title + ': ' + JSON.stringify(interludeFocus));
     }
     const interludeStatus = await page.locator('.scene-screen > [role="status"]').innerText();
     if (!interludeStatus.includes('Interlúdio')) throw new Error('interlude live announcement missing: ' + interludeStatus);
+    if (title === 'A revolta da Baixa do Cassange') {
+      const treasury = page.locator('[data-testid="treasury-chip"]');
+      await page.waitForFunction(() => {
+        const chip = document.querySelector('[data-testid="treasury-chip"]');
+        const value = chip?.querySelector('[data-testid="treasury-value"]');
+        return chip?.open === true && value && value.getBoundingClientRect().height > 0;
+      });
+      const revealed = await treasury.locator('[data-testid="treasury-value"]').innerText();
+      if (!/^[\d .]+$/.test(revealed)) throw new Error('treasury reserve value missing after choice: ' + revealed);
+      await treasury.locator('summary').click();
+      await page.waitForFunction(() => {
+        const chip = document.querySelector('[data-testid="treasury-chip"]');
+        return chip?.open === false && !chip.querySelector('[data-testid="treasury-value"]');
+      });
+      await treasury.locator('summary').click();
+      await page.waitForFunction(() => {
+        const chip = document.querySelector('[data-testid="treasury-chip"]');
+        return chip?.open === true && Boolean(chip.querySelector('[data-testid="treasury-value"]'));
+      });
+      log.push(`treasury progressive disclosure ok: hidden before choice, revealed ${revealed} after choice, collapsible`);
+    }
     if (photoName) {
       await page.waitForTimeout(300);
       await shot(photoName.replace(/^(\d+)-/, '$1a-interlude-'));
@@ -658,7 +771,7 @@ async function main() {
     const days = await page.locator('.interlude-days').innerText();
     await page.locator('[data-action="interlude-continue"]').click();
     await page.waitForSelector('.outcome-panel');
-    await page.waitForTimeout(60);
+    await waitForFollowed('#outcome-heading');
     const outcomeFocus = await page.evaluate(() => ({ tag: document.activeElement?.tagName, id: document.activeElement?.id }));
     if (outcomeFocus.tag !== 'H2' || outcomeFocus.id !== 'outcome-heading') {
       throw new Error('outcome heading not focused in ' + title + ': ' + JSON.stringify(outcomeFocus));
@@ -1264,14 +1377,21 @@ async function main() {
         log.push('theatre skip-to-verification exercised: ' + title);
       } else {
         while ((await page.locator('[data-action="theatre-next-beat"]').count()) > 0 && beats < 15) {
+          const before = await page.locator('.theatre-scene-blocks > *').count();
           await page.locator('[data-action="theatre-next-beat"]').first().click();
-          await page.waitForTimeout(130);
+          await page.waitForFunction((count) => (
+            document.querySelectorAll('.theatre-scene-blocks > *').length > count ||
+            Boolean(document.querySelector('[data-testid="theatre-verification"]'))
+          ), before);
           beats++;
+          if (await page.locator('[data-testid="theatre-verification"]').count() === 0) {
+            await waitForFollowed('.theatre-actions');
+          }
           if (beats === 1 && photoName && guard === 0) await shot(photoName.replace(/-scene-/, '-theatre-beat-'));
         }
       }
       await page.waitForSelector('[data-testid="theatre-verification"]');
-      await page.waitForTimeout(60);
+      await waitForFollowed('#theatre-verify-heading');
       const verifyFocus = await page.evaluate(() => {
         const el = document.activeElement;
         return { tag: el?.tagName ?? '', id: el?.id ?? '', inVerify: Boolean(el?.closest('[data-testid="theatre-verification"]')) };
@@ -1311,7 +1431,7 @@ async function main() {
     }
     if ((await tab.getAttribute('aria-selected')) !== 'true') {
       await tab.click();
-      await p.waitForTimeout(120);
+      await waitForFollowedOn(p, n === 1 ? '#wr-panel-requests' : '#wr-panel-forces', false);
     }
   };
   const wrStep = (n) => wrStepOn(page, n);
@@ -1325,6 +1445,198 @@ async function main() {
     return result;
   };
   const measureSurface = (label) => measureSurfaceOn(page, label);
+
+  const exerciseFiscalPolicy = async () => {
+    const storageState = await context.storageState();
+    const fiscalContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      locale: 'pt-PT',
+      deviceScaleFactor: 1,
+      storageState,
+    });
+    const p = await fiscalContext.newPage();
+    p.on('console', (m) => {
+      if (m.type() === 'error') consoleErrors.push(`fiscal: ${m.text()}`);
+    });
+    p.on('pageerror', (e) => consoleErrors.push(`fiscal pageerror: ${e.message}`));
+    const readSave = () => p.evaluate(() => {
+      const slot = localStorage.getItem('guerra-colonial-active-slot') ?? 'slot1';
+      const key = slot === 'slot2'
+        ? 'guerra-colonial-save-slot-2'
+        : slot === 'slot3'
+          ? 'guerra-colonial-save-slot-3'
+          : 'guerra-colonial-save-v1';
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return { key, parsed, state: parsed?.state ?? parsed };
+    });
+    const readFiscal = () => p.locator('[data-testid="fiscal-policy"]').evaluate((el) => ({
+      current: Number(el.getAttribute('data-current-revenue')),
+      next: Number(el.getAttribute('data-next-revenue')),
+      policyDelta: Number(el.getAttribute('data-policy-delta')),
+      opening: Number(el.getAttribute('data-opening-economy')),
+      council: Number(el.getAttribute('data-council-economy')),
+      changed: el.getAttribute('data-tax-changed'),
+    }));
+    const waitForFiscalTitle = async () => {
+      await p.waitForFunction(() => {
+        const panel = document.querySelector('[data-testid="fiscal-policy"]');
+        const title = panel?.querySelector('.fiscal-summary > span');
+        const topbar = document.querySelector('.topbar');
+        const summary = document.querySelector('.warroom-summary');
+        const budget = document.querySelector('.budget-panel');
+        if (!panel?.open || !title || !topbar || !summary || !budget) return false;
+        const titleRect = title.getBoundingClientRect();
+        const topbarRect = topbar.getBoundingClientRect();
+        const hit = document.elementFromPoint(
+          titleRect.left + titleRect.width / 2,
+          titleRect.top + titleRect.height / 2,
+        );
+        return (
+          getComputedStyle(summary).position === 'static' &&
+          getComputedStyle(budget).position === 'static' &&
+          titleRect.top >= topbarRect.bottom - 2 &&
+          titleRect.bottom <= innerHeight + 2 &&
+          Boolean(hit && panel.contains(hit))
+        );
+      });
+    };
+    const answerAll = async () => {
+      const cards = p.locator('[data-request-card]');
+      const count = await cards.count();
+      for (let i = 0; i < count; i++) {
+        const reqId = await cards.nth(i).getAttribute('data-request-card');
+        const pick = requestPicks[reqId] ?? 'parcial';
+        const chosen = cards.nth(i).locator(`[data-request="${reqId}"][data-option="${pick}"]`);
+        if ((await chosen.count()) > 0) await chosen.click();
+        else await cards.nth(i).locator(`[data-request="${reqId}"]`).first().click();
+      }
+      await p.waitForFunction(() => {
+        const cards = [...document.querySelectorAll('[data-request-card]')];
+        return cards.length > 0 && cards.every((card) => card.querySelector('.request-option[aria-pressed="true"]'));
+      });
+    };
+    const reservesForecast = () => p.locator('[data-testid="reserves-after"]').evaluate((el) => Number((el.textContent ?? '').replace(/\./g, '')));
+    const actualReserves = async (turn) => {
+      await p.waitForFunction((expectedTurn) => {
+        const slot = localStorage.getItem('guerra-colonial-active-slot') ?? 'slot1';
+        const key = slot === 'slot2'
+          ? 'guerra-colonial-save-slot-2'
+          : slot === 'slot3'
+            ? 'guerra-colonial-save-slot-3'
+            : 'guerra-colonial-save-v1';
+        const raw = localStorage.getItem(key);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        const state = parsed?.state ?? parsed;
+        return state?.phase === 'report' && state?.turn === expectedTurn;
+      }, turn);
+      const saved = await readSave();
+      return saved.state.reservas;
+    };
+    const expectedRevenue = (economy, companies, population, transactionTax) => (
+      Math.max(450, 600 + 3 * (economy - 56)) +
+      ({ reduced: -60, current: 0, increased: 90 })[companies] +
+      ({ reduced: -45, current: 0, increased: 75 })[population] +
+      (transactionTax ? 120 : 0)
+    );
+    try {
+      await p.goto(BASE_URL, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'Continuar', exact: true }).click();
+      await p.waitForSelector('.warroom-screen');
+      await answerAll();
+      const baselineReserves = await reservesForecast();
+      const initialSave = await readSave();
+      const initial = await readFiscal();
+      const initialPolicy = initialSave.state.taxPolicy ?? { companies: 'current', population: 'current' };
+      const savedInitialOpening = initialSave.state.turnOpeningEconomy ?? initialSave.state.meters.economia;
+      if (initial.opening !== savedInitialOpening) {
+        throw new Error(`fiscal UI/save opening Economy mismatch: ${JSON.stringify({ initial, savedInitialOpening })}`);
+      }
+      const expectedInitial = expectedRevenue(
+        savedInitialOpening,
+        initialPolicy.companies,
+        initialPolicy.population,
+        initialSave.state.flags.impostoTransaccoes === true,
+      );
+      if (Math.abs(initial.current - expectedInitial) > 1e-6) {
+        throw new Error(`fiscal turn-0 opening revenue mismatch: ${JSON.stringify({ initial, expectedInitial })}`);
+      }
+      const details = p.locator('[data-testid="fiscal-policy"]');
+      await details.locator('summary').click();
+      await p.waitForFunction(() => document.querySelector('[data-testid="fiscal-policy"]')?.open === true);
+      await p.locator('[data-testid="tax-companies-increased"]').click();
+      await p.waitForFunction((previousNext) => {
+        const panel = document.querySelector('[data-testid="fiscal-policy"]');
+        const button = document.querySelector('[data-testid="tax-companies-increased"]');
+        return button?.getAttribute('aria-pressed') === 'true' && Number(panel?.getAttribute('data-next-revenue')) === previousNext + 90;
+      }, initial.next);
+      const increased = await readFiscal();
+      const increasedReserves = await reservesForecast();
+      const effectText = await p.locator('[data-testid="fiscal-forecast"]').innerText();
+      if (
+        increased.current !== initial.current || increased.opening !== initial.opening ||
+        increased.council !== initial.council || increased.next !== initial.next + 90 || increased.policyDelta !== 90 ||
+        increased.changed !== 'true' || Math.abs(increasedReserves - baselineReserves) > 1e-6 ||
+        !/Economia\s*−0,6/.test(effectText)
+      ) {
+        throw new Error('fiscal preset changed current-quarter values or forecast incorrectly: ' + JSON.stringify({ initial, increased, baselineReserves, increasedReserves, effectText }));
+      }
+      await waitForFiscalTitle();
+      await shotOn(p, '08-warroom-fiscal');
+      await wrStepOn(p, 2);
+      await p.locator('[data-action="resolve"]').click();
+      await p.waitForSelector('.report-screen');
+      const actualTurn0 = await actualReserves(0);
+      if (Math.round(actualTurn0) !== baselineReserves) {
+        throw new Error(`fiscal turn-0 charged next-quarter policy early: ${JSON.stringify({ baselineReserves, actualTurn0 })}`);
+      }
+
+      await p.locator('[data-action="next-turn"]').click();
+      await p.waitForSelector('.briefing-screen');
+      const briefing = await readSave();
+      if (briefing.state.turn !== 1 || typeof briefing.state.turnOpeningEconomy !== 'number') {
+        throw new Error('fiscal turn-1 opening Economy was not captured: ' + JSON.stringify(briefing.state));
+      }
+      await p.evaluate(({ key, parsed }) => {
+        const next = { ...parsed, state: { ...parsed.state, phase: 'warroom' } };
+        localStorage.setItem(key, JSON.stringify(next));
+      }, { key: briefing.key, parsed: briefing.parsed });
+      await p.reload({ waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'Continuar', exact: true }).click();
+      await p.waitForSelector('.warroom-screen');
+      const nextTurn = await readFiscal();
+      const nextSave = await readSave();
+      const savedNextOpening = nextSave.state.turnOpeningEconomy ?? nextSave.state.meters.economia;
+      if (nextTurn.opening !== savedNextOpening) {
+        throw new Error(`fiscal turn-1 UI/save opening Economy mismatch: ${JSON.stringify({ nextTurn, savedNextOpening })}`);
+      }
+      const expectedNext = expectedRevenue(savedNextOpening, 'increased', 'current', nextSave.state.flags.impostoTransaccoes === true);
+      if (Math.abs(nextTurn.current - expectedNext) > 1e-6) {
+        throw new Error(`fiscal turn-1 active revenue mismatch: ${JSON.stringify({ nextTurn, expectedNext })}`);
+      }
+      await p.locator('[data-testid="fiscal-policy"] summary').click();
+      await p.waitForFunction(() => document.querySelector('[data-testid="fiscal-policy"]')?.open === true);
+      if ((await p.locator('[data-testid="tax-companies-increased"]').getAttribute('aria-pressed')) !== 'true') {
+        throw new Error('fiscal turn-1 did not activate the previous quarter policy');
+      }
+      await waitForFiscalTitle();
+      await shotOn(p, '08-warroom-fiscal-next-turn');
+      await answerAll();
+      const expectedTurn1 = await reservesForecast();
+      await wrStepOn(p, 2);
+      await p.locator('[data-action="resolve"]').click();
+      await p.waitForSelector('.report-screen');
+      const actualTurn1 = await actualReserves(1);
+      if (Math.round(actualTurn1) !== expectedTurn1) {
+        throw new Error(`fiscal turn-1 forecast/actual mismatch: ${JSON.stringify({ expectedTurn1, actualTurn1 })}`);
+      }
+      log.push(`fiscal policy ok: opening Economy ${initial.opening}, current ${initial.current}; next preset +90 only next quarter; turn-1 opening ${nextTurn.opening}, active revenue ${nextTurn.current}; forecast=actual on both resolutions`);
+    } finally {
+      await fiscalContext.close();
+    }
+  };
 
   const ordersForTurn = async (turn) => {
     await page.waitForSelector('.warroom-screen');
@@ -1371,6 +1683,7 @@ async function main() {
       ) {
         throw new Error('budget secret-funds/contingent clarity failed: ' + JSON.stringify(budgetAudit));
       }
+      await exerciseFiscalPolicy();
       // B1: war-room draft survives Guardar + Menu confirmation + Continuar; reset clears it.
       await wrStep(2);
       await measureSurface('warroom-t0-step2-desktop');
@@ -1591,9 +1904,8 @@ async function main() {
         const termLetter = warTerm.locator('xpath=ancestor::details[1]');
         if ((await termLetter.count()) > 0 && !(await termLetter.evaluate((el) => el.open))) {
           await termLetter.locator('summary').click();
-          await page.waitForTimeout(80);
-          if (!(await termLetter.evaluate((el) => el.open))) throw new Error('request letter did not expand via «Ler carta»');
-          log.push('warroom collapsed letters ok: all closed by default, «Ler carta» expands the term letter');
+          await waitForFollowed('details[data-testid^="request-letter-"][open] .request-letter', false);
+          log.push('warroom collapsed letters ok: all closed by default, «Ler carta» expands and follows the term letter');
         }
         const warTermText = (await warTerm.innerText()).trim();
         await warTerm.click();
@@ -1721,6 +2033,19 @@ async function main() {
       await shot('08c-plan-viriato');
       log.push('Viriato plan panel ok: public funding/command/intel forecast, H3 title, labelled option group, summary units');
     }
+    if (turn === 2) {
+      const op = page.locator('[data-op="op_norte"]');
+      const note = await op.locator('.op-note').innerText();
+      if (await op.isEnabled()) throw new Error('Viriato can be authorised again while its second phase is pending');
+      if (!note.includes('Em curso') || !note.includes('não requer nova autorização nem pagamento')) {
+        throw new Error('Viriato pending status is unclear: ' + note);
+      }
+      if ((await page.locator('[data-plan-panel="op_norte"]').count()) !== 0) {
+        throw new Error('Viriato pending phase created a new plan panel');
+      }
+      await shot('08f-viriato-in-progress');
+      log.push('Viriato reauthorization gate ok: disabled in progress, automatic phases, no new authorisation or payment');
+    }
     if (turn === 4) {
       const op = page.locator('[data-op="op_fronteira"]');
       if (await op.isEnabled()) await op.click();
@@ -1754,6 +2079,16 @@ async function main() {
       const op = page.locator('[data-op="op_aldeamentos"]');
       if (!(await op.isEnabled())) throw new Error('op_aldeamentos unavailable in 1963 II');
       await op.click();
+    }
+    if (turn === 8) {
+      const op = page.locator('[data-op="op_guine_patrulhas"]');
+      const note = await op.locator('.op-note').innerText();
+      if (!(await op.isEnabled())) throw new Error('concluded Guiné patrols cannot be renewed in turn 8: ' + note);
+      if (!note.includes('Disponível para renovar') || !note.includes('nova autorização e custo')) {
+        throw new Error('Guiné patrols renewal status is unclear: ' + note);
+      }
+      await shot('08g-guine-patrols-renewal');
+      log.push('renewable operation gate ok: concluded Guiné patrols offer explicit renewal with new authorisation and cost');
     }
     if (turn === 9) {
       const op = page.locator('[data-op="op_tridente"]');
@@ -1935,6 +2270,61 @@ async function main() {
   if (bondRows !== 4) throw new Error('expected 4 relationship bonds in briefing, got ' + bondRows);
   const bondNote = await page.locator('[data-testid="bonds-note"]').innerText();
   if (!bondNote.includes('não alteram')) throw new Error('bonds narrative note missing: ' + bondNote);
+  for (const probe of [
+    { bondId: 'emilia', archiveId: 'emilia', name: 'D. Emília Pais', selector: '[data-bond-archive="emilia"]' },
+    { bondId: 'guedes', archiveId: 'guedes', name: 'Dr. Antero Guedes', selector: '[data-portrait-archive="guedes"]' },
+    { bondId: 'helena', archiveId: 'secretary', name: 'D. Helena de Sousa', selector: '[data-bond-archive="secretary"]' },
+  ]) {
+    const trigger = page.locator(`[data-bond="${probe.bondId}"] ${probe.selector}`);
+    if ((await trigger.count()) !== 1) throw new Error('bond Archive trigger missing: ' + probe.bondId);
+    const target = await trigger.boundingBox();
+    if (!target || target.width < 44 || target.height < 44) {
+      throw new Error('bond Archive target below 44px: ' + probe.bondId + ' ' + JSON.stringify(target));
+    }
+    await trigger.click();
+    await page.waitForSelector('.archive-modal');
+    const openedTitle = (await page.locator('.archive-entry h3').innerText()).trim();
+    if (openedTitle !== probe.name) throw new Error(`bond Archive mismatch: ${probe.bondId} -> ${openedTitle}`);
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.archive-modal', { state: 'detached' });
+    await page.waitForFunction(({ bondId, archiveId }) => {
+      const active = document.activeElement;
+      return Boolean(active?.closest(`[data-bond="${bondId}"]`) && (
+        active.getAttribute('data-bond-archive') === archiveId ||
+        active.getAttribute('data-portrait-archive') === archiveId
+      ));
+    }, { bondId: probe.bondId, archiveId: probe.archiveId });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForFunction(() => innerWidth === 390);
+  const mobileBonds = await page.evaluate(() => ({
+    viewport: innerWidth,
+    rows: [...document.querySelectorAll('.bond-row')].map((row) => {
+      const rect = row.getBoundingClientRect();
+      const name = row.querySelector('[data-bond-archive]')?.getBoundingClientRect();
+      const portrait = row.querySelector('[data-portrait-archive]')?.getBoundingClientRect();
+      return {
+        left: rect.left,
+        right: rect.right,
+        overflow: row.scrollWidth > row.clientWidth + 1,
+        nameHeight: name?.height ?? 0,
+        portraitWidth: portrait?.width ?? 0,
+        portraitHeight: portrait?.height ?? 0,
+      };
+    }),
+  }));
+  if (
+    mobileBonds.rows.length !== 4 || mobileBonds.rows.some((row) =>
+      row.left < -1 || row.right > mobileBonds.viewport + 1 || row.overflow ||
+      row.nameHeight < 44 || row.portraitWidth < 44 || row.portraitHeight < 44
+    )
+  ) {
+    throw new Error('mobile bond layout/targets failed: ' + JSON.stringify(mobileBonds));
+  }
+  await shot('05d-briefing-bonds-mobile');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForFunction(() => innerWidth === 1440);
+  log.push('bond Archive links ok: D. Emília name, Dr. Antero portrait and D. Helena -> secretary, with focus restored; mobile targets >=44px');
   const lookaheadNote = await page.locator('[data-testid="newspaper-lookahead"]').innerText();
   if (!lookaheadNote.toLowerCase().includes('meses seguintes')) throw new Error('newspaper look-ahead caption missing: ' + lookaheadNote);
   const sentimentHelps = await page.locator('.sentiment-help summary').count();
@@ -2303,8 +2693,34 @@ async function main() {
   log.push('place photo ok: ' + maputoCaption.replace(/\s+/g, ' ').trim());
   // RTP credited outbound reference (no media copied): Instituições e termos -> RTP Arquivos.
   await page.locator('.archive-tab').nth(1).click();
-  await page.waitForTimeout(200);
+  await page.waitForFunction(() => [...document.querySelectorAll('.archive-item strong')].some((el) => el.textContent?.trim() === 'PIDE'));
   await checkArchiveList('12e-archive-institutions');
+  const pideItem = page.locator('.archive-item').filter({ has: page.locator('strong', { hasText: /^PIDE$/ }) }).first();
+  await pideItem.click();
+  await page.waitForFunction(() => {
+    const img = document.querySelector('.place-photo img');
+    return img?.complete && img.naturalWidth > 0 && img.src.includes('pide-carimbo.png');
+  });
+  const pide = await page.locator('.place-photo').evaluate((el) => {
+    const img = el.querySelector('img');
+    return {
+      naturalWidth: img?.naturalWidth ?? 0,
+      naturalHeight: img?.naturalHeight ?? 0,
+      caption: el.querySelector('figcaption')?.textContent ?? '',
+      links: [...el.querySelectorAll('.credit-links a')].map((a) => a.getAttribute('href')),
+    };
+  });
+  if (
+    pide.naturalWidth !== 567 || pide.naturalHeight !== 408 ||
+    !pide.caption.includes('Xicodaponte') || !pide.caption.includes('CC BY-SA 4.0') ||
+    !pide.caption.includes('28 de agosto de 1968') || !pide.caption.includes('imagem original, sem alterações') ||
+    pide.links[0] !== 'https://commons.wikimedia.org/wiki/File:Carimbo_PIDE.png' ||
+    pide.links[1] !== 'https://creativecommons.org/licenses/by-sa/4.0/'
+  ) {
+    throw new Error('PIDE historical document/credits failed: ' + JSON.stringify(pide));
+  }
+  await shot('12f-archive-pide-document');
+  log.push('PIDE historical document ok: 567x408 image, Barca d’Alva 1968 caption, author/source/licence and unmodified note');
   await page.locator('.archive-item').filter({ has: page.locator('strong', { hasText: 'RTP Arquivos' }) }).first().click();
   await page.waitForSelector('[data-testid="media-credit"] a');
   const rtpLink = await page.locator('[data-testid="media-credit"] a').first().getAttribute('href');
@@ -3066,6 +3482,31 @@ async function main() {
   await mpage.screenshot({ path: `${OUT}/19-mobile-warroom-132.png`, fullPage: false });
   await checkMobile('warroom@132%');
   await measureSurfaceOn(mpage, 'warroom-mobile-step1-132');
+  await mpage.locator('[data-testid="fiscal-policy"] summary').click();
+  await mpage.waitForFunction(() => document.querySelector('[data-testid="fiscal-policy"]')?.open === true);
+  await mpage.locator('[data-testid="tax-population-increased"]').click();
+  await mpage.waitForFunction(() => document.querySelector('[data-testid="tax-population-increased"]')?.getAttribute('aria-pressed') === 'true');
+  const mobileFiscal132 = await mpage.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth > innerWidth + 1,
+    buttons: [...document.querySelectorAll('.fiscal-option')].map((el) => {
+      const rect = el.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, height: rect.height };
+    }),
+    effectsOverflow: [...document.querySelectorAll('.fiscal-effects li')].some((el) => el.scrollWidth > el.clientWidth + 1),
+  }));
+  if (
+    mobileFiscal132.overflow || mobileFiscal132.effectsOverflow || mobileFiscal132.buttons.length !== 6 ||
+    mobileFiscal132.buttons.some((button) => button.height < 44 || button.left < -1 || button.right > 391)
+  ) {
+    throw new Error('mobile fiscal controls failed at 132%: ' + JSON.stringify(mobileFiscal132));
+  }
+  await checkMobile('warroom-fiscal@132%');
+  await mpage.screenshot({ path: `${OUT}/19e-mobile-warroom-fiscal-132.png`, fullPage: false });
+  shots.push(`${OUT}/19e-mobile-warroom-fiscal-132.png`);
+  await mpage.locator('[data-testid="tax-population-current"]').click();
+  await mpage.waitForFunction(() => document.querySelector('[data-testid="tax-population-current"]')?.getAttribute('aria-pressed') === 'true');
+  await mpage.locator('[data-testid="fiscal-policy"] summary').click();
+  await mpage.waitForFunction(() => document.querySelector('[data-testid="fiscal-policy"]')?.open === false);
   await wrStepOn(mpage, 2);
   await measureSurfaceOn(mpage, 'warroom-mobile-step2-132');
   await mpage.locator('[data-testid="warroom-finetune-toggle"]').scrollIntoViewIfNeeded();
@@ -3223,6 +3664,24 @@ async function main() {
   await mpage.waitForSelector('.warroom-screen');
   await mpage.waitForTimeout(300);
   await measureSurfaceOn(mpage, 'warroom-mobile-step1-200');
+  await mpage.locator('[data-testid="fiscal-policy"] summary').click();
+  await mpage.waitForFunction(() => document.querySelector('[data-testid="fiscal-policy"]')?.open === true);
+  await mpage.locator('[data-testid="tax-companies-increased"]').click();
+  await mpage.waitForFunction(() => document.querySelector('[data-testid="tax-companies-increased"]')?.getAttribute('aria-pressed') === 'true');
+  const mobileFiscal200 = await mpage.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth > innerWidth + 1,
+    clipped: [...document.querySelectorAll('.fiscal-option, .fiscal-effects li, .fiscal-forecast p')].filter((el) => el.scrollWidth > el.clientWidth + 1).length,
+    targets: [...document.querySelectorAll('.fiscal-option')].every((el) => el.getBoundingClientRect().height >= 44),
+  }));
+  if (mobileFiscal200.overflow || mobileFiscal200.clipped > 0 || !mobileFiscal200.targets) {
+    throw new Error('mobile fiscal controls failed at 200%: ' + JSON.stringify(mobileFiscal200));
+  }
+  await mpage.screenshot({ path: `${OUT}/19h-mobile-warroom-fiscal-200.png`, fullPage: false });
+  shots.push(`${OUT}/19h-mobile-warroom-fiscal-200.png`);
+  await mpage.locator('[data-testid="tax-companies-current"]').click();
+  await mpage.waitForFunction(() => document.querySelector('[data-testid="tax-companies-current"]')?.getAttribute('aria-pressed') === 'true');
+  await mpage.locator('[data-testid="fiscal-policy"] summary').click();
+  await mpage.waitForFunction(() => document.querySelector('[data-testid="fiscal-policy"]')?.open === false);
   const mobile200 = await mpage.evaluate(() => ({
     overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
     clippedOptions: [...document.querySelectorAll('.request-option')].filter((el) => el.scrollWidth > el.clientWidth + 1).length,

@@ -91,7 +91,7 @@ export const PREC_ENDINGS: Record<PrecEndingId, EndingDef> = {
     kicker: 'Fim · Livro VI · 1976',
     title: 'O Presidente-Soldado',
     paragraphs: [
-      '1976. Em vez de um Parlamento forte, o País escolhe uma autoridade acima dos partidos: um Presidente-soldado com poderes excepcionais, ou uma restauração monárquica que devolve à Coroa o papel de árbitro nacional. A Constituição é outorgada ou aprovada sob tutela; os partidos existem, mas governam sob vigilância; as nacionalizações são corrigidas e a ordem é garantida por um executivo militarizado.',
+      '1976. Em vez de um Parlamento forte, o País escolhe uma autoridade acima dos partidos: um Presidente-soldado com poderes excecionais, ou uma restauração monárquica que devolve à Coroa o papel de árbitro nacional. A Constituição é outorgada ou aprovada sob tutela; os partidos existem, mas governam sob vigilância; as nacionalizações são corrigidas e a ordem é garantida por um executivo militarizado.',
       'É a «solução de cima» que os monárquicos e os conservadores sonharam nos momentos de impasse: evita a guerra civil e o salto revolucionário, mas paga o preço com uma democracia de fachada. Portugal reencontra um chefe — e perde, por muitos anos, a possibilidade de se governar a si próprio sem tutor.',
     ],
     seeds: [

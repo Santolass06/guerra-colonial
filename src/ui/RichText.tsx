@@ -1,5 +1,7 @@
-import { useMemo, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { CODEX, type CodexEntry } from '../content/era1961/codex';
+import { useI18n } from '../i18n';
+import { TermPreview, type TermPreviewAnchor } from './TermPreview';
 
 /** Terms that become clickable inside prose. Curated: entries with `aliases`. */
 const ALIAS_TO_ID: { alias: string; id: string }[] = CODEX.flatMap((e: CodexEntry) =>
@@ -28,22 +30,60 @@ interface RichTextProps {
  * explicit cross-references written as [[entry-id]] or [[entry-id|label]].
  */
 export function RichText({ text, onTerm, allowWikiLinks = false, className }: RichTextProps) {
+  const { t } = useI18n();
+  const previewId = useId();
+  const [preview, setPreview] = useState<{ entryId: string; anchor: TermPreviewAnchor } | null>(null);
+  const showPreview = useCallback(
+    (entryId: string, element: HTMLElement, keyboard = false) => {
+      if (allowWikiLinks) return;
+      if (!keyboard && typeof window.matchMedia === 'function' && !window.matchMedia('(hover: hover)').matches) return;
+      const rect = element.getBoundingClientRect();
+      setPreview({ entryId, anchor: { top: rect.top, bottom: rect.bottom, left: rect.left } });
+    },
+    [allowWikiLinks],
+  );
+  const hidePreview = useCallback(() => setPreview(null), []);
+
+  useEffect(() => {
+    if (!preview) return;
+    const close = () => setPreview(null);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close();
+    };
+    window.addEventListener('scroll', close, true);
+    window.addEventListener('resize', close);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('resize', close);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [preview]);
+
   const nodes = useMemo<ReactNode[]>(() => {
     const out: ReactNode[] = [];
     let key = 0;
     const wikiRe = allowWikiLinks ? /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g : null;
     const link = (id: string, label: string, kind: string) => {
       const entry = CODEX.find((c) => c.id === id);
-      const exists = Boolean(entry);
-      if (!exists) return label;
-      if (!onTerm) return label;
+      if (!entry || !onTerm) return label;
       return (
         <button
           key={`${kind}-${key++}`}
           type="button"
           className="term-link"
-          onClick={() => onTerm(id)}
-          title={`Abrir no Arquivo: ${entry?.name}`}
+          aria-describedby={preview?.entryId === id ? previewId : undefined}
+          onMouseEnter={(event) => showPreview(id, event.currentTarget)}
+          onMouseLeave={(event) => {
+            if (document.activeElement !== event.currentTarget) hidePreview();
+          }}
+          onFocus={(event) => showPreview(id, event.currentTarget, true)}
+          onBlur={hidePreview}
+          onClick={() => {
+            hidePreview();
+            onTerm(id);
+          }}
+          aria-label={`${label}: ${t('tb.archive')} — ${entry.name}`}
         >
           {label}
         </button>
@@ -87,7 +127,14 @@ export function RichText({ text, onTerm, allowWikiLinks = false, className }: Ri
       if (last < seg.text.length) out.push(seg.text.slice(last));
     }
     return out;
-  }, [text, onTerm, allowWikiLinks]);
+  }, [text, onTerm, allowWikiLinks, showPreview, hidePreview, t, preview, previewId]);
 
-  return <span className={className}>{nodes}</span>;
+  return (
+    <>
+      <span className={className}>{nodes}</span>
+      {preview && !allowWikiLinks && (
+        <TermPreview id={previewId} entryId={preview.entryId} anchor={preview.anchor} />
+      )}
+    </>
+  );
 }

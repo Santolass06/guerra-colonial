@@ -147,7 +147,7 @@ export const PORTRAIT_CREDITS: PhotoCreditRow[] = [
   ),
 ];
 
-/** 5 distributed present-day place photographs. */
+/** Distributed place and archival document photographs. */
 export const PLACE_CREDITS: PhotoCreditRow[] = [
   placeCreditRow(
     'lisboa',
@@ -178,6 +178,12 @@ export const PLACE_CREDITS: PhotoCreditRow[] = [
     { pt: 'Maputo (Lourenço Marques) — baía e cidade', en: 'Maputo (Lourenço Marques) — bay and city' },
     'Photograph: Andrew Moir · CC BY 2.0 · current view',
     RESIZED,
+  ),
+  placeCreditRow(
+    'pide-carimbo',
+    { pt: "PIDE — carimbo de saída, Barca d'Alva", en: "PIDE — exit stamp, Barca d'Alva" },
+    'Photograph: Xicodaponte · CC BY-SA 4.0 · stamp dated 28 August 1968',
+    { pt: 'imagem original, sem alterações', en: 'original image, unmodified' },
   ),
 ];
 
@@ -311,7 +317,7 @@ export const CREDITS: Record<'pt' | 'en', CreditsCopy> = {
     rtpIntroBefore: 'Referências externas creditadas, apenas como ligações externas.',
     rtpNoMedia: 'Nenhum vídeo, áudio, imagem ou logótipo da RTP é incorporado neste jogo',
     rtpIntroAfter:
-      '; todos os direitos sobre esses conteúdos pertencem à RTP e aos respectivos autores. Este jogo não é afiliado, patrocinado nem aprovado pela RTP.',
+      '; todos os direitos sobre esses conteúdos pertencem à RTP e aos respetivos autores. Este jogo não é afiliado, patrocinado nem aprovado pela RTP.',
     disclaimerHeading: 'Aviso histórico',
     disclaimer:
       'Este jogo é ficção histórica. Dramatiza factos documentados — datas, decretos, eleições, resoluções da ONU e posições públicas — com base em fontes históricas, mas os números do orçamento, dos efectivos e das baixas são um modelo de jogo simplificado, não uma reconstituição estatística exacta. Os diálogos, as cenas do Conselho de Ministros, a vida privada em São Bento e as decisões alternativas são ficção ou história alternativa, assinaladas no jogo; as personagens fictícias estão identificadas. O jogo retrata a Guerra Colonial (1961–1974) e a violência política do PREC (1974–1976) sem exploração gráfica; procura dar representação séria a ambos os lados — Estado português e movimentos de libertação —, sem branquear nem glorificar a violência; a atribuição de violência é feita com cautela («atribuído a…») e as mortes contestadas são apresentadas como estimativas ou intervalos. As opiniões expressas pelas personagens não são as do editor. Esta obra não é uma história oficial nem está afiliada à RTP, à Wikimedia Commons, aos fotógrafos creditados, aos herdeiros ou a qualquer instituição referida. As fotografias históricas e as ilustrações de pessoas reais não implicam aprovação ou patrocínio por parte das pessoas retratadas ou dos seus herdeiros. O jogo foi desenvolvido com assistência de IA sob a direcção do editor.',

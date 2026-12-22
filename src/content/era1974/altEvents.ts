@@ -22,7 +22,7 @@ export const PREC_ALT_SCENES: AltSceneDef[] = [
     blocks: [
       {
         kind: 'narrator',
-        text: 'Com o País dividido entre a revolução das ruas e os quartéis, uma delegação invulgar bate à porta de São Bento: monárquicos de várias gerações, antigos integralistas, notáveis e dois oficiais reformados. Dizem que nem a República dos partidos nem a ditadura militar podem dar estabilidade a Portugal. Propõem uma «solução de cima»: um Rei como árbitro nacional ou, se a Coroa assustar demasiado, um Presidente-soldado com poderes excepcionais.',
+        text: 'Com o País dividido entre a revolução das ruas e os quartéis, uma delegação invulgar bate à porta de São Bento: monárquicos de várias gerações, antigos integralistas, notáveis e dois oficiais reformados. Dizem que nem a República dos partidos nem a ditadura militar podem dar estabilidade a Portugal. Propõem uma «solução de cima»: um Rei como árbitro nacional ou, se a Coroa assustar demasiado, um Presidente-soldado com poderes excecionais.',
       },
       {
         kind: 'narrator',

@@ -89,9 +89,9 @@ Default directory ownership is one owner per directory; exceptions only when nam
 Rules for every subagent brief:
 - State working dir (`/home/andresantos/Work/guerra-colonial`), current commit/branch, exact task, context files to read, scope and files allowed to edit, things forbidden (usually: do not commit/push, do not edit product code unless assigned, do not run the full proof), verification commands, expected report/output path.
 - Give enough context to start fresh (subagents do not inherit this conversation).
-- Include the language/editorial constraints that apply (PT pre-AO90; no Suzerain/HOI4 in product copy; credits/licences).
+- Include the language/editorial constraints that apply (product PT-PT AO90 recommended variant per D26 and `research/sources/orthography-pt-pt.md`; CEO briefings follow the standing PT-PT pre-AO90 communication rule; no Suzerain/HOI4 in product copy; credits/licences).
 - Launch independent subagents together; never sleep/poll; work on non-overlapping tasks meanwhile.
-- The lead integrates: read the result, inspect diffs, run checks/proof, update `plan/CONTEXT.md`/`plan/lessons.md`, commit and push. Responsibility for verification never leaves the lead.
+- The lead integrates: read the result, inspect diffs, run checks/proof, update `plan/CONTEXT.md`/`plan/lessons.md`, and create a local checkpoint after review. Push only with explicit CEO authorisation for that branch. Responsibility for verification never leaves the lead.
 
 **Game Tester standing instructions (summary; full brief in previous task prompts and repeatable):**
 - Act as a real player: play via the built app with Playwright (`vite preview` on a private port, distinct from 4173) and with engine-level automated strategy runs.
@@ -104,10 +104,10 @@ Rules for every subagent brief:
 
 1. **Resume / start block:** read docs (§5), `git status`, `git log -5`.
 2. **Plan and delegate:** update `plan/CONTEXT.md` next step if needed; split off subagent work (Game Tester always where applicable; History/Writing/Localisation & LQA/Research as fits). Production & Release checks the gate calendar/release checklist; Legal, Publishing & Licensing confirms rights/credits/ratings before any public build or store submission.
-3. **Implement / author:** follow `plan/quality-bar.md`, product pre-AO90 orthography, style sheet, historical sourcing, flags/state consistency, era-agnostic architecture.
+3. **Implement / author:** follow `plan/quality-bar.md`, product PT-PT AO90 recommended orthography (D26), style sheet, historical sourcing, flags/state consistency, era-agnostic architecture.
 4. **Verify:** `npm run check` (typecheck, ESLint 0 warnings, Vitest, build, a11y 0 failures) then `npm run proof` if UI/gameplay/content changed (allow up to 1500000 ms; must log 0 console errors / 0 overflow and expected scene/turn counts; update `scripts/proof.mjs` when turns/UI change). Production & Release checks the release checklist and Legal confirms rights/credits before any public build; the Lead alone recommends go/no-go to the CEO.
 5. **Docs:** update `README.md` (features/counts/commands), `plan/CONTEXT.md` (feature bullet + Verified line with exact counts/commit, pending, next frontier), `plan/lessons.md` (if a mistake happened: incident → root cause → change), `plan/decisions.md` (settled decisions); design docs in `plan/`.
-6. **Commit and push:** verify `git config user.name/user.email` = André Santos / GitHub noreply, `git add -A`, commit with clear message, `git push origin master` (or current branch), confirm hash and clean status. Report hash to CEO.
+6. **Checkpoint / push authorisation:** verify `git config user.name/user.email` = André Santos / GitHub noreply, inspect the complete diff including untracked files, `git add -A`, commit locally with a clear message, and confirm hash/status. Do not push unless the CEO explicitly authorises that branch; when authorised, push the intended branch and confirm the remote hash. Report the local hash and push state to the CEO.
 7. **Brief the CEO (PT pre-AO90):** what was done, decisions taken alone, evidence (tests/a11y/proof counts, commit hash), current product state, next step; blockers only if real.
 
 ## 5. Context compaction survival protocol
@@ -122,7 +122,7 @@ When context is compacted or a new session starts, the repo is the memory:
 ## 6. Communication and product rules
 
 - **To CEO:** PT-PT pre-AO90, short product-level briefings: **O que ficou feito**, **Decisões que tomei sozinho**, **Prova** (commands/results/commit), **Estado actual**, **A seguir**. No “Studio Director” signature; no moralising; no pings for routine work; batch real product/taste/budget/licence asks with a recommendation.
-- **Repo docs and code identifiers:** English. **Product text:** PT pre-1990 (`tests/orthography.test.ts` forbids post-AO90 forms). **EN layer:** per-item fallback with visible notice; parity/fallback tests.
+- **Repo docs and code identifiers:** English. **Product text:** PT-PT AO90 recommended variant (D26), with period orthography allowed in historical documents/direct quotations; `tests/orthography.test.ts` and `scripts/qa/migrate-ao90.ts` enforce the sourced policy in `research/sources/orthography-pt-pt.md`. **EN layer:** per-item fallback with visible notice; parity/fallback tests.
 - **Product copy:** never name Suzerain/HOI4 or other games. **Photos:** real photograph → photographer/source credit; fictional/illustrated portraits → no photographer credit, fiction flagged; original illustrations made in code (SVG) are house style where no free photo exists. **Media policy (D16, free-first):** no paid RTP licence/quote and no RTP media embeds; keep credited outbound links to RTP pages; use freely licensed PD/CC0/CC-BY material from other sources with credit (Wikimedia Commons etc.); memos in `research/sources/2026-12-16-rtp-licensing.md`, `research/sources/2026-12-17-rtp-clip-shortlist.md`.
 - **Editorial stance:** historical rigour; both sides authored seriously; documented words only for real people; alternate history flagged; no graphic exploitation; violence attribution careful (“atribuído a…”), deaths as ranges/estimates when contested.
 - **Final-vision vault:** do not close doors on future seats/eras (Governor/Officer/movement seats, 1933/1936/1976+ eras, shared core + pluggable era packs).

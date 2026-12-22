@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { AudioDirector, arrangeCueBar, cueArrangement } from '../src/audio/engine';
+import { AudioDirector, arrangeCueBar, cueArrangement, cueBeatIndexes } from '../src/audio/engine';
 import {
   DEFAULT_AUDIO_SETTINGS,
   MASTER_LIMITER_SETTINGS,
@@ -34,10 +34,33 @@ describe('cue arrangements', () => {
   });
 
   it('leaves ordinary phase cues looping', () => {
-    for (const cue of ['title', 'prologue', 'briefing', 'scene', 'warroom'] as const) {
+    for (const cue of ['title', 'prologue', 'briefing', 'scene', 'warroom', 'theatre', 'prec'] as const) {
       expect(cueArrangement(cue).bars).toBeNull();
       expect(cueArrangement(cue).durationSeconds).toBeNull();
     }
+  });
+
+  it('gives theatre and PREC distinct 4/4 arrangements without changing legacy 3/4 timing', () => {
+    const theatre = cueArrangement('theatre');
+    const prec = cueArrangement('prec');
+    expect(theatre.bpm).toBe(72);
+    expect(prec.bpm).toBe(80);
+    expect(theatre.barDurationSeconds).toBeCloseTo((60 / 72) * 4);
+    expect(prec.barDurationSeconds).toBeCloseTo((60 / 80) * 4);
+    expect(theatre.barDurationSeconds).not.toBe(prec.barDurationSeconds);
+    expect(cueBeatIndexes('theatre')).toEqual([0, 1, 2, 3]);
+    expect(cueBeatIndexes('prec')).toEqual([0, 1, 2, 3]);
+    expect(cueBeatIndexes('scene')).toEqual([0, 1, 2]);
+    expect(arrangeCueBar('prec', 0).melody[3]).toBe(72);
+    expect(arrangeCueBar('theatre', 1).melody[3]).toBe(71);
+    expect(arrangeCueBar('theatre', 0)).not.toEqual(arrangeCueBar('prec', 0));
+    expect(arrangeCueBar('theatre', 0).melody).toHaveLength(4);
+    expect(arrangeCueBar('prec', 1).melody).toHaveLength(4);
+    expect(arrangeCueBar('theatre', 6).melody).toEqual([null, null, null, null]);
+    expect(arrangeCueBar('prec', 7).melody).toEqual([null, null, null, null]);
+    expect(cueArrangement('scene').barDurationSeconds).toBeCloseTo((60 / 58) * 3);
+    expect(cueArrangement('warroom').barDurationSeconds).toBeCloseTo((60 / 64) * 3);
+    expect(arrangeCueBar('scene', 0).melody).toHaveLength(3);
   });
 
   it('uses context-specific transition fades', () => {
@@ -55,6 +78,8 @@ describe('cue arrangements', () => {
       'briefing',
       'scene',
       'warroom',
+      'theatre',
+      'prec',
       'report',
       'epilogue-abertura',
       'epilogue-guerra',

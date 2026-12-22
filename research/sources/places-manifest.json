@@ -43,5 +43,16 @@
     "sourceFile": "File:Maputo skyline from cruiseship East Africa - Flickr - moron noodle.jpg",
     "license": "CC BY 2.0",
     "author": "Andrew Moir from Cape Town, South Africa"
+  },
+  "pide-carimbo": {
+    "id": "pide-carimbo",
+    "place": "PIDE — carimbo de saída, Barca d'Alva, 28 de agosto de 1968",
+    "file": "/places/pide-carimbo.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Carimbo_PIDE.png",
+    "sourceFile": "File:Carimbo PIDE.png",
+    "license": "CC BY-SA 4.0",
+    "author": "Xicodaponte",
+    "change": "imagem original, sem alterações",
+    "rightsNote": "Photograph of a passport stamp at Barca d'Alva on 28 August 1968; source and licence verified on Wikimedia Commons on 2026-12-22. Unmodified redistribution with attribution and share-alike link."
   }
 }

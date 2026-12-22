@@ -57,6 +57,14 @@ Reads accept both envelopes and legacy raw `GameState` JSON (the QA/proof inject
 - Saves modal: three campaign slots with date/time, chapter/period, phase, ending title and reserves; actions Load, New game (confirm if occupied), Delete (confirm), Export (`quinto-imperio-slot-N.json`), Import (file picker, validated/migrated; invalid or future files leave the slot untouched). Guided section has the same load/export/import/delete actions. Quarantine section appears when entries exist with Export quarantine and Clear quarantine (confirm).
 - Loading a slot sets the active slot and resumes that state; guided and campaign saves stay separate. TopBar remains 6 buttons.
 
+## Optional fiscal fields in state v4 (2026-12-22, D27)
+
+`taxPolicy`, `Orders.nextTaxPolicy` and `turnOpeningEconomy` are optional and structurally validated; state version remains 4 and no migration is required. Missing tax policy means Keep/Keep. `beginTurn` captures `turnOpeningEconomy` after delayed letters and before scenes; `enterScenes` also captures it for an old briefing save that lacks the field. An old save loaded already in scene/WarRoom phase cannot reconstruct that snapshot, so its next resolution uses the currently available Economy once; the following `beginTurn` restores the normal opening-snapshot rule. Old saves remain readable but use the new Economy-linked revenue curve from their next resolution, as recorded in D27.
+
+## ErrorBoundary recovery targets (2026-12-22)
+
+Destructive error recovery uses an explicit `RecoveryTarget { mode, slot }` and the single `deleteRecoverySave` gateway. Guided mode quarantines/removes only `GUIDED_SAVE_KEY` and its backup; campaign mode affects only the selected campaign slot. Start/menu and the outer App-level fallback have no target and therefore no destructive button. This adds no save field or migration. Actual reset tests cover guided, campaign and no-target preservation.
+
 ## Migration runbook (future `STATE_VERSION` bumps)
 
 1. Bump `STATE_VERSION` in `src/sim/engine.ts` (e.g. 4 → 5) and update `createInitialState` / engine accordingly.

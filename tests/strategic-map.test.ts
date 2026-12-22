@@ -517,7 +517,7 @@ describe('operation markers and summaries', () => {
     expect(marVerdeMarker.tone).toBe('tenso');
     expect(marVerdeMarker.labelPt).toContain('concluída');
     expect(marVerdeMarker.labelPt).toContain('Fase 0/');
-    expect(marVerdeMarker.detailPt).toContain('Excepcional');
+    expect(marVerdeMarker.detailPt).toContain('Excecional');
     expect(marVerdeMarker.detailPt).toContain('História alternativa');
     expect(marVerdeMarker.detailPt).toContain('Exposta');
     expect(marVerdeMarker.detailEn).toContain('Exceptional');

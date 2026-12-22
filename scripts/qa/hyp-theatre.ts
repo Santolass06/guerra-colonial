@@ -171,7 +171,7 @@ function runPlanAt(turn: number, opId: string, plan: OperationPlan, tweak?: (s: 
   o.operacoes = [opId];
   o.opPlans = { [opId]: plan };
   // need operation available: check troops etc; ops chosen no restrictions for pilot ops
-  if (!operationAvailable(op, turn, s.theatres.angola.tropas, s.flags, o)) throw new Error(`op ${opId} unavailable at t${turn}`);
+  if (!operationAvailable(op, turn, s.theatres.angola.tropas, s.flags, o, s.operationProgress)) throw new Error(`op ${opId} unavailable at t${turn}`);
   const res = resolveTurn(s, o);
   return { report: res.report, stateAfterLaunch: res.state };
 }

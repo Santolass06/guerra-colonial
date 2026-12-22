@@ -31,9 +31,12 @@ describe('content integrity', () => {
       }
     }
     expect(PLACES.bissau.licenseUrl).toBeUndefined();
-    expect(Object.values(PLACES).filter((p) => p.licenseUrl)).toHaveLength(4);
+    expect(Object.values(PLACES).filter((p) => p.licenseUrl)).toHaveLength(5);
     expect(PLACES.goa.licenseUrl).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
     expect(PLACES.goa.changeNote).toContain('adaptação sob a mesma licença');
+    expect(CODEX_PLACES.pide).toBe('pide-carimbo');
+    expect(PLACES['pide-carimbo'].sourceUrl).toContain('Carimbo_PIDE.png');
+    expect(PLACES['pide-carimbo'].changeNote).toBe('imagem original, sem alterações');
   });
 
   it('gives every turn requests and every request a unique id with letters, options and consequences', () => {
