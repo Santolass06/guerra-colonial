@@ -52,17 +52,19 @@ async function main() {
   page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`));
 
   const overflow = [];
-  const shot = async (name, opts = {}) => {
+  const theatrePacing = { summaries: 0, skipAll: null, sameOperation: null, guidedMapFocus: null };
+  const shotOn = async (p, name, opts = {}) => {
     const file = `${OUT}/${name}.png`;
-    await page.screenshot({ path: file, fullPage: opts.fullPage ?? false });
+    await p.screenshot({ path: file, fullPage: opts.fullPage ?? false });
     shots.push(file);
-    const m = await page.evaluate(() => ({
+    const m = await p.evaluate(() => ({
       sw: document.documentElement.scrollWidth,
       iw: window.innerWidth,
       sx: window.scrollX,
     }));
     if (m.sw > m.iw || m.sx !== 0) overflow.push({ name, ...m });
   };
+  const shot = (name, opts = {}) => shotOn(page, name, opts);
 
   const checkArchiveListOn = async (p, label) => {
     await p.waitForFunction(() => {
@@ -899,12 +901,227 @@ async function main() {
     req_prec_constituicao: 'compromisso',
     req_prec_presidencia: 'eleicoes',
   };
+  const exerciseSkipAllTheatres = async (label) => {
+    if (theatrePacing.skipAll) return;
+    const storageState = await context.storageState();
+    const skipContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      locale: 'pt-PT',
+      deviceScaleFactor: 1,
+      storageState,
+    });
+    const skipPage = await skipContext.newPage();
+    skipPage.on('console', (m) => {
+      if (m.type() === 'error') consoleErrors.push(`skip-all: ${m.text()}`);
+    });
+    skipPage.on('pageerror', (e) => consoleErrors.push(`skip-all pageerror: ${e.message}`));
+    const readSkipState = () => skipPage.evaluate(() => {
+      const slot = localStorage.getItem('guerra-colonial-active-slot') ?? 'slot1';
+      const key = slot === 'slot2'
+        ? 'guerra-colonial-save-slot-2'
+        : slot === 'slot3'
+          ? 'guerra-colonial-save-slot-3'
+          : 'guerra-colonial-save-v1';
+      const parsed = JSON.parse(localStorage.getItem(key) ?? 'null');
+      const state = parsed?.state ?? parsed;
+      return {
+        key,
+        turn: state?.turn ?? null,
+        phase: state?.phase ?? null,
+        queue: state?.theatreQueue?.length ?? -1,
+      };
+    });
+    try {
+      await skipPage.goto(BASE_URL, { waitUntil: 'networkidle' });
+      await skipPage.getByRole('button', { name: 'Continuar', exact: true }).click();
+      await skipPage.waitForSelector('.theatre-screen');
+      await skipPage.waitForSelector('[data-testid="skip-all-theatres"]');
+      const before = await readSkipState();
+      if (before.phase !== 'theatre' || before.queue < 2) {
+        throw new Error('skip-all precondition failed: ' + JSON.stringify(before));
+      }
+      const skipButton = skipPage.locator('[data-testid="skip-all-theatres"]');
+      if ((await skipButton.count()) !== 1) throw new Error('skip-all button missing in copied context');
+      const suffix = label.replace(/[^a-z0-9-]/gi, '-');
+      await shotOn(skipPage, `theatre-skip-all-before-${suffix}`);
+      await skipButton.click();
+      await skipPage.waitForFunction((key) => {
+        const parsed = JSON.parse(localStorage.getItem(key) ?? 'null');
+        const state = parsed?.state ?? parsed;
+        return Boolean(
+          state && state.phase !== 'theatre' && state.theatreQueue?.length === 0 &&
+          !document.querySelector('.theatre-screen'),
+        );
+      }, before.key);
+      const after = await readSkipState();
+      if (after.phase === 'theatre' || after.queue !== 0 || (after.turn ?? -1) < (before.turn ?? 0)) {
+        throw new Error('skip-all destination mismatch: ' + JSON.stringify({ before, after }));
+      }
+      await shotOn(skipPage, `theatre-skip-all-after-${suffix}`);
+      theatrePacing.skipAll = { label, clicks: 1, screensSkipped: before.queue, before, after };
+      log.push(`theatre skip-all ok: ${before.queue} screens, 1 click, turn ${before.turn} -> ${after.turn}, phase ${after.phase}`);
+    } finally {
+      await skipContext.close();
+    }
+  };
+
+  const exerciseGuidedMapFocus = async (guidedSave) => {
+    const guidedContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      locale: 'pt-PT',
+      deviceScaleFactor: 1,
+    });
+    await guidedContext.addInitScript(({ save }) => {
+      localStorage.clear();
+      localStorage.setItem('guerra-colonial-guided-v1', save);
+    }, { save: guidedSave });
+    const guidedPage = await guidedContext.newPage();
+    guidedPage.on('console', (m) => {
+      if (m.type() === 'error') consoleErrors.push(`guided-map-focus: ${m.text()}`);
+    });
+    guidedPage.on('pageerror', (e) => consoleErrors.push(`guided-map-focus pageerror: ${e.message}`));
+    try {
+      await guidedPage.goto(BASE_URL, { waitUntil: 'networkidle' });
+      await guidedPage.locator('[data-testid="start-guided"]').click();
+      await guidedPage.waitForSelector('.theatre-screen');
+      await guidedPage.waitForSelector('[data-testid="theatre-map"]');
+      if ((await guidedPage.locator('[data-testid="theatre-op-summary"]').count()) !== 0) {
+        throw new Error('guided first cue did not start with the full map');
+      }
+      await guidedPage.locator('[data-action="next-theatre"]').click();
+      await guidedPage.waitForSelector('[data-testid="theatre-op-summary"]');
+      await guidedPage.locator('[data-action="show-full-theatre"]').click();
+      await guidedPage.waitForSelector('[data-testid="theatre-map"]');
+      const focus = await guidedPage.evaluate(() => ({
+        tag: document.activeElement?.tagName ?? '',
+        className: String(document.activeElement?.className ?? ''),
+        text: document.activeElement?.textContent?.trim() ?? '',
+      }));
+      if (focus.tag !== 'H1' || !focus.className.includes('section-title')) {
+        throw new Error('guided full map did not focus the phase heading: ' + JSON.stringify(focus));
+      }
+      theatrePacing.guidedMapFocus = focus;
+      log.push('theatre guided map focus ok: phase heading receives focus after optional full map');
+    } finally {
+      await guidedContext.close();
+    }
+  };
+
+  const exerciseSameOperationSummary = async () => {
+    if (theatrePacing.sameOperation) return;
+    const storageState = await context.storageState();
+    const sameContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      locale: 'pt-PT',
+      deviceScaleFactor: 1,
+      storageState,
+    });
+    const samePage = await sameContext.newPage();
+    samePage.on('console', (m) => {
+      if (m.type() === 'error') consoleErrors.push(`same-operation: ${m.text()}`);
+    });
+    samePage.on('pageerror', (e) => consoleErrors.push(`same-operation pageerror: ${e.message}`));
+    try {
+      await samePage.goto(BASE_URL, { waitUntil: 'networkidle' });
+      await samePage.getByRole('button', { name: 'Continuar', exact: true }).click();
+      await samePage.waitForSelector('.warroom-screen');
+      await samePage.locator('[data-testid="wr-step-2"]').click();
+      const routine = samePage.locator('[data-plan-panel="op_marosca"] [data-plan-cover="rotina"]');
+      if ((await routine.getAttribute('aria-pressed')) !== 'true') {
+        throw new Error('same-operation copied draft did not restore the routine cover');
+      }
+      await samePage.locator('[data-action="resolve"]').click();
+      await samePage.waitForSelector('.report-screen');
+      await samePage.locator('[data-action="next-turn"]').click();
+      await samePage.waitForSelector('.theatre-screen');
+      await samePage.waitForSelector('[data-testid="theatre-map"]');
+      await samePage.waitForSelector('[data-testid="skip-all-theatres"]');
+      const firstTitle = await samePage.locator('.theatre-screen .section-title').innerText();
+      if (!firstTitle.includes('Marosca — a madrugada de Tete')) {
+        throw new Error('same-operation first cue mismatch: ' + firstTitle);
+      }
+      if ((await samePage.locator('[data-testid="theatre-map"]').count()) !== 1 ||
+        (await samePage.locator('[data-testid="theatre-op-summary"]').count()) !== 0) {
+        throw new Error('same-operation first cue did not start with the full map');
+      }
+      await shotOn(samePage, 'theatre-same-op-01-first-full');
+      const guidedSave = await samePage.evaluate(() => {
+        const slot = localStorage.getItem('guerra-colonial-active-slot') ?? 'slot1';
+        const key = slot === 'slot2'
+          ? 'guerra-colonial-save-slot-2'
+          : slot === 'slot3'
+            ? 'guerra-colonial-save-slot-3'
+            : 'guerra-colonial-save-v1';
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        const state = parsed?.state ?? parsed;
+        const guided = { ...state, guided: true };
+        return JSON.stringify(parsed?.state ? { ...parsed, state: guided } : guided);
+      });
+      if (!guidedSave) throw new Error('same-operation guided save could not be captured');
+      await samePage.locator('[data-action="skip-theatre"]').click();
+      await samePage.waitForSelector('[data-testid="theatre-verification"]');
+      await samePage.locator('[data-action="next-theatre"]').click();
+      await samePage.waitForSelector('[data-testid="theatre-op-summary"]');
+      await samePage.waitForFunction(() =>
+        document.querySelector('[data-testid="theatre-op-summary"]')?.textContent?.includes('Operação exposta'),
+      );
+      const summary = samePage.locator('[data-testid="theatre-op-summary"]');
+      const summaryText = await summary.innerText();
+      if (!summaryText.includes('Marosca — o que se soube em Londres') || !summaryText.includes('Operação exposta')) {
+        throw new Error('same-operation summary lost exposure/outcome context: ' + summaryText.slice(0, 240));
+      }
+      if ((await samePage.locator('[data-testid="theatre-map"]').count()) !== 0 ||
+        (await samePage.locator('[data-action="next-theatre"]').count()) !== 1) {
+        throw new Error('same-operation second cue is not a compact continuable summary');
+      }
+      await shotOn(samePage, 'theatre-same-op-02-repeat-summary');
+      await samePage.locator('[data-action="show-full-theatre"]').click();
+      await samePage.waitForSelector('[data-testid="theatre-map"]');
+      await shotOn(samePage, 'theatre-same-op-03-optional-full-map');
+      theatrePacing.sameOperation = {
+        opId: 'op_marosca',
+        turn: 27,
+        firstCue: 'full',
+        secondCue: 'summary',
+        summaryExposurePreserved: true,
+        optionalFullMap: true,
+        screens: 2,
+      };
+      log.push('theatre same-operation ok: first cue full, repeat cue compact with exposure preserved, optional full map works');
+      await exerciseGuidedMapFocus(guidedSave);
+    } finally {
+      await sameContext.close();
+    }
+  };
+
   const resolveTheatre = async (photoName, expectations = [], expectationsByTitle = {}) => {
     let guard = 0;
     while ((await page.locator('.theatre-screen').count()) > 0) {
       await page.waitForSelector('.theatre-screen');
       await page.waitForTimeout(350);
+      if (guard === 0 && (await page.locator('[data-testid="skip-all-theatres"]').count()) > 0) {
+        await exerciseSkipAllTheatres(photoName || 'theatre');
+      }
       const title = await page.locator('.theatre-screen .section-title').innerText();
+      const summaryCard = page.locator('[data-testid="theatre-op-summary"]');
+      if ((await summaryCard.count()) > 0) {
+        theatrePacing.summaries += 1;
+        const summaryText = await summaryCard.innerText();
+        if (!summaryText.includes('Resumo da operação')) {
+          throw new Error('theatre operation summary copy missing for ' + title);
+        }
+        if (!summaryText.includes('Progresso') || !summaryText.includes('Resultado')) {
+          throw new Error('theatre operation summary lacks progress/grade for ' + title);
+        }
+        if (photoName && guard === 0) await shot(photoName.replace(/-scene-/, '-theatre-summary-'));
+        log.push(`theatre summary: ${title} -> optional full map`);
+        const showFull = page.locator('[data-action="show-full-theatre"]');
+        if ((await showFull.count()) !== 1) throw new Error('theatre summary full-map action missing for ' + title);
+        await showFull.click();
+        await page.waitForSelector('[data-testid="theatre-map"]');
+      }
       const zoomAtCue = (await page.locator('[data-testid="theatre-zoom-readout"]').innerText()).trim();
       if (zoomAtCue !== '100%') throw new Error('theatre zoom did not start/reset at 100% on cue: ' + zoomAtCue);
       const theatreCue = await page.evaluate(() => {
@@ -929,6 +1146,16 @@ async function main() {
       }
       if (/research\/|\.md\b/.test(theatreCue.sourceRef)) {
         throw new Error('theatre callout exposes internal dossier path on ' + title + ': ' + theatreCue.sourceRef);
+      }
+      if (photoName === '71f-scene-viriato' && guard === 0) {
+        await page.getByRole('button', { name: 'Arquivo', exact: true }).click();
+        await page.waitForSelector('.archive-modal');
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('.archive-modal', { state: 'detached' });
+        if ((await page.locator('[data-testid="theatre-map"]').count()) !== 1 || (await summaryCard.count()) !== 0) {
+          throw new Error('theatre cue changed branch after opening/closing Archive: ' + title);
+        }
+        log.push('theatre overlay stability ok: full cue remains full after Archive open/close');
       }
       if (photoName && guard === 0) await shot(photoName);
       if (photoName === '71f-scene-viriato' && guard === 0) {
@@ -1024,6 +1251,11 @@ async function main() {
         if ((await zoomReadout.innerText()).trim() !== '125%') throw new Error('theatre zoom 125% step failed');
         log.push('theatre map zoom/expand ok: 100->150% internal scroll, expand dialog with legend, Escape restores focus, reset 100%, 125% left to verify cue-change reset');
       }
+      const calloutDetails = page.locator('[data-testid="theatre-callout-details"]');
+      if ((await calloutDetails.count()) > 0) {
+        await calloutDetails.evaluate((el) => { el.open = true; });
+        await page.waitForFunction(() => document.querySelector('[data-testid="theatre-callout-details"]')?.open === true);
+      }
       const timeline = await page.locator('[data-testid="theatre-timeline"]').innerText();
       if (timeline.trim().length < 20) throw new Error('theatre timeline missing for ' + title);
       let beats = 0;
@@ -1055,7 +1287,7 @@ async function main() {
       }
       const expectedList = [...(guard === 0 ? expectations : []), ...(expectationsByTitle[title] ?? [])];
       if (expectedList.length > 0) {
-        const screenText = `${title}\n${timeline}\n${verify}`;
+        const screenText = await page.locator('.theatre-screen').innerText();
         for (const expected of expectedList) {
           if (!screenText.includes(expected)) {
             throw new Error(`theatre screen missing "${expected}" for ${title}: ${screenText.replace(/\s+/g, ' ').slice(0, 220)}`);
@@ -1068,6 +1300,7 @@ async function main() {
       await page.waitForTimeout(700);
       if (++guard > 8) throw new Error('theatre loop stuck');
     }
+    if (photoName && guard === 0) throw new Error('expected theatre cue was not shown: ' + photoName);
   };
 
   const wrStepOn = async (p, n) => {
@@ -1603,6 +1836,10 @@ async function main() {
       await page.waitForSelector('[data-plan-panel="op_mar_verde"]');
       const mvPlan = await page.locator('[data-plan-panel="op_mar_verde"]').innerText();
       if (!mvPlan.includes('Operação secreta') || !mvPlan.includes('Risco de exposição')) throw new Error('Mar Verde secret plan panel incomplete: ' + mvPlan.slice(0, 140));
+      if (!mvPlan.includes('Exposição garantida: plano histórico')) throw new Error('Mar Verde historical forced exposure is not disclosed: ' + mvPlan.slice(-220));
+      if ((await page.locator('[data-testid="forced-exposure-op_mar_verde"]').getAttribute('data-forced-exposure')) !== 'historico') {
+        throw new Error('Mar Verde forced-exposure reason does not match the historical plan');
+      }
       await page.locator('[data-plan-panel="op_mar_verde"] [data-plan-cover="comercial"]').click();
       await page.waitForTimeout(100);
       await page.locator('[data-plan-panel="op_mar_verde"] [data-plan-cover="negacao"]').click();
@@ -1628,10 +1865,14 @@ async function main() {
       if (!summaryBefore.includes('Risco de exposição: Elevado')) {
         throw new Error('Marosca historical plan risk band is not Elevado: ' + summaryBefore);
       }
+      if (!summaryBefore.includes('Fuga de informação prevista para o turno 28')) {
+        throw new Error('Marosca deferred leak is not disclosed: ' + summaryBefore);
+      }
       if (!summaryBefore.includes('Custo no Tesouro:') || !summaryBefore.includes('Fundos reservados:') || !summaryBefore.includes('milhares de contos')) {
         throw new Error('Marosca plan summary units missing: ' + summaryBefore);
       }
       await page.waitForTimeout(150);
+      await summary.scrollIntoViewIfNeeded();
       await shot('08h-plan-marosca');
       await page.locator('[data-plan-panel="op_marosca"] [data-plan-cover="rotina"]').click();
       await page.waitForTimeout(150);
@@ -1639,12 +1880,22 @@ async function main() {
       if (!summaryRoutine.includes('Risco de exposição: Crítico')) {
         throw new Error('Marosca routine cover did not raise risk to Crítico: ' + summaryRoutine);
       }
+      if (!summaryRoutine.includes('Exposição garantida: resultado previsto com risco crítico')) {
+        throw new Error('Marosca critical leak is not disclosed as guaranteed: ' + summaryRoutine);
+      }
+      if ((await page.locator('[data-testid="forced-exposure-op_marosca"]').getAttribute('data-forced-exposure')) !== 'leak') {
+        throw new Error('Marosca forced-exposure reason does not match the critical leak rule');
+      }
       await shot('08h2-plan-marosca-risco');
+      await exerciseSameOperationSummary();
       await page.locator('[data-plan-panel="op_marosca"] [data-plan-cover="sem_comunicado"]').click();
       await page.waitForTimeout(150);
       const summaryRestored = await summary.innerText();
       if (!summaryRestored.includes('Risco de exposição: Elevado')) {
         throw new Error('Marosca historical cover did not restore risk band: ' + summaryRestored);
+      }
+      if (!summaryRestored.includes('Fuga de informação prevista para o turno 28')) {
+        throw new Error('Marosca deferred leak was not restored with the historical cover: ' + summaryRestored);
       }
       const pressedCover = await page.locator('[data-plan-panel="op_marosca"] [data-plan-cover="sem_comunicado"]').getAttribute('aria-pressed');
       if (pressedCover !== 'true') throw new Error('Marosca historical cover not restored');
@@ -2999,7 +3250,7 @@ async function main() {
   }
   writeFileSync(
     `${OUT}/summary.json`,
-    JSON.stringify({ shots: shots.length, scenes: sceneCount, altEvents: altFired, log, consoleErrors, overflow }, null, 2),
+    JSON.stringify({ shots: shots.length, scenes: sceneCount, altEvents: altFired, theatrePacing, log, consoleErrors, overflow }, null, 2),
   );
   console.log(log.join('\n'));
   console.log(

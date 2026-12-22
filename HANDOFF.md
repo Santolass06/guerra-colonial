@@ -1,4 +1,4 @@
-# Handoff — Quinto Império (2026-12-19, core-closure cycle-1 prototype)
+# Handoff — Quinto Império (2026-12-22, core-closure cycle-2 prototype)
 
 Takeover guide for a new Lead/agent. Read this after `AGENTS.md` and `plan/CONTEXT.md`; it explains where the project stands, how to run and verify it, what was audited/fixed, and what is still open.
 
@@ -6,7 +6,7 @@ Takeover guide for a new Lead/agent. Read this after `AGENTS.md` and `plan/CONTE
 
 - Repo: `/home/andresantos/Work/guerra-colonial` · public `github.com/Santolass06/guerra-colonial` · branch `master` is the published baseline.
 - **Current `master` (2026-12-19 audit baseline):** `bc4ab6e851dbaadbde855fba3e05d6d1686b0b6b` (`bc4ab6e`), with merged code at `eadbad0` (`eadbad071bb0398997c17dd7288a9143075e2507`) — fast-forward merge of `audit-fixes` (fixes described in `research/qa/2026-12-18-review-reconciliation.md` §8); `bc4ab6e` records the final APK hash and live verification. Previous baseline `241f681` (= code `1dcdb58`) remains in history.
-- **Active work branch:** `core-closure-prototype`, created from `bc4ab6e`; audit/D24–D25 are preserved in `5ad3806`. Cycle-1 trust fixes + War Room prototype are local only, with evidence in `research/qa/2026-12-19-core-closure-cycle-1.md`; **no push from this branch**. `master` remains the published baseline.
+- **Active work branch:** `core-closure-prototype`, created from `bc4ab6e`; audit/D24–D25 are preserved in `5ad3806`. Cycle-1 trust fixes/War Room and cycle-2 theatre pacing/exposure prototypes are local only, with evidence in `research/qa/2026-12-19-core-closure-cycle-1.md` and `research/qa/2026-12-22-core-closure-cycle-2.md`; **no push from this branch**. `master` remains the published baseline.
 - **What is in `master` now:** core Lisbon seat Livros I–VI (turn 0–34, 1961–76), V1/V2 visual block (persistent rail, interactive strategic map with Natural Earth outlines, staff-map theatre maps, 28 phase situations / 56 callouts), savings/D23 recovery, accurate newspaper datelines «Portugal · …», GitHub Pages asset-path fix, coherent start menu, **deep-audit remediation `0fc988e`**, and **all reconciliation fixes (0.6.0)** — PT prose/meta fixes, historical residuals (Law 7/74, Sector F, Guinea effectives, floods, Deslandes/Silvino), neutral Constitution/1976-election openings, war-room/PREC draft persistence + leave confirmation, transparent reserve bridge/secret funds/contingent breakdown, real credits/contact + accurate offline wording, public source labels + EN credit localisation, ≥44 px touch targets, project-note dedupe + prominent skip button, focusable sentiment explanations, bonds narrative note, look-ahead caption, audio tension/PREC/anchor/rate-limit objective fixes.
 - **Review trail (read before changing content):**
   1. Blind player evaluation (fresh agent, live Pages `1dcdb58`, **8.0/10** fix-first): `research/qa/2026-12-18-blind-independent-evaluation.md`.
@@ -14,6 +14,7 @@ Takeover guide for a new Lead/agent. Read this after `AGENTS.md` and `plan/CONTE
   3. Lead reconciliation with claim-by-claim verification, defects and post-fix evidence: `research/qa/2026-12-18-review-reconciliation.md` (see especially §4–§8).
   4. **Current core-closure audit (2026-12-19):** `research/qa/2026-12-19-core-closure-audit.md` plus the four specialist reports linked from it; this is the active priority and evidence baseline.
   5. **Cycle-1 implementation evidence:** `research/qa/2026-12-19-core-closure-cycle-1.md` — local trust fixes + measured War Room prototype; CEO playtest and closure remain pending.
+  6. **Cycle-2 implementation evidence:** `research/qa/2026-12-22-core-closure-cycle-2.md` — current-phase theatre consumption, global skip, stable repeat summaries and shared exposure forecasting; independent review findings and residual limits are recorded there.
 - **CEO decisions (2026-12-18):** fix new + residual defects before merge (done); relationship bonds remain **narrative/qualitative only** with explicit UI note; **no human audio listening now** (validate objectively, do not destabilise audio); post-merge priority keeps **D18 seats before D17 eras**.
 - **CEO decision (2026-12-19, D24):** **close the existing core before D18/D17**. Audio, visual/period fidelity, interaction/models and information density are the sensitive areas. Read `research/qa/2026-12-19-core-closure-audit.md` first; its CC-1 gate and CEO decisions supersede the older next-step ordering below.
 - **CEO direction (2026-12-19, D25):** objective audio first with demo listening before sign-off; approved presets/two-step War Room/current-phase theatre prototypes; documentary visual labels and separated modern references; replace `spinola.jpg` until clearance; complete EN theatre and record manual/device exclusions explicitly.
@@ -31,7 +32,7 @@ npm ci                 # install
 npm run dev            # Vite dev on 127.0.0.1:5173
 npm run check          # typecheck + ESLint 0 warnings + Vitest + build + a11y audit (port 4173)
 npm run proof          # full Playwright proof on 4173; allow 1500000 ms; writes proof/*.png + proof/summary.json
-npm test               # Vitest only (47 suites / 386 tests on the active prototype branch)
+npm test               # Vitest only (49 suites / 399 tests on the active prototype branch)
 npm run a11y           # scripts/a11y-audit.mjs (11 checks; writes proof/a11y-report.json)
 npm run build          # Vite production build (dist/)
 VITE_BASE=/guerra-colonial/ npm run build   # GitHub Pages build
@@ -41,9 +42,9 @@ scripts/build-android-apk.sh --release      # APK; env auto-resolved (ANDROID_HO
 Rules of thumb:
 - **Never run proof while another proof/server holds `127.0.0.1:4173`**; proof kills its own IPv4 server on success/handled exit. (Another project may listen on `[::1]:4173`; that does not conflict with proof's `127.0.0.1`.) Use private ports 4194+ for ad-hoc Playwright and kill them when done.
 - Proof modifies tracked files under `proof/`; commit refreshed artifacts with gameplay/UI/content commits.
-- `proof/a11y-report.json` is produced by `npm run a11y`; proof summary records shots/scenes/alt events/0 errors/0 overflow.
+- `proof/a11y-report.json` is produced by `npm run a11y`; proof summary records shots/scenes/alt events/theatrePacing/0 errors/0 overflow.
 - Commits/pushes must be authored `André Santos <152297920+Santolass06@users.noreply.github.com>` (repo-local identity + `gh` auth `Santolass06`). Never “Studio Director”. **Any product/source/proof edit requires a fresh `npm run check` + `npm run proof` before commit.**
-- Active cycle-1 branch evidence: **47 suites / 386 tests**, ESLint 0, a11y 0/11, proof **325 screenshots, 82 scenes, 35 turns, 1 natural alternative event (`Os colonos levantados`), 0 console errors, 0 overflow**, plus Archive internal-layout guards and War Room density logs. Published `master` baseline evidence remains **45 suites / 369 tests / 323 screenshots**.
+- Active cycle-2 branch evidence: **49 suites / 399 tests**, ESLint 0, a11y 0/11, proof **330 screenshots, 82 scenes, 35 turns, 1 natural alternative event (`Os colonos levantados`), 0 console errors, 0 overflow**, plus Archive guards, overlay stability, a two-screen/one-click global skip (turn 7 → 8), an isolated same-operation full→summary→optional-map proof and a guided optional-map H1 focus probe. Published `master` baseline evidence remains **45 suites / 369 tests / 323 screenshots**.
 - CI `.github/workflows/ci.yml` runs `npm run check` on push/PR; watch the Actions run after pushes (ESLint covers `scripts/` and `tests/`, not `docs/`).
 
 ## 3. Product and architecture map
@@ -58,7 +59,7 @@ Rules of thumb:
   - `src/i18n.tsx`: typed PT (pre-AO90) / EN dictionary; `tests/orthography.test.ts` scans all `src` for post-AO90 spellings.
   - `src/audio/`: `policy.ts` (cue/phase mapping, mix, tension, `tensionAppliesToCue`, PREC-aware `tensionTier`, `cueAnchorForState`, SFX interval/reduced helpers, outcome tones, constants), `engine.ts` (Web Audio `AudioDirector`, `restartKey`, rate-limited SFX), `index.ts`.
   - `scripts/`: `proof.mjs`, `a11y-audit.mjs`, `telemetry-summary.mjs`, `build-theatre-maps.mjs`, `build-strategic-map-geo.mjs`, `build-android-apk.sh`, QA harnesses in `scripts/qa/`.
-  - `tests/`: Vitest 47 suites / 386 tests on the active branch (incl. `content-prose`, `warroom-draft`, `credit-text`, `ui-audit`, `determinism-orders`, `warroom-prototype`, `prec*`, `war-model`, `theatre-coherence`, `audio-*`, `i18n*`, `guided`, `saves`, `strategic-map*`, `agent-docs`, `orthography`, `credits` guards).
+  - `tests/`: Vitest 49 suites / 399 tests on the active branch (incl. `content-prose`, `warroom-draft`, `credit-text`, `ui-audit`, `determinism-orders`, `warroom-prototype`, `prec*`, `war-model`, `theatre-coherence`, `theatre-exposure-forecast`, `theatre-pacing`, `audio-*`, `i18n*`, `guided`, `saves`, `strategic-map*`, `agent-docs`, `orthography`, `credits` guards).
   - `plan/`: `CONTEXT.md`, `decisions.md` (D1–D23), `agent-playbook.md`, `studio-charter.md`, `lessons.md`, `quality-bar.md`, `save-versioning.md`, `seats-expansion.md`, `era-expansions.md`, `sound-brief.md`, `release-checklist.md`, `production-log.md`, `a11y-audit.md`, `desktop-packaging.md`, etc.
   - `research/`: `history/` dossiers (canonical factual references), `qa/` audits/reports/reconciliation, `sources/` licences/credits manifests, `ux/`, `writing/`, `ops/` APK report, `assets/geo/`, `drafts/`.
   - `proof/`: Playwright screenshots + `summary.json` + `a11y-report.json`. `docs/media/`: hero/social/GIF/MP4/screenshots. `src-tauri/`: Tauri v2 desktop + `gen/android/`.
@@ -94,18 +95,18 @@ Full evidence table and post-fix changes: `research/qa/2026-12-18-review-reconci
 
 **Remaining open/limitations (2026-12-19 closure audit reweights several as closure blockers):**
 - **New core-closure audit:** `research/qa/2026-12-19-core-closure-audit.md` — overall **not closed**; audio and period visual fidelity are CEO-visible blockers, interaction/density are major, and RNG/proof/rights are trust blockers. Specialist reports are alongside it.
-- **Cycle-1 fixes on the active branch:** canonical order RNG + shuffled-key regression; Archive desktop collisions and mobile 200% clipping repaired; proof overflow is exit-enforced and Archive internal-layout guards are green. **Still open:** Mar Verde forecast risk does not match forced exposure; theatre queue/pacing, audio, period fidelity, rights and the other CC-1 items listed in the cycle-1 report.
+- **Cycles 1–2 fixes on the active branch:** canonical order RNG + shuffled-key regression; Archive layout/proof guards; measured War Room; stable current-phase theatre summaries with optional full map and global skip; shared exposure states and post-request/prior-operation forecast parity. **Still open:** CEO playtest/taste, audio, period fidelity, rights and the other CC-1 items listed in the cycle reports.
 - ~110 heuristic written-never-read flags (includes intentional narrative flags, dynamic `ans_<req>` keys and future-seat scaffolding); not cleaned.
 - Epilogue/opening reading load needs human playtest judgement.
 - `alt_causa_do_rei` remains low-frequency in random play (1/80 earlier; all 10 alt events fired at least once; synthetic triggers pass).
 - Audio loudness target / subjective tone still needs a human listening pass and offline LUFS measurement (deferred by CEO).
-- Repeated theatre screens on re-authorisation remain by existing `theatre.test.ts` design; report duplication fixed and skip button enlarged.
+- Repeat cues within one turn now default to a compact summary with optional full map, and a global skip drains the queue without changing resolution. Cross-turn re-authorisation and re-authorising an `emCurso` operation remain open engine/model review items; this cycle deliberately preserved the existing resolution and save shape.
 - Manual screen-reader (NVDA/Orca/VoiceOver), visible Tauri window, non-Chromium browsers, real mobile devices and Android emulator/on-device tests unavailable here (no device/KVM).
 - V3 province shadow model not started (optional, CEO-gated); no post-1976 eras or new seats yet.
 
 ## 7. Next steps
 
-1. **Continue closing the existing core (D24/D25), one playable cycle at a time.** Cycle 1 (RNG/proof/Archive + four-preset/two-step War Room) is verified locally and awaits CEO playtest; see `research/qa/2026-12-19-core-closure-cycle-1.md`. Next recommended cycle: theatre current-phase/global skip + truthful exposure, then objective audio and the visual historical register. Objective audio, documentary labels, `spinola` replacement, EN theatre and explicit exclusions remain governed by `plan/decisions.md`; do not start D18/D17 meanwhile.
+1. **Continue closing the existing core (D24/D25), one playable cycle at a time.** Cycles 1–2 (trust/War Room + theatre pacing/exposure) are verified locally and await CEO playtest; see `research/qa/2026-12-22-core-closure-cycle-2.md`. Next recommended work: objective audio foundations and the visual historical register, with a separate engine review for cross-turn/`emCurso` re-authorisation. Objective audio, documentary labels, `spinola` replacement, EN theatre and explicit exclusions remain governed by `plan/decisions.md`; do not start D18/D17 meanwhile.
 2. **Run CC-1 on one pinned commit:** G1–G8 green and G9 completed or explicitly accepted by the CEO. This includes deterministic shuffled-order replay, exit-enforced proof/overlap checks, reproducible balance/docs, visual-rights register, audio evidence and explicit human/platform exclusions.
 3. **Only after closure:** resume **D18 seats individually** per `plan/seats-expansion.md` — **Governor Guiné V0 → Liberation movement (incl. rebel officer inside Movement) → Officer Moçambique** — then optional V3 only if requested and **D17 eras** (`plan/era-expansions.md`: 1936–45 → 1910–26 + 1908 regicide → post-1976 updates; random events only post-1976 per D22).
 4. Standing workflow: read `AGENTS.md` → `plan/agent-playbook.md` → `plan/CONTEXT.md` → `plan/lessons.md` → `plan/decisions.md` → latest reconciliation and the 2026-12-19 core-closure audit; delegate to cells; never poll subagents; evidence gate before every commit; update docs after each block; keep branch state clean; rebuild preview/Pages/APK with the same commit discipline.

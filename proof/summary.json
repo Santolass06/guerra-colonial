@@ -1,9 +1,43 @@
 {
-  "shots": 325,
+  "shots": 330,
   "scenes": 82,
   "altEvents": [
     "Os colonos levantados"
   ],
+  "theatrePacing": {
+    "summaries": 0,
+    "skipAll": {
+      "label": "71q-scene-guine-bolanhas",
+      "clicks": 1,
+      "screensSkipped": 2,
+      "before": {
+        "key": "guerra-colonial-save-v1",
+        "turn": 7,
+        "phase": "theatre",
+        "queue": 2
+      },
+      "after": {
+        "key": "guerra-colonial-save-v1",
+        "turn": 8,
+        "phase": "briefing",
+        "queue": 0
+      }
+    },
+    "sameOperation": {
+      "opId": "op_marosca",
+      "turn": 27,
+      "firstCue": "full",
+      "secondCue": "summary",
+      "summaryExposurePreserved": true,
+      "optionalFullMap": true,
+      "screens": 2
+    },
+    "guidedMapFocus": {
+      "tag": "H1",
+      "className": "section-title",
+      "text": "Marosca — o que se soube em Londres"
+    }
+  },
   "log": [
     "quarantine clear stays clear while corrupt primary raw remains untouched",
     "credits modal ok: 18 portraits + 5 places, 40 external links, bundled notices 200/42313b, focus trap/Escape/restore",
@@ -45,6 +79,7 @@
     "scene: O café do Dr. Antero (1+ beats, Na manhã seguinte) -> caminhada",
     "Viriato plan panel ok: public funding/command/intel forecast, H3 title, labelled option group, summary units",
     "turn 1 resolved (requests answered: 2)",
+    "theatre overlay stability ok: full cue remains full after Archive open/close",
     "theatre map zoom/expand ok: 100->150% internal scroll, expand dialog with legend, Escape restores focus, reset 100%, 125% left to verify cue-change reset",
     "theatre: Viriato — as colunas para Nambuangongo (5 beats) -> Verificação da fase Progresso verificado: O BCaç 114 parou em Quissacala; o BCaç 96 entrou em Nambuangongo a 9 de Agosto, encontrada deserta; a Cav 149 chegou a 10 e os p",
     "in-game credits modal reachable from Help without leaving the run",
@@ -94,6 +129,7 @@
     "scene: A discussão na sala (1+ beats, Na manhã seguinte) -> ouvir",
     "turn-7 fine-tune ok: Ocupação 50 / Mobilidade 30 / Psicossocial 20, fine-tune collapsed before resolving",
     "turn 7 resolved (requests answered: 2)",
+    "theatre skip-all ok: 2 screens, 1 click, turn 7 -> 8, phase briefing",
     "theatre: Patrulhas — as bolanhas e o Cacheu (5 beats) -> Verificação da fase Progresso verificado: Entre Maio e Dezembro, as lanchas LFG/LFP/LDM e os fuzileiros patrulham o Cacheu, o Geba e as bolanhas; em Novembro, as acções T",
     "theatre skip-to-verification exercised: Aldeamentos — concentrar para proteger",
     "theatre: Aldeamentos — concentrar para proteger (0 beats) -> Verificação da fase Progresso verificado: Famílias são concentradas em aldeamentos junto das guarnições e das estradas, com campos de cultivo e uma entrada vigiada; algum",
@@ -186,6 +222,8 @@
     "theatre skip-to-verification exercised: Mar Verde — o que se soube",
     "theatre: Mar Verde — o que se soube (0 beats) -> Verificação da fase Progresso verificado: A 8 de Dezembro, a Resolução 290 do Conselho de Segurança condena Portugal (11–0–4); a OUA condena em Lagos a 11; Lisboa mantém ",
     "scene: O Plano de Senghor (1+ beats, Meses depois) -> negociar",
+    "theatre same-operation ok: first cue full, repeat cue compact with exposure preserved, optional full map works",
+    "theatre guided map focus ok: phase heading receives focus after optional full map",
     "Marosca secret plan panel ok: cover toggle Elevado <-> Crítico, historical plan restored",
     "turn 27 resolved (requests answered: 2)",
     "theatre: Marosca — a madrugada de Tete (3 beats) -> Verificação da fase Progresso verificado: A 16 de Dezembro de 1972, a 6.ª Companhia de Comandos ataca Wiriyamu, Chawola e Joawo; os factos e as vítimas são registados na ",

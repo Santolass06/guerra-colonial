@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { GameState, Orders } from './sim/types';
 import {
   advanceScene,
@@ -12,6 +12,7 @@ import {
   startPrologue,
   PREC_START_TURN,
   nextTheatreCue,
+  skipTheatreCues,
 } from './sim/engine';
 import {
   getActiveSlot,
@@ -155,6 +156,7 @@ export default function App() {
   const outcomeKeyRef = useRef<string | null>(null);
   const lastAdvanceRef = useRef(-Infinity);
   const lastTheatreRef = useRef(-Infinity);
+  const theatreSeenRef = useRef<Set<string>>(new Set());
   const lastCouncilRef = useRef(-Infinity);
   const tr = (key: I18nKey) => translate(settings.lang, key);
   const telemetryStartRef = useRef(Date.now());
@@ -457,6 +459,29 @@ export default function App() {
   useEffect(() => {
     if (atMenu) track('menu_open');
   }, [atMenu]);
+
+  const activeTheatreCue = state.phase === 'theatre' ? state.theatreQueue[0] : undefined;
+  const theatreOperationKey = activeTheatreCue
+    ? `${state.turn}:${activeTheatreCue.opId}:${state.operationProgress[activeTheatreCue.opId]?.startedTurn ?? 'unknown'}`
+    : '';
+  const theatreCueIdentity = activeTheatreCue
+    ? `${theatreOperationKey}:${activeTheatreCue.sceneId}:${activeTheatreCue.phaseIndex}`
+    : '';
+  const [theatreSummaryState, setTheatreSummaryState] = useState({ cueIdentity: '', summaryDefault: false });
+
+  useLayoutEffect(() => {
+    if (state.phase !== 'theatre' || !theatreCueIdentity) {
+      theatreSeenRef.current.clear();
+      setTheatreSummaryState({ cueIdentity: '', summaryDefault: false });
+      return;
+    }
+    const summaryDefault = theatreSeenRef.current.has(theatreOperationKey);
+    theatreSeenRef.current.add(theatreOperationKey);
+    setTheatreSummaryState({ cueIdentity: theatreCueIdentity, summaryDefault });
+  }, [state.phase, theatreCueIdentity, theatreOperationKey]);
+
+  const theatreSummaryDefault =
+    theatreSummaryState.cueIdentity === theatreCueIdentity && theatreSummaryState.summaryDefault;
 
   const overlayOpen = savesOpen || archiveOpen || settingsOpen || confirmNew !== null || confirmLeaveOpen || helpOpen || creditsOpen;
 
@@ -831,6 +856,15 @@ export default function App() {
     sfx('page');
     setState((prev) => {
       const next = nextTheatreCue(prev);
+      persist(next);
+      return next;
+    });
+  }, [persist]);
+
+  const onSkipAllTheatre = useCallback(() => {
+    sfx('page');
+    setState((prev) => {
+      const next = skipTheatreCues(prev);
       persist(next);
       return next;
     });
@@ -1238,6 +1272,8 @@ export default function App() {
           key={state.theatreQueue[0] ? `${state.theatreQueue[0].opId}:${state.theatreQueue[0].sceneId}:${state.theatreQueue[0].phaseIndex}` : 'theatre'}
           state={state}
           onNext={onNextTheatre}
+          onSkipAll={onSkipAllTheatre}
+          summaryDefault={theatreSummaryDefault}
           onOpenTerm={(id) => openArchive(id)}
         />
       )}

@@ -299,18 +299,13 @@ export function exposureRoll(seed: number, turn: number, opId: string, plan: Ope
   return mulberry32(hashSeed(seed, turn, opId, plan.funding, plan.commander, plan.intel, plan.cover ?? ''))();
 }
 
-export function isOperationExposed(
-  profile: OperationProfile,
-  plan: OperationPlan,
-  grade: OpGrade,
-  risk: number,
-  roll: number,
-): boolean {
-  if (profile.secrecy !== 'secreta') return false;
-  if (grade === 'falha') return true;
-  if (planIsHistorical(profile, plan)) return true;
-  return roll * 100 < risk;
-}
+export type ForcedExposureReason = 'falha' | 'historico' | 'leak' | 'risco';
+
+export type ExposureForecast =
+  | { kind: 'random' }
+  | { kind: 'forced'; reason: ForcedExposureReason }
+  | { kind: 'deferred'; leakTurn: number }
+  | { kind: 'never' };
 
 export function isLeakProfile(profile: OperationProfile): boolean {
   return profile.leakTurn !== undefined;
@@ -320,6 +315,38 @@ export function leakGradesFor(profile: OperationProfile): OpGrade[] {
   return profile.leakGrades ?? ['historico', 'parcial'];
 }
 
+export function forcedExposureReasonFor(
+  profile: OperationProfile,
+  plan: OperationPlan,
+  grade: OpGrade,
+  risk: number,
+): ForcedExposureReason | null {
+  if (profile.secrecy !== 'secreta') return null;
+  if (grade === 'falha') return 'falha';
+  if (isLeakProfile(profile)) {
+    return leakGradesFor(profile).includes(grade) && isExposureBand(risk) === 'critico' ? 'leak' : null;
+  }
+  if (planIsHistorical(profile, plan)) return 'historico';
+  return risk >= 100 ? 'risco' : null;
+}
+
+export function exposureForecastFor(
+  profile: OperationProfile,
+  plan: OperationPlan,
+  grade: OpGrade,
+  risk: number,
+): ExposureForecast {
+  const reason = forcedExposureReasonFor(profile, plan, grade, risk);
+  if (reason) return { kind: 'forced', reason };
+  if (profile.secrecy !== 'secreta') return { kind: 'never' };
+  if (isLeakProfile(profile)) {
+    return leakGradesFor(profile).includes(grade)
+      ? { kind: 'deferred', leakTurn: profile.leakTurn as number }
+      : { kind: 'never' };
+  }
+  return risk <= 0 ? { kind: 'never' } : { kind: 'random' };
+}
+
 export function initialExposureFor(
   profile: OperationProfile,
   plan: OperationPlan,
@@ -327,8 +354,20 @@ export function initialExposureFor(
   risk: number,
   roll: number,
 ): boolean {
-  if (!isLeakProfile(profile)) return isOperationExposed(profile, plan, grade, risk, roll);
-  return grade === 'falha' || (leakGradesFor(profile).includes(grade) && isExposureBand(risk) === 'critico');
+  const forecast = exposureForecastFor(profile, plan, grade, risk);
+  if (forecast.kind === 'forced') return true;
+  if (forecast.kind === 'deferred' || forecast.kind === 'never') return false;
+  return roll * 100 < risk;
+}
+
+export function isOperationExposed(
+  profile: OperationProfile,
+  plan: OperationPlan,
+  grade: OpGrade,
+  risk: number,
+  roll: number,
+): boolean {
+  return initialExposureFor(profile, plan, grade, risk, roll);
 }
 
 export function exposureCueFor(profile: OperationProfile, opId: string): TheatreCue | undefined {

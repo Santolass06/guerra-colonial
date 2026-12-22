@@ -4060,6 +4060,36 @@ body.reduce-motion *::after {
   padding: 0.6rem 0.8rem;
 }
 
+.theatre-rail > summary,
+.theatre-callout-details > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--oxblood-dark);
+}
+
+.theatre-rail[open] nav,
+.theatre-callout-details[open] {
+  margin-top: 0.6rem;
+}
+
+.theatre-op-summary {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.theatre-op-summary .theatre-actions {
+  justify-content: flex-start;
+}
+
 .theatre-phases {
   list-style: none;
   margin: 0;

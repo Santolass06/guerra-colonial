@@ -16,6 +16,7 @@ import {
   CONTINGENTE_UNIT_COST,
   emptyOrders,
   estimatedReservesAfter,
+  forecastOperationContext,
   operationCosts,
   requestCommitment,
   reserveBridgeForTurn,
@@ -41,12 +42,10 @@ import { useI18n, type I18nKey } from '../i18n';
 import { opInLang, requestInLang, requirementTextInLang } from '../content/era1961/en';
 import { theatreProfileFor } from '../content/era1961/theatre';
 import {
-  exposureRiskFor,
+  exposureForecastFor,
   isExposureBand,
-  opContextFromState,
   planSecretCost,
   planTreasuryCost,
-  scoreOperation,
   validateOperationPlan,
 } from '../sim/theatre';
 import type { FundingSource, IntelLevel, OperationPlan } from '../sim/types';
@@ -805,23 +804,17 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
                 </div>
               )}
               {orders.operacoes.map((opId) => {
-                const profile = theatreProfileFor(opId);
-                const op = OPERATIONS.find((o) => o.id === opId);
-                if (!profile || !op) return null;
-                const plan = orders.opPlans?.[opId] ?? profile.historicalPlan;
-                const ctx = opContextFromState(
-                  { turn: state.turn, theatres: state.theatres, meters: state.meters, flags: state.flags },
-                  orders,
-                  profile.theatre,
-                );
-                const scored = scoreOperation(profile, plan, ctx);
+                const forecast = forecastOperationContext(state, orders, opId);
+                if (!forecast) return null;
+                const { profile, op, plan, scored, risk } = forecast;
                 const forecastKey: I18nKey =
                   scored.grade === 'sucesso' || scored.grade === 'excepcional'
                     ? 'th.forecast.solid'
                     : scored.grade === 'historico'
                       ? 'th.forecast.uncertain'
                       : 'th.forecast.weak';
-                const risk = exposureRiskFor(profile, plan);
+                const exposureForecast = exposureForecastFor(profile, plan, scored.grade, risk);
+                const forcedExposure = exposureForecast.kind === 'forced' ? exposureForecast.reason : null;
                 const riskKey = `th.risk.${isExposureBand(risk)}` as I18nKey;
                 const treasury = planTreasuryCost(op.cost, profile, plan);
                 const secret = planSecretCost(op.cost, profile, plan);
@@ -954,10 +947,32 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
                     )}
                     <p className="plan-summary">
                       <strong>{t('th.forecast')}:</strong> {t(forecastKey)}
-                      {profile.secrecy === 'secreta' && (
+                      {profile.secrecy === 'secreta' && exposureForecast.kind !== 'never' && (
                         <>
                           {' · '}
                           <strong>{t('th.risk')}:</strong> {t(riskKey)}
+                        </>
+                      )}
+                      {forcedExposure && (
+                        <>
+                          {' · '}
+                          <strong data-testid={`forced-exposure-${opId}`} data-forced-exposure={forcedExposure}>
+                            {t(`th.forcedExposure.${forcedExposure}` as I18nKey)}
+                          </strong>
+                        </>
+                      )}
+                      {exposureForecast.kind === 'deferred' && (
+                        <>
+                          {' · '}
+                          <strong data-testid={`deferred-exposure-${opId}`} data-deferred-exposure={exposureForecast.leakTurn}>
+                            {t('th.exposureDeferred')} {exposureForecast.leakTurn}
+                          </strong>
+                        </>
+                      )}
+                      {profile.secrecy === 'secreta' && exposureForecast.kind === 'never' && (
+                        <>
+                          {' · '}
+                          <strong data-testid={`no-exposure-${opId}`}>{t('th.exposureNever')}</strong>
                         </>
                       )}
                       {' · '}

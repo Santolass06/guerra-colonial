@@ -788,6 +788,51 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
   return { state: { ...s, theatreQueue: [...s.theatreQueue, ...cues] }, notes, press, warnings };
 }
 
+interface LegacyRequestApplication {
+  state: GameState;
+  committedItems: { title: string; answer: string; cost: number }[];
+}
+
+function applyLegacyRequestAnswers(state: GameState, orders: Orders): LegacyRequestApplication {
+  let working = state;
+  const committedItems: LegacyRequestApplication['committedItems'] = [];
+  for (const req of requestsForTurn(state.turn)) {
+    const ans = orders.answers[req.id];
+    const opt = req.options.find((o) => o.id === ans);
+    if (!opt) continue;
+    working = applyEffect(working, opt.effects);
+    working = applyEffect(working, { flags: { [`ans_${req.id}`]: opt.id } });
+    committedItems.push({ title: req.title, answer: opt.label, cost: opt.cost });
+  }
+  return { state: working, committedItems };
+}
+
+export function forecastOperationContext(state: GameState, orders: Orders, opId: string) {
+  const profile = theatreProfileFor(opId);
+  const op = OPERATIONS.find((candidate) => candidate.id === opId);
+  if (!profile || !op) return null;
+  const requestApplication = applyLegacyRequestAnswers(state, orders);
+  const opIndex = orders.operacoes.indexOf(opId);
+  const priorOrders: Orders = {
+    ...orders,
+    operacoes: orders.operacoes.slice(0, Math.max(0, opIndex)),
+  };
+  const prior = resolveTheatreTurn(requestApplication.state, priorOrders).state;
+  const plan = orders.opPlans?.[opId] ?? profile.historicalPlan;
+  const ctx = opContextFromState(
+    { turn: prior.turn, theatres: prior.theatres, meters: prior.meters, flags: prior.flags },
+    orders,
+    profile.theatre,
+  );
+  return {
+    profile,
+    op,
+    plan,
+    scored: scoreOperation(profile, plan, ctx),
+    risk: exposureRiskFor(profile, plan),
+  };
+}
+
 /**
  * Effort for the simplified Guinea/Mozambique drift. Keep the legacy scale:
  * 35k own troops are one garrison unit and ten operation bonus points are one
@@ -810,18 +855,9 @@ export function resolveTurn(state: GameState, orders: Orders): { state: GameStat
   const r2 = 0.85 + rand() * 0.3;
   const r3 = 0.85 + rand() * 0.3;
 
-  // Apply the immediate effects of the request answers to a working copy.
-  let working: GameState = state;
-  const turnRequests = requestsForTurn(state.turn);
-  const committedItems: { title: string; answer: string; cost: number }[] = [];
-  for (const req of turnRequests) {
-    const ans = orders.answers[req.id];
-    const opt = req.options.find((o) => o.id === ans);
-    if (!opt) continue;
-    working = applyEffect(working, opt.effects);
-    working = applyEffect(working, { flags: { [`ans_${req.id}`]: opt.id } });
-    committedItems.push({ title: req.title, answer: opt.label, cost: opt.cost });
-  }
+  const requestApplication = applyLegacyRequestAnswers(state, orders);
+  let working = requestApplication.state;
+  const committedItems = requestApplication.committedItems;
   const committed = requestCommitment(orders);
   const theatre = resolveTheatreTurn(working, orders);
   working = theatre.state;
@@ -1475,6 +1511,13 @@ export function nextTheatreCue(state: GameState): GameState {
   const rest = state.theatreQueue.slice(1);
   if (rest.length > 0) return { ...state, theatreQueue: rest };
   return afterReport({ ...state, phase: 'report', theatreQueue: [] });
+}
+
+export function skipTheatreCues(state: GameState): GameState {
+  let next = state;
+  const guard = state.theatreQueue.length + 1;
+  for (let i = 0; i < guard && next.phase === 'theatre'; i++) next = nextTheatreCue(next);
+  return next;
 }
 
 export function endingFor(state: GameState): EndingId {
