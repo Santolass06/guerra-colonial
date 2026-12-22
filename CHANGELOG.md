@@ -4,7 +4,7 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 
 > **Version label note.** `0.2.0` below is a **release-candidate working name** for the Lisbon core web demo/feedback build dated 2026-12-17. It is **not a tagged release**; `package.json` and `src-tauri/tauri.conf.json` remain at `0.1.0` unless the Lead updates them. Dates are 2026-12-17.
 
-## [Unreleased] — Core-closure cycle 3 working tree (2026-12-22, `core-closure-prototype`; not tagged or pushed)
+## [Unreleased] — Core-closure cycle 3 product checkpoint `e8ccb9e` (2026-12-22, `core-closure-prototype`; not tagged or pushed)
 
 ### Fixed / Changed
 
@@ -21,12 +21,12 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 - `npm run check`: **exit 0** — typecheck, ESLint **0 warnings**, **54 suites / 438 tests**, production build and a11y **0 failures / 11 checks**.
 - `npm run proof`: **exit 0** — **343 screenshots / 82 scenes / 35 turns / 1 natural alternative event / 0 console errors / 0 overflow**. `proof/summary.json` and screenshots refreshed.
 - Desktop fiscal/current/next-turn and mobile fiscal 132%/200% captures visually inspected; opened-panel sticky-overlay collision fixed and guarded by a browser hit-test.
-- Independent character-presentation and fiscal reviews: **SHIP**; low fiscal findings addressed. Independent whole-diff review: **SHIP**; final check/proof rerun is green and the local checkpoint remains pending.
+- Independent character-presentation and fiscal reviews: **SHIP**; low fiscal findings addressed. Independent whole-diff review: **SHIP**; final check/proof rerun is green and the local product checkpoint is `e8ccb9e`.
 - Fiscal stress simulation: in 20 free-spending seeds/policy, deficit occurred with increased taxes in 0/20, current policy in 7/20 and reduced taxes in 18/20. This is trade-off evidence, not balance sign-off.
 
 ### Still open
 
-Local checkpoint, interactive theatre-map redesign, human audio evaluation and objective loudness/scheduler/variation work, fiscal tuning, curated Archive art/layout and visual-rights register, `spinola` replacement, Resolution 183 exact source, EN theatre tail, manual/platform exclusions, CEO playtest and CC-1 acceptance. The core is **not closure-signed** and no push is authorised.
+Interactive theatre-map redesign, human audio evaluation and objective loudness/scheduler/variation work, fiscal tuning, curated Archive art/layout and visual-rights register, `spinola` replacement, Resolution 183 exact source, EN theatre tail, manual/platform exclusions, CEO playtest and CC-1 acceptance. The core is **not closure-signed** and no push is authorised.
 
 ## [Unreleased] — Core-closure cycle 2 prototype (2026-12-22, `core-closure-prototype`; not tagged or pushed)
 

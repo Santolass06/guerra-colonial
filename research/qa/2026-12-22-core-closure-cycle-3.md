@@ -4,11 +4,11 @@
 
 - Branch: `core-closure-prototype`
 - Baseline: `169205d` (cycle-2 theatre pacing/exposure)
-- Cycle-3 diff: **uncommitted and dirty**
+- Cycle-3 product checkpoint: **`e8ccb9e135ef95a06582725a15b97c9946646cd2`** (local)
 - Push: **not authorised**
 - Core closure: **not claimed**; CEO playtest and CC-1 acceptance remain open
 
-This report records the complete working-tree block. The independent whole-diff review is **SHIP** and the final check/proof rerun is green; only the local checkpoint remains pending.
+This report records the complete working-tree block. The independent whole-diff review is **SHIP**, the final check/proof rerun is green and the local product checkpoint is **`e8ccb9e`**.
 
 ## Implemented prototypes and fixes
 
@@ -100,10 +100,9 @@ Earlier isolated probe artifacts remain in `/tmp/guerra-core-probe.mjs` and `/tm
 
 ## Gates and work still open
 
-1. Create the permitted local checkpoint after final docs/agent-docs/orthography/Unicode checks, with the CEO identity; **no push**.
-2. Theatre map redesign: pure geometry/filtering/label placement, real nested SVG camera, pointer/wheel/keyboard pan and zoom, independent legend scrolling and mobile numbering. No map-content data changes; preparation mechanics are not authorised to change in this workstream.
-3. Human audio listening/taste, objective loudness/true-peak evidence, scheduler catch-up fix and deterministic variation. Original-score direction and default sound-on-first-visit remain CEO-gated.
-4. Curated Archive media/illustration/layout work and the visual-rights register. D25 still requires atomic `spinola.jpg` replacement with the existing `illus_spinola.svg` until clearance; Neto photo wiring to MPLA needs its CEO gate. Do not fill imageless entries with monograms.
-5. Resolution 183 exact-source verification or an explicitly labelled paraphrase decision; EN theatre tail and explicit manual/platform exclusions.
-6. Fiscal balance tuning and CEO playtest; operation/character/fiscal prototypes are not core-closure sign-off.
-7. CC-1 acceptance and CEO playtest. D18/D17 remain paused; the core is **not closed**.
+1. Theatre map redesign: pure geometry/filtering/label placement, real nested SVG camera, pointer/wheel/keyboard pan and zoom, independent legend scrolling and mobile numbering. No map-content data changes; preparation mechanics are not authorised to change in this workstream.
+2. Human audio listening/taste, objective loudness/true-peak evidence, scheduler catch-up fix and deterministic variation. Original-score direction and default sound-on-first-visit remain CEO-gated.
+3. Curated Archive media/illustration/layout work and the visual-rights register. D25 still requires atomic `spinola.jpg` replacement with the existing `illus_spinola.svg` until clearance; Neto photo wiring to MPLA needs its CEO gate. Do not fill imageless entries with monograms.
+4. Resolution 183 exact-source verification or an explicitly labelled paraphrase decision; EN theatre tail and explicit manual/platform exclusions.
+5. Fiscal balance tuning and CEO playtest; operation/character/fiscal prototypes are not core-closure sign-off.
+6. CC-1 acceptance and CEO playtest. D18/D17 remain paused; the core is **not closed**.
