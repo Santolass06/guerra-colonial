@@ -3,11 +3,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
+import { captureWithScrollRestore, measureText, verifyCapture, visibleImagesReady } from './proof-capture.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = `${ROOT}proof`;
 const PORT = 4173;
 const BASE_URL = `http://127.0.0.1:${PORT}/`;
+const CAPTURE_CONDITION_TIMEOUT = 10000;
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -53,19 +55,7 @@ async function main() {
 
   const overflow = [];
   const theatrePacing = { summaries: 0, skipAll: null, sameOperation: null, guidedMapFocus: null, advanceGuard: null, mobileMaps: null };
-  const shotOn = async (p, name, opts = {}) => {
-    const file = `${OUT}/${name}.png`;
-    await p.screenshot({ path: file, fullPage: opts.fullPage ?? false });
-    shots.push(file);
-    const m = await p.evaluate(() => ({
-      sw: document.documentElement.scrollWidth,
-      iw: window.innerWidth,
-      sx: window.scrollX,
-    }));
-    if (m.sw > m.iw || m.sx !== 0) overflow.push({ name, ...m });
-  };
-  const shot = (name, opts = {}) => shotOn(page, name, opts);
-  const waitForFollowedOn = async (p, selector, full = true) => {
+  const waitForFollowedOn = async (p, selector, full = true, timeout) => {
     await p.waitForFunction(({ target, entire }) => {
       const element = document.querySelector(target);
       if (!element) return false;
@@ -75,9 +65,49 @@ async function main() {
         : document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0;
       const visible = rect.top >= topbar - 2 && rect.top < innerHeight && rect.bottom > topbar;
       return visible && (!entire || rect.bottom <= innerHeight + 2);
-    }, { target: selector, entire: full });
+    }, { target: selector, entire: full }, timeout === undefined ? undefined : { timeout });
   };
   const waitForFollowed = (selector, full = true) => waitForFollowedOn(page, selector, full);
+  const shotOn = async (p, name, opts = {}) => {
+    const file = `${OUT}/${name}.png`;
+    const settleTarget = async () => {
+      if (!opts.target) return;
+      await p.locator(opts.target).evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      await waitForFollowedOn(p, opts.target, false, CAPTURE_CONDITION_TIMEOUT);
+    };
+    const { preTarget, result: preCapture } = await captureWithScrollRestore(p, name, async (waitForStability) => {
+      await settleTarget();
+      if (!opts.fullPage) {
+        try {
+          await p.waitForFunction(visibleImagesReady, null, { timeout: CAPTURE_CONDITION_TIMEOUT });
+        } catch (error) {
+          throw new Error(`visible image check failed for capture ${name}: ${error instanceof Error ? error.message : String(error)}`);
+        }
+      }
+      await settleTarget();
+      const preCapture = await verifyCapture(
+        p,
+        name,
+        waitForStability,
+        () => p.evaluate(() => ({
+          sw: document.documentElement.scrollWidth,
+          iw: window.innerWidth,
+          sx: window.scrollX,
+          sy: window.scrollY,
+        })),
+        () => p.screenshot({ path: file, fullPage: opts.fullPage ?? false }),
+      );
+      shots.push(file);
+      const captureOverflow = preCapture.sw > preCapture.iw || preCapture.sx !== 0;
+      if (captureOverflow && opts.recordOverflow !== false) overflow.push({ name, ...preCapture });
+      return preCapture;
+    }, CAPTURE_CONDITION_TIMEOUT);
+    const imageStatus = opts.fullPage
+      ? 'fullPage; image wait skipped and below-fold images not awaited'
+      : 'visible viewport images ready';
+    log.push(`capture ${name}: captureScrollX=${preCapture.sx}, captureScrollY=${preCapture.sy}, restoredScrollX=${preTarget.sx}, restoredScrollY=${preTarget.sy}; ${imageStatus}`);
+  };
+  const shot = (name, opts = {}) => shotOn(page, name, opts);
   const brokenLegendWordsOn = (p) =>
     p.evaluate(() => {
       const broken = [];
@@ -636,7 +666,7 @@ async function main() {
       placeRows: d.querySelectorAll('[data-testid="credits-place-rows"] .credits-row').length,
       photoLinks: [...d.querySelectorAll('.credits-row a')].filter((a) => a.getAttribute('href')?.startsWith('https://')).length,
       scrollable: body ? body.scrollHeight > body.clientHeight : false,
-      noticesHref: d.querySelector('[data-testid="credits-notices-link"]')?.getAttribute('href') ?? null,
+      noticesHref: d.querySelector('[data-testid="credits-notices-link"]')?.href ?? null,
     };
   });
   if (!creditsInfo || creditsInfo.role !== 'dialog' || creditsInfo.ariaModal !== 'true') throw new Error('credits modal semantics missing');
@@ -666,14 +696,16 @@ async function main() {
   for (let i = 0; i < 10; i++) await page.keyboard.press('Tab');
   const creditsTrapped = await page.evaluate(() => Boolean(document.activeElement?.closest('[role="dialog"]')));
   if (!creditsTrapped) throw new Error('credits focus escaped the dialog');
-  const noticesCheck = await page.evaluate(async () => {
-    const a = document.querySelector('[data-testid="credits-notices-link"]');
-    if (!a) return { ok: false, status: 0, len: 0 };
-    const r = await fetch(a.href);
-    const text = await r.text();
-    return { ok: r.ok, status: r.status, len: text.length, hasMit: text.includes('MIT License') };
-  });
-  if (!noticesCheck.ok || noticesCheck.len < 1000 || !noticesCheck.hasMit) {
+  const noticesUrl = creditsInfo.noticesHref ? new URL(creditsInfo.noticesHref, BASE_URL).href : '';
+  const noticesResponse = noticesUrl ? await fetch(noticesUrl) : null;
+  const noticesText = noticesResponse ? await noticesResponse.text() : '';
+  const noticesCheck = {
+    ok: noticesResponse?.ok ?? false,
+    status: noticesResponse?.status ?? 0,
+    ...measureText(noticesText),
+    hasMit: noticesText.includes('MIT License'),
+  };
+  if (!noticesCheck.ok || noticesCheck.units < 1000 || !noticesCheck.hasMit) {
     throw new Error('bundled third-party notices not reachable: ' + JSON.stringify(noticesCheck));
   }
   await page.waitForTimeout(250);
@@ -682,7 +714,7 @@ async function main() {
   await page.waitForSelector('[data-testid="credits-modal"]', { state: 'detached' });
   const creditsRestored = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
   if (creditsRestored !== 'open-credits') throw new Error('credits focus not restored to trigger: ' + creditsRestored);
-  log.push(`credits modal ok: 17 portraits + 6 place/document images, ${creditsInfo.photoLinks} external links, bundled notices ${noticesCheck.status}/${noticesCheck.len}b, focus trap/Escape/restore`);
+  log.push(`credits modal ok: 17 portraits + 6 place/document images, ${creditsInfo.photoLinks} external links, bundled notices status ${noticesCheck.status}, ${noticesCheck.bytes} bytes, ${noticesCheck.units} UTF-16 code units, focus trap/Escape/restore`);
   // U4: closing Settings/Help from the start screen restores focus to the trigger (no jump to main h1).
   for (const [trigger, modal] of [['start-settings', '[data-testid="settings-modal"]'], ['start-help', '[data-testid="help-modal"]']]) {
     await page.locator(`[data-testid="${trigger}"]`).focus();
@@ -1240,7 +1272,7 @@ async function main() {
   if (!/latente/i.test(monarBand)) throw new Error('unexpected monarchist band at start: ' + monarBand);
   await page.locator('[data-testid="sentiments-card"]').scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
-  await shot('05c-briefing-sentiments');
+  await shot('05c-briefing-sentiments', { target: '[data-testid="sentiments-card"]' });
   await page.evaluate(() => window.scrollTo(0, 0));
   log.push('historical sentiments card ok: 6 currents (monarchists: ' + monarBand.replace(/\s+/g, ' ').trim() + ')');
 
@@ -2291,7 +2323,7 @@ async function main() {
           if (await page.locator('[data-testid="theatre-verification"]').count() === 0) {
             await waitForFollowed('.theatre-actions');
           }
-          if (beats === 1 && captureName) await shot(captureName.replace(/-scene-/, '-theatre-beat-'));
+          if (beats === 1 && captureName) await shot(captureName.replace(/-scene-/, '-theatre-beat-'), { target: '.theatre-actions' });
         }
       }
       await page.waitForSelector('[data-testid="theatre-verification"]');
@@ -2318,7 +2350,7 @@ async function main() {
           }
         }
       }
-      if (captureName) await shot(captureName.replace(/-scene-/, '-theatre-verify-'));
+      if (captureName) await shot(captureName.replace(/-scene-/, '-theatre-verify-'), { target: '#theatre-verify-heading' });
       log.push(`theatre: ${title} (${beats} beats) -> ${verify.replace(/\s+/g, ' ').slice(0, 170)}`);
       await page.locator('[data-action="next-theatre"]').click();
       await page.waitForFunction(() => !document.querySelector('[data-testid="theatre-verification"]'));
@@ -2488,7 +2520,7 @@ async function main() {
         throw new Error('fiscal preset changed current-quarter values or forecast incorrectly: ' + JSON.stringify({ initial, increased, baselineReserves, increasedReserves, effectText }));
       }
       await waitForFiscalTitle();
-      await shotOn(p, '08-warroom-fiscal');
+      await shotOn(p, '08-warroom-fiscal', { target: '[data-testid="fiscal-policy"]' });
       await wrStepOn(p, 2);
       await p.locator('[data-action="resolve"]').click();
       await p.waitForSelector('.report-screen');
@@ -2526,7 +2558,7 @@ async function main() {
         throw new Error('fiscal turn-1 did not activate the previous quarter policy');
       }
       await waitForFiscalTitle();
-      await shotOn(p, '08-warroom-fiscal-next-turn');
+      await shotOn(p, '08-warroom-fiscal-next-turn', { target: '[data-testid="fiscal-policy"]' });
       await answerAll();
       const expectedTurn1 = await reservesForecast();
       await wrStepOn(p, 2);
@@ -2934,7 +2966,7 @@ async function main() {
         throw new Error('plan heading/group semantics missing: ' + JSON.stringify(planSemantics));
       }
       await page.waitForTimeout(200);
-      await shot('08c-plan-viriato');
+      await shot('08c-plan-viriato', { target: '[data-plan-panel="op_norte"]' });
       log.push('Viriato plan panel ok: public funding/command/intel forecast, H3 title, labelled option group, summary units');
     }
     if (turn === 2) {
@@ -3112,7 +3144,7 @@ async function main() {
       }
       await page.waitForTimeout(150);
       await summary.scrollIntoViewIfNeeded();
-      await shot('08h-plan-marosca');
+      await shot('08h-plan-marosca', { target: '[data-plan-panel="op_marosca"] .plan-summary' });
       await page.locator('[data-plan-panel="op_marosca"] [data-plan-cover="rotina"]').click();
       await page.waitForTimeout(150);
       const summaryRoutine = await summary.innerText();
@@ -3125,7 +3157,7 @@ async function main() {
       if ((await page.locator('[data-testid="forced-exposure-op_marosca"]').getAttribute('data-forced-exposure')) !== 'leak') {
         throw new Error('Marosca forced-exposure reason does not match the critical leak rule');
       }
-      await shot('08h2-plan-marosca-risco');
+      await shot('08h2-plan-marosca-risco', { target: '[data-plan-panel="op_marosca"] .plan-summary' });
       await exerciseSameOperationSummary();
       await page.locator('[data-plan-panel="op_marosca"] [data-plan-cover="sem_comunicado"]').click();
       await page.waitForTimeout(150);
@@ -4390,7 +4422,7 @@ async function main() {
   await mpage.reload({ waitUntil: 'networkidle' });
   await mpage.waitForSelector('.start-screen');
   await mpage.waitForTimeout(700);
-  await mpage.screenshot({ path: `${OUT}/17-mobile-start.png` });
+  await shotOn(mpage, '17-mobile-start', { recordOverflow: false });
   await checkMobile('start');
   // Saves modal on mobile 390x844 @132%: fits viewport, 3 cards, no horizontal overflow.
   await mpage.locator('[data-testid="open-saves"]').click();
@@ -4419,14 +4451,14 @@ async function main() {
   ) {
     throw new Error('mobile saves modal does not fit viewport: ' + JSON.stringify(mobileSaves));
   }
-  await mpage.screenshot({ path: `${OUT}/17c-mobile-saves-132.png` });
+  await shotOn(mpage, '17c-mobile-saves-132', { recordOverflow: false });
   await mpage.keyboard.press('Escape');
   await mpage.waitForSelector('[data-testid="saves-modal"]', { state: 'detached' });
   // Credits modal on mobile 390x844 @132%: readable, scrollable, no horizontal overflow.
   await mpage.locator('[data-testid="open-credits"]').click();
   await mpage.waitForSelector('[data-testid="credits-modal"]');
   await mpage.waitForTimeout(300);
-  await mpage.screenshot({ path: `${OUT}/17b-mobile-credits-132.png` });
+  await shotOn(mpage, '17b-mobile-credits-132', { recordOverflow: false });
   await checkMobile('credits@132%');
   const mobileCredits = await mpage.evaluate(() => {
     const b = document.querySelector('.credits-body');
@@ -4451,7 +4483,7 @@ async function main() {
   await mpage.getByRole('button', { name: 'Abrir o gabinete' }).click();
   await mpage.waitForSelector('.scene-card');
   await mpage.waitForTimeout(400);
-  await mpage.screenshot({ path: `${OUT}/18-mobile-scene.png`, fullPage: false });
+  await shotOn(mpage, '18-mobile-scene', { fullPage: false, recordOverflow: false });
   await checkMobile('scene');
   while ((await mpage.locator('[data-action="next-beat"]').count()) > 0) {
     await mpage.locator('[data-action="next-beat"]').first().click();
@@ -4487,7 +4519,7 @@ async function main() {
   }
   await mpage.waitForSelector('.warroom-screen');
   await mpage.waitForTimeout(400);
-  await mpage.screenshot({ path: `${OUT}/19-mobile-warroom-132.png`, fullPage: false });
+  await shotOn(mpage, '19-mobile-warroom-132', { fullPage: false, recordOverflow: false });
   await checkMobile('warroom@132%');
   await measureSurfaceOn(mpage, 'warroom-mobile-step1-132');
   await mpage.locator('[data-testid="fiscal-policy"] summary').click();
@@ -4509,8 +4541,7 @@ async function main() {
     throw new Error('mobile fiscal controls failed at 132%: ' + JSON.stringify(mobileFiscal132));
   }
   await checkMobile('warroom-fiscal@132%');
-  await mpage.screenshot({ path: `${OUT}/19e-mobile-warroom-fiscal-132.png`, fullPage: false });
-  shots.push(`${OUT}/19e-mobile-warroom-fiscal-132.png`);
+  await shotOn(mpage, '19e-mobile-warroom-fiscal-132', { fullPage: false, recordOverflow: false });
   await mpage.locator('[data-testid="tax-population-current"]').click();
   await mpage.waitForFunction(() => document.querySelector('[data-testid="tax-population-current"]')?.getAttribute('aria-pressed') === 'true');
   await mpage.locator('[data-testid="fiscal-policy"] summary').click();
@@ -4538,10 +4569,9 @@ async function main() {
   if (mobileFineTune.expanded !== 'true' || mobileFineTune.sliders !== 6 || mobileFineTune.clipped !== 0 || mobileFineTune.toggleHeight < 44) {
     throw new Error('mobile fine-tune controls failed: ' + JSON.stringify(mobileFineTune));
   }
-  await mpage.screenshot({ path: `${OUT}/19d-mobile-warroom-finetune-132.png`, fullPage: false });
+  await shotOn(mpage, '19d-mobile-warroom-finetune-132', { fullPage: false, recordOverflow: false });
   await mpage.locator('[data-testid="warroom-finetune-toggle"]').click();
   await mpage.waitForTimeout(100);
-  shots.push(`${OUT}/19d-mobile-warroom-finetune-132.png`);
   log.push('mobile 390x844 @132% warroom fine-tune ok: 6 sliders in viewport, 44px toggle, no overflow');
   // Mobile/tablet strategic map access: rail is hidden, launcher opens the expanded map inside the viewport.
   const mobileRailHidden = await mpage.evaluate(() => {
@@ -4572,7 +4602,7 @@ async function main() {
   if (mobileMap.cards !== 4 || !mobileMap.textAlt || !mobileMap.fits || mobileMap.scrollW > mobileMap.clientW + 1) {
     throw new Error('mobile strategic map modal failed: ' + JSON.stringify(mobileMap));
   }
-  await mpage.screenshot({ path: `${OUT}/19e-mobile-map-132.png` });
+  await shotOn(mpage, '19e-mobile-map-132', { recordOverflow: false });
   await mpage.keyboard.press('Escape');
   await mpage.waitForSelector('[data-testid="strategic-map-modal"]', { state: 'detached' });
   await mpage.waitForTimeout(100);
@@ -4583,7 +4613,6 @@ async function main() {
   if (mobileMapFocus.testid !== 'open-strategic-map' || mobileMapFocus.bodyOverflow !== '') {
     throw new Error('mobile map Escape/focus restore failed: ' + JSON.stringify(mobileMapFocus));
   }
-  shots.push(`${OUT}/19e-mobile-map-132.png`);
   log.push('mobile 390x844 @132% rail hidden, map launcher opens 4-card modal with text alternative, Escape restores focus, no overflow');
   const mobileTop = await mpage.evaluate(() => {
     const bar = document.querySelector('.topbar');
@@ -4635,7 +4664,7 @@ async function main() {
   ) {
     throw new Error('mobile journal overlay failed: ' + JSON.stringify(mobileJournal));
   }
-  await mpage.screenshot({ path: `${OUT}/19c-mobile-journal-132.png` });
+  await shotOn(mpage, '19c-mobile-journal-132', { recordOverflow: false });
   await mpage.keyboard.press('Escape');
   await mpage.waitForSelector('[data-testid="journal-panel"]', { state: 'detached' });
   await mpage.waitForTimeout(100);
@@ -4653,13 +4682,9 @@ async function main() {
   await mpage.waitForSelector('.archive-modal');
   await checkArchiveListOn(mpage, 'mobile-archive@132%');
   await checkMobile('archive@132%');
-  await mpage.screenshot({ path: `${OUT}/19f-mobile-archive-132.png` });
-  shots.push(`${OUT}/19f-mobile-archive-132.png`);
+  await shotOn(mpage, '19f-mobile-archive-132', { recordOverflow: false });
   await mpage.keyboard.press('Escape');
   await mpage.waitForSelector('.archive-modal', { state: 'detached' });
-  shots.push(`${OUT}/17-mobile-start.png`, `${OUT}/17c-mobile-saves-132.png`, `${OUT}/17b-mobile-credits-132.png`, `${OUT}/18-mobile-scene.png`, `${OUT}/19-mobile-warroom-132.png`, `${OUT}/19c-mobile-journal-132.png`);
-  log.push('mobile 390x844 @132% overflow events: ' + JSON.stringify(mobileOverflow));
-  if (mobileOverflow.length) overflow.push(...mobileOverflow);
   // U6: mobile WarRoom at 200% text — request options wrap without clipping and no horizontal overflow.
   const mobileSave = await mpage.evaluate(() => localStorage.getItem('guerra-colonial-save-v1'));
   await mpage.evaluate((save) => {
@@ -4684,8 +4709,7 @@ async function main() {
   if (mobileFiscal200.overflow || mobileFiscal200.clipped > 0 || !mobileFiscal200.targets) {
     throw new Error('mobile fiscal controls failed at 200%: ' + JSON.stringify(mobileFiscal200));
   }
-  await mpage.screenshot({ path: `${OUT}/19h-mobile-warroom-fiscal-200.png`, fullPage: false });
-  shots.push(`${OUT}/19h-mobile-warroom-fiscal-200.png`);
+  await shotOn(mpage, '19h-mobile-warroom-fiscal-200', { fullPage: false, recordOverflow: false });
   await mpage.locator('[data-testid="tax-companies-current"]').click();
   await mpage.waitForFunction(() => document.querySelector('[data-testid="tax-companies-current"]')?.getAttribute('aria-pressed') === 'true');
   await mpage.locator('[data-testid="fiscal-policy"] summary').click();
@@ -4696,8 +4720,7 @@ async function main() {
     topbarPosition: getComputedStyle(document.querySelector('.topbar')).position,
   }));
   if (mobile200.overflow || mobile200.clippedOptions > 0) throw new Error('mobile 200% WarRoom overflow: ' + JSON.stringify(mobile200));
-  await mpage.screenshot({ path: `${OUT}/19b-mobile-warroom-200.png`, fullPage: false });
-  shots.push(`${OUT}/19b-mobile-warroom-200.png`);
+  await shotOn(mpage, '19b-mobile-warroom-200', { fullPage: false, recordOverflow: false });
   log.push('mobile 390x844 @200% WarRoom reflow ok: ' + JSON.stringify(mobile200));
   if (await mpage.locator('.warroom-screen').count() !== 1 || await mpage.locator('[role="dialog"]').count() !== 0) {
     throw new Error('mobile 200% strategic map requires one WarRoom and no existing dialog');
@@ -4771,8 +4794,7 @@ async function main() {
   ) {
     throw new Error('mobile 200% strategic map header failed: ' + JSON.stringify(mobileStrategic200));
   }
-  await mpage.screenshot({ path: `${OUT}/19i-mobile-strategic-map-200.png`, fullPage: false });
-  shots.push(`${OUT}/19i-mobile-strategic-map-200.png`);
+  await shotOn(mpage, '19i-mobile-strategic-map-200', { fullPage: false, recordOverflow: false });
   await mpage.locator('.strategic-map-modal-body').evaluate((body) => { body.scrollTop = body.scrollHeight; });
   await mpage.waitForFunction(() => {
     const body = document.querySelector('.strategic-map-modal-body');
@@ -4803,8 +4825,7 @@ async function main() {
   ) {
     throw new Error('mobile 200% strategic map body does not scroll cleanly: ' + JSON.stringify(mobileStrategicBody200));
   }
-  await mpage.screenshot({ path: `${OUT}/19i-mobile-strategic-map-200-scrolled.png`, fullPage: false });
-  shots.push(`${OUT}/19i-mobile-strategic-map-200-scrolled.png`);
+  await shotOn(mpage, '19i-mobile-strategic-map-200-scrolled', { fullPage: false, recordOverflow: false });
   await mpage.locator('.strategic-map-modal-body').evaluate((body) => { body.scrollTop = 0; });
   await mpage.waitForFunction(() => document.querySelector('.strategic-map-modal-body')?.scrollTop === 0);
   await mpage.keyboard.press('Escape');
@@ -4831,10 +4852,11 @@ async function main() {
   await checkArchiveListOn(mpage, 'mobile-archive@200%');
   const mobileArchive200Overflow = await mpage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   if (mobileArchive200Overflow) throw new Error('mobile 200% Archive horizontal overflow');
-  await mpage.screenshot({ path: `${OUT}/19g-mobile-archive-200.png` });
-  shots.push(`${OUT}/19g-mobile-archive-200.png`);
+  await shotOn(mpage, '19g-mobile-archive-200', { recordOverflow: false });
   await mpage.keyboard.press('Escape');
   await mpage.waitForSelector('.archive-modal', { state: 'detached' });
+  log.push('mobile 390x844 @132% and @200% checkMobile overflow events: ' + JSON.stringify(mobileOverflow));
+  if (mobileOverflow.length) overflow.push(...mobileOverflow);
   await mobile.close();
 
   await browser.close();

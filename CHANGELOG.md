@@ -4,6 +4,25 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 
 > **Version label note.** `0.2.0` below is a **release-candidate working name** for the Lisbon core web demo/feedback build dated 2026-12-17. It is **not a tagged release**; `package.json` and `src-tauri/tauri.conf.json` remain at `0.1.0` unless the Lead updates them. Dates are 2026-12-17.
 
+## [Unreleased] — Core-closure cycle 6 verified proof capture (2026-12-23, `core-closure-prototype`; baseline `ddd1d86`; not tagged or pushed)
+
+### Fixed / Changed
+
+- **Verified capture mechanics:** new shared helpers await clip-aware visible images, poll RAF stability through `page.evaluate` under one shared timeout, compare pre/post-screenshot coordinates and restore stable pre-target scroll with instant A→B→A behavior. Mismatches fail before `shots.push`/overflow/log recording; no retries, sleeps or weakened assertions.
+- **Coverage and units:** eight approved targets and all 15 mobile captures use one screenshot/push path; late mobile overflow is aggregated after the final checkpoint. Notices now report actual UTF-8 bytes separately from UTF-16 code units. FullPage below-fold image waiting remains an explicit limitation. Vitest discovers the new 25-test `.mjs` suite.
+- **Iteration evidence:** reviews caught wrong restore, late mobile aggregation and clipping gaps. Artifact inspection exposed CSS-smooth races; direct Chromium probes then disproved async `waitForFunction` polling assumptions and guided the final `page.evaluate` design. Failed attempts remain documented in cycle 6.
+
+### Evidence
+
+- Governing `npm run check && npm run proof`, process `process-2ce53bb555be-fa0cdd63086251042dbb3b74`: **exit 0** — typecheck, ESLint **0 warnings**, **58 suites / 554 tests**, build, a11y **0/11**, visual-rights **32/32**; proof **360 capture events / 82 scenes / 35 turns / 1 natural alternative / 0 console errors / 0 overflow**.
+- Summary SHA-256 `2eb6e0635d30fa8a8635102aa8362a417b1092d7b0fc2782904c700a03ca45ba`, 83,805 bytes/617 logs; notices HTTP 200/**48,035 bytes**/**47,791 UTF-16 units**. No listeners remain on 4173/4174/4194 and the CEO telemetry log is unchanged.
+- **373 PNGs = 354 fresh + 19 older**; 360 events have 354 unique names, with six extra events explicitly from `11b-scene-gente-que-vem-de-longe` ×3, `14c-scene-recepcao` ×3 and `86b-scene-constituinte` ×3. Against HEAD, 223 PNGs changed and 131 fresh files are byte-identical.
+- Diagnostic versus final on identical code: all 257 non-capture logs identical, exactly two coordinate-log differences, **291 identical / 82 changed PNGs**, and eight byte-identical inspected targets. Scoped functional repeatability is claimed; universal pixel stability is not. Fresh independent implementation and artifact/disclosure reviews are **SHIP**. Full evidence: `research/qa/2026-12-23-core-closure-cycle-6.md`.
+
+### Still open
+
+CEO playtest/taste, human audio listening/original-score direction and target compliance, fiscal tuning, external rights/OI-11 (17 open / 6 resolved, zero rights-cleared), EN theatre tail, Resolution 183 source, exact Conacry basis, reproducible balance/performance, manual/platform checks, 19 older PNG cleanup, broader greyscale/negative controls, full-proof CI and explicit CC-1 acceptance. The core is **not closure-signed**, D18/D17 remain paused and no push is authorised.
+
 ## [Unreleased] — Core-closure cycle 5 product checkpoint `8fad925b8e69eec1c53e4073f623544910e3a308` + register revision 5 (2026-12-23, `core-closure-prototype`; not tagged or pushed)
 
 ### Fixed / Changed
@@ -23,7 +42,7 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 
 ### Still open
 
-CEO playtest/taste, human audio listening/original-score direction and loudness-target compliance, fiscal tuning, external rights/licence evidence, OI-11, EN theatre tail, Resolution 183 exact source, exact Conacry distance basis, reproducible balance/performance evidence, manual/platform exclusions, proof-directory hygiene/CI and CC-1 acceptance. **19 enumerated older proof PNGs** and the `shotOn` scroll/lazy-image hardening follow-up remain open. OI-08/OI-15/OI-17/OI-18/OI-19 are resolved for process/gate scope only in register revision 5 at exact product commit `8fad925b8e69eec1c53e4073f623544910e3a308`; OI-11 and all external rights/source items remain open. The core is **not closure-signed**, D18/D17 remain paused and no push is authorised.
+CEO playtest/taste, human audio listening/original-score direction and loudness-target compliance, fiscal tuning, external rights/licence evidence, OI-11, EN theatre tail, Resolution 183 exact source, exact Conacry distance basis, reproducible balance/performance evidence, manual/platform exclusions, proof-directory hygiene/CI and CC-1 acceptance. At cycle 5, **19 enumerated older proof PNGs** and the `shotOn` scroll/lazy-image hardening follow-up remained open; cycle 6 completed the `shotOn`/notices-unit follow-up, while older-PNG cleanup and full-proof CI remain open. OI-08/OI-15/OI-17/OI-18/OI-19 are resolved for process/gate scope only in register revision 5 at exact product commit `8fad925b8e69eec1c53e4073f623544910e3a308`; OI-11 and all external rights/source items remain open. The core is **not closure-signed**, D18/D17 remain paused and no push is authorised.
 
 ## [Unreleased] — Core-closure cycle 4 product checkpoint `f547a8f` (2026-12-22, `core-closure-prototype`; not tagged or pushed)
 
