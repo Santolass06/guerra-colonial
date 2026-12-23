@@ -140,7 +140,7 @@ export const TRIDENTE_PROFILE: OperationProfile = {
       phaseIndex: 0,
       kind: 'lancamento',
       eyebrow: 'Guiné · Ilhas de Como',
-      dateLabel: '14–20 de janeiro de 1964',
+      dateLabel: '14–24 de janeiro de 1964',
       title: 'Tridente — o desembarque',
       mapId: 'guine_como',
       calloutsByGrade: { historico: [
@@ -168,19 +168,19 @@ export const TRIDENTE_PROFILE: OperationProfile = {
       blocksByGrade: { historico: [
         {
           kind: 'narrator',
-          text: '14 de janeiro de 1964. Às primeiras horas da manhã, as lanchas de desembarque deixam Catió e cortam as águas do sul da Guiné em direcção às ilhas de Caiar, Como e Catungo. Vão cerca de mil e cem homens: o Batalhão de Cavalaria 490, fuzileiros dos destacamentos DFE, pára-quedistas, artilharia e aviação. A operação chama-se Tridente.',
+          text: '14 de janeiro de 1964. Por volta das 08:30, os desembarques começam nas ilhas de Caiar, Como e Catungo; as lanchas vêm de Catió e cortam as águas do sul da Guiné. Vão cerca de mil e cem homens: o Batalhão de Cavalaria 490, fuzileiros dos destacamentos DFE, pára-quedistas, artilharia e aviação. A operação chama-se Tridente.',
         },
         {
           kind: 'speech',
           speaker: 'Tenente-Coronel Fernando Cavaleiro',
-          role: 'Comando da operação · Cavalaria 490',
+          role: 'Comando da operação · Cavalaria 490 · diálogo ficcional',
           portrait: 'cavaleiro',
           text: 'A maré vaza às cinco e meia. Os fuzileiros vão à frente, a cavalaria desembarca atrás e ninguém pára na praia: quem pára na praia é morto pela metralhadora do outro lado. Objectivo: Caiar, Como, Catungo. Em três dias quero as três ilhas cercadas.',
         },
         {
           kind: 'speech',
           speaker: 'Tenente Alpoim Calvão',
-          role: 'Comando dos fuzileiros · DFE 8',
+          role: 'Comando dos fuzileiros · DFE 8 · diálogo ficcional',
           portrait: 'calvao',
           text: 'Os fuzileiros entram primeiro. Se as lanchas chegarem à areia sem sermos vistos, tomamos as bases antes do café. Se o PAIGC nos esperar, o Exército que traga artilharia — e Deus que ajude os que ficarem na praia.',
         },
@@ -196,19 +196,19 @@ export const TRIDENTE_PROFILE: OperationProfile = {
       blocks: [
         {
           kind: 'narrator',
-          text: '14 de janeiro de 1964. Às primeiras horas da manhã, as lanchas de desembarque deixam Catió e cortam as águas do sul da Guiné em direcção às ilhas de Caiar, Como e Catungo. Vão cerca de mil e cem homens: o Batalhão de Cavalaria 490, fuzileiros dos destacamentos DFE, pára-quedistas, artilharia e aviação. A operação chama-se Tridente.',
+          text: '14 de janeiro de 1964. Por volta das 08:30, os desembarques começam nas ilhas de Caiar, Como e Catungo; as lanchas vêm de Catió e cortam as águas do sul da Guiné. Vão cerca de mil e cem homens: o Batalhão de Cavalaria 490, fuzileiros dos destacamentos DFE, pára-quedistas, artilharia e aviação. A operação chama-se Tridente.',
         },
         {
           kind: 'speech',
           speaker: 'Tenente-Coronel Fernando Cavaleiro',
-          role: 'Comando da operação · Cavalaria 490',
+          role: 'Comando da operação · Cavalaria 490 · diálogo ficcional',
           portrait: 'cavaleiro',
           text: 'A maré vaza às cinco e meia. Os fuzileiros vão à frente, a cavalaria desembarca atrás e ninguém pára na praia: quem pára na praia é morto pela metralhadora do outro lado. Objectivo: Caiar, Como, Catungo. Em três dias quero as três ilhas cercadas.',
         },
         {
           kind: 'speech',
           speaker: 'Tenente Alpoim Calvão',
-          role: 'Comando dos fuzileiros · DFE 8',
+          role: 'Comando dos fuzileiros · DFE 8 · diálogo ficcional',
           portrait: 'calvao',
           text: 'Os fuzileiros entram primeiro. Se as lanchas chegarem à areia sem sermos vistos, tomamos as bases antes do café. Se o PAIGC nos esperar, o Exército que traga artilharia — e Deus que ajude os que ficarem na praia.',
         }

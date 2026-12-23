@@ -272,11 +272,11 @@ describe('decisions journal data', () => {
     expect(meterBand(30)).toBe('mid');
     expect(meterBand(29)).toBe('low');
     expect(meterBand(0)).toBe('low');
-    expect(journalTheatreName('angola', 'en')).toBe('Angola');
-    expect(journalTheatreName('guine', 'pt')).toBe('Guiné');
-    expect(journalTheatreName('guine', 'en')).toBe('Guinea-Bissau');
-    expect(journalTheatreName('mocambique', 'pt')).toBe('Moçambique');
-    expect(journalTheatreName('mocambique', 'en')).toBe('Mozambique');
+    expect(journalTheatreName('angola', 'en', 12)).toBe('Angola');
+    expect(journalTheatreName('guine', 'pt', 12)).toBe('Guiné');
+    expect(journalTheatreName('guine', 'en', 12)).toBe('Guinea');
+    expect(journalTheatreName('mocambique', 'pt', 12)).toBe('Moçambique');
+    expect(journalTheatreName('mocambique', 'en', 12)).toBe('Mozambique');
     expect(JOURNAL_PANEL_ID).toBe('decision-journal');
 
     const legacy = createInitialState();

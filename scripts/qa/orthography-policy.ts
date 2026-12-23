@@ -77,6 +77,7 @@ export const VISIBLE_KEYS = new Set([
 
 const EXCEPTIONS = exceptionData as HistoricalException[];
 const SKIPPED_FILES = new Set(['en.ts', 'enCodex.ts']);
+const EN_DICTIONARY_ID_KEYS = new Set(['falha', 'parcial', 'historico', 'sucesso', 'excepcional']);
 const VISIBLE_ATTRIBUTES = new Set(['alt', 'title', 'aria-label', 'label', 'placeholder']);
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -169,8 +170,10 @@ function isPtDictionary(name: string): boolean {
   return /(?:^|_)PT(?:_|$)/.test(name) || /(?:^|_)Pt(?:_|$)/.test(name) || /Pt$/.test(name);
 }
 
+const EN_DICTIONARY_NAMES = new Set(['AUTHORED_THEATRE_ROLES']);
+
 function isEnDictionary(name: string): boolean {
-  return /(?:^|_)EN(?:_|$)/.test(name) || /(?:^|_)En(?:_|$)/.test(name) || /En$/.test(name);
+  return EN_DICTIONARY_NAMES.has(name) || /(?:^|_)EN(?:_|$)/.test(name) || /(?:^|_)En(?:_|$)/.test(name) || /En$/.test(name);
 }
 
 function isVisibleDictionary(name: string): boolean {
@@ -302,7 +305,7 @@ export function readVisibleFragments(file: string): FileScan {
     if (name === 'en' || name.endsWith('En')) return;
     const dictionary = variableName(node);
     if (isEnDictionary(dictionary) && (ts.isStringLiteral(node.name) || ts.isIdentifier(node.name))) {
-      add(node.name);
+      if (ts.isStringLiteral(node.name) || !EN_DICTIONARY_ID_KEYS.has(name)) add(node.name);
       return;
     }
     collect(node.initializer, isVisibleVariable(name));

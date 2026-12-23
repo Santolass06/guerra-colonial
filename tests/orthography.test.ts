@@ -79,6 +79,7 @@ describe('orthography (AO90 PT-PT house style)', () => {
       const label = lang === 'en' ? 'Objective' : 'Objectivo';
       const COPY = { pt: 'Protecção', en: 'Protection' };
       const BOND_LEVEL_EN = { Decepcionado: 'Disappointed' };
+      const EN_PROFILE = { progress: { excepcional: 'Alternate history' } };
     `);
     expect(values).toEqual(expect.arrayContaining([
       'tamanho exacto',
@@ -94,7 +95,17 @@ describe('orthography (AO90 PT-PT house style)', () => {
       'Objective',
       'Protection',
       'Disappointed',
+      'Alternate history',
     ]));
+  });
+
+  it('scans PT lookup keys but not EN values in the authored theatre-role dictionary', () => {
+    const values = visibleValues(
+      "const AUTHORED_THEATRE_ROLES = { Decepcionado: 'Disappointed' };",
+      'fixture.ts',
+    );
+    expect(values).toContain('Decepcionado');
+    expect(values).not.toContain('Disappointed');
   });
 
   it('scans JSX copy and accessible names but not data selectors', () => {

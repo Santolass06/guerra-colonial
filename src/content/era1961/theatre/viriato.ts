@@ -194,7 +194,7 @@ export const VIRIATO_PROFILE: OperationProfile = {
         {
           kind: 'speech',
           speaker: 'General Venâncio Deslandes',
-          role: 'Governador-Geral e Comandante-Chefe · Angola',
+          role: 'Governador-Geral e Comandante-Chefe · Angola · diálogo ficcional',
           portrait: 'deslandes',
           text: 'As colunas vão convergir sobre Nambuangongo e reabrir a estrada do café. Às populações, prometemos protecção e trabalho; aos que continuarem com armas no Dembos, respondemos com a força que temos.',
         },

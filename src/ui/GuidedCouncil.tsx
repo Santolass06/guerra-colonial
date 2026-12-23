@@ -44,6 +44,7 @@ export function GuidedCouncil({ state, onConfirm }: GuidedCouncilProps) {
       .filter((o): o is OperationDef => Boolean(o));
     return found.map((op) => opInLang(op, lang));
   }, [orders, lang]);
+  const operationCopyFallback = launchedOps.some((op) => !op.translated);
 
   return (
     <main id="main-content" tabIndex={-1} className="warroom-screen guided-council" data-testid="guided-council">
@@ -58,7 +59,7 @@ export function GuidedCouncil({ state, onConfirm }: GuidedCouncilProps) {
         <p className="guided-note" role="note" data-testid="guided-council-note">
           {t('gd.note')}
         </p>
-        {lang === 'en' && (errors.length > 0 || decisions.some((d) => d.conflict)) && (
+        {lang === 'en' && (errors.length > 0 || decisions.some((d) => d.conflict) || operationCopyFallback) && (
           <p className="i18n-note" data-testid="en-note">{t('wr.enNote')}</p>
         )}
         <MapLauncher state={state} />

@@ -14,7 +14,7 @@ export const MAROSCA_PROFILE: OperationProfile = {
       role: 'Comando da Zona Operacional de Tete · ZOT',
       branch: 'exercito',
       fit: 0.86,
-      note: 'Comandante histórico da ZOT em Dezembro de 1972; não ordenou nem executou a acção. Foi afastado em Agosto de 1973 por «negligência investigadora». O encobrimento e a fuga de informação pesam sobre o comando.',
+      note: 'Comandante da ZOT em dezembro de 1972; tinha alertado para a má conduta das tropas. Foi afastado em agosto de 1973 por «negligência investigadora». O encobrimento e a fuga de informação pesam sobre o comando.',
     },
     {
       id: 'comando_zot',
@@ -134,7 +134,7 @@ export const MAROSCA_PROFILE: OperationProfile = {
       grade: 'parcial',
       title: 'Marosca parcial: uma povoação, 63 mortos',
       outcome: 'História alternativa: a acção atinge apenas uma das povoações e não encontra Raimundo. O número de vítimas é menor — 63 mortos, segundo o inquérito português — mas o encobrimento racha mais cedo e o caso chega à imprensa estrangeira em Julho de 1973. O ganho local é mínimo e o preço internacional mantém-se.',
-      outcomeHidden: 'História alternativa: a operação atinge apenas uma povoação e não encontra Raimundo. O número de vítimas é menor — 63 mortos, segundo o inquérito português — mas a cobertura reservada mantém-se por agora, sem crédito público.',
+      outcomeHidden: 'História alternativa: a operação atinge apenas uma povoação e não encontra Raimundo. O registo interno mantém a cobertura reservada por agora, sem crédito público.',
       effects: {
         mocambique: { controlo: 0.2, apoio: -1.0 },
         meters: { exercito: -0.4, autoridade: -0.3 },
@@ -282,7 +282,7 @@ export const MAROSCA_PROFILE: OperationProfile = {
         },
         {
           kind: 'document',
-          text: 'Telegrama da embaixada de Portugal em Londres (síntese): «A imprensa britânica dá grande destaque às acusações de massacre em Tete. A visita do Presidente do Conselho fica marcada por protestos e por perguntas sobre Wiriyamu.»',
+          text: 'Telegrama da embaixada de Portugal em Londres (texto ilustrativo; síntese): «A imprensa britânica dá grande destaque às acusações de massacre em Tete. A visita do Presidente do Conselho fica marcada por protestos e por perguntas sobre Wiriyamu.»',
         },
         {
           kind: 'narrator',

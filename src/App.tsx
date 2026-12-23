@@ -62,7 +62,7 @@ import { SceneView } from './ui/SceneView';
 import { WarRoom } from './ui/WarRoom';
 import { PrecCouncil } from './ui/PrecCouncil';
 import { GuidedCouncil } from './ui/GuidedCouncil';
-import { TheatreView } from './ui/TheatreView';
+import { TheatreView, theatreLiveMessageForState } from './ui/TheatreView';
 import { theatreProfileFor } from './content/era1961/theatre';
 import { ReportView } from './ui/ReportView';
 import { Modal } from './ui/Modal';
@@ -537,16 +537,8 @@ export default function App() {
       }
       case 'report':
         return `${en ? 'Situation report' : 'Relatório de situação'}: ${periodInLang(TURN_INFO[Math.max(0, state.turn)].period, settings.lang)}.`;
-      case 'theatre': {
-        const cue = state.theatreQueue[0];
-        const profile = cue ? theatreProfileFor(cue.opId) : undefined;
-        const scene = cue && profile ? profile.scenes[cue.sceneId] : undefined;
-        return scene
-          ? `${en ? 'Theatre of Operations' : 'Teatro de Operações'}: ${scene.title}.`
-          : en
-            ? 'Theatre of Operations.'
-            : 'Teatro de Operações.';
-      }
+      case 'theatre':
+        return theatreLiveMessageForState(state, settings.lang);
       case 'epilogue': {
         const rawEnding = getEnding((state.endingId ?? 'abril') as EndingId, state);
         const e = en ? endingInLang(rawEnding, rawEnding.id as EndingId, 'en').ending : rawEnding;

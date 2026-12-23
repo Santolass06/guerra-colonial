@@ -24,6 +24,7 @@ import { GuidedCouncil } from '../src/ui/GuidedCouncil';
 import { WarRoom } from '../src/ui/WarRoom';
 import { BriefingScreen } from '../src/ui/Screens';
 import { theatreProfileFor } from '../src/content/era1961/theatre';
+import { EN_THEATRE } from '../src/content/era1961/theatre/en';
 import type { OperationProgress } from '../src/sim/types';
 
 const ALL_SCENES = [...SCENES, ...ALT_SCENES, ...PREC_ALT_SCENES];
@@ -156,7 +157,7 @@ describe('i18n tail — turn labels and auxiliary UI', () => {
     expect(translate('pt', 'wr.contingentCost')).toBe('Cada mil homens custa');
   });
 
-  it('marks briefing auxiliary PT fallback even when the main briefing is EN', () => {
+  it('keeps briefing auxiliary text translated when theatre progress exists', () => {
     const profile = theatreProfileFor('op_norte')!;
     const progress: OperationProgress = {
       opId: profile.opId,
@@ -179,11 +180,18 @@ describe('i18n tail — turn labels and auxiliary UI', () => {
         onOpenTerm: noop,
       }),
     );
+    const phase = profile.phases[0];
+    const en = EN_THEATRE[profile.opId];
     expect(html).toContain('Control: state presence (0–100%)');
     expect(html).toContain('Second front opened in Tite');
     expect(html).toContain('Third front opened by FRELIMO');
-    expect(html).toContain('Some auxiliary side-panel text remains in Portuguese.');
-    expect(html).toContain('data-testid="en-note"');
+    expect(html).not.toContain('Some auxiliary side-panel text remains in Portuguese.');
+    expect(html).not.toContain('data-testid="en-note"');
+    expect(html).toContain(en.name);
+    const progressEn = en.phases?.[phase.id]?.progress?.historico;
+    expect(progressEn).toBeDefined();
+    expect(html).toContain(progressEn);
+    expect(html).not.toContain(phase.progress.historico);
     expect(html).not.toContain('Controlo: presença do Estado');
     expect(html).not.toContain('Segunda frente aberta em Tite');
     expect(html).not.toContain('Terceira frente aberta pela FRELIMO');

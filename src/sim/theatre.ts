@@ -13,7 +13,7 @@ import type {
   TheatreId,
   TheatreState,
 } from './types';
-import { mixFit } from './types';
+import { hasText, mixFit } from './types';
 import { hashSeed, mulberry32 } from './rng';
 
 export const OP_GRADES: OpGrade[] = ['falha', 'parcial', 'historico', 'sucesso', 'excepcional'];
@@ -443,9 +443,41 @@ export function phaseOutcomeEffects(phase: OperationPhaseDef, grade: OpGrade): E
   return phase.effectsByGrade?.[grade] ?? phase.effects;
 }
 
-const HIDDEN_PROGRESS_FALLBACK =
+export function isHiddenExposurePhase(
+  profile: OperationProfile,
+  phase: OperationPhaseDef,
+  exposed: boolean,
+): boolean {
+  return profile.secrecy === 'secreta' && !exposed && profile.scenes[phase.sceneId]?.kind === 'exposicao';
+}
+
+export function phaseTitleFor(
+  profile: OperationProfile,
+  phase: OperationPhaseDef,
+  exposed: boolean,
+): string {
+  const selected = isHiddenExposurePhase(profile, phase, exposed) ? phase.hiddenTitle : phase.title;
+  return hasText(selected) ? selected : profile.name;
+}
+
+export function sceneTitleFor(
+  profile: OperationProfile,
+  scene: OperationSceneDef,
+  exposed: boolean,
+): string {
+  const hidden = profile.secrecy === 'secreta' && !exposed && scene.kind === 'exposicao';
+  const selected = hidden ? scene.hiddenTitle : scene.title;
+  return hasText(selected) ? selected : profile.name;
+}
+
+export function outcomeTitleFor(profile: OperationProfile, grade: OpGrade, exposed: boolean): string {
+  const selected = profile.secrecy === 'secreta' && !exposed ? profile.name : profile.outcomes[grade].title;
+  return hasText(selected) ? selected : profile.name;
+}
+
+export const HIDDEN_PROGRESS_FALLBACK =
   'A operação permanece sob cobertura; o balanço detalhado fica reservado à verificação.';
-const HIDDEN_OUTCOME_FALLBACK =
+export const HIDDEN_OUTCOME_FALLBACK =
   'A operação permanece sob cobertura e não há crédito público.';
 
 export function progressLineFor(
@@ -454,18 +486,18 @@ export function progressLineFor(
   grade: OpGrade,
   exposed: boolean,
 ): string {
-  if (profile.secrecy === 'secreta' && !exposed) {
-    return phase.progressHidden?.[grade] ?? HIDDEN_PROGRESS_FALLBACK;
-  }
-  return phase.progress[grade];
+  const hidden = profile.secrecy === 'secreta' && !exposed;
+  const selected = hidden ? phase.progressHidden?.[grade] : phase.progress[grade];
+  if (hasText(selected)) return selected;
+  return hidden ? HIDDEN_PROGRESS_FALLBACK : profile.name;
 }
 
 export function outcomeTextFor(profile: OperationProfile, grade: OpGrade, exposed: boolean): string {
+  const hidden = profile.secrecy === 'secreta' && !exposed;
   const outcome = profile.outcomes[grade];
-  if (profile.secrecy === 'secreta' && !exposed) {
-    return outcome.outcomeHidden ?? HIDDEN_OUTCOME_FALLBACK;
-  }
-  return outcome.outcome;
+  const selected = hidden ? outcome.outcomeHidden : outcome.outcome;
+  if (hasText(selected)) return selected;
+  return hidden ? HIDDEN_OUTCOME_FALLBACK : profile.name;
 }
 
 export function sceneBlocksFor(

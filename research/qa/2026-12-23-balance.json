@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-23T17:24:53.735Z",
+  "generatedAt": "2026-12-23T21:55:25.265Z",
   "provenance": {
-    "baselineGitHead": "4311805c19d970c1c92f48500286ba60aedccd1d",
-    "workingTreeDirty": false,
+    "baselineGitHead": "eca2927957f263786293b36af80ffa75f33191c5",
+    "workingTreeDirty": true,
     "measuredCode": "current working tree, including uncommitted changes",
     "node": "v26.14.0",
     "stateVersion": 4,

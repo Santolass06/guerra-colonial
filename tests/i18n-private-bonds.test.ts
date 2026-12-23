@@ -13,6 +13,7 @@ import {
   bondStatsNeedsFallback,
 } from '../src/content/era1961/relations';
 import { theatreProfileFor } from '../src/content/era1961/theatre';
+import { EN_THEATRE } from '../src/content/era1961/theatre/en';
 import { createInitialState } from '../src/sim/engine';
 import type { GameState, OperationProgress } from '../src/sim/types';
 import { BriefingScreen } from '../src/ui/Screens';
@@ -115,7 +116,7 @@ describe('BriefingScreen conditional auxiliary fallback', () => {
     }
   });
 
-  it('keeps a visible fallback when theatre progress has no EN progress text', () => {
+  it('renders translated theatre progress without an auxiliary fallback', () => {
     const profile = theatreProfileFor('op_norte')!;
     const progress: OperationProgress = {
       opId: profile.opId,
@@ -131,9 +132,16 @@ describe('BriefingScreen conditional auxiliary fallback', () => {
       exposureRisk: 0,
     };
     const html = renderEn(briefingState(12, { [profile.opId]: progress }));
-    expect(html).toContain('data-testid="en-note"');
-    expect(html).toContain('Some auxiliary side-panel text remains in Portuguese.');
+    const phase = profile.phases[0];
+    const en = EN_THEATRE[profile.opId];
+    expect(html).not.toContain('data-testid="en-note"');
+    expect(html).not.toContain('Some auxiliary side-panel text remains in Portuguese.');
     expect(html).toContain('data-testid="theatre-card"');
+    expect(html).toContain(en.name);
+    const progressEn = en.phases?.[phase.id]?.progress?.historico;
+    expect(progressEn).toBeDefined();
+    expect(html).toContain(progressEn);
+    expect(html).not.toContain(phase.progress.historico);
     expect(html).toContain('D. Emília performs her duties discreetly');
   });
 });

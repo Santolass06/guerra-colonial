@@ -123,7 +123,7 @@ export const TETE_PROFILE: OperationProfile = {
           pointId: 'chofombo',
           kind: 'data',
           textPt: '8 de Março de 1968: ataques da FRELIMO no Capoche, Chimuala e Cassuende; o Sector F responde com patrulhas e colunas.',
-          textEn: '8 March 1968: FRELIMO attacks at Capoche, Chimuala and Cassuande; Sector F replies with patrols and columns.',
+          textEn: '8 March 1968: FRELIMO attacks at Capoche, Chimuala and Cassuende; Sector F replies with patrols and columns.',
           sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.11',
         },
         {

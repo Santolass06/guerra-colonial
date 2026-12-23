@@ -509,7 +509,7 @@ describe('journal scripted runs, guided mode and standings', () => {
       insurgent: { label: 'Latent' },
       support: { label: 'Conditional' },
     });
-    expect(en.theatres[1].name).toBe('Guinea-Bissau');
+    expect(en.theatres[1].name).toBe('Guinea');
     expect(en.theatres[2].name).toBe('Mozambique');
     expect(en.activeOperations.map((op) => op.opId)).toEqual(['op_norte']);
     expect(en.sentiments).toEqual(journalSentiments(state, 'en'));
@@ -527,8 +527,8 @@ describe('journal scripted runs, guided mode and standings', () => {
     expect(meterBand(70)).toBe('high');
     expect(meterBand(30)).toBe('mid');
     expect(meterBand(29)).toBe('low');
-    expect(journalTheatreName('guine', 'pt')).toBe('Guiné');
-    expect(journalTheatreName('guine', 'en')).toBe('Guinea-Bissau');
+    expect(journalTheatreName('guine', 'pt', 12)).toBe('Guiné');
+    expect(journalTheatreName('guine', 'en', 12)).toBe('Guinea');
     expect(buildJournalTurns(createInitialState(), 'pt')).toEqual([]);
   });
 });

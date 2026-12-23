@@ -24,6 +24,10 @@ export const METER_LABELS: Record<MeterKey, string> = {
   ordem: 'Ordem interna',
 };
 
+export function hasText(value: string | undefined): value is string {
+  return Boolean(value?.trim());
+}
+
 export type TheatreId = 'angola' | 'guine' | 'mocambique';
 
 /** Military branches the government can weight its effort towards (shares in %). */

@@ -6,9 +6,20 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import type { GameState, SceneBlock } from '../sim/types';
+import { hasText, type GameState, type SceneBlock } from '../sim/types';
 import { theatreMapFor, theatreProfileFor } from '../content/era1961/theatre';
-import { calloutsFor, isExposureBand, outcomeTextFor, progressLineFor, sceneBlocksFor } from '../sim/theatre';
+import { theatreBlockInLang, theatreMapInLang, theatreProfileInLang } from '../content/era1961/enTheatre';
+import {
+  calloutsFor,
+  isExposureBand,
+  isHiddenExposurePhase,
+  outcomeTextFor,
+  outcomeTitleFor,
+  phaseTitleFor,
+  progressLineFor,
+  sceneBlocksFor,
+  sceneTitleFor,
+} from '../sim/theatre';
 import { SPEAKER_PORTRAITS } from '../content/era1961/portraits';
 import { useI18n, type I18nKey } from '../i18n';
 import { Portrait } from './Portrait';
@@ -40,40 +51,62 @@ interface TheatreViewProps {
   onOpenTerm: (entryId: string) => void;
 }
 
-function Block({ block, onOpenTerm }: { block: SceneBlock; onOpenTerm: (id: string) => void }) {
+function Block({
+  block,
+  opId,
+  sceneId,
+  onOpenTerm,
+}: {
+  block: SceneBlock;
+  opId: string;
+  sceneId: string;
+  onOpenTerm: (id: string) => void;
+}) {
   const { lang } = useI18n();
-  if (block.kind === 'speech') {
-    const pid = block.portrait ?? SPEAKER_PORTRAITS[block.speaker ?? ''];
+  const loc = theatreBlockInLang(opId, sceneId, block, lang);
+  const localized = loc.block;
+  if (localized.kind === 'speech') {
+    const pid = localized.portrait ?? SPEAKER_PORTRAITS[localized.speaker ?? ''];
     return (
       <div className="speech-row">
         {pid && <Portrait id={pid} size="md" />}
         <div className="speech-block">
           <div className="speech-head">
-            <span className="speech-speaker">{block.speaker}</span>
-            {block.role && <span className="speech-role">{block.role}</span>}
+            <span className="speech-speaker">{localized.speaker}</span>
+            {localized.role && <span className="speech-role">{localized.role}</span>}
           </div>
-          <p className="speech-text">
-            «<RichText text={block.text} onTerm={onOpenTerm} />»
+          <p className="speech-text" lang={loc.textLang}>
+            «<RichText text={localized.text} onTerm={onOpenTerm} />»
           </p>
-          {lang === 'en' && <span className="sr-only">PT</span>}
         </div>
       </div>
     );
   }
-  if (block.kind === 'document' || block.kind === 'report') {
+  if (localized.kind === 'document' || localized.kind === 'report') {
     return (
-      <div className="doc-block">
+      <div className="doc-block" lang={loc.textLang}>
         <p>
-          <RichText text={block.text} onTerm={onOpenTerm} />
+          <RichText text={localized.text} onTerm={onOpenTerm} />
         </p>
       </div>
     );
   }
   return (
-    <p className="narrator-block">
-      <RichText text={block.text} onTerm={onOpenTerm} />
+    <p className="narrator-block" lang={loc.textLang}>
+      <RichText text={localized.text} onTerm={onOpenTerm} />
     </p>
   );
+}
+
+export function theatreLiveMessageForState(state: GameState, lang: 'pt' | 'en'): string {
+  const prefix = lang === 'en' ? 'Theatre of Operations' : 'Teatro de Operações';
+  const cue = state.theatreQueue[0];
+  const rawProfile = cue ? theatreProfileFor(cue.opId) : undefined;
+  const profile = rawProfile ? theatreProfileInLang(rawProfile, lang).profile : undefined;
+  const scene = cue && profile ? profile.scenes[cue.sceneId] : undefined;
+  const progress = cue ? state.operationProgress[cue.opId] : undefined;
+  if (!profile || !scene || !progress) return `${prefix}.`;
+  return `${prefix}: ${sceneTitleFor(profile, scene, progress.exposed)}.`;
 }
 
 export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTerm }: TheatreViewProps) {
@@ -161,29 +194,32 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
   }, [revealed, verified]);
 
   if (!cue) return null;
-  const profile = theatreProfileFor(cue.opId);
+  const rawProfile = theatreProfileFor(cue.opId);
   const progress = state.operationProgress[cue.opId];
-  if (!profile || !progress) return null;
+  if (!rawProfile || !progress) return null;
+  const profileLoc = theatreProfileInLang(rawProfile, lang);
+  const profile = profileLoc.profile;
   const scene = profile.scenes[cue.sceneId];
   const phase = profile.phases[cue.phaseIndex];
-  const map = theatreMapFor(profile.mapId);
-  if (!scene || !phase || !map) return null;
+  const rawMap = theatreMapFor(rawProfile.mapId);
+  if (!scene || !phase || !rawMap) return null;
+  const mapLoc = theatreMapInLang(rawMap, lang);
+  const map = mapLoc.map;
+  const theatreFallback = lang === 'en' && (!profileLoc.translated || !mapLoc.translated);
 
-  const outcome = profile.outcomes[progress.grade];
   const outcomeText = outcomeTextFor(profile, progress.grade, progress.exposed);
+  const outcomeTitle = outcomeTitleFor(profile, progress.grade, progress.exposed);
   const progressLine = progressLineFor(profile, phase, progress.grade, progress.exposed);
   const selectedBlocks = sceneBlocksFor(profile, scene, progress.exposed, progress.grade);
   // Profiles without an authored grade variant use progress instead of a static
   // historical outcome; this also keeps hidden operations free of public narration.
-  const blocks: SceneBlock[] = selectedBlocks.length > 0
-    ? selectedBlocks
-    : [{ kind: 'narrator', text: progressLine }];
+  const blocks: SceneBlock[] = selectedBlocks;
   const hasLaterCue = state.theatreQueue.some(
     (other) => other.opId === cue.opId && other.phaseIndex > cue.phaseIndex,
   );
   const showOutcome =
     cue.phaseIndex === profile.phases.length - 1 || (progress.status === 'concluida' && !hasLaterCue);
-  const total = blocks.length;
+  const total = Math.max(1, blocks.length);
   const shown = blocks.slice(0, Math.max(1, Math.min(total, revealed)));
   const ratio = Math.min(1, Math.max(1, revealed) / total);
   const activePoints = phase.points.slice(0, Math.max(1, Math.ceil(phase.points.length * ratio)));
@@ -228,7 +264,9 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
   ) => {
     if (!entryScene || (hidden && !hasSetupPackage(entryScene))) return '';
     if (progress.grade !== 'historico' && !hasSetupPackage(entryScene)) return '';
-    return (mapLang === 'en' ? entry.situationEn ?? entry.situationPt : entry.situationPt) ?? '';
+    const selected = mapLang === 'en' ? entry.situationEn : entry.situationPt;
+    if (hasText(selected)) return selected;
+    return hasText(entry.situationPt) ? entry.situationPt : '';
   };
   const sceneCallouts = calloutsFor(profile, scene, progress.exposed, progress.grade);
   const renderVisible = visibleMapSet({
@@ -331,14 +369,10 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
     }
   };
   const situationText = situationFor(phase, scene);
-  const hiddenExposure = hidden && scene.kind === 'exposicao';
-  const sceneTitle = hiddenExposure ? scene.hiddenTitle ?? profile.name : scene.title;
+  const hiddenExposure = isHiddenExposurePhase(profile, phase, progress.exposed);
+  const sceneTitle = sceneTitleFor(profile, scene, progress.exposed);
   const sceneEyebrow = hiddenExposure ? '' : scene.eyebrow;
   const sceneDateLabel = hiddenExposure ? '' : scene.dateLabel;
-  const phaseTitleFor = (
-    entry: (typeof profile.phases)[number],
-    entryScene: (typeof profile.scenes)[string] | undefined,
-  ) => hidden && entryScene?.kind === 'exposicao' ? entry.hiddenTitle ?? '' : entry.title;
 
   const summary = summaryDefault && !showFull;
   const statusText = verified && !summary ? `${t('th.verify')}. ${t('th.gradeResult')}: ${gradeLabel}` : '';
@@ -357,7 +391,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
             {t('th.opSummary')} · {t('th.phase')} {cue.phaseIndex + 1}/{profile.phases.length}
           </p>
           <h1 className="section-title" ref={h1Ref} tabIndex={-1}>{sceneTitle}</h1>
-          {lang === 'en' && <p className="i18n-note" data-testid="en-note">{t('th.enNote')}</p>}
+          {theatreFallback && <p className="i18n-note" data-testid="en-note">{t('th.enNote')}</p>}
           <p className="section-sub">{sceneDateLabel}</p>
           <p className="theatre-progress-line">
             <strong>{t('th.progress')}:</strong> {progressLine}
@@ -370,7 +404,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
           </p>
           {showOutcome && (
             <p className="theatre-outcome">
-              <strong>{outcome.title}.</strong> {outcomeText}
+              <strong>{outcomeTitle}.</strong> {outcomeText}
             </p>
           )}
           {profile.secrecy === 'secreta' && (
@@ -407,7 +441,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
           {t('th.eyebrow')} · {sceneEyebrow} · {t('th.phase')} {cue.phaseIndex + 1}/{profile.phases.length}
         </p>
         <h1 className="section-title" ref={h1Ref} tabIndex={-1}>{sceneTitle}</h1>
-        {lang === 'en' && (
+        {theatreFallback && (
           <p className="i18n-note" data-testid="en-note">
             {t('th.enNote')}
           </p>
@@ -492,7 +526,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
               onPointerCancel={endMapDrag}
             >
               <TheatreMap
-                map={map}
+                map={rawMap}
                 visible={renderVisible}
                 camera={camera}
                 callouts={sceneCallouts}
@@ -536,7 +570,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                   >
                     <span className="theatre-phase-dot" aria-hidden="true" />
                     <span className="theatre-phase-title">
-                      {t('th.phase')} {i + 1} · {phaseTitleFor(ph, profile.scenes[ph.sceneId])}
+                      {t('th.phase')} {i + 1} · {phaseTitleFor(profile, ph, progress.exposed)}
                     </span>
                   </li>
                 ))}
@@ -548,7 +582,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
             <ol>
               <li data-timeline-phase={phase.id}>
                 <strong>
-                  {t('th.phase')} {cue.phaseIndex + 1} · {phaseTitleFor(phase, scene)}
+                  {t('th.phase')} {cue.phaseIndex + 1} · {phaseTitleFor(profile, phase, progress.exposed)}
                 </strong>
                 <p>{progressLine}</p>
                 {sceneCallouts.length > 0 && (
@@ -574,8 +608,10 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
 
         <article className="theatre-stage panel">
           <div className="theatre-scene-blocks" aria-live="polite" aria-relevant="additions">
-            {shown.map((b, i) => (
-              <Block key={i} block={b} onOpenTerm={onOpenTerm} />
+            {blocks.length === 0 ? (
+              <p className="narrator-block" lang={lang === 'en' ? 'en' : undefined}><RichText text={progressLine} onTerm={onOpenTerm} /></p>
+            ) : shown.map((b, i) => (
+              <Block key={i} block={b} opId={cue.opId} sceneId={scene.id} onOpenTerm={onOpenTerm} />
             ))}
           </div>
 
@@ -597,7 +633,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
               </p>
               {showOutcome && (
                 <p className="theatre-outcome">
-                  <strong>{outcome.title}.</strong> {outcomeText}
+                  <strong>{outcomeTitle}.</strong> {outcomeText}
                 </p>
               )}
               {profile.secrecy === 'secreta' && (
@@ -676,7 +712,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                 onPointerCancel={endMapDrag}
               >
                 <TheatreMap
-                  map={map}
+                  map={rawMap}
                   visible={renderVisible}
                   camera={camera}
                   callouts={sceneCallouts}

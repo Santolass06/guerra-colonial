@@ -2371,6 +2371,369 @@ async function main() {
     }
   };
   const wrStep = (n) => wrStepOn(page, n);
+
+  const EN_VIRIATO_PROCLAMACAO_PROGRESS = {
+    falha: 'Without Nambuangongo secured, the operations dragged on beyond October; the proclamation never came and the UPA keeps bases in the Dembos.',
+    parcial: 'Pedra Verde and Sacandica were cleared, but Caiongo resisted; the 7 October proclamation rang as an incomplete victory and the UPA rebuilt itself in the Congo.',
+    historico: 'Pedra Verde (September), Sacandica (15 September) and Caiongo (3 October) closed the cycle; on 7 October Deslandes proclaimed the reconquest of the North. The UPA took refuge in the Congo and 150,000 to 300,000 people were left displaced; the victory was above all psychological and temporary.',
+    sucesso: 'Pedra Verde, Sacandica and Caiongo fell quickly; the 7 October proclamation found safe roads and part of the populations returning. The UPA lost bases, but kept its cadres in the Congo.',
+    excepcional: 'The North remained reoccupied with administration, schools and harvests working before the end of the year; the 7 October proclamation had real content and not just propaganda.',
+  };
+  const EN_VIRIATO_OUTCOME_TITLE = {
+    falha: 'Viriato failed: columns held up in the Dembos',
+    parcial: 'Nambuangongo taken, the North still to be secured',
+    historico: 'Viriato: Nambuangongo and the proclamation',
+    sucesso: 'Viriato: the North reoccupied',
+    excepcional: 'Viriato: the North reopened',
+  };
+  const EN_THEATRE_GRADE_LABEL = {
+    falha: 'Failure',
+    parcial: 'Partial',
+    historico: 'Historical',
+    sucesso: 'Success',
+    excepcional: 'Exceptional',
+  };
+  const EN_MAR_VERDE_ASSALTO_PROGRESS = {
+    falha: 'The force was repelled on the beach and in Conakry; the prisoners were not freed and there were heavy losses.',
+    parcial: 'Twenty-six prisoners were freed, but with heavy losses and PAIGC installations intact; Touré survived and Cabral was out of the country.',
+    historico: '26 prisoners freed (incl. Lobato); Touré survived; Cabral was absent; MiGs inoperative; radio not silenced; withdrawal at 04:30 with 3 Portuguese dead and 9 wounded.',
+    sucesso: '26 prisoners freed and PAIGC headquarters and boats destroyed; Touré survived and Cabral was absent; the operation was exposed and condemned.',
+    excepcional: 'Alternate history: Touré is deposed and a Guinean junta requests negotiations; the PAIGC loses Conakry as a safe base.',
+  };
+  const EN_MAR_VERDE_ECO_PROGRESS = {
+    falha: 'The failure exposed everything: the Security Council condemns Portugal and the OAU follows suit in Lagos.',
+    parcial: 'News of the operation spreads; Lisbon denies it, but the UN special mission collects witness statements in Conakry.',
+    historico: 'On 8 December, Security Council Resolution 290 condemns Portugal (11–0–4); the OAU condemns in Lagos on the 11th; Lisbon maintains its denial and claims no public credit; Guinea launches a wide purge.',
+    sucesso: 'The operation is exposed: Resolution 290, the OAU and the international press condemn Portugal; Lisbon denies it and obtains no public credit.',
+    excepcional: 'Alternate history: with Conakry in turmoil, the UN and the OAU are divided; the USSR and Cuba demand a response and the risk of regional war rises.',
+  };
+  const EN_MAR_VERDE_ECO_PROGRESS_HIDDEN = {
+    falha: 'The failure is logged in the reserved chain; there is no public communiqué and no external resolution on this path.',
+    parcial: 'The cover held: Lisbon maintains its denial, there is no public credit and no resolution in New York; in Conakry, Guinea launches a purge and accuses Portugal without proof.',
+    historico: 'The cover held: Lisbon maintains its denial, there is no public credit and no resolution in New York; in Conakry, Guinea launches a wide purge.',
+    sucesso: 'The cover held: Lisbon maintains its denial, there is no resolution in New York and no public credit.',
+    excepcional: 'Alternate history: the cover held and there is no public credit; with Conakry in turmoil, the USSR and Cuba demand a response and the risk of regional war rises.',
+  };
+  const EN_MAR_VERDE_OUTCOME_TITLE = {
+    falha: 'Failure in Conakry',
+    parcial: 'Half of the objective',
+    historico: 'Conakry, 22 November 1970',
+    sucesso: 'Conakry: coup failed, greater damage',
+    excepcional: 'Conakry changes regime',
+  };
+
+  const readOperationProgressOn = (p, opId) =>
+    p.evaluate((id) => {
+      const slot = localStorage.getItem('guerra-colonial-active-slot') ?? 'slot1';
+      const key = slot === 'slot2'
+        ? 'guerra-colonial-save-slot-2'
+        : slot === 'slot3'
+          ? 'guerra-colonial-save-slot-3'
+          : 'guerra-colonial-save-v1';
+      const parsed = JSON.parse(localStorage.getItem(key) ?? 'null');
+      const state = parsed?.state ?? parsed;
+      const prog = state?.operationProgress?.[id];
+      return prog
+        ? { grade: prog.grade ?? null, exposed: prog.exposed === true, phaseIndex: prog.phaseIndex ?? null, status: prog.status ?? null }
+        : null;
+    }, opId);
+
+  const setLanguageOn = async (p, lang) => {
+    await p.getByRole('button', { name: /^(Definições|Settings)$/ }).click();
+    await p.waitForSelector('[data-testid="settings-modal"]');
+    await p.locator(`[data-testid="lang-${lang}"]`).click();
+    await p.waitForFunction((next) => document.documentElement.lang === next, lang === 'en' ? 'en' : 'pt-PT');
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
+  };
+
+  const withLanguageOn = async (p, lang, fn) => {
+    await setLanguageOn(p, lang);
+    let result;
+    let failure = null;
+    try {
+      result = await fn();
+    } catch (error) {
+      failure = error;
+    }
+    try {
+      await setLanguageOn(p, 'pt');
+    } catch (restoreError) {
+      if (!failure) throw restoreError;
+      log.push(`language restore to PT failed after an EN check: ${restoreError instanceof Error ? restoreError.message : String(restoreError)}`);
+    }
+    if (failure) throw failure;
+    return result;
+  };
+
+  const theatreCuePresentOn = (p, phaseId, opId) =>
+    p.evaluate(({ phase, op }) => Boolean(
+      document.querySelector(`[data-timeline-phase="${phase}"]`) ||
+      document.querySelector(`[data-testid="theatre-op-summary"][data-op-id="${op}"]`),
+    ), { phase: phaseId, op: opId });
+
+  const advanceTheatreToCueOn = async (p, phaseId, opId, maxAdvances = 4) => {
+    await p.waitForSelector('.theatre-screen');
+    for (let advance = 0; advance <= maxAdvances; advance += 1) {
+      if (await theatreCuePresentOn(p, phaseId, opId)) return;
+      if (advance === maxAdvances) break;
+      if ((await p.locator('[data-action="skip-theatre"]').count()) > 0) {
+        await p.locator('[data-action="skip-theatre"]').click();
+        await p.waitForSelector('[data-testid="theatre-verification"]');
+      }
+      const next = p.locator('[data-action="next-theatre"]');
+      if ((await next.count()) === 0) throw new Error(`theatre cue before ${phaseId} has no continue action`);
+      await next.click();
+      await p.waitForFunction(() => !document.querySelector('[data-testid="theatre-verification"]'));
+      await p.waitForFunction(() => Boolean(document.querySelector('.theatre-screen [data-timeline-phase], .theatre-screen [data-testid="theatre-op-summary"]')));
+    }
+    throw new Error('theatre cue not reached: ' + phaseId);
+  };
+
+  const newCopiedPageOn = async (label, mutateSave) => {
+    const storageState = await context.storageState();
+    const copiedContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      locale: 'pt-PT',
+      deviceScaleFactor: 1,
+      storageState,
+    });
+    if (mutateSave) await copiedContext.addInitScript(mutateSave);
+    const copiedPage = await copiedContext.newPage();
+    copiedPage.on('console', (m) => {
+      if (m.type() === 'error') consoleErrors.push(`${label}: ${m.text()}`);
+    });
+    copiedPage.on('pageerror', (e) => consoleErrors.push(`${label} pageerror: ${e.message}`));
+    return { copiedContext, copiedPage };
+  };
+
+  const exerciseEnViriatoTheatre = async () => {
+    const { copiedContext, copiedPage } = await newCopiedPageOn('en-viriato');
+    try {
+      await copiedPage.goto(BASE_URL, { waitUntil: 'networkidle' });
+      await copiedPage.getByRole('button', { name: 'Continuar', exact: true }).click();
+      await advanceTheatreToCueOn(copiedPage, 'viriato_proclamacao', 'op_norte');
+      await copiedPage.waitForSelector('.theatre-screen [data-testid="theatre-map"]');
+      const ptTitle = await copiedPage.locator('.theatre-screen .section-title').innerText();
+      if (!ptTitle.includes('Viriato — a proclamação e o balanço')) {
+        throw new Error('EN Viriato copy did not start on the PT proclamation cue: ' + ptTitle);
+      }
+      const prog = await readOperationProgressOn(copiedPage, 'op_norte');
+      const progressEn = prog ? EN_VIRIATO_PROCLAMACAO_PROGRESS[prog.grade] : undefined;
+      const outcomeTitleEn = prog ? EN_VIRIATO_OUTCOME_TITLE[prog.grade] : undefined;
+      const gradeLabelEn = prog ? EN_THEATRE_GRADE_LABEL[prog.grade] : undefined;
+      if (!prog || !progressEn || !outcomeTitleEn || !gradeLabelEn) {
+        throw new Error('EN Viriato copy could not read the op_norte grade: ' + JSON.stringify(prog));
+      }
+      await withLanguageOn(copiedPage, 'en', async () => {
+        await copiedPage.waitForFunction(() => document.querySelector('.theatre-screen .section-title')?.textContent?.includes('Viriato — the proclamation and the reckoning'));
+        await copiedPage.waitForFunction(() => document.title.includes('Theatre of Operations: Viriato — the proclamation and the reckoning'));
+        if ((await copiedPage.locator('[data-testid="en-note"]').count()) !== 0) {
+          throw new Error('EN Viriato theatre shows the fallback notice');
+        }
+        const blocksText = await copiedPage.locator('.theatre-scene-blocks').innerText();
+        if (blocksText.includes('Agosto e Setembro de 1961') || blocksText.includes('guarnições')) {
+          throw new Error('EN Viriato narration kept PT text: ' + blocksText.slice(0, 120));
+        }
+        if (prog.grade === 'historico' && !blocksText.includes('Garrisons and engineers remain in Nambuangongo')) {
+          throw new Error('EN Viriato narration missing the translated opening block: ' + blocksText.slice(0, 120));
+        }
+        const timelineText = await copiedPage.locator('[data-testid="theatre-timeline"]').innerText();
+        if (!timelineText.includes('Phase 2 · The proclamation and the reckoning') || !timelineText.includes(progressEn)) {
+          throw new Error('EN Viriato timeline/progress not translated: ' + timelineText.replace(/\s+/g, ' ').slice(0, 220));
+        }
+        const mapText = await copiedPage.evaluate(() => document.querySelector('[data-testid="theatre-map"]')?.textContent ?? '');
+        for (const needle of ['ATLANTIC OCEAN', 'Angola · North and Dembos', 'Theatre of Operations · staff map']) {
+          if (!mapText.includes(needle)) throw new Error('EN Viriato map label missing: ' + needle);
+        }
+        if (mapText.includes('OCEANO ATLÂNTICO') || mapText.includes('carta de estado-maior')) {
+          throw new Error('EN Viriato map kept PT labels');
+        }
+        await shotOn(copiedPage, '71g-scene-viriato-proclamacao-en');
+        await copiedPage.locator('[data-action="skip-theatre"]').click();
+        await copiedPage.waitForSelector('[data-testid="theatre-verification"]');
+        const verifyText = await copiedPage.locator('[data-testid="theatre-verification"]').innerText();
+        const gradeRow = copiedPage.locator('[data-testid="theatre-verification"] .theatre-grade');
+        if ((await gradeRow.getAttribute('data-grade')) !== prog.grade) {
+          throw new Error('EN Viriato verification grade id does not match the save: ' + prog.grade);
+        }
+        const gradeText = (await gradeRow.innerText()).toLocaleLowerCase();
+        if (!gradeText.includes('outcome') || !gradeText.includes(gradeLabelEn.toLocaleLowerCase())) {
+          throw new Error('EN Viriato verification missing grade label: ' + verifyText.replace(/\s+/g, ' ').slice(0, 220));
+        }
+        for (const needle of ['Phase verification', 'Verified progress', progressEn, outcomeTitleEn]) {
+          if (!verifyText.includes(needle)) {
+            throw new Error('EN Viriato verification missing: ' + needle + ' :: ' + verifyText.replace(/\s+/g, ' ').slice(0, 220));
+          }
+        }
+        if (verifyText.includes('Verificação da fase') || verifyText.includes('Progresso verificado')) {
+          throw new Error('EN Viriato verification kept PT labels');
+        }
+        if ((await copiedPage.locator('[data-testid="en-note"]').count()) !== 0) {
+          throw new Error('EN Viriato verification shows the fallback notice');
+        }
+        await shotOn(copiedPage, '71g-scene-viriato-proclamacao-verify-en', { target: '#theatre-verify-heading' });
+        await copiedPage.locator('[data-testid="theatre-map-expand"]').click();
+        await copiedPage.waitForSelector('[data-testid="theatre-map-dialog"]');
+        await copiedPage.waitForFunction(() => Boolean(document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')));
+        const dialog = await copiedPage.evaluate(() => {
+          const dlg = document.querySelector('[data-testid="theatre-map-dialog"]');
+          const legend = dlg?.querySelector('.theatre-legend');
+          const expanded = dlg?.querySelector('[data-testid="theatre-map-expanded"]');
+          return {
+            title: document.getElementById('theatre-map-dialog-title')?.textContent?.trim() ?? '',
+            eyebrow: dlg?.querySelector('.theatre-map-modal-head .section-eyebrow')?.textContent?.trim() ?? '',
+            headings: [...(legend?.querySelectorAll('h3, h4') ?? [])].map((h) => h.textContent?.trim() ?? ''),
+            legendText: legend?.textContent ?? '',
+            expandedText: expanded?.textContent ?? '',
+          };
+        });
+        if (dialog.title !== 'Angola · North and Dembos (schematic)') {
+          throw new Error('EN Viriato dialog title not translated: ' + dialog.title);
+        }
+        if (!dialog.eyebrow.includes('Enlarged map') || !dialog.eyebrow.includes('Viriato — the proclamation and the reckoning')) {
+          throw new Error('EN Viriato dialog eyebrow not translated: ' + dialog.eyebrow);
+        }
+        for (const heading of ['Legend', 'Revealed points', 'Revealed routes']) {
+          if (!dialog.headings.includes(heading)) {
+            throw new Error('EN Viriato dialog legend heading missing: ' + heading + ' :: ' + JSON.stringify(dialog.headings));
+          }
+        }
+        for (const needle of ['ATLANTIC OCEAN', 'CONGO RIVER', 'Angola · North and Dembos', 'Theatre of Operations · staff map', 'SOUTHERN EXTENSION (SCHEMATIC)']) {
+          if (!dialog.expandedText.includes(needle)) throw new Error('EN Viriato expanded map label missing: ' + needle);
+        }
+        if (dialog.expandedText.includes('OCEANO ATLÂNTICO') || dialog.legendText.includes('Pontos revelados')) {
+          throw new Error('EN Viriato expanded dialog kept PT labels');
+        }
+        const brokenEn = await brokenLegendWordsOn(copiedPage);
+        if (brokenEn.length > 0) throw new Error('EN Viriato expanded legend splits words: ' + JSON.stringify(brokenEn));
+        await shotOn(copiedPage, '71g-theatre-map-dialog-en');
+        await copiedPage.keyboard.press('Escape');
+        await copiedPage.waitForSelector('[data-testid="theatre-map-dialog"]', { state: 'detached' });
+      });
+      log.push(`EN Viriato theatre ok: full view, liveMessage title, verification and expanded dialog translated (grade ${prog.grade}); PT restored, copied context closed`);
+    } finally {
+      await copiedContext.close();
+    }
+  };
+
+  const exerciseEnSecretTheatres = async () => {
+    const runVariant = async (variant) => {
+      const hidden = variant === 'hidden';
+      const mutateSave = hidden
+        ? () => {
+            const slot = localStorage.getItem('guerra-colonial-active-slot') ?? 'slot1';
+            const key = slot === 'slot2'
+              ? 'guerra-colonial-save-slot-2'
+              : slot === 'slot3'
+                ? 'guerra-colonial-save-slot-3'
+                : 'guerra-colonial-save-v1';
+            const raw = localStorage.getItem(key);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            const state = parsed?.state ?? parsed;
+            const prog = state?.operationProgress?.op_mar_verde;
+            if (!prog) return;
+            prog.exposed = false;
+            localStorage.setItem(key, JSON.stringify(parsed?.state ? { ...parsed, state } : state));
+          }
+        : null;
+      const { copiedContext, copiedPage } = await newCopiedPageOn(`en-mar-verde-${variant}`, mutateSave);
+      try {
+        await copiedPage.goto(BASE_URL, { waitUntil: 'networkidle' });
+        await copiedPage.getByRole('button', { name: 'Continuar', exact: true }).click();
+        await advanceTheatreToCueOn(copiedPage, 'marverde_eco', 'op_mar_verde');
+        const ptTitle = await copiedPage.locator('.theatre-screen .section-title').innerText();
+        const expectedPtTitle = hidden ? 'Mar Verde — a cobertura reservada' : 'Mar Verde — o que se soube';
+        const expectedTitleEn = hidden ? 'Mar Verde — the reserved cover' : 'Mar Verde — what became known';
+        const expectedLivePt = `Teatro de Operações: ${expectedPtTitle}.`;
+        const expectedLiveEn = `Theatre of Operations: ${expectedTitleEn}.`;
+        const expectLiveMessage = async (expected) => {
+          await copiedPage.waitForFunction((message) => document.title === `Quinto Império — ${message}`, expected);
+          const statuses = await copiedPage.locator('.sr-only[role="status"]').allInnerTexts();
+          if (!statuses.includes(expected)) {
+            throw new Error(`Mar Verde ${variant} live region missing: ${expected} :: ${JSON.stringify(statuses)}`);
+          }
+        };
+        if (!ptTitle.includes(expectedPtTitle)) {
+          throw new Error(`EN Mar Verde ${variant} copy started on the wrong PT cue: ` + ptTitle);
+        }
+        await expectLiveMessage(expectedLivePt);
+        const prog = await readOperationProgressOn(copiedPage, 'op_mar_verde');
+        const progressEn = prog ? (hidden ? EN_MAR_VERDE_ECO_PROGRESS_HIDDEN : EN_MAR_VERDE_ECO_PROGRESS)[prog.grade] : undefined;
+        const publicProgressEn = prog ? EN_MAR_VERDE_ECO_PROGRESS[prog.grade] : undefined;
+        const outcomeTitleEn = prog ? EN_MAR_VERDE_OUTCOME_TITLE[prog.grade] : undefined;
+        if (!prog || !progressEn || !publicProgressEn || !outcomeTitleEn) {
+          throw new Error(`EN Mar Verde ${variant} copy could not read the op_mar_verde grade: ` + JSON.stringify(prog));
+        }
+        if (hidden && prog.exposed) throw new Error('EN Mar Verde hidden copy save was not mutated to exposed=false');
+        if (!hidden && !prog.exposed) throw new Error('EN Mar Verde exposed copy save lost the real exposed flag');
+        await withLanguageOn(copiedPage, 'en', async () => {
+          await copiedPage.waitForFunction((title) => document.querySelector('.theatre-screen .section-title')?.textContent?.includes(title), expectedTitleEn);
+          await expectLiveMessage(expectedLiveEn);
+          if ((await copiedPage.locator('[data-testid="en-note"]').count()) !== 0) {
+            throw new Error(`EN Mar Verde ${variant} theatre shows the fallback notice`);
+          }
+          const screenText = await copiedPage.locator('.theatre-screen').innerText();
+          const timelineText = await copiedPage.locator('[data-testid="theatre-timeline"]').innerText();
+          if (!timelineText.includes(progressEn)) {
+            throw new Error(`EN Mar Verde ${variant} progress not translated: ` + timelineText.replace(/\s+/g, ' ').slice(0, 220));
+          }
+          if (hidden) {
+            if (screenText.includes(publicProgressEn) || screenText.includes('Resolution 290') || screenText.includes('Operation exposed')) {
+              throw new Error('EN Mar Verde hidden theatre leaked the public exposed variant');
+            }
+            if (!screenText.includes('find no international echo')) {
+              throw new Error('EN Mar Verde hidden narration missing the reserved-cover block: ' + screenText.replace(/\s+/g, ' ').slice(0, 200));
+            }
+          } else {
+            if (!screenText.includes(publicProgressEn)) throw new Error('EN Mar Verde exposed theatre lost the public progress variant');
+            if (prog.grade !== 'excepcional' && !screenText.includes('Resolution 290')) {
+              throw new Error('EN Mar Verde exposed theatre missing Resolution 290');
+            }
+          }
+          await shotOn(copiedPage, `72b-scene-mar-verde-eco-${variant}-en`);
+          if (!hidden) {
+            const annotation = await ensureAnnotationProofVisibleOn(copiedPage, '[data-testid="theatre-map"]', ['~220–300 km NW'], 'en-mar-verde-eco');
+            const exact = await copiedPage.evaluate(() => [...document.querySelectorAll('[data-testid="theatre-map"] .theatre-annotation')]
+              .some((el) => el.textContent?.trim() === '~220–300 km NW'));
+            if (!exact) throw new Error('EN Conacry distance annotation is not exactly ~220–300 km NW');
+            await shotOn(copiedPage, '72b-scene-mar-verde-eco-annotation-visible-en');
+            if (annotation.keyboardPan) {
+              await restoreAnnotationProofCameraOn(copiedPage, '[data-testid="theatre-map"]', annotation.initialCamera, 'en-mar-verde-eco');
+            }
+          }
+          await copiedPage.locator('[data-action="skip-theatre"]').click();
+          await copiedPage.waitForSelector('[data-testid="theatre-verification"]');
+          const verifyText = await copiedPage.locator('[data-testid="theatre-verification"]').innerText();
+          for (const needle of ['Phase verification', 'Verified progress', progressEn]) {
+            if (!verifyText.includes(needle)) {
+              throw new Error(`EN Mar Verde ${variant} verification missing: ` + needle + ' :: ' + verifyText.replace(/\s+/g, ' ').slice(0, 220));
+            }
+          }
+          if (hidden) {
+            if (!verifyText.includes('Cover held') || verifyText.includes('Operation exposed') || verifyText.includes('Resolution 290') || verifyText.includes(outcomeTitleEn)) {
+              throw new Error('EN Mar Verde hidden verification leaked the exposed variant or public outcome title: ' + verifyText.replace(/\s+/g, ' ').slice(0, 200));
+            }
+          } else {
+            if (!verifyText.includes('Operation exposed') || !verifyText.includes(outcomeTitleEn)) {
+              throw new Error('EN Mar Verde exposed verification missing exposure/outcome: ' + verifyText.replace(/\s+/g, ' ').slice(0, 200));
+            }
+          }
+          if ((await copiedPage.locator('[data-testid="en-note"]').count()) !== 0) {
+            throw new Error(`EN Mar Verde ${variant} verification shows the fallback notice`);
+          }
+          await shotOn(copiedPage, `72b-scene-mar-verde-eco-${variant}-verify-en`, { target: '#theatre-verify-heading' });
+        });
+        log.push(`EN Mar Verde ${variant} theatre ok: title, progress, narration and verification translated (grade ${prog.grade}); no en-note; PT restored, copied context closed`);
+      } finally {
+        await copiedContext.close();
+      }
+    };
+    await runVariant('hidden');
+    await runVariant('exposed');
+  };
+
   const measureSurfaceOn = async (p, label) => {
     const result = await p.evaluate(() => ({
       height: document.documentElement.scrollHeight,
@@ -2968,6 +3331,22 @@ async function main() {
       await page.waitForTimeout(200);
       await shot('08c-plan-viriato', { target: '[data-plan-panel="op_norte"]' });
       log.push('Viriato plan panel ok: public funding/command/intel forecast, H3 title, labelled option group, summary units');
+      await withLanguageOn(page, 'en', async () => {
+        await page.waitForFunction(() => document.querySelector('[data-plan-panel="op_norte"]')?.textContent?.includes('Historical commander of the operation; governor-general since June 1961'));
+        const planEn = await page.locator('[data-plan-panel="op_norte"]').innerText();
+        if (!planEn.includes('Operation plan — Operation Viriato — recapture of the North')) {
+          throw new Error('Viriato EN plan title missing: ' + planEn.slice(0, 120));
+        }
+        if (!planEn.includes('Commander') || !planEn.includes('Historical commander of the operation; governor-general since June 1961 and author of the 7 October proclamation.')) {
+          throw new Error('Viriato EN commander note missing: ' + planEn.slice(0, 160));
+        }
+        if (planEn.includes('Comando histórico da operação')) throw new Error('Viriato EN plan panel keeps the PT commander note');
+        await shot('08c-plan-viriato-en', { target: '[data-plan-panel="op_norte"]' });
+      });
+      if (!(await page.locator('[data-plan-panel="op_norte"]').innerText()).includes('Plano da operação')) {
+        throw new Error('Viriato plan panel did not return to Portuguese');
+      }
+      log.push('Viriato plan panel EN ok: operation plan title + public commander note translated -> back to PT');
     }
     if (turn === 2) {
       const op = page.locator('[data-op="op_norte"]');
@@ -3117,6 +3496,22 @@ async function main() {
       await page.waitForTimeout(100);
       await shot('08f-plan-mar-verde');
       log.push('Mar Verde secret plan panel ok: cover options, exposure forecast and historical plan restored');
+      await withLanguageOn(page, 'en', async () => {
+        await page.waitForFunction(() => document.querySelector('[data-plan-panel="op_mar_verde"]')?.textContent?.includes('Official denial: Portugal was not in Conakry'));
+        const planEn = await page.locator('[data-plan-panel="op_mar_verde"]').textContent();
+        if (!planEn.includes('Cover story') || !planEn.includes('Official denial: Portugal was not in Conakry')) {
+          throw new Error('Mar Verde EN cover-option label missing: ' + planEn.slice(0, 160));
+        }
+        if (!planEn.includes('The historical cover: Lisbon’s denial and attribution of the action to the Guinean opposition.')) {
+          throw new Error('Mar Verde EN cover-option note missing: ' + planEn.slice(-220));
+        }
+        if (planEn.includes('Negação oficial')) throw new Error('Mar Verde EN plan panel keeps the PT cover label');
+        await shot('08f-plan-mar-verde-en', { target: '[data-plan-panel="op_mar_verde"]' });
+      });
+      if (!(await page.locator('[data-plan-panel="op_mar_verde"]').innerText()).includes('Operação secreta')) {
+        throw new Error('Mar Verde plan panel did not return to Portuguese');
+      }
+      log.push('Mar Verde plan panel EN ok: secret cover-option label + note translated -> back to PT');
     }
     if (turn === 27) {
       const m = page.locator('[data-op="op_marosca"]');
@@ -3774,6 +4169,7 @@ async function main() {
   await resolveScene();
   await resolveScene('26-scene-cadeira-a-mesa');
   await ordersForTurn(2);
+  await exerciseEnViriatoTheatre();
   await resolveTheatre('71g-scene-viriato-proclamacao', ['Viriato — a proclamação e o balanço', '7 de Outubro']);
 
   // Turn 3 (three scenes: estudantes, o que o Norte pede, reformas)
@@ -4058,10 +4454,33 @@ async function main() {
   if (!theatreCard26.includes('Operação Mar Verde') || !theatreCard26.includes('Progresso verificado')) {
     throw new Error('Mar Verde theatre card missing at turn 26: ' + theatreCard26.replace(/\s+/g, ' ').slice(0, 140));
   }
+  const marVerdeCard26 = await readOperationProgressOn(page, 'op_mar_verde');
+  const marVerdeCard26ProgressEn = marVerdeCard26 ? EN_MAR_VERDE_ASSALTO_PROGRESS[marVerdeCard26.grade] : undefined;
+  if (!marVerdeCard26 || !marVerdeCard26ProgressEn) {
+    throw new Error('Mar Verde theatre card grade unreadable at turn 26: ' + JSON.stringify(marVerdeCard26));
+  }
+  await withLanguageOn(page, 'en', async () => {
+    await page.waitForFunction(() => document.querySelector('[data-testid="theatre-card"] [data-theatre-op="op_mar_verde"]')?.textContent?.includes('Operation Mar Verde — Conakry'));
+    const rowEn = await page.locator('[data-testid="theatre-card"] [data-theatre-op="op_mar_verde"]').innerText();
+    if (!rowEn.includes('Verified progress') || !rowEn.includes(marVerdeCard26ProgressEn)) {
+      throw new Error('Mar Verde EN theatre card progress missing: ' + rowEn.replace(/\s+/g, ' ').slice(0, 200));
+    }
+    if (!rowEn.includes('Operation exposed')) throw new Error('Mar Verde EN theatre card exposure status missing: ' + rowEn.slice(0, 120));
+    if (rowEn.includes('Operação Mar Verde') || rowEn.includes('Progresso verificado')) throw new Error('Mar Verde EN theatre card keeps PT text');
+    if ((await page.locator('[data-testid="en-note"]', { hasText: 'Some auxiliary side-panel text remains in Portuguese.' }).count()) !== 0) {
+      throw new Error('EN briefing shows the auxiliary fallback notice with translated theatre progress');
+    }
+    await shot('62-briefing-1971-theatre-card-en', { target: '[data-testid="theatre-card"] [data-theatre-op="op_mar_verde"]' });
+  });
+  if (!(await page.locator('[data-testid="theatre-card"] [data-theatre-op="op_mar_verde"]').innerText()).includes('Operação Mar Verde')) {
+    throw new Error('Mar Verde theatre card did not return to Portuguese');
+  }
+  log.push('Mar Verde theatre card EN ok: operation name + verified progress translated, no auxiliary fallback notice -> back to PT');
   await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await ordersForTurn(26);
   await exerciseTheatreAdvanceGuard();
+  await exerciseEnSecretTheatres();
   await resolveTheatre('72b-scene-mar-verde-eco');
 
   // Turn 27 (1972 — Plano de Senghor)

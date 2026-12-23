@@ -12,16 +12,19 @@ import { ERA1961_SENTIMENTS } from '../content/era1961/sentiments';
 import { ERA1974_SENTIMENTS } from '../content/era1974/sentiments';
 import { SENTIMENT_BANDS, sentimentBand } from '../sim/sentiments';
 import { isExposureBand, progressLineFor } from '../sim/theatre';
+import { theatreNameForTurn } from '../sim/theatreNames';
 import { theatreProfileFor } from '../content/era1961/theatre';
 import { PREC_START_TURN, reserveBridgeForTurn, scenesForTurn } from '../sim/engine';
 import { PREC_ENDING_IDS } from '../content/era1974/endings';
 import { briefingInLang, endingInLang, inboxInLang, successorInLang } from '../content/era1961/en';
+import { theatreProfileInLang } from '../content/era1961/enTheatre';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { METER_KEYS } from '../sim/types';
 import { useI18n, type I18nKey } from '../i18n';
 import { chapterInLang, periodInLang } from './turnLabels';
 import { MapLauncher } from './StrategicMap';
+import { deriveStrategicMap } from '../sim/strategicMap';
 import { SentimentDetail } from './SentimentDetail';
 
 interface StartProps {
@@ -180,6 +183,8 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const info = TURN_INFO[state.turn];
   const ang = state.theatres.angola;
   const gu = state.theatres.guine;
+  const guineName = theatreNameForTurn('guine', lang, state.turn);
+  const guineLabel = lang === 'en' ? `Situation in ${guineName}` : `Situação na ${guineName}`;
   const mo = state.theatres.mocambique;
   const risk = coupRisk(state);
   const bridge = reserveBridgeForTurn(state, state.turn);
@@ -188,23 +193,21 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
   const letters = state.inbox.filter((i) => i.turn === state.turn).map((raw) => ({ raw, ...inboxInLang(raw, state.requests[raw.requestId], lang) }));
   const isPrec = state.turn >= PREC_START_TURN;
   const upcomingScenes = scenesForTurn(state, state.turn).length;
-  const ptLang = lang === 'en' ? 'pt-PT' : undefined;
   const privPt = privateStats(state);
   const bondsPt = bondStats(state);
   const priv = privateStatsInLang(privPt, lang);
   const bonds = bondStatsInLang(bondsPt, lang);
+  const mapModel = deriveStrategicMap(state);
   const privateFallback = !isPrec && lang === 'en' && privateStatsNeedsFallback(privPt);
   const bondFallback = !isPrec && lang === 'en' && bondStatsNeedsFallback(bondsPt);
-  // OperationPhaseDef progress records are PT-only; situationEn is not a progress translation.
   const theatreProgressFallback =
     !isPrec &&
     lang === 'en' &&
-    Object.values(state.operationProgress).some((prog) => {
-      const profile = theatreProfileFor(prog.opId);
-      if (!profile) return false;
-      const phase = profile.phases[Math.max(0, Math.min(prog.phaseIndex - 1, profile.phases.length - 1))];
-      return Boolean(phase && progressLineFor(profile, phase, prog.grade, prog.exposed));
-    });
+    (mapModel.operationNameFallback ||
+      Object.values(state.operationProgress).some((prog) => {
+        const profile = theatreProfileFor(prog.opId);
+        return profile ? !theatreProfileInLang(profile, 'en').translated : false;
+      }));
   const auxiliaryFallback = privateFallback || bondFallback || theatreProgressFallback;
   const fallbackNotice =
     lang === 'en'
@@ -336,8 +339,8 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
           )}
 
           {!isPrec && state.turn >= 6 && (
-            <section className="panel situation-card guine-card" aria-label={t('br.guine')} data-testid="guine-card">
-              <h3 className="panel-title">{t('br.guine')}</h3>
+            <section className="panel situation-card guine-card" aria-label={guineLabel} data-testid="guine-card">
+              <h3 className="panel-title">{guineLabel}</h3>
               <div className="situation-grid">
                 <div><span>{t('br.controlo')}</span><strong>{Math.round(gu.controlo)}%</strong></div>
                 <div><span>{t('br.guerrilha')}</span><strong>{Math.round(gu.guerrilha)}</strong></div>
@@ -391,20 +394,23 @@ export function BriefingScreen({ state, onOpenCouncil, onOpenTerm }: BriefingPro
           </section>
 
           {!isPrec && Object.keys(state.operationProgress).length > 0 && (
-            <section className="panel sentiments-card theatre-card" aria-label={t('th.briefingTitle')} data-testid="theatre-card" lang={ptLang}>
+            <section className="panel sentiments-card theatre-card" aria-label={t('th.briefingTitle')} data-testid="theatre-card">
               <h3 className="panel-title">{t('th.briefingTitle')}</h3>
               {Object.values(state.operationProgress)
                 .sort((a, b) => b.startedTurn - a.startedTurn)
                 .map((prog) => {
-                  const profile = theatreProfileFor(prog.opId);
-                  if (!profile) return null;
+                  const rawProfile = theatreProfileFor(prog.opId);
+                  if (!rawProfile) return null;
+                  const profile = theatreProfileInLang(rawProfile, lang).profile;
+                  const summary = mapModel.theatres[rawProfile.theatre].operations.find((op) => op.opId === prog.opId);
+                  const operationName = summary ? (lang === 'en' ? summary.nameEn : summary.namePt) : profile.name;
                   const phase = profile.phases[Math.max(0, Math.min(prog.phaseIndex - 1, profile.phases.length - 1))];
                   const line = phase ? progressLineFor(profile, phase, prog.grade, prog.exposed) : '';
                   const riskKey = `th.risk.${isExposureBand(prog.exposureRisk)}` as I18nKey;
                   return (
                     <div className="theatre-op-row" key={prog.opId} data-theatre-op={prog.opId}>
                       <div className="theatre-op-head">
-                        <span className="theatre-op-name">{profile.name}</span>
+                        <span className="theatre-op-name">{operationName}</span>
                         <span className="theatre-op-status">
                           {prog.status === 'concluida' ? t('th.done') : t('th.active')} ·{' '}
                           {t(`th.grades.${prog.grade}` as I18nKey)}

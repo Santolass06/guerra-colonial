@@ -48,6 +48,7 @@ import {
 } from './warroomMix';
 import { useI18n, type I18nKey } from '../i18n';
 import { opInLang, requestInLang, requirementTextInLang } from '../content/era1961/en';
+import { theatreProfileInLang } from '../content/era1961/enTheatre';
 import { theatreProfileFor } from '../content/era1961/theatre';
 import {
   exposureForecastFor,
@@ -574,7 +575,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
                       data-summary-theatre={id}
                       data-closed={view.frontOpen ? 'false' : 'true'}
                     >
-                      <h3>{theatreDisplayName(id, lang)}</h3>
+                      <h3>{theatreDisplayName(id, lang, state.turn)}</h3>
                       <dl className="theatres-summary-grid">
                         <div>
                           <dt>{t('br.controlo')}</dt>
@@ -952,6 +953,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
                 const forecast = forecastOperationContext(state, orders, opId);
                 if (!forecast) return null;
                 const { profile, op, plan, scored, risk } = forecast;
+                const profileText = theatreProfileInLang(profile, lang).profile;
                 const forecastKey: I18nKey =
                   scored.grade === 'sucesso' || scored.grade === 'excepcional'
                     ? 'th.forecast.solid'
@@ -972,7 +974,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
                 return (
                   <div className="op-plan-panel" data-plan-panel={opId} key={opId}>
                     <h3 className="op-plan-title">
-                      {t('th.plan')} — {op.name}
+                      {t('th.plan')} — {opInLang(op, lang).name}
                     </h3>
                     {profile.secrecy === 'secreta' && (
                       <p className="op-plan-secrecy">
@@ -1016,7 +1018,7 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
                     <div className="plan-group">
                       <span className="plan-group-label" id={`plan-${opId}-commander-label`}>{t('th.commander')}</span>
                       <div className="plan-options" role="group" aria-labelledby={`plan-${opId}-commander-label`}>
-                        {profile.commanders.map((c) => (
+                        {profileText.commanders.map((c) => (
                           <button
                             key={c.id}
                             type="button"
@@ -1055,11 +1057,11 @@ export function WarRoom({ state, onConfirm, onOpenTerm, draftScope, onOrdersChan
                         ))}
                       </div>
                     </div>
-                    {profile.secrecy === 'secreta' && profile.exposure && (
+                    {profile.secrecy === 'secreta' && profileText.exposure && (
                       <div className="plan-group">
                         <span className="plan-group-label" id={`plan-${opId}-cover-label`}>{t('th.cover')}</span>
                         <div className="plan-options" role="group" aria-labelledby={`plan-${opId}-cover-label`}>
-                          {profile.exposure.coverOptions.map((c) => {
+                          {profileText.exposure.coverOptions.map((c) => {
                             const reason = validateOperationPlan(profile, { ...plan, cover: c.id }, validation);
                             return (
                               <button

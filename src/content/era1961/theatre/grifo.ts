@@ -49,7 +49,7 @@ export const GRIFO_PROFILE: OperationProfile = {
       progress: {
         falha: 'O grupo do PAIGC detetou a emboscada cedo e abriu fogo primeiro; o pelotão foi cercado e retirou-se com o capitão morto e vários feridos, sem abater mais do que um guerrilheiro.',
         parcial: 'A emboscada foi montada tarde e mal coberta; dois guerrilheiros foram abatidos, mas o PAIGC reagiu e obrigou o pelotão a retirar-se com o capitão gravemente ferido.',
-        historico: 'O pelotão da AB2 emboscou o grupo do PAIGC no corredor do Guileje; três guerrilheiros foram abatidos, mas o PAIGC reagiu com metralhadoras pesadas e o capitão Luís Tinoco de Faria morreu antes do meio-dia. Sem crédito político.',
+        historico: 'O pelotão da AB2 emboscou o grupo do PAIGC no corredor do Guileje; três guerrilheiros foram abatidos, mas o PAIGC reagiu com metralhadoras pesadas e o capitão Luís Tinoco de Faria morreu perto do meio-dia. Sem crédito político.',
         sucesso: 'Com informação reforçada, a emboscada apanhou o grupo do PAIGC em profundidade: a coluna foi desfeita, houve armas apreendidas e o capitão Tinoco de Faria sobreviveu. Resultado discreto, sem manchetes.',
         excepcional: 'História alternativa: a AB2 desarticulou a coluna do PAIGC no Guileje sem perder o comandante, apreendeu armas e documentação e manteve o corredor patrulhado. Nenhum crédito público: a operação continua discreta.',
       },
@@ -66,7 +66,7 @@ export const GRIFO_PROFILE: OperationProfile = {
       progress: {
         falha: 'A retirada sob fogo deixou o corredor do Guileje exposto: o PAIGC reaparece nas picadas e a pressão sobre Mejo aumenta nas semanas seguintes.',
         parcial: 'O pelotão volta a Mejo com baixas; a emboscada não altera o equilíbrio no corredor e o PAIGC continua a infiltrar-se pelo Rio Tenhege.',
-        historico: 'O capitão Tinoco de Faria é sepultado em Bissau; três guerrilheiros abatidos, nenhum ganho de terreno e nenhum crédito político. Em Outubro nasce o BCP 12 e a guerra na Guiné continua com patrulhas e emboscadas.',
+        historico: 'O capitão Tinoco de Faria morreu perto do meio-dia; três guerrilheiros abatidos, nenhum ganho de terreno e nenhum crédito político. Em Outubro nasce o BCP 12 e a guerra na Guiné continua com patrulhas e emboscadas.',
         sucesso: 'A coluna abatida na emboscada tarda a refazer-se; o comando da Guiné mantém a discrição e aproveita o golpe para reforçar a vigilância do corredor.',
         excepcional: 'O corredor do Guileje fica mais seguro e as infiltrações do PAIGC pelo Rio Tenhege rareiam; a operação nunca é reivindicada em público, mas o comando da Guiné sabe o que custou.',
       },
@@ -103,7 +103,7 @@ export const GRIFO_PROFILE: OperationProfile = {
       grade: 'historico',
       title: 'Grifo: 28 de abril de 1966',
       outcome:
-        'A 28 de Abril de 1966, um pelotão da companhia AB2 emboscou no corredor do Guileje um grupo do PAIGC que se infiltrava da Guiné-Conacri. Os guerrilheiros detetaram a emboscada e reagiram com metralhadoras pesadas; três foram abatidos. O capitão Luís Tinoco de Faria, ferido ao mudar de posição, morreu antes do meio-dia, e o pelotão retirou-se sob fogo até Mejo. A operação não teve efeito estratégico nem crédito político, e o BCP 12 só seria criado em Outubro.',
+        'A 28 de Abril de 1966, um pelotão da companhia AB2 emboscou no corredor do Guileje um grupo do PAIGC que se infiltrava da Guiné-Conacri. Os guerrilheiros detetaram a emboscada e reagiram com metralhadoras pesadas; três foram abatidos. O capitão Luís Tinoco de Faria, ferido ao mudar de posição, morreu perto do meio-dia, e o pelotão retirou-se sob fogo até Mejo. A operação não teve efeito estratégico nem crédito político, e o BCP 12 só seria criado em Outubro.',
       effects: {
         guine: { controlo: 0.6, guerrilha: -0.9 },
         flags: { grifoFeito: true },
@@ -148,7 +148,7 @@ export const GRIFO_PROFILE: OperationProfile = {
         {
           pointId: 'emboscada',
           kind: 'data',
-          textPt: '28 de Abril de 1966: a emboscada é detetada; sob fogo de metralhadoras, o capitão Tinoco de Faria morre ao meio-dia.',
+          textPt: '28 de Abril de 1966: a emboscada é detetada; sob fogo de metralhadoras, o capitão Tinoco de Faria morre perto do meio-dia.',
           textEn: '28 April 1966: the ambush is spotted; under heavy machine-gun fire, Captain Tinoco de Faria dies around midday.',
           sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.9',
         },

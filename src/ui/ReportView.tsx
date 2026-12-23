@@ -7,6 +7,7 @@ import { TURN_INFO } from '../content/era1961/briefings';
 import { computeEndingId } from '../content/era1961/endings';
 import { LAST_TURN, LEGACY_LAST_TURN, PREC_START_TURN } from '../sim/engine';
 import { useI18n, type I18nKey } from '../i18n';
+import { theatreReportTextInLang } from '../content/era1961/enTheatreReport';
 import { periodInLang } from './turnLabels';
 
 interface ReportViewProps {
@@ -57,14 +58,14 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
           <h2 className="panel-title">{t('rp.what')}</h2>
           <div className="report-narrative">
             {report.narrative.map((p, i) => (
-              <p key={i}>{p}</p>
+              <p key={i}>{theatreReportTextInLang(p, lang).text}</p>
             ))}
           </div>
 
           {report.warnings.length > 0 && (
             <div className="report-warnings">
               {report.warnings.map((wn) => (
-                <p key={wn}>⚠ {wn}</p>
+                <p key={wn}>⚠ {theatreReportTextInLang(wn, lang).text}</p>
               ))}
             </div>
           )}
@@ -157,7 +158,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
               {report.press.map((p) => (
                 <li key={p.paper}>
                   <span className="press-paper">{p.paper}</span>
-                  <p>{p.line}</p>
+                  <p>{theatreReportTextInLang(p.line, lang).text}</p>
                 </li>
               ))}
             </ul>
@@ -176,7 +177,7 @@ export function ReportView({ state, report, onNext }: ReportViewProps) {
                 return (
                   <div className="report-map-theatre" key={id} data-report-map-theatre={id}>
                     <h3>
-                      {theatreDisplayName(id, lang)}
+                      {theatreDisplayName(id, lang, state.turn)}
                       {!view.frontOpen && (
                         <span className="report-map-closed">{t('map.frontClosed')}</span>
                       )}

@@ -1,6 +1,6 @@
 import { yearOfTurn, type Briefing } from './briefings';
 import type { EndingDef, EndingId, SuccessorDef, SuccessorId } from './endings';
-import type { OperationDef } from '../../sim/types';
+import { hasText, type OperationDef } from '../../sim/types';
 import type { SceneDef } from '../../sim/types';
 import type { Lang } from '../../i18n';
 import type { InboxItem } from '../../sim/types';
@@ -3866,7 +3866,10 @@ export function sceneInLang(scene: SceneDef, lang: Lang): { scene: SceneDef; tra
 export function opInLang(op: OperationDef, lang: Lang): { op: OperationDef; name: string; blurb: string; note: string; translated: boolean } {
   const en = lang === 'en' ? EN_OPERATIONS[op.id] : undefined;
   if (!en) return { op, name: op.name, blurb: op.blurb, note: op.note, translated: lang === 'pt' };
-  return { op, name: en.name, blurb: en.blurb, note: en.note, translated: true };
+  const name = hasText(en.name) ? en.name : op.name;
+  const blurb = hasText(en.blurb) ? en.blurb : op.blurb;
+  const note = hasText(en.note) ? en.note : op.note;
+  return { op, name, blurb, note, translated: hasText(en.name) && hasText(en.blurb) && hasText(en.note) };
 }
 
 export function requirementTextInLang(op: OperationDef, lang: Lang, base: (op: OperationDef) => string): string {

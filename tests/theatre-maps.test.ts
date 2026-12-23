@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { gzipSync } from 'node:zlib';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { THEATRE_MAPS, THEATRE_PROFILES } from '../src/content/era1961/theatre';
+import { theatreMapInLang } from '../src/content/era1961/enTheatre';
 import { GEO_MAPS, GEO_SOURCE, projectGeoPoint } from '../src/content/era1961/theatre/geo.generated';
 import { OP_GRADES, type OperationCallout, type TheatreMapAnnotation } from '../src/sim/theatre';
 
@@ -147,8 +148,8 @@ describe('annotation label separation', () => {
   const overlapArea = (a: ReturnType<typeof rectFor>, b: ReturnType<typeof rectFor>) =>
     Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
     Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
-  const expectPairwiseClear = (mapId: string) => {
-    const annotations = THEATRE_MAPS[mapId].annotations ?? [];
+  const expectPairwiseClear = (mapId: string, lang: 'pt' | 'en' = 'pt') => {
+    const annotations = theatreMapInLang(THEATRE_MAPS[mapId], lang).map.annotations ?? [];
     for (let i = 0; i < annotations.length; i += 1) {
       for (let j = i + 1; j < annotations.length; j += 1) {
         const a = annotations[i];
@@ -164,6 +165,10 @@ describe('annotation label separation', () => {
 
   it('keeps every Conacry annotation label pairwise clear with the dual-range note', () => {
     expectPairwiseClear('conakry');
+  });
+
+  it('keeps the longer EN annotation labels pairwise clear on all six maps', () => {
+    for (const mapId of MAP_IDS) expectPairwiseClear(mapId, 'en');
   });
 });
 

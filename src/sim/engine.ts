@@ -25,7 +25,9 @@ import {
   leakGradesFor,
   opContextFromState,
   outcomeTextFor,
+  outcomeTitleFor,
   phaseOutcomeEffects,
+  phaseTitleFor,
   planIsHistorical,
   planSecretCost,
   planTreasuryCost,
@@ -705,7 +707,7 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
         if (leakPhase) {
           pushTheatreNote(
             opId,
-            `Teatro de Operações — ${profile.name}: ${leakPhase.title}. ${progressLineFor(profile, leakPhase, prog.grade, true)}${prog.alternateHistory ? ' [História alternativa]' : ''}`,
+            `Teatro de Operações — ${profile.name}: ${phaseTitleFor(profile, leakPhase, true)}. ${progressLineFor(profile, leakPhase, prog.grade, true)}${prog.alternateHistory ? ' [História alternativa]' : ''}`,
           );
         }
       }
@@ -727,7 +729,7 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
       }
       pushTheatreNote(
         opId,
-        `Teatro de Operações — ${profile.name}: ${phase.title}. ${progressLineFor(profile, phase, prog.grade, prog.exposed)}${prog.alternateHistory ? ' [História alternativa]' : ''}`,
+        `Teatro de Operações — ${profile.name}: ${phaseTitleFor(profile, phase, prog.exposed)}. ${progressLineFor(profile, phase, prog.grade, prog.exposed)}${prog.alternateHistory ? ' [História alternativa]' : ''}`,
       );
     }
   }
@@ -799,7 +801,7 @@ function resolveTheatreTurn(state: GameState, orders: Orders): TheatreTurnResult
     } else {
       pushTheatreNote(
         opId,
-        `Teatro de Operações — ${profile.name}: ${outcome.title}. ${outcomeText}${alternateHistory ? ' [História alternativa]' : ''}`,
+        `Teatro de Operações — ${profile.name}: ${outcomeTitleFor(profile, scored.grade, immediateExposed)}. ${outcomeText}${alternateHistory ? ' [História alternativa]' : ''}`,
         true,
       );
     }

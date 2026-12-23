@@ -61,8 +61,8 @@ export function mapBandRange(layer: BandLayer, band: Band): string {
   return `0–${cuts.medio - 1}`;
 }
 
-export function theatreDisplayName(id: TheatreId | 'lisboa', lang: Lang): string {
-  return id === 'lisboa' ? 'Portugal' : journalTheatreName(id, lang);
+export function theatreDisplayName(id: TheatreId | 'lisboa', lang: Lang, turn: number): string {
+  return id === 'lisboa' ? 'Portugal' : journalTheatreName(id, lang, turn);
 }
 
 interface WashSpec {
@@ -289,13 +289,15 @@ function TheatreCard({
   view,
   layer,
   variant,
+  turn,
 }: {
   view: TheatreMapView;
   layer: MapLayer;
   variant: StrategicMapVariant;
+  turn: number;
 }) {
   const { lang, t } = useI18n();
-  const name = journalTheatreName(view.id, lang);
+  const name = journalTheatreName(view.id, lang, turn);
   let band: Band | null = null;
   if (layer === 'estado') band = view.presence.band;
   else if (layer === 'guerrilha') band = view.frontOpen ? view.insurgent.band : null;
@@ -443,7 +445,7 @@ function TextAlternativeSections({ sections }: { sections: MapTextSection[] }) {
 function statusText(model: StrategicMapModel, layer: MapLayer, lang: Lang, t: (key: I18nKey) => string): string {
   const parts = THEATRE_IDS.map((id) => {
     const view = model.theatres[id];
-    const name = journalTheatreName(id, lang);
+    const name = journalTheatreName(id, lang, model.turn);
     if (layer === 'estado') {
       return `${name}: ${mapBandLabel('estado', view.presence.band, lang)}, ${view.presence.value}`;
     }
@@ -480,6 +482,9 @@ export function StrategicMap({ model, idPrefix, variant, initialLayer = 'estado'
       data-testid={`${idPrefix}-strategic-map`}
       data-layer={layer}
     >
+      {lang === 'en' && model.operationNameFallback && (
+        <p className="i18n-note" data-testid="en-note">{t('th.enNote')}</p>
+      )}
       <div className="map-toolbar">
         <div className="map-layers" role="group" aria-label={t('map.layers')}>
           {LAYERS.map((item) => (
@@ -509,7 +514,7 @@ export function StrategicMap({ model, idPrefix, variant, initialLayer = 'estado'
       <div className="map-cards">
         <LisboaCard markers={model.lisboa.markers} variant={variant} />
         {THEATRE_IDS.map((id) => (
-          <TheatreCard key={id} view={model.theatres[id]} layer={layer} variant={variant} />
+          <TheatreCard key={id} view={model.theatres[id]} layer={layer} variant={variant} turn={model.turn} />
         ))}
       </div>
 

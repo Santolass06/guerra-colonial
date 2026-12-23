@@ -104,6 +104,8 @@ export function Journal({ state, onClose }: JournalProps) {
 
   const isPrec = state.turn >= PREC_START_TURN;
   const turns = buildJournalTurns(state, lang);
+  const operationNameFallback =
+    lang === 'en' && turns.some((turn) => turn.operations.some((operation) => operation.nameEnFallback));
   const sentiments = journalSentiments(state, lang);
   const bandKey: Record<ReturnType<typeof meterBand>, I18nKey> = {
     high: 'jr.bandHigh',
@@ -141,6 +143,9 @@ export function Journal({ state, onClose }: JournalProps) {
         </header>
 
         <div className="journal-body">
+          {operationNameFallback && (
+            <p className="i18n-note" data-testid="en-note">{t('th.enNote')}</p>
+          )}
           <section className="journal-section" aria-labelledby="journal-standings-title">
             <h3 className="journal-section-title" id="journal-standings-title">
               {t('jr.standings')}
@@ -191,7 +196,7 @@ export function Journal({ state, onClose }: JournalProps) {
                 const theatre = state.theatres[id];
                 return (
                   <div className="journal-theatre" key={id} data-journal-theatre={id}>
-                    <h5>{journalTheatreName(id, lang)}</h5>
+                    <h5>{journalTheatreName(id, lang, state.turn)}</h5>
                     <dl>
                       <div>
                         <dt>{t('br.controlo')}</dt>
@@ -260,7 +265,7 @@ export function Journal({ state, onClose }: JournalProps) {
                         </h4>
                       </header>
 
-                      {(turn.scenes.length > 0 || turn.requests.length > 0) && (
+                      {(turn.scenes.length > 0 || turn.requests.length > 0 || turn.operations.length > 0) && (
                         <ul className="journal-decisions">
                           {turn.scenes.map((entry, i) => (
                             <li key={`scene-${i}`} data-journal-scene={entry.title}>
@@ -276,6 +281,17 @@ export function Journal({ state, onClose }: JournalProps) {
                               <em>
                                 {entry.choiceLabel}
                                 {entry.cost > 0 ? ` · ${fmt(entry.cost)} ${t('unit.thousandContos')}` : ''}
+                              </em>
+                            </li>
+                          ))}
+                          {turn.operations.map((entry) => (
+                            <li key={`op-${entry.opId}`} data-journal-operation={entry.opId}>
+                              <span className="journal-tag">{t('jr.operation')}</span>
+                              <strong>{entry.name}</strong>
+                              <em>
+                                {entry.phaseLabel} · {entry.statusLabel} · {entry.gradeLabel}
+                                {entry.exposed ? ` · ${t('th.exposedShort')}` : ''}
+                                {entry.alternateHistory ? ` · ${t('th.alt')}` : ''}
                               </em>
                             </li>
                           ))}
@@ -307,19 +323,19 @@ export function Journal({ state, onClose }: JournalProps) {
                                 <>
                                   <li className={`journal-delta ${impact.angola.controlo >= 0 ? 'is-pos' : 'is-neg'}`} data-journal-delta="angola-controlo">
                                     <span>
-                                      {t('br.controlo')} · {journalTheatreName('angola', lang)}
+                                      {t('br.controlo')} · {journalTheatreName('angola', lang, turn.turn)}
                                     </span>
                                     <strong>{signed(impact.angola.controlo)}</strong>
                                   </li>
                                   <li className={`journal-delta ${impact.angola.guerrilha <= 0 ? 'is-pos' : 'is-neg'}`} data-journal-delta="angola-guerrilha">
                                     <span>
-                                      {t('br.guerrilha')} · {journalTheatreName('angola', lang)}
+                                      {t('br.guerrilha')} · {journalTheatreName('angola', lang, turn.turn)}
                                     </span>
                                     <strong>{signed(impact.angola.guerrilha)}</strong>
                                   </li>
                                   <li className={`journal-delta ${impact.angola.apoio >= 0 ? 'is-pos' : 'is-neg'}`} data-journal-delta="angola-apoio">
                                     <span>
-                                      {t('br.apoio')} · {journalTheatreName('angola', lang)}
+                                      {t('br.apoio')} · {journalTheatreName('angola', lang, turn.turn)}
                                     </span>
                                     <strong>{signed(impact.angola.apoio)}</strong>
                                   </li>

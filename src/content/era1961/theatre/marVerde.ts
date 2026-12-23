@@ -215,7 +215,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         {
           kind: 'speech',
           speaker: 'Alpoim Calvão',
-          role: 'Comando operacional · Fuzileiros',
+          role: 'Comando operacional · Fuzileiros · diálogo ficcional',
           portrait: 'calvao',
           text: 'Não vamos fazer uma guerra: vamos entrar, cortar a cabeça e sair antes de o dia nascer. A rádio tem de calar-se, o aeroporto tem de cair e os prisioneiros têm de sair daquela casa. Se Touré não estiver onde pensamos, saímos com os nossos e com os presos. Nada de heroísmos.',
         },
@@ -230,7 +230,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Alpoim Calvão',
-            role: 'Comando operacional · Fuzileiros',
+            role: 'Comando operacional · Fuzileiros · diálogo ficcional',
             portrait: 'calvao',
             text: 'Não vamos fazer uma guerra: vamos entrar, cortar a cabeça e sair antes de o dia nascer. A rádio tem de calar-se, o aeroporto tem de cair e os prisioneiros têm de sair daquela casa. Se Touré não estiver onde pensamos, saímos com os nossos e com os presos. Nada de heroísmos.',
           },
@@ -257,7 +257,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Alpoim Calvão',
-            role: 'Comando operacional · Fuzileiros',
+            role: 'Comando operacional · Fuzileiros · diálogo ficcional',
             portrait: 'calvao',
             text: 'Não vamos fazer uma guerra: vamos entrar, cortar a cabeça e sair antes de o dia nascer. A rádio tem de calar-se, o aeroporto tem de cair e os prisioneiros têm de sair daquela casa. Se Touré não estiver onde pensamos, saímos com os nossos e com os presos. Nada de heroísmos.',
           },
@@ -284,7 +284,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Alpoim Calvão',
-            role: 'Comando operacional · Fuzileiros',
+            role: 'Comando operacional · Fuzileiros · diálogo ficcional',
             portrait: 'calvao',
             text: 'Não vamos fazer uma guerra: vamos entrar, cortar a cabeça e sair antes de o dia nascer. A rádio tem de calar-se, o aeroporto tem de cair e os prisioneiros têm de sair daquela casa. Se Touré não estiver onde pensamos, saímos com os nossos e com os presos. Nada de heroísmos.',
           },
@@ -311,7 +311,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Alpoim Calvão',
-            role: 'Comando operacional · Fuzileiros',
+            role: 'Comando operacional · Fuzileiros · diálogo ficcional',
             portrait: 'calvao',
             text: 'Não vamos fazer uma guerra: vamos entrar, cortar a cabeça e sair antes de o dia nascer. A rádio tem de calar-se, o aeroporto tem de cair e os prisioneiros têm de sair daquela casa. Se Touré não estiver onde pensamos, saímos com os nossos e com os presos. Nada de heroísmos.',
           },
@@ -338,7 +338,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
           {
             kind: 'speech',
             speaker: 'Alpoim Calvão',
-            role: 'Comando operacional · Fuzileiros',
+            role: 'Comando operacional · Fuzileiros · diálogo ficcional',
             portrait: 'calvao',
             text: 'Não vamos fazer uma guerra: vamos entrar, cortar a cabeça e sair antes de o dia nascer. A rádio tem de calar-se, o aeroporto tem de cair e os prisioneiros têm de sair daquela casa. Se Touré não estiver onde pensamos, saímos com os nossos e com os presos. Nada de heroísmos.',
           },
@@ -435,7 +435,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         parcial: [
           {
             kind: 'narrator',
-            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: dezenas de executados e centenas de condenações, incluindo sentenças à revelia contra exilados. A missão especial da ONU recolhe testemunhos; a 8 de dezembro, a Resolução 290 do Conselho de Segurança condena Portugal por 11 votos contra 0, com quatro abstenções — França, Espanha, Reino Unido e Estados Unidos. A 11 de dezembro, a OUA condena em Lagos.',
+            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: 29 execuções a 25 de janeiro de 1971, 33 sentenças de morte à revelia e 68 sentenças de prisão perpétua com trabalhos forçados. A missão especial da ONU recolhe testemunhos; a 8 de dezembro, a Resolução 290 do Conselho de Segurança condena Portugal por 11 votos contra 0, com quatro abstenções — França, Espanha, Reino Unido e Estados Unidos. A 11 de dezembro, a OUA condena em Lagos.',
           },
           {
             kind: 'speech',
@@ -451,7 +451,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         historico: [
           {
             kind: 'narrator',
-            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: dezenas de executados e centenas de condenações, incluindo sentenças à revelia contra exilados. A missão especial da ONU recolhe testemunhos; a 8 de dezembro, a Resolução 290 do Conselho de Segurança condena Portugal por 11 votos contra 0, com quatro abstenções — França, Espanha, Reino Unido e Estados Unidos. A 11 de dezembro, a OUA condena em Lagos.',
+            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: 29 execuções a 25 de janeiro de 1971, 33 sentenças de morte à revelia e 68 sentenças de prisão perpétua com trabalhos forçados. A missão especial da ONU recolhe testemunhos; a 8 de dezembro, a Resolução 290 do Conselho de Segurança condena Portugal por 11 votos contra 0, com quatro abstenções — França, Espanha, Reino Unido e Estados Unidos. A 11 de dezembro, a OUA condena em Lagos.',
           },
           {
             kind: 'speech',
@@ -467,7 +467,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         sucesso: [
           {
             kind: 'narrator',
-            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: dezenas de executados e centenas de condenações, incluindo sentenças à revelia contra exilados. A missão especial da ONU recolhe testemunhos; a 8 de dezembro, a Resolução 290 do Conselho de Segurança condena Portugal por 11 votos contra 0, com quatro abstenções — França, Espanha, Reino Unido e Estados Unidos. A 11 de dezembro, a OUA condena em Lagos.',
+            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: 29 execuções a 25 de janeiro de 1971, 33 sentenças de morte à revelia e 68 sentenças de prisão perpétua com trabalhos forçados. A missão especial da ONU recolhe testemunhos; a 8 de dezembro, a Resolução 290 do Conselho de Segurança condena Portugal por 11 votos contra 0, com quatro abstenções — França, Espanha, Reino Unido e Estados Unidos. A 11 de dezembro, a OUA condena em Lagos.',
           },
           {
             kind: 'speech',
@@ -501,7 +501,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         parcial: [
           {
             kind: 'narrator',
-            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: dezenas de executados e centenas de sentenças, incluindo sentenças à revelia contra exilados. As acusações guineenses não encontram eco internacional: em Nova Iorque e em Lagos, a negação de Lisboa aguenta-se sem resolução nem campanha contra Portugal.',
+            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: 29 execuções a 25 de janeiro de 1971, 33 sentenças de morte à revelia e 68 sentenças de prisão perpétua com trabalhos forçados. As acusações guineenses não encontram eco internacional: em Nova Iorque e em Lagos, a negação de Lisboa aguenta-se sem resolução nem campanha contra Portugal.',
           },
           {
             kind: 'speech',
@@ -517,7 +517,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         historico: [
           {
             kind: 'narrator',
-            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: dezenas de executados e centenas de sentenças, incluindo sentenças à revelia contra exilados. As acusações guineenses não encontram eco internacional: em Nova Iorque e em Lagos, a negação de Lisboa aguenta-se sem resolução nem campanha contra Portugal.',
+            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: 29 execuções a 25 de janeiro de 1971, 33 sentenças de morte à revelia e 68 sentenças de prisão perpétua com trabalhos forçados. As acusações guineenses não encontram eco internacional: em Nova Iorque e em Lagos, a negação de Lisboa aguenta-se sem resolução nem campanha contra Portugal.',
           },
           {
             kind: 'speech',
@@ -533,7 +533,7 @@ export const MAR_VERDE_PROFILE: OperationProfile = {
         sucesso: [
           {
             kind: 'narrator',
-            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: dezenas de executados e centenas de sentenças, incluindo sentenças à revelia contra exilados. As acusações guineenses não encontram eco internacional: em Nova Iorque e em Lagos, a negação de Lisboa aguenta-se sem resolução nem campanha contra Portugal.',
+            text: 'Em Conacri, o regime de Sékou Touré acusa Portugal e lança uma grande purga: 29 execuções a 25 de janeiro de 1971, 33 sentenças de morte à revelia e 68 sentenças de prisão perpétua com trabalhos forçados. As acusações guineenses não encontram eco internacional: em Nova Iorque e em Lagos, a negação de Lisboa aguenta-se sem resolução nem campanha contra Portugal.',
           },
           {
             kind: 'speech',

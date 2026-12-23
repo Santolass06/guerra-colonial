@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { dictionaryEntry, dictionaryKeys } from '../src/i18n';
-import { EN_BRIEFINGS, EN_ENDINGS, EN_REQUESTS, EN_ROLES, EN_SCENES, EN_SUCCESSORS, briefingInLang, endingInLang, inboxInLang, opInLang, requestInLang, requirementTextInLang, sceneInLang, successorInLang } from '../src/content/era1961/en';
+import { EN_BRIEFINGS, EN_ENDINGS, EN_OPERATIONS, EN_REQUESTS, EN_ROLES, EN_SCENES, EN_SUCCESSORS, briefingInLang, endingInLang, inboxInLang, opInLang, requestInLang, requirementTextInLang, sceneInLang, successorInLang } from '../src/content/era1961/en';
 import { SCENES } from '../src/content/era1961/scenes';
 import { OPERATIONS, requirementText } from '../src/content/era1961/operations';
 import { getEnding, SUCCESSORS } from '../src/content/era1961/endings';
@@ -86,6 +86,27 @@ describe('English narrative layer (phase 2)', () => {
         expect(req).toMatch(/Mobility|Occupation|Psychological action/);
       }
       expect(loc.op.id).toBe(op.id);
+    }
+  });
+
+  it.each(['', '   '])('falls back field-by-field for blank operation copy %j', (blank) => {
+    const op = OPERATIONS.find((candidate) => candidate.id === 'op_tridente')!;
+    const en = EN_OPERATIONS[op.id];
+    const original = { name: en.name, blurb: en.blurb, note: en.note };
+    en.name = blank;
+    en.blurb = blank;
+    en.note = blank;
+    try {
+      expect(opInLang(op, 'en')).toMatchObject({
+        name: op.name,
+        blurb: op.blurb,
+        note: op.note,
+        translated: false,
+      });
+    } finally {
+      en.name = original.name;
+      en.blurb = original.blurb;
+      en.note = original.note;
     }
   });
 

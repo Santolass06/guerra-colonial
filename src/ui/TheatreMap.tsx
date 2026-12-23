@@ -22,6 +22,7 @@ import {
   type VisibleMapSet,
   type WeightedRect,
 } from './theatreMapGeometry';
+import { theatreMapInLang } from '../content/era1961/enTheatre';
 import './theatreMap.css';
 
 export const THEATRE_MAP_COPY = {
@@ -46,6 +47,7 @@ export const THEATRE_MAP_COPY = {
     keyMar: 'Mar',
     keyAr: 'Ar',
     activePoints: 'Pontos activos no mapa',
+    schematicNote: 'Esquema · sem escala',
   },
   en: {
     situationLabel: 'What is happening on this map',
@@ -68,6 +70,7 @@ export const THEATRE_MAP_COPY = {
     keyMar: 'Sea',
     keyAr: 'Air',
     activePoints: 'Active points on the map',
+    schematicNote: 'Schematic · not to scale',
   },
 } as const;
 
@@ -144,7 +147,7 @@ function Annotation({ a }: { a: TheatreMapAnnotation }) {
 }
 
 export function TheatreMap({
-  map,
+  map: rawMap,
   visible,
   camera: cameraProp,
   callouts = [],
@@ -154,6 +157,7 @@ export function TheatreMap({
   testId,
 }: TheatreMapProps) {
   const copy = THEATRE_MAP_COPY[lang];
+  const { map } = theatreMapInLang(rawMap, lang);
   const camera = cameraProp ?? WORLD_RECT;
   const projected = projectMapToRoot(map, camera);
   const inset = map.inset && projected.inset
@@ -421,7 +425,7 @@ export function TheatreMap({
             </text>
           )}
           <text x={cartoucheRect.x + 13} y={cartoucheRect.y + 66} className="theatre-cartouche-note">
-            {map.cartouche?.note ?? 'Esquema · sem escala'}
+            {map.cartouche?.note ?? copy.schematicNote}
           </text>
           <line x1={cartoucheRect.x + 13} y1={cartoucheRect.y + 76} x2={cartoucheRect.x + CARTOUCHE_W - 13} y2={cartoucheRect.y + 76} className="theatre-cartouche-rule" />
           <text x={cartoucheRect.x + 13} y={cartoucheRect.y + 95} className="theatre-cartouche-key-title">

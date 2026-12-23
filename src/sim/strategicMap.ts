@@ -1,7 +1,8 @@
-import type { GameState, OpGrade, TheatreId, TheatreState } from './types';
+import { hasText, type GameState, type OpGrade, type TheatreId, type TheatreState } from './types';
 import { theatreProfileFor } from '../content/era1961/theatre';
 import { EN_OPERATIONS } from '../content/era1961/en';
 import { MAP_MARKERS } from '../content/era1961/mapMarkers';
+import { theatreNameForTurn } from './theatreNames';
 
 export type MapLayer = 'estado' | 'guerrilha' | 'apoio' | 'decisoes';
 export type Band = 'alto' | 'medio' | 'baixo';
@@ -31,6 +32,7 @@ export interface OpSummary {
   opId: string;
   namePt: string;
   nameEn: string;
+  nameEnFallback: boolean;
   theatre: TheatreId;
   phaseIndex: number;
   phaseCount: number;
@@ -59,9 +61,11 @@ export interface MapTextSection {
 }
 
 export interface StrategicMapModel {
+  turn: number;
   theatres: Record<TheatreId, TheatreMapView>;
   lisboa: { markers: MapMarker[] };
   textAlternative: MapTextSection[];
+  operationNameFallback: boolean;
 }
 
 export const MAP_BANDS = {
@@ -174,12 +178,15 @@ function collectOperations(state: GameState): Record<TheatreId, OpSummary[]> {
   for (const [opId, progress] of entries) {
     const profile = theatreProfileFor(opId);
     if (!profile) continue;
+    const enName = EN_OPERATIONS[opId]?.name;
+    const nameEnFallback = !hasText(enName);
     const phaseCount = profile.phases.length;
     const phaseIndex = Math.max(0, Math.min(progress.phaseIndex, phaseCount));
     byTheatre[profile.theatre].push({
       opId,
       namePt: profile.name,
-      nameEn: EN_OPERATIONS[opId]?.name ?? profile.name,
+      nameEn: hasText(enName) ? enName : profile.name,
+      nameEnFallback,
       theatre: profile.theatre,
       phaseIndex,
       phaseCount,
@@ -263,12 +270,11 @@ function operationLine(op: OpSummary): { pt: string; en: string } {
   };
 }
 
-function theatreSection(view: TheatreMapView): MapTextSection {
-  const name = view.id === 'guine'
-    ? { pt: 'Guiné', en: 'Guinea-Bissau' }
-    : view.id === 'mocambique'
-      ? { pt: 'Moçambique', en: 'Mozambique' }
-      : { pt: 'Angola', en: 'Angola' };
+function theatreSection(view: TheatreMapView, turn: number): MapTextSection {
+  const name = {
+    pt: theatreNameForTurn(view.id, 'pt', turn),
+    en: theatreNameForTurn(view.id, 'en', turn),
+  };
   const lines: { pt: string; en: string }[] = [
     {
       pt: `Estado: ${BAND_LABELS.estado[view.presence.band].pt} · ${view.presence.value}`,
@@ -356,12 +362,18 @@ export function deriveStrategicMap(state: GameState): StrategicMapModel {
     lisboaMarkers.push(markerFromRegistry(def));
   }
 
+  const operationNameFallback = Object.values(theatres).some((view) =>
+    view.operations.some((op) => op.nameEnFallback),
+  );
+
   return {
+    turn: state.turn,
     theatres,
     lisboa: { markers: lisboaMarkers },
     textAlternative: [
       lisboaSection(lisboaMarkers),
-      ...THEATRE_IDS.map((id) => theatreSection(theatres[id])),
+      ...THEATRE_IDS.map((id) => theatreSection(theatres[id], state.turn)),
     ],
+    operationNameFallback,
   };
 }

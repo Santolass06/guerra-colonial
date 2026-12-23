@@ -168,7 +168,7 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
         {
           kind: 'speech',
           speaker: 'General Kaúlza de Arriaga',
-          role: 'Comandante-Chefe · Moçambique',
+          role: 'Comandante-Chefe · Moçambique · diálogo ficcional',
           portrait: 'kaulza',
           text: 'Senhor Presidente, desta vez não vamos atrás de emboscadas: vamos fechar o planalto e apertar o nó até ao fim. Se a FRELIMO aceitar a batalha, destrói-se; se fugir, perde as bases e o povo. O Mundo vai ver que Portugal ainda sabe ganhar no mato.',
         },
@@ -195,7 +195,7 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
         {
           kind: 'speech',
           speaker: 'General Kaúlza de Arriaga',
-          role: 'Comandante-Chefe · Moçambique',
+          role: 'Comandante-Chefe · Moçambique · diálogo ficcional',
           portrait: 'kaulza',
           text: 'Senhor Presidente, desta vez não vamos atrás de emboscadas: vamos fechar o planalto e apertar o nó até ao fim. Se a FRELIMO aceitar a batalha, destrói-se; se fugir, perde as bases e o povo. O Mundo vai ver que Portugal ainda sabe ganhar no mato.',
         },
@@ -223,7 +223,7 @@ export const NO_GORDIO_PROFILE: OperationProfile = {
           pointId: 'tete',
           kind: 'fonte',
           textPt: 'Ministro do Ultramar: «êxito momentâneo»; críticos: cercou-se um vazio e empurrou-se a FRELIMO para Tete.',
-          textEn: 'Overseas Minister: “momentary success”; critics: an empty space was encircled and FRELIMO pushed into Tete.',
+          textEn: 'Overseas Minister: «êxito momentâneo»; critics: an empty space was encircled and FRELIMO pushed into Tete.',
           sourceRef: 'research/history/2026-12-16-operations-dossier.md §4.13',
         },
       ] },

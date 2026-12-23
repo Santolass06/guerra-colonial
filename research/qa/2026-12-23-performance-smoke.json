@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-23T17:25:01.970Z",
+  "generatedAt": "2026-12-23T22:01:45.721Z",
   "provenance": {
-    "baselineGitHead": "4311805c19d970c1c92f48500286ba60aedccd1d",
+    "baselineGitHead": "eca2927957f263786293b36af80ffa75f33191c5",
     "workingTreeDirty": true,
     "measuredCode": "existing production dist/ served as-is by vite preview; dist not rebuilt by this script",
-    "telemetryLog": "/tmp/guerra-performance-smoke/telemetry-2557814.jsonl"
+    "telemetryLog": "/tmp/guerra-performance-smoke/telemetry-1337559.jsonl"
   },
   "method": {
     "server": "vite preview of the existing production dist/ bound to 127.0.0.1 port 0 (ephemeral), logLevel silent; browser and server always closed in finally",
@@ -112,10 +112,10 @@
         "sha256": "c4c6e01407314ef68b9ca1a7981c5bf941e8b43aca3d0279142e5d952a132120"
       },
       {
-        "file": "dist/assets/index-CITU-qDB.js",
-        "rawBytes": 1982376,
-        "gzipBytes": 576770,
-        "sha256": "c40a703e8a73fe853352209497b5cd1bf5a5857962b5851d6ca85d97f3b42ea8"
+        "file": "dist/assets/index-D6WdpU2P.js",
+        "rawBytes": 2181870,
+        "gzipBytes": 637539,
+        "sha256": "6c954f23da24625cc8bcf19363416a60e952efa41e95a893936f39c8a4564759"
       },
       {
         "file": "dist/assets/playfair-display-latin-700-normal-Bc_1Q1cG.woff",
@@ -169,7 +169,7 @@
         "file": "dist/index.html",
         "rawBytes": 1102,
         "gzipBytes": 516,
-        "sha256": "fb3aa873e63718608f25a8c347372d7c20b860db8680e374ca42ec6644a824fa"
+        "sha256": "d3dc812c003e5c56f2390e4d0258b54c7f9647a2cc10a85297fd6c149841d802"
       },
       {
         "file": "dist/places/bissau.jpg",
@@ -540,56 +540,56 @@
         "sha256": "c4c6e01407314ef68b9ca1a7981c5bf941e8b43aca3d0279142e5d952a132120"
       },
       {
-        "file": "dist/assets/index-CITU-qDB.js",
-        "rawBytes": 1982376,
-        "gzipBytes": 576770,
-        "sha256": "c40a703e8a73fe853352209497b5cd1bf5a5857962b5851d6ca85d97f3b42ea8"
+        "file": "dist/assets/index-D6WdpU2P.js",
+        "rawBytes": 2181870,
+        "gzipBytes": 637539,
+        "sha256": "6c954f23da24625cc8bcf19363416a60e952efa41e95a893936f39c8a4564759"
       }
     ],
-    "totalRawBytes": 2117718,
-    "totalGzipBytes": 600751,
-    "servedTotalRawBytes": 7252712,
-    "servedTotalGzipBytes": 4819906,
-    "manifestSha256": "7aa3fb16584fe49b6f20713c834ea7698e0f117ad341d53df13c212700b9d395"
+    "totalRawBytes": 2317212,
+    "totalGzipBytes": 661520,
+    "servedTotalRawBytes": 7452206,
+    "servedTotalGzipBytes": 4880675,
+    "manifestSha256": "027d7a56f03918791494c444fd6918ca87e7dad7add6825a4706365c1d5ee61c"
   },
   "coldStarts": [
     {
       "context": 1,
-      "ms": 267.15
+      "ms": 255.43
     },
     {
       "context": 2,
-      "ms": 253.89
+      "ms": 234.78
     },
     {
       "context": 3,
-      "ms": 239.27
+      "ms": 239.38
     }
   ],
   "actions": {
     "settingsOpen": [
       {
         "sample": 1,
-        "ms": 77.14
+        "ms": 81.38
       },
       {
         "sample": 2,
-        "ms": 8.38
+        "ms": 7.97
       },
       {
         "sample": 3,
-        "ms": 7.78
+        "ms": 6.44
       },
       {
         "sample": 4,
-        "ms": 9.16
+        "ms": 12.22
       },
       {
         "sample": 5,
-        "ms": 6.16
+        "ms": 8.08
       }
     ],
-    "startToPrologueMs": 20.51
+    "startToPrologueMs": 16.66
   },
   "consoleErrors": [],
   "limitations": [
@@ -611,15 +611,15 @@
     },
     "coldStart": {
       "count": 3,
-      "minMs": 239.27,
-      "maxMs": 267.15,
-      "meanMs": 253.43666666666664
+      "minMs": 234.78,
+      "maxMs": 255.43,
+      "meanMs": 243.1966666666667
     },
     "actionResponse": {
       "count": 6,
-      "minMs": 6.16,
-      "maxMs": 77.14,
-      "meanMs": 21.521666666666665
+      "minMs": 6.44,
+      "maxMs": 81.38,
+      "meanMs": 22.125
     },
     "consoleErrorCount": 0,
     "violations": []

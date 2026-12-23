@@ -114,19 +114,19 @@ function QuarterDeltas({ turn, deltas }: { turn: number; deltas: JournalDeltas }
         <>
           <li className={`rail-delta ${deltas.angola.controlo >= 0 ? 'is-pos' : 'is-neg'}`} data-rail-delta="angola-controlo">
             <span>
-              {t('br.controlo')} · {journalTheatreName('angola', lang)}
+              {t('br.controlo')} · {journalTheatreName('angola', lang, turn)}
             </span>
             <strong>{signed(deltas.angola.controlo)}</strong>
           </li>
           <li className={`rail-delta ${deltas.angola.guerrilha <= 0 ? 'is-pos' : 'is-neg'}`} data-rail-delta="angola-guerrilha">
             <span>
-              {t('br.guerrilha')} · {journalTheatreName('angola', lang)}
+              {t('br.guerrilha')} · {journalTheatreName('angola', lang, turn)}
             </span>
             <strong>{signed(deltas.angola.guerrilha)}</strong>
           </li>
           <li className={`rail-delta ${deltas.angola.apoio >= 0 ? 'is-pos' : 'is-neg'}`} data-rail-delta="angola-apoio">
             <span>
-              {t('br.apoio')} · {journalTheatreName('angola', lang)}
+              {t('br.apoio')} · {journalTheatreName('angola', lang, turn)}
             </span>
             <strong>{signed(deltas.angola.apoio)}</strong>
           </li>
@@ -340,7 +340,7 @@ function RailSituation({ state }: { state: GameState }) {
 }
 
 export function ViewRail({ state, onOpenJournal }: ViewRailProps) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const [tab, setTab] = useState<RailTab>('diario');
   const [mapOpen, setMapOpen] = useState(false);
   const model = useMemo(() => deriveStrategicMap(state), [state]);
@@ -361,6 +361,9 @@ export function ViewRail({ state, onOpenJournal }: ViewRailProps) {
 
   return (
     <aside className="view-rail" data-testid="view-rail" aria-label={t('rail.label')}>
+      {lang === 'en' && model.operationNameFallback && tab !== 'mapa' && (
+        <p className="i18n-note" data-testid="en-note">{t('th.enNote')}</p>
+      )}
       <div className="rail-tabs" role="tablist" aria-label={t('rail.tabs')}>
         {TAB_ORDER.map((id, index) => (
           <button

@@ -483,12 +483,14 @@ describe('operation markers and summaries', () => {
     expect(model.theatres.guine.operations.map((op) => op.opId)).toEqual(['op_tridente', 'op_mar_verde']);
     expect(model.theatres.mocambique.operations.map((op) => op.opId)).toEqual(['op_aguia']);
     expect(model.theatres.angola.operations).toEqual([]);
+    expect(model.operationNameFallback).toBe(false);
 
     const tridente = model.theatres.guine.operations.find((op) => op.opId === 'op_tridente')!;
     expect(tridente).toEqual({
       opId: 'op_tridente',
       namePt: tridenteProfile.name,
       nameEn: EN_OPERATIONS.op_tridente.name,
+      nameEnFallback: false,
       theatre: 'guine',
       phaseIndex: tridenteProfile.phases.length,
       phaseCount: tridenteProfile.phases.length,
@@ -547,6 +549,30 @@ describe('operation markers and summaries', () => {
     expect(guineSection.lines.some((line) => line.pt.includes(tridenteProfile.name) && line.pt.includes('Fase'))).toBe(true);
     expect(guineSection.lines.some((line) => line.en.includes(EN_OPERATIONS.op_tridente.name) && line.en.includes('Phase'))).toBe(true);
     expect(deriveStrategicMap(state)).toEqual(model);
+  });
+
+  it.each(['', '   '])('falls back to the PT operation name throughout the model for blank EN value %j', (blank) => {
+    const profile = theatreProfileFor('op_tridente')!;
+    const en = EN_OPERATIONS.op_tridente;
+    const originalEn = en.name;
+    en.name = blank;
+    try {
+      const state: GameState = {
+        ...createInitialState(),
+        operationProgress: { op_tridente: progressFor('op_tridente', { startedTurn: 9 }) },
+      };
+      const model = deriveStrategicMap(state);
+      const summary = model.theatres.guine.operations.find((op) => op.opId === 'op_tridente')!;
+      expect(summary.nameEn).toBe(profile.name);
+      expect(summary.nameEnFallback).toBe(true);
+      expect(model.operationNameFallback).toBe(true);
+      const marker = model.theatres.guine.markers.find((item) => item.id === 'operacao:op_tridente')!;
+      expect(marker.labelEn).toContain(profile.name);
+      const section = model.textAlternative.find((item) => item.id === 'guine')!;
+      expect(section.lines.some((line) => line.en.includes(profile.name) && line.en.includes('Phase'))).toBe(true);
+    } finally {
+      en.name = originalEn;
+    }
   });
 
   it('handles reversed operationProgress insertion order deterministically and keeps all marker text bilingual', () => {

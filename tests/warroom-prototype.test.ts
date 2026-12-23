@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { createInitialState } from '../src/sim/engine';
 import { requestsForTurn } from '../src/content/era1961/requests';
-import { requestInLang } from '../src/content/era1961/en';
+import { EN_OPERATIONS, requestInLang } from '../src/content/era1961/en';
+import { OPERATIONS } from '../src/content/era1961/operations';
 import type { GameState } from '../src/sim/types';
 import { I18nProvider } from '../src/i18n';
 import { WarRoom } from '../src/ui/WarRoom';
@@ -168,6 +169,25 @@ describe('WarRoom prototype — compact mix and Angola panel', () => {
     expect(summary).toContain('Controlo');
     expect(summary).toContain('Guerrilha');
     expect(summary).toContain('Apoio');
+  });
+});
+
+describe('WarRoom operation localisation fallback', () => {
+  it.each(['', '   '])('renders PT name and blurb for blank EN operation copy %j', (blank) => {
+    const op = OPERATIONS.find((candidate) => candidate.id === 'op_tridente')!;
+    const en = EN_OPERATIONS[op.id];
+    const original = { name: en.name, blurb: en.blurb };
+    en.name = blank;
+    en.blurb = blank;
+    try {
+      const html = warRoomHtml(9, 'en');
+      expect(html).toContain(`<strong>${op.name}</strong>`);
+      expect(html).toContain(`<p>${op.blurb}</p>`);
+      expect(html).toContain('data-testid="en-note"');
+    } finally {
+      en.name = original.name;
+      en.blurb = original.blurb;
+    }
   });
 });
 

@@ -12,6 +12,7 @@ import { PREC_START_TURN } from './engine';
 import { TURN_INFO } from '../content/era1961/briefings';
 import { REQUESTS, requestById } from '../content/era1961/requests';
 import { requestInLang } from '../content/era1961/en';
+import { theatreReportTextInLang } from '../content/era1961/enTheatreReport';
 import { ERA1961_SENTIMENTS } from '../content/era1961/sentiments';
 import { ERA1974_SENTIMENTS } from '../content/era1974/sentiments';
 import { SENTIMENT_BANDS, sentimentBand, type SentimentBand } from './sentiments';
@@ -24,6 +25,7 @@ import {
   type Band,
   type OpSummary,
 } from './strategicMap';
+import { theatreNameForTurn } from './theatreNames';
 
 export const JOURNAL_PANEL_ID = 'decision-journal';
 
@@ -46,6 +48,7 @@ export interface JournalTurn {
   periodLabel: string;
   scenes: HistoryEntry[];
   requests: JournalRequestAnswer[];
+  operations: JournalOperationEntry[];
   impact: JournalImpact;
   warnings: string[];
   hasReport: boolean;
@@ -85,6 +88,7 @@ export interface JournalOperationEntry {
   opId: string;
   theatre: TheatreId;
   name: string;
+  nameEnFallback: boolean;
   phaseIndex: number;
   phaseCount: number;
   phaseLabel: string;
@@ -190,11 +194,7 @@ export function meterBand(value: number): MeterBand {
   return 'mid';
 }
 
-export function journalTheatreName(id: TheatreId, lang: Lang): string {
-  if (id === 'angola') return 'Angola';
-  if (id === 'guine') return lang === 'en' ? 'Guinea-Bissau' : 'Guiné';
-  return lang === 'en' ? 'Mozambique' : 'Moçambique';
-}
+export const journalTheatreName = theatreNameForTurn;
 
 export function journalSentiments(state: GameState, lang: Lang): JournalSentimentRow[] {
   const config = state.turn >= PREC_START_TURN ? ERA1974_SENTIMENTS : ERA1961_SENTIMENTS;
@@ -214,6 +214,10 @@ export function journalSentiments(state: GameState, lang: Lang): JournalSentimen
 
 function emptyImpact(): JournalImpact {
   return { meters: [], reservas: 0, angola: null };
+}
+
+function reportWarningsInLang(report: TurnReport | undefined, lang: Lang): string[] {
+  return (report?.warnings ?? []).map((warning) => theatreReportTextInLang(warning, lang).text);
 }
 
 function impactFromReport(report: TurnReport | undefined): JournalImpact {
@@ -291,6 +295,7 @@ function operationEntryFor(op: OpSummary, lang: Lang): JournalOperationEntry {
     opId: op.opId,
     theatre: op.theatre,
     name: lang === 'en' ? op.nameEn : op.namePt,
+    nameEnFallback: op.nameEnFallback,
     phaseIndex: op.phaseIndex,
     phaseCount: op.phaseCount,
     phaseLabel: lang === 'en' ? `Phase ${op.phaseIndex}/${op.phaseCount}` : `Fase ${op.phaseIndex}/${op.phaseCount}`,
@@ -303,6 +308,24 @@ function operationEntryFor(op: OpSummary, lang: Lang): JournalOperationEntry {
   };
 }
 
+function collectJournalOperations(
+  state: GameState,
+  lang: Lang,
+): { all: OpSummary[]; byTurn: Map<number, JournalOperationEntry[]> } {
+  const mapModel = deriveStrategicMap(state);
+  const all: OpSummary[] = [];
+  for (const id of THEATRE_ORDER) all.push(...mapModel.theatres[id].operations);
+  const byTurn = new Map<number, JournalOperationEntry[]>();
+  for (const summary of all) {
+    const progress = state.operationProgress[summary.opId];
+    const startedTurn = typeof progress.startedTurn === 'number' ? progress.startedTurn : state.turn;
+    const list = byTurn.get(startedTurn) ?? [];
+    list.push(operationEntryFor(summary, lang));
+    byTurn.set(startedTurn, list);
+  }
+  return { all, byTurn };
+}
+
 /** Groups recorded decisions (scene choices, answered requests, report impacts) by turn, newest first. */
 export function buildJournalTurns(state: GameState, lang: Lang): JournalTurn[] {
   const turnSet = new Set<number>();
@@ -310,6 +333,8 @@ export function buildJournalTurns(state: GameState, lang: Lang): JournalTurn[] {
   for (const report of state.reports) turnSet.add(report.turn);
   const answersByTurn = collectRequestAnswers(state, lang);
   for (const turn of answersByTurn.keys()) turnSet.add(turn);
+  const journalOperations = collectJournalOperations(state, lang);
+  for (const turn of journalOperations.byTurn.keys()) turnSet.add(turn);
   const reportByTurn = new Map(state.reports.map((report) => [report.turn, report]));
   return [...turnSet]
     .sort((a, b) => b - a)
@@ -320,8 +345,9 @@ export function buildJournalTurns(state: GameState, lang: Lang): JournalTurn[] {
         periodLabel: periodLabelFor(turn, report, lang),
         scenes: state.history.filter((entry) => entry.turn === turn),
         requests: answersByTurn.get(turn) ?? [],
+        operations: journalOperations.byTurn.get(turn) ?? [],
         impact: impactFromReport(report),
-        warnings: report?.warnings ?? [],
+        warnings: reportWarningsInLang(report, lang),
         hasReport: Boolean(report),
       };
     });
@@ -349,7 +375,7 @@ function buildStandings(state: GameState, lang: Lang, allOperations: OpSummary[]
     const supportBand = bandFor(theatre.apoio, 'apoio');
     return {
       id,
-      name: journalTheatreName(id, lang),
+      name: journalTheatreName(id, lang, state.turn),
       controlo,
       guerrilha,
       apoio,
@@ -379,21 +405,9 @@ export function buildJournal(
   for (const report of state.reports) turnSet.add(report.turn);
   for (const turn of answersByTurn.keys()) turnSet.add(turn);
 
-  const mapModel = deriveStrategicMap(state);
-  const allOperations: OpSummary[] = [];
-  for (const id of THEATRE_ORDER) allOperations.push(...mapModel.theatres[id].operations);
-  const operationById = new Map(allOperations.map((op) => [op.opId, op]));
-
-  const operationsByTurn = new Map<number, OpSummary[]>();
-  for (const [opId, progress] of Object.entries(state.operationProgress ?? {})) {
-    const summary = operationById.get(opId);
-    if (!summary) continue;
-    const startedTurn = typeof progress.startedTurn === 'number' ? progress.startedTurn : state.turn;
-    turnSet.add(startedTurn);
-    const list = operationsByTurn.get(startedTurn) ?? [];
-    list.push(summary);
-    operationsByTurn.set(startedTurn, list);
-  }
+  const journalOperations = collectJournalOperations(state, lang);
+  const allOperations = journalOperations.all;
+  for (const turn of journalOperations.byTurn.keys()) turnSet.add(turn);
 
   if (state.turn >= 0 || turnSet.size > 0) turnSet.add(state.turn);
   const reportByTurn = new Map(state.reports.map((report) => [report.turn, report]));
@@ -417,10 +431,8 @@ export function buildJournal(
           costLabel: costLabelFor(answer.cost, lang),
         });
       }
-      for (const op of operationsByTurn.get(turn) ?? []) {
-        entries.push(operationEntryFor(op, lang));
-      }
-      const warnings = report ? [...report.warnings] : [];
+      entries.push(...(journalOperations.byTurn.get(turn) ?? []));
+      const warnings = reportWarningsInLang(report, lang);
       for (const warning of warnings) entries.push({ kind: 'aviso', text: warning });
       return {
         turn,
