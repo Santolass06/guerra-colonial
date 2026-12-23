@@ -1,7 +1,7 @@
 # Core-closure cycle 4 — interactive theatre map and cue-advance trust (2026-12-22)
 
 **Branch:** `core-closure-prototype` · **Baseline:** cycle-3 product `e8ccb9e` / docs `03b1527`
-**Status:** locally verified prototype; independent review **SHIP**; CEO playtest/taste and core-closure sign-off remain pending. **No push.**
+**Status:** local product checkpoint `f547a8f84731197894292837745b3fa16282703d`; independent review **SHIP**; CEO playtest/taste and core-closure sign-off remain pending. **No push.**
 
 ## 1. Scope
 

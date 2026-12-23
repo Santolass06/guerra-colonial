@@ -1,6 +1,6 @@
 # Studio context — Guerra Colonial game (working title: 1961 · O Ano Horrível)
 
-Updated: 2026-12-22 (core-closure cycle-4 theatre-map verified working tree; see the newest block at the end of this file). Read this first after any context loss.
+Updated: 2026-12-22 (core-closure cycle-4 product checkpoint `f547a8f`; see the newest block at the end of this file). Read this first after any context loss.
 
 ## What we are building
 A standalone 2D PC game fusing **HOI4** (strategy: resourcing, planning, employing forces, plausible deep alt-history, multi-era structure) with **Suzerain** (well-written unfolding story, hard choices, no happy path, budget, corruption, private life, diplomacy, consequences). First era: **Portuguese Colonial War, 1961–74**.
@@ -261,7 +261,7 @@ D1 era order (Colonial War first) · D2 first seat PM Lisbon 1961–74, slice 19
 
 ## 2026-12-22 — core-closure cycle 4: interactive theatre map + cue-advance trust
 
-- **Branch/state:** `core-closure-prototype`, verified working tree from docs checkpoint `03b1527`; **no push authorised**. Evidence: `research/qa/2026-12-22-core-closure-cycle-4-theatre-map.md`; independent map/advance review **SHIP**.
+- **Branch/state:** `core-closure-prototype`; the complete cycle-4 product diff is committed locally at **`f547a8f84731197894292837745b3fa16282703d`** from docs checkpoint `03b1527`, with **no push authorised**. Evidence: `research/qa/2026-12-22-core-closure-cycle-4-theatre-map.md`; independent map/advance review **SHIP**.
 - **Map:** nested geographic camera with root-space annotations, points, labels, mobile pins, callouts and insets; shared inline/expanded drag, wheel and keyboard input; stable current-phase framing, onscreen filtering, measured expanded drag and independent map/legend scrolling. Historical map/profile data and preparation mechanics are unchanged.
 - **Visual fixes:** the southern/Conacri inset now uses root projection; `.theatre-legend-text` prevents mid-word breaks; the expanded header wraps and its title shrinks so «Fechar mapa» remains visible and hit-testable at mobile 200%.
 - **Cue advance:** the reproduced 450 ms cross-cue timestamp guard dropped a legitimate Continue 348 ms after Nó Górdio. Shared `theatreCueIdentity` now makes same-identity activation idempotent and accepts every distinct new cue immediately, without time/detail heuristics. A double-click landing on a different cue can count as two cue actions; cross-cue double-click suppression is not claimed.
