@@ -6,12 +6,11 @@ import { requestsForTurn } from '../../src/content/era1961/requests';
 import { PREC_SCENES } from '../../src/content/era1974/scenes';
 import { PREC_REQUESTS } from '../../src/content/era1974/requests';
 import { PREC_ALT_SCENES } from '../../src/content/era1974/altEvents';
-import { applyFlagsResolvingPrecConflicts, precFlagConflictGroups } from '../../src/content/era1974/flags';
-import { computePrecEndingId, getPrecEnding, PREC_ENDING_IDS } from '../../src/content/era1974/endings';
-import { getEnding } from '../../src/content/era1961/endings';
+import { precFlagConflictGroups } from '../../src/content/era1974/flags';
+import { computePrecEndingId, getPrecEnding } from '../../src/content/era1974/endings';
 import type { GameState, Orders } from '../../src/sim/types';
 import { isValidGameState } from '../../src/sim/persist';
-import { runRandom } from './playthrough';
+import { runRandom } from './random-playthrough';
 import { runProfile } from './engine-runner';
 import { arrivalProfile, MODERATE_PREC_ANSWERS, MODERATE_PREC_PICKS } from './profiles';
 
@@ -109,11 +108,6 @@ log('direct last-wins check done');
 interface PairResult { turn: number; scenes: Record<string, string>; requests: Record<string, string>; flags: Record<string, string | number | boolean>; ending: string; report: string; seeds: string; ok: boolean; notes: string[]; }
 const pairResults: PairResult[] = [];
 
-function flagsOf(state: GameState): Record<string, string | number | boolean> {
-  const out: Record<string, string | number | boolean> = {};
-  for (const [k, v] of Object.entries(state.flags)) if (k !== 'ans_' && !k.startsWith('ans_') && k !== 'precAtivo' && k !== 'precChegada' && !k.startsWith('precConstituicao') && false) out[k] = v;
-  return out;
-}
 function checkFamilyClean(state: GameState): boolean {
   for (let gi = 0; gi < groups.length; gi++) {
     const activeSides = groups[gi].map((side, si) => ({ si, any: side.some((fl) => state.flags[fl] === true) })).filter((x) => x.any);
@@ -185,7 +179,7 @@ function testPair(turn: number, scenePicks: Record<string, string>, requestPicks
 }
 
 log('\n=== CONTRADICTORY SCENE+REQUEST PAIRS ===');
-const rep = (label: string, r: PairResult) => log(`${r.ok ? 'OK ' : 'BAD'} ${label} -> ending=${r.ending} flags=${JSON.stringify(Object.fromEntries(Object.entries(r.flags).filter(([k, v]) => !k.startsWith('ans_') && k !== 'precAtivo' && k !== 'precChegada')))} ${r.notes.join(' | ')}`);
+const rep = (label: string, r: PairResult) => log(`${r.ok ? 'OK ' : 'BAD'} ${label} -> ending=${r.ending} flags=${JSON.stringify(Object.fromEntries(Object.entries(r.flags).filter(([k]) => !k.startsWith('ans_') && k !== 'precAtivo' && k !== 'precChegada')))} ${r.notes.join(' | ')}`);
 
 rep('t32 integrar + request campos', testPair(32, { p32_descolonizacao: 'integrar' }, { req_prec_retornados: 'campos' }, { contains: ['centros de triagem e campos temporários'], absent: ['centros de acolhimento'], seedContains: ['campos temporários'], seedAbsent: ['plano nacional'] }));
 rep('t32 campos + request acolher', testPair(32, { p32_descolonizacao: 'aquartelar' }, { req_prec_retornados: 'acolher' }, { contains: ['centros de acolhimento'], absent: ['centros de triagem'], seedContains: ['plano nacional'], seedAbsent: ['campos temporários'] }));
@@ -369,9 +363,6 @@ for (let seed = 1; seed <= N; seed++) {
   flipEndingDist[r.final] = (flipEndingDist[r.final] ?? 0) + 1;
   if (r.final === 'ordem-conservadora') ordemTotal++;
 }
-const rand = runRandom(1);
-void rand;
-// count via constConservadora across same random states? use runRandom again
 for (let seed = 1; seed <= N; seed++) {
   const r = runRandom(seed);
   if (r.state.turn >= PREC_START_TURN && r.state.flags.precChegada !== undefined && r.state.flags.precConstituicaoConservadora === true && r.ending === 'ordem-conservadora') ordemFromConservadora++;

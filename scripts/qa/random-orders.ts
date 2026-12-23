@@ -13,6 +13,10 @@ export function randomInt(rng: () => number, maxInclusive: number): number {
   return Math.floor(rng() * (maxInclusive + 1));
 }
 
+export function isBudgetConsciousSeed(seed: number): boolean {
+  return seed % 7 !== 0;
+}
+
 export function randomShares(rng: () => number, keys: readonly string[]): Record<string, number> {
   const cuts: number[] = [];
   for (let i = 0; i < keys.length - 1; i++) cuts.push(randomInt(rng, 20));
@@ -48,7 +52,7 @@ export function randomOrdersFor(s: GameState, rng: () => number, seed: number): 
     ),
   );
   o.contingente = prefCont;
-  const budgetConscious = seed % 7 !== 0;
+  const budgetConscious = isBudgetConsciousSeed(seed);
   if (budgetConscious) {
     const upkeepBudget = baseNet(s) - 100;
     let guard = 0;

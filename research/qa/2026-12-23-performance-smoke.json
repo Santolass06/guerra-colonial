@@ -1,0 +1,627 @@
+{
+  "generatedAt": "2026-12-23T17:12:54.024Z",
+  "provenance": {
+    "baselineGitHead": "40521a6413feb420d7b4ea9fa34472615a878265",
+    "workingTreeDirty": true,
+    "measuredCode": "existing production dist/ served as-is by vite preview; dist not rebuilt by this script",
+    "telemetryLog": "/tmp/guerra-performance-smoke/telemetry-2438827.jsonl"
+  },
+  "method": {
+    "server": "vite preview of the existing production dist/ bound to 127.0.0.1 port 0 (ephemeral), logLevel silent; browser and server always closed in finally",
+    "coldStartScope": "performance.now() around page.goto(baseUrl, { waitUntil: \"commit\" }) plus waitForSelector(\".start-screen h1\", { state: \"visible\" }), each sample in a fresh browser context; browser launch, context creation and preview startup happen before the timer and are excluded; visible is the Playwright state (non-empty bounding box, visibility not hidden, opacity ignored), so the 0.8 s fadeUp entrance animation on .start-inner is still running when the h1 counts as visible",
+    "actionScope": "performance.now() from real mouse-event dispatch (page.mouse.click at the target center, coordinates read untimed via locator.boundingBox) until waitForSelector visible, so samples include CDP input dispatch, the page handler and render, and detection polling, but exclude Playwright actionability pre-checks, which run before the action is dispatched; before the first timed sample the page is settled event-driven (document.fonts.ready plus every finite Web Animation in the .start-screen subtree awaited via animation.finished, no fixed sleeps) and each sample is preceded by an untimed two-frame bounding-box stability check, because actionability pre-checks otherwise count the 0.8 s fadeUp entrance animation on .start-inner, the webfont layout shift and first-click CDP round trips as pre-dispatch wait although a real user can click during the animation and in-page dispatch-to-modal measured 13-19 ms; settings sample = click [data-testid=\"start-settings\"] until .settings-modal visible (Playwright visible state: non-empty bounding box, visibility not hidden, opacity ignored, so the 0.2 s modal fadeIn is still running at detection; the visible wait proves the click landed on the target), then Escape close awaited untimed until .settings-modal detached between samples; final sample = click .start-actions .btn-primary (Novo Governo) until .prologue-screen visible; the first settings sample is the first user gesture of the page and therefore includes the one-time audio engine unlock (AudioContext + graph + cue scheduling) that openSettings runs before setSettingsOpen",
+    "quantization": "ms values rounded to 0.01 ms when recorded; thresholds evaluated on the recorded values",
+    "budgetsSource": "plan/quality-bar.md Technical layer: UI action to visual response under 100 ms; cold start under 5 s desktop; no console errors",
+    "distSizes": "rawBytes and gzipBytes (node:zlib gzipSync default compression) for every served dist file; bundleFiles and totalRawBytes/totalGzipBytes cover JS/CSS only, servedTotalRawBytes/servedTotalGzipBytes cover all files; sha256 per file and manifestSha256 over every sorted file:sha256 line, including index.html, fonts and images"
+  },
+  "environment": {
+    "browser": "chromium headless",
+    "chromiumVersion": "159.0.8154.112",
+    "playwrightVersion": "1.66.0",
+    "viteVersion": "7.3.8",
+    "platform": {
+      "name": "linux",
+      "arch": "x64",
+      "release": "7.3.10-5-omarchy"
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "locale": "pt-PT",
+      "deviceScaleFactor": 1
+    }
+  },
+  "distAssets": {
+    "files": [
+      {
+        "file": "dist/assets/barlow-condensed-latin-500-normal-BgYH2mbd.woff2",
+        "rawBytes": 21424,
+        "gzipBytes": 21452,
+        "sha256": "460f141ec8f6c9a1516bfd2bd9fe71656246d7a9d04a0955faf53158d8970c4c"
+      },
+      {
+        "file": "dist/assets/barlow-condensed-latin-500-normal-HIEiP5Ov.woff",
+        "rawBytes": 18600,
+        "gzipBytes": 18606,
+        "sha256": "a5c197a36d650b8bd6b153976aeb31f1ddd9e75f75e4165a6f3eb1e25f50ada6"
+      },
+      {
+        "file": "dist/assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff",
+        "rawBytes": 18892,
+        "gzipBytes": 18920,
+        "sha256": "02e9d2ca2e9af5d8dbdfd30c4a5aa59632205901e9045140b559a44d361d8a46"
+      },
+      {
+        "file": "dist/assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2",
+        "rawBytes": 22308,
+        "gzipBytes": 22336,
+        "sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66"
+      },
+      {
+        "file": "dist/assets/eb-garamond-latin-400-italic-CDFyLPXJ.woff",
+        "rawBytes": 30864,
+        "gzipBytes": 30875,
+        "sha256": "ee21466cc9fc9b46c76ccd9dc92eb23cfe91c39f1d625a60a894c8037ca657fb"
+      },
+      {
+        "file": "dist/assets/eb-garamond-latin-400-italic-DSEbMgZu.woff2",
+        "rawBytes": 25388,
+        "gzipBytes": 25416,
+        "sha256": "fc5851c4466e73bec048bb62d65f8abadf70d602816687e6d364214e35fa8abb"
+      },
+      {
+        "file": "dist/assets/eb-garamond-latin-400-normal-BCNrxLz_.woff2",
+        "rawBytes": 23820,
+        "gzipBytes": 23848,
+        "sha256": "912929dba0faab5e151849ea5e988adba3080ad6d2bcc4dbff27aa427896498d"
+      },
+      {
+        "file": "dist/assets/eb-garamond-latin-400-normal-maQnHeKB.woff",
+        "rawBytes": 28608,
+        "gzipBytes": 28619,
+        "sha256": "4667d9135a659b8fae5b5d74eac679150d12dd0e72196fc120f94c0d676568c5"
+      },
+      {
+        "file": "dist/assets/eb-garamond-latin-600-normal-DHwxsLHv.woff2",
+        "rawBytes": 25348,
+        "gzipBytes": 25376,
+        "sha256": "6a195b7e4f518d53813581f415d7956e02049dd2762b4b9a3af80d56b4257e28"
+      },
+      {
+        "file": "dist/assets/eb-garamond-latin-600-normal-xCe6GkOx.woff",
+        "rawBytes": 30400,
+        "gzipBytes": 30383,
+        "sha256": "f13dee5df7bc1212dd8d9229d0cceb6ba93ff4d51f9d52d8d791c02bfa9d3aba"
+      },
+      {
+        "file": "dist/assets/eb-garamond-latin-700-normal-D7LhwqnD.woff2",
+        "rawBytes": 25292,
+        "gzipBytes": 25310,
+        "sha256": "ae7cef029eea959654a474fbcaa2c202f205abfca29caaef62e9a0019c3c8370"
+      },
+      {
+        "file": "dist/assets/eb-garamond-latin-700-normal-DcHu0PDI.woff",
+        "rawBytes": 30100,
+        "gzipBytes": 30088,
+        "sha256": "c5cbbf64513025bc0e3c86edb0aa1b8f999c4a86f1690d0ea0ac475855626247"
+      },
+      {
+        "file": "dist/assets/index-BNj6Ys5i.css",
+        "rawBytes": 135342,
+        "gzipBytes": 23981,
+        "sha256": "c4c6e01407314ef68b9ca1a7981c5bf941e8b43aca3d0279142e5d952a132120"
+      },
+      {
+        "file": "dist/assets/index-CITU-qDB.js",
+        "rawBytes": 1982376,
+        "gzipBytes": 576770,
+        "sha256": "c40a703e8a73fe853352209497b5cd1bf5a5857962b5851d6ca85d97f3b42ea8"
+      },
+      {
+        "file": "dist/assets/playfair-display-latin-700-normal-Bc_1Q1cG.woff",
+        "rawBytes": 28296,
+        "gzipBytes": 28077,
+        "sha256": "648a046ddf99139a09b0ef25eb21890ea95c6323eead5285fdb4c9797a0bfc18"
+      },
+      {
+        "file": "dist/assets/playfair-display-latin-700-normal-CuDiGg7c.woff2",
+        "rawBytes": 23224,
+        "gzipBytes": 23155,
+        "sha256": "28453852ea165c47b5a941be00e418402e1407002ed87507f062a1e316328fe6"
+      },
+      {
+        "file": "dist/assets/playfair-display-latin-900-normal-DypQvTWf.woff",
+        "rawBytes": 27396,
+        "gzipBytes": 27122,
+        "sha256": "edf03b449abed72765d03468112a7e4f742fa407ee058226b21acf9d2c588f60"
+      },
+      {
+        "file": "dist/assets/playfair-display-latin-900-normal-oSb7_CWx.woff2",
+        "rawBytes": 22372,
+        "gzipBytes": 22311,
+        "sha256": "2772c56b28bec10f310634732b0554dd6cced8ad0f723bbdf73f6abc53829ad0"
+      },
+      {
+        "file": "dist/assets/social-preview-CQK4HlfA.png",
+        "rawBytes": 439320,
+        "gzipBytes": 439473,
+        "sha256": "dca54665d8f9096435fa3e8f511fbd06f07cc5ccbd31fe55fbff22714ff91500"
+      },
+      {
+        "file": "dist/assets/special-elite-latin-400-normal-BtSRmyJ6.woff",
+        "rawBytes": 63412,
+        "gzipBytes": 63368,
+        "sha256": "7df45f6160a8637988d6a8d436cce60d8a88c821a8a33b728c6f8eb468949cef"
+      },
+      {
+        "file": "dist/assets/special-elite-latin-400-normal-YjDd9tmf.woff2",
+        "rawBytes": 53296,
+        "gzipBytes": 53334,
+        "sha256": "770493d84cbb753cd0573d0f014550583138f40469d137e310d239593a1949d8"
+      },
+      {
+        "file": "dist/favicon.svg",
+        "rawBytes": 437,
+        "gzipBytes": 245,
+        "sha256": "2ae5db07d6f6a8d40e1d0487ca17970f799ca68d4a44859675dbceb8ef03d296"
+      },
+      {
+        "file": "dist/index.html",
+        "rawBytes": 1102,
+        "gzipBytes": 516,
+        "sha256": "fb3aa873e63718608f25a8c347372d7c20b860db8680e374ca42ec6644a824fa"
+      },
+      {
+        "file": "dist/places/bissau.jpg",
+        "rawBytes": 138493,
+        "gzipBytes": 138475,
+        "sha256": "e28c343846c26fff8c773ce369676b8fa14a7491f45ce2def906493cd00c972b"
+      },
+      {
+        "file": "dist/places/goa.jpg",
+        "rawBytes": 161353,
+        "gzipBytes": 161109,
+        "sha256": "7afffd30e52ac50ed1325e909d03e0f6278be087efe936c1c4721fdef5442b40"
+      },
+      {
+        "file": "dist/places/lisboa.jpg",
+        "rawBytes": 255970,
+        "gzipBytes": 255708,
+        "sha256": "78e8b8540054259cacf80237977debcfca425b75324441d738170ebe08b3f157"
+      },
+      {
+        "file": "dist/places/luanda.jpg",
+        "rawBytes": 178323,
+        "gzipBytes": 178267,
+        "sha256": "8a6ce049381cbfe26385beb90a177d7ab5b26c2af467b1b4b8690e5040a98773"
+      },
+      {
+        "file": "dist/places/maputo.jpg",
+        "rawBytes": 148344,
+        "gzipBytes": 147122,
+        "sha256": "0425399e88c9296200b9f998978266e3ed3c62f81f886aaee0670ab5173f2bc1"
+      },
+      {
+        "file": "dist/places/pide-carimbo.png",
+        "rawBytes": 320155,
+        "gzipBytes": 319715,
+        "sha256": "f29182d767a2f792be611536cb159696c437dee4f311ff8b337d26ca951188e3"
+      },
+      {
+        "file": "dist/portraits/cabral.jpg",
+        "rawBytes": 98926,
+        "gzipBytes": 98979,
+        "sha256": "6572866d5a244430bcb63a6589262c3c0ef97140509e2b196e39960998f02c27"
+      },
+      {
+        "file": "dist/portraits/caetano.jpg",
+        "rawBytes": 93545,
+        "gzipBytes": 93488,
+        "sha256": "69d86c69863673bae50c3625746c4771bb8c1464b14384e1b9c7a53114c48e48"
+      },
+      {
+        "file": "dist/portraits/calvao.jpg",
+        "rawBytes": 59597,
+        "gzipBytes": 59417,
+        "sha256": "9a44764c72df1e64c2924aa3ab88b38e16e31eacb4f2582ba81814b3569b0051"
+      },
+      {
+        "file": "dist/portraits/delgado.jpg",
+        "rawBytes": 67699,
+        "gzipBytes": 67672,
+        "sha256": "fbe68b1fe12b868806e126461be182e7b8d0867c5410151bc99f752830b2ab6d"
+      },
+      {
+        "file": "dist/portraits/deslandes.jpg",
+        "rawBytes": 94655,
+        "gzipBytes": 94640,
+        "sha256": "e14c6de28852ffecdeda5aea34b1f6199b0408e38f04bb3d25595117a6542430"
+      },
+      {
+        "file": "dist/portraits/galvao.jpg",
+        "rawBytes": 166504,
+        "gzipBytes": 166577,
+        "sha256": "afefd93a28013c810b3894d622a53a335cf762356dbd5cc125ec3d102b00ff90"
+      },
+      {
+        "file": "dist/portraits/illus_aida.svg",
+        "rawBytes": 24461,
+        "gzipBytes": 5277,
+        "sha256": "0e147a74ce1c649cc5106d5bba66b28e984e045c77c574faab4ca201cd1d8af4"
+      },
+      {
+        "file": "dist/portraits/illus_aide.svg",
+        "rawBytes": 23943,
+        "gzipBytes": 5209,
+        "sha256": "576e442b8782178cf41e4ab2ab74f8d1aa6cf3317afbd11639823b481f3ab52c"
+      },
+      {
+        "file": "dist/portraits/illus_almeida.svg",
+        "rawBytes": 25628,
+        "gzipBytes": 5579,
+        "sha256": "9354ca9c6197558de5430b9ab2e5a0303d8353c0d95a679127d552ab8d17f85d"
+      },
+      {
+        "file": "dist/portraits/illus_amelia.svg",
+        "rawBytes": 26310,
+        "gzipBytes": 5357,
+        "sha256": "695db2bdbef9dd19e29ec0e38378cac15afd82e9e09b797270056d5bb3815f80"
+      },
+      {
+        "file": "dist/portraits/illus_anacleto.svg",
+        "rawBytes": 28873,
+        "gzipBytes": 5963,
+        "sha256": "78ced73dfea8969863703c398a324587ef96b8b8489f9996b81617f8f67d9a04"
+      },
+      {
+        "file": "dist/portraits/illus_caetano.svg",
+        "rawBytes": 28741,
+        "gzipBytes": 5678,
+        "sha256": "c7e5252567e5c06d683cae0ce3acfc304b29e1468c0bfa77492c85130821e631"
+      },
+      {
+        "file": "dist/portraits/illus_calvao.svg",
+        "rawBytes": 23671,
+        "gzipBytes": 5303,
+        "sha256": "e756873fbf481784c6df637b75b49634aaf2177069b752928cdcf26e2167a35d"
+      },
+      {
+        "file": "dist/portraits/illus_cavaleiro.svg",
+        "rawBytes": 29368,
+        "gzipBytes": 6353,
+        "sha256": "ce5d137dff70379c5ce28951213bd013726c9b7aa9bf6899662e13818962c854"
+      },
+      {
+        "file": "dist/portraits/illus_colonos.svg",
+        "rawBytes": 58154,
+        "gzipBytes": 11108,
+        "sha256": "0bca4f25ce1ce42acc7f39856382572b20292b89fb5d85d5e1240b00f3ce0a62"
+      },
+      {
+        "file": "dist/portraits/illus_costagomes.svg",
+        "rawBytes": 30526,
+        "gzipBytes": 6556,
+        "sha256": "4b31c43d7993ae3f99428fc4817a3d80372ded4a3e829c1abc2e20183cf9f45c"
+      },
+      {
+        "file": "dist/portraits/illus_deslandes.svg",
+        "rawBytes": 35661,
+        "gzipBytes": 6783,
+        "sha256": "ad5a9b4e02706c52e65709e512332bbe185f72889310703e8f897aefd91050a4"
+      },
+      {
+        "file": "dist/portraits/illus_eanes.svg",
+        "rawBytes": 29365,
+        "gzipBytes": 6301,
+        "sha256": "1e7a1fb85e9622e2432f7a84bf6060fd2775449db98491a4d6a4b8c4afa4b4b1"
+      },
+      {
+        "file": "dist/portraits/illus_emilia.svg",
+        "rawBytes": 32889,
+        "gzipBytes": 6016,
+        "sha256": "2ab94e9044808a565d114faacd8be37487992de0db44c5ebad6832c78ea474e6"
+      },
+      {
+        "file": "dist/portraits/illus_goncalves.svg",
+        "rawBytes": 31303,
+        "gzipBytes": 6648,
+        "sha256": "cda3d1e517a0d0058d4e75337d8cb1a19d52fec48b601be825aa3e7d1cecac2a"
+      },
+      {
+        "file": "dist/portraits/illus_guedes.svg",
+        "rawBytes": 28647,
+        "gzipBytes": 5747,
+        "sha256": "b039aa3aa96f014ec93d0f3b7e4ce8854e03503984d94d4b9567b9b06f19f547"
+      },
+      {
+        "file": "dist/portraits/illus_kaulza.svg",
+        "rawBytes": 30905,
+        "gzipBytes": 6625,
+        "sha256": "681b627dfcca2e75cdc366d602bb6bac1151b8b4fdb894ad79dbbbe71c082cb2"
+      },
+      {
+        "file": "dist/portraits/illus_liborio.svg",
+        "rawBytes": 31888,
+        "gzipBytes": 6663,
+        "sha256": "4a16d7acb2cc2242ece1d8e4fc58be71c8cddd89f72790e75e60b32bb2d6ec9d"
+      },
+      {
+        "file": "dist/portraits/illus_lobo.svg",
+        "rawBytes": 24295,
+        "gzipBytes": 5231,
+        "sha256": "4cb095c4cc95f5e2d8417e2f818925cc394b29d284fa87d2b7f4ea507aa051da"
+      },
+      {
+        "file": "dist/portraits/illus_lopesalves.svg",
+        "rawBytes": 31705,
+        "gzipBytes": 6406,
+        "sha256": "1517e6b65492218f1d494f3c70b82ca0b5e52e663f232d5d962c2c3e4f8abba8"
+      },
+      {
+        "file": "dist/portraits/illus_mbala.svg",
+        "rawBytes": 24675,
+        "gzipBytes": 5148,
+        "sha256": "0b4178d9d735affde36b986ff56a753ebcd62b7c817bd9939c1d7c97febfcb54"
+      },
+      {
+        "file": "dist/portraits/illus_mendes.svg",
+        "rawBytes": 26026,
+        "gzipBytes": 5663,
+        "sha256": "3ee8b591dc1f637a004003cd2af7c9cd3a339a89b3e2ee5ec33f65294aa1272e"
+      },
+      {
+        "file": "dist/portraits/illus_moniz.svg",
+        "rawBytes": 31913,
+        "gzipBytes": 6473,
+        "sha256": "10857fe0e6022bd279155dc0b344cda512b2aad58a7ab32cb59fa8a0dbbc0128"
+      },
+      {
+        "file": "dist/portraits/illus_nogueira.svg",
+        "rawBytes": 24259,
+        "gzipBytes": 5373,
+        "sha256": "7e4ca4f727813b3c32c2b4766ba4b6ba69d0582d89e65db67b8d5a077b28c273"
+      },
+      {
+        "file": "dist/portraits/illus_otelo.svg",
+        "rawBytes": 32565,
+        "gzipBytes": 6753,
+        "sha256": "2eddfb9dfa296e12cce00093868a818d2a8d193c227f68f278b608020f5623d9"
+      },
+      {
+        "file": "dist/portraits/illus_padre.svg",
+        "rawBytes": 23366,
+        "gzipBytes": 5099,
+        "sha256": "c0f50e61d5c8c5b6b50f564ce3d1153472fc5a8785be2f4a2a0ce5d7729e7f2a"
+      },
+      {
+        "file": "dist/portraits/illus_rebelo.svg",
+        "rawBytes": 39359,
+        "gzipBytes": 6096,
+        "sha256": "72bf803831d1412ab1a112ec38aeb171c0f03491e7bff2e97ccd90a2855d9005"
+      },
+      {
+        "file": "dist/portraits/illus_rebocho.svg",
+        "rawBytes": 31726,
+        "gzipBytes": 6703,
+        "sha256": "f6b01cbe62b59e64fbd3b299772bb86cec53ced12bfa60de51a1a6fe08dd3017"
+      },
+      {
+        "file": "dist/portraits/illus_retornados.svg",
+        "rawBytes": 53702,
+        "gzipBytes": 10299,
+        "sha256": "5ef48d29cdfd29916f9c34e1a13e7ae88a06f5c486ea6302f987627fde6a010c"
+      },
+      {
+        "file": "dist/portraits/illus_schulz.svg",
+        "rawBytes": 32205,
+        "gzipBytes": 6761,
+        "sha256": "97dde35c6193eb469160c86fea46185b6899dde0f8bd79327fe1dc8102ea203d"
+      },
+      {
+        "file": "dist/portraits/illus_secretary.svg",
+        "rawBytes": 28507,
+        "gzipBytes": 5685,
+        "sha256": "09a545412d7cd4661f0a659f4008c5496cba3d1394cfcd7c34c259fe4d2a4248"
+      },
+      {
+        "file": "dist/portraits/illus_silvino.svg",
+        "rawBytes": 31443,
+        "gzipBytes": 6371,
+        "sha256": "0bd26f9e42e8ba63441d08e3720a5e1350b45508417634678e904426689778de"
+      },
+      {
+        "file": "dist/portraits/illus_soares.svg",
+        "rawBytes": 30000,
+        "gzipBytes": 6194,
+        "sha256": "7a2bedf93e621f2a5a40026408e1b91c8ec59e124566817aa64fa52fe045b348"
+      },
+      {
+        "file": "dist/portraits/illus_spinola.svg",
+        "rawBytes": 36121,
+        "gzipBytes": 7174,
+        "sha256": "9326389a274aa3e68121f6ce36d98cf2191bbdf493229928bdbee6350a8e9667"
+      },
+      {
+        "file": "dist/portraits/illus_tavares.svg",
+        "rawBytes": 24346,
+        "gzipBytes": 5292,
+        "sha256": "5f87a6177dbc0504a30e8e88bdc293d5ec2ad89625d5828a0ee2519972adf383"
+      },
+      {
+        "file": "dist/portraits/illus_vasco.svg",
+        "rawBytes": 28771,
+        "gzipBytes": 5848,
+        "sha256": "6ef480554ffe12c42dc95284f9703248d2a44403764aa93a65990fac5719389c"
+      },
+      {
+        "file": "dist/portraits/illus_vassalo.svg",
+        "rawBytes": 30583,
+        "gzipBytes": 6467,
+        "sha256": "1cf56582ce31c0fc6a66e6ec61f8d577a6d333bc88a414f91b16c6c3b705db5b"
+      },
+      {
+        "file": "dist/portraits/kaulza.jpg",
+        "rawBytes": 75518,
+        "gzipBytes": 75503,
+        "sha256": "926c116940e4fbbc6d1a07dcdb9eb5aa6adfeeead8660fd975be0b5b4554befb"
+      },
+      {
+        "file": "dist/portraits/moniz.jpg",
+        "rawBytes": 134116,
+        "gzipBytes": 134085,
+        "sha256": "a8f292ad23c4e535e8d6f65a3ec25001a79d06bfd6be13c6cd1d85c9cbd7daa7"
+      },
+      {
+        "file": "dist/portraits/moreira.jpg",
+        "rawBytes": 100363,
+        "gzipBytes": 100059,
+        "sha256": "2bba3355a46294d6fb5a01b9a3ee9dd9c7d33254fdfa8d30abc4ec8cb1c11030"
+      },
+      {
+        "file": "dist/portraits/neto.jpg",
+        "rawBytes": 168521,
+        "gzipBytes": 168587,
+        "sha256": "1ec1560682787a373d14948bed8497e4acf6f109c3fb539131af22395c0478ff"
+      },
+      {
+        "file": "dist/portraits/nogueira.jpg",
+        "rawBytes": 92300,
+        "gzipBytes": 92343,
+        "sha256": "fa70d39a5c88eea1cba5091cdc51ee41bbb7e25e76de7561e9ff048317fa3855"
+      },
+      {
+        "file": "dist/portraits/otelo.jpg",
+        "rawBytes": 74295,
+        "gzipBytes": 74327,
+        "sha256": "b13c4a468e3b2ba3adece417a2466b48939b8cea32055ea9c4251f4a54904f70"
+      },
+      {
+        "file": "dist/portraits/roberto.jpg",
+        "rawBytes": 122248,
+        "gzipBytes": 122306,
+        "sha256": "f6af65d2b18cced66cb7a1106aac26f9869b9e8243c8d6f7cf234dab7577e6ba"
+      },
+      {
+        "file": "dist/portraits/salazar.jpg",
+        "rawBytes": 56421,
+        "gzipBytes": 56307,
+        "sha256": "638d9338ed36bbfdfd8c5ff3a99cecbefad449c58f22906148453f58891685ce"
+      },
+      {
+        "file": "dist/portraits/soares.jpg",
+        "rawBytes": 79517,
+        "gzipBytes": 79027,
+        "sha256": "5a0d9f5bfee76c1b4e1c13a28a9bf3a9183dd8d7c8dc7143e027a5f2169777f6"
+      },
+      {
+        "file": "dist/portraits/tomas.jpg",
+        "rawBytes": 95818,
+        "gzipBytes": 95371,
+        "sha256": "0f64762c0308b8c2095d86558c6810a35757104eccbbab8f88c2ead013504923"
+      },
+      {
+        "file": "dist/portraits/vassalo.jpg",
+        "rawBytes": 238479,
+        "gzipBytes": 238485,
+        "sha256": "fff08f3cc12543cab7716cbe143315b40461b367bf2e32abd7174a22fac011c3"
+      },
+      {
+        "file": "dist/third-party-notices.txt",
+        "rawBytes": 48035,
+        "gzipBytes": 16554,
+        "sha256": "476e0129931b9d23e026f9eff9746f799f3b867b2e381e501537f80f2edbf9bf"
+      }
+    ],
+    "bundleFiles": [
+      {
+        "file": "dist/assets/index-BNj6Ys5i.css",
+        "rawBytes": 135342,
+        "gzipBytes": 23981,
+        "sha256": "c4c6e01407314ef68b9ca1a7981c5bf941e8b43aca3d0279142e5d952a132120"
+      },
+      {
+        "file": "dist/assets/index-CITU-qDB.js",
+        "rawBytes": 1982376,
+        "gzipBytes": 576770,
+        "sha256": "c40a703e8a73fe853352209497b5cd1bf5a5857962b5851d6ca85d97f3b42ea8"
+      }
+    ],
+    "totalRawBytes": 2117718,
+    "totalGzipBytes": 600751,
+    "servedTotalRawBytes": 7252712,
+    "servedTotalGzipBytes": 4819906,
+    "manifestSha256": "7aa3fb16584fe49b6f20713c834ea7698e0f117ad341d53df13c212700b9d395"
+  },
+  "coldStarts": [
+    {
+      "context": 1,
+      "ms": 247.91
+    },
+    {
+      "context": 2,
+      "ms": 221.05
+    },
+    {
+      "context": 3,
+      "ms": 216.69
+    }
+  ],
+  "actions": {
+    "settingsOpen": [
+      {
+        "sample": 1,
+        "ms": 56.43
+      },
+      {
+        "sample": 2,
+        "ms": 7.38
+      },
+      {
+        "sample": 3,
+        "ms": 6.89
+      },
+      {
+        "sample": 4,
+        "ms": 7.13
+      },
+      {
+        "sample": 5,
+        "ms": 6.11
+      }
+    ],
+    "startToPrologueMs": 12.08
+  },
+  "consoleErrors": [],
+  "limitations": [
+    "Local headless Chromium smoke evidence on this machine only; it is not target-hardware 60 fps animation evidence.",
+    "Not real-device evidence: no mobile or low-end hardware profile and no Tauri/WebView desktop run.",
+    "Not universal performance approval: one machine, one browser engine, loopback preview, no real network conditions.",
+    "Cold start covers navigation to visible .start-screen h1 and excludes browser launch, context creation and preview startup.",
+    "Action timings start at real mouse-event dispatch and include CDP input, handler, render and detection polling; they exclude Playwright actionability pre-checks that run before dispatch (see method.actionScope).",
+    "Action samples exclude the start-screen entrance-animation and webfont-settle wait via an untimed event-driven settle plus stability pre-wait (see method.actionScope); the one-time first-gesture audio engine unlock remains inside the first settings sample.",
+    "The production dist/ was served as-is and not rebuilt by this script; results describe dist at the recorded baselineGitHead and workingTreeDirty state."
+  ],
+  "summary": {
+    "ok": true,
+    "budgets": {
+      "coldStartMs": 5000,
+      "actionResponseMs": 100,
+      "minColdStarts": 3,
+      "minActionResponses": 5
+    },
+    "coldStart": {
+      "count": 3,
+      "minMs": 216.69,
+      "maxMs": 247.91,
+      "meanMs": 228.55000000000004
+    },
+    "actionResponse": {
+      "count": 6,
+      "minMs": 6.11,
+      "maxMs": 56.43,
+      "meanMs": 16.003333333333334
+    },
+    "consoleErrorCount": 0,
+    "violations": []
+  }
+}

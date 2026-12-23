@@ -1,5 +1,4 @@
-import { readFileSync } from 'node:fs';
-import { runRandom } from './playthrough';
+import { runRandom } from './random-playthrough';
 import { runProfile } from './engine-runner';
 import { arrivalProfile, MODERATE_PREC_ANSWERS } from './profiles';
 import { randomOrdersFor } from './random-orders';
@@ -82,10 +81,8 @@ console.log('Sentiment bands (counts across runs):');
 for (const [k, v] of Object.entries(bandCounts).sort()) console.log(`  ${k}: ${v}`);
 
 // PREC final-period dominance: snapshot at start of turn 34 (before turn 34 decisions)
-import { advanceScene, afterReport, chooseOption, createInitialState, currentScene, emptyOrders, enterScenes, resolveTurn, startPrologue, LAST_TURN, nextTheatreCue } from '../../src/sim/engine';
-import { requestsForTurn } from '../../src/content/era1961/requests';
+import { advanceScene, afterReport, chooseOption, createInitialState, currentScene, enterScenes, resolveTurn, startPrologue, LAST_TURN, nextTheatreCue } from '../../src/sim/engine';
 import { mulberry32 } from '../../src/sim/rng';
-import type { GameState } from '../../src/sim/types';
 
 function randomPrecRunWithSnapshot(seed: number): { at34: string; final: string } {
   const rng = mulberry32(seed * 7919 + 13);

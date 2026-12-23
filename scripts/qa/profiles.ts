@@ -1,5 +1,4 @@
-
-import { runProfile, summarize, type Profile } from './engine-runner';
+import type { Profile } from './engine-runner';
 
 export const REFORM_MANDATE_ANSWERS: Record<string, string> = {
   req_escola: 'sim',

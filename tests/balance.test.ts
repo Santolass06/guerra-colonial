@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   advanceScene,
@@ -9,61 +10,38 @@ import {
   resolveTurn,
   startPrologue,
   LAST_TURN,
-  validateOrders,
+  LEGACY_LAST_TURN,
   nextTheatreCue,
 } from '../src/sim/engine';
-import { METER_KEYS, type GameState, type Orders } from '../src/sim/types';
+import { METER_KEYS } from '../src/sim/types';
 import { mulberry32 } from '../src/sim/rng';
-import { randomOrdersFor } from '../scripts/qa/random-orders';
+import { ordersForSeed, runRandom } from '../scripts/qa/random-playthrough';
+import { runProfile } from '../scripts/qa/engine-runner';
+import {
+  BALANCE_JSON_PATH,
+  BALANCE_MARKDOWN_PATH,
+  balanceArtifactDrift,
+  balanceGateFailures,
+  buildBalancePayload,
+  renderBalanceMarkdown,
+} from '../scripts/qa/balance-report';
 
 function randomInt(rng: () => number, maxInclusive: number): number {
   return Math.floor(rng() * (maxInclusive + 1));
 }
 
-const ordersFor = (state: GameState, seed: number): Orders => randomOrdersFor(state, mulberry32(seed * 104729 + state.turn * 17 + 7), seed);
-
-function randomPlaythrough(seed: number): { state: GameState; pickLog: Record<string, string>; ordersLog: Orders[] } {
-  const rng = mulberry32(seed * 7919 + 13);
-  const pickLog: Record<string, string> = {};
-  const ordersLog: Orders[] = [];
-  let s = startPrologue(createInitialState(seed));
-  s = enterScenes(s, -1);
-  for (let t = -1; t <= LAST_TURN; t++) {
-    if (s.phase === 'epilogue') break;
-    if (t >= 0) s = enterScenes(s, t);
-    let guard = 0;
-    while (s.phase === 'scene') {
-      const scene = currentScene(s);
-      if (!scene) throw new Error('scene phase without scene');
-      const choice = scene.choices[randomInt(rng, scene.choices.length - 1)];
-      pickLog[scene.id] = choice.id;
-      s = chooseOption(s, choice.id);
-      s = advanceScene(s);
-      if (++guard > 30) throw new Error('stuck in scenes');
-    }
-    if (t >= 0) {
-      const o = ordersFor(s, seed);
-      expect(validateOrders(s, o)).toEqual([]);
-      ordersLog.push(o);
-      const res = resolveTurn(s, o);
-      s = afterReport(res.state);
-      while (s.phase === 'theatre') s = nextTheatreCue(s);
-    }
-  }
-  return { state: s, pickLog, ordersLog };
-}
-
 describe('balance and robustness across random playthroughs', () => {
-  it('never crashes, stays in bounds and always reaches an epilogue across 300 random runs', () => {
-    const endings: Record<string, number> = {};
+  it('reproduces the committed artifact and stays in bounds across 300 random runs', () => {
+    const results = Array.from({ length: 300 }, (_, index) => runRandom(index + 1));
+    const guided = runProfile({ name: 'guided-balance-test', guided: true });
+    const payload = buildBalancePayload(results, guided);
+    const endings = payload.endings;
     const finalControl: number[] = [];
     const finalGuerrilla: number[] = [];
-    for (let seed = 1; seed <= 300; seed++) {
-      const { state } = randomPlaythrough(seed);
+    for (const { state } of results) {
       expect(state.phase).toBe('epilogue');
       expect(state.endingId).toBeTruthy();
-      endings[state.endingId as string] = (endings[state.endingId as string] ?? 0) + 1;
-      expect([30, 35]).toContain(state.reports.length);
+      expect([LEGACY_LAST_TURN + 1, LAST_TURN + 1]).toContain(state.reports.length);
       for (const k of METER_KEYS) {
         expect(Number.isFinite(state.meters[k])).toBe(true);
         expect(state.meters[k]).toBeGreaterThanOrEqual(0);
@@ -101,13 +79,48 @@ describe('balance and robustness across random playthroughs', () => {
       expect(endings[ending] ?? 0, `family ${ending}`).toBeGreaterThanOrEqual(15);
       expect(endings[ending] ?? 0, `family ${ending}`).toBeLessThanOrEqual(105);
     }
+    expect(balanceGateFailures(payload)).toEqual([]);
+    const committed = JSON.parse(readFileSync(BALANCE_JSON_PATH, 'utf8')) as { payload: typeof payload };
+    const markdown = renderBalanceMarkdown(payload);
+    expect(committed.payload).toEqual(payload);
+    expect(readFileSync(BALANCE_MARKDOWN_PATH, 'utf8')).toBe(markdown);
+    const failuresFor = (candidate: typeof payload) => balanceGateFailures(candidate).join('\n');
+    expect(failuresFor({ ...payload, runs: 299 })).toContain('runs=299');
+    expect(failuresFor({ ...payload, invariantFailingRuns: 1 })).toContain('invariant failures');
+    expect(failuresFor({ ...payload, endings: { ...payload.endings, junta: 0 } })).toContain('junta');
+    expect(failuresFor({ ...payload, endings: { ...payload.endings, punho: 49 } })).toContain('ending total=299');
+    expect(failuresFor({ ...payload, endings: { ...payload.endings, punho: 49, NONE: 1 } })).toContain('unknown ending keys: NONE');
+    expect(failuresFor({ ...payload, endings: { ...payload.endings, punho: 67, junta: 1 } })).toContain('junta share');
+    expect(failuresFor({ ...payload, guided: { ...payload.guided, ending: 'junta' } })).toContain('guided ending');
+    expect(failuresFor({ ...payload, guided: { ...payload.guided, turnsPlayed: 34 } })).toContain('guided turns=34');
+    expect(failuresFor({ ...payload, guided: { ...payload.guided, validState: false } })).toContain('valid guided epilogue');
+    expect(failuresFor({ ...payload, guided: { ...payload.guided, alternativeEvents: ['alt_test'] } })).toContain('guided alternative events');
+    expect(failuresFor({
+      ...payload,
+      cohorts: {
+        ...payload.cohorts,
+        all: { ...payload.cohorts.all, negativeReserveRuns: 0 },
+        freeSpending: { ...payload.cohorts.freeSpending, negativeReserveRuns: 0 },
+      },
+    })).toContain('no negative-reserve path');
+    expect(failuresFor({
+      ...payload,
+      cohorts: { ...payload.cohorts, freeSpending: { ...payload.cohorts.freeSpending, negativeReserveRuns: 0 } },
+    })).toContain('free-spending cohort');
+    expect(failuresFor({
+      ...payload,
+      cohorts: { ...payload.cohorts, freeSpending: { ...payload.cohorts.freeSpending, runs: 0 } },
+    })).toContain('free-spending cohort is empty');
+    expect(balanceArtifactDrift(payload, markdown, payload)).toEqual([]);
+    expect(balanceArtifactDrift({ ...payload, runs: 299 }, markdown, payload).join('\n')).toContain('JSON payload');
+    expect(balanceArtifactDrift(payload, 'drift', payload).join('\n')).toContain('Markdown');
   }, 30000);
 
   it('is deterministic for the same seed, scene picks and orders', () => {
-    const a = randomPlaythrough(42);
-    const b = randomPlaythrough(42);
+    const a = runRandom(42);
+    const b = runRandom(42);
     expect(a.state).toEqual(b.state);
-    expect(a.pickLog).toEqual(b.pickLog);
+    expect(a.scenesPicked).toEqual(b.scenesPicked);
     expect(a.ordersLog).toEqual(b.ordersLog);
   });
 
@@ -119,13 +132,15 @@ describe('balance and robustness across random playthroughs', () => {
       for (let t = -1; t <= LAST_TURN; t++) {
         if (s.phase === 'epilogue') break;
         if (t >= 0) s = enterScenes(s, t);
+        let guard = 0;
         while (s.phase === 'scene') {
           const scene = currentScene(s)!;
           s = chooseOption(s, scene.choices[randomInt(rng, scene.choices.length - 1)].id);
           s = advanceScene(s);
+          if (++guard > 40) throw new Error(`stuck in scenes for seed ${seed} turn ${t}`);
         }
         if (t >= 0) {
-          const o = ordersFor(s, seed);
+          const o = ordersForSeed(s, seed);
           const before = s.reservas;
           const res = resolveTurn(s, o);
           expect(res.report.before.reservas).toBe(before);

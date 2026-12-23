@@ -4,7 +4,7 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 
 ## Resume protocol (after any context compaction)
 
-1. Read, in order: `HANDOFF.md` (takeover snapshot, state, open work), `plan/agent-playbook.md`, `plan/CONTEXT.md`, `plan/lessons.md`, `plan/studio-charter.md`, `plan/decisions.md`, the previous audit reconciliation (`research/qa/2026-12-18-review-reconciliation.md`), the active core-closure audit (`research/qa/2026-12-19-core-closure-audit.md`, D24), and the latest implementation evidence (`research/qa/2026-12-23-core-closure-cycle-6.md`).
+1. Read, in order: `HANDOFF.md` (takeover snapshot, state, open work), `plan/agent-playbook.md`, `plan/CONTEXT.md`, `plan/lessons.md`, `plan/studio-charter.md`, `plan/decisions.md`, the previous audit reconciliation (`research/qa/2026-12-18-review-reconciliation.md`), the active core-closure audit (`research/qa/2026-12-19-core-closure-audit.md`, D24), and the latest implementation evidence (`research/qa/2026-12-23-core-closure-cycle-7.md`).
 2. Check `git status` and `git log -5`; never trust memory over repo docs.
 3. Continue autonomously; stop only for a blocking CEO decision. Update `plan/CONTEXT.md`, `plan/lessons.md`, `README.md` after each block.
 
@@ -13,7 +13,7 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 - `src/sim/`: headless deterministic engine (turns 0–34, feelings/sentiments, persistence, prec resolution).
 - `src/content/era1961/`, `src/content/era1974/`: PT narrative (scenes, requests, briefings, endings, codex, alt events).
 - `src/ui/`, `src/i18n.tsx`, `src/audio/`: React UI (incl. `PrecCouncil.tsx`), PT/EN dictionary, procedural audio.
-- `tests/`: Vitest (58 suites / 554 tests, incl. `prec`, `prec-conflicts`, `prec-narration`, `war-model`, `theatre-coherence`, `theatre-exposure-forecast`, `theatre-pacing`, `theatre-map-geometry`, `theatre-map-view`, `audio-*`, `i18n-*`, `guided`, `saves`, `strategic-map`, `determinism-orders`, `warroom-prototype`, `agent-docs`, `orthography`, `fiscal`, `character-intro`, `telemetry`, `proof-capture`); `scripts/proof.mjs` + `scripts/proof-capture.mjs`: Playwright proof with exit-enforced overflow, Archive layout, visible-annotation/title-anchored captures, verified scroll restoration and visible-image waits; `scripts/a11y-audit.mjs`; `scripts/audio-objective.mjs`: offline audio measurements; `scripts/telemetry-summary.mjs`: dev-phase local telemetry summary with automated-QA classification (D21/D30); `scripts/qa/visual_rights_register.py`: generate/validate visual-rights register; `scripts/qa/orthography-policy.ts` + `migrate-ao90.ts`: sourced PT-PT orthography scan/dry-run (D26).
+- `tests/`: Vitest (59 suites / 568 tests, incl. `prec`, `prec-conflicts`, `prec-narration`, `war-model`, `theatre-coherence`, `theatre-exposure-forecast`, `theatre-pacing`, `theatre-map-geometry`, `theatre-map-view`, `audio-*`, `i18n-*`, `guided`, `saves`, `strategic-map`, `determinism-orders`, `warroom-prototype`, `agent-docs`, `orthography`, `fiscal`, `character-intro`, `telemetry`, `proof-capture`, `performance-smoke`); `scripts/proof.mjs` + `scripts/proof-capture.mjs`: Playwright proof with exit-enforced overflow, Archive layout, visible-annotation/title-anchored captures, verified scroll restoration and visible-image waits; `scripts/a11y-audit.mjs`; `scripts/audio-objective.mjs`: offline audio measurements; `scripts/performance-smoke.mjs`: local production cold-start/action-response evidence on port 0; `scripts/qa/balance-report.ts` + `random-playthrough.ts`: reproducible 300-run/guided balance artifacts with exact drift checks; `scripts/telemetry-summary.mjs`: dev-phase local telemetry summary with automated-QA classification (D21/D30); `scripts/qa/visual_rights_register.py`: generate/validate visual-rights register; `scripts/qa/orthography-policy.ts` + `migrate-ao90.ts`: sourced PT-PT orthography scan/dry-run (D26).
 - `plan/`: context, playbook, lessons, decisions, charter, designs, verification plans, release/publishing docs; `research/`: history, QA, sources, drafts, ux, ops, assets; `proof/`: screenshots + `summary.json`; `HANDOFF.md` root takeover guide.
 
 ## Commands
@@ -21,6 +21,7 @@ Narrative strategy game about the Portuguese Colonial War (1961–74) and the PR
 - `npm run dev` / `npm run build` / `npm test`
 - `npm run check`: typecheck + ESLint 0 warnings + Vitest + build + a11y audit (0 failures) + visual-rights validation.
 - `npm run proof`: Playwright proof (allow up to 1500000 ms); must end 0 console errors / 0 overflow.
+- `npm run balance:report` / `npm run balance:check`: regenerate or exactly reverify the dated 300-run + guided artifacts. Run `npm run build` first; `npm run performance:smoke` measures the existing production dist on port 0 with isolated telemetry and never rebuilds it.
 - `npm run audio:objective`: deterministic offline audio measurements; `npm run visual-rights:generate` / `npm run visual-rights:check`: rebuild/validate the rights register and generated mirror.
 - `npm run desktop:build`: Tauri bundle.
 

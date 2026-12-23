@@ -16,5 +16,14 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["src", "tests", "vite.config.ts"]
+  "include": [
+    "src",
+    "tests",
+    "vite.config.ts",
+    "scripts/qa/balance-report.ts",
+    "scripts/qa/playthrough.ts",
+    "scripts/qa/prec-analysis.ts",
+    "scripts/qa/gc-part3-prec.ts",
+    "scripts/qa/profiles.ts"
+  ]
 }
