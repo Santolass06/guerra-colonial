@@ -1,8 +1,15 @@
-# Visual rights coverage notes — 2026-12-23 (revision 4)
+# Visual rights coverage notes — 2026-12-23 (revision 5)
 
-**Owner:** Research/Assets + Legal/Publishing/Licensing cell. **Authoritative source:** `research/sources/visual-rights-register.json`; `research/sources/visual-rights-register.md` is its generated mirror. **Status:** informational, not legal advice; no G6 closure, exact-commit or external rights-clearance claim. The Lead full gate is green; process items await that exact commit.
+**Owner:** Research/Assets + Legal/Publishing/Licensing cell. **Authoritative source:** `research/sources/visual-rights-register.json`; `research/sources/visual-rights-register.md` is its generated mirror. **Status:** informational, not legal advice. Exact product commit `8fad925b8e69eec1c53e4073f623544910e3a308` is recorded for five process/gate closures only; no G6 closure, external rights clearance, CC-1 sign-off or push is claimed. Current state: **17 open / 6 resolved**.
 
-Revision 4 responds to the independent revision-3 NO-SHIP review and subsequently received independent **SHIP**. The implementing cell could not read the review report from its environment (permission denied), so the inventory and statuses below were re-derived from current product references, credits, notices, manifests and disk rather than copied from the review; the Lead obtained the hash-pinned independent review separately. A gate-state addendum records the later green full gate without closing any process item before the exact product commit.
+Revision 5 records exact product commit `8fad925b8e69eec1c53e4073f623544910e3a308` and closes only OI-08/OI-15/OI-17/OI-18/OI-19 for process/gate scope. Revision 4 responded to the independent revision-3 NO-SHIP review and subsequently received independent **SHIP**; its derivation and evidence remain below and in product commit `8fad925b8e69eec1c53e4073f623544910e3a308` as history. Revision 5 removes resolved IDs from open asset `processRefs`, preserves one-way `assetRefs` in `resolvedItems` following the OI-23 pattern, and synchronises the Spínola portrait manifest. No external right, source, history or CEO item is closed.
+
+## Revision 5 exact-commit verification
+
+- Derived current items: **17 open = 14 asset-specific (7 source + 7 rights) + 2 register-wide rights + 1 process (OI-11)**; **6 resolved = OI-08/OI-15/OI-17/OI-18/OI-19/OI-23**. Current open process-linked assets: **0**. Inventory remains 68 rows; source remains 23 checked/45 open; rights remain 62 open/6 licence-recorded/0 cleared.
+- `npm run visual-rights:generate` rebuilt the mirror and `npm run visual-rights:check` passed **32/32**. The validator now requires revision 5, exact baseline `8fad925b8e69eec1c53e4073f623544910e3a308`, the expected open/resolved ID sets and commit evidence on every resolved process item.
+- A session-only out-of-repo harness passed the valid control, **5/5 expected negative rejections** (missing hash evidence, wrong baseline, premature OI-11 closure, premature external-rights closure and a resolved process ref left open on an asset) and the restored valid control; current-session log: `/tmp/visual-rights-rev5-negative-results.log`. The real register was not mutated.
+- Current generated MD: **226,815 bytes**, SHA-256 `47a5d80a8d6d9ceba04aee3954c2eb02f188182cb0a4b1b4250d1adf4b48ef23`. Product commit `8fad925b8e69eec1c53e4073f623544910e3a308` separately records **57 suites / 529 tests**, a11y **0/11**, visual-rights **32/32** and **360 capture events / 82 scenes / 0 errors / 0 overflow**. The fresh final-tree gate also exited **0** with the same counts; summary SHA-256 `d75c7cbd1f2012ecabd2f4cf6b5c646d0b1b564e374fdc8a3abfae0d14a2b7a8`, identical 168-file app manifest `02987e2124c06e16916c2330fc13f12d9798b5fce65bc659f4647af323954f6c`, one atomic **186-PNG + summary** set and independent register/docs, final-disclosure + artifact reviews **SHIP** with the capture disclosure, corrected notices units and **19 enumerated older PNGs** in cycle-5 report §9. These are process/gate facts, not external rights clearance or CC-1 acceptance.
 
 ## 1. Derivation method
 
@@ -44,7 +51,7 @@ No map, audio, product-code or `scripts/proof.mjs` file was edited for this regi
 | Wired Spínola SVG illustrations | **1** | `illus_spinola.svg`; illustration label and no photographer credit/sourceUrl/licenceUrl/changeNote |
 | Portrait manifest entries | **9** | 8 photo entries + 1 Spínola illustration; coverage is incomplete and OI-11 remains open |
 
-The 68 inventory rows are not 68 render-referenced assets, and the 22 open items are not 22 assets. The removed Spínola JPEG is outside the 68 distributed-inventory rows.
+The 68 inventory rows are not 68 render-referenced assets, and the 17 open items are not 17 assets; the 6 resolved items are not assets either. The removed Spínola JPEG is outside the 68 distributed-inventory rows.
 
 ## 3. Source/provenance is separate from rights and obligations
 
@@ -72,9 +79,9 @@ Concrete semantic checks:
 - `portrait-photo:moniz` is **source-checked** but **rights-open** under register-wide OI-21; a recorded PD tag is not likeness/permission clearance.
 - `portrait-illustration:mendes` is **source-checked** but **rights-open** under OI-22; fictional labelling and original authorship do not clear root-LICENSE/ownership rights.
 - `place-photo:lisboa` is **source-open** under OI-16 but **licence-recorded** under its recorded CC BY 2.0 evidence; the date issue and rights status are independent.
-- `map:strategic-outlines` is **source-open** under OI-14 and **licence-recorded** for Natural Earth evidence; OI-17/OI-19 are process links and do not change its source or rights status.
+- `map:strategic-outlines` is **source-open** under OI-14 and **licence-recorded** for Natural Earth evidence; OI-17/OI-19 are resolved process traceability links in `resolvedItems` and do not change its source or rights status.
 
-For every current inventory row, `rightsEvidence.clearanceReference` is `null`, `clearanceVerified` is `false`, `clearanceReview` is `null`, and `externalRecheck` is `false`. The separate not-distributed Spínola row has the same empty clearance fields and is excluded from the 23/45 source and 62/6/0 rights totals. `rights-cleared` requires explicit verified licence/permission evidence, no open rights refs, closed obligations, and a clearanceReview whose repo-local UTF-8 JSON evidence record matches assetId/reference/reviewer/date and records clearanceVerified=true plus obligationsClosed=true. The validator checks record presence and internal consistency, not legal sufficiency or external truth. No such evidence was invented for revision 4.
+For every current inventory row, `rightsEvidence.clearanceReference` is `null`, `clearanceVerified` is `false`, `clearanceReview` is `null`, and `externalRecheck` is `false`. The separate not-distributed Spínola row has the same empty clearance fields and is excluded from the 23/45 source and 62/6/0 rights totals. `rights-cleared` requires explicit verified licence/permission evidence, no open rights refs, closed obligations, and a clearanceReview whose repo-local UTF-8 JSON evidence record matches assetId/reference/reviewer/date and records clearanceVerified=true plus obligationsClosed=true. The validator checks record presence and internal consistency, not legal sufficiency or external truth. No such evidence was invented for revision 4 or revision 5.
 
 ## 4. Open-item categories and honest gate state
 
@@ -83,15 +90,15 @@ For every current inventory row, `rightsEvidence.clearanceReference` is `null`, 
 | Asset-specific source/provenance | **7** | OI-09, OI-10, OI-12, OI-13, OI-14, OI-16, OI-20 | Asset source refs; rights tracked separately |
 | Asset-specific rights | **7** | OI-01, OI-02, OI-03, OI-04, OI-05, OI-06, OI-07 | Asset rights refs and obligations; recorded tags are not clearance |
 | Register-wide rights | **2** | OI-21, OI-22 | Cross-register caveats; reported separately from asset-specific items |
-| Process/gate | **6** | OI-08, OI-11, OI-15, OI-17, OI-18, OI-19 | `processRefs` are traceability only and never asset-status inputs |
-| **Total open items** | **22** | OI-01…OI-22 | Item total, not an asset total |
-| Resolved | **1** | OI-23 only | Rebola/rebelo documentation correction with focused guard evidence |
+| Process/gate | **1** | OI-11 | Open `processRefs` are traceability only and never asset-status inputs |
+| **Total open items** | **17** | OI-01…OI-07, OI-09…OI-14, OI-16, OI-20…OI-22 | Item total, not an asset total |
+| Resolved | **6** | OI-08, OI-15, OI-17, OI-18, OI-19, OI-23 | Five process/gate-only exact-commit closures plus the rebola/rebelo documentation correction |
 
-OI-08 and OI-15/OI-17/OI-18/OI-19 remain open until the **exact product commit is recorded after the Lead's green full gate**. OI-01…OI-07, OI-09…OI-14, OI-16 and OI-20…OI-22 also remain open. No item was closed by relabelling it, and no external clearance was inferred.
+OI-08/OI-15/OI-17/OI-18/OI-19 are resolved for process/gate scope only at **exact product commit `8fad925b8e69eec1c53e4073f623544910e3a308`**. OI-01…OI-07, OI-09…OI-14, OI-16 and OI-20…OI-22 remain open, including OI-11. No external clearance was inferred and no external item was closed by relabelling it.
 
-D25 Spínola is resolved **by removal, not RTP clearance**. The distributed replacement is the original `illus_spinola.svg` illustration with no photographer credit; OI-08 remains process/gate-open and OI-13/OI-21/OI-22 remain open. Any future Spínola photograph requires D16 CEO/counsel clearance.
+D25 Spínola is resolved **by removal, not RTP clearance**. The distributed replacement is the original `illus_spinola.svg` illustration with no photographer credit; OI-08 is resolved for process/gate scope only at product commit `8fad925b8e69eec1c53e4073f623544910e3a308` and OI-13/OI-21/OI-22 remain open. Any future Spínola photograph requires D16 CEO/counsel clearance.
 
-Shared-tree inspection found the Conacry dual-figure annotation, operation-annotation/furniture and pairwise overlap assertions, scale-honesty expectations, and greyscale proof helpers/captures in other cells’ working-tree files. This register did not edit those files. They subsequently passed the Lead full gate and independent map review **SHIP**; OI-15/OI-17/OI-18/OI-19 remain open only until the exact product commit is recorded.
+Shared-tree inspection found the Conacry dual-figure annotation, operation-annotation/furniture and pairwise overlap assertions, scale-honesty expectations, and greyscale proof helpers/captures in other cells’ working-tree files. This register did not edit those files. They subsequently passed the Lead full gate and independent map review **SHIP** in product commit `8fad925b8e69eec1c53e4073f623544910e3a308`; OI-15/OI-17/OI-18/OI-19 are resolved for process/gate scope only, with their documented residuals still open.
 
 ## 5. Credits, notices and manifest verification
 
@@ -99,7 +106,7 @@ Shared-tree inspection found the Conacry dual-figure annotation, operation-annot
 - The Spínola definition has `illustration: true`, `src: '/portraits/illus_spinola.svg'`, and no `credit`, `sourceUrl`, `licenseUrl` or `changeNote`; Spínola is absent from PORTRAIT_CREDITS. The SVG is present and render-referenced.
 - The notices §5 Files list matches the 36 actual shipped SVG filenames, including `illus_spinola.svg`. The existing focused guard remains in `tests/credits.test.ts`.
 - All 17 current JPEGs are baseline JPEG 700×817 by the final independent file(1) re-check and the focused `tests/portraits.test.ts` dimension/magic guard. The local cabral file is verified JPEG; its PD rationale remains open under OI-05 and format is not rights clearance.
-- `portraits-manifest.json` remains partial (8 photo entries + 1 Spínola illustration), so OI-11 stays open. `places-manifest.json` covers all 6 place/document assets and uses `place` for lisboa.
+- `portraits-manifest.json` remains partial (8 photo entries + 1 Spínola illustration), so OI-11 stays open. Revision 5 synchronised the Spínola entry with the resolved process state and empty open `processRefs`; manifest completeness is still not claimed. `places-manifest.json` covers all 6 place/document assets and uses `place` for lisboa.
 - RTP bound preserved verbatim: **In the current working-tree inventory, no RTP media file/embed was found; five credited outbound RTP links remain. External pages were not re-fetched for this register, so this is not fresh external provenance clearance.** The RTP-described Spínola is removed by D25, not cleared.
 
 ## 6. Reproduction and semantic validation
@@ -114,9 +121,9 @@ file public/portraits/*.jpg
 
 `generate` deterministically rebuilds the MD mirror from the JSON. `validate` writes no files and independently derives inventory, item categories and rights/provenance expectations. It rejects legacy ambiguous fields, wrong rights status or clearance evidence, process items placed in asset source/rights refs, missing/extra inventory rows, manifest/credit/notices mismatches, bad summary counts, stale generated mirrors, and derived missing/extra/on-disk coverage even when a fixture recomputes its summary.
 
-Final revision-4 results on 2026-12-23:
+Final revision-4 historical results on 2026-12-23 (current revision-5 results are in the addendum above):
 
-- `npm run visual-rights:generate` was run twice before the gate-state addendum. `cmp` found no difference and both SHA-256 values were `f395853aebea3ee53ab0e9183b36d0c006624ef8445c66f748f9865696bc7389` for the 216,707-byte MD mirror. After the addendum, regeneration produced a 217,020-byte mirror with SHA-256 `8884d903185f9e98d6ffa7968c92b30959f314cd6fb260bdfb446aa3b2d68e7e`; validation again passed **32/32**. After the docs-review source-name correction, regeneration produced the current 217,020-byte mirror with SHA-256 `72afc46b41c6b34e9f8e55cc9d135e93d80513fd0b4a7d19c51755daa9686976`; validation passed **32/32** again.
+- `npm run visual-rights:generate` was run twice before the gate-state addendum. `cmp` found no difference and both SHA-256 values were `f395853aebea3ee53ab0e9183b36d0c006624ef8445c66f748f9865696bc7389` for the 216,707-byte MD mirror. After the addendum, regeneration produced a 217,020-byte mirror with SHA-256 `8884d903185f9e98d6ffa7968c92b30959f314cd6fb260bdfb446aa3b2d68e7e`; validation again passed **32/32**. After the docs-review source-name correction, regeneration produced the then-current 217,020-byte mirror with SHA-256 `72afc46b41c6b34e9f8e55cc9d135e93d80513fd0b4a7d19c51755daa9686976`; validation passed **32/32** again.
 - `npm run visual-rights:check` passed **32 PASS / 0 FAIL**. Before/after hashes were identical for the register JSON/MD, both manifests, notices and validator script; no `__pycache__` directory was created.
 - Focused core tests passed **15/15**: credits 7, portraits 4, credit-text 4. Relevant place/map tests passed **30/30**: places 5, theatre-maps 13, strategic-map 12. These are focused results, not the full check/proof.
 - Independent `file(1)` inspection returned **17/17 baseline JPEG 700×817** files. Disk contained 17 portrait JPEGs + 36 portrait SVGs + 6 place files; `spinola.jpg` was absent and `illus_spinola.svg` present.
@@ -127,6 +134,6 @@ The negative harness and logs are temporary session evidence under `/tmp`, not d
 
 ## 7. Files and remaining limits
 
-Revision 4 changes the register JSON/generated MD, durable generator/validator, both research/sources manifests, this note, `THIRD-PARTY-NOTICES.md`, `plan/publishing-visual-rights.md`, and current-state rows in `plan/release-checklist.md`, `plan/publishing-readiness.md` and `plan/production-log.md`. Dated historical snapshots and unrelated owner-doc history were not rewritten.
+Revision 4 historically changed the register JSON/generated MD, durable generator/validator, both research/sources manifests, this note, `THIRD-PARTY-NOTICES.md`, `plan/publishing-visual-rights.md`, and current-state owner rows. Revision 5 changes the register JSON/generated MD, validator, `portraits-manifest.json`, this note, `THIRD-PARTY-NOTICES.md`, publishing/release owner docs and current checkpoint docs. Dated historical snapshots and unrelated owner-doc history were not rewritten. Product commit `8fad925b8e69eec1c53e4073f623544910e3a308` preserves the revision-4 state.
 
-Remaining limits: no external licence/permission re-fetch; no legal advice or rights-cleared determination; clearance validation checks JSON consistency rather than legal sufficiency; the Lead full gate is green but the exact product commit is still pending, so map process items remain open; the implementing cell could not access the independent report, although the Lead subsequently obtained independent SHIP; the source parser targets the current TypeScript layout; and the portrait manifest remains intentionally incomplete under OI-11.
+Remaining limits: no external licence/permission re-fetch; no legal advice or rights-cleared determination; clearance validation checks JSON consistency rather than legal sufficiency; product commit `8fad925b8e69eec1c53e4073f623544910e3a308` is recorded and the five map/Spínola process items are resolved for process/gate scope only, while their historical/rights residuals remain open; the revision-4 implementing cell could not access the independent report, although the Lead subsequently obtained independent SHIP; the source parser targets the current TypeScript layout; and the portrait manifest remains intentionally incomplete under OI-11.

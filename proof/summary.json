@@ -131,7 +131,7 @@
   },
   "log": [
     "quarantine clear stays clear while corrupt primary raw remains untouched",
-    "credits modal ok: 17 portraits + 6 place/document images, 40 external links, bundled notices 200/47449b, focus trap/Escape/restore",
+    "credits modal ok: 17 portraits + 6 place/document images, 40 external links, bundled notices 200/47791b, focus trap/Escape/restore",
     "start modal focus restore ok: Settings, Help, Credits; Help reachable from start",
     "guided mode ok: separate start button, no choices, historical decision badge, guided briefing, read-only council, report and guided-only resume",
     "credits modal EN ok: no placeholders or PT credit tokens; repository/contact links present",
@@ -253,7 +253,7 @@
     "scene: Comando unido em Bissau (1+ beats, Semanas depois) -> quadricula",
     "scene: A semana sem D. Emília (1+ beats, Na manhã seguinte) -> visitar",
     "turn 10 resolved (requests answered: 2)",
-    "guine_como annotation visibility/separation ok@71b-scene-tridente-retirada: {\"initialCamera\":\"552 435.2 320 204.8\",\"camera\":\"72 291.20000000000005 320 204.8\",\"keyboardPan\":true,\"readout\":\"100%\",\"annotation\":{\"text\":\"a noroeste, fora da carta\",\"x\":\"143.75\",\"y\":\"433.7499999999999\",\"missing\":false,\"visible\":true,\"inside\":true,\"rect\":{\"left\":185.84732055664062,\"top\":512.7869873046875,\"right\":288.5973205566406,\"bottom\":526.7869873046875,\"width\":102.75,\"height\":14},\"overlaps\":[],\"occluders\":[]},\"ocean\":{\"text\":\"OCEANO ATLÂNTICO\",\"x\":\"556.25\",\"y\":\"121.24999999999986\",\"missing\":false,\"visible\":true,\"inside\":true,\"rect\":{\"left\":369.3717346191406,\"top\":322.5859680175781,\"right\":476.620849609375,\"bottom\":357.5238952636719,\"width\":107.24911499023438,\"height\":34.93792724609375},\"overlaps\":[],\"occluders\":[]},\"overlapArea\":0}",
+    "guine_como annotation visibility/separation ok@71b-scene-tridente-retirada: {\"initialCamera\":\"552 435.2 320 204.8\",\"camera\":\"72 291.20000000000005 320 204.8\",\"keyboardPan\":true,\"readout\":\"100%\",\"annotation\":{\"text\":\"a noroeste, fora da carta\",\"x\":\"143.75\",\"y\":\"433.7499999999999\",\"missing\":false,\"visible\":true,\"inside\":true,\"rect\":{\"left\":185.84732055664062,\"top\":507.7870178222656,\"right\":288.5973205566406,\"bottom\":521.7869873046875,\"width\":102.75,\"height\":13.999969482421875},\"overlaps\":[],\"occluders\":[]},\"ocean\":{\"text\":\"OCEANO ATLÂNTICO\",\"x\":\"556.25\",\"y\":\"121.24999999999986\",\"missing\":false,\"visible\":true,\"inside\":true,\"rect\":{\"left\":369.3717346191406,\"top\":317.5859680175781,\"right\":476.620849609375,\"bottom\":352.5238952636719,\"width\":107.24911499023438,\"height\":34.93792724609375},\"overlaps\":[],\"occluders\":[]},\"overlapArea\":0}",
     "annotation camera restored@71b-scene-tridente-retirada: 552 435.2 320 204.8",
     "theatre: Tridente — Cachil e a retirada (3 beats) -> Verificação da fase Progresso verificado: A guarnição ficou em Cachil; quando o grosso saiu, o PAIGC voltou às ilhas e ameaçou Catió e Bedanda. RESULTADO: HISTÓRICO Tride",
     "scene: Chai (1+ beats, Semanas depois) -> dialogo",
@@ -383,7 +383,7 @@
     "mobile 390x844 @132% journal overlay ok: dialog semantics, fits viewport, scroll lock, Escape restores focus to toggle",
     "archive list ok@mobile-archive@132%: 31 items, 0 shrunk, 0 under 44px, 0 oversized, 0 collisions, 0 internal overflow, close visible, scroll=true",
     "mobile 390x844 @132% overflow events: []",
-    "surface warroom-mobile-step1-200: {\"height\":18017,\"chars\":3477,\"visibleControls\":52}",
+    "surface warroom-mobile-step1-200: {\"height\":18018,\"chars\":3477,\"visibleControls\":52}",
     "mobile 390x844 @200% WarRoom reflow ok: {\"overflow\":false,\"clippedOptions\":0,\"topbarPosition\":\"static\"}",
     "mobile 390x844 @200% strategic map ok: WarRoom/launcher/dialog state, modal/header/internal widths, close hit-test before/after scroll, body scroll and Escape focus/scroll-lock restore",
     "archive list ok@mobile-archive@200%: 31 items, 0 shrunk, 0 under 44px, 0 oversized, 0 collisions, 0 internal overflow, close visible, scroll=true"

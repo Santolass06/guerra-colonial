@@ -49,6 +49,10 @@ ITEM_CATEGORIES = {
     'OI-21': ('register-wide', 'rights'),
     'OI-22': ('register-wide', 'rights'),
 }
+PRODUCT_COMMIT = '8fad925b8e69eec1c53e4073f623544910e3a308'
+GATE_BACKED_PROCESS_ITEMS = {'OI-08', 'OI-15', 'OI-17', 'OI-18', 'OI-19'}
+EXPECTED_OPEN_ITEMS = set(ITEM_CATEGORIES) - GATE_BACKED_PROCESS_ITEMS
+EXPECTED_RESOLVED_ITEMS = {'OI-23'} | GATE_BACKED_PROCESS_ITEMS
 REQUIRED_RIGHTS_LINKS = {
     'OI-01': {'portrait-photo:salazar'},
     'OI-02': {'portrait-photo:tomas'},
@@ -725,7 +729,7 @@ def validate():
     asset_by_id = {asset.get('id'): asset for asset in all_rows}
     item_by_id = {item.get('id'): item for item in open_items}
     expected_assets = inventory['expected_assets']
-    check('revision is read from JSON', isinstance(data.get('revision'), int) and data['revision'] > 0, data.get('revision'))
+    check('revision 5 records the exact product baseline', data.get('revision') == 5 and data.get('baseline', {}).get('committedHead') == PRODUCT_COMMIT, {'revision': data.get('revision'), 'committedHead': data.get('baseline', {}).get('committedHead')})
     check('no legacy ambiguous summary fields', not ({'totals', 'byStatus', 'byDistribution', 'openItems'} & set(data.get('summary', {}))))
     legacy_asset_fields = {'status', 'statusNote', 'distribution', 'openItemRefs', 'registerWideRefs', 'licence', 'licenceUrl'}
     check('no legacy ambiguous asset fields', not any(legacy_asset_fields & set(asset) for asset in all_rows))
@@ -765,8 +769,15 @@ def validate():
     check('item scope/domain match ref-derived categories', not category_mismatches, category_mismatches[:12])
     open_ids = {item.get('id') for item in open_items}
     resolved_ids = {item.get('id') for item in data.get('resolvedItems', [])}
-    check('mandated open item IDs remain open', open_ids == set(ITEM_CATEGORIES), {'missing': sorted(set(ITEM_CATEGORIES) - open_ids), 'extra': sorted(open_ids - set(ITEM_CATEGORIES))})
-    check('only OI-23 is resolved', resolved_ids == {'OI-23'}, sorted(resolved_ids))
+    check('mandated open item IDs remain open', open_ids == EXPECTED_OPEN_ITEMS, {'missing': sorted(EXPECTED_OPEN_ITEMS - open_ids), 'extra': sorted(open_ids - EXPECTED_OPEN_ITEMS)})
+    resolved_by_id = {item.get('id'): item for item in data.get('resolvedItems', [])}
+    gate_evidence_errors = []
+    for identifier in sorted(GATE_BACKED_PROCESS_ITEMS):
+        item = resolved_by_id.get(identifier, {})
+        evidence_text = ' '.join([str(item.get('state', '')), str(item.get('resolution', ''))] + [str(value) for value in item.get('evidence', [])])
+        if item.get('status') != 'resolved' or item.get('scope') != 'process' or item.get('domain') != 'process' or PRODUCT_COMMIT not in evidence_text or not item.get('assetRefs'):
+            gate_evidence_errors.append(identifier)
+    check('only exact-commit process items and OI-23 are resolved', resolved_ids == EXPECTED_RESOLVED_ITEMS and not gate_evidence_errors, {'resolved': sorted(resolved_ids), 'gateEvidenceErrors': gate_evidence_errors})
     missing_item_links = [item.get('id') for item in open_items if item.get('id') != 'OI-11' and not (item.get('assetRefs') or [])]
     check('open items retain their required asset traceability links', not missing_item_links, missing_item_links)
     rights_link_errors = []
