@@ -1,12 +1,47 @@
 {
   "lisboa": {
     "id": "lisboa",
-    "person": "Praça do Comércio (Lisboa)",
+    "place": "Praça do Comércio (Lisboa)",
     "file": "/places/lisboa.jpg",
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Pra%C3%A7a_do_Com%C3%A9rcio_and_Baixa_Pombalina_(cropped_and_retouched).jpg",
     "sourceFile": "Aerial_view_of_Praça_do_Comércio_and_Baixa_Pombalina_(cropped_and_retouched).jpg",
     "license": "CC BY 2.0",
-    "author": "Deensel"
+    "author": "Deensel",
+    "imageDate": null,
+    "imageDateNote": "Exact capture date not recorded in repo docs; credited only as «vista actual» / «current view» (OI-16).",
+    "periodRepresented": "Modern reference imagery for Lisboa codex entries (abrilada, estado-novo) — not a period view.",
+    "modernReference": true,
+    "modernReferenceNote": "Modern aerial photograph, labelled «vista actual»; exact date to be recorded from the Commons file page (OI-16).",
+    "reviewer": "Research/Assets + Legal/Publishing/Licensing (register review 2026-12-23); History Desk review pending",
+    "registerRef": "research/sources/visual-rights-register.json#place-photo:lisboa",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-16. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (none) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:Aerial_view_of_Pra%C3%A7a_do_Com%C3%A9rcio_and_Baixa_Pombalina_(cropped_and_retouched).jpg.",
+    "rightsStatus": "licence-recorded",
+    "rightsNote": "Licence evidence is recorded at https://creativecommons.org/licenses/by/2.0/; no rights-cleared claim is made. Obligations are recorded or not applicable as listed, and source/process items remain separate.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/licenses/by/2.0/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "not-required",
+      "notes": "Recorded licence: CC BY 2.0. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [
+      "OI-16"
+    ],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": []
   },
   "luanda": {
     "id": "luanda",
@@ -15,7 +50,40 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Luanda_Skyline_-_Angola_2015.jpg",
     "sourceFile": "File:Luanda Skyline - Angola 2015.jpg",
     "license": "CC BY 2.0",
-    "author": "David Stanley from Nanaimo, Canada"
+    "author": "David Stanley from Nanaimo, Canada",
+    "imageDate": "2015",
+    "imageDateNote": "Commons file «Luanda Skyline - Angola 2015».",
+    "periodRepresented": "Modern reference imagery for the Luanda codex entry (marco) — not a period view.",
+    "modernReference": true,
+    "modernReferenceNote": "Modern 2015 skyline, explicitly labelled «vista de 2015» / «2015 view» in credits and places.ts.",
+    "reviewer": "Research/Assets + Legal/Publishing/Licensing (register review 2026-12-23)",
+    "registerRef": "research/sources/visual-rights-register.json#place-photo:luanda",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-checked",
+    "provenanceNote": "No asset-specific source/provenance refs are open. Source/date/label evidence is recorded in this row and the cited repo documents; this is not rights clearance. Process refs (none) and register-wide rights refs (none) are separate.",
+    "rightsStatus": "licence-recorded",
+    "rightsNote": "Licence evidence is recorded at https://creativecommons.org/licenses/by/2.0/; no rights-cleared claim is made. Obligations are recorded or not applicable as listed, and source/process items remain separate.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/licenses/by/2.0/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "not-required",
+      "notes": "Recorded licence: CC BY 2.0. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": []
   },
   "goa": {
     "id": "goa",
@@ -24,7 +92,44 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Goa,_India._A_view_of_Panjim.jpg",
     "sourceFile": "File:Goa, India. A view of Panjim.jpg",
     "license": "CC BY-SA 4.0",
-    "author": "Fredericknoronha"
+    "author": "Fredericknoronha",
+    "imageDate": null,
+    "imageDateNote": "Exact capture date not recorded in repo docs; credited only as «vista actual» / «current view» (OI-16).",
+    "periodRepresented": "Modern reference imagery for the Goa codex entry — not a period view (Goa 1961 context).",
+    "modernReference": true,
+    "modernReferenceNote": "Modern photograph, labelled «vista actual»; exact date to be recorded from the Commons file page (OI-16).",
+    "reviewer": "Research/Assets + Legal/Publishing/Licensing (register review 2026-12-23); History Desk review pending",
+    "registerRef": "research/sources/visual-rights-register.json#place-photo:goa",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-16. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (none) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:Goa,_India._A_view_of_Panjim.jpg.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: OI-07; register-wide rights refs: none; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "open",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: CC BY-SA 4.0. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed. Share-alike/publication obligations are open under OI-07."
+    },
+    "sourceOpenItemRefs": [
+      "OI-16"
+    ],
+    "rightsOpenItemRefs": [
+      "OI-07"
+    ],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": []
   },
   "bissau": {
     "id": "bissau",
@@ -33,7 +138,42 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Cidade_de_Bissau,_por_altura_das_Elei%C3%A7%C3%B5es_Gerais_de_13_de_Abril_de_2014.jpg",
     "sourceFile": "File:Cidade de Bissau, por altura das Eleições Gerais de 13 de Abril de 2014.jpg",
     "license": "Public domain",
-    "author": "VOA Português"
+    "author": "VOA Português",
+    "imageDate": "2014-04-13",
+    "imageDateNote": "Commons file name: «Cidade de Bissau, por altura das Eleições Gerais de 13 de Abril de 2014».",
+    "periodRepresented": "Modern reference imagery for the Guiné codex entry — not a period view.",
+    "modernReference": true,
+    "modernReferenceNote": "Modern 2014 photograph, explicitly labelled «vista de 2014» / «2014 view» in credits and places.ts.",
+    "reviewer": "Research/Assets + Legal/Publishing/Licensing (register review 2026-12-23); History Desk review pending",
+    "registerRef": "research/sources/visual-rights-register.json#place-photo:bissau",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-checked",
+    "provenanceNote": "No asset-specific source/provenance refs are open. Source/date/label evidence is recorded in this row and the cited repo documents; this is not rights clearance. Process refs (none) and register-wide rights refs (none) are separate.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: OI-06; register-wide rights refs: none; evidence status: unverified. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "unverified",
+      "reference": "https://commons.wikimedia.org/wiki/File:Cidade_de_Bissau,_por_altura_das_Elei%C3%A7%C3%B5es_Gerais_de_13_de_Abril_de_2014.jpg",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4. PD rationale/permission evidence is explicitly unverified.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: Public domain (VOA / US federal government work per Commons). Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed. PD rationale/permission evidence remains unverified."
+    },
+    "sourceOpenItemRefs": [],
+    "rightsOpenItemRefs": [
+      "OI-06"
+    ],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": []
   },
   "maputo": {
     "id": "maputo",
@@ -42,7 +182,42 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Maputo_skyline_from_cruiseship_East_Africa_-_Flickr_-_moron_noodle.jpg",
     "sourceFile": "File:Maputo skyline from cruiseship East Africa - Flickr - moron noodle.jpg",
     "license": "CC BY 2.0",
-    "author": "Andrew Moir from Cape Town, South Africa"
+    "author": "Andrew Moir from Cape Town, South Africa",
+    "imageDate": null,
+    "imageDateNote": "Exact capture date not recorded in repo docs; credited only as «vista actual» / «current view» (OI-16).",
+    "periodRepresented": "Modern reference imagery for the Moçambique codex entry — not a period view.",
+    "modernReference": true,
+    "modernReferenceNote": "Modern photograph, labelled «vista actual»; exact date to be recorded from the Commons file page (OI-16).",
+    "reviewer": "Research/Assets + Legal/Publishing/Licensing (register review 2026-12-23); History Desk review pending",
+    "registerRef": "research/sources/visual-rights-register.json#place-photo:maputo",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-16. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (none) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:Maputo_skyline_from_cruiseship_East_Africa_-_Flickr_-_moron_noodle.jpg.",
+    "rightsStatus": "licence-recorded",
+    "rightsNote": "Licence evidence is recorded at https://creativecommons.org/licenses/by/2.0/; no rights-cleared claim is made. Obligations are recorded or not applicable as listed, and source/process items remain separate.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/licenses/by/2.0/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "not-required",
+      "notes": "Recorded licence: CC BY 2.0. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [
+      "OI-16"
+    ],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": []
   },
   "pide-carimbo": {
     "id": "pide-carimbo",
@@ -53,6 +228,38 @@
     "license": "CC BY-SA 4.0",
     "author": "Xicodaponte",
     "change": "imagem original, sem alterações",
-    "rightsNote": "Photograph of a passport stamp at Barca d'Alva on 28 August 1968; source and licence verified on Wikimedia Commons on 2026-12-22. Unmodified redistribution with attribution and share-alike link."
+    "rightsNote": "Licence evidence is recorded at https://creativecommons.org/licenses/by-sa/4.0/; no rights-cleared claim is made. Obligations are recorded or not applicable as listed, and source/process items remain separate.",
+    "imageDate": "1968-08-28",
+    "imageDateNote": "Date on the stamped document (Barca d'Alva, 28 August 1968); the photograph capture date is not separately recorded.",
+    "periodRepresented": "Period document image (1968) shown in the PIDE codex entry — a historical document, not a modern place view.",
+    "modernReference": false,
+    "modernReferenceNote": "Period document image (1968 stamp), not a modern reference photograph.",
+    "reviewer": "Legal/Publishing/Licensing + Research/Assets (Commons verification 2026-12-22); register review 2026-12-23",
+    "registerRef": "research/sources/visual-rights-register.json#place-document:pide-carimbo",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-checked",
+    "provenanceNote": "No asset-specific source/provenance refs are open. Source/date/label evidence is recorded in this row and the cited repo documents; this is not rights clearance. Process refs (none) and register-wide rights refs (none) are separate.",
+    "rightsStatus": "licence-recorded",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "recorded",
+      "changeNotice": "not-applicable",
+      "permission": "not-required",
+      "notes": "Recorded licence: CC BY-SA 4.0. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": []
   }
 }

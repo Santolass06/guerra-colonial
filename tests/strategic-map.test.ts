@@ -17,6 +17,7 @@ import {
 import { MAP_MARKERS } from '../src/content/era1961/mapMarkers';
 import { createInitialState } from '../src/sim/engine';
 import { theatreProfileFor } from '../src/content/era1961/theatre';
+import { translate } from '../src/i18n';
 import { EN_OPERATIONS } from '../src/content/era1961/en';
 import type { GameState, OperationProgress, TheatreId } from '../src/sim/types';
 
@@ -80,6 +81,13 @@ function contentFlags(): Set<string> {
 function allModelMarkers(model: ReturnType<typeof deriveStrategicMap>): MapMarker[] {
   return [...model.lisboa.markers, ...THEATRE_IDS.flatMap((id) => model.theatres[id].markers)];
 }
+
+describe('strategic map honesty copy', () => {
+  it('discloses independent panel scales in Portuguese and English', () => {
+    expect(translate('pt', 'map.honesty')).toBe('Esquema · sem precisão provincial · painéis em escalas diferentes');
+    expect(translate('en', 'map.honesty')).toBe('Schematic · no provincial precision · panels use different scales');
+  });
+});
 
 describe('strategic map bands, layers and labels', () => {
   it('exports the calibrated band cuts and applies inclusive lower boundaries', () => {

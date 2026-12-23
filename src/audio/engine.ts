@@ -1,16 +1,19 @@
 import {
   DEFAULT_AUDIO_SETTINGS,
   MASTER_LIMITER_SETTINGS,
+  deterministicNoise,
   mixForCue,
   musicBusGain,
   normalizeAudioSettings,
   sfxAllowed,
   sfxSuppressedInReducedMode,
+  sfxVariation,
   tensionAppliesToCue,
   type AudioSettings,
   type CueId,
   type OutcomeTone,
   type SfxId,
+  type SfxVariation,
   type TensionTier,
 } from './policy';
 
@@ -517,6 +520,487 @@ export function arrangeCueBar(cue: CueId, barIndex: number): CueBarArrangement {
 const STING_MAKEUP: Record<OutcomeTone, number> = { warm: 1.7, tense: 2.3, heavy: 2.5 };
 const cueGainFor = (cue: CueId, ducked: boolean, tension: TensionTier): number => mixForCue(cue, ducked, tension).musicGain;
 
+export const SCHEDULE_LOOKAHEAD_SECONDS = 0.7;
+export const SCHEDULER_INTERVAL_MS = 220;
+
+export interface CueScheduleOptions {
+  barDurationSeconds: number;
+  onceBars?: number;
+  lookaheadSeconds?: number;
+}
+
+export interface CueBarPlan {
+  bar: number;
+  nextBarTime: number;
+  bars: { index: number; time: number }[];
+  skippedBars: number;
+  finished: boolean;
+}
+
+export function planCueBars(bar: number, nextBarTime: number, now: number, options: CueScheduleOptions): CueBarPlan {
+  const barDurationSeconds = options.barDurationSeconds;
+  const lookaheadSeconds = options.lookaheadSeconds ?? SCHEDULE_LOOKAHEAD_SECONDS;
+  const onceBars = options.onceBars;
+  const index0 = Math.max(0, Math.floor(bar));
+  if (!(barDurationSeconds > 0)) {
+    return { bar: index0, nextBarTime, bars: [], skippedBars: 0, finished: true };
+  }
+  let index = index0;
+  let next = nextBarTime;
+  let skippedBars = 0;
+  if (next < now) {
+    skippedBars = Math.floor((now - next) / barDurationSeconds) + 1;
+    index += skippedBars;
+    next += skippedBars * barDurationSeconds;
+  }
+  const bars: { index: number; time: number }[] = [];
+  while (next < now + lookaheadSeconds) {
+    if (onceBars !== undefined && index >= onceBars) break;
+    bars.push({ index, time: next });
+    index++;
+    next += barDurationSeconds;
+  }
+  return { bar: index, nextBarTime: next, bars, skippedBars, finished: onceBars !== undefined && index >= onceBars };
+}
+
+export interface AudioGraphNodes {
+  master: GainNode;
+  limiter: DynamicsCompressorNode;
+  limiterOutput: GainNode;
+  musicBus: GainNode;
+  musicFilter: BiquadFilterNode;
+  sfxBus: GainNode;
+}
+
+export type AudioBusNodes = Pick<AudioGraphNodes, 'master' | 'musicBus' | 'sfxBus'>;
+
+export function buildAudioGraph(ctx: BaseAudioContext): AudioGraphNodes {
+  const master = ctx.createGain();
+  const limiter = ctx.createDynamicsCompressor();
+  const limiterOutput = ctx.createGain();
+  limiterOutput.gain.value = MASTER_LIMITER_SETTINGS.outputTrim;
+  // Safety limiter with post-gain headroom. The lower threshold accounts
+  // for Web Audio compressor makeup; outputTrim provides hot-mix headroom.
+  limiter.threshold.value = MASTER_LIMITER_SETTINGS.threshold;
+  limiter.knee.value = MASTER_LIMITER_SETTINGS.knee;
+  limiter.ratio.value = MASTER_LIMITER_SETTINGS.ratio;
+  limiter.attack.value = MASTER_LIMITER_SETTINGS.attack;
+  limiter.release.value = MASTER_LIMITER_SETTINGS.release;
+  master.connect(limiter);
+  limiter.connect(limiterOutput);
+  limiterOutput.connect(ctx.destination);
+
+  const musicBus = ctx.createGain();
+  const musicFilter = ctx.createBiquadFilter();
+  musicFilter.type = 'lowpass';
+  musicFilter.frequency.value = 16000;
+  musicFilter.Q.value = 0.4;
+  musicBus.connect(musicFilter);
+  musicFilter.connect(master);
+
+  const sfxBus = ctx.createGain();
+  sfxBus.connect(master);
+  return { master, limiter, limiterOutput, musicBus, musicFilter, sfxBus };
+}
+
+export function applyBusSettings(buses: AudioBusNodes, settings: AudioSettings, atTime: number, immediate: boolean): void {
+  const master = settings.mute ? 0 : settings.master;
+  const music = musicBusGain(settings);
+  const sfx = settings.sfx * (settings.reduced ? 0.5 : 1);
+  const set = (param: AudioParam, value: number) => {
+    if (immediate) param.setValueAtTime(value, atTime);
+    else {
+      param.cancelScheduledValues(atTime);
+      param.setTargetAtTime(value, atTime, 0.08);
+    }
+  };
+  set(buses.master.gain, master);
+  set(buses.musicBus.gain, music);
+  set(buses.sfxBus.gain, sfx);
+}
+
+export const NOISE_BUFFER_SECONDS = 1;
+
+export function createNoiseBuffer(ctx: BaseAudioContext): AudioBuffer {
+  const length = Math.max(1, Math.floor(ctx.sampleRate * NOISE_BUFFER_SECONDS));
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  buffer.getChannelData(0).set(deterministicNoise(length));
+  return buffer;
+}
+
+function padVoice(ctx: BaseAudioContext, out: AudioNode, notes: number[], time: number, dur: number, gain: number, cutoff = 760): void {
+  for (const n of notes) {
+    const f = midi(n);
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.linearRampToValueAtTime(0.05 * gain, time + Math.min(1.4, dur * 0.45));
+    env.gain.setValueAtTime(0.05 * gain, time + dur * 0.8);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + dur + 2.0);
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = cutoff;
+    filter.Q.value = 0.5;
+    filter.connect(env);
+    env.connect(out);
+    for (const detune of [-4, 4]) {
+      const osc = ctx.createOscillator();
+      osc.type = n < 48 ? 'triangle' : 'sine';
+      osc.frequency.value = f;
+      osc.detune.value = detune;
+      const g = ctx.createGain();
+      g.gain.value = 0.5;
+      osc.connect(g);
+      g.connect(filter);
+      osc.start(time);
+      osc.stop(time + dur + 2.1);
+    }
+  }
+}
+
+function feltVoice(ctx: BaseAudioContext, out: AudioNode, note: number, time: number, dur: number, vel: number, cutoff = 2300): void {
+  const f = midi(note);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, time);
+  env.gain.exponentialRampToValueAtTime(0.16 * vel, time + 0.014);
+  env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(cutoff, time);
+  filter.frequency.exponentialRampToValueAtTime(Math.max(300, cutoff * 0.4), time + dur * 0.8);
+  filter.connect(env);
+  env.connect(out);
+  const osc = ctx.createOscillator();
+  osc.type = 'triangle';
+  osc.frequency.value = f;
+  osc.connect(filter);
+  const upper = ctx.createOscillator();
+  upper.type = 'sine';
+  upper.frequency.value = f * 2;
+  const ug = ctx.createGain();
+  ug.gain.value = 0.22;
+  upper.connect(ug);
+  ug.connect(filter);
+  osc.start(time);
+  upper.start(time);
+  osc.stop(time + dur + 0.05);
+  upper.stop(time + dur + 0.05);
+}
+
+function pluckVoice(ctx: BaseAudioContext, out: AudioNode, note: number, time: number, vel: number, cutoff = 1900): void {
+  const f = midi(note + 12);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, time);
+  env.gain.exponentialRampToValueAtTime(0.085 * vel, time + 0.006);
+  env.gain.exponentialRampToValueAtTime(0.0001, time + 0.9);
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = cutoff;
+  filter.connect(env);
+  env.connect(out);
+  const osc = ctx.createOscillator();
+  osc.type = 'triangle';
+  osc.frequency.value = f;
+  osc.connect(filter);
+  osc.start(time);
+  osc.stop(time + 1.0);
+}
+
+function pulseVoice(ctx: BaseAudioContext, out: AudioNode, time: number, dur: number, gain = 0.05, cutoff = 600): void {
+  const osc = ctx.createOscillator();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(196, time);
+  osc.frequency.exponentialRampToValueAtTime(147, time + dur);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, time);
+  env.gain.exponentialRampToValueAtTime(gain, time + 0.02);
+  env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = cutoff;
+  osc.connect(filter);
+  filter.connect(env);
+  env.connect(out);
+  osc.start(time);
+  osc.stop(time + dur + 0.05);
+}
+
+function blipVoice(
+  ctx: BaseAudioContext,
+  out: AudioNode,
+  time: number,
+  f0: number,
+  f1: number,
+  dur: number,
+  gain: number,
+  type: OscillatorType,
+  variation: SfxVariation,
+): void {
+  const osc = ctx.createOscillator();
+  osc.type = type;
+  osc.frequency.setValueAtTime(f0, time);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(20, f1), time + dur);
+  osc.detune.value = variation.detuneCents;
+  const env = ctx.createGain();
+  const peak = gain * variation.gainScale;
+  env.gain.setValueAtTime(0.0001, time);
+  env.gain.exponentialRampToValueAtTime(peak, time + 0.008);
+  env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+  osc.connect(env);
+  env.connect(out);
+  osc.start(time);
+  osc.stop(time + dur + 0.03);
+}
+
+function noiseBurstVoice(
+  ctx: BaseAudioContext,
+  out: AudioNode,
+  noise: AudioBuffer | null,
+  time: number,
+  dur: number,
+  freq: number,
+  gain: number,
+  q: number,
+  variation: SfxVariation,
+): void {
+  if (!noise) return;
+  const src = ctx.createBufferSource();
+  src.buffer = noise;
+  src.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = freq;
+  filter.Q.value = q;
+  const env = ctx.createGain();
+  const peak = gain * variation.gainScale;
+  env.gain.setValueAtTime(0.0001, time);
+  env.gain.exponentialRampToValueAtTime(peak, time + 0.012);
+  env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+  src.connect(filter);
+  filter.connect(env);
+  env.connect(out);
+  src.start(time);
+  src.stop(time + dur + 0.03);
+}
+
+function noiseSweepVoice(
+  ctx: BaseAudioContext,
+  out: AudioNode,
+  noise: AudioBuffer | null,
+  time: number,
+  dur: number,
+  f0: number,
+  f1: number,
+  gain: number,
+  variation: SfxVariation,
+): void {
+  if (!noise) return;
+  const src = ctx.createBufferSource();
+  src.buffer = noise;
+  src.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.Q.value = 0.9;
+  filter.frequency.setValueAtTime(f0, time);
+  filter.frequency.exponentialRampToValueAtTime(f1, time + dur);
+  const env = ctx.createGain();
+  const peak = gain * variation.gainScale;
+  env.gain.setValueAtTime(0.0001, time);
+  env.gain.exponentialRampToValueAtTime(peak, time + dur * 0.35);
+  env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+  src.connect(filter);
+  filter.connect(env);
+  env.connect(out);
+  src.start(time);
+  src.stop(time + dur + 0.03);
+}
+
+export function scheduleCueBar(
+  ctx: BaseAudioContext,
+  out: AudioNode,
+  cue: CueId,
+  barIndex: number,
+  time: number,
+  tension: TensionTier,
+): void {
+  const spec = CUE_SPECS[cue];
+  const beat = 60 / spec.bpm;
+  const barDur = beat * cueBeatIndexes(cue).length;
+  const arranged = arrangeCueBar(cue, barIndex);
+  const { chord, melody } = arranged;
+  const cycle = Math.floor(barIndex / 8);
+  padVoice(ctx, out, chord, time, barDur, arranged.padGain * 0.9, spec.padCutoff ?? 760);
+  if (spec.drone != null && arranged.drone) {
+    padVoice(ctx, out, [spec.drone], time, barDur, arranged.padGain * 0.55, 480);
+  }
+  if (tension >= 1 && tensionAppliesToCue(cue) && !arranged.coda) {
+    const tenseNotes = tension === 2 ? [chord[0] + 1, chord[0] + 6] : [chord[0] + 7];
+    padVoice(ctx, out, tenseNotes, time, barDur, arranged.padGain * 0.16, 620);
+  }
+  for (const b of cueBeatIndexes(cue)) {
+    const note = melody[b];
+    const t = time + b * beat + (cycle % 2 === 1 ? 0.018 : 0);
+    if (note != null && arranged.feltGain > 0) {
+      feltVoice(ctx, out, note, t, 1.7 + beat, arranged.feltGain * (b === 0 ? 1 : 0.82), spec.feltCutoff);
+    }
+    if (arranged.pluckGain > 0 && (b === 0 || (b === 2 && barIndex % 2 === 1))) {
+      const pn = b === 0 ? chord[chord.length - 1] : chord[1];
+      pluckVoice(ctx, out, pn, t + (b === 2 ? 0.02 : 0), arranged.pluckGain, spec.pluckCutoff);
+    }
+    if (arranged.pulse && barIndex % 2 === 0 && (b === 0 || b === 2)) {
+      pulseVoice(ctx, out, t, beat * 0.45, spec.pulseGain, spec.pulseCutoff);
+    }
+  }
+}
+
+export function scheduleSfxVoices(
+  ctx: BaseAudioContext,
+  out: AudioNode,
+  noise: AudioBuffer | null,
+  id: SfxId,
+  time: number,
+  variation: SfxVariation,
+): void {
+  switch (id) {
+    case 'click':
+      blipVoice(ctx, out, time, 520, 400, 0.05, 0.1, 'sine', variation);
+      break;
+    case 'tick':
+      blipVoice(ctx, out, time, 1100, 900, 0.025, 0.06, 'triangle', variation);
+      noiseBurstVoice(ctx, out, noise, time, 0.035, 1800, 0.045, 2.2, variation);
+      break;
+    case 'modal':
+      blipVoice(ctx, out, time, 600, 470, 0.09, 0.07, 'sine', variation);
+      break;
+    case 'paper':
+      noiseBurstVoice(ctx, out, noise, time, 0.16, 1700, 0.13, 0.8, variation);
+      noiseBurstVoice(ctx, out, noise, time + 0.075, 0.2, 2400, 0.09, 0.9, variation);
+      break;
+    case 'page':
+      noiseSweepVoice(ctx, out, noise, time, 0.34, 900, 2800, 0.12, variation);
+      break;
+    case 'choose':
+      noiseBurstVoice(ctx, out, noise, time, 0.12, 1900, 0.1, 0.9, variation);
+      blipVoice(ctx, out, time + 0.02, 330, 250, 0.09, 0.08, 'sine', variation);
+      break;
+    case 'stamp':
+      blipVoice(ctx, out, time, 96, 62, 0.16, 0.28, 'sine', variation);
+      noiseBurstVoice(ctx, out, noise, time, 0.05, 900, 0.11, 0.7, variation);
+      break;
+    case 'resolve':
+      blipVoice(ctx, out, time, 120, 55, 0.5, 0.26, 'sine', variation);
+      noiseBurstVoice(ctx, out, noise, time, 0.18, 500, 0.12, 0.6, variation);
+      noiseBurstVoice(ctx, out, noise, time + 0.18, 0.22, 1900, 0.07, 0.8, variation);
+      break;
+    case 'boom':
+      blipVoice(ctx, out, time, 82, 40, 1.1, 0.32, 'sine', variation);
+      noiseBurstVoice(ctx, out, noise, time, 0.5, 220, 0.1, 0.6, variation);
+      blipVoice(ctx, out, time + 0.5, 196, 196, 1.8, 0.05, 'sine', variation);
+      break;
+  }
+}
+
+export function scheduleStingVoices(
+  ctx: BaseAudioContext,
+  musicBus: AudioNode,
+  tone: OutcomeTone,
+  time: number,
+  reduced: boolean,
+): GainNode {
+  const out = ctx.createGain();
+  out.gain.value = (reduced ? 0.45 : 0.7) * STING_MAKEUP[tone];
+  out.connect(musicBus);
+  if (tone === 'warm') {
+    padVoice(ctx, out, [55, 59, 62, 69], time, 2.4, 0.55, 900);
+    feltVoice(ctx, out, 69, time, 1.4, 0.65);
+    feltVoice(ctx, out, 74, time + 0.35, 1.5, 0.55);
+  } else if (tone === 'tense') {
+    padVoice(ctx, out, DmAdd9, time, 1.4, 0.45, 620);
+    padVoice(ctx, out, A7Sus4, time + 1.2, 1.6, 0.35, 620);
+    feltVoice(ctx, out, 69, time, 1.2, 0.5);
+    feltVoice(ctx, out, 71, time + 0.8, 1.4, 0.45);
+  } else {
+    padVoice(ctx, out, [38, 39, 45], time, 2.8, 0.7, 420);
+    feltVoice(ctx, out, 69, time, 1.1, 0.45);
+    feltVoice(ctx, out, 74, time + 0.3, 1.2, 0.35);
+  }
+  return out;
+}
+
+export interface OfflineRenderOptions {
+  sampleRate?: number;
+  bars?: number;
+  ducked?: boolean;
+  tension?: TensionTier;
+  settings?: AudioSettings;
+  variationIndex?: number;
+}
+
+export interface OfflineRenderResult {
+  buffer: AudioBuffer;
+  sampleRate: number;
+  durationSeconds: number;
+  bars: number;
+}
+
+export const OFFLINE_SAMPLE_RATE = 48000;
+const OFFLINE_LEAD_IN_SECONDS = 0.08;
+const OFFLINE_TAIL_SECONDS = 2.2;
+
+function createOfflineContext(channels: number, durationSeconds: number, sampleRate: number): OfflineAudioContext {
+  if (typeof OfflineAudioContext === 'undefined') {
+    throw new Error('OfflineAudioContext is not available in this environment');
+  }
+  return new OfflineAudioContext(channels, Math.max(1, Math.ceil(durationSeconds * sampleRate)), sampleRate);
+}
+
+export async function renderCueOffline(cue: CueId, options: OfflineRenderOptions = {}): Promise<OfflineRenderResult> {
+  const sampleRate = options.sampleRate ?? OFFLINE_SAMPLE_RATE;
+  const settings = normalizeAudioSettings(options.settings ?? DEFAULT_AUDIO_SETTINGS);
+  const tension = tensionAppliesToCue(cue) ? (options.tension ?? 0) : 0;
+  const ducked = options.ducked ?? false;
+  const arrangement = cueArrangement(cue);
+  const bars = arrangement.bars ?? options.bars ?? 24;
+  const barDurationSeconds = arrangement.barDurationSeconds;
+  const durationSeconds = OFFLINE_LEAD_IN_SECONDS + bars * barDurationSeconds + OFFLINE_TAIL_SECONDS;
+  const ctx = createOfflineContext(2, durationSeconds, sampleRate);
+  const graph = buildAudioGraph(ctx);
+  applyBusSettings(graph, settings, 0, true);
+  graph.musicFilter.frequency.setValueAtTime(ducked ? 1400 : 16000, 0);
+  const cueGain = ctx.createGain();
+  cueGain.connect(graph.musicBus);
+  cueGain.gain.setValueAtTime(0, 0);
+  cueGain.gain.linearRampToValueAtTime(cueGainFor(cue, ducked, tension), cueFadeInSeconds(cue));
+  for (let bar = 0; bar < bars; bar++) {
+    scheduleCueBar(ctx, cueGain, cue, bar, OFFLINE_LEAD_IN_SECONDS + bar * barDurationSeconds, tension);
+  }
+  const buffer = await ctx.startRendering();
+  return { buffer, sampleRate, durationSeconds, bars };
+}
+
+export async function renderSfxOffline(id: SfxId, options: OfflineRenderOptions = {}): Promise<OfflineRenderResult> {
+  const sampleRate = options.sampleRate ?? OFFLINE_SAMPLE_RATE;
+  const settings = normalizeAudioSettings(options.settings ?? DEFAULT_AUDIO_SETTINGS);
+  const durationSeconds = 3.2;
+  const ctx = createOfflineContext(2, durationSeconds, sampleRate);
+  const graph = buildAudioGraph(ctx);
+  applyBusSettings(graph, settings, 0, true);
+  scheduleSfxVoices(ctx, graph.sfxBus, createNoiseBuffer(ctx), id, 0.05, sfxVariation(id, options.variationIndex ?? 0));
+  const buffer = await ctx.startRendering();
+  return { buffer, sampleRate, durationSeconds, bars: 0 };
+}
+
+export async function renderStingOffline(tone: OutcomeTone, options: OfflineRenderOptions = {}): Promise<OfflineRenderResult> {
+  const sampleRate = options.sampleRate ?? OFFLINE_SAMPLE_RATE;
+  const settings = normalizeAudioSettings(options.settings ?? DEFAULT_AUDIO_SETTINGS);
+  const durationSeconds = 5.6;
+  const ctx = createOfflineContext(2, durationSeconds, sampleRate);
+  const graph = buildAudioGraph(ctx);
+  applyBusSettings(graph, settings, 0, true);
+  scheduleStingVoices(ctx, graph.musicBus, tone, 0.05, settings.reduced);
+  const buffer = await ctx.startRendering();
+  return { buffer, sampleRate, durationSeconds, bars: 0 };
+}
+
 type Ctx = AudioContext;
 
 export class AudioDirector {
@@ -533,6 +1017,7 @@ export class AudioDirector {
   private ducked = false;
   private cueAnchor: string | null = null;
   private lastSfxAt: Partial<Record<SfxId, number>> = {};
+  private sfxTriggers: Partial<Record<SfxId, number>> = {};
   private activeCue: CueId | null = null;
   private cueGain: GainNode | null = null;
   private stingGains = new Set<GainNode>();
@@ -561,42 +1046,13 @@ export class AudioDirector {
       }
       const ctx = new AC();
       this.ctx = ctx;
-      const master = ctx.createGain();
-      const comp = ctx.createDynamicsCompressor();
-      const limiterOutput = ctx.createGain();
-      limiterOutput.gain.value = MASTER_LIMITER_SETTINGS.outputTrim;
-      // Safety limiter with post-gain headroom. The lower threshold accounts
-      // for Web Audio compressor makeup; outputTrim provides hot-mix headroom.
-      comp.threshold.value = MASTER_LIMITER_SETTINGS.threshold;
-      comp.knee.value = MASTER_LIMITER_SETTINGS.knee;
-      comp.ratio.value = MASTER_LIMITER_SETTINGS.ratio;
-      comp.attack.value = MASTER_LIMITER_SETTINGS.attack;
-      comp.release.value = MASTER_LIMITER_SETTINGS.release;
-      master.connect(comp);
-      comp.connect(limiterOutput);
-      limiterOutput.connect(ctx.destination);
-
-      const musicBus = ctx.createGain();
-      const musicFilter = ctx.createBiquadFilter();
-      musicFilter.type = 'lowpass';
-      musicFilter.frequency.value = 16000;
-      musicFilter.Q.value = 0.4;
-      musicBus.connect(musicFilter);
-      musicFilter.connect(master);
-
-      const sfxBus = ctx.createGain();
-      sfxBus.connect(master);
-
+      const graph = buildAudioGraph(ctx);
+      this.master = graph.master;
+      this.musicBus = graph.musicBus;
+      this.musicFilter = graph.musicFilter;
+      this.sfxBus = graph.sfxBus;
       // 1 s of white noise for paper/stamp textures
-      const buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-
-      this.master = master;
-      this.musicBus = musicBus;
-      this.musicFilter = musicFilter;
-      this.sfxBus = sfxBus;
-      this.noise = buf;
+      this.noise = createNoiseBuffer(ctx);
       this.applySettings(true);
       return ctx;
     } catch {
@@ -641,20 +1097,12 @@ export class AudioDirector {
   private applySettings(immediate: boolean): void {
     const ctx = this.ctx;
     if (!ctx || !this.master || !this.musicBus || !this.sfxBus) return;
-    const t = ctx.currentTime;
-    const master = this.settings.mute ? 0 : this.settings.master;
-    const music = musicBusGain(this.settings);
-    const sfx = this.settings.sfx * (this.settings.reduced ? 0.5 : 1);
-    const set = (param: AudioParam, value: number) => {
-      if (immediate) param.setValueAtTime(value, t);
-      else {
-        param.cancelScheduledValues(t);
-        param.setTargetAtTime(value, t, 0.08);
-      }
-    };
-    set(this.master.gain, master);
-    set(this.musicBus.gain, music);
-    set(this.sfxBus.gain, sfx);
+    applyBusSettings(
+      { master: this.master, musicBus: this.musicBus, sfxBus: this.sfxBus },
+      this.settings,
+      ctx.currentTime,
+      immediate,
+    );
   }
 
   setCue(cue: CueId, tension: TensionTier, ducked: boolean, restartKey?: string): void {
@@ -760,147 +1208,21 @@ export class AudioDirector {
     const tick = () => {
       const c = this.ctx;
       if (!c || this.settings.mute || this.activeCue !== cue) return;
-      while (this.nextBarTime < c.currentTime + 0.7) {
-        if (spec.onceBars !== undefined && this.bar >= spec.onceBars) {
-          this.stopTimer();
-          break;
-        }
-        this.scheduleBar(cue, spec, gain, this.bar, this.nextBarTime, beat);
-        this.bar++;
-        this.nextBarTime += barDur;
+      const plan = planCueBars(this.bar, this.nextBarTime, c.currentTime, {
+        barDurationSeconds: barDur,
+        onceBars: spec.onceBars,
+      });
+      this.bar = plan.bar;
+      this.nextBarTime = plan.nextBarTime;
+      for (const scheduled of plan.bars) {
+        scheduleCueBar(c, gain, cue, scheduled.index, scheduled.time, this.tension);
       }
+      if (plan.finished) this.stopTimer();
     };
     tick();
     if (this.activeCue === cue && (spec.onceBars === undefined || this.bar < spec.onceBars)) {
-      this.timer = setInterval(tick, 220);
+      this.timer = setInterval(tick, SCHEDULER_INTERVAL_MS);
     }
-  }
-
-  private scheduleBar(cue: CueId, spec: CueSpec, out: GainNode, barIndex: number, time: number, beat: number): void {
-    const ctx = this.ctx;
-    if (!ctx) return;
-    const barDur = beat * cueBeatIndexes(cue).length;
-    const arranged = arrangeCueBar(cue, barIndex);
-    const { chord, melody } = arranged;
-    const cycle = Math.floor(barIndex / 8);
-    this.pad(ctx, out, chord, time, barDur, arranged.padGain * 0.9, spec.padCutoff ?? 760);
-    if (spec.drone != null && arranged.drone) {
-      this.pad(ctx, out, [spec.drone], time, barDur, arranged.padGain * 0.55, 480);
-    }
-    if (this.tension >= 1 && tensionAppliesToCue(cue) && !arranged.coda) {
-      const tenseNotes = this.tension === 2 ? [chord[0] + 1, chord[0] + 6] : [chord[0] + 7];
-      this.pad(ctx, out, tenseNotes, time, barDur, arranged.padGain * 0.16, 620);
-    }
-    for (const b of cueBeatIndexes(cue)) {
-      const note = melody[b];
-      const t = time + b * beat + (cycle % 2 === 1 ? 0.018 : 0);
-      if (note != null && arranged.feltGain > 0) {
-        this.felt(ctx, out, note, t, 1.7 + beat, arranged.feltGain * (b === 0 ? 1 : 0.82), spec.feltCutoff);
-      }
-      if (arranged.pluckGain > 0 && (b === 0 || (b === 2 && barIndex % 2 === 1))) {
-        const pn = b === 0 ? chord[chord.length - 1] : chord[1];
-        this.pluck(ctx, out, pn, t + (b === 2 ? 0.02 : 0), arranged.pluckGain, spec.pluckCutoff);
-      }
-      if (arranged.pulse && barIndex % 2 === 0 && (b === 0 || b === 2)) {
-        this.pulse(ctx, out, t, beat * 0.45, spec.pulseGain, spec.pulseCutoff);
-      }
-    }
-  }
-
-  private pad(ctx: Ctx, out: GainNode, notes: number[], time: number, dur: number, gain: number, cutoff = 760): void {
-    for (const n of notes) {
-      const f = midi(n);
-      const env = ctx.createGain();
-      env.gain.setValueAtTime(0.0001, time);
-      env.gain.linearRampToValueAtTime(0.05 * gain, time + Math.min(1.4, dur * 0.45));
-      env.gain.setValueAtTime(0.05 * gain, time + dur * 0.8);
-      env.gain.exponentialRampToValueAtTime(0.0001, time + dur + 2.0);
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.value = cutoff;
-      filter.Q.value = 0.5;
-      filter.connect(env);
-      env.connect(out);
-      for (const detune of [-4, 4]) {
-        const osc = ctx.createOscillator();
-        osc.type = n < 48 ? 'triangle' : 'sine';
-        osc.frequency.value = f;
-        osc.detune.value = detune;
-        const g = ctx.createGain();
-        g.gain.value = 0.5;
-        osc.connect(g);
-        g.connect(filter);
-        osc.start(time);
-        osc.stop(time + dur + 2.1);
-      }
-    }
-  }
-
-  private felt(ctx: Ctx, out: GainNode, note: number, time: number, dur: number, vel: number, cutoff = 2300): void {
-    const f = midi(note);
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(0.0001, time);
-    env.gain.exponentialRampToValueAtTime(0.16 * vel, time + 0.014);
-    env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(cutoff, time);
-    filter.frequency.exponentialRampToValueAtTime(Math.max(300, cutoff * 0.4), time + dur * 0.8);
-    filter.connect(env);
-    env.connect(out);
-    const osc = ctx.createOscillator();
-    osc.type = 'triangle';
-    osc.frequency.value = f;
-    osc.connect(filter);
-    const upper = ctx.createOscillator();
-    upper.type = 'sine';
-    upper.frequency.value = f * 2;
-    const ug = ctx.createGain();
-    ug.gain.value = 0.22;
-    upper.connect(ug);
-    ug.connect(filter);
-    osc.start(time);
-    upper.start(time);
-    osc.stop(time + dur + 0.05);
-    upper.stop(time + dur + 0.05);
-  }
-
-  private pluck(ctx: Ctx, out: GainNode, note: number, time: number, vel: number, cutoff = 1900): void {
-    const f = midi(note + 12);
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(0.0001, time);
-    env.gain.exponentialRampToValueAtTime(0.085 * vel, time + 0.006);
-    env.gain.exponentialRampToValueAtTime(0.0001, time + 0.9);
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = cutoff;
-    filter.connect(env);
-    env.connect(out);
-    const osc = ctx.createOscillator();
-    osc.type = 'triangle';
-    osc.frequency.value = f;
-    osc.connect(filter);
-    osc.start(time);
-    osc.stop(time + 1.0);
-  }
-
-  private pulse(ctx: Ctx, out: GainNode, time: number, dur: number, gain = 0.05, cutoff = 600): void {
-    const osc = ctx.createOscillator();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(196, time);
-    osc.frequency.exponentialRampToValueAtTime(147, time + dur);
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(0.0001, time);
-    env.gain.exponentialRampToValueAtTime(gain, time + 0.02);
-    env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = cutoff;
-    osc.connect(filter);
-    filter.connect(env);
-    env.connect(out);
-    osc.start(time);
-    osc.stop(time + dur + 0.05);
   }
 
   /** Short procedural response to a choice outcome, routed through the music bus. */
@@ -908,25 +1230,8 @@ export class AudioDirector {
     const ctx = this.ctx;
     if (!ctx || !this.musicBus || this.settings.mute || ctx.state === 'closed') return;
     try {
-      const t = ctx.currentTime + 0.01;
-      const out = ctx.createGain();
-      out.gain.value = (this.settings.reduced ? 0.45 : 0.7) * STING_MAKEUP[tone];
-      out.connect(this.musicBus);
+      const out = scheduleStingVoices(ctx, this.musicBus, tone, ctx.currentTime + 0.01, this.settings.reduced);
       this.stingGains.add(out);
-      if (tone === 'warm') {
-        this.pad(ctx, out, [55, 59, 62, 69], t, 2.4, 0.55, 900);
-        this.felt(ctx, out, 69, t, 1.4, 0.65);
-        this.felt(ctx, out, 74, t + 0.35, 1.5, 0.55);
-      } else if (tone === 'tense') {
-        this.pad(ctx, out, DmAdd9, t, 1.4, 0.45, 620);
-        this.pad(ctx, out, A7Sus4, t + 1.2, 1.6, 0.35, 620);
-        this.felt(ctx, out, 69, t, 1.2, 0.5);
-        this.felt(ctx, out, 71, t + 0.8, 1.4, 0.45);
-      } else {
-        this.pad(ctx, out, [38, 39, 45], t, 2.8, 0.7, 420);
-        this.felt(ctx, out, 69, t, 1.1, 0.45);
-        this.felt(ctx, out, 74, t + 0.3, 1.2, 0.35);
-      }
       window.setTimeout(() => {
         this.stingGains.delete(out);
         try {
@@ -948,104 +1253,14 @@ export class AudioDirector {
     const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
     if (!sfxAllowed(this.lastSfxAt[id], now, id)) return;
     this.lastSfxAt[id] = now;
+    const triggerIndex = this.sfxTriggers[id] ?? 0;
+    this.sfxTriggers[id] = triggerIndex + 1;
     try {
       const t = ctx.currentTime + 0.005;
-      switch (id) {
-        case 'click':
-          this.blip(ctx, t, 520, 400, 0.05, 0.1, 'sine');
-          break;
-        case 'tick':
-          this.blip(ctx, t, 1100, 900, 0.025, 0.06, 'triangle');
-          this.noiseBurst(ctx, t, 0.035, 1800, 0.045, 2.2);
-          break;
-        case 'modal':
-          this.blip(ctx, t, 600, 470, 0.09, 0.07, 'sine');
-          break;
-        case 'paper':
-          this.noiseBurst(ctx, t, 0.16, 1700, 0.13, 0.8);
-          this.noiseBurst(ctx, t + 0.075, 0.2, 2400, 0.09, 0.9);
-          break;
-        case 'page':
-          this.noiseSweep(ctx, t, 0.34, 900, 2800, 0.12);
-          break;
-        case 'choose':
-          this.noiseBurst(ctx, t, 0.12, 1900, 0.1, 0.9);
-          this.blip(ctx, t + 0.02, 330, 250, 0.09, 0.08, 'sine');
-          break;
-        case 'stamp':
-          this.blip(ctx, t, 96, 62, 0.16, 0.28, 'sine');
-          this.noiseBurst(ctx, t, 0.05, 900, 0.11, 0.7);
-          break;
-        case 'resolve':
-          this.blip(ctx, t, 120, 55, 0.5, 0.26, 'sine');
-          this.noiseBurst(ctx, t, 0.18, 500, 0.12, 0.6);
-          this.noiseBurst(ctx, t + 0.18, 0.22, 1900, 0.07, 0.8);
-          break;
-        case 'boom':
-          this.blip(ctx, t, 82, 40, 1.1, 0.32, 'sine');
-          this.noiseBurst(ctx, t, 0.5, 220, 0.1, 0.6);
-          this.blip(ctx, t + 0.5, 196, 196, 1.8, 0.05, 'sine');
-          break;
-      }
+      scheduleSfxVoices(ctx, this.sfxBus, this.noise, id, t, sfxVariation(id, triggerIndex));
     } catch {
       /* never break the game for audio */
     }
-  }
-
-  private blip(ctx: Ctx, time: number, f0: number, f1: number, dur: number, gain: number, type: OscillatorType): void {
-    const osc = ctx.createOscillator();
-    osc.type = type;
-    osc.frequency.setValueAtTime(f0, time);
-    osc.frequency.exponentialRampToValueAtTime(Math.max(20, f1), time + dur);
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(0.0001, time);
-    env.gain.exponentialRampToValueAtTime(gain, time + 0.008);
-    env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-    osc.connect(env);
-    env.connect(this.sfxBus!);
-    osc.start(time);
-    osc.stop(time + dur + 0.03);
-  }
-
-  private noiseBurst(ctx: Ctx, time: number, dur: number, freq: number, gain: number, q: number): void {
-    if (!this.noise) return;
-    const src = ctx.createBufferSource();
-    src.buffer = this.noise;
-    src.loop = true;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = freq;
-    filter.Q.value = q;
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(0.0001, time);
-    env.gain.exponentialRampToValueAtTime(gain, time + 0.012);
-    env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-    src.connect(filter);
-    filter.connect(env);
-    env.connect(this.sfxBus!);
-    src.start(time);
-    src.stop(time + dur + 0.03);
-  }
-
-  private noiseSweep(ctx: Ctx, time: number, dur: number, f0: number, f1: number, gain: number): void {
-    if (!this.noise) return;
-    const src = ctx.createBufferSource();
-    src.buffer = this.noise;
-    src.loop = true;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.Q.value = 0.9;
-    filter.frequency.setValueAtTime(f0, time);
-    filter.frequency.exponentialRampToValueAtTime(f1, time + dur);
-    const env = ctx.createGain();
-    env.gain.setValueAtTime(0.0001, time);
-    env.gain.exponentialRampToValueAtTime(gain, time + dur * 0.35);
-    env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
-    src.connect(filter);
-    filter.connect(env);
-    env.connect(this.sfxBus!);
-    src.start(time);
-    src.stop(time + dur + 0.03);
   }
 }
 

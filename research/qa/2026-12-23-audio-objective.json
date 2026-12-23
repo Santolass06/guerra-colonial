@@ -1,0 +1,439 @@
+{
+  "generatedAt": "2026-12-23T04:03:35.967Z",
+  "provenance": {
+    "baselineGitHead": "4a6e4d942863b9f44609fcfe3c189d1be9ff101d",
+    "workingTreeDirty": true,
+    "measuredCode": "current working tree, including uncommitted changes"
+  },
+  "method": {
+    "render": "Chromium OfflineAudioContext (2ch, 48000 Hz) via Playwright, rendering the real src/audio/engine.ts graph (buildAudioGraph + applyBusSettings + scheduleCueBar/scheduleSfxVoices/scheduleStingVoices) with DEFAULT_AUDIO_SETTINGS",
+    "loudness": "src/audio/measure.ts integratedLoudness: BS.1770-4 K-weighting (published 48 kHz coefficients) + 400 ms blocks / 75% overlap + absolute (-70 LUFS) and relative (-10 LU) gating",
+    "truePeak": "src/audio/measure.ts truePeakDb: 4x polyphase Blackman-windowed-sinc interpolation (65 taps), max |sample| in dBTP",
+    "steadyWindow": "looping cues only: integrated loudness recomputed on the render minus 1.5 s head and 2.2 s tail",
+    "determinism": "every base cue and SFX rendered twice in separate OfflineAudioContexts and compared sample-by-sample; Chromium renders parallel source nodes on separate threads and sums them in varying order, so polyphonic renders agree within float32 ULP tolerance (max |delta| <= 1e-5, about -100 dBFS) rather than bit-identical; the seeded procedural noise buffer itself is bit-identical (vitest)",
+    "determinismTolerance": 0.00001,
+    "patienceMs": 120000,
+    "loopingBars": 24,
+    "defaults": {
+      "master": 0.7,
+      "music": 0.42,
+      "sfx": 0.65,
+      "mute": false,
+      "reduced": false
+    }
+  },
+  "cues": [
+    {
+      "cue": "title",
+      "looping": true,
+      "bars": 24,
+      "durationSeconds": 71.96,
+      "maxAbsDiff": 1.7881393432617188e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -18.19,
+      "steadyLufs": -18.13,
+      "truePeakDb": -5.38,
+      "samplePeakDb": -5.39
+    },
+    {
+      "cue": "prologue",
+      "looping": true,
+      "bars": 24,
+      "durationSeconds": 67.73,
+      "maxAbsDiff": 1.1920928955078125e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -22.03,
+      "steadyLufs": -21.97,
+      "truePeakDb": -8,
+      "samplePeakDb": -8
+    },
+    {
+      "cue": "briefing",
+      "looping": true,
+      "bars": 24,
+      "durationSeconds": 63.99,
+      "maxAbsDiff": 1.7881393432617188e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -18.9,
+      "steadyLufs": -18.86,
+      "truePeakDb": -5.28,
+      "samplePeakDb": -5.28
+    },
+    {
+      "cue": "scene",
+      "looping": true,
+      "bars": 24,
+      "durationSeconds": 76.76,
+      "maxAbsDiff": 2.384185791015625e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -18.01,
+      "steadyLufs": -17.95,
+      "truePeakDb": -5.2,
+      "samplePeakDb": -5.2
+    },
+    {
+      "cue": "warroom",
+      "looping": true,
+      "bars": 24,
+      "durationSeconds": 69.78,
+      "maxAbsDiff": 2.086162567138672e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -17.58,
+      "steadyLufs": -17.58,
+      "truePeakDb": -5.34,
+      "samplePeakDb": -5.34
+    },
+    {
+      "cue": "theatre",
+      "looping": true,
+      "bars": 24,
+      "durationSeconds": 82.28,
+      "maxAbsDiff": 1.7881393432617188e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -18.94,
+      "steadyLufs": -18.88,
+      "truePeakDb": -5.33,
+      "samplePeakDb": -5.34
+    },
+    {
+      "cue": "prec",
+      "looping": true,
+      "bars": 24,
+      "durationSeconds": 74.28,
+      "maxAbsDiff": 1.4901161193847656e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -20.18,
+      "steadyLufs": -20.11,
+      "truePeakDb": -7.28,
+      "samplePeakDb": -7.29
+    },
+    {
+      "cue": "report",
+      "looping": false,
+      "bars": 19,
+      "durationSeconds": 59.28,
+      "maxAbsDiff": 1.4901161193847656e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -19.98,
+      "steadyLufs": null,
+      "truePeakDb": -6.93,
+      "samplePeakDb": -6.93
+    },
+    {
+      "cue": "epilogue-abertura",
+      "looping": false,
+      "bars": 24,
+      "durationSeconds": 67.73,
+      "maxAbsDiff": 2.086162567138672e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -18.53,
+      "steadyLufs": null,
+      "truePeakDb": -5.36,
+      "samplePeakDb": -5.36
+    },
+    {
+      "cue": "epilogue-guerra",
+      "looping": false,
+      "bars": 19,
+      "durationSeconds": 68.05,
+      "maxAbsDiff": 1.4901161193847656e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -18.68,
+      "steadyLufs": null,
+      "truePeakDb": -5.8,
+      "samplePeakDb": -5.8
+    },
+    {
+      "cue": "epilogue-punho",
+      "looping": false,
+      "bars": 18,
+      "durationSeconds": 62.28,
+      "maxAbsDiff": 1.1920928955078125e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -18.47,
+      "steadyLufs": null,
+      "truePeakDb": -7.99,
+      "samplePeakDb": -7.99
+    },
+    {
+      "cue": "epilogue-golpe",
+      "looping": false,
+      "bars": 20,
+      "durationSeconds": 66.57,
+      "maxAbsDiff": 1.7881393432617188e-7,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -18.76,
+      "steadyLufs": null,
+      "truePeakDb": -5.31,
+      "samplePeakDb": -5.31
+    }
+  ],
+  "variants": [
+    {
+      "label": "scene-ducked",
+      "cue": "scene",
+      "options": {
+        "ducked": true
+      },
+      "bars": 24,
+      "integratedLufs": -26.92,
+      "steadyLufs": null,
+      "truePeakDb": -12.92,
+      "samplePeakDb": -12.92
+    },
+    {
+      "label": "warroom-ducked",
+      "cue": "warroom",
+      "options": {
+        "ducked": true
+      },
+      "bars": 24,
+      "integratedLufs": -26.57,
+      "steadyLufs": null,
+      "truePeakDb": -14.03,
+      "samplePeakDb": -14.03
+    },
+    {
+      "label": "scene-tension2",
+      "cue": "scene",
+      "options": {
+        "tension": 2
+      },
+      "bars": 24,
+      "integratedLufs": -17.92,
+      "steadyLufs": null,
+      "truePeakDb": -5.18,
+      "samplePeakDb": -5.18
+    },
+    {
+      "label": "warroom-tension2",
+      "cue": "warroom",
+      "options": {
+        "tension": 2
+      },
+      "bars": 24,
+      "integratedLufs": -17.53,
+      "steadyLufs": null,
+      "truePeakDb": -5.36,
+      "samplePeakDb": -5.36
+    }
+  ],
+  "sfx": [
+    {
+      "id": "click",
+      "maxAbsDiff": 0,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -54.58,
+      "steadyLufs": null,
+      "truePeakDb": -34.49,
+      "samplePeakDb": -34.49
+    },
+    {
+      "id": "paper",
+      "maxAbsDiff": 0,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -48.8,
+      "steadyLufs": null,
+      "truePeakDb": -34.07,
+      "samplePeakDb": -34.16
+    },
+    {
+      "id": "page",
+      "maxAbsDiff": 0,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -49.16,
+      "steadyLufs": null,
+      "truePeakDb": -30.14,
+      "samplePeakDb": -30.28
+    },
+    {
+      "id": "stamp",
+      "maxAbsDiff": 0,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -41.71,
+      "steadyLufs": null,
+      "truePeakDb": -25.27,
+      "samplePeakDb": -25.28
+    },
+    {
+      "id": "tick",
+      "maxAbsDiff": 0,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -62.45,
+      "steadyLufs": null,
+      "truePeakDb": -39.08,
+      "samplePeakDb": -39.19
+    },
+    {
+      "id": "choose",
+      "maxAbsDiff": 0,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -52.5,
+      "steadyLufs": null,
+      "truePeakDb": -32.44,
+      "samplePeakDb": -32.45
+    },
+    {
+      "id": "resolve",
+      "maxAbsDiff": 0,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -37.32,
+      "steadyLufs": null,
+      "truePeakDb": -24.32,
+      "samplePeakDb": -24.33
+    },
+    {
+      "id": "modal",
+      "maxAbsDiff": 0,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -54.22,
+      "steadyLufs": null,
+      "truePeakDb": -37.12,
+      "samplePeakDb": -37.12
+    },
+    {
+      "id": "boom",
+      "maxAbsDiff": 5.587935447692871e-9,
+      "lufsDelta": 0,
+      "deterministic": true,
+      "integratedLufs": -34.4,
+      "steadyLufs": null,
+      "truePeakDb": -21.39,
+      "samplePeakDb": -21.4
+    }
+  ],
+  "sfxVariation": [
+    {
+      "variationIndex": 0,
+      "integratedLufs": -62.45,
+      "steadyLufs": null,
+      "truePeakDb": -39.08,
+      "samplePeakDb": -39.19
+    },
+    {
+      "variationIndex": 1,
+      "integratedLufs": -63.33,
+      "steadyLufs": null,
+      "truePeakDb": -39.51,
+      "samplePeakDb": -39.51
+    },
+    {
+      "variationIndex": 2,
+      "integratedLufs": -62.03,
+      "steadyLufs": null,
+      "truePeakDb": -38.88,
+      "samplePeakDb": -38.88
+    },
+    {
+      "variationIndex": 3,
+      "integratedLufs": -62.45,
+      "steadyLufs": null,
+      "truePeakDb": -39.08,
+      "samplePeakDb": -39.19
+    }
+  ],
+  "stings": [
+    {
+      "tone": "warm",
+      "integratedLufs": -19.89,
+      "steadyLufs": null,
+      "truePeakDb": -10.33,
+      "samplePeakDb": -10.33
+    },
+    {
+      "tone": "tense",
+      "integratedLufs": -20.33,
+      "steadyLufs": null,
+      "truePeakDb": -6.36,
+      "samplePeakDb": -6.36
+    },
+    {
+      "tone": "heavy",
+      "integratedLufs": -20.59,
+      "steadyLufs": null,
+      "truePeakDb": -10.06,
+      "samplePeakDb": -10.07
+    }
+  ],
+  "wavs": [
+    {
+      "label": "title-8bars",
+      "file": "/tmp/guerra-audio-objective/title-8bars.wav",
+      "integratedLufs": -18.3,
+      "truePeakDb": -5.42,
+      "samplePeakDb": -5.42
+    },
+    {
+      "label": "warroom-8bars",
+      "file": "/tmp/guerra-audio-objective/warroom-8bars.wav",
+      "integratedLufs": -17.58,
+      "truePeakDb": -5.67,
+      "samplePeakDb": -5.68
+    },
+    {
+      "label": "sfx-tick",
+      "file": "/tmp/guerra-audio-objective/sfx-tick.wav",
+      "integratedLufs": -62.45,
+      "truePeakDb": -39.08,
+      "samplePeakDb": -39.19
+    },
+    {
+      "label": "sfx-paper",
+      "file": "/tmp/guerra-audio-objective/sfx-paper.wav",
+      "integratedLufs": -48.8,
+      "truePeakDb": -34.07,
+      "samplePeakDb": -34.16
+    },
+    {
+      "label": "sfx-boom",
+      "file": "/tmp/guerra-audio-objective/sfx-boom.wav",
+      "integratedLufs": -34.4,
+      "truePeakDb": -21.39,
+      "samplePeakDb": -21.4
+    },
+    {
+      "label": "sting-heavy",
+      "file": "/tmp/guerra-audio-objective/sting-heavy.wav",
+      "integratedLufs": -20.59,
+      "truePeakDb": -10.06,
+      "samplePeakDb": -10.07
+    }
+  ],
+  "consoleErrors": [],
+  "sfxVariationCycle": {
+    "diff01": 0.007006452884525061,
+    "diff12": 0.01124648013501428,
+    "diff30": 0,
+    "distinctFirstThree": true,
+    "repeatsAtThree": true
+  },
+  "summary": {
+    "allDeterministic": true,
+    "finiteMeasurements": true,
+    "variationCycleOk": true,
+    "cueCount": 12,
+    "sfxCount": 9,
+    "stingCount": 3,
+    "consoleErrorCount": 0
+  }
+}

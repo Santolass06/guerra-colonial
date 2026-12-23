@@ -234,7 +234,7 @@ const GUINE_COMO_ROUTES: TheatreMapDef['routes'] = [
 
 const GUINE_COMO_ANNOTATIONS: TheatreMapAnnotation[] = [
   { x: 250, y: 330, text: 'OCEANO ATLÂNTICO', kind: 'agua', rotate: -12, anchor: 'middle', size: 'sm' },
-  { x: 118, y: 344, text: 'a noroeste, fora da carta', kind: 'regiao', anchor: 'start', size: 'sm' },
+  { x: 118, y: 430, text: 'a noroeste, fora da carta', kind: 'regiao', anchor: 'start', size: 'sm' },
   { x: 300, y: 532, text: 'ESTUÁRIO DO CACINE', kind: 'agua', rotate: -10, anchor: 'middle', size: 'sm' },
 ];
 
@@ -415,7 +415,7 @@ const CONAKRY_ROUTES: TheatreMapDef['routes'] = [
 const CONAKRY_ANNOTATIONS: TheatreMapAnnotation[] = [
   { x: 76, y: 380, text: 'OCEANO ATLÂNTICO', kind: 'agua', rotate: -76, anchor: 'middle', size: 'sm' },
   { x: 132, y: 592, text: 'Îles de Los', kind: 'regiao', anchor: 'middle', size: 'sm' },
-  { x: 144, y: 292, text: 'a ~300 km NW', kind: 'regiao', anchor: 'start', size: 'sm' },
+  { x: 144, y: 292, text: 'a ~220–300 km NO', kind: 'regiao', anchor: 'start', size: 'sm' },
   { x: 840, y: 226, text: 'Pista', kind: 'regiao', anchor: 'middle', size: 'sm' },
 ];
 

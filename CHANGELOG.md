@@ -4,6 +4,26 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 
 > **Version label note.** `0.2.0` below is a **release-candidate working name** for the Lisbon core web demo/feedback build dated 2026-12-17. It is **not a tagged release**; `package.json` and `src-tauri/tauri.conf.json` remain at `0.1.0` unless the Lead updates them. Dates are 2026-12-17.
 
+## [Unreleased] — Core-closure cycle 5 green candidate (2026-12-23, `core-closure-prototype`; exact product hash in the following docs checkpoint; not tagged or pushed)
+
+### Fixed / Changed
+
+- **Objective audio foundation:** scheduler catch-up, seeded noise, deterministic three-step SFX variation, shared realtime/offline synthesis, BS.1770-style integrated-loudness helpers and 4× true-peak measurement with the full interpolation tail. `npm run audio:objective` adds strict deterministic/finite/variation gates, port-0 rendering, condition-based waits, provenance and isolated telemetry. No human listening, musical-taste approval, original-score direction, visibility suspend/resume or loudness-target compliance is claimed.
+- **Spínola and visual rights:** remove `public/portraits/spinola.jpg` and wire the original SVG with «Ilustração» / «Illustration» and no photographer credit. Register revision 4 separates inventory, provenance, rights/evidence and obligations; `licence-recorded` is not `rights-cleared`, and process items are not assets. Current totals are 44 portrait definitions/43 render-referenced, 17 photo-backed definitions/16 rendered, 27 illustration-backed definitions/all rendered and 23 credit rows. Zero assets are marked rights-cleared; external clearance remains open.
+- **Maps and proof integrity:** fix the `guine_como` annotation collision, preserve Conacry's dual-source «a ~220–300 km NO» range, disclose strategic-panel scale differences, repair the mobile-200 strategic header/close behavior and add strategic/Viriato greyscale checks. Proof captures now require actual titles, restore the exact initial camera after annotation-visible captures, map hidden exposure titles, await computed lightbox opacity and reject identical Spínola entry/lightbox PNGs. Default-camera decorative annotation clipping and broader greyscale/negative-control coverage remain documented residuals.
+- **Telemetry trust (D30):** ad-hoc QA contamination is preserved and excluded from human evidence. Summaries classify recognised automation as `automated-qa`, otherwise `unclassified`, and always set `humanPlaytestEvidence: false`; every ad-hoc run requires production preview or a unique QA `TELEMETRY_LOG`.
+- **Decisions:** D29 records visual-rights semantics and exact-commit process closure; D30 records telemetry isolation/evidence classes; D31 records the Conacry dual-source range with its exact basis still open.
+
+### Evidence
+
+- `npm run check && npm run proof` on the code/proof-frozen candidate: **exit 0** — typecheck, ESLint **0 warnings**, **57 suites / 529 tests**, production build, a11y **0/11**, visual-rights **32/32**; proof **360 screenshots / 82 scenes / 35 turns / 1 natural alternative event / 0 console errors / 0 overflow**.
+- Final objective audio run: exit 0, deterministic/finite/variation gates true, 0 console errors and six ffmpeg cross-checks at reported precision. Telemetry suite: **8/8**; the old script fails both new classification tests.
+- Independent objective-audio (twice), visual-rights revision-4, map/proof, telemetry and final camera/hidden-title reviews: **SHIP**. Full evidence and limits: `research/qa/2026-12-23-core-closure-cycle-5.md`, `research/qa/2026-12-23-audio-objective.md` and `research/qa/2026-12-23-telemetry-qa-contamination.md`.
+
+### Still open
+
+CEO playtest/taste, human audio listening/original-score direction and loudness-target compliance, fiscal tuning, external rights/licence evidence, OI-11, EN theatre tail, Resolution 183 exact source, exact Conacry distance basis, reproducible balance/performance evidence, manual/platform exclusions, proof-directory hygiene/CI and CC-1 acceptance. About 13 stale proof PNGs remain. OI-08/OI-15/OI-17/OI-18/OI-19 may close only in the following register revision using the exact green product hash. The core is **not closure-signed**, D18/D17 remain paused and no push is authorised.
+
 ## [Unreleased] — Core-closure cycle 4 product checkpoint `f547a8f` (2026-12-22, `core-closure-prototype`; not tagged or pushed)
 
 ### Fixed / Changed

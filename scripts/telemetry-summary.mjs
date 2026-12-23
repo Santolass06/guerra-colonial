@@ -33,6 +33,9 @@ for (const ev of events) {
 function summarize(sid, evs) {
   evs.sort((a, b) => String(a.ts).localeCompare(String(b.ts)) || (a.seq ?? 0) - (b.seq ?? 0));
   const start = evs.find((e) => e.type === 'session_start') || evs[0];
+  const evidenceClass = /HeadlessChrome|Playwright|PhantomJS/i.test(String(start?.userAgent ?? ''))
+    ? 'automated-qa'
+    : 'unclassified';
   const first = evs[0];
   const last = evs[evs.length - 1];
   const durationMin = ((new Date(last.receivedAt || last.ts).getTime() - new Date(first.receivedAt || first.ts).getTime()) / 60000).toFixed(1);
@@ -46,6 +49,8 @@ function summarize(sid, evs) {
   const modals = evs.filter((e) => ['archive_open', 'settings_open', 'help_open', 'credits_open', 'menu_open', 'manual_save'].includes(e.type));
   const result = {
     sessionId: sid,
+    evidenceClass,
+    humanPlaytestEvidence: false,
     firstEvent: first.ts,
     lastEvent: last.ts,
     durationMin: Number(durationMin),
@@ -63,6 +68,7 @@ function summarize(sid, evs) {
   };
   const lines = [];
   lines.push(`SESSION ${sid}  ${result.firstEvent} → ${result.lastEvent}  (${durationMin} min)`);
+  lines.push(`  evidence: ${evidenceClass === 'automated-qa' ? 'AUTOMATED QA — not human playtest evidence' : 'UNCLASSIFIED — human playtest not verified'}`);
   if (result.meta) lines.push(`  meta: ${JSON.stringify(result.meta)}`);
   lines.push(`  events: ${evs.length} | phases: ${phases.length} | scenes: ${scenes.length} | choices: ${choices.length} | turns resolved: ${turns.length} | theatre cues: ${theatre.length} | settings changes: ${settings.length} | modals/actions: ${modals.length}`);
   if (settings.length) lines.push(`  settings: ${settings.map((e) => `${e.lang || ''}/${e.fontScale || ''}${e.reduceMotion ? '/reduce' : ''}`).join(', ')}`);

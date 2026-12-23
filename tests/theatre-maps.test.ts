@@ -3,7 +3,7 @@ import { gzipSync } from 'node:zlib';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { THEATRE_MAPS, THEATRE_PROFILES } from '../src/content/era1961/theatre';
 import { GEO_MAPS, GEO_SOURCE, projectGeoPoint } from '../src/content/era1961/theatre/geo.generated';
-import { OP_GRADES, type OperationCallout } from '../src/sim/theatre';
+import { OP_GRADES, type OperationCallout, type TheatreMapAnnotation } from '../src/sim/theatre';
 
 const MAP_IDS = ['angola_norte', 'cabo_delgado', 'conakry', 'guine', 'guine_como', 'tete_zambeze'];
 const CALLOUT_KINDS: OperationCallout['kind'][] = ['terreno', 'efectivo', 'baixas', 'data', 'fonte'];
@@ -22,6 +22,12 @@ describe('theatre maps v2 — base maps and geometry', () => {
       expect(map.cartouche?.note).toMatch(/sem escala/i);
       expect((map.annotations ?? []).length, `${id} annotations`).toBeGreaterThan(0);
     }
+  });
+
+  it('keeps the verified Conacry distance as one dual-source annotation', () => {
+    const distanceAnnotations = (THEATRE_MAPS.conakry.annotations ?? []).filter((annotation) => annotation.text.includes('km'));
+    expect(distanceAnnotations).toHaveLength(1);
+    expect(distanceAnnotations[0].text).toBe('a ~220–300 km NO');
   });
 
   it('has required base shape layers, unique shape ids, unique point/route ids and resolved route endpoints', () => {
@@ -125,6 +131,39 @@ describe('theatre maps v2 — base maps and geometry', () => {
       }
     }
     expect(georef).toBeGreaterThanOrEqual(20);
+  });
+});
+
+describe('annotation label separation', () => {
+  const rectFor = (annotation: TheatreMapAnnotation) => {
+    const size = annotation.kind === 'pais' ? 27 : annotation.size === 'md' ? 22 : annotation.size === 'sm' ? 17.5 : 20;
+    const w = annotation.text.length * size * (annotation.kind === 'pais' ? 0.75 : 0.48);
+    const h = size * 1.2;
+    if (annotation.rotate) return { x: annotation.x - h / 2, y: annotation.y - w / 2, w: h * 1.2, h: w };
+    const anchor = annotation.anchor ?? 'middle';
+    const x = anchor === 'start' ? annotation.x : anchor === 'end' ? annotation.x - w : annotation.x - w / 2;
+    return { x, y: annotation.y - size, w, h };
+  };
+  const overlapArea = (a: ReturnType<typeof rectFor>, b: ReturnType<typeof rectFor>) =>
+    Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
+    Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+  const expectPairwiseClear = (mapId: string) => {
+    const annotations = THEATRE_MAPS[mapId].annotations ?? [];
+    for (let i = 0; i < annotations.length; i += 1) {
+      for (let j = i + 1; j < annotations.length; j += 1) {
+        const a = annotations[i];
+        const b = annotations[j];
+        expect(overlapArea(rectFor(a), rectFor(b)), `${mapId}: ${a.text} / ${b.text}`).toBe(0);
+      }
+    }
+  };
+
+  it('keeps every guine_como annotation label pairwise clear at the verified position', () => {
+    expectPairwiseClear('guine_como');
+  });
+
+  it('keeps every Conacry annotation label pairwise clear with the dual-range note', () => {
+    expectPairwiseClear('conakry');
   });
 });
 

@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
@@ -98,6 +98,283 @@ async function main() {
       }
       return broken;
     });
+
+  const annotationProofMetricsOn = (p, selector, texts) =>
+    p.evaluate(({ target, expected }) => {
+      const root = document.querySelector(target);
+      const svg = root?.querySelector('svg.theatre-map-svg');
+      const svgRect = svg?.getBoundingClientRect();
+      const clip = svgRect ? {
+        left: Math.max(0, svgRect.left),
+        top: Math.max(0, svgRect.top),
+        right: Math.min(innerWidth, svgRect.right),
+        bottom: Math.min(innerHeight, svgRect.bottom),
+      } : null;
+      if (clip) {
+        for (let ancestor = root; ancestor; ancestor = ancestor.parentElement) {
+          const style = getComputedStyle(ancestor);
+          const clips = ['hidden', 'auto', 'scroll', 'clip'].some((value) =>
+            style.overflow === value || style.overflowX === value || style.overflowY === value,
+          );
+          if (!clips) continue;
+          const rect = ancestor.getBoundingClientRect();
+          clip.left = Math.max(clip.left, rect.left);
+          clip.top = Math.max(clip.top, rect.top);
+          clip.right = Math.min(clip.right, rect.right);
+          clip.bottom = Math.min(clip.bottom, rect.bottom);
+        }
+      }
+      const rectObj = (rect) => rect ? {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: Math.max(0, rect.right - rect.left),
+        height: Math.max(0, rect.bottom - rect.top),
+      } : null;
+      if (clip) {
+        clip.width = Math.max(0, clip.right - clip.left);
+        clip.height = Math.max(0, clip.bottom - clip.top);
+      }
+      const visible = (el) => {
+        if (!el) return false;
+        const style = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0 && rect.width > 0 && rect.height > 0;
+      };
+      const inside = (rect) => Boolean(rect && clip && rect.left >= clip.left - 1 && rect.top >= clip.top - 1 && rect.right <= clip.right + 1 && rect.bottom <= clip.bottom + 1);
+      const intersectionArea = (a, b) => {
+        if (!a || !b || !clip) return 0;
+        const width = Math.max(0, Math.min(a.right, b.right, clip.right) - Math.max(a.left, b.left, clip.left));
+        const height = Math.max(0, Math.min(a.bottom, b.bottom, clip.bottom) - Math.max(a.top, b.top, clip.top));
+        return width * height;
+      };
+      const annotations = [...(root?.querySelectorAll('.theatre-annotation') ?? [])];
+      const labels = [...(root?.querySelectorAll('.theatre-annotation, .theatre-point-label, .theatre-callout-text, .theatre-callout-kind-label, .theatre-cartouche text, .theatre-stamp text, .theatre-inset-label') ?? [])]
+        .filter(visible)
+        .map((el) => ({ el, rect: el.getBoundingClientRect() }));
+      const occluders = [...(root?.querySelectorAll('.theatre-cartouche-bg, .theatre-stamp-bg, .theatre-callout-bg, .theatre-inset-bg') ?? [])]
+        .filter(visible)
+        .map((el) => ({ el, rect: el.getBoundingClientRect() }));
+      const targets = expected.map((text) => {
+        const el = annotations.find((candidate) => candidate.textContent?.trim() === text);
+        if (!el) return { text, missing: true, visible: false, inside: false, rect: null, overlaps: [], occluders: [] };
+        const rect = el.getBoundingClientRect();
+        const overlaps = labels.filter(({ el: other }) => other !== el).map(({ el: other, rect: otherRect }) => ({
+          text: other.textContent?.trim() ?? '',
+          class: other.getAttribute('class') ?? '',
+          area: intersectionArea(rect, otherRect),
+          rect: rectObj(otherRect),
+        })).filter((overlap) => overlap.area > 1);
+        const coveredBy = occluders.map(({ el: other, rect: otherRect }) => ({
+          class: other.getAttribute('class') ?? '',
+          area: intersectionArea(rect, otherRect),
+          rect: rectObj(otherRect),
+        })).filter((overlap) => overlap.area > 1);
+        return {
+          text,
+          x: el.getAttribute('x') ?? '',
+          y: el.getAttribute('y') ?? '',
+          missing: false,
+          visible: visible(el),
+          inside: inside(rect),
+          rect: rectObj(rect),
+          overlaps,
+          occluders: coveredBy,
+        };
+      });
+      const reset = document.querySelector('[data-testid="theatre-zoom-reset"]');
+      return {
+        available: annotations.map((el) => el.textContent?.trim() ?? ''),
+        camera: root?.querySelector('.theatre-map-content')?.getAttribute('viewBox') ?? '',
+        rootViewBox: svg?.getAttribute('viewBox') ?? '',
+        readout: document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() ?? '',
+        resetDisabled: reset ? reset.disabled : null,
+        clip: rectObj(clip),
+        targets,
+      };
+    }, { target: selector, expected: texts });
+
+  const annotationProofPairArea = (result) => {
+    if (result.targets.length < 2 || result.targets.some((target) => !target.rect) || !result.clip) return 0;
+    const [a, b] = result.targets.map((target) => target.rect);
+    const clip = result.clip;
+    const width = Math.max(0, Math.min(a.right, b.right, clip.right) - Math.max(a.left, b.left, clip.left));
+    const height = Math.max(0, Math.min(a.bottom, b.bottom, clip.bottom) - Math.max(a.top, b.top, clip.top));
+    return width * height;
+  };
+
+  const annotationProofClear = (result) =>
+    result.targets.every((target) => target.visible && target.inside && target.overlaps.length === 0 && target.occluders.length === 0) &&
+    annotationProofPairArea(result) <= 1;
+
+  const annotationProofPreferredDirection = (result) => {
+    const clip = result.clip;
+    const rects = result.targets.map((target) => target.rect).filter(Boolean);
+    if (!clip || rects.length === 0) return 'ArrowUp';
+    const union = {
+      left: Math.min(...rects.map((rect) => rect.left)),
+      top: Math.min(...rects.map((rect) => rect.top)),
+      right: Math.max(...rects.map((rect) => rect.right)),
+      bottom: Math.max(...rects.map((rect) => rect.bottom)),
+    };
+    if (union.right - union.left > clip.width + 2 || union.bottom - union.top > clip.height + 2) return null;
+    if (union.left < clip.left - 1) return 'ArrowLeft';
+    if (union.right > clip.right + 1) return 'ArrowRight';
+    if (union.top < clip.top - 1) return 'ArrowUp';
+    if (union.bottom > clip.bottom + 1) return 'ArrowDown';
+    for (const target of result.targets) {
+      const issue = [...target.overlaps, ...target.occluders][0];
+      if (!issue?.rect || !target.rect) continue;
+      const dx = (target.rect.left + target.rect.right) / 2 - (issue.rect.left + issue.rect.right) / 2;
+      const dy = (target.rect.top + target.rect.bottom) / 2 - (issue.rect.top + issue.rect.bottom) / 2;
+      if (Math.abs(dx) > Math.abs(dy)) return dx < 0 ? 'ArrowRight' : 'ArrowLeft';
+      return dy < 0 ? 'ArrowDown' : 'ArrowUp';
+    }
+    return 'ArrowUp';
+  };
+
+  const annotationProofDirection = (result) => {
+    const preferred = annotationProofPreferredDirection(result);
+    if (!preferred) return null;
+    const [x, y, w, h] = result.camera.split(/\s+/).map(Number);
+    if (![x, y, w, h].every(Number.isFinite)) return null;
+    const allowed = (key) => {
+      if (key === 'ArrowLeft') return x > 1e-6;
+      if (key === 'ArrowRight') return x + w < 1000 - 1e-6;
+      if (key === 'ArrowUp') return y > 1e-6;
+      return y + h < 640 - 1e-6;
+    };
+    const horizontal = preferred === 'ArrowLeft' || preferred === 'ArrowRight';
+    const opposite = preferred === 'ArrowLeft' ? 'ArrowRight' : preferred === 'ArrowRight' ? 'ArrowLeft' : preferred === 'ArrowUp' ? 'ArrowDown' : 'ArrowUp';
+    const alternatives = horizontal ? ['ArrowUp', 'ArrowDown', opposite] : ['ArrowLeft', 'ArrowRight', opposite];
+    return [preferred, ...alternatives].find((key, index, keys) => keys.indexOf(key) === index && allowed(key)) ?? null;
+  };
+
+  const ensureAnnotationProofVisibleOn = async (p, selector, texts, label, failOnPairOverlap = false) => {
+    await p.waitForFunction((target) => {
+      const root = document.querySelector(target);
+      return root?.querySelector('.theatre-map-content') && root.querySelector('.theatre-annotation');
+    }, selector);
+    await p.evaluate(() => document.fonts.ready.then(() => true));
+    let result = await annotationProofMetricsOn(p, selector, texts);
+    const missing = result.targets.filter((target) => target.missing).map((target) => target.text);
+    if (missing.length > 0) throw new Error(`annotation missing@${label}: ${JSON.stringify({ missing, available: result.available })}`);
+    const initialCamera = result.camera;
+    if (failOnPairOverlap && annotationProofPairArea(result) > 1) {
+      throw new Error(`annotation collision@${label}: ${JSON.stringify(result)}`);
+    }
+    for (let attempt = 0; attempt < 40 && !annotationProofClear(result); attempt += 1) {
+      const key = annotationProofDirection(result);
+      if (!key) throw new Error(`annotations cannot fit in current camera@${label}: ${JSON.stringify(result)}`);
+      if (attempt === 0) await p.locator(selector).locator('xpath=..').focus();
+      const previous = result.camera;
+      await p.keyboard.press(key);
+      await p.waitForFunction(({ target, previousCamera }) =>
+        document.querySelector(target)?.querySelector('.theatre-map-content')?.getAttribute('viewBox') !== previousCamera,
+      { target: selector, previousCamera: previous }, { timeout: 5000 });
+      result = await annotationProofMetricsOn(p, selector, texts);
+      if (failOnPairOverlap && annotationProofPairArea(result) > 1) {
+        throw new Error(`annotation collision@${label}: ${JSON.stringify(result)}`);
+      }
+    }
+    if (!annotationProofClear(result)) throw new Error(`annotation visibility/clearance failed@${label}: ${JSON.stringify(result)}`);
+    if (!result.camera || result.rootViewBox !== '0 0 1000 640') {
+      throw new Error(`annotation camera not stated@${label}: ${JSON.stringify(result)}`);
+    }
+    return { ...result, initialCamera, keyboardPan: result.camera !== initialCamera };
+  };
+
+  const restoreAnnotationProofCameraOn = async (p, selector, initialCamera, label) => {
+    await p.locator('[data-testid="theatre-zoom-reset"]').click();
+    await p.waitForFunction(({ target, initial }) => {
+      const camera = document.querySelector(target)?.querySelector('.theatre-map-content')?.getAttribute('viewBox');
+      const readout = document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim();
+      return camera === initial && readout === '100%';
+    }, { target: selector, initial: initialCamera });
+    log.push(`annotation camera restored@${label}: ${initialCamera}`);
+  };
+
+  const checkGuineComoAnnotationSeparationOn = async (p, selector, label) => {
+    const result = await ensureAnnotationProofVisibleOn(p, selector, ['a noroeste, fora da carta', 'OCEANO ATLÂNTICO'], label, true);
+    const overlapArea = annotationProofPairArea(result);
+    if (overlapArea > 1) throw new Error(`guine_como annotation collision@${label}: ${JSON.stringify(result)}`);
+    const [annotation, ocean] = result.targets;
+    log.push(`guine_como annotation visibility/separation ok@${label}: ${JSON.stringify({ initialCamera: result.initialCamera, camera: result.camera, keyboardPan: result.keyboardPan, readout: result.readout, annotation, ocean, overlapArea })}`);
+    return { ...result, annotation, ocean, overlapArea };
+  };
+
+  const checkConakryDistanceAnnotationOn = async (p, selector, label) => {
+    const result = await ensureAnnotationProofVisibleOn(p, selector, ['a ~220–300 km NO'], label);
+    const [annotation] = result.targets;
+    log.push(`conakry distance annotation visibility ok@${label}: ${JSON.stringify({ initialCamera: result.initialCamera, camera: result.camera, keyboardPan: result.keyboardPan, readout: result.readout, annotation })}`);
+    return { ...result, annotation };
+  };
+
+  const checkGreyscaleMapOn = async (p, { filterSelector, mapSelector, legendSelector, captureName, kind }) => {
+    const filterRoot = p.locator(filterSelector);
+    await filterRoot.waitFor({ state: 'visible' });
+    const original = await filterRoot.evaluate((el) => ({ inline: el.style.filter, computed: getComputedStyle(el).filter }));
+    let result;
+    try {
+      await filterRoot.evaluate((el) => { el.style.filter = 'grayscale(1)'; });
+      await p.waitForFunction((target) => {
+        const el = document.querySelector(target);
+        return el && getComputedStyle(el).filter === 'grayscale(1)';
+      }, filterSelector);
+      result = await p.evaluate(({ mapTarget, legendTarget, mapKind }) => {
+        const map = document.querySelector(mapTarget);
+        const legend = document.querySelector(legendTarget);
+        const visible = (el) => {
+          if (!el) return false;
+          const style = getComputedStyle(el);
+          const rect = el.getBoundingClientRect();
+          return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0 && rect.width > 0 && rect.height > 0;
+        };
+        const count = (selector, root = map) => [...(root?.querySelectorAll(selector) ?? [])].filter(visible).length;
+        const patterned = (selector) => [...(map?.querySelectorAll(selector) ?? [])].filter((el) => {
+          const style = getComputedStyle(el);
+          return visible(el) && (style.fill.includes('url(') || (style.strokeDasharray && style.strokeDasharray !== 'none'));
+        }).length;
+        if (mapKind === 'strategic') {
+          return {
+            cardTitles: count('.map-card h3'),
+            textLabels: count('.map-readout-value, .map-marker-label, .map-legend-row'),
+            legendRows: count('.map-legend-row', legend),
+            honesty: count('.map-honesty'),
+            legendVisible: visible(legend),
+            patterns: patterned('.map-silhouette-path'),
+            glyphs: count('.map-glyph'),
+          };
+        }
+        return {
+          mapLabels: count('.theatre-annotation, .theatre-point-label, .theatre-cartouche-title, .theatre-key-label'),
+          legendItems: count('.theatre-legend-list li', legend),
+          legendVisible: visible(legend),
+          patterns: patterned('.theatre-shape'),
+          glyphs: count('.theatre-point-symbol, .theatre-key-symbol'),
+        };
+      }, { mapTarget: mapSelector, legendTarget: legendSelector, mapKind: kind });
+      const labelsOk = kind === 'strategic'
+        ? result.cardTitles === 4 && result.textLabels > 0 && result.legendRows === 9 && result.honesty === 1
+        : result.mapLabels > 0 && result.legendItems > 0;
+      if (!labelsOk || !result.legendVisible || result.patterns + result.glyphs < 1) {
+        throw new Error(`greyscale map alternatives failed@${captureName}: ` + JSON.stringify(result));
+      }
+      await shotOn(p, captureName);
+    } finally {
+      await filterRoot.evaluate((el, value) => {
+        if (value) el.style.filter = value;
+        else el.style.removeProperty('filter');
+      }, original.inline);
+      await p.waitForFunction(({ target, expected }) => {
+        const el = document.querySelector(target);
+        return el && getComputedStyle(el).filter === expected;
+      }, { target: filterSelector, expected: original.computed });
+    }
+    log.push(`greyscale alternatives ok@${captureName}: ${JSON.stringify(result)}; filter restored`);
+    return result;
+  };
 
   const checkArchiveListOn = async (p, label) => {
     await p.waitForFunction(() => {
@@ -337,7 +614,7 @@ async function main() {
   if (startBrand.subtitle !== 'História de Semi-Ficção Portuguesa') throw new Error('start subtitle mismatch: ' + startBrand.subtitle);
   if (startBrand.kicker !== 'Livros I–VI · 1961–1976') throw new Error('start campaign line mismatch: ' + startBrand.kicker);
 
-  // Credits modal from the start screen: bilingual sections, 24 photo/place rows, links, scroll,
+  // Credits modal from the start screen: bilingual sections, 23 photo/place rows, links, scroll,
   // bundled third-party notices file reachable, focus trap, Escape close and focus restored.
   const creditsBtn = page.locator('[data-testid="open-credits"]');
   if ((await creditsBtn.count()) !== 1) throw new Error('credits start button missing');
@@ -365,10 +642,10 @@ async function main() {
   if (!creditsInfo || creditsInfo.role !== 'dialog' || creditsInfo.ariaModal !== 'true') throw new Error('credits modal semantics missing');
   if (!creditsInfo.labelExists) throw new Error('credits aria-labelledby does not resolve');
   if (!creditsInfo.focusInside) throw new Error('credits focus did not enter dialog');
-  if (creditsInfo.rows !== 24 || creditsInfo.portraitRows !== 18 || creditsInfo.placeRows !== 6) {
-    throw new Error('credits rows expected 18 portraits + 6 place/document images = 24, got ' + JSON.stringify(creditsInfo));
+  if (creditsInfo.rows !== 23 || creditsInfo.portraitRows !== 17 || creditsInfo.placeRows !== 6) {
+    throw new Error('credits rows expected 17 portraits + 6 place/document images = 23, got ' + JSON.stringify(creditsInfo));
   }
-  if (creditsInfo.photoLinks < 18) throw new Error('credits photo source/licence links missing: ' + creditsInfo.photoLinks);
+  if (creditsInfo.photoLinks < 17) throw new Error('credits photo source/licence links missing: ' + creditsInfo.photoLinks);
   if (!creditsInfo.scrollable) throw new Error('credits body is not scrollable');
   const creditsText = await page.locator('[data-testid="credits-modal"]').innerText();
   for (const needle of [
@@ -405,7 +682,7 @@ async function main() {
   await page.waitForSelector('[data-testid="credits-modal"]', { state: 'detached' });
   const creditsRestored = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
   if (creditsRestored !== 'open-credits') throw new Error('credits focus not restored to trigger: ' + creditsRestored);
-  log.push(`credits modal ok: 18 portraits + 6 place/document images, ${creditsInfo.photoLinks} external links, bundled notices ${noticesCheck.status}/${noticesCheck.len}b, focus trap/Escape/restore`);
+  log.push(`credits modal ok: 17 portraits + 6 place/document images, ${creditsInfo.photoLinks} external links, bundled notices ${noticesCheck.status}/${noticesCheck.len}b, focus trap/Escape/restore`);
   // U4: closing Settings/Help from the start screen restores focus to the trigger (no jump to main h1).
   for (const [trigger, modal] of [['start-settings', '[data-testid="settings-modal"]'], ['start-help', '[data-testid="help-modal"]']]) {
     await page.locator(`[data-testid="${trigger}"]`).focus();
@@ -1402,8 +1679,20 @@ async function main() {
     log.push('mobile theatre maps ok at 132%/200%: close visible and hit-testable, no overflow or split words, root inset and scrollable legend preserved');
   };
 
+  const THEATRE_CAPTURE_BY_TITLE = {
+    'Tridente — o desembarque': '71a-scene-tridente-teatro',
+    'Tridente — Cachil e a retirada': '71b-scene-tridente-retirada',
+    'Nó Górdio — o cerco': '72a-scene-no-gordio',
+    'Nó Górdio — a FRELIMO desloca-se para Tete': '72b-scene-no-gordio-tete',
+    'Mar Verde — a noite de Conacri': '72a-scene-mar-verde',
+    'Mar Verde — o que se soube': '72b-scene-mar-verde-eco',
+    'Mar Verde — a cobertura reservada': '72b-scene-mar-verde-eco',
+    'Marosca — a cobertura reservada': '71k-scene-marosca-exposicao',
+  };
+
   const resolveTheatre = async (photoName, expectations = [], expectationsByTitle = {}) => {
     let guard = 0;
+    let expectedCaptureSeen = false;
     while ((await page.locator('.theatre-screen').count()) > 0) {
       await page.waitForSelector('.theatre-screen');
       await page.waitForFunction(() => {
@@ -1423,6 +1712,8 @@ async function main() {
         await exerciseSkipAllTheatres(photoName || 'theatre');
       }
       const title = await page.locator('.theatre-screen .section-title').innerText();
+      const captureName = THEATRE_CAPTURE_BY_TITLE[title] ?? (title === expectations[0] ? photoName ?? '' : '');
+      if (photoName && captureName === photoName) expectedCaptureSeen = true;
       const summaryCard = page.locator('[data-testid="theatre-op-summary"]');
       if ((await summaryCard.count()) > 0) {
         theatrePacing.summaries += 1;
@@ -1433,7 +1724,7 @@ async function main() {
         if (!summaryText.includes('Progresso') || !summaryText.includes('Resultado')) {
           throw new Error('theatre operation summary lacks progress/grade for ' + title);
         }
-        if (photoName && guard === 0) await shot(photoName.replace(/-scene-/, '-theatre-summary-'));
+        if (captureName) await shot(captureName.replace(/-scene-/, '-theatre-summary-'));
         log.push(`theatre summary: ${title} -> optional full map`);
         const showFull = page.locator('[data-action="show-full-theatre"]');
         if ((await showFull.count()) !== 1) throw new Error('theatre summary full-map action missing for ' + title);
@@ -1465,7 +1756,18 @@ async function main() {
       if (/research\/|\.md\b/.test(theatreCue.sourceRef)) {
         throw new Error('theatre callout exposes internal dossier path on ' + title + ': ' + theatreCue.sourceRef);
       }
-      if (photoName === '71f-scene-viriato' && guard === 0) {
+      if (captureName) await shot(captureName);
+      if (captureName === '71a-scene-tridente-teatro' || captureName === '71b-scene-tridente-retirada') {
+        const annotation = await checkGuineComoAnnotationSeparationOn(page, '[data-testid="theatre-map"]', captureName);
+        await shot(`${captureName}-annotation-visible`);
+        await restoreAnnotationProofCameraOn(page, '[data-testid="theatre-map"]', annotation.initialCamera, captureName);
+      }
+      if (captureName === '72a-scene-mar-verde' || captureName === '72b-scene-mar-verde-eco') {
+        const annotation = await checkConakryDistanceAnnotationOn(page, '[data-testid="theatre-map"]', captureName);
+        await shot(`${captureName}-annotation-visible`);
+        await restoreAnnotationProofCameraOn(page, '[data-testid="theatre-map"]', annotation.initialCamera, captureName);
+      }
+      if (captureName === '71f-scene-viriato') {
         await page.getByRole('button', { name: 'Arquivo', exact: true }).click();
         await page.waitForSelector('.archive-modal');
         await page.keyboard.press('Escape');
@@ -1475,8 +1777,7 @@ async function main() {
         }
         log.push('theatre overlay stability ok: full cue remains full after Archive open/close');
       }
-      if (photoName && guard === 0) await shot(photoName);
-      if (photoName === '71f-scene-viriato' && guard === 0) {
+      if (captureName === '71f-scene-viriato') {
         const zoomReadout = page.locator('[data-testid="theatre-zoom-readout"]');
         const zoomOutBtn = page.locator('[data-testid="theatre-zoom-out"]');
         const zoomInBtn = page.locator('[data-testid="theatre-zoom-in"]');
@@ -1941,6 +2242,13 @@ async function main() {
         await shot('71a-theatre-map-short');
         await page.setViewportSize({ width: 1440, height: 900 });
         await shot('71a-theatre-map-expanded');
+        await checkGreyscaleMapOn(page, {
+          filterSelector: '[data-testid="theatre-map-dialog"] .theatre-map-modal-body',
+          mapSelector: '[data-testid="theatre-map-expanded"]',
+          legendSelector: '[data-testid="theatre-map-dialog"] .theatre-legend',
+          captureName: '71f-viriato-theatre-map-greyscale',
+          kind: 'theatre',
+        });
         await page.keyboard.press('Escape');
         await page.waitForSelector('[data-testid="theatre-map-dialog"]', { state: 'detached' });
         await page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'theatre-map-expand');
@@ -1983,7 +2291,7 @@ async function main() {
           if (await page.locator('[data-testid="theatre-verification"]').count() === 0) {
             await waitForFollowed('.theatre-actions');
           }
-          if (beats === 1 && photoName && guard === 0) await shot(photoName.replace(/-scene-/, '-theatre-beat-'));
+          if (beats === 1 && captureName) await shot(captureName.replace(/-scene-/, '-theatre-beat-'));
         }
       }
       await page.waitForSelector('[data-testid="theatre-verification"]');
@@ -2010,13 +2318,13 @@ async function main() {
           }
         }
       }
-      if (photoName && guard === 0) await shot(photoName.replace(/-scene-/, '-theatre-verify-'));
+      if (captureName) await shot(captureName.replace(/-scene-/, '-theatre-verify-'));
       log.push(`theatre: ${title} (${beats} beats) -> ${verify.replace(/\s+/g, ' ').slice(0, 170)}`);
       await page.locator('[data-action="next-theatre"]').click();
       await page.waitForFunction(() => !document.querySelector('[data-testid="theatre-verification"]'));
       if (++guard > 8) throw new Error('theatre loop stuck');
     }
-    if (photoName && guard === 0) throw new Error('expected theatre cue was not shown: ' + photoName);
+    if (photoName && !expectedCaptureSeen) throw new Error('expected theatre cue was not shown: ' + photoName);
   };
 
   const wrStepOn = async (p, n) => {
@@ -3072,13 +3380,17 @@ async function main() {
       bodyOverflow: document.body.style.overflow,
     };
   });
+  const strategicHonesty = page.locator('[data-testid="strategic-map-modal"] .map-honesty');
+  const strategicHonestyText = (await strategicHonesty.innerText()).trim();
+  const strategicHonestyVisible = await strategicHonesty.isVisible();
   if (
     strategicModal.role !== 'dialog' || strategicModal.ariaModal !== 'true' || !strategicModal.heading ||
     !strategicModal.focusOnHeading || strategicModal.cards !== 4 || strategicModal.geos !== 4 || !strategicModal.map || strategicModal.layers !== 4 ||
     strategicModal.legendRows !== 9 || strategicModal.legendCats !== 8 || !strategicModal.textAlt ||
-    !strategicModal.fits || strategicModal.bodyOverflow !== 'hidden'
+    !strategicModal.fits || strategicModal.bodyOverflow !== 'hidden' || !strategicHonestyVisible ||
+    strategicHonestyText !== 'Esquema · sem precisão provincial · painéis em escalas diferentes'
   ) {
-    throw new Error('strategic map modal failed: ' + JSON.stringify(strategicModal));
+    throw new Error('strategic map modal failed: ' + JSON.stringify({ ...strategicModal, strategicHonestyText, strategicHonestyVisible }));
   }
   await page.locator('[data-testid="modal-map-layer-guerrilha"]').click();
   await page.waitForTimeout(100);
@@ -3091,6 +3403,32 @@ async function main() {
     throw new Error('strategic map modal layer/text alternative failed: ' + JSON.stringify(modalLayer));
   }
   await shot('13a2-strategic-map-modal');
+  await strategicHonesty.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const note = document.querySelector('[data-testid="strategic-map-modal"] .map-honesty');
+    const body = document.querySelector('[data-testid="strategic-map-modal"] .strategic-map-modal-body');
+    if (!note || !body) return false;
+    const n = note.getBoundingClientRect();
+    const b = body.getBoundingClientRect();
+    const top = Math.max(0, b.top);
+    const bottom = Math.min(window.innerHeight, b.bottom);
+    return n.width > 0 && n.height > 0 && n.top >= top - 1 && n.bottom <= bottom + 1;
+  });
+  const strategicHonestyInView = await strategicHonesty.evaluate((el) => {
+    const note = el.getBoundingClientRect();
+    const body = el.closest('.strategic-map-modal-body')?.getBoundingClientRect();
+    if (!body) return false;
+    return note.top >= Math.max(0, body.top) - 1 && note.bottom <= Math.min(window.innerHeight, body.bottom) + 1;
+  });
+  if (!strategicHonestyInView) throw new Error('strategic map honesty note is outside the expanded scrollport');
+  log.push(`strategic map honesty visible in expanded scrollport: ${strategicHonestyText}`);
+  await checkGreyscaleMapOn(page, {
+    filterSelector: '[data-testid="modal-strategic-map"]',
+    mapSelector: '[data-testid="modal-strategic-map"]',
+    legendSelector: '[data-testid="modal-map-legend"]',
+    captureName: '13a3-strategic-map-greyscale',
+    kind: 'strategic',
+  });
   await page.keyboard.press('Escape');
   await page.waitForSelector('[data-testid="strategic-map-modal"]', { state: 'detached' });
   await page.waitForTimeout(120);
@@ -3203,6 +3541,79 @@ async function main() {
     throw new Error('archive portrait lightbox focus/nesting failed: ' + JSON.stringify(portraitRestore));
   }
   log.push('archive portrait lightbox ok: ' + portraitLb.title + ' (' + portraitLb.links + ' credit link), Escape restores focus, Archive stays open');
+  const spinolaItem = page.locator('.archive-item').filter({ hasText: 'António de Spínola' }).first();
+  if ((await spinolaItem.count()) !== 1) throw new Error('archive Spínola entry missing');
+  await spinolaItem.click();
+  await page.waitForFunction(() => document.querySelector('.archive-entry h3')?.textContent?.trim() === 'António de Spínola');
+  const spinolaPortrait = page.locator('.archive-entry .portrait[data-portrait="spinola"]');
+  await spinolaPortrait.waitFor({ state: 'visible' });
+  await page.waitForFunction(() => {
+    const img = document.querySelector('.archive-entry .portrait[data-portrait="spinola"] img');
+    return img && img.complete && img.naturalWidth > 0;
+  });
+  const spinolaEntry = await spinolaPortrait.evaluate((fig) => ({
+    src: fig.querySelector('img')?.getAttribute('src') ?? '',
+    alt: fig.querySelector('img')?.getAttribute('alt') ?? '',
+    credit: fig.querySelector('.portrait-credit')?.textContent?.trim() ?? '',
+    links: fig.querySelectorAll('.credit-links a').length,
+  }));
+  if (
+    !spinolaEntry.src.endsWith('/portraits/illus_spinola.svg') ||
+    spinolaEntry.alt !== 'Ilustração de António de Spínola' ||
+    spinolaEntry.credit !== 'Ilustração' ||
+    spinolaEntry.links !== 0
+  ) {
+    throw new Error('archive Spínola illustration/credit failed: ' + JSON.stringify(spinolaEntry));
+  }
+  await shot('12a-archive-spinola-illustration');
+  await spinolaPortrait.locator('[data-testid="portrait-zoom"]').click();
+  await page.waitForSelector('[data-testid="photo-lightbox"]');
+  await page.waitForFunction(() => {
+    const img = document.querySelector('[data-testid="photo-lightbox-img"]');
+    return img && img.complete && img.naturalWidth > 0;
+  });
+  await page.waitForFunction(() => {
+    const backdrop = document.querySelector('.lightbox-backdrop');
+    return backdrop && getComputedStyle(backdrop).opacity === '1';
+  });
+  const spinolaLb = await page.evaluate(() => {
+    const dlg = document.querySelector('[data-testid="photo-lightbox"]');
+    const img = dlg?.querySelector('[data-testid="photo-lightbox-img"]');
+    return {
+      title: dlg?.querySelector('.lightbox-title')?.textContent?.trim() ?? '',
+      credit: dlg?.querySelector('.lightbox-credit')?.textContent?.trim() ?? '',
+      links: dlg?.querySelectorAll('.credit-links a').length ?? 0,
+      src: img?.getAttribute('src') ?? '',
+      alt: img?.getAttribute('alt') ?? '',
+    };
+  });
+  if (
+    spinolaLb.title !== 'António de Spínola' ||
+    spinolaLb.credit !== 'Ilustração' ||
+    spinolaLb.links !== 0 ||
+    !spinolaLb.src.endsWith('/portraits/illus_spinola.svg') ||
+    spinolaLb.alt !== 'Ilustração de António de Spínola'
+  ) {
+    throw new Error('Spínola illustration lightbox failed: ' + JSON.stringify(spinolaLb));
+  }
+  await shot('12a2-archive-spinola-illustration-lightbox');
+  if (
+    readFileSync(`${OUT}/12a-archive-spinola-illustration.png`).equals(
+      readFileSync(`${OUT}/12a2-archive-spinola-illustration-lightbox.png`),
+    )
+  ) {
+    throw new Error('Spínola entry and lightbox captures are identical');
+  }
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('[data-testid="photo-lightbox"]', { state: 'detached' });
+  const spinolaRestore = await page.evaluate(() => ({
+    focus: document.activeElement?.getAttribute('data-testid'),
+    archiveOpen: Boolean(document.querySelector('.archive-modal')),
+  }));
+  if (spinolaRestore.focus !== 'portrait-zoom' || !spinolaRestore.archiveOpen) {
+    throw new Error('Spínola illustration lightbox focus/nesting failed: ' + JSON.stringify(spinolaRestore));
+  }
+  log.push('archive Spínola illustration ok: original SVG, illustration label, no photographer credit/links, lightbox and focus restore');
   await page.locator('.archive-tab').nth(2).click();
   await page.waitForTimeout(250);
   await shot('12b-archive-timeline');
@@ -3487,7 +3898,7 @@ async function main() {
   await resolveScene();
   await resolveScene();
   await ordersForTurn(13);
-  await resolveTheatre('71d-scene-aguia');
+  await resolveTheatre('71d-scene-aguia', ['Águia — a varredura do planalto']);
 
   // Turn 14 (1965 III — UDI da Rodésia, Resolução 218)
   await page.waitForSelector('.briefing-screen');
@@ -3496,7 +3907,7 @@ async function main() {
   await resolveScene('47-scene-onze-de-novembro');
   await resolveScene();
   await ordersForTurn(14);
-  await resolveTheatre('71e-scene-aguia-planalto');
+  await resolveTheatre('71e-scene-aguia-planalto', ['Águia — o planalto depois']);
 
   // Turn 15 (1966 I — UNITA at Tchocué do Muangai)
   await page.waitForSelector('.briefing-screen');
@@ -4288,6 +4699,133 @@ async function main() {
   await mpage.screenshot({ path: `${OUT}/19b-mobile-warroom-200.png`, fullPage: false });
   shots.push(`${OUT}/19b-mobile-warroom-200.png`);
   log.push('mobile 390x844 @200% WarRoom reflow ok: ' + JSON.stringify(mobile200));
+  if (await mpage.locator('.warroom-screen').count() !== 1 || await mpage.locator('[role="dialog"]').count() !== 0) {
+    throw new Error('mobile 200% strategic map requires one WarRoom and no existing dialog');
+  }
+  const mobileStrategicLauncher200 = mpage.locator('[data-testid="open-strategic-map"]');
+  if (await mobileStrategicLauncher200.count() !== 1) throw new Error('mobile 200% strategic map launcher missing');
+  await mobileStrategicLauncher200.waitFor({ state: 'visible' });
+  if (!await mobileStrategicLauncher200.isEnabled() || await mobileStrategicLauncher200.getAttribute('aria-haspopup') !== 'dialog') {
+    throw new Error('mobile 200% strategic map launcher is not an enabled dialog trigger');
+  }
+  await mobileStrategicLauncher200.scrollIntoViewIfNeeded();
+  await mobileStrategicLauncher200.click();
+  await mpage.waitForSelector('[data-testid="strategic-map-modal"]');
+  await mpage.waitForFunction(() => {
+    const backdrop = document.querySelector('.strategic-map-backdrop');
+    return backdrop && getComputedStyle(backdrop).opacity === '1';
+  });
+  await checkMobile('strategic-map@200%');
+  const mobileStrategic200 = await mpage.evaluate(() => {
+    const modal = document.querySelector('[data-testid="strategic-map-modal"]');
+    const header = modal?.querySelector('.strategic-map-modal-head');
+    const close = modal?.querySelector('[data-testid="strategic-map-close"]');
+    const body = modal?.querySelector('.strategic-map-modal-body');
+    const modalRect = modal?.getBoundingClientRect();
+    const closeRect = close?.getBoundingClientRect();
+    const closeStyle = close ? getComputedStyle(close) : null;
+    const hit = closeRect && closeRect.left >= 0 && closeRect.top >= 0 && closeRect.right <= innerWidth && closeRect.bottom <= innerHeight
+      ? document.elementFromPoint(closeRect.left + closeRect.width / 2, closeRect.top + closeRect.height / 2)
+      : null;
+    return {
+      modalCount: document.querySelectorAll('[data-testid="strategic-map-modal"]').length,
+      dialogCount: document.querySelectorAll('[role="dialog"]').length,
+      role: modal?.getAttribute('role') ?? '',
+      ariaModal: modal?.getAttribute('aria-modal') ?? '',
+      labelledby: modal?.getAttribute('aria-labelledby') ?? '',
+      title: document.getElementById('strategic-map-title')?.textContent?.trim() ?? '',
+      expandedMaps: modal?.querySelectorAll('.strategic-map--expanded').length ?? 0,
+      modalScrollWidth: modal?.scrollWidth ?? 0,
+      modalClientWidth: modal?.clientWidth ?? 0,
+      headerScrollWidth: header?.scrollWidth ?? 0,
+      headerClientWidth: header?.clientWidth ?? 0,
+      headerChildOverflow: [...(header?.querySelectorAll(':scope > div') ?? [])].some((el) => el.scrollWidth > el.clientWidth + 1),
+      bodyScrollWidth: body?.scrollWidth ?? 0,
+      bodyClientWidth: body?.clientWidth ?? 0,
+      internalOverflow: [...(body?.querySelectorAll('*') ?? [])].filter((el) => el instanceof HTMLElement && el.scrollWidth > el.clientWidth + 1).map((el) => ({
+        tag: el.tagName,
+        class: el.getAttribute('class') ?? '',
+        testid: el.getAttribute('data-testid') ?? '',
+        scrollWidth: el.scrollWidth,
+        clientWidth: el.clientWidth,
+      })),
+      bodyLocked: document.body.style.overflow === 'hidden' && document.documentElement.style.overflow === 'hidden',
+      closeVisible: Boolean(closeRect && closeRect.width > 0 && closeRect.height > 0 && closeStyle?.display !== 'none' && closeStyle?.visibility !== 'hidden' && Number(closeStyle?.opacity) > 0),
+      closeInModal: Boolean(modalRect && closeRect && closeRect.left >= modalRect.left - 1 && closeRect.right <= modalRect.right + 1 && closeRect.top >= modalRect.top - 1 && closeRect.bottom <= modalRect.bottom + 1),
+      closeInViewport: Boolean(closeRect && closeRect.left >= -1 && closeRect.top >= -1 && closeRect.right <= innerWidth + 1 && closeRect.bottom <= innerHeight + 1),
+      closeHitTestable: Boolean(close && hit && close.contains(hit)),
+      bodyClientHeight: body?.clientHeight ?? 0,
+      bodyScrollHeight: body?.scrollHeight ?? 0,
+      documentOverflow: document.documentElement.scrollWidth > innerWidth + 1,
+    };
+  });
+  if (
+    mobileStrategic200.modalCount !== 1 || mobileStrategic200.dialogCount !== 1 ||
+    mobileStrategic200.role !== 'dialog' || mobileStrategic200.ariaModal !== 'true' ||
+    mobileStrategic200.labelledby !== 'strategic-map-title' || !mobileStrategic200.title || mobileStrategic200.expandedMaps !== 1 ||
+    mobileStrategic200.modalScrollWidth > mobileStrategic200.modalClientWidth + 1 ||
+    mobileStrategic200.headerScrollWidth > mobileStrategic200.headerClientWidth + 1 || mobileStrategic200.headerChildOverflow ||
+    mobileStrategic200.bodyScrollWidth > mobileStrategic200.bodyClientWidth + 1 || mobileStrategic200.internalOverflow.length > 0 ||
+    !mobileStrategic200.bodyLocked || !mobileStrategic200.closeVisible || !mobileStrategic200.closeInModal || !mobileStrategic200.closeInViewport ||
+    !mobileStrategic200.closeHitTestable || mobileStrategic200.documentOverflow
+  ) {
+    throw new Error('mobile 200% strategic map header failed: ' + JSON.stringify(mobileStrategic200));
+  }
+  await mpage.screenshot({ path: `${OUT}/19i-mobile-strategic-map-200.png`, fullPage: false });
+  shots.push(`${OUT}/19i-mobile-strategic-map-200.png`);
+  await mpage.locator('.strategic-map-modal-body').evaluate((body) => { body.scrollTop = body.scrollHeight; });
+  await mpage.waitForFunction(() => {
+    const body = document.querySelector('.strategic-map-modal-body');
+    return body && body.scrollTop > 0;
+  });
+  const mobileStrategicBody200 = await mpage.locator('.strategic-map-modal-body').evaluate((body) => {
+    const close = document.querySelector('[data-testid="strategic-map-close"]');
+    const rect = close?.getBoundingClientRect();
+    const style = close ? getComputedStyle(close) : null;
+    const hit = rect && rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight
+      ? document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
+      : null;
+    return {
+      scrollTop: body.scrollTop,
+      clientHeight: body.clientHeight,
+      scrollHeight: body.scrollHeight,
+      scrollWidth: body.scrollWidth,
+      clientWidth: body.clientWidth,
+      internalOverflow: [...body.querySelectorAll('*')].filter((el) => el instanceof HTMLElement && el.scrollWidth > el.clientWidth + 1).length,
+      closeVisible: Boolean(rect && rect.width > 0 && rect.height > 0 && style?.display !== 'none' && style?.visibility !== 'hidden' && Number(style?.opacity) > 0),
+      closeHitTestable: Boolean(close && hit && close.contains(hit)),
+    };
+  });
+  if (
+    mobileStrategicBody200.scrollTop <= 0 || mobileStrategicBody200.scrollHeight <= mobileStrategicBody200.clientHeight ||
+    mobileStrategicBody200.scrollWidth > mobileStrategicBody200.clientWidth + 1 || mobileStrategicBody200.internalOverflow > 0 ||
+    !mobileStrategicBody200.closeVisible || !mobileStrategicBody200.closeHitTestable
+  ) {
+    throw new Error('mobile 200% strategic map body does not scroll cleanly: ' + JSON.stringify(mobileStrategicBody200));
+  }
+  await mpage.screenshot({ path: `${OUT}/19i-mobile-strategic-map-200-scrolled.png`, fullPage: false });
+  shots.push(`${OUT}/19i-mobile-strategic-map-200-scrolled.png`);
+  await mpage.locator('.strategic-map-modal-body').evaluate((body) => { body.scrollTop = 0; });
+  await mpage.waitForFunction(() => document.querySelector('.strategic-map-modal-body')?.scrollTop === 0);
+  await mpage.keyboard.press('Escape');
+  await mpage.waitForSelector('[data-testid="strategic-map-modal"]', { state: 'detached' });
+  await mpage.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'open-strategic-map');
+  const mobileStrategicFocus200 = await mpage.evaluate(() => ({
+    testid: document.activeElement?.getAttribute('data-testid') ?? '',
+    focusExact: document.activeElement === document.querySelector('[data-testid="open-strategic-map"]'),
+    warroomCount: document.querySelectorAll('.warroom-screen').length,
+    dialogCount: document.querySelectorAll('[role="dialog"]').length,
+    bodyOverflow: document.body.style.overflow,
+    htmlOverflow: document.documentElement.style.overflow,
+  }));
+  if (
+    mobileStrategicFocus200.testid !== 'open-strategic-map' || !mobileStrategicFocus200.focusExact ||
+    mobileStrategicFocus200.warroomCount !== 1 || mobileStrategicFocus200.dialogCount !== 0 ||
+    mobileStrategicFocus200.bodyOverflow !== '' || mobileStrategicFocus200.htmlOverflow !== ''
+  ) {
+    throw new Error('mobile 200% strategic map Escape/focus restore failed: ' + JSON.stringify(mobileStrategicFocus200));
+  }
+  log.push('mobile 390x844 @200% strategic map ok: WarRoom/launcher/dialog state, modal/header/internal widths, close hit-test before/after scroll, body scroll and Escape focus/scroll-lock restore');
   await mpage.getByRole('button', { name: 'Arquivo', exact: true }).click();
   await mpage.waitForSelector('.archive-modal');
   await checkArchiveListOn(mpage, 'mobile-archive@200%');

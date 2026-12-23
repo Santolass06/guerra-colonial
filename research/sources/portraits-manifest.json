@@ -6,7 +6,39 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Salazar_from_General_Directorate_of_Security_HQ_(no_watermark).jpg",
     "sourceFile": "Official_portrait_of_Salazar_from_General_Directorate_of_Security_HQ_(no_watermark).jpg",
     "license": "Public domain",
-    "author": "Manuel Alves de San Payo"
+    "author": "Manuel Alves de San Payo",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-12. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:Official_portrait_of_Salazar_from_General_Directorate_of_Security_HQ_(no_watermark).jpg.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: OI-01; register-wide rights refs: OI-21; evidence status: unverified. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "unverified",
+      "reference": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Salazar_from_General_Directorate_of_Security_HQ_(no_watermark).jpg",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4. PD rationale/permission evidence is explicitly unverified.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: Public domain. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed. PD rationale/permission evidence remains unverified."
+    },
+    "sourceOpenItemRefs": [
+      "OI-12"
+    ],
+    "rightsOpenItemRefs": [
+      "OI-01"
+    ],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
   },
   "tomas": {
     "id": "tomas",
@@ -15,7 +47,39 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Fotografia_oficial_do_Presidente_da_Rep%C3%BAblica_Am%C3%A9rico_Tom%C3%A1s.jpg",
     "sourceFile": "Fotografia_oficial_do_Presidente_da_República_Américo_Tomás.jpg",
     "license": "Public domain",
-    "author": "Manuel Alves de San Payo"
+    "author": "Manuel Alves de San Payo",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-12. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:Fotografia_oficial_do_Presidente_da_Rep%C3%BAblica_Am%C3%A9rico_Tom%C3%A1s.jpg.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: OI-02; register-wide rights refs: OI-21; evidence status: unverified. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "unverified",
+      "reference": "https://commons.wikimedia.org/wiki/File:Fotografia_oficial_do_Presidente_da_Rep%C3%BAblica_Am%C3%A9rico_Tom%C3%A1s.jpg",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4. PD rationale/permission evidence is explicitly unverified.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: Public domain. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed. PD rationale/permission evidence remains unverified."
+    },
+    "sourceOpenItemRefs": [
+      "OI-12"
+    ],
+    "rightsOpenItemRefs": [
+      "OI-02"
+    ],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
   },
   "moreira": {
     "id": "moreira",
@@ -24,7 +88,37 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Adriano_Moreira_(Instituto_de_Estudos_Avan%C3%A7ados_em_Catolicismo_e_Globaliza%C3%A7%C3%A3o).jpg",
     "sourceFile": "Adriano_Moreira_(Instituto_de_Estudos_Avançados_em_Catolicismo_e_Globalização).jpg",
     "license": "CC BY 2.0",
-    "author": "Instituto de Estudos Avançados em Catolicismo e Globalização"
+    "author": "Instituto de Estudos Avançados em Catolicismo e Globalização",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-12. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:Adriano_Moreira_(Instituto_de_Estudos_Avan%C3%A7ados_em_Catolicismo_e_Globaliza%C3%A7%C3%A3o).jpg.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/licenses/by/2.0/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: CC BY 2.0. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [
+      "OI-12"
+    ],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
   },
   "galvao": {
     "id": "galvao",
@@ -33,7 +127,39 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Henrique_Galv%C3%A3o_1934.jpg",
     "sourceFile": "Henrique_Galvão_1934.jpg",
     "license": "Public domain",
-    "author": "Vida Gallega, 10-8-1934, p. 17"
+    "author": "Vida Gallega, 10-8-1934, p. 17",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-12. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:Henrique_Galv%C3%A3o_1934.jpg.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: OI-03; register-wide rights refs: OI-21; evidence status: unverified. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "unverified",
+      "reference": "https://commons.wikimedia.org/wiki/File:Henrique_Galv%C3%A3o_1934.jpg",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4. PD rationale/permission evidence is explicitly unverified.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: Public domain. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed. PD rationale/permission evidence remains unverified."
+    },
+    "sourceOpenItemRefs": [
+      "OI-12"
+    ],
+    "rightsOpenItemRefs": [
+      "OI-03"
+    ],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
   },
   "delgado": {
     "id": "delgado",
@@ -42,7 +168,40 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:General_Humberto_Delgado.jpg",
     "sourceFile": "General_Humberto_Delgado.jpg",
     "license": "Public domain",
-    "author": "UnknownUnknown"
+    "author": "unknown author",
+    "note": "Author string cleaned in register revision 3 (2026-12-23) to the product-credit wording (credits.ts: «Photograph: unknown author · public domain»); the previous manifest value was a scrape artifact concatenating two unknown-author markers. PD rationale remains open (register OI-04).",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-12. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:General_Humberto_Delgado.jpg.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: OI-04; register-wide rights refs: OI-21; evidence status: unverified. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "unverified",
+      "reference": "https://commons.wikimedia.org/wiki/File:General_Humberto_Delgado.jpg",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4. PD rationale/permission evidence is explicitly unverified.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: Public domain. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed. PD rationale/permission evidence remains unverified."
+    },
+    "sourceOpenItemRefs": [
+      "OI-12"
+    ],
+    "rightsOpenItemRefs": [
+      "OI-04"
+    ],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
   },
   "cabral": {
     "id": "cabral",
@@ -51,7 +210,40 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Cabral_2.png",
     "sourceFile": "Cabral_2.png",
     "license": "Public domain",
-    "author": "AnonymousUnknown author"
+    "author": "anonymous author",
+    "note": "Author string cleaned in register revision 3 (2026-12-23) to the product-credit wording (credits.ts: «Photograph: anonymous author · public domain»); the previous manifest value was a scrape artifact concatenating an anonymous-author marker with an unknown-author marker. Format resolved: file(1) re-check 2026-12-23 reports baseline JPEG 700×817 and tests/portraits.test.ts enforces JPEG magic + exact dimensions; PD rationale remains open (register OI-05).",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-12. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:Cabral_2.png.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: OI-05; register-wide rights refs: OI-21; evidence status: unverified. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "unverified",
+      "reference": "https://commons.wikimedia.org/wiki/File:Cabral_2.png",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4. PD rationale/permission evidence is explicitly unverified.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: Public domain. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed. PD rationale/permission evidence remains unverified."
+    },
+    "sourceOpenItemRefs": [
+      "OI-12"
+    ],
+    "rightsOpenItemRefs": [
+      "OI-05"
+    ],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
   },
   "neto": {
     "id": "neto",
@@ -60,7 +252,38 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:President_MPLA,_heer_Neto_door_Den_Uyl_ontvangen_premier_Den_Uyl_en_A_Neto_(r),_Bestanddeelnr_927-8518_(cropped).jpg",
     "sourceFile": "President_MPLA,_heer_Neto_door_Den_Uyl_ontvangen_premier_Den_Uyl_en_A_Neto_(r),_Bestanddeelnr_927-8518_(cropped).jpg",
     "license": "CC0",
-    "author": "Rob Mieremet / Anefo"
+    "author": "Rob Mieremet / Anefo",
+    "inventoryClass": "distributed-unwired",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-09, OI-12. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:President_MPLA,_heer_Neto_door_Den_Uyl_ontvangen_premier_Den_Uyl_en_A_Neto_(r),_Bestanddeelnr_927-8518_(cropped).jpg.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: CC0 1.0. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [
+      "OI-09",
+      "OI-12"
+    ],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
   },
   "roberto": {
     "id": "roberto",
@@ -69,6 +292,81 @@
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Holden_Roberto_(cropped).jpg",
     "sourceFile": "Holden_Roberto_(cropped).jpg",
     "license": "CC BY-SA 3.0 nl",
-    "author": "Mieremet, Rob / Anefo"
+    "author": "Mieremet, Rob / Anefo",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-12. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:Holden_Roberto_(cropped).jpg.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: OI-07; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/licenses/by-sa/3.0/nl/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "open",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: CC BY-SA 3.0 nl. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed. Share-alike/publication obligations are open under OI-07."
+    },
+    "sourceOpenItemRefs": [
+      "OI-12"
+    ],
+    "rightsOpenItemRefs": [
+      "OI-07"
+    ],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
+  },
+  "spinola": {
+    "id": "spinola",
+    "person": "António de Spínola",
+    "file": "/portraits/illus_spinola.svg",
+    "sourcePage": null,
+    "sourceFile": null,
+    "license": "Original project illustration (SVG)",
+    "author": "Art & Interface cell (original artwork)",
+    "note": "D25 removal/replacement record: the RTP-described JPEG is removed, not cleared. The distributed asset is illus_spinola.svg, an original illustration with no photographer credit, sourceUrl, licenceUrl or changeNote. OI-08 remains process/gate-open pending the Lead full gate and exact commit; OI-13/OI-21/OI-22 remain open.",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-13. See the cited item rows for the exact source/date/label/historical questions. Process refs (OI-08) and register-wide rights refs (OI-21, OI-22) are excluded from this status. Recorded source: public/portraits/illus_spinola.svg.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "original-pending",
+      "reference": "THIRD-PARTY-NOTICES.md §9; public/portraits/illus_spinola.svg",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "not-applicable",
+      "shareAlike": "not-applicable",
+      "changeNotice": "not-applicable",
+      "permission": "open",
+      "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; no rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [
+      "OI-13"
+    ],
+    "rightsOpenItemRefs": [],
+    "processRefs": [
+      "OI-08"
+    ],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21",
+      "OI-22"
+    ]
   }
 }

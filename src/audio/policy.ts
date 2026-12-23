@@ -173,6 +173,38 @@ export function sfxSuppressedInReducedMode(id: SfxId): boolean {
   return id === 'paper' || id === 'page' || id === 'stamp' || id === 'choose';
 }
 
+export const NOISE_SEED = 0x2f6e2b1;
+
+export function deterministicNoise(length: number, seed: number = NOISE_SEED): Float32Array {
+  const out = new Float32Array(Math.max(0, Math.floor(length)));
+  let a = seed >>> 0;
+  for (let i = 0; i < out.length; i++) {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    out[i] = ((t ^ (t >>> 14)) >>> 0) / 4294967296 * 2 - 1;
+  }
+  return out;
+}
+
+export interface SfxVariation {
+  detuneCents: number;
+  gainScale: number;
+}
+
+const SFX_VARIATION_STEPS: readonly SfxVariation[] = [
+  { detuneCents: 0, gainScale: 1 },
+  { detuneCents: 30, gainScale: 0.9 },
+  { detuneCents: -20, gainScale: 1.06 },
+];
+
+export function sfxVariation(id: SfxId, triggerIndex: number): SfxVariation {
+  if (id === 'resolve' || id === 'boom') return { detuneCents: 0, gainScale: 1 };
+  const steps = SFX_VARIATION_STEPS.length;
+  const index = ((Math.floor(triggerIndex) % steps) + steps) % steps;
+  return { ...SFX_VARIATION_STEPS[index] };
+}
+
 export function cueForPhase(phase: Phase, endingId: string | null): CueId {
   switch (phase) {
     case 'start':

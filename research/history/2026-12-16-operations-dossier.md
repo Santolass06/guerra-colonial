@@ -295,16 +295,16 @@ See dedicated section **§5** for planning, forces, cover story, exposure, inter
 
 | Date (1970 unless stated) | Event | Source / conf. |
 |---|---|---|
-| 1964 onward | PIDE and French secret services maintain contacts with Guinean opposition/FNLG (Front National de Libération Guinéen) opposed to Sékou Touré; FNLG recruits exiles in Senegal, Gambia, Ivory Coast, Liberia, Sierra Leone, Zambia, Paris/Geneva | A25A [O4] (High/Medium); Memorial Comum [O9] (Medium) |
+| 1964 onward | PIDE and French secret services maintain contacts with Guinean opposition/FNLG (Front National de Libération Guinéen) opposed to Sékou Touré; FNLG recruits exiles in Senegal, Gambia, Ivory Coast, Liberia, Sierra Leone, Zambia, Paris/Geneva | A25A [O4] (High/Medium); Memória Comum [O9] (Medium) |
 | End-1968/early 1969 | Portuguese detect Soviet-supplied P-6 torpedo boats to PAIGC and Komar-class missile boats / MiGs in Conakry; PAIGC/Guinean naval means threaten Portuguese shipping | IUM [O5]; DefesaNet [tertiary] (Medium; exact boat classes vary by source) |
 | Jun 1969 | Spínola directs planning of operations outside Guinean borders (Senegal discreet support; Guinea-Conakry "santuário" of PAIGC) | IUM [O5] citing Castro 2012 (High/Medium) |
 | Late Aug 1969 | Alpoim Calvão (then at Centro de Operações Especiais; ex-DFE 8 commander in Tridente) proposes to Spínola a raid to destroy PAIGC/Guinean torpedo boats; plan snowballs into coup + prisoner rescue + Cabral + MiGs | IUM [O5] citing Marinho 2006; A25A [O4] (High/Medium) |
 | Late 1969 | Spínola sends Calvão to Lisbon to convince Marcelo Caetano; Caetano authorises on condition **"não fosse deixado em Conacri qualquer indício da intervenção portuguesa"** | A25A [O4] (Medium/High — A25A/Marinho account; no primary authorisation document reached) |
 | Jan–Nov 1970 | FNLG exiles concentrated on **Ilha de Soga** (Bijagós), isolated, trained by Portuguese instructors (some had served in French colonial or Guinean armies); ~180–200 men; 52 objectives initially sketched by Calvão, reduced to 14 team targets | A25A [O4]; IUM [O5] citing Marinho 2006 (High/Medium) |
-| 17 Sep 1970 | Calvão conducts radar reconnaissance of Conakry port aboard a disguised LFG | Memorial Comum [O9] (Medium) |
+| 17 Sep 1970 | Calvão conducts radar reconnaissance of Conakry port aboard a disguised LFG | Memória Comum [O9] (Medium) |
 | 21 Apr 1970 | DFE 21 (African marine special detachment, ~80 men) created at Bolama instruction centre | Barco à Vista [O25] (Medium; IUM says DFE 21 = 80 men) |
-| 19 or 20 Nov 1970 | Task group sails from Ilha de Soga (A25A: afternoon 19 Nov; Memorial Comum: end of day 20 Nov; RFI/others: 20 Nov); P2V-5 patrol aircraft supports navigation | A25A [O4]; Memorial Comum [O9]; RFI [O12] (date conflict Low/Medium) |
-| 21 Nov ~20:00 | Force reaches waters off Conakry unobserved; boats anchor at separate points; H-hour 01:30 on 22 Nov | A25A [O4]; Memorial Comum [O9] (High/Medium) |
+| 19 or 20 Nov 1970 | Task group sails from Ilha de Soga (A25A: afternoon 19 Nov; Memória Comum: end of day 20 Nov; RFI/others: 20 Nov); P2V-5 patrol aircraft supports navigation | A25A [O4]; Memória Comum [O9]; RFI [O12] (date conflict Low/Medium) |
+| 21 Nov ~20:00 | Force reaches waters off Conakry unobserved; boats anchor at separate points; H-hour 01:30 on 22 Nov | A25A [O4]; Memória Comum [O9] (High/Medium) |
 
 ### 5.2 Force, commandos and weapons
 
@@ -347,7 +347,7 @@ Sources: IUM table [O5]; A25A [O4]; RFI [O12]; Lisboeta [O27] (team table High/M
 
 | Time (22 Nov 1970 unless noted) | Event | Source / conf. |
 |---|---|---|
-| 19/20 Nov afternoon/evening | TG (task group) leaves Ilha de Soga; ~220–300 km to Conakry (IUM: ~220 km; Memorial Comum: "pouco mais de 300 km") | [O4][O5][O9] (High/Medium; distance conflict) |
+| 19/20 Nov afternoon/evening | TG (task group) leaves Ilha de Soga; ~220–300 km to Conakry (IUM: ~220 km; Memória Comum: "pouco mais de 300 km") | [O4][O5][O9] (High/Medium; distance conflict) |
 | 21 Nov ~20:00 | Arrive off Conakry; anchor in separate positions; final checks; H-hour 01:30 | [O4] (High/Medium) |
 | 22 Nov ~01:30 | First waves land by rubber boats (Zebro) at multiple points; Victor team hits patrol boats in port (some wounded; boats ablaze/explode); other teams move to city objectives | [O4][O5][O9] (High/Medium) |
 | ~01:40–04:00 | North-city objectives mostly taken (prison La Montaigne/Camayenne: 26 Portuguese freed after brief fight; PAIGC HQ/Villa Silly: 5 buildings/vehicles destroyed, some militants killed; Republican Guard barracks: hard fight, ~400 political prisoners freed; power station seized/city dark; Gendarmerie/other barracks hit; presidential palace & radio fail; airport team defects en route; MiGs not found) | [O4][O5][O9][O27] (High/Medium; individual details Medium/Low) |

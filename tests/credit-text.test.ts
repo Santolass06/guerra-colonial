@@ -79,8 +79,8 @@ describe('localized photo credits (EN)', () => {
       expect(changeEn, `${place.id} change`).not.toBe(place.changeNote);
       changes += 1;
     }
-    expect(credits).toBe(24);
-    expect(changes).toBe(18);
+    expect(credits).toBe(23);
+    expect(changes).toBe(17);
   });
 
   it('keeps the separate EN credits rows free of Portuguese credit tokens', () => {

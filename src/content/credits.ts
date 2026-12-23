@@ -1,7 +1,7 @@
 import { PORTRAITS } from './era1961/portraits';
 import { PLACES } from './era1961/places';
 
-export const CREDITS_VERSION = '2026-12-18';
+export const CREDITS_VERSION = '2026-12-23';
 
 export interface LocalizedText {
   pt: string;
@@ -56,7 +56,7 @@ const placeCreditRow = (id: string, name: LocalizedText, creditEn: string, chang
 const CROPPED_RESIZED: LocalizedText = { pt: 'recortada e redimensionada', en: 'cropped and resized' };
 const RESIZED: LocalizedText = { pt: 'redimensionada', en: 'resized' };
 
-/** 18 distributed historical portrait photographs (order follows research/sources/2026-12-17-credits-final.md). */
+/** 17 distributed historical portrait photographs (order follows research/sources/2026-12-17-credits-final.md). */
 export const PORTRAIT_CREDITS: PhotoCreditRow[] = [
   portraitCreditRow(
     'salazar',
@@ -107,11 +107,6 @@ export const PORTRAIT_CREDITS: PhotoCreditRow[] = [
   ),
   portraitCreditRow(
     'deslandes',
-    'Photograph: unknown author · public domain (PD-Portugal-URAA)',
-    { pdTemplate: 'PD-Portugal-URAA', change: CROPPED_RESIZED },
-  ),
-  portraitCreditRow(
-    'spinola',
     'Photograph: unknown author · public domain (PD-Portugal-URAA)',
     { pdTemplate: 'PD-Portugal-URAA', change: CROPPED_RESIZED },
   ),
@@ -298,7 +293,7 @@ export const CREDITS: Record<'pt' | 'en', CreditsCopy> = {
       'Capitão Álvaro Mendes, Dr. Joaquim Mbala, Padre Manuel Torres, Anacleto Bento, D. Aida Ramalho, Dr. Armando Lobo, D. Amélia Mucavele, D. Emília Pais, Dr. Antero Guedes, Sr. Joaquim Rebelo, Dr. Nuno de Vasconcelos, D. Helena de Sousa, Associações de colonos, Comissão Nacional dos Retornados.',
     illustrationsHistoricalLabel: 'Figuras históricas ilustradas:',
     illustrationsHistorical:
-      'Monteiro Libório, Vasco Lopes Alves, Álvaro da Silva Tavares, Silvino Silvério Marques, Arnaldo Schulz, Camilo Rebocho Vaz, José Augusto da Costa Almeida, Vasco António Martins Rodrigues, Francisco da Costa Gomes, Vasco Gonçalves, António Ramalho Eanes, Fernando Cavaleiro.',
+      'Monteiro Libório, Vasco Lopes Alves, Álvaro da Silva Tavares, Silvino Silvério Marques, Arnaldo Schulz, Camilo Rebocho Vaz, José Augusto da Costa Almeida, Vasco António Martins Rodrigues, António de Spínola, Francisco da Costa Gomes, Vasco Gonçalves, António Ramalho Eanes, Fernando Cavaleiro.',
     illustrationsArt:
       'Também são arte original do projecto: os mapas esquemáticos do Teatro de Operações (esquemas simplificados, não cartas topográficas), o emblema, o ícone, a arte de interface e os monogramas.',
     placesHeading: 'Fotografias de lugares',
@@ -379,7 +374,7 @@ export const CREDITS: Record<'pt' | 'en', CreditsCopy> = {
       'Captain Álvaro Mendes, Dr Joaquim Mbala, Father Manuel Torres, Anacleto Bento, D. Aida Ramalho, Dr Armando Lobo, D. Amélia Mucavele, D. Emília Pais, Dr Antero Guedes, Sr Joaquim Rebelo, Dr Nuno de Vasconcelos, D. Helena de Sousa, Settler associations, National Commission of Returnees.',
     illustrationsHistoricalLabel: 'Illustrated historical figures:',
     illustrationsHistorical:
-      'Monteiro Libório, Vasco Lopes Alves, Álvaro da Silva Tavares, Silvino Silvério Marques, Arnaldo Schulz, Camilo Rebocho Vaz, José Augusto da Costa Almeida, Vasco António Martins Rodrigues, Francisco da Costa Gomes, Vasco Gonçalves, António Ramalho Eanes, Fernando Cavaleiro.',
+      'Monteiro Libório, Vasco Lopes Alves, Álvaro da Silva Tavares, Silvino Silvério Marques, Arnaldo Schulz, Camilo Rebocho Vaz, José Augusto da Costa Almeida, Vasco António Martins Rodrigues, António de Spínola, Francisco da Costa Gomes, Vasco Gonçalves, António Ramalho Eanes, Fernando Cavaleiro.',
     illustrationsArt:
       'Original project artwork also includes the schematic Teatro de Operações maps (simplified schematics, not survey maps), the emblem, icon, UI art and monograms.',
     placesHeading: 'Place photographs',

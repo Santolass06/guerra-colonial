@@ -1,6 +1,25 @@
 import { describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { shouldEnableTelemetry, telemetryEnabled, telemetryErrorDetails, track } from '../src/devTelemetry';
+
+const summarizeFixture = (events: Array<Record<string, unknown>>) => {
+  const directory = mkdtempSync(join(tmpdir(), 'guerra-telemetry-summary-'));
+  const file = join(directory, 'telemetry.jsonl');
+  try {
+    writeFileSync(file, events.map((event) => JSON.stringify(event)).join('\n'));
+    const run = (json: boolean) => execFileSync(
+      process.execPath,
+      ['scripts/telemetry-summary.mjs', ...(json ? ['--json'] : []), file],
+      { encoding: 'utf8' },
+    );
+    return { result: JSON.parse(run(true)), text: run(false) };
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+};
 
 describe('dev telemetry (local dev-phase only)', () => {
   it('is enabled only in Vite dev mode or with VITE_TELEMETRY=1', () => {
@@ -85,5 +104,35 @@ describe('dev telemetry (local dev-phase only)', () => {
       vi.unstubAllEnvs();
       vi.resetModules();
     }
+  });
+
+  it('marks headless sessions as automated QA rather than human playtest evidence', () => {
+    const { result, text } = summarizeFixture([
+      {
+        sessionId: 'qa-headless',
+        type: 'session_start',
+        ts: '2026-12-23T07:13:34.040Z',
+        receivedAt: '2026-12-23T07:13:34.040Z',
+        userAgent: 'Mozilla/5.0 HeadlessChrome/156.0.0.0 Safari/537.36',
+      },
+    ]);
+    expect(result.evidenceClass).toBe('automated-qa');
+    expect(result.humanPlaytestEvidence).toBe(false);
+    expect(text).toContain('AUTOMATED QA — not human playtest evidence');
+  });
+
+  it('does not infer a verified human playtest from an unclassified user agent', () => {
+    const { result, text } = summarizeFixture([
+      {
+        sessionId: 'unclassified',
+        type: 'session_start',
+        ts: '2026-12-23T07:13:34.040Z',
+        receivedAt: '2026-12-23T07:13:34.040Z',
+        userAgent: 'Mozilla/5.0',
+      },
+    ]);
+    expect(result.evidenceClass).toBe('unclassified');
+    expect(result.humanPlaytestEvidence).toBe(false);
+    expect(text).toContain('UNCLASSIFIED — human playtest not verified');
   });
 });

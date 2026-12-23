@@ -270,12 +270,8 @@ export const PORTRAITS: Record<string, PortraitDef> = {
   spinola: {
     id: 'spinola',
     name: 'António de Spínola',
-    src: '/portraits/spinola.jpg',
-    credit: 'Fotografia: autor desconhecido · domínio público',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:General_Ant%C3%B3nio_de_Sp%C3%ADnola,_Governador-Geral_de_Guin%C3%A9-Bissau,_cumprimentos_de_Ano_Novo_1969.png',
-    licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Portugal-URAA',
-    changeNote: 'recortada e redimensionada',
+    src: '/portraits/illus_spinola.svg',
+    illustration: true,
     initials: 'ES',
     tone: '#3a4034',
   },

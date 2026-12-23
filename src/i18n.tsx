@@ -696,7 +696,7 @@ const STRINGS: Record<string, Entry> = {
   'map.coercion': { pt: 'Pacificado sob coacção · apoio frágil', en: 'Pacified under coercion · fragile support' },
   'map.frontClosed': { pt: 'A frente ainda não abriu', en: 'Front not yet open' },
   'map.readText': { pt: 'Ler em texto', en: 'Read as text' },
-  'map.honesty': { pt: 'Esquema · sem precisão provincial', en: 'Schematic · no provincial precision' },
+  'map.honesty': { pt: 'Esquema · sem precisão provincial · painéis em escalas diferentes', en: 'Schematic · no provincial precision · panels use different scales' },
   'map.close': { pt: 'Fechar mapa', en: 'Close map' },
   'map.launcher': { pt: 'Mapa estratégico', en: 'Strategic map' },
   'map.launcherAria': { pt: 'Abrir mapa estratégico', en: 'Open strategic map' },

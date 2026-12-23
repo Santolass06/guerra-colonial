@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { CREDITS, CREDITS_VERSION, PLACE_CREDITS, PORTRAIT_CREDITS, RTP_LINKS, type CreditsCopy } from '../src/content/credits';
 import { PORTRAITS } from '../src/content/era1961/portraits';
 import { PLACES } from '../src/content/era1961/places';
@@ -8,7 +8,7 @@ import { legacyHitsInValue } from '../scripts/qa/orthography-policy';
 
 const PORTRAIT_IDS = [
   'salazar', 'tomas', 'moreira', 'galvao', 'delgado', 'cabral', 'neto', 'roberto', 'moniz',
-  'nogueira', 'caetano', 'vassalo', 'deslandes', 'spinola', 'soares', 'otelo', 'calvao', 'kaulza',
+  'nogueira', 'caetano', 'vassalo', 'deslandes', 'soares', 'otelo', 'calvao', 'kaulza',
 ];
 
 const shape = (copy: CreditsCopy) =>
@@ -17,8 +17,8 @@ const shape = (copy: CreditsCopy) =>
   );
 
 describe('credits data (PT/EN)', () => {
-  it('lists the 18 distributed portrait photographs with URLs matching portrait metadata', () => {
-    expect(PORTRAIT_CREDITS).toHaveLength(18);
+  it('lists the 17 distributed portrait photographs with URLs matching portrait metadata', () => {
+    expect(PORTRAIT_CREDITS).toHaveLength(17);
     expect(PORTRAIT_CREDITS.map((r) => r.id)).toEqual(PORTRAIT_IDS);
     for (const row of PORTRAIT_CREDITS) {
       const p = PORTRAITS[row.id];
@@ -39,7 +39,7 @@ describe('credits data (PT/EN)', () => {
         expect(row.change!.en.length, `${row.id} EN change`).toBeGreaterThan(0);
       }
     }
-    for (const id of ['liborio', 'tavares', 'schulz', 'costagomes', 'eanes']) {
+    for (const id of ['liborio', 'tavares', 'schulz', 'costagomes', 'eanes', 'spinola']) {
       expect(PORTRAIT_IDS).not.toContain(id);
       expect(PORTRAIT_CREDITS.some((r) => r.id === id)).toBe(false);
     }
@@ -157,7 +157,7 @@ describe('credits data (PT/EN)', () => {
     expect(notices).toContain('Third-party notices');
     expect(notices).toContain('MIT License');
     expect(notices).toContain('SIL Open Font License');
-    expect(notices).toContain('Historical portrait photographs (18 distributed)');
+    expect(notices).toContain('Historical portrait photographs (17 distributed)');
     const viteConfig = readFileSync('vite.config.ts', 'utf8');
     expect(viteConfig).toContain('third-party-notices.txt');
     expect(viteConfig).toContain('THIRD-PARTY-NOTICES.md');
@@ -172,5 +172,20 @@ describe('credits data (PT/EN)', () => {
       expect(entry!.en.trim().length, `${key} en`).toBeGreaterThan(0);
       expect(entry!.pt, `${key} untranslated`).not.toBe(entry!.en);
     }
+  });
+
+  it('lists exactly the shipped illus_* SVG filenames in notices §5', () => {
+    const notices = readFileSync('THIRD-PARTY-NOTICES.md', 'utf8');
+    const start = notices.indexOf('## 5. Original artwork');
+    const end = notices.indexOf('## 6. Credited external references');
+    expect(start, 'notices §5 heading').toBeGreaterThanOrEqual(0);
+    expect(end, 'notices §6 heading').toBeGreaterThan(start);
+    const section = notices.slice(start, end);
+    const filesLine = section.split('\n').find((l) => l.includes('Files:') && l.includes('illus_'));
+    expect(filesLine, 'notices §5 Files: list line').toBeDefined();
+    const listed = [...filesLine!.matchAll(/illus_([a-z0-9-]+)/gi)].map((m) => `illus_${m[1].toLowerCase()}.svg`);
+    const shipped = readdirSync('public/portraits').filter((f) => /^illus_[a-z0-9-]+\.svg$/i.test(f));
+    expect(new Set(listed).size, 'duplicate filename in notices §5 Files: list').toBe(listed.length);
+    expect([...listed].sort()).toEqual([...shipped].sort());
   });
 });

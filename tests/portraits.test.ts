@@ -45,7 +45,7 @@ describe('portraits: no monogram placeholders', () => {
 
   it('carries source/licence/change metadata only on photo-backed portraits and fills known URLs', () => {
     const photos = Object.values(PORTRAITS).filter((p) => !p.illustration);
-    expect(photos).toHaveLength(18);
+    expect(photos).toHaveLength(17);
     for (const p of photos) {
       expect(p.sourceUrl, `${p.id} sourceUrl`).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
       expect(p.changeNote ?? '', `${p.id} changeNote`).toBeTypeOf('string');
@@ -59,9 +59,9 @@ describe('portraits: no monogram placeholders', () => {
     }
     const withLicence = [
       'moreira', 'neto', 'roberto', 'moniz', 'nogueira', 'caetano', 'vassalo',
-      'deslandes', 'spinola', 'soares', 'otelo', 'calvao', 'kaulza',
+      'deslandes', 'soares', 'otelo', 'calvao', 'kaulza',
     ];
-    expect(withLicence).toHaveLength(13);
+    expect(withLicence).toHaveLength(12);
     for (const id of withLicence) {
       expect(PORTRAITS[id].licenseUrl, `${id} licence URL`).toMatch(/^https:\/\//);
     }
@@ -75,7 +75,7 @@ describe('portraits: no monogram placeholders', () => {
       expect(p.licenseUrl, `${p.id} illustration licenseUrl`).toBeUndefined();
       expect(p.changeNote, `${p.id} illustration changeNote`).toBeUndefined();
     }
-    for (const id of ['liborio', 'tavares', 'schulz', 'costagomes', 'eanes']) {
+    for (const id of ['liborio', 'tavares', 'schulz', 'costagomes', 'eanes', 'spinola']) {
       expect(PORTRAITS[id].illustration, `${id} uses original illustration`).toBe(true);
       expect(PORTRAITS[id].src, `${id} illustration src`).toBe(`/portraits/illus_${id}.svg`);
       expect(PORTRAITS[id].credit, `${id} removed research photo credit`).toBeUndefined();
