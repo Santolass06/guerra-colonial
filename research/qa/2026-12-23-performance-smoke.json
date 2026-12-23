@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-23T17:12:54.024Z",
+  "generatedAt": "2026-12-23T17:25:01.970Z",
   "provenance": {
-    "baselineGitHead": "40521a6413feb420d7b4ea9fa34472615a878265",
+    "baselineGitHead": "4311805c19d970c1c92f48500286ba60aedccd1d",
     "workingTreeDirty": true,
     "measuredCode": "existing production dist/ served as-is by vite preview; dist not rebuilt by this script",
-    "telemetryLog": "/tmp/guerra-performance-smoke/telemetry-2438827.jsonl"
+    "telemetryLog": "/tmp/guerra-performance-smoke/telemetry-2557814.jsonl"
   },
   "method": {
     "server": "vite preview of the existing production dist/ bound to 127.0.0.1 port 0 (ephemeral), logLevel silent; browser and server always closed in finally",
@@ -555,41 +555,41 @@
   "coldStarts": [
     {
       "context": 1,
-      "ms": 247.91
+      "ms": 267.15
     },
     {
       "context": 2,
-      "ms": 221.05
+      "ms": 253.89
     },
     {
       "context": 3,
-      "ms": 216.69
+      "ms": 239.27
     }
   ],
   "actions": {
     "settingsOpen": [
       {
         "sample": 1,
-        "ms": 56.43
+        "ms": 77.14
       },
       {
         "sample": 2,
-        "ms": 7.38
+        "ms": 8.38
       },
       {
         "sample": 3,
-        "ms": 6.89
+        "ms": 7.78
       },
       {
         "sample": 4,
-        "ms": 7.13
+        "ms": 9.16
       },
       {
         "sample": 5,
-        "ms": 6.11
+        "ms": 6.16
       }
     ],
-    "startToPrologueMs": 12.08
+    "startToPrologueMs": 20.51
   },
   "consoleErrors": [],
   "limitations": [
@@ -611,15 +611,15 @@
     },
     "coldStart": {
       "count": 3,
-      "minMs": 216.69,
-      "maxMs": 247.91,
-      "meanMs": 228.55000000000004
+      "minMs": 239.27,
+      "maxMs": 267.15,
+      "meanMs": 253.43666666666664
     },
     "actionResponse": {
       "count": 6,
-      "minMs": 6.11,
-      "maxMs": 56.43,
-      "meanMs": 16.003333333333334
+      "minMs": 6.16,
+      "maxMs": 77.14,
+      "meanMs": 21.521666666666665
     },
     "consoleErrorCount": 0,
     "violations": []
