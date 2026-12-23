@@ -1,5 +1,5 @@
 {
-  "shots": 343,
+  "shots": 346,
   "scenes": 82,
   "altEvents": [
     "Os colonos levantados"
@@ -36,7 +36,98 @@
       "tag": "H1",
       "className": "section-title",
       "text": "Marosca — o que se soube em Londres"
-    }
+    },
+    "advanceGuard": {
+      "initialQueue": [
+        "nogordio_tete",
+        "marverde_eco"
+      ],
+      "simulatedDeltaMs": 348,
+      "secondClickDetail": 2,
+      "destination": {
+        "phase": "briefing",
+        "turn": 27,
+        "queue": []
+      }
+    },
+    "mobileMaps": [
+      {
+        "fontScale": 1.32,
+        "metrics": {
+          "dialog": {
+            "left": 10.546875,
+            "right": 379.453125,
+            "top": 102.078125,
+            "bottom": 741.921875
+          },
+          "head": {
+            "left": 11.546875,
+            "right": 378.453125,
+            "scrollWidth": 367,
+            "clientWidth": 367
+          },
+          "close": {
+            "left": 229.046875,
+            "right": 361.5625,
+            "top": 117.859375,
+            "bottom": 161.859375,
+            "width": 132.515625,
+            "height": 44
+          },
+          "closeHit": true,
+          "dialogScrollWidth": 367,
+          "dialogClientWidth": 367,
+          "documentOverflow": false,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "legendOverflowY": "auto",
+          "legendTabIndex": "0",
+          "rootInset": true,
+          "nestedInset": false
+        },
+        "brokenWords": []
+      },
+      {
+        "fontScale": 2,
+        "metrics": {
+          "dialog": {
+            "left": 16,
+            "right": 374,
+            "top": 25.3125,
+            "bottom": 818.671875
+          },
+          "head": {
+            "left": 17,
+            "right": 373,
+            "scrollWidth": 356,
+            "clientWidth": 356
+          },
+          "close": {
+            "left": 147.625,
+            "right": 347.40625,
+            "top": 328.203125,
+            "bottom": 385.796875,
+            "width": 199.78125,
+            "height": 57.59375
+          },
+          "closeHit": true,
+          "dialogScrollWidth": 356,
+          "dialogClientWidth": 356,
+          "documentOverflow": false,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "legendOverflowY": "auto",
+          "legendTabIndex": "0",
+          "rootInset": true,
+          "nestedInset": false
+        },
+        "brokenWords": []
+      }
+    ]
   },
   "log": [
     "quarantine clear stays clear while corrupt primary raw remains untouched",
@@ -64,7 +155,7 @@
     "fiscal policy ok: opening Economy 56, current 600; next preset +90 only next quarter; turn-1 opening 55.4, active revenue 688.2; forecast=actual on both resolutions",
     "surface warroom-t0-step2-desktop: {\"height\":1717,\"chars\":3083,\"visibleControls\":22}",
     "warroom B1 draft ok: auto-save +5k, Guardar, leave confirm modal, cancel stays, Continuar restores +5k, reset clears",
-    "surface warroom-t0-finetune-desktop: {\"height\":2661,\"chars\":4114,\"visibleControls\":30}",
+    "surface warroom-t0-finetune-desktop: {\"height\":2661,\"chars\":4133,\"visibleControls\":30}",
     "warroom fine-tune ok: default 50/30/20, 6 labelled sliders, ignore doctrine 0% -> 60/40/0 -> 50/50/0, branch 60/40/0, resets + collapse",
     "warroom presets ok: golpe rápido 25/40/35 + 60/25/15, manual slider -> custom, equilibrado restores 50/30/20",
     "warroom collapsed letters ok: all closed by default, «Ler carta» expands and follows the term letter",
@@ -85,7 +176,8 @@
     "Viriato plan panel ok: public funding/command/intel forecast, H3 title, labelled option group, summary units",
     "turn 1 resolved (requests answered: 2)",
     "theatre overlay stability ok: full cue remains full after Archive open/close",
-    "theatre map zoom/expand ok: 100->150% internal scroll, expand dialog with legend, Escape restores focus, reset 100%, 125% left to verify cue-change reset",
+    "mobile theatre maps ok at 132%/200%: close visible and hit-testable, no overflow or split words, root inset and scrollable legend preserved",
+    "theatre map camera ok: stable root viewBox with root-space annotations/points/callouts around the nested geographic camera, label golden counts at 100%/150%, buttons/wheel/drag/arrows/+/-/0, wheel unprevented at min/max and ctrl+wheel ignored, reset to initial frame, no offscreen points or phantom pins and pin/legend parity at zoom, expanded dialog distinct aria label and keyboard/wheel/drag driving both cameras, measured letterboxed drag delta within tolerance, keyboard-focused independent legend scroll, Escape restores focus, mobile pins keep full-map numbering; 125% left to verify cue-change reset",
     "theatre: Viriato — as colunas para Nambuangongo (5 beats) -> Verificação da fase Progresso verificado: O BCaç 114 parou em Quissacala; o BCaç 96 entrou em Nambuangongo a 9 de Agosto, encontrada deserta; a Cav 149 chegou a 10 e os p",
     "in-game credits modal reachable from Help without leaving the run",
     "save toast ok: PROGRESSO GUARDADO",
@@ -226,6 +318,7 @@
     "theatre: Mar Verde — a noite de Conacri (0 beats) -> Verificação da fase Progresso verificado: 26 prisioneiros libertados (incl. Lobato); Touré sobreviveu; Cabral estava ausente; MiGs inoperantes; rádio não calada; retirada",
     "scene: Autonomia progressiva (1+ beats, Meses depois) -> autonomia_real",
     "turn 26 resolved (requests answered: 2)",
+    "theatre advance guard ok: guided cues advance at a simulated 348 ms gap with second-click detail 2",
     "theatre: Nó Górdio — a FRELIMO desloca-se para Tete (3 beats) -> Verificação da fase Progresso verificado: As bases estavam vazias; a FRELIMO evita a batalha, dispersa-se e desloca o esforço para Tete e para o sul. A vitória de Nó Górd",
     "theatre skip-to-verification exercised: Mar Verde — o que se soube",
     "theatre: Mar Verde — o que se soube (0 beats) -> Verificação da fase Progresso verificado: A 8 de Dezembro, a Resolução 290 do Conselho de Segurança condena Portugal (11–0–4); a OUA condena em Lagos a 11; Lisboa mantém ",

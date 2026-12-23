@@ -52,7 +52,7 @@ async function main() {
   page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`));
 
   const overflow = [];
-  const theatrePacing = { summaries: 0, skipAll: null, sameOperation: null, guidedMapFocus: null };
+  const theatrePacing = { summaries: 0, skipAll: null, sameOperation: null, guidedMapFocus: null, advanceGuard: null, mobileMaps: null };
   const shotOn = async (p, name, opts = {}) => {
     const file = `${OUT}/${name}.png`;
     await p.screenshot({ path: file, fullPage: opts.fullPage ?? false });
@@ -78,6 +78,26 @@ async function main() {
     }, { target: selector, entire: full });
   };
   const waitForFollowed = (selector, full = true) => waitForFollowedOn(page, selector, full);
+  const brokenLegendWordsOn = (p) =>
+    p.evaluate(() => {
+      const broken = [];
+      const dialog = document.querySelector('[data-testid="theatre-map-dialog"]');
+      for (const element of dialog?.querySelectorAll('.theatre-legend-text') ?? []) {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        let node = walker.nextNode();
+        while (node) {
+          const text = node.textContent ?? '';
+          for (const match of text.matchAll(/[\p{L}\p{N}]+/gu)) {
+            const range = document.createRange();
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            if (range.getClientRects().length > 1) broken.push(match[0]);
+          }
+          node = walker.nextNode();
+        }
+      }
+      return broken;
+    });
 
   const checkArchiveListOn = async (p, label) => {
     await p.waitForFunction(() => {
@@ -1209,11 +1229,196 @@ async function main() {
     }
   };
 
+  const exerciseTheatreAdvanceGuard = async () => {
+    if (theatrePacing.advanceGuard) return;
+    await page.waitForSelector('.theatre-screen');
+    const guidedSave = await page.evaluate(() => {
+      const slot = localStorage.getItem('guerra-colonial-active-slot') ?? 'slot1';
+      const key = slot === 'slot2'
+        ? 'guerra-colonial-save-slot-2'
+        : slot === 'slot3'
+          ? 'guerra-colonial-save-slot-3'
+          : 'guerra-colonial-save-v1';
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      const state = parsed?.state ?? parsed;
+      const guided = { ...state, guided: true };
+      return JSON.stringify(parsed?.state ? { ...parsed, state: guided } : guided);
+    });
+    if (!guidedSave) throw new Error('advance-guard guided save could not be captured');
+    const guardContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      locale: 'pt-PT',
+      deviceScaleFactor: 1,
+    });
+    await guardContext.addInitScript(({ save }) => {
+      localStorage.clear();
+      localStorage.setItem('guerra-colonial-guided-v1', save);
+    }, { save: guidedSave });
+    const guardPage = await guardContext.newPage();
+    guardPage.on('console', (m) => {
+      if (m.type() === 'error') consoleErrors.push(`advance-guard: ${m.text()}`);
+    });
+    guardPage.on('pageerror', (e) => consoleErrors.push(`advance-guard pageerror: ${e.message}`));
+    const readState = () => guardPage.evaluate(() => {
+      const raw = localStorage.getItem('guerra-colonial-guided-v1');
+      const parsed = JSON.parse(raw ?? 'null');
+      const state = parsed?.state ?? parsed;
+      return {
+        phase: state?.phase ?? null,
+        turn: state?.turn ?? null,
+        guided: state?.guided === true,
+        queue: state?.theatreQueue?.map((cue) => cue.sceneId) ?? [],
+      };
+    });
+    try {
+      await guardPage.goto(BASE_URL, { waitUntil: 'networkidle' });
+      await guardPage.locator('[data-testid="start-guided"]').click();
+      await guardPage.waitForSelector('.theatre-screen [data-testid="theatre-verification"]');
+      const initial = await readState();
+      if (
+        initial.phase !== 'theatre' || initial.turn !== 26 || !initial.guided ||
+        initial.queue.join(',') !== 'nogordio_tete,marverde_eco'
+      ) {
+        throw new Error('advance-guard precondition failed: ' + JSON.stringify(initial));
+      }
+      await guardPage.evaluate(() => {
+        const original = performance.now.bind(performance);
+        let value = 100000;
+        window.__advanceGuardOriginalNow = original;
+        window.__advanceGuardSetNow = (next) => { value = next; };
+        performance.now = () => value;
+      });
+      await guardPage.locator('[data-action="next-theatre"]').click();
+      await guardPage.waitForSelector('.theatre-screen [data-testid="theatre-verification"]');
+      await guardPage.waitForFunction(() =>
+        document.querySelector('.theatre-screen .section-title')?.textContent?.includes('Mar Verde — o que se soube'),
+      );
+      await guardPage.evaluate(() => window.__advanceGuardSetNow(100348));
+      await guardPage.locator('[data-action="next-theatre"]').dispatchEvent('click', {
+        bubbles: true,
+        cancelable: true,
+        detail: 2,
+      });
+      await guardPage.waitForSelector('.briefing-screen');
+      const rapid = await readState();
+      if (rapid.phase !== 'briefing' || rapid.turn !== 27 || rapid.queue.length !== 0) {
+        throw new Error('identity-independent Continue guard dropped a new cue: ' + JSON.stringify(rapid));
+      }
+      theatrePacing.advanceGuard = {
+        initialQueue: initial.queue,
+        simulatedDeltaMs: 348,
+        secondClickDetail: 2,
+        destination: { phase: rapid.phase, turn: rapid.turn, queue: rapid.queue },
+      };
+      log.push('theatre advance guard ok: guided cues advance at a simulated 348 ms gap with second-click detail 2');
+    } finally {
+      await guardPage.evaluate(() => {
+        if (window.__advanceGuardOriginalNow) performance.now = window.__advanceGuardOriginalNow;
+        delete window.__advanceGuardOriginalNow;
+        delete window.__advanceGuardSetNow;
+      }).catch(() => undefined);
+      await guardContext.close();
+    }
+  };
+
+  const exerciseMobileTheatreMaps = async () => {
+    if (theatrePacing.mobileMaps) return;
+    await page.waitForSelector('.theatre-screen');
+    const storageState = await context.storageState();
+    const results = [];
+    for (const test of [{ label: '132', fontScale: 1.32 }, { label: '200', fontScale: 2 }]) {
+      const mobileContext = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        locale: 'pt-PT',
+        deviceScaleFactor: 1,
+        storageState,
+      });
+      await mobileContext.addInitScript(({ fontScale }) => {
+        localStorage.setItem('guerra-colonial-settings-v1', JSON.stringify({ fontScale, reduceMotion: true }));
+      }, { fontScale: test.fontScale });
+      const mobilePage = await mobileContext.newPage();
+      mobilePage.on('console', (m) => {
+        if (m.type() === 'error') consoleErrors.push(`mobile-map-${test.label}: ${m.text()}`);
+      });
+      mobilePage.on('pageerror', (e) => consoleErrors.push(`mobile-map-${test.label} pageerror: ${e.message}`));
+      try {
+        await mobilePage.goto(BASE_URL, { waitUntil: 'networkidle' });
+        await mobilePage.getByRole('button', { name: 'Continuar', exact: true }).click();
+        await mobilePage.waitForSelector('[data-testid="theatre-map"]');
+        await mobilePage.locator('[data-testid="theatre-map-expand"]').click();
+        await mobilePage.waitForSelector('[data-testid="theatre-map-dialog"]');
+        await mobilePage.waitForFunction(() => {
+          const backdrop = document.querySelector('.theatre-map-backdrop');
+          return backdrop && getComputedStyle(backdrop).opacity === '1';
+        });
+        const metrics = await mobilePage.evaluate(() => {
+          const dialog = document.querySelector('[data-testid="theatre-map-dialog"]');
+          const head = dialog?.querySelector('.theatre-map-modal-head');
+          const close = dialog?.querySelector('[data-testid="theatre-map-close"]');
+          const legend = dialog?.querySelector('.theatre-legend');
+          const root = dialog?.querySelector('[data-testid="theatre-map-expanded"] svg.theatre-map-svg');
+          const nested = root?.querySelector(':scope > svg.theatre-map-content');
+          const d = dialog?.getBoundingClientRect();
+          const h = head?.getBoundingClientRect();
+          const r = close?.getBoundingClientRect();
+          const hit = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+          return {
+            dialog: d ? { left: d.left, right: d.right, top: d.top, bottom: d.bottom } : null,
+            head: h ? { left: h.left, right: h.right, scrollWidth: head.scrollWidth, clientWidth: head.clientWidth } : null,
+            close: r ? { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height } : null,
+            closeHit: Boolean(close && hit && close.contains(hit)),
+            dialogScrollWidth: dialog?.scrollWidth ?? 0,
+            dialogClientWidth: dialog?.clientWidth ?? 0,
+            documentOverflow: document.documentElement.scrollWidth > innerWidth + 1,
+            viewport: { width: innerWidth, height: innerHeight },
+            legendOverflowY: legend ? getComputedStyle(legend).overflowY : '',
+            legendTabIndex: legend?.getAttribute('tabindex') ?? '',
+            rootInset: Boolean(root?.querySelector(':scope > .theatre-inset')),
+            nestedInset: Boolean(nested?.querySelector('.theatre-inset')),
+          };
+        });
+        const brokenWords = await brokenLegendWordsOn(mobilePage);
+        const { dialog: d, head: h, close: r } = metrics;
+        if (
+          !d || !h || !r || !metrics.closeHit || metrics.documentOverflow || brokenWords.length > 0 ||
+          r.left < d.left - 1 || r.right > d.right + 1 || r.top < d.top - 1 || r.bottom > d.bottom + 1 ||
+          r.left < -1 || r.right > metrics.viewport.width + 1 || r.top < -1 || r.bottom > metrics.viewport.height + 1 ||
+          r.height < 44 || h.scrollWidth > h.clientWidth + 1 ||
+          metrics.dialogScrollWidth > metrics.dialogClientWidth + 1 ||
+          metrics.legendOverflowY !== 'auto' || metrics.legendTabIndex !== '0' ||
+          !metrics.rootInset || metrics.nestedInset
+        ) {
+          throw new Error(`mobile theatre map ${test.label} failed: ` + JSON.stringify({ metrics, brokenWords }));
+        }
+        await shotOn(mobilePage, `71a-theatre-map-mobile-${test.label}`);
+        results.push({ fontScale: test.fontScale, metrics, brokenWords });
+      } finally {
+        await mobileContext.close();
+      }
+    }
+    theatrePacing.mobileMaps = results;
+    log.push('mobile theatre maps ok at 132%/200%: close visible and hit-testable, no overflow or split words, root inset and scrollable legend preserved');
+  };
+
   const resolveTheatre = async (photoName, expectations = [], expectationsByTitle = {}) => {
     let guard = 0;
     while ((await page.locator('.theatre-screen').count()) > 0) {
       await page.waitForSelector('.theatre-screen');
-      await page.waitForTimeout(350);
+      await page.waitForFunction(() => {
+        const screen = document.querySelector('.theatre-screen');
+        if (!screen) return false;
+        const heading = screen.querySelector('.section-title')?.textContent?.trim() ?? '';
+        return (
+          heading.length > 0 &&
+          Boolean(
+            screen.querySelector(
+              '[data-testid="theatre-map"], [data-testid="theatre-op-summary"], [data-testid="theatre-verification"]',
+            ),
+          )
+        );
+      });
       if (guard === 0 && (await page.locator('[data-testid="skip-all-theatres"]').count()) > 0) {
         await exerciseSkipAllTheatres(photoName || 'theatre');
       }
@@ -1277,53 +1482,281 @@ async function main() {
         const zoomInBtn = page.locator('[data-testid="theatre-zoom-in"]');
         const zoomResetBtn = page.locator('[data-testid="theatre-zoom-reset"]');
         const expandBtn = page.locator('[data-testid="theatre-map-expand"]');
+        const mapRegion = page.locator('[data-testid="theatre-map-scroll"]');
+        const cameraViewBox = () =>
+          page.evaluate(
+            () => document.querySelector('[data-testid="theatre-map"] .theatre-map-content')?.getAttribute('viewBox') ?? '',
+          );
+        const waitForCameraChange = (previous) =>
+          page.waitForFunction((prev) => {
+            const current = document.querySelector('[data-testid="theatre-map"] .theatre-map-content')?.getAttribute('viewBox') ?? '';
+            return current !== '' && current !== prev;
+          }, previous);
+        const waitForCameraReset = (initial) =>
+          page.waitForFunction((initialViewBox) => {
+            const current = document.querySelector('[data-testid="theatre-map"] .theatre-map-content')?.getAttribute('viewBox') ?? '';
+            const readout = document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() ?? '';
+            return current === initialViewBox && readout === '100%';
+          }, initial);
         if ((await zoomReadout.innerText()).trim() !== '100%') throw new Error('theatre zoom initial readout not 100%');
         if (!(await zoomOutBtn.isDisabled()) || !(await zoomResetBtn.isDisabled()) || (await zoomInBtn.isDisabled())) {
           throw new Error('theatre zoom initial button states wrong');
         }
-        await zoomInBtn.click();
-        await zoomInBtn.click();
-        await page.waitForTimeout(150);
-        if ((await zoomReadout.innerText()).trim() !== '150%') {
-          throw new Error('theatre zoom-in did not reach 150%: ' + (await zoomReadout.innerText()));
+        const initialCamera = await cameraViewBox();
+        const initialRoot = await page.evaluate(
+          () => document.querySelector('[data-testid="theatre-map"] svg.theatre-map-svg')?.getAttribute('viewBox') ?? '',
+        );
+        if (!initialCamera || initialRoot !== '0 0 1000 640') {
+          throw new Error('theatre map root/nested camera missing at rest: ' + JSON.stringify({ initialCamera, initialRoot }));
         }
-        const zoomState = await page.evaluate(() => {
-          const scroller = document.querySelector('[data-testid="theatre-map-scroll"]');
-          const inner = document.querySelector('.theatre-map-zoom');
-          const map = document.querySelector('[data-testid="theatre-map"]');
+        const rootStructure = await page.evaluate(() => {
+          const root = document.querySelector('[data-testid="theatre-map"] svg.theatre-map-svg');
+          const nested = root?.querySelector(':scope > svg.theatre-map-content');
           return {
-            overflowX: scroller ? getComputedStyle(scroller).overflowX : '',
-            scrollable: scroller ? scroller.scrollWidth > scroller.clientWidth + 1 : false,
-            innerWidth: inner?.getBoundingClientRect().width ?? 0,
-            scrollerWidth: scroller?.getBoundingClientRect().width ?? 0,
-            pageOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
-            ariaHidden: map?.getAttribute('aria-hidden') ?? '',
-            svg: Boolean(map?.querySelector('svg')),
-            tabIndex: scroller?.getAttribute('tabindex') ?? '',
-            hint: document.querySelector('[data-testid="theatre-map-scroll-hint"]')?.textContent?.trim() ?? '',
+            nestedRoutes: Boolean(nested?.querySelector('.theatre-routes')),
+            nestedShapes: Boolean(nested?.querySelector('.theatre-shapes')),
+            nestedPoints: Boolean(nested?.querySelector('.theatre-points')),
+            nestedAnnotations: Boolean(nested?.querySelector('.theatre-annotations')),
+            nestedInset: Boolean(nested?.querySelector('.theatre-inset')),
+            rootInset: Boolean(root?.querySelector(':scope > .theatre-inset')),
+            rootAnnotations: Boolean(root?.querySelector(':scope > .theatre-annotations')),
+            rootPoints: Boolean(root?.querySelector(':scope > .theatre-points')),
+            rootCallouts: Boolean(root?.querySelector(':scope > .theatre-callout-layer')),
           };
         });
         if (
-          zoomState.overflowX !== 'auto' || !zoomState.scrollable || zoomState.innerWidth <= zoomState.scrollerWidth ||
-          zoomState.pageOverflow || zoomState.ariaHidden !== 'true' || !zoomState.svg || zoomState.tabIndex !== '0' ||
-          !zoomState.hint
+          !rootStructure.nestedRoutes ||
+          !rootStructure.nestedShapes ||
+          rootStructure.nestedPoints ||
+          rootStructure.nestedAnnotations ||
+          rootStructure.nestedInset ||
+          !rootStructure.rootInset ||
+          !rootStructure.rootAnnotations ||
+          !rootStructure.rootPoints ||
+          !rootStructure.rootCallouts
         ) {
-          throw new Error('theatre map zoom container failed: ' + JSON.stringify(zoomState));
+          throw new Error('theatre map root-space annotation structure failed: ' + JSON.stringify(rootStructure));
         }
-        await page.waitForTimeout(120);
+        const labelGold = () =>
+          page.evaluate(() => {
+            const map = document.querySelector('[data-testid="theatre-map"]');
+            const result = { active: 0, onscreenActive: 0, labeledOnscreen: 0, offscreenLabeled: 0 };
+            for (const group of map?.querySelectorAll('.theatre-point.is-active') ?? []) {
+              result.active += 1;
+              const halo = group.querySelector('.theatre-point-halo');
+              const x = Number(halo?.getAttribute('cx') ?? 'NaN');
+              const y = Number(halo?.getAttribute('cy') ?? 'NaN');
+              const onscreen = x >= -0.000001 && x <= 1000.000001 && y >= -0.000001 && y <= 640.000001;
+              const labeled = Boolean(group.querySelector('.theatre-point-label'));
+              if (onscreen) {
+                result.onscreenActive += 1;
+                if (labeled) result.labeledOnscreen += 1;
+              } else if (labeled) {
+                result.offscreenLabeled += 1;
+              }
+            }
+            return result;
+          });
+        const expectLabelGold = (gold, label) => {
+          if (
+            gold.active < 1 ||
+            gold.labeledOnscreen !== gold.onscreenActive ||
+            gold.offscreenLabeled !== 0
+          ) {
+            throw new Error('theatre label golden count failed at ' + label + ': ' + JSON.stringify(gold));
+          }
+        };
+        expectLabelGold(await labelGold(), '100%');
+        const regionA11y = await page.evaluate(() => {
+          const region = document.querySelector('[data-testid="theatre-map-scroll"]');
+          const describedBy = region?.getAttribute('aria-describedby') ?? '';
+          return {
+            tabIndex: region?.getAttribute('tabindex') ?? '',
+            description: describedBy ? document.getElementById(describedBy)?.textContent?.trim() ?? '' : '',
+            hint: document.querySelector('[data-testid="theatre-map-scroll-hint"]')?.textContent?.trim() ?? '',
+          };
+        });
+        if (regionA11y.tabIndex !== '0' || !regionA11y.description || !regionA11y.hint) {
+          throw new Error('theatre map region accessibility failed: ' + JSON.stringify(regionA11y));
+        }
+        const pins = await page.evaluate(() => {
+          const svgPins = [...document.querySelectorAll('[data-testid="theatre-map"] .theatre-mobile-pin')].map((pin) => ({
+            point: pin.closest('[data-map-point]')?.getAttribute('data-map-point') ?? '',
+            num: Number(pin.querySelector('.theatre-mobile-pin-num')?.textContent ?? '0'),
+          }));
+          const legendBadges = [...document.querySelectorAll('.theatre-mobile-pin-list .theatre-pin-badge')].map((badge) =>
+            Number(badge.textContent ?? '0'),
+          );
+          return { svgPins, legendBadges };
+        });
+        const pinNumbers = pins.svgPins.map((pin) => pin.num).sort((a, b) => a - b);
+        if (
+          pins.svgPins.length < 1 ||
+          pinNumbers.join(',') !== [...pins.legendBadges].sort((a, b) => a - b).join(',') ||
+          Math.max(...pinNumbers) <= pinNumbers.length
+        ) {
+          throw new Error('theatre mobile pin numbering not preserved from full map: ' + JSON.stringify(pins));
+        }
+        const insetLabelSize = () =>
+          page.evaluate(() => {
+            const label = document.querySelector('[data-testid="theatre-map"] .theatre-inset-label');
+            const rect = label?.getBoundingClientRect();
+            return { width: rect?.width ?? 0, height: rect?.height ?? 0, text: label?.textContent ?? '' };
+          });
+        const initialInsetLabel = await insetLabelSize();
+        if (!initialInsetLabel.text || initialInsetLabel.width <= 0 || initialInsetLabel.height <= 0) {
+          throw new Error('theatre inset label missing at default camera: ' + JSON.stringify(initialInsetLabel));
+        }
+        await zoomInBtn.click();
+        await zoomInBtn.click();
+        await page.waitForFunction(
+          () => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '150%',
+        );
+        const zoomedCamera = await cameraViewBox();
+        const zoomState = await page.evaluate(() => {
+          const scroller = document.querySelector('[data-testid="theatre-map-scroll"]');
+          const map = document.querySelector('[data-testid="theatre-map"]');
+          return {
+            rootViewBox: map?.querySelector('svg.theatre-map-svg')?.getAttribute('viewBox') ?? '',
+            overflowX: scroller ? getComputedStyle(scroller).overflowX : '',
+            pageOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+            ariaHidden: map?.getAttribute('aria-hidden') ?? '',
+            svg: Boolean(map?.querySelector('svg')),
+            pinNums: [...(map?.querySelectorAll('.theatre-mobile-pin-num') ?? [])]
+              .map((n) => Number(n.textContent ?? '0'))
+              .sort((a, b) => a - b),
+            legendNums: [...document.querySelectorAll('.theatre-mobile-pin-list .theatre-pin-badge')]
+              .map((b) => Number(b.textContent ?? '0'))
+              .sort((a, b) => a - b),
+            pinsWithoutSymbol: [...(map?.querySelectorAll('.theatre-mobile-pin') ?? [])].filter(
+              (pin) => !pin.closest('[data-map-point]')?.querySelector('.theatre-point-symbol'),
+            ).length,
+            offscreenPoints: [...(map?.querySelectorAll('[data-map-point]') ?? [])].filter((g) => {
+              const halo = g.querySelector('.theatre-point-halo');
+              if (!halo) return false;
+              const x = Number(halo.getAttribute('cx') ?? 'NaN');
+              const y = Number(halo.getAttribute('cy') ?? 'NaN');
+              return !(x >= -0.000001 && x <= 1000.000001 && y >= -0.000001 && y <= 640.000001);
+            }).length,
+          };
+        });
+        if (
+          zoomedCamera === initialCamera ||
+          zoomState.rootViewBox !== '0 0 1000 640' ||
+          zoomState.overflowX !== 'hidden' ||
+          zoomState.pageOverflow ||
+          zoomState.ariaHidden !== 'true' ||
+          !zoomState.svg ||
+          zoomState.pinNums.join(',') !== zoomState.legendNums.join(',') ||
+          zoomState.pinsWithoutSymbol > 0 ||
+          zoomState.offscreenPoints > 0
+        ) {
+          throw new Error('theatre map camera zoom failed: ' + JSON.stringify({ zoomedCamera, initialCamera, ...zoomState }));
+        }
+        expectLabelGold(await labelGold(), '150%');
+        const zoomedInsetLabel = await insetLabelSize();
+        if (
+          zoomedInsetLabel.text !== initialInsetLabel.text ||
+          Math.abs(zoomedInsetLabel.width - initialInsetLabel.width) > 1 ||
+          Math.abs(zoomedInsetLabel.height - initialInsetLabel.height) > 1
+        ) {
+          throw new Error('theatre inset label scaled with the geographic camera: ' + JSON.stringify({ initialInsetLabel, zoomedInsetLabel }));
+        }
         await shot('71a-theatre-map-zoom');
+        await mapRegion.focus();
+        const beforeKeyPan = await cameraViewBox();
+        await page.keyboard.press('ArrowRight');
+        await waitForCameraChange(beforeKeyPan);
+        await page.keyboard.press('=');
+        await page.waitForFunction(
+          () => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '175%',
+        );
+        await page.keyboard.press('0');
+        await waitForCameraReset(initialCamera);
+        if (!(await zoomResetBtn.isDisabled())) throw new Error('theatre keyboard reset did not restore default camera state');
+        const regionBox = await mapRegion.boundingBox();
+        if (!regionBox) throw new Error('theatre map region has no box for wheel/drag');
+        const centerX = regionBox.x + regionBox.width / 2;
+        const centerY = regionBox.y + regionBox.height / 2;
+        await page.mouse.move(centerX, centerY);
+        await page.mouse.wheel(0, -240);
+        await page.waitForFunction(
+          () => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '125%',
+        );
+        await zoomResetBtn.click();
+        await waitForCameraReset(initialCamera);
+        const beforeDrag = await cameraViewBox();
+        await page.mouse.move(centerX, centerY);
+        await page.mouse.down();
+        await page.mouse.move(centerX + 140, centerY + 70, { steps: 6 });
+        await page.mouse.up();
+        await waitForCameraChange(beforeDrag);
+        if ((await zoomReadout.innerText()).trim() !== '100%') throw new Error('theatre drag changed zoom readout unexpectedly');
+        if (await zoomResetBtn.isDisabled()) throw new Error('theatre reset must enable after pan at 100% zoom');
+        await zoomResetBtn.click();
+        await waitForCameraReset(initialCamera);
+        if (!(await zoomResetBtn.isDisabled())) throw new Error('theatre reset did not return to default camera state');
+        const wheelProbe = (deltaY, ctrlKey = false) =>
+          page.evaluate(({ dy, ctrl }) => {
+            const region = document.querySelector('[data-testid="theatre-map-scroll"]');
+            if (!region) return null;
+            let seen = null;
+            const probe = (event) => {
+              seen = event.defaultPrevented;
+            };
+            region.addEventListener('wheel', probe);
+            region.dispatchEvent(new WheelEvent('wheel', { deltaY: dy, ctrlKey: ctrl, cancelable: true, bubbles: true }));
+            region.removeEventListener('wheel', probe);
+            return seen;
+          }, { dy: deltaY, ctrl: ctrlKey });
+        if ((await wheelProbe(120)) !== false) {
+          throw new Error('theatre wheel at minimum zoom must leave the page scroll unprevented');
+        }
+        for (let i = 0; i < 4; i++) await zoomInBtn.click();
+        await page.waitForFunction(
+          () => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '200%',
+        );
+        if ((await wheelProbe(-120)) !== false) {
+          throw new Error('theatre wheel at maximum zoom must leave the page scroll unprevented');
+        }
+        if ((await wheelProbe(120)) !== true) {
+          throw new Error('theatre wheel that changes zoom must preventDefault');
+        }
+        await page.waitForFunction(
+          () => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '175%',
+        );
+        await zoomResetBtn.click();
+        await waitForCameraReset(initialCamera);
+        await zoomInBtn.click();
+        await page.waitForFunction(
+          () => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '125%',
+        );
+        if ((await wheelProbe(-120, true)) !== false) {
+          throw new Error('theatre ctrl+wheel must not hijack browser/page zoom');
+        }
+        if ((await zoomReadout.innerText()).trim() !== '125%') {
+          throw new Error('theatre ctrl+wheel changed the map zoom');
+        }
+        await zoomResetBtn.click();
+        await waitForCameraReset(initialCamera);
         await expandBtn.focus();
         await expandBtn.click();
         await page.waitForSelector('[data-testid="theatre-map-dialog"]');
-        await page.waitForTimeout(220);
+        await page.waitForFunction(() => Boolean(document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')));
+        const inlineCameraAtExpand = await cameraViewBox();
         const mapDialog = await page.evaluate(() => {
           const dialog = document.querySelector('[data-testid="theatre-map-dialog"]');
           const r = dialog?.getBoundingClientRect();
+          const expandedContent = dialog?.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content');
+          const expandedRoot = dialog?.querySelector('[data-testid="theatre-map-expanded"] svg.theatre-map-svg');
+          const legend = dialog?.querySelector('.theatre-legend');
           return {
             role: dialog?.getAttribute('role') ?? '',
             ariaModal: dialog?.getAttribute('aria-modal') ?? '',
             heading: document.getElementById(dialog?.getAttribute('aria-labelledby') ?? '')?.textContent?.trim() ?? '',
-            hasExpandedMap: Boolean(dialog?.querySelector('[data-testid="theatre-map-expanded"] svg')),
+            hasExpandedMap: Boolean(expandedContent),
+            expandedCamera: expandedContent?.getAttribute('viewBox') ?? '',
+            expandedRootViewBox: expandedRoot?.getAttribute('viewBox') ?? '',
             activePoints: dialog?.querySelectorAll('[data-testid="theatre-map-expanded"] .theatre-point.is-active').length ?? 0,
             activeRoutes: dialog?.querySelectorAll('[data-testid="theatre-map-expanded"] .theatre-route.is-active').length ?? 0,
             legendItems: dialog?.querySelectorAll('.theatre-legend-list li').length ?? 0,
@@ -1331,22 +1764,186 @@ async function main() {
             legendCallouts: dialog?.querySelectorAll('[data-testid="theatre-legend-callouts"] li').length ?? 0,
             cartouche: dialog?.querySelectorAll('[data-testid="theatre-map-expanded"] .theatre-cartouche').length ?? 0,
             closeButton: Boolean(dialog?.querySelector('[data-testid="theatre-map-close"]')),
+            legendScrollable: legend ? legend.scrollHeight > legend.clientHeight + 1 : false,
             fits: Boolean(r && r.left >= -1 && r.right <= window.innerWidth + 1 && r.top >= -1 && r.bottom <= window.innerHeight + 1),
             bodyOverflow: document.body.style.overflow,
+            expandedRegionLabel: dialog?.querySelector('[data-testid="theatre-map-region-expanded"]')?.getAttribute('aria-label') ?? '',
+            inlineRegionLabel: document.querySelector('[data-testid="theatre-map-scroll"]')?.getAttribute('aria-label') ?? '',
           };
         });
         if (
-          mapDialog.role !== 'dialog' || mapDialog.ariaModal !== 'true' || !mapDialog.heading ||
-          !mapDialog.hasExpandedMap || mapDialog.activePoints < 1 || mapDialog.legendItems < 1 ||
-          mapDialog.calloutBoxes < 1 || mapDialog.legendCallouts < 1 || mapDialog.cartouche !== 1 ||
-          !mapDialog.closeButton || !mapDialog.fits || mapDialog.bodyOverflow !== 'hidden'
+          mapDialog.role !== 'dialog' ||
+          mapDialog.ariaModal !== 'true' ||
+          !mapDialog.heading ||
+          !mapDialog.hasExpandedMap ||
+          mapDialog.activePoints < 1 ||
+          mapDialog.activeRoutes < 1 ||
+          mapDialog.legendItems < 1 ||
+          mapDialog.calloutBoxes < 1 ||
+          mapDialog.legendCallouts < 1 ||
+          mapDialog.cartouche !== 1 ||
+          !mapDialog.closeButton ||
+          !mapDialog.fits ||
+          mapDialog.bodyOverflow !== 'hidden' ||
+          mapDialog.expandedCamera !== inlineCameraAtExpand ||
+          mapDialog.expandedRootViewBox !== '0 0 1000 640' ||
+          !mapDialog.expandedRegionLabel ||
+          mapDialog.expandedRegionLabel === mapDialog.inlineRegionLabel
         ) {
           throw new Error('theatre map expand dialog failed: ' + JSON.stringify(mapDialog));
         }
+        const brokenLegendWords = await brokenLegendWordsOn(page);
+        if (brokenLegendWords.length > 0) {
+          throw new Error('theatre expanded legend splits words across lines: ' + JSON.stringify(brokenLegendWords));
+        }
+        const bothCameras = () =>
+          page.evaluate(() => ({
+            inline: document.querySelector('[data-testid="theatre-map"] .theatre-map-content')?.getAttribute('viewBox') ?? '',
+            expanded:
+              document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')?.getAttribute('viewBox') ?? '',
+          }));
+        const expandedRegion = page.locator('[data-testid="theatre-map-region-expanded"]');
+        const expectSharedCamera = async (previous, label) => {
+          const current = await bothCameras();
+          if (
+            !current.expanded ||
+            current.inline !== current.expanded ||
+            (previous && current.expanded === previous.expanded)
+          ) {
+            throw new Error('theatre expanded ' + label + ' did not move both cameras together: ' + JSON.stringify({ previous, current }));
+          }
+          return current;
+        };
+        await expandedRegion.focus();
+        const beforeExpandedZoom = await bothCameras();
+        await page.keyboard.press('=');
+        await page.waitForFunction(
+          () => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '125%',
+        );
+        const afterExpandedZoom = await expectSharedCamera(beforeExpandedZoom, 'keyboard zoom');
+        await page.keyboard.press('ArrowRight');
+        await page.waitForFunction((prev) => {
+          const current = document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')?.getAttribute('viewBox') ?? '';
+          return current !== '' && current !== prev;
+        }, afterExpandedZoom.expanded);
+        const afterExpandedPan = await expectSharedCamera(afterExpandedZoom, 'keyboard pan');
+        const expandedBox = await expandedRegion.boundingBox();
+        if (!expandedBox) throw new Error('theatre expanded region has no box for wheel/drag');
+        const exX = expandedBox.x + expandedBox.width / 2;
+        const exY = expandedBox.y + expandedBox.height / 2;
+        await page.mouse.move(exX, exY);
+        await page.mouse.wheel(0, -240);
+        await page.waitForFunction(
+          () => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '150%',
+        );
+        const afterExpandedWheel = await expectSharedCamera(afterExpandedPan, 'wheel zoom');
+        await page.mouse.move(exX, exY);
+        await page.mouse.down();
+        await page.mouse.move(exX + 120, exY + 60, { steps: 6 });
+        await page.mouse.up();
+        await page.waitForFunction((prev) => {
+          const current = document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')?.getAttribute('viewBox') ?? '';
+          return current !== '' && current !== prev;
+        }, afterExpandedWheel.expanded);
+        await expectSharedCamera(afterExpandedWheel, 'pointer drag');
+        if ((await zoomReadout.innerText()).trim() !== '150%') {
+          throw new Error('theatre expanded drag changed the zoom readout unexpectedly');
+        }
+        await page.keyboard.press('0');
+        await page.waitForFunction((initial) => {
+          const current = document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')?.getAttribute('viewBox') ?? '';
+          const readout = document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() ?? '';
+          return current === initial && readout === '100%';
+        }, inlineCameraAtExpand);
+        const afterExpandedReset = await bothCameras();
+        if (afterExpandedReset.inline !== inlineCameraAtExpand || afterExpandedReset.expanded !== inlineCameraAtExpand) {
+          throw new Error('theatre expanded reset did not restore both cameras: ' + JSON.stringify(afterExpandedReset));
+        }
+        const legendA11y = await page.evaluate(() => {
+          const legend = document.querySelector('[data-testid="theatre-map-dialog"] .theatre-legend');
+          return { role: legend?.getAttribute('role') ?? '', tabIndex: legend?.getAttribute('tabindex') ?? '' };
+        });
+        if (legendA11y.role !== 'region' || legendA11y.tabIndex !== '0') {
+          throw new Error('theatre legend keyboard focus region missing: ' + JSON.stringify(legendA11y));
+        }
+        await page.setViewportSize({ width: 1440, height: 600 });
+        await page.waitForFunction(() => {
+          const legend = document.querySelector('[data-testid="theatre-map-dialog"] .theatre-legend');
+          return legend ? legend.scrollHeight > legend.clientHeight + 1 : false;
+        });
+        const legendRegion = page.locator('[data-testid="theatre-map-dialog"] .theatre-legend');
+        await legendRegion.focus();
+        await page.keyboard.press('ArrowDown');
+        await page.waitForFunction(
+          () => (document.querySelector('[data-testid="theatre-map-dialog"] .theatre-legend')?.scrollTop ?? 0) > 0,
+        );
+        const cameraAfterLegendScroll = await page.evaluate(
+          () => document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')?.getAttribute('viewBox') ?? '',
+        );
+        if (cameraAfterLegendScroll !== inlineCameraAtExpand) {
+          throw new Error('theatre legend scrolling moved the map camera');
+        }
+        const dragProbe = await page.evaluate(() => {
+          const region = document.querySelector('[data-testid="theatre-map-region-expanded"]');
+          const svg = region?.querySelector('svg.theatre-map-svg');
+          const ctm = svg?.getScreenCTM();
+          const viewBox = region?.querySelector('.theatre-map-content')?.getAttribute('viewBox') ?? '';
+          const [x, y, w, h] = viewBox.split(' ').map(Number);
+          const svgRect = svg?.getBoundingClientRect();
+          return {
+            a: ctm?.a ?? 0,
+            viewBox,
+            x,
+            y,
+            w,
+            h,
+            svgWidth: svgRect?.width ?? 0,
+            svgHeight: svgRect?.height ?? 0,
+          };
+        });
+        if (!dragProbe.a || !dragProbe.w || !dragProbe.viewBox) {
+          throw new Error('theatre expanded measured-drag probe missing camera/CTM: ' + JSON.stringify(dragProbe));
+        }
+        if (dragProbe.svgWidth <= dragProbe.svgHeight * (1000 / 640) + 1) {
+          throw new Error('theatre short-viewport proof did not exercise a letterboxed expanded svg: ' + JSON.stringify(dragProbe));
+        }
+        const dragDx = 90;
+        const expectedDx = -dragDx * (dragProbe.w / (1000 * dragProbe.a));
+        const measuredBox = await expandedRegion.boundingBox();
+        if (!measuredBox) throw new Error('theatre expanded region has no box for measured drag');
+        const mdX = measuredBox.x + measuredBox.width / 2;
+        const mdY = measuredBox.y + measuredBox.height / 2;
+        await page.mouse.move(mdX, mdY);
+        await page.mouse.down();
+        await page.mouse.move(mdX + dragDx, mdY, { steps: 5 });
+        await page.mouse.up();
+        await page.waitForFunction((prev) => {
+          const current = document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')?.getAttribute('viewBox') ?? '';
+          return current !== '' && current !== prev;
+        }, dragProbe.viewBox);
+        const afterMeasuredDrag = await page.evaluate(
+          () => document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')?.getAttribute('viewBox') ?? '',
+        );
+        const actualDx = Number(afterMeasuredDrag.split(' ')[0]) - dragProbe.x;
+        const dragTolerance = Math.max(2, Math.abs(expectedDx) * 0.02);
+        if (Math.abs(actualDx - expectedDx) > dragTolerance) {
+          throw new Error(
+            'theatre expanded drag scale mismatch: ' +
+              JSON.stringify({ expectedDx, actualDx, dragTolerance, dragProbe, afterMeasuredDrag }),
+          );
+        }
+        await page.keyboard.press('0');
+        await page.waitForFunction((initial) => {
+          const current = document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')?.getAttribute('viewBox') ?? '';
+          const readout = document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() ?? '';
+          return current === initial && readout === '100%';
+        }, inlineCameraAtExpand);
+        await shot('71a-theatre-map-short');
+        await page.setViewportSize({ width: 1440, height: 900 });
         await shot('71a-theatre-map-expanded');
         await page.keyboard.press('Escape');
         await page.waitForSelector('[data-testid="theatre-map-dialog"]', { state: 'detached' });
-        await page.waitForTimeout(120);
+        await page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'theatre-map-expand');
         const expandFocus = await page.evaluate(() => ({
           testid: document.activeElement?.getAttribute('data-testid') ?? '',
           bodyOverflow: document.body.style.overflow,
@@ -1354,15 +1951,14 @@ async function main() {
         if (expandFocus.testid !== 'theatre-map-expand' || expandFocus.bodyOverflow !== '') {
           throw new Error('theatre map dialog Escape/focus restore failed: ' + JSON.stringify(expandFocus));
         }
-        await zoomResetBtn.click();
-        await page.waitForTimeout(100);
-        if ((await zoomReadout.innerText()).trim() !== '100%' || !(await zoomResetBtn.isDisabled())) {
-          throw new Error('theatre zoom reset failed');
-        }
+        await exerciseMobileTheatreMaps();
         await zoomInBtn.click();
-        await page.waitForTimeout(80);
-        if ((await zoomReadout.innerText()).trim() !== '125%') throw new Error('theatre zoom 125% step failed');
-        log.push('theatre map zoom/expand ok: 100->150% internal scroll, expand dialog with legend, Escape restores focus, reset 100%, 125% left to verify cue-change reset');
+        await page.waitForFunction(
+          () => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '125%',
+        );
+        log.push(
+          'theatre map camera ok: stable root viewBox with root-space annotations/points/callouts around the nested geographic camera, label golden counts at 100%/150%, buttons/wheel/drag/arrows/+/-/0, wheel unprevented at min/max and ctrl+wheel ignored, reset to initial frame, no offscreen points or phantom pins and pin/legend parity at zoom, expanded dialog distinct aria label and keyboard/wheel/drag driving both cameras, measured letterboxed drag delta within tolerance, keyboard-focused independent legend scroll, Escape restores focus, mobile pins keep full-map numbering; 125% left to verify cue-change reset',
+        );
       }
       const calloutDetails = page.locator('[data-testid="theatre-callout-details"]');
       if ((await calloutDetails.count()) > 0) {
@@ -1417,7 +2013,7 @@ async function main() {
       if (photoName && guard === 0) await shot(photoName.replace(/-scene-/, '-theatre-verify-'));
       log.push(`theatre: ${title} (${beats} beats) -> ${verify.replace(/\s+/g, ' ').slice(0, 170)}`);
       await page.locator('[data-action="next-theatre"]').click();
-      await page.waitForTimeout(700);
+      await page.waitForFunction(() => !document.querySelector('[data-testid="theatre-verification"]'));
       if (++guard > 8) throw new Error('theatre loop stuck');
     }
     if (photoName && guard === 0) throw new Error('expected theatre cue was not shown: ' + photoName);
@@ -3022,6 +3618,7 @@ async function main() {
   await page.getByRole('button', { name: /Continuar o trimestre/ }).click();
   await resolveScene();
   await ordersForTurn(26);
+  await exerciseTheatreAdvanceGuard();
   await resolveTheatre('72b-scene-mar-verde-eco');
 
   // Turn 27 (1972 — Plano de Senghor)

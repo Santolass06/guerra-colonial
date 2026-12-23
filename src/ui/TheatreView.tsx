@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import type { GameState, SceneBlock } from '../sim/types';
 import { theatreMapFor, theatreProfileFor } from '../content/era1961/theatre';
 import { calloutsFor, isExposureBand, outcomeTextFor, progressLineFor, sceneBlocksFor } from '../sim/theatre';
@@ -16,6 +23,14 @@ import {
   atMinTheatreZoom,
   stepTheatreZoom,
 } from './theatreZoom';
+import {
+  WORLD_RECT,
+  focusViewBox,
+  projectPointToRoot,
+  rectContainsPoint,
+  visibleMapSet,
+  zoomedViewBox,
+} from './theatreMapGeometry';
 
 interface TheatreViewProps {
   state: GameState;
@@ -67,12 +82,24 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
   const [revealed, setRevealed] = useState(() => state.guided ? Number.MAX_SAFE_INTEGER : 1);
   const [verified, setVerified] = useState(() => Boolean(state.guided));
   const [zoom, setZoom] = useState(THEATRE_ZOOM_DEFAULT);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [showFull, setShowFull] = useState(false);
+  const zoomRef = useRef(THEATRE_ZOOM_DEFAULT);
   const topRef = useRef<HTMLDivElement>(null);
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const verifyRef = useRef<HTMLHeadingElement>(null);
   const mapScrollRef = useRef<HTMLDivElement>(null);
+  const expandedRegionRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    panX: number;
+    panY: number;
+    worldPerPixel: number;
+  } | null>(null);
   const expandTriggerRef = useRef<HTMLButtonElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
 
@@ -80,16 +107,37 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
   useEffect(() => {
     setRevealed(state.guided ? Number.MAX_SAFE_INTEGER : 1);
     setVerified(Boolean(state.guided));
+    zoomRef.current = THEATRE_ZOOM_DEFAULT;
     setZoom(THEATRE_ZOOM_DEFAULT);
+    setPan({ x: 0, y: 0 });
+    setDragging(false);
+    dragRef.current = null;
     setExpanded(false);
     setShowFull(false);
-    if (mapScrollRef.current) {
-      mapScrollRef.current.scrollLeft = 0;
-      mapScrollRef.current.scrollTop = 0;
-    }
     window.scrollTo({ top: 0, behavior: 'auto' });
     h1Ref.current?.focus({ preventScroll: true });
   }, [cueKey, state.guided]);
+
+  useEffect(() => {
+    const regions = [mapScrollRef.current, expandedRegionRef.current].filter(
+      (el): el is HTMLDivElement => el !== null,
+    );
+    const listeners = regions.map((el) => {
+      const onWheel = (event: WheelEvent) => {
+        if (event.ctrlKey) return;
+        const next = stepTheatreZoom(zoomRef.current, event.deltaY < 0 ? 1 : -1);
+        if (next === zoomRef.current) return;
+        event.preventDefault();
+        zoomRef.current = next;
+        setZoom(next);
+      };
+      el.addEventListener('wheel', onWheel, { passive: false });
+      return { el, onWheel };
+    });
+    return () => {
+      for (const { el, onWheel } of listeners) el.removeEventListener('wheel', onWheel);
+    };
+  }, [summaryDefault, showFull, expanded]);
 
   // Verification panel: move focus to its heading when skip or the final beat opens it.
   useLayoutEffect(() => {
@@ -155,13 +203,16 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
     setRevealed(total);
     setVerified(true);
   };
-  const zoomBy = (direction: 1 | -1) => setZoom((current) => stepTheatreZoom(current, direction));
-  const resetZoom = () => {
+  const zoomBy = (direction: 1 | -1) => {
+    const next = stepTheatreZoom(zoomRef.current, direction);
+    if (next === zoomRef.current) return;
+    zoomRef.current = next;
+    setZoom(next);
+  };
+  const resetCamera = () => {
+    zoomRef.current = THEATRE_ZOOM_DEFAULT;
     setZoom(THEATRE_ZOOM_DEFAULT);
-    if (mapScrollRef.current) {
-      mapScrollRef.current.scrollLeft = 0;
-      mapScrollRef.current.scrollTop = 0;
-    }
+    setPan({ x: 0, y: 0 });
   };
   const revealedPoints = map.points.filter((pt) => activePoints.includes(pt.id));
   const revealedRoutes = map.routes.filter((rt) => activeRoutes.includes(rt.id));
@@ -180,6 +231,105 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
     return (mapLang === 'en' ? entry.situationEn ?? entry.situationPt : entry.situationPt) ?? '';
   };
   const sceneCallouts = calloutsFor(profile, scene, progress.exposed, progress.grade);
+  const renderVisible = visibleMapSet({
+    map,
+    activePoints,
+    activeRoutes,
+    callouts: sceneCallouts,
+    contextPoints: phase.points,
+    contextRoutes: phase.routes,
+  });
+  const frameVisible = visibleMapSet({
+    map,
+    activePoints: phase.points,
+    activeRoutes: phase.routes,
+    callouts: sceneCallouts,
+  });
+  const focusFrame = focusViewBox(map, frameVisible, sceneCallouts);
+  const camera = zoomedViewBox(focusFrame, zoom, undefined, pan);
+  const cameraAtDefault = zoom === THEATRE_ZOOM_DEFAULT && pan.x === 0 && pan.y === 0;
+  const mapEngaged = zoom > THEATRE_ZOOM_DEFAULT || dragging || pan.x !== 0 || pan.y !== 0;
+  const onscreenActivePointIds = new Set(
+    map.points
+      .filter(
+        (pt) => renderVisible.activePointIds.has(pt.id) && rectContainsPoint(WORLD_RECT, projectPointToRoot(pt, camera)),
+      )
+      .map((pt) => pt.id),
+  );
+  const applyPan = (next: { x: number; y: number }) => {
+    const clamped = zoomedViewBox(focusFrame, zoom, undefined, next);
+    setPan({
+      x: clamped.x + clamped.w / 2 - (focusFrame.x + focusFrame.w / 2),
+      y: clamped.y + clamped.h / 2 - (focusFrame.y + focusFrame.h / 2),
+    });
+  };
+  const onMapKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const step = 48;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      applyPan({ x: pan.x - step, y: pan.y });
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      applyPan({ x: pan.x + step, y: pan.y });
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      applyPan({ x: pan.x, y: pan.y - step });
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      applyPan({ x: pan.x, y: pan.y + step });
+    } else if (event.key === '+' || event.key === '=') {
+      event.preventDefault();
+      zoomBy(1);
+    } else if (event.key === '-' || event.key === '_') {
+      event.preventDefault();
+      zoomBy(-1);
+    } else if (event.key === '0' || event.key === 'Home') {
+      event.preventDefault();
+      resetCamera();
+    }
+  };
+  const onMapPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const el = event.currentTarget;
+    el.focus({ preventScroll: true });
+    const bounds = el.getBoundingClientRect();
+    const svg = el.querySelector<SVGSVGElement>('svg.theatre-map-svg');
+    const ctm = svg?.getScreenCTM() ?? null;
+    let worldPerPixel = bounds.width > 0 ? camera.w / bounds.width : 1;
+    if (ctm && ctm.a > 0) {
+      worldPerPixel = camera.w / (WORLD_RECT.w * ctm.a);
+    } else if (svg) {
+      const drawn = svg.getBoundingClientRect();
+      const scale = Math.min(drawn.width / WORLD_RECT.w, drawn.height / WORLD_RECT.h);
+      if (scale > 0) worldPerPixel = camera.w / (WORLD_RECT.w * scale);
+    }
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      panX: pan.x,
+      panY: pan.y,
+      worldPerPixel,
+    };
+    el.setPointerCapture(event.pointerId);
+    setDragging(true);
+  };
+  const onMapPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    applyPan({
+      x: drag.panX - (event.clientX - drag.startX) * drag.worldPerPixel,
+      y: drag.panY - (event.clientY - drag.startY) * drag.worldPerPixel,
+    });
+  };
+  const endMapDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    setDragging(false);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
   const situationText = situationFor(phase, scene);
   const hiddenExposure = hidden && scene.kind === 'exposicao';
   const sceneTitle = hiddenExposure ? scene.hiddenTitle ?? profile.name : scene.title;
@@ -267,7 +417,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
 
       <div className="theatre-grid">
         <div className="theatre-map-col">
-          <div className="theatre-map-shell" data-zoom={zoom}>
+          <div className="theatre-map-shell">
             <div className="theatre-map-toolbar" role="group" aria-label={t('th.mapControls')}>
               <button
                 type="button"
@@ -301,8 +451,8 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
               <button
                 type="button"
                 className="map-tool-btn map-tool-reset"
-                onClick={resetZoom}
-                disabled={zoom === THEATRE_ZOOM_DEFAULT}
+                onClick={resetCamera}
+                disabled={cameraAtDefault}
                 aria-label={t('th.zoomResetAria')}
                 data-testid="theatre-zoom-reset"
               >
@@ -323,24 +473,32 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                 {t('th.mapExpand')}
               </button>
             </div>
+            <span id="theatre-map-pan-instructions" className="sr-only">
+              {t('th.mapPanInstructions')}
+            </span>
             <div
               ref={mapScrollRef}
-              className={`theatre-map-scroll ${zoom > THEATRE_ZOOM_DEFAULT ? 'is-zoomed' : ''}`}
+              className={`theatre-map-scroll${dragging ? ' is-dragging' : ''}${mapEngaged ? ' is-engaged' : ''}`}
               role="region"
               aria-label={t('th.mapRegion')}
-              tabIndex={zoom > THEATRE_ZOOM_DEFAULT ? 0 : undefined}
+              aria-describedby="theatre-map-pan-instructions"
+              tabIndex={0}
+              data-map-region
               data-testid="theatre-map-scroll"
+              onKeyDown={onMapKeyDown}
+              onPointerDown={onMapPointerDown}
+              onPointerMove={onMapPointerMove}
+              onPointerUp={endMapDrag}
+              onPointerCancel={endMapDrag}
             >
-              <div className="theatre-map-zoom" style={{ width: `${zoom}%` }}>
-                <TheatreMap
-                  map={map}
-                  highlightPoints={activePoints}
-                  highlightRoutes={activeRoutes}
-                  callouts={sceneCallouts}
-                  dateLabel={sceneDateLabel}
-                  lang={mapLang}
-                />
-              </div>
+              <TheatreMap
+                map={map}
+                visible={renderVisible}
+                camera={camera}
+                callouts={sceneCallouts}
+                dateLabel={sceneDateLabel}
+                lang={mapLang}
+              />
             </div>
           </div>
           {situationText && (
@@ -353,7 +511,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
             <p className="theatre-mobile-legend-label">{mapCopy.activePoints}</p>
             <ul className="theatre-mobile-pin-list">
               {map.points.map((pt, idx) =>
-                activePoints.includes(pt.id) ? (
+                onscreenActivePointIds.has(pt.id) ? (
                   <li key={pt.id}>
                     <span className="theatre-pin-badge">{idx + 1}</span>
                     {pt.label}
@@ -362,11 +520,9 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
               )}
             </ul>
           </div>
-          {zoom > THEATRE_ZOOM_DEFAULT && (
-            <p className="theatre-map-scroll-hint" data-testid="theatre-map-scroll-hint">
-              {t('th.mapScrollHint')}
-            </p>
-          )}
+          <p className="theatre-map-scroll-hint" data-testid="theatre-map-scroll-hint">
+            {t('th.mapScrollHint')}
+          </p>
           <p className="theatre-map-caption">{t('th.mapSchematic')}</p>
           <details className="theatre-rail" data-testid="theatre-phase-nav">
             <summary>{t('th.phaseNav')}</summary>
@@ -504,18 +660,34 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
           </header>
           <div className="theatre-map-modal-body">
             <div className="theatre-map-modal-canvas">
-              <TheatreMap
-                map={map}
-                highlightPoints={activePoints}
-                highlightRoutes={activeRoutes}
-                callouts={sceneCallouts}
-                dateLabel={sceneDateLabel}
-                lang={mapLang}
-                variant="expanded"
-                testId="theatre-map-expanded"
-              />
+              <div
+                ref={expandedRegionRef}
+                className={`theatre-map-scroll${dragging ? ' is-dragging' : ''}${mapEngaged ? ' is-engaged' : ''}`}
+                role="region"
+                aria-label={t('th.mapRegionExpanded')}
+                aria-describedby="theatre-map-pan-instructions"
+                tabIndex={0}
+                data-map-region
+                data-testid="theatre-map-region-expanded"
+                onKeyDown={onMapKeyDown}
+                onPointerDown={onMapPointerDown}
+                onPointerMove={onMapPointerMove}
+                onPointerUp={endMapDrag}
+                onPointerCancel={endMapDrag}
+              >
+                <TheatreMap
+                  map={map}
+                  visible={renderVisible}
+                  camera={camera}
+                  callouts={sceneCallouts}
+                  dateLabel={sceneDateLabel}
+                  lang={mapLang}
+                  variant="expanded"
+                  testId="theatre-map-expanded"
+                />
+              </div>
             </div>
-            <section className="theatre-legend" aria-label={t('th.mapLegend')}>
+            <section className="theatre-legend" aria-label={t('th.mapLegend')} role="region" tabIndex={0}>
               <h3>{t('th.mapLegend')}</h3>
               <div className="theatre-legend-grid">
                 <div>
@@ -524,8 +696,10 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                     {revealedPoints.map((pt) => (
                       <li key={pt.id}>
                         <span className={`legend-dot legend-point-${pt.kind}`} aria-hidden="true" />
-                        {pt.label}
-                        <small> · {t(`th.pointKind.${pt.kind}` as I18nKey)}</small>
+                        <span className="theatre-legend-text">
+                          {pt.label}
+                          <small> · {t(`th.pointKind.${pt.kind}` as I18nKey)}</small>
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -539,8 +713,10 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                       return (
                         <li key={rt.id}>
                           <span className={`legend-line legend-route-${rt.kind}`} aria-hidden="true" />
-                          {from} → {to}
-                          <small> · {t(`th.routeKind.${rt.kind}` as I18nKey)}</small>
+                          <span className="theatre-legend-text">
+                            {from} → {to}
+                            <small> · {t(`th.routeKind.${rt.kind}` as I18nKey)}</small>
+                          </span>
                         </li>
                       );
                     })}
@@ -554,10 +730,12 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                     {sceneCallouts.map((c, ci) => (
                       <li key={ci}>
                         <span className={`theatre-callout-kind kind-${c.kind}`}>{mapCopy.kind[c.kind]}</span>{' '}
-                        {mapLang === 'en' ? c.textEn : c.textPt}
-                        <small className="theatre-callout-source">
-                          {mapCopy.sourcePrefix}: {publicSourceRef(c.sourceRef, lang)}
-                        </small>
+                        <span className="theatre-legend-text">
+                          {mapLang === 'en' ? c.textEn : c.textPt}
+                          <small className="theatre-callout-source">
+                            {mapCopy.sourcePrefix}: {publicSourceRef(c.sourceRef, lang)}
+                          </small>
+                        </span>
                       </li>
                     ))}
                   </ul>

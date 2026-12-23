@@ -1585,6 +1585,13 @@ export function afterReport(state: GameState): GameState {
   return beginTurn(state, state.turn + 1);
 }
 
+export function theatreCueIdentity(state: GameState): string {
+  const cue = state.theatreQueue[0];
+  return cue
+    ? `${state.turn}:${state.theatreQueue.length}:${cue.opId}:${state.operationProgress[cue.opId]?.startedTurn ?? 'unknown'}:${cue.sceneId}:${cue.phaseIndex}`
+    : '';
+}
+
 export function nextTheatreCue(state: GameState): GameState {
   if (state.phase !== 'theatre') return state;
   const rest = state.theatreQueue.slice(1);

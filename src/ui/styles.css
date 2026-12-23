@@ -5803,11 +5803,17 @@ body.reduce-motion .theatre-point.is-active circle {
 }
 
 .theatre-map-scroll {
-  overflow: auto;
-  max-height: min(68vh, 620px);
+  overflow: hidden;
   overscroll-behavior: contain;
   background: #12211b;
-  -webkit-overflow-scrolling: touch;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.theatre-map-scroll.is-dragging {
+  cursor: grabbing;
 }
 
 .theatre-map-scroll:focus-visible {
@@ -5815,8 +5821,14 @@ body.reduce-motion .theatre-point.is-active circle {
   outline-offset: -2px;
 }
 
-.theatre-map-zoom {
-  min-width: 100%;
+@media (pointer: coarse) {
+  .theatre-map-scroll {
+    touch-action: pan-y;
+  }
+
+  .theatre-map-scroll.is-engaged {
+    touch-action: none;
+  }
 }
 
 .theatre-map-scroll .theatre-map {
@@ -5854,11 +5866,21 @@ body.reduce-motion .theatre-point.is-active circle {
 
 .theatre-map-modal-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
   padding: 0.85rem 1.1rem 0.65rem;
   border-bottom: 1px solid rgba(217, 192, 138, 0.22);
+}
+
+.theatre-map-modal-head > div {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.theatre-map-modal-head .theatre-map-close {
+  margin-left: auto;
 }
 
 .theatre-map-modal-head .section-eyebrow {
@@ -5892,23 +5914,26 @@ body.reduce-motion .theatre-point.is-active circle {
 
 .theatre-map-modal-body {
   min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  display: flex;
-  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
   gap: 0.75rem;
   padding: 0.75rem 1rem 1rem;
 }
 
 .theatre-map-modal-canvas {
-  overflow: auto;
+  overflow: hidden;
   max-height: 62vh;
   background: #12211b;
   border: 1px solid rgba(217, 192, 138, 0.3);
 }
 
+.theatre-map-modal-canvas .theatre-map-svg {
+  max-height: 62vh;
+}
+
 .theatre-map-expanded {
-  min-width: 680px;
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -5922,6 +5947,16 @@ body.reduce-motion .theatre-point.is-active circle {
   font-family: var(--serif);
   font-size: 0.92rem;
   color: #d9cdb4;
+  min-width: 0;
+  max-height: min(40vh, 380px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.25rem;
+}
+
+.theatre-legend:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: -2px;
 }
 
 .theatre-legend h3 {
@@ -5962,6 +5997,11 @@ body.reduce-motion .theatre-point.is-active circle {
   align-items: baseline;
   gap: 0.4rem;
   line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.theatre-legend-text {
+  min-width: 0;
   overflow-wrap: anywhere;
 }
 
@@ -6023,6 +6063,12 @@ body.reduce-motion .theatre-point.is-active circle {
   color: #b7ad98;
 }
 
+@media (max-width: 1100px) {
+  .theatre-map-modal-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 760px) {
   .theatre-map-toolbar {
     gap: 0.3rem;
@@ -6047,6 +6093,7 @@ body.reduce-motion .theatre-point.is-active circle {
   }
 
   .theatre-map-modal-body {
+    grid-template-columns: minmax(0, 1fr);
     padding: 0.6rem 0.7rem 0.8rem;
   }
 
@@ -6054,8 +6101,12 @@ body.reduce-motion .theatre-point.is-active circle {
     max-height: 50vh;
   }
 
-  .theatre-map-expanded {
-    min-width: 540px;
+  .theatre-map-modal-canvas .theatre-map-svg {
+    max-height: 50vh;
+  }
+
+  .theatre-legend {
+    max-height: min(22vh, 200px);
   }
 
   .theatre-legend-grid {

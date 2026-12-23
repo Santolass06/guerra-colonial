@@ -7,6 +7,21 @@ import type {
   TheatreMapPoint,
   TheatreMapRoute,
 } from '../sim/theatre';
+import {
+  SAFE,
+  WORLD_RECT,
+  cornerRect,
+  layoutCallouts,
+  placeLabels,
+  pointSymbolRect,
+  projectMapToRoot,
+  rectContainsPoint,
+  rectToViewBox,
+  type Rect,
+  type TheatreMapLang,
+  type VisibleMapSet,
+  type WeightedRect,
+} from './theatreMapGeometry';
 import './theatreMap.css';
 
 export const THEATRE_MAP_COPY = {
@@ -56,12 +71,12 @@ export const THEATRE_MAP_COPY = {
   },
 } as const;
 
-export type TheatreMapLang = 'pt' | 'en';
+export type { TheatreMapLang } from './theatreMapGeometry';
 
 interface TheatreMapProps {
   map: TheatreMapDef;
-  highlightPoints: string[];
-  highlightRoutes: string[];
+  visible: VisibleMapSet;
+  camera?: Rect;
   callouts?: OperationCallout[];
   dateLabel?: string;
   lang?: TheatreMapLang;
@@ -69,172 +84,8 @@ interface TheatreMapProps {
   testId?: string;
 }
 
-interface Rect {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-
-interface WeightedRect extends Rect {
-  weight: number;
-}
-
-const SAFE: Rect = { x: 24, y: 24, w: 952, h: 592 };
 const CARTOUCHE_W = 320;
 const CARTOUCHE_H = 188;
-const CALLOUT_W = 288;
-const CALLOUT_MAX_CHARS = 30;
-
-function cornerRect(corner: TheatreMapCorner, w: number, h: number): Rect {
-  const x = corner === 'tl' || corner === 'bl' ? 26 : 974 - w;
-  const y = corner === 'tl' || corner === 'tr' ? 26 : 614 - h;
-  return { x, y, w, h };
-}
-
-function overlapArea(a: Rect, b: Rect): number {
-  const x = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x));
-  const y = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
-  return x * y;
-}
-
-function wrapText(text: string, maxChars: number): string[] {
-  const words = text.split(/\s+/).filter(Boolean);
-  const lines: string[] = [];
-  let line = '';
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word;
-    if (next.length > maxChars && line) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = next;
-    }
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
-function routeMidpoint(route: TheatreMapRoute, points: Map<string, TheatreMapPoint>): { x: number; y: number } | null {
-  const a = points.get(route.from);
-  const b = points.get(route.to);
-  if (!a || !b) return null;
-  const pts = [a, ...(route.via ?? []), b];
-  const lengths: number[] = [];
-  let total = 0;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const len = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
-    lengths.push(len);
-    total += len;
-  }
-  let remaining = total / 2;
-  for (let i = 0; i < lengths.length; i++) {
-    if (remaining <= lengths[i] || i === lengths.length - 1) {
-      const t = lengths[i] === 0 ? 0 : Math.max(0, Math.min(1, remaining / lengths[i]));
-      return {
-        x: pts[i].x + (pts[i + 1].x - pts[i].x) * t,
-        y: pts[i].y + (pts[i + 1].y - pts[i].y) * t,
-      };
-    }
-    remaining -= lengths[i];
-  }
-  return null;
-}
-
-const labelFontSize = (p: TheatreMapPoint): number => {
-  const pr = p.labelPriority ?? 2;
-  return pr === 1 ? 25 : pr === 2 ? 23 : 21;
-};
-
-function labelRect(p: TheatreMapPoint): Rect {
-  const fontSize = labelFontSize(p);
-  const w = Math.max(30, p.label.length * fontSize * 0.56);
-  const h = fontSize * 1.15;
-  const ax = p.x + (p.labelDx ?? 12);
-  const ay = p.y + (p.labelDy ?? 4);
-  if ((p.labelAnchor ?? 'start') === 'end') return { x: ax - w, y: ay - fontSize, w, h };
-  if (p.labelAnchor === 'middle') return { x: ax - w / 2, y: ay - fontSize, w, h };
-  return { x: ax, y: ay - fontSize, w, h };
-}
-
-function layoutCallouts(
-  map: TheatreMapDef,
-  callouts: OperationCallout[],
-  reserved: WeightedRect[],
-  lang: TheatreMapLang,
-): { callout: OperationCallout; index: number; rect: Rect; lines: string[]; target: { x: number; y: number }; edge: { x: number; y: number } }[] {
-  const byId = new Map(map.points.map((p) => [p.id, p]));
-  const labelObstacles: WeightedRect[] = map.points.map((p) => ({
-    ...labelRect(p),
-    weight: (p.labelPriority ?? 2) === 1 ? 2.4 : (p.labelPriority ?? 2) === 2 ? 1.3 : 0.55,
-  }));
-  const annotationObstacles: WeightedRect[] = (map.annotations ?? []).map((a) => {
-    const size = a.kind === 'pais' ? 27 : a.size === 'md' ? 22 : a.size === 'sm' ? 17.5 : 20;
-    const w = a.text.length * size * (a.kind === 'pais' ? 0.75 : 0.48);
-    const h = size * 1.2;
-    if (a.rotate) {
-      return { x: a.x - h / 2, y: a.y - w / 2, w: h * 1.2, h: w, weight: 0.6 };
-    }
-    const anchor = a.anchor ?? 'middle';
-    const x = anchor === 'start' ? a.x : anchor === 'end' ? a.x - w : a.x - w / 2;
-    return { x, y: a.y - size, w, h, weight: a.kind === 'pais' ? 0.9 : 1.4 };
-  });
-  const placedRects: WeightedRect[] = [];
-  const out: { callout: OperationCallout; index: number; rect: Rect; lines: string[]; target: { x: number; y: number }; edge: { x: number; y: number } }[] = [];
-  callouts.forEach((callout, index) => {
-    let target: { x: number; y: number } | null = null;
-    if (callout.pointId) {
-      const p = byId.get(callout.pointId);
-      if (p) target = { x: p.x, y: p.y };
-    } else if (callout.routeId) {
-      const rt = map.routes.find((r) => r.id === callout.routeId);
-      if (rt) target = routeMidpoint(rt, byId);
-    }
-    if (!target) return;
-    const text = lang === 'en' ? callout.textEn : callout.textPt;
-    const lines = wrapText(text, CALLOUT_MAX_CHARS);
-    const h = 44 + lines.length * 21 + 6;
-    const candidates: Rect[] = [];
-    const maxX = SAFE.x + SAFE.w - CALLOUT_W;
-    const maxY = SAFE.y + SAFE.h - h;
-    for (let y = SAFE.y; y <= maxY; y += 22) {
-      for (let x = SAFE.x; x <= maxX; x += 20) {
-        candidates.push({ x, y, w: CALLOUT_W, h });
-      }
-    }
-    let best: Rect | null = null;
-    let bestScore = Infinity;
-    for (const rect of candidates) {
-      let score = 0;
-      const cx = rect.x + rect.w / 2;
-      const cy = rect.y + rect.h / 2;
-      const dist = Math.hypot(cx - target.x, cy - target.y);
-      score += dist * 0.6;
-      const padded = { x: rect.x - 24, y: rect.y - 24, w: rect.w + 48, h: rect.h + 48 };
-      if (overlapArea(padded, { x: target.x - 1, y: target.y - 1, w: 2, h: 2 }) > 0) score += 50000;
-      for (const ob of reserved) score += overlapArea(rect, ob) * ob.weight * 30;
-      for (const ob of labelObstacles) score += overlapArea(rect, ob) * ob.weight * 30;
-      for (const ob of annotationObstacles) score += overlapArea(rect, ob) * ob.weight * 30;
-      for (const ob of placedRects) score += overlapArea(rect, ob) * ob.weight * 200;
-      if (score < bestScore) {
-        bestScore = score;
-        best = rect;
-      }
-    }
-    if (!best) return;
-    placedRects.push({ ...best, weight: 1 });
-    const cx = best.x + best.w / 2;
-    const cy = best.y + best.h / 2;
-    const dx = target.x - cx;
-    const dy = target.y - cy;
-    const tx = dx !== 0 ? best.w / 2 / Math.abs(dx) : Infinity;
-    const ty = dy !== 0 ? best.h / 2 / Math.abs(dy) : Infinity;
-    const t = Math.min(tx, ty, 1);
-    const edge = { x: cx + dx * t, y: cy + dy * t };
-    out.push({ callout, index, rect: best, lines, target, edge });
-  });
-  return out;
-}
 
 function PtSymbol({ pt, active }: { pt: TheatreMapPoint; active: boolean }) {
   const cls = `theatre-point-symbol symbol-${pt.kind}`;
@@ -294,8 +145,8 @@ function Annotation({ a }: { a: TheatreMapAnnotation }) {
 
 export function TheatreMap({
   map,
-  highlightPoints,
-  highlightRoutes,
+  visible,
+  camera: cameraProp,
   callouts = [],
   dateLabel,
   lang = 'pt',
@@ -303,9 +154,14 @@ export function TheatreMap({
   testId,
 }: TheatreMapProps) {
   const copy = THEATRE_MAP_COPY[lang];
-  const activePoints = new Set(highlightPoints);
-  const activeRoutes = new Set(highlightRoutes);
+  const camera = cameraProp ?? WORLD_RECT;
+  const projected = projectMapToRoot(map, camera);
+  const inset = map.inset && projected.inset
+    ? { ...projected.inset, label: map.inset.label, wide: map.inset.w > 900 }
+    : null;
   const byId = new Map(map.points.map((p) => [p.id, p]));
+  const projectedById = new Map(projected.points.map((p) => [p.id, p]));
+  const pointOrder = new Map(map.points.map((p, i) => [p.id, i]));
   const rawId = useId();
   const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
   const markerId = `theatre-arrow-${uid}`;
@@ -328,13 +184,41 @@ export function TheatreMap({
   const stampCx = stampX + stampW / 2;
   const stampCy = stampY + stampH / 2;
 
-  const reserved: WeightedRect[] = [
-    { ...cartoucheRect, weight: 1 },
-    { x: stampX - 12, y: stampY - 20, w: stampW + 24, h: stampH + 40, weight: 1 },
-  ];
-  if (map.inset) reserved.push({ x: map.inset.x, y: map.inset.y, w: map.inset.w, h: map.inset.h, weight: 1 });
+  const reservedRoot: WeightedRect[] = [{ ...cartoucheRect, weight: 1 }];
+  if (rawStamp) {
+    reservedRoot.push({ x: stampX - 12, y: stampY - 20, w: stampW + 24, h: stampH + 40, weight: 1 });
+  }
+  if (inset) {
+    reservedRoot.push({
+      x: inset.x,
+      y: inset.y,
+      w: inset.w,
+      h: inset.h,
+      weight: 1,
+    });
+  }
 
-  const placedCallouts = layoutCallouts(map, callouts, reserved, lang);
+  const visibleProjected = visible.points.flatMap((p) => {
+    const pp = projectedById.get(p.id);
+    return pp ? [pp] : [];
+  });
+  const onscreenProjected = visibleProjected.filter((pt) => rectContainsPoint(WORLD_RECT, pt));
+  const labeledProjected = onscreenProjected.filter((p) => visible.labelPointIds.has(p.id));
+  const labelObstacles: Rect[] = [
+    ...onscreenProjected.filter((p) => !visible.labelPointIds.has(p.id)).map(pointSymbolRect),
+    ...reservedRoot,
+  ];
+  const placementsList = placeLabels(labeledProjected, {
+    bounds: SAFE,
+    pointBounds: WORLD_RECT,
+    obstacles: labelObstacles,
+  });
+  const placements = new Map(placementsList.map((placement) => [placement.pointId, placement]));
+
+  const placedCallouts = layoutCallouts(projected, callouts, reservedRoot, lang, {
+    targetBounds: WORLD_RECT,
+    labelPlacements: placementsList,
+  });
 
   const coastShapes = map.shapes.filter((sh) => sh.kind === 'costa');
   const order: Record<string, number> = {
@@ -374,88 +258,94 @@ export function TheatreMap({
 
         <rect x="0" y="0" width="1000" height="640" className="theatre-sea" />
 
-        <g className="theatre-coast-halos">
-          {coastShapes.map((sh, i) => (
-            <g key={i}>
-              <path d={sh.d} className="theatre-coast-halo halo-outer" />
-              <path d={sh.d} className="theatre-coast-halo halo-outer-gap" />
-              <path d={sh.d} className="theatre-coast-halo halo-mid" />
-              <path d={sh.d} className="theatre-coast-halo halo-mid-gap" />
-              <path d={sh.d} className="theatre-coast-halo halo-inner" />
-              <path d={sh.d} className="theatre-coast-halo halo-inner-gap" />
-            </g>
-          ))}
-        </g>
+        <svg className="theatre-map-content" x="0" y="0" width="1000" height="640" viewBox={rectToViewBox(camera)}>
+          <g className="theatre-coast-halos">
+            {coastShapes.map((sh, i) => (
+              <g key={i}>
+                <path d={sh.d} className="theatre-coast-halo halo-outer" />
+                <path d={sh.d} className="theatre-coast-halo halo-outer-gap" />
+                <path d={sh.d} className="theatre-coast-halo halo-mid" />
+                <path d={sh.d} className="theatre-coast-halo halo-mid-gap" />
+                <path d={sh.d} className="theatre-coast-halo halo-inner" />
+                <path d={sh.d} className="theatre-coast-halo halo-inner-gap" />
+              </g>
+            ))}
+          </g>
 
-        <g className="theatre-shapes">
-          {sortedShapes.map(({ sh, i }) => {
-            const fill =
-              sh.kind === 'planalto' ? `url(#${hatchId})` : sh.kind === 'mangal' ? `url(#${stippleId})` : undefined;
-            return (
-              <path
-                key={i}
-                d={sh.d}
-                className={`theatre-shape theatre-shape-${sh.kind}`}
-                style={fill ? { fill } : undefined}
-              />
-            );
-          })}
-        </g>
+          <g className="theatre-shapes">
+            {sortedShapes.map(({ sh, i }) => {
+              const fill =
+                sh.kind === 'planalto' ? `url(#${hatchId})` : sh.kind === 'mangal' ? `url(#${stippleId})` : undefined;
+              return (
+                <path
+                  key={i}
+                  d={sh.d}
+                  className={`theatre-shape theatre-shape-${sh.kind}`}
+                  style={fill ? { fill } : undefined}
+                />
+              );
+            })}
+          </g>
 
-        <g className="theatre-annotations">
-          {(map.annotations ?? []).map((a, i) => (
-            <Annotation key={i} a={a} />
-          ))}
-        </g>
+          <g className="theatre-routes">
+            {visible.routes.map((rt) => {
+              const a = byId.get(rt.from);
+              const b = byId.get(rt.to);
+              if (!a || !b) return null;
+              const active = visible.activeRouteIds.has(rt.id);
+              const context = visible.contextRouteIds.has(rt.id);
+              const pts = [`${a.x},${a.y}`, ...(rt.via ?? []).map((v) => `${v.x},${v.y}`), `${b.x},${b.y}`].join(' ');
+              return (
+                <polyline
+                  key={rt.id}
+                  points={pts}
+                  data-map-route={rt.id}
+                  className={`theatre-route theatre-route-${rt.kind}${active ? ' is-active' : ''}${context ? ' is-context' : ''}`}
+                  markerEnd={active ? `url(#${markerId})` : undefined}
+                />
+              );
+            })}
+          </g>
+        </svg>
 
-        {map.inset && (
+        {inset && (
           <g className="theatre-inset">
-            {map.inset.w <= 900 && (
-              <rect x={map.inset.x} y={map.inset.y} width={map.inset.w} height={map.inset.h} className="theatre-inset-bg" />
+            {!inset.wide && (
+              <rect x={inset.x} y={inset.y} width={inset.w} height={inset.h} className="theatre-inset-bg" />
             )}
             <rect
-              x={map.inset.x + 4.5}
-              y={map.inset.y + 4.5}
-              width={map.inset.w - 9}
-              height={map.inset.h - 9}
+              x={inset.x + 4.5}
+              y={inset.y + 4.5}
+              width={inset.w - 9}
+              height={inset.h - 9}
               className="theatre-inset-frame"
             />
             <text
-              x={map.inset.x + 12}
-              y={map.inset.w > 900 ? map.inset.y + map.inset.h - 12 : map.inset.y + 19}
+              x={inset.x + 12}
+              y={inset.wide ? inset.y + inset.h - 12 : inset.y + 19}
               className="theatre-inset-label"
             >
-              {map.inset.label.toUpperCase()}
+              {inset.label.toUpperCase()}
             </text>
           </g>
         )}
 
-        <g className="theatre-routes">
-          {map.routes.map((rt) => {
-            const a = byId.get(rt.from);
-            const b = byId.get(rt.to);
-            if (!a || !b) return null;
-            const active = activeRoutes.has(rt.id);
-            const pts = [`${a.x},${a.y}`, ...(rt.via ?? []).map((v) => `${v.x},${v.y}`), `${b.x},${b.y}`].join(' ');
-            return (
-              <polyline
-                key={rt.id}
-                points={pts}
-                data-map-route={rt.id}
-                className={`theatre-route theatre-route-${rt.kind} ${active ? 'is-active' : ''}`}
-                markerEnd={active ? `url(#${markerId})` : undefined}
-              />
-            );
-          })}
+        <g className="theatre-annotations">
+          {(projected.annotations ?? []).map((a, i) => (
+            <Annotation key={i} a={a} />
+          ))}
         </g>
 
         <g className="theatre-points">
-          {map.points.map((pt, idx) => {
-            const active = activePoints.has(pt.id);
+          {onscreenProjected.map((pt) => {
+            const active = visible.activePointIds.has(pt.id);
+            const context = visible.contextPointIds.has(pt.id);
+            const placement = placements.get(pt.id);
+            const pinNumber = (pointOrder.get(pt.id) ?? 0) + 1;
             return (
               <g
                 key={pt.id}
-                className={`theatre-point theatre-point-${pt.kind} ${active ? 'is-active' : ''}`}
+                className={`theatre-point theatre-point-${pt.kind}${active ? ' is-active' : ''}${context ? ' is-context' : ''}`}
                 data-map-point={pt.id}
               >
                 {active && <circle cx={pt.x} cy={pt.y} r={17} className="theatre-point-halo" />}
@@ -469,18 +359,20 @@ export function TheatreMap({
                       textAnchor="middle"
                       className="theatre-mobile-pin-num"
                     >
-                      {idx + 1}
+                      {pinNumber}
                     </text>
                   </g>
                 )}
-                <text
-                  x={pt.x + (pt.labelDx ?? 13)}
-                  y={pt.y + (pt.labelDy ?? 4)}
-                  textAnchor={pt.labelAnchor ?? 'start'}
-                  className={`theatre-point-label priority-${pt.labelPriority ?? 2} ${active ? 'is-active' : ''}`}
-                >
-                  {pt.label}
-                </text>
+                {placement && (
+                  <text
+                    x={pt.x + placement.dx}
+                    y={pt.y + placement.dy}
+                    textAnchor={placement.anchor}
+                    className={`theatre-point-label priority-${pt.labelPriority ?? 2}${active ? ' is-active' : ''}`}
+                  >
+                    {pt.label}
+                  </text>
+                )}
               </g>
             );
           })}

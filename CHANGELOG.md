@@ -4,6 +4,25 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 
 > **Version label note.** `0.2.0` below is a **release-candidate working name** for the Lisbon core web demo/feedback build dated 2026-12-17. It is **not a tagged release**; `package.json` and `src-tauri/tauri.conf.json` remain at `0.1.0` unless the Lead updates them. Dates are 2026-12-17.
 
+## [Unreleased] — Core-closure cycle 4 theatre map (2026-12-22, `core-closure-prototype`; not tagged or pushed)
+
+### Fixed / Changed
+
+- **Interactive theatre map:** nested geographic camera with root-space annotations, points, labels, mobile pins, callouts and insets; shared drag/wheel/keyboard input, stable current-phase framing, onscreen filtering and measured expanded dragging. Historical map/profile data and preparation mechanics are unchanged.
+- **Visual defects:** move the southern/Conacri inset out of camera-scaled space, prevent mid-word legend breaks with `.theatre-legend-text`, and wrap/shrink the expanded header so «Fechar mapa» remains visible and hit-testable at mobile 200%.
+- **Cue-advance trust:** remove the 450 ms cross-cue timestamp guard that dropped a legitimate Continue 348 ms after Nó Górdio. Shared `theatreCueIdentity` now makes same-identity activation idempotent while accepting every distinct new cue immediately, without time or click-detail heuristics. A double-click landing on a different cue can count as two cue actions; cross-cue double-click suppression is not claimed.
+- **Proof:** deterministic guided 348 ms/detail-2 regression fails on archived HEAD and passes now; new text-range word-break checks and mobile 132%/200% close-button, overflow, inset and legend guards. Independent review: **SHIP**.
+
+### Evidence
+
+- `npm run check`: **exit 0** — typecheck, ESLint **0 warnings**, **56 suites / 505 tests**, production build and a11y **0 failures / 11 checks**.
+- `npm run proof`: **exit 0** — **346 screenshots / 82 scenes / 35 turns / 1 natural alternative event / 0 console errors / 0 overflow**. Final desktop, short-viewport, mobile 132%/200% and turn-26 captures inspected.
+- Full implementation and limits: `research/qa/2026-12-22-core-closure-cycle-4-theatre-map.md`.
+
+### Still open
+
+CEO playtest/taste, human audio evaluation and objective loudness/scheduler/variation work, fiscal tuning, curated Archive art/layout and visual-rights register, `spinola` replacement, Resolution 183 exact source, EN theatre tail, manual/platform exclusions and CC-1 acceptance. The core is **not closure-signed** and no push is authorised.
+
 ## [Unreleased] — Core-closure cycle 3 product checkpoint `e8ccb9e` (2026-12-22, `core-closure-prototype`; not tagged or pushed)
 
 ### Fixed / Changed

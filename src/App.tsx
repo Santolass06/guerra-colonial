@@ -13,6 +13,7 @@ import {
   PREC_START_TURN,
   nextTheatreCue,
   skipTheatreCues,
+  theatreCueIdentity,
 } from './sim/engine';
 import {
   getActiveSlot,
@@ -157,7 +158,7 @@ export default function App() {
   audioSettingsRef.current = settings.audio;
   const outcomeKeyRef = useRef<string | null>(null);
   const lastAdvanceRef = useRef(-Infinity);
-  const lastTheatreRef = useRef(-Infinity);
+  const lastTheatreAdvanceRef = useRef<string | null>(null);
   const theatreSeenRef = useRef<Set<string>>(new Set());
   const lastCouncilRef = useRef(-Infinity);
   const tr = (key: I18nKey) => translate(settings.lang, key);
@@ -466,24 +467,22 @@ export default function App() {
   const theatreOperationKey = activeTheatreCue
     ? `${state.turn}:${activeTheatreCue.opId}:${state.operationProgress[activeTheatreCue.opId]?.startedTurn ?? 'unknown'}`
     : '';
-  const theatreCueIdentity = activeTheatreCue
-    ? `${theatreOperationKey}:${activeTheatreCue.sceneId}:${activeTheatreCue.phaseIndex}`
-    : '';
+  const currentTheatreCueIdentity = theatreCueIdentity(state);
   const [theatreSummaryState, setTheatreSummaryState] = useState({ cueIdentity: '', summaryDefault: false });
 
   useLayoutEffect(() => {
-    if (state.phase !== 'theatre' || !theatreCueIdentity) {
+    if (state.phase !== 'theatre' || !currentTheatreCueIdentity) {
       theatreSeenRef.current.clear();
       setTheatreSummaryState({ cueIdentity: '', summaryDefault: false });
       return;
     }
     const summaryDefault = theatreSeenRef.current.has(theatreOperationKey);
     theatreSeenRef.current.add(theatreOperationKey);
-    setTheatreSummaryState({ cueIdentity: theatreCueIdentity, summaryDefault });
-  }, [state.phase, theatreCueIdentity, theatreOperationKey]);
+    setTheatreSummaryState({ cueIdentity: currentTheatreCueIdentity, summaryDefault });
+  }, [state.phase, currentTheatreCueIdentity, theatreOperationKey]);
 
   const theatreSummaryDefault =
-    theatreSummaryState.cueIdentity === theatreCueIdentity && theatreSummaryState.summaryDefault;
+    theatreSummaryState.cueIdentity === currentTheatreCueIdentity && theatreSummaryState.summaryDefault;
 
   const overlayOpen = savesOpen || archiveOpen || settingsOpen || confirmNew !== null || confirmLeaveOpen || helpOpen || creditsOpen;
 
@@ -851,17 +850,21 @@ export default function App() {
     });
   }, [persist]);
 
+  useEffect(() => {
+    if (state.phase !== 'theatre') lastTheatreAdvanceRef.current = null;
+  }, [state.phase]);
+
   const onNextTheatre = useCallback(() => {
-    const now = performance.now();
-    if (now - lastTheatreRef.current < 450) return;
-    lastTheatreRef.current = now;
+    if (lastTheatreAdvanceRef.current === currentTheatreCueIdentity) return;
+    lastTheatreAdvanceRef.current = currentTheatreCueIdentity;
     sfx('page');
     setState((prev) => {
+      if (theatreCueIdentity(prev) !== currentTheatreCueIdentity) return prev;
       const next = nextTheatreCue(prev);
       persist(next);
       return next;
     });
-  }, [persist]);
+  }, [persist, currentTheatreCueIdentity]);
 
   const onSkipAllTheatre = useCallback(() => {
     sfx('page');

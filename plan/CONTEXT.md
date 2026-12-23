@@ -1,6 +1,6 @@
 # Studio context — Guerra Colonial game (working title: 1961 · O Ano Horrível)
 
-Updated: 2026-12-22 (CEO core-closure cycle-3 product checkpoint `e8ccb9e`; see the newest block at the end of this file). Read this first after any context loss.
+Updated: 2026-12-22 (core-closure cycle-4 theatre-map verified working tree; see the newest block at the end of this file). Read this first after any context loss.
 
 ## What we are building
 A standalone 2D PC game fusing **HOI4** (strategy: resourcing, planning, employing forces, plausible deep alt-history, multi-era structure) with **Suzerain** (well-written unfolding story, hard choices, no happy path, budget, corruption, private life, diplomacy, consequences). First era: **Portuguese Colonial War, 1961–74**.
@@ -13,7 +13,7 @@ A standalone 2D PC game fusing **HOI4** (strategy: resourcing, planning, employi
 - Wide divergence grounded in period debates (UN Res. 1541 routes; Moreira's autonomy; Cabo Verde/Adjacent Islands statute; federalism; literacy/services; democratisation without 25 April). Historical branches are the heart and best-researched layer.
 
 ## Decisions settled (see plan/decisions.md)
-D1 era order (Colonial War first) · D2 first seat PM Lisbon 1961–74, slice 1961–62 · D3 final product has everything, first build cheapest seat only · D4 from scratch · D5 web-first TS+React+Vite, headless sim core, Tauri later · D6–D10 CEO/Director roles, product-level updates, editorial stance, questions welcome · D11 real protagonist + succession by alignment · D12 interpersonal relationships · D13 wide divergence · D14 alternate branches grounded in period debates, not rare by design · D15 intimacy Suzerain+ · D24/D25 core closure before expansions · D26 PT-PT recommended AO90 orthography · D27 Economy-linked fiscal prototype (tuning/playtest pending).
+D1 era order (Colonial War first) · D2 first seat PM Lisbon 1961–74, slice 1961–62 · D3 final product has everything, first build cheapest seat only · D4 from scratch · D5 web-first TS+React+Vite, headless sim core, Tauri later · D6–D10 CEO/Director roles, product-level updates, editorial stance, questions welcome · D11 real protagonist + succession by alignment · D12 interpersonal relationships · D13 wide divergence · D14 alternate branches grounded in period debates, not rare by design · D15 intimacy Suzerain+ · D24/D25 core closure before expansions · D26 PT-PT recommended AO90 orthography · D27 Economy-linked fiscal prototype (tuning/playtest pending) · D28 identity-based theatre Continue (CEO playtest pending).
 
 ## Where we are (built in this session)
 - **Vertical slice implemented and playable**: `README.md` has run instructions.
@@ -258,3 +258,14 @@ D1 era order (Colonial War first) · D2 first seat PM Lisbon 1961–74, slice 19
 - **Final evidence:** `npm run check` **exit 0** — **54 suites / 438 tests**, ESLint 0 warnings, build OK, a11y **0/11**. `npm run proof` **exit 0** — **343 shots / 82 scenes / 35 turns / 1 natural alt (`Os colonos levantados`) / 0 console errors / 0 overflow**. Desktop and mobile 132%/200% fiscal captures were visually inspected; the sticky-overlay defect is fixed and proof hit-tests the panel title.
 - **Still open:** interactive theatre-map redesign (independent whole-diff review **SHIP**, final gates green); human audio evaluation/LUFS/scheduler/variation; curated Archive media/illustration/layout and visual-rights register; `spinola` replacement; Resolution 183 source; EN theatre tail; fiscal tuning and CEO playtest; manual/platform exclusions and CC-1 acceptance. D18/D17 remain paused; no core-closure claim.
 - **Next:** implement the theatre-map geometry and nested camera with tests, followed by pointer/wheel/keyboard interaction and proof, starting from clean product checkpoint `e8ccb9e`. Do not change historical map data or preparation mechanics in that workstream.
+
+## 2026-12-22 — core-closure cycle 4: interactive theatre map + cue-advance trust
+
+- **Branch/state:** `core-closure-prototype`, verified working tree from docs checkpoint `03b1527`; **no push authorised**. Evidence: `research/qa/2026-12-22-core-closure-cycle-4-theatre-map.md`; independent map/advance review **SHIP**.
+- **Map:** nested geographic camera with root-space annotations, points, labels, mobile pins, callouts and insets; shared inline/expanded drag, wheel and keyboard input; stable current-phase framing, onscreen filtering, measured expanded drag and independent map/legend scrolling. Historical map/profile data and preparation mechanics are unchanged.
+- **Visual fixes:** the southern/Conacri inset now uses root projection; `.theatre-legend-text` prevents mid-word breaks; the expanded header wraps and its title shrinks so «Fechar mapa» remains visible and hit-testable at mobile 200%.
+- **Cue advance:** the reproduced 450 ms cross-cue timestamp guard dropped a legitimate Continue 348 ms after Nó Górdio. Shared `theatreCueIdentity` now makes same-identity activation idempotent and accepts every distinct new cue immediately, without time/detail heuristics. A double-click landing on a different cue can count as two cue actions; cross-cue double-click suppression is not claimed.
+- **Proof:** deterministic guided 348 ms/detail-2 regression fails on archived HEAD and passes now. New text-range word-break checks and mobile 132%/200% close-button, overflow, inset and legend guards were added.
+- **Final evidence:** `npm run check` **exit 0** — **56 suites / 505 tests**, ESLint 0 warnings, build OK, a11y **0/11**. `npm run proof` **exit 0** — **346 shots / 82 scenes / 35 turns / 1 natural alt (`Os colonos levantados`) / 0 console errors / 0 overflow**. Final desktop, short-viewport, mobile 132%/200% and turn-26 captures inspected.
+- **Still open:** CEO playtest/taste; human audio evaluation/LUFS/scheduler/variation; curated Archive media/illustration/layout and visual-rights register; `spinola` replacement; Resolution 183 source; EN theatre tail; fiscal tuning; manual/platform exclusions and CC-1 acceptance. D18/D17 remain paused; no core-closure claim.
+- **Next:** CEO evaluates the interactive map and cue flow; then objective audio foundations and curated visual/rights work. Do not resume D18/D17 until CC-1 and CEO sign-off are complete.

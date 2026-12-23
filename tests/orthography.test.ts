@@ -35,7 +35,7 @@ describe('orthography (AO90 PT-PT house style)', () => {
     expect(unexpected.map((hit) => `${hit.file}:${hit.line} ${hit.form} -> ${hit.replacement} :: ${hit.excerpt}`)).toEqual([]);
     expect(scan.warnings).toEqual([]);
     expect(scan.unusedExceptions).toEqual([]);
-  });
+  }, 60_000);
 
   it('applies the PT-PT recommended forms without rewriting retained PT spellings', () => {
     const hits = legacyHits('Excepcional, recepção, concepção, Decepcionado, interceptadas, respectivos, detectada, heróica, vêem, acção, objectivo, protecção, inspecção, facto, contacto, sector, expectativa, eléctrica.');

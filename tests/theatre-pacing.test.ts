@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { THEATRE_PROFILES } from '../src/content/era1961/theatre';
-import { createInitialState, nextTheatreCue, skipTheatreCues } from '../src/sim/engine';
+import { createInitialState, nextTheatreCue, skipTheatreCues, theatreCueIdentity } from '../src/sim/engine';
 import { exposureRiskFor, type OperationProfile } from '../src/sim/theatre';
 import type { GameState, OperationProgress, TheatreCue } from '../src/sim/types';
 import { I18nProvider } from '../src/i18n';
@@ -119,5 +119,17 @@ describe('theatre pacing view', () => {
     expect(html).toContain('data-testid="theatre-verification"');
     expect(html).not.toContain('data-action="theatre-next-beat"');
     expect(html).not.toContain('data-action="skip-theatre"');
+  });
+
+  it('keeps advance identities stable per queue position and distinct after every transition', () => {
+    const profile = THEATRE_PROFILES.op_tridente;
+    const initial = theatreState(profile, [0, 1]);
+    const initialIdentity = theatreCueIdentity(initial);
+    expect(theatreCueIdentity(initial)).toBe(initialIdentity);
+    const next = nextTheatreCue(initial);
+    expect(theatreCueIdentity(next)).not.toBe(initialIdentity);
+    expect(theatreCueIdentity({ ...next, turn: next.turn + 1 })).not.toBe(theatreCueIdentity(next));
+    const duplicate = theatreState(profile, [0, 0]);
+    expect(theatreCueIdentity(nextTheatreCue(duplicate))).not.toBe(theatreCueIdentity(duplicate));
   });
 });

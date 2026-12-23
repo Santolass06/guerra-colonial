@@ -32,6 +32,10 @@ figure.theatre-map .theatre-map-svg {
   background: #cfdbe0;
 }
 
+figure.theatre-map .theatre-map-content {
+  overflow: hidden;
+}
+
 figure.theatre-map figcaption {
   padding: 0.45rem 0.7rem;
   background: #e9dcc2;
@@ -288,6 +292,15 @@ figure.theatre-map figcaption {
 }
 .theatre-map .theatre-point-label.is-active {
   fill: #5a1f18;
+}
+
+.theatre-map .theatre-route.is-context {
+  opacity: 0.28;
+}
+
+.theatre-map .theatre-point.is-context .theatre-point-symbol,
+.theatre-map .theatre-point.is-context .theatre-point-core {
+  opacity: 0.45;
 }
 
 .theatre-map .theatre-mobile-pin {
