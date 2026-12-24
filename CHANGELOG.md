@@ -4,7 +4,28 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 
 > **Version label note.** `0.2.0` below is a **release-candidate working name** for the Lisbon core web demo/feedback build dated 2026-12-17. It is **not a tagged release**; `package.json` and `src-tauri/tauri.conf.json` remain at `0.1.0` unless the Lead updates them. Dates are 2026-12-17.
 
-## [Unreleased] — Proof artifact hygiene + isolated full-proof CI candidate (2026-12-24, HEAD `015cc27` + uncommitted; not tagged or pushed)
+## [Unreleased] — D34 documentation + D35 navigation + D36 visual placement (2026-12-24; candidate, not tagged)
+
+### Fixed / Changed
+
+- Theatre maps support direct point/route pointer selection within 22 screen px, point priority near routes, whole-segment route hit testing and an equivalent native keyboard/AT inspector with details, sources and live-region feedback. The expanded modal no longer clips the SVG at short viewports (D35).
+- Labels, callouts, annotations, cartouche and stamp now use joint placement with hard-obstacle filtering and least-bad no-drop fallbacks. Rotated annotations use exact bounds; preferred furniture corners remain stable unless conflict cost justifies moving them. «MALAWI» moves 40 units upward to clear the Tete cartouche (D36).
+- Proof measures visible labels against cartouche/stamp/callout backgrounds for Cacheu and Tete at 100/125/150/175/200% and expanded 100%. Permanent geometry tests cover all 140 phase/zoom cases, 521 labels, 236 callouts, fallbacks, preferred corners and rotation.
+- The desktop evidence test normalises historical absolute Tauri paths to `proof/platform/`, allowing isolated-worktree verification without rewriting evidence.
+- D34 documentation and current/whole-document publishing pins are reconciled with the combined candidate. Register revision 6 and external-rights status are unchanged.
+
+### Evidence
+
+- Isolated diagnostic check: **78 suites / 852 tests**, typecheck, ESLint zero warnings, build, a11y **0/11**, **43 Python tests**, visual-rights **0 failures** (`/tmp/gc-map-candidate-check-diagnostic-2.log`).
+- Diagnostic proof `run-yAQGje`: **379 shots / 82 scenes / 1 alternative / 0 console errors / 0 overflow**, with zero measured Cacheu/Tete occlusion at every tested zoom and expanded 100% (`/tmp/gc-map-candidate-proof-diagnostic.log`).
+- Five final mutation controls were all caught. The initially surviving callout mutant and the corrected isolated regression are documented in `research/qa/2026-12-24-theatre-map-placement.md`.
+- The final exact-tree gate follows these documentation/pin edits and is identified in the commit message.
+
+### Scope and open gates
+
+The candidate excludes the pre-existing audio/ambience product/proof changes and paused `src/content/era1961/private.ts` edit; those remain WIP in the original worktree. The CEO authorised a push to `master` after documentation and gates. This is not CC-1 closure, clean-pin evidence, proof-root publication or external rights clearance. CEO playtest/taste, real screen-reader/non-Chromium/physical-device/touch checks, hosted Actions, external rights, human audio/target compliance, manual/target-platform exclusions and formal CC-1 remain open. D18/D17 remain paused.
+
+## [Checkpoint `c3c306d`] — Proof artifact hygiene + isolated full-proof CI (pre-proof snapshot; not final current status)
 
 ### Fixed / Changed
 

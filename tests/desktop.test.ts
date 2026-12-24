@@ -1,10 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { relative, resolve } from 'node:path';
+import { resolve } from 'node:path';
 
 const root = process.cwd();
 const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
+const platformEvidencePath = (path: string): string => {
+  const normalized = path.replaceAll('\\', '/');
+  const marker = 'proof/platform/';
+  const index = normalized.lastIndexOf(marker);
+  if (index < 0 || (index > 0 && normalized[index - 1] !== '/')) {
+    throw new Error(`platform evidence path is outside proof/platform: ${path}`);
+  }
+  return normalized.slice(index);
+};
 
 describe('desktop packaging (Tauri v2)', () => {
   it('wires Tauri to the Vite build and keeps a strict production CSP', () => {
@@ -52,8 +61,8 @@ describe('desktop packaging (Tauri v2)', () => {
     const tauri = JSON.parse(read('research/qa/2026-12-24-tauri-smoke.json'));
     const firefox = JSON.parse(read('research/qa/2026-12-23-firefox-smoke.json'));
     const evidence = [
-      ...tauri.artifacts.map((entry: { path: string }) => relative(root, entry.path)),
-      ...firefox.screenshots.map((shot: { path: string }) => shot.path),
+      ...tauri.artifacts.map((entry: { path: string }) => platformEvidencePath(entry.path)),
+      ...firefox.screenshots.map((shot: { path: string }) => platformEvidencePath(shot.path)),
     ];
     expect(evidence).toHaveLength(58);
     expect(new Set(evidence).size).toBe(58);

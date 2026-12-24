@@ -348,7 +348,7 @@ const TETE_ROUTES: TheatreMapDef['routes'] = [
 
 const TETE_ANNOTATIONS: TheatreMapAnnotation[] = [
   { x: 120, y: 170, text: 'ZÂMBIA', kind: 'pais', anchor: 'middle' },
-  { x: 770, y: 280, text: 'MALAWI', kind: 'pais', rotate: 82, anchor: 'middle', size: 'sm' },
+  { x: 770, y: 240, text: 'MALAWI', kind: 'pais', rotate: 82, anchor: 'middle', size: 'sm' },
   { x: 570, y: 606, text: 'RODÉSIA', kind: 'pais', anchor: 'middle' },
   { x: 470, y: 352, text: 'RIO ZAMBEZE', kind: 'rio', rotate: 40, anchor: 'middle', size: 'sm' },
   { x: 212, y: 336, text: 'CAHORA BASSA', kind: 'agua', rotate: 4, anchor: 'middle', size: 'sm' },

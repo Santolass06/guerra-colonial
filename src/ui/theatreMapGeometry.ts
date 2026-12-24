@@ -1,13 +1,19 @@
 import type {
   OperationCallout,
+  TheatreMapAnnotation,
   TheatreMapCorner,
   TheatreMapDef,
   TheatreMapPoint,
   TheatreMapRoute,
 } from '../sim/theatre';
 import { clampTheatreZoom } from './theatreZoom';
+import { hasText } from '../sim/types';
 
 export type TheatreMapLang = 'pt' | 'en';
+
+export function theatreCalloutTextInLang(callout: OperationCallout, lang: TheatreMapLang): string {
+  return lang === 'en' && hasText(callout.textEn) ? callout.textEn : callout.textPt;
+}
 
 export type LabelAnchor = 'start' | 'middle' | 'end';
 
@@ -90,6 +96,67 @@ export function routeMidpoint(
   return null;
 }
 
+export interface MapTargetHit {
+  kind: 'point' | 'route';
+  id: string;
+  distance: number;
+}
+
+interface MapHitPoint {
+  id: string;
+  x: number;
+  y: number;
+}
+
+interface MapHitRoute {
+  id: string;
+  points: readonly { x: number; y: number }[];
+}
+
+function distanceToSegment(x: number, y: number, a: { x: number; y: number }, b: { x: number; y: number }): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const lengthSquared = dx * dx + dy * dy;
+  const t = lengthSquared === 0
+    ? 0
+    : Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / lengthSquared));
+  return Math.hypot(x - (a.x + t * dx), y - (a.y + t * dy));
+}
+
+export const POINT_HIT_PRIORITY_BIAS_PX = 4;
+
+export function mapTargetAtPosition(
+  points: readonly MapHitPoint[],
+  routes: readonly MapHitRoute[],
+  x: number,
+  y: number,
+  maxDistance: number,
+  pointPriorityBias: number = POINT_HIT_PRIORITY_BIAS_PX,
+): MapTargetHit | null {
+  let bestPoint: MapTargetHit | null = null;
+  let bestRoute: MapTargetHit | null = null;
+  for (const point of points) {
+    const distance = Math.hypot(x - point.x, y - point.y);
+    if (distance <= maxDistance && (bestPoint === null || distance < bestPoint.distance)) {
+      bestPoint = { kind: 'point', id: point.id, distance };
+    }
+  }
+  for (const route of routes) {
+    const distances = route.points.length === 1
+      ? [Math.hypot(x - route.points[0].x, y - route.points[0].y)]
+      : route.points.slice(0, -1).map((a, index) => distanceToSegment(x, y, a, route.points[index + 1]));
+    for (const distance of distances) {
+      if (distance <= maxDistance && (bestRoute === null || distance < bestRoute.distance)) {
+        bestRoute = { kind: 'route', id: route.id, distance };
+      }
+    }
+  }
+  if (bestPoint && bestRoute) {
+    return bestPoint.distance <= bestRoute.distance + pointPriorityBias ? bestPoint : bestRoute;
+  }
+  return bestPoint ?? bestRoute;
+}
+
 export const labelFontSize = (p: TheatreMapPoint): number => {
   const pr = p.labelPriority ?? 2;
   return pr === 1 ? 25 : pr === 2 ? 23 : 21;
@@ -130,6 +197,40 @@ export interface LayoutCalloutsOptions {
   labelPlacements?: readonly LabelPlacement[];
 }
 
+export function annotationObstacleRect(a: TheatreMapAnnotation): WeightedRect {
+  const size = a.kind === 'pais' ? 27 : a.size === 'md' ? 22 : a.size === 'sm' ? 17.5 : 20;
+  const w = a.text.length * size * (a.kind === 'pais' ? 0.85 : 0.62);
+  const h = size * 1.4;
+  const anchor = a.anchor ?? 'middle';
+  const x = anchor === 'start' ? a.x : anchor === 'end' ? a.x - w : a.x - w / 2;
+  const weight = a.kind === 'pais' ? 0.9 : 1.4;
+  if (!a.rotate) return { x, y: a.y - h, w, h, weight };
+  const radians = (a.rotate * Math.PI) / 180;
+  const cos = Math.cos(radians);
+  const sin = Math.sin(radians);
+  const corners = [
+    [x, a.y - h],
+    [x + w, a.y - h],
+    [x + w, a.y],
+    [x, a.y],
+  ].map(([px, py]) => {
+    const dx = px - a.x;
+    const dy = py - a.y;
+    return { x: a.x + dx * cos - dy * sin, y: a.y + dx * sin + dy * cos };
+  });
+  const xs = corners.map((point) => point.x);
+  const ys = corners.map((point) => point.y);
+  const minX = Math.min(...xs);
+  const minY = Math.min(...ys);
+  return {
+    x: minX,
+    y: minY,
+    w: Math.max(...xs) - minX,
+    h: Math.max(...ys) - minY,
+    weight,
+  };
+}
+
 export function layoutCallouts(
   map: TheatreMapDef,
   callouts: OperationCallout[],
@@ -144,17 +245,7 @@ export function layoutCallouts(
         ...labelRect(p),
         weight: (p.labelPriority ?? 2) === 1 ? 2.4 : (p.labelPriority ?? 2) === 2 ? 1.3 : 0.55,
       }));
-  const annotationObstacles: WeightedRect[] = (map.annotations ?? []).map((a) => {
-    const size = a.kind === 'pais' ? 27 : a.size === 'md' ? 22 : a.size === 'sm' ? 17.5 : 20;
-    const w = a.text.length * size * (a.kind === 'pais' ? 0.75 : 0.48);
-    const h = size * 1.2;
-    if (a.rotate) {
-      return { x: a.x - h / 2, y: a.y - w / 2, w: h * 1.2, h: w, weight: 0.6 };
-    }
-    const anchor = a.anchor ?? 'middle';
-    const x = anchor === 'start' ? a.x : anchor === 'end' ? a.x - w : a.x - w / 2;
-    return { x, y: a.y - size, w, h, weight: a.kind === 'pais' ? 0.9 : 1.4 };
-  });
+  const annotationObstacles: WeightedRect[] = (map.annotations ?? []).map(annotationObstacleRect);
   const placedRects: WeightedRect[] = [];
   const out: PlacedCallout[] = [];
   const area = options.viewport ? cameraSafeArea(options.viewport) : SAFE;
@@ -170,7 +261,7 @@ export function layoutCallouts(
     }
     if (!target) return;
     if (targetBounds && !rectContainsPoint(targetBounds, target)) return;
-    const text = lang === 'en' ? callout.textEn : callout.textPt;
+    const text = theatreCalloutTextInLang(callout, lang);
     const lines = wrapText(text, CALLOUT_MAX_CHARS);
     const h = 44 + lines.length * 21 + 6;
     const candidates: Rect[] = [];
@@ -183,9 +274,14 @@ export function layoutCallouts(
         candidates.push({ x, y, w: CALLOUT_W, h });
       }
     }
+    const blockers = [...reserved, ...labelObstacles, ...annotationObstacles, ...placedRects];
+    const clearCandidates = candidates.filter(
+      (rect) => !blockers.some((obstacle) => overlapArea(rect, obstacle) > 0),
+    );
+    const viableCandidates = clearCandidates.length > 0 ? clearCandidates : candidates;
     let best: Rect | null = null;
     let bestScore = Infinity;
-    for (const rect of candidates) {
+    for (const rect of viableCandidates) {
       let score = 0;
       const cx = rect.x + rect.w / 2;
       const cy = rect.y + rect.h / 2;
@@ -305,6 +401,7 @@ export interface PlaceLabelsOptions {
   bounds?: Rect;
   pointBounds?: Rect;
   obstacles?: readonly Rect[];
+  hardObstacles?: readonly Rect[];
 }
 
 const LABEL_CANDIDATES: readonly (readonly [number, number, LabelAnchor])[] = [
@@ -327,6 +424,12 @@ const LABEL_CANDIDATES: readonly (readonly [number, number, LabelAnchor])[] = [
   [24, -40, 'start'],
   [-24, -40, 'end'],
   [0, -40, 'middle'],
+  [48, 4, 'start'],
+  [-48, 4, 'end'],
+  [48, -12, 'start'],
+  [-48, -12, 'end'],
+  [0, 96, 'middle'],
+  [0, -64, 'middle'],
 ];
 
 export function placeLabels(
@@ -335,6 +438,7 @@ export function placeLabels(
 ): LabelPlacement[] {
   const bounds = options.bounds ?? WORLD_RECT;
   const obstacles = options.obstacles ?? [];
+  const hardObstacles = options.hardObstacles ?? [];
   const symbols = points.map(pointSymbolRect);
   const placed: Rect[] = [];
   const out: LabelPlacement[] = [];
@@ -348,11 +452,17 @@ export function placeLabels(
       if (c[0] === prefDx && c[1] === prefDy && c[2] === prefAnchor) continue;
       candidates.push([c[0], c[1], c[2]]);
     }
+    const candidateRects = candidates.flatMap(([dx, dy, anchor]) => {
+      const rect = labelRectFor(p, dx, dy, anchor);
+      return rectContainsRect(bounds, rect) ? [{ dx, dy, anchor, rect }] : [];
+    });
+    const hasClearCandidate = candidateRects.some(
+      ({ rect }) => !hardObstacles.some((obstacle) => overlapArea(rect, obstacle) > 0),
+    );
     let best: LabelPlacement | null = null;
     let bestScore = Infinity;
-    for (const [dx, dy, anchor] of candidates) {
-      const rect = labelRectFor(p, dx, dy, anchor);
-      if (!rectContainsRect(bounds, rect)) continue;
+    for (const { dx, dy, anchor, rect } of candidateRects) {
+      if (hasClearCandidate && hardObstacles.some((obstacle) => overlapArea(rect, obstacle) > 0)) continue;
       let score = Math.abs(dx - prefDx) + Math.abs(dy - prefDy) + (anchor === prefAnchor ? 0 : 6);
       for (const other of placed) score += overlapArea(rect, other) * 40;
       for (let s = 0; s < symbols.length; s++) {
@@ -370,6 +480,121 @@ export function placeLabels(
     }
   });
   return out;
+}
+
+export const FURNITURE_SWITCH_PENALTY = 100;
+
+export interface FurnitureLayoutRequest {
+  preferredCartoucheCorner: TheatreMapCorner;
+  preferredStampCorner: TheatreMapCorner;
+  cartoucheWidth: number;
+  cartoucheHeight: number;
+  stampWidth: number;
+  stampHeight: number;
+  hasStamp: boolean;
+  inset?: Rect;
+  points: readonly TheatreMapPoint[];
+  labeledPoints: readonly TheatreMapPoint[];
+  annotations: readonly TheatreMapAnnotation[];
+}
+
+export interface FurnitureLayoutResult {
+  cartoucheCorner: TheatreMapCorner;
+  stampCorner: TheatreMapCorner;
+  cartoucheRect: Rect;
+  stampRect: Rect;
+  furnitureRoot: WeightedRect[];
+  reservedRoot: WeightedRect[];
+  placements: LabelPlacement[];
+  score: number;
+}
+
+const cornerChoices = (preferred: TheatreMapCorner): TheatreMapCorner[] =>
+  ([preferred, 'tl', 'tr', 'bl', 'br'] as TheatreMapCorner[]).filter(
+    (corner, index, all) => all.indexOf(corner) === index,
+  );
+
+export function layoutFurnitureAndLabels(request: FurnitureLayoutRequest): FurnitureLayoutResult {
+  const {
+    preferredCartoucheCorner,
+    preferredStampCorner,
+    cartoucheWidth,
+    cartoucheHeight,
+    stampWidth,
+    stampHeight,
+    hasStamp,
+    inset,
+    points,
+    labeledPoints,
+    annotations,
+  } = request;
+  const labeledIds = new Set(labeledPoints.map((point) => point.id));
+  const labeledById = new Map(labeledPoints.map((point) => [point.id, point]));
+  const insetObstacles: WeightedRect[] = inset ? [{ ...inset, weight: 1 }] : [];
+  const annotationObstacles = annotations.map(annotationObstacleRect);
+  const cartoucheCorners = cornerChoices(preferredCartoucheCorner);
+  const stampCorners = hasStamp ? cornerChoices(preferredStampCorner) : [preferredStampCorner];
+  let best: FurnitureLayoutResult | null = null;
+  for (const cartoucheCorner of cartoucheCorners) {
+    const cartoucheRect = cornerRect(cartoucheCorner, cartoucheWidth, cartoucheHeight);
+    for (const stampCorner of stampCorners) {
+      const stampRect = cornerRect(stampCorner, stampWidth, stampHeight);
+      const furnitureRoot: WeightedRect[] = [{ ...cartoucheRect, weight: 1 }];
+      if (hasStamp) {
+        furnitureRoot.push({
+          x: stampRect.x - 12,
+          y: stampRect.y - 20,
+          w: stampWidth + 24,
+          h: stampHeight + 40,
+          weight: 1,
+        });
+      }
+      const reservedRoot = [...furnitureRoot, ...insetObstacles];
+      const obstacles = [
+        ...points.filter((point) => !labeledIds.has(point.id)).map(pointSymbolRect),
+        ...reservedRoot,
+      ];
+      const placements = placeLabels(labeledPoints, {
+        bounds: SAFE,
+        pointBounds: WORLD_RECT,
+        obstacles,
+        hardObstacles: furnitureRoot,
+      });
+      let score =
+        (cartoucheCorner === preferredCartoucheCorner ? 0 : FURNITURE_SWITCH_PENALTY) +
+        (stampCorner === preferredStampCorner ? 0 : FURNITURE_SWITCH_PENALTY);
+      for (const placement of placements) {
+        const point = labeledById.get(placement.pointId);
+        if (point) {
+          score +=
+            Math.abs(placement.dx - (point.labelDx ?? 12)) +
+            Math.abs(placement.dy - (point.labelDy ?? 4)) +
+            (placement.anchor === (point.labelAnchor ?? 'start') ? 0 : 6);
+        }
+        for (const furniture of furnitureRoot) score += overlapArea(placement.rect, furniture) * 30;
+      }
+      for (const point of points) {
+        for (const furniture of furnitureRoot) score += overlapArea(pointSymbolRect(point), furniture) * 4;
+      }
+      for (const annotation of annotationObstacles) {
+        for (const furniture of furnitureRoot) score += overlapArea(annotation, furniture) * annotation.weight * 10;
+      }
+      if (best === null || score < best.score) {
+        best = {
+          cartoucheCorner,
+          stampCorner,
+          cartoucheRect,
+          stampRect,
+          furnitureRoot,
+          reservedRoot,
+          placements,
+          score,
+        };
+      }
+    }
+  }
+  if (!best) throw new Error('furniture layout has no corner candidates');
+  return best;
 }
 
 export interface FocusViewBoxOptions {

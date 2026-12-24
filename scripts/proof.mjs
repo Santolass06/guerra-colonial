@@ -635,6 +635,69 @@ async function main() {
     return { ...result, annotation };
   };
 
+  const mapPlacementProofOn = (p, selector, expectedText) =>
+    p.evaluate(({ target, expected }) => {
+      const root = document.querySelector(target);
+      const visible = (el) => {
+        const style = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        return style.display !== 'none' && style.visibility === 'visible' && Number(style.opacity) > 0 && rect.width > 0 && rect.height > 0;
+      };
+      const labels = [...(root?.querySelectorAll('.theatre-point-label, .theatre-annotation') ?? [])]
+        .filter(visible)
+        .map((el) => ({ text: el.textContent?.trim() ?? '', rect: el.getBoundingClientRect() }));
+      const occluders = [...(root?.querySelectorAll('.theatre-cartouche-bg, .theatre-stamp-bg, .theatre-callout-bg') ?? [])]
+        .filter(visible)
+        .map((el) => ({
+          class: el.getAttribute('class') ?? '',
+          target: el.closest('[data-callout-target]')?.getAttribute('data-callout-target') ?? '',
+          rect: el.getBoundingClientRect(),
+        }));
+      const overlaps = [];
+      for (const label of labels) {
+        for (const occluder of occluders) {
+          const width = Math.max(0, Math.min(label.rect.right, occluder.rect.right) - Math.max(label.rect.left, occluder.rect.left));
+          const height = Math.max(0, Math.min(label.rect.bottom, occluder.rect.bottom) - Math.max(label.rect.top, occluder.rect.top));
+          const area = width * height;
+          if (area > 0.5) overlaps.push({ text: label.text, class: occluder.class, target: occluder.target, area });
+        }
+      }
+      return {
+        camera: root?.querySelector('.theatre-map-content')?.getAttribute('viewBox') ?? '',
+        readout: document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() ?? '',
+        labels: labels.length,
+        expectedVisible: labels.some((label) => label.text === expected),
+        overlaps,
+      };
+    }, { target: selector, expected: expectedText });
+
+  const checkMapPlacementOn = async (p, selector, expectedText, label) => {
+    await p.locator(selector).scrollIntoViewIfNeeded();
+    await p.evaluate(() => document.fonts.ready.then(() => true));
+    const results = [];
+    const measure = async (name, target, requireExpected) => {
+      const result = await mapPlacementProofOn(p, target, expectedText);
+      if (result.labels === 0) throw new Error(`map placement has no visible labels@${label}/${name}`);
+      if (requireExpected && !result.expectedVisible) throw new Error(`map placement target missing@${label}/${name}: ${expectedText}`);
+      if (result.overlaps.length > 0) throw new Error(`map label occlusion@${label}/${name}: ${JSON.stringify(result.overlaps)}`);
+      results.push({ name, ...result });
+    };
+    await measure('inline100', selector, true);
+    for (const zoom of [125, 150, 175, 200]) {
+      await p.locator('[data-testid="theatre-zoom-in"]').click();
+      await p.waitForFunction((expected) => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === `${expected}%`, zoom);
+      await measure(`inline${zoom}`, selector, false);
+    }
+    await p.locator('[data-testid="theatre-zoom-reset"]').click();
+    await p.waitForFunction(() => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '100%');
+    await p.locator('[data-testid="theatre-map-expand"]').click();
+    await p.waitForSelector('[data-testid="theatre-map-expanded"]');
+    await measure('expanded100', '[data-testid="theatre-map-expanded"]', true);
+    await p.locator('[data-testid="theatre-map-close"]').click();
+    await p.waitForSelector('[data-testid="theatre-map-dialog"]', { state: 'detached' });
+    log.push(`map label placement ok@${label}: ${JSON.stringify(results)}`);
+  };
+
   const checkGreyscaleMapOn = async (p, { filterSelector, mapSelector, legendSelector, captureName, kind }) => {
     const filterRoot = p.locator(filterSelector);
     await filterRoot.waitFor({ state: 'visible' });
@@ -2117,6 +2180,190 @@ async function main() {
     }
   };
 
+  const readMapGeometryOn = async (p, testId = 'theatre-map') => {
+    await p.evaluate(({ mapTestId, timeout }) => new Promise((resolve, reject) => {
+      const started = performance.now();
+      let previous = null;
+      const frame = () => {
+        const svg = document.querySelector(`[data-testid="${mapTestId}"] svg.theatre-map-svg`);
+        const ctm = svg?.getScreenCTM();
+        const rect = svg?.getBoundingClientRect();
+        const current = ctm && rect
+          ? [ctm.a, ctm.b, ctm.c, ctm.d, ctm.e, ctm.f, rect.left, rect.top, rect.width, rect.height]
+          : null;
+        if (current && previous && current.every((value, index) => Math.abs(value - previous[index]) < 0.05)) {
+          resolve(true);
+          return;
+        }
+        previous = current;
+        if (performance.now() - started > timeout) {
+          reject(new Error('map geometry did not stabilise for ' + mapTestId));
+          return;
+        }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }), { mapTestId: testId, timeout: CAPTURE_CONDITION_TIMEOUT });
+    return p.evaluate((mapTestId) => {
+      const root = document.querySelector(`[data-testid="${mapTestId}"]`);
+      const svg = root?.querySelector('svg.theatre-map-svg');
+      const ctm = svg?.getScreenCTM();
+      if (!root || !svg || !ctm) return null;
+      const project = (x, y, matrix = ctm) => {
+        const point = new DOMPoint(x, y).matrixTransform(matrix);
+        return { x: point.x, y: point.y };
+      };
+      const points = [...root.querySelectorAll('[data-map-point]')].flatMap((group) => {
+        const x = Number(group.getAttribute('data-map-x'));
+        const y = Number(group.getAttribute('data-map-y'));
+        const id = group.getAttribute('data-map-point') ?? '';
+        return id && Number.isFinite(x) && Number.isFinite(y) ? [{ id, ...project(x, y) }] : [];
+      });
+      const routes = [...root.querySelectorAll('polyline[data-map-route]')].flatMap((polyline) => {
+        const matrix = polyline.getScreenCTM();
+        if (!matrix) return [];
+        const vertices = (polyline.getAttribute('points') ?? '').trim().split(/\s+/).flatMap((pair) => {
+          const [x, y] = pair.split(',').map(Number);
+          return Number.isFinite(x) && Number.isFinite(y) ? [project(x, y, matrix)] : [];
+        });
+        const id = polyline.getAttribute('data-map-route') ?? '';
+        return id && vertices.length > 1 ? [{ id, points: vertices }] : [];
+      });
+      const region = root.closest('[data-map-region]')?.getBoundingClientRect();
+      const svgRect = svg.getBoundingClientRect();
+      let visible = {
+        left: Math.max(0, svgRect.left),
+        top: Math.max(0, svgRect.top),
+        right: Math.min(innerWidth, svgRect.right),
+        bottom: Math.min(innerHeight, svgRect.bottom),
+      };
+      for (let el = svg.parentElement; el && el !== document.body; el = el.parentElement) {
+        const style = getComputedStyle(el);
+        if (style.overflowX === 'visible' && style.overflowY === 'visible') continue;
+        const rect = el.getBoundingClientRect();
+        visible = {
+          left: Math.max(visible.left, rect.left),
+          top: Math.max(visible.top, rect.top),
+          right: Math.min(visible.right, rect.right),
+          bottom: Math.min(visible.bottom, rect.bottom),
+        };
+      }
+      return {
+        testId: mapTestId,
+        points,
+        routes,
+        region: region ? { left: region.left, right: region.right, top: region.top, bottom: region.bottom } : null,
+        svgRect: { left: svgRect.left, right: svgRect.right, top: svgRect.top, bottom: svgRect.bottom },
+        visibleRect: visible,
+        camera: root.querySelector('.theatre-map-content')?.getAttribute('viewBox') ?? '',
+      };
+    }, testId);
+  };
+
+  const mapTargetCandidates = (geometry, x, y, radius = 22) => {
+    const candidates = [];
+    const consider = (kind, id, distance) => {
+      if (distance <= radius) candidates.push({ kind, id, distance });
+    };
+    const segmentDistance = (a, b) => {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const lengthSquared = dx * dx + dy * dy;
+      const t = lengthSquared === 0 ? 0 : Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / lengthSquared));
+      return Math.hypot(x - (a.x + t * dx), y - (a.y + t * dy));
+    };
+    for (const point of geometry.points) consider('point', point.id, Math.hypot(x - point.x, y - point.y));
+    for (const route of geometry.routes) {
+      for (let index = 0; index < route.points.length - 1; index += 1) {
+        consider('route', route.id, segmentDistance(route.points[index], route.points[index + 1]));
+      }
+    }
+    return candidates.sort((a, b) => a.distance - b.distance);
+  };
+
+  const POINT_HIT_PRIORITY_BIAS_PX = 4;
+
+  const mapClickProbe = (geometry, x, y, radius = 22) => {
+    const candidates = mapTargetCandidates(geometry, x, y, radius);
+    const points = candidates.filter((candidate) => candidate.kind === 'point');
+    const routes = candidates.filter((candidate) => candidate.kind === 'route');
+    const point = points[0] ?? null;
+    const route = routes[0] ?? null;
+    let expected = point ?? route;
+    let margin = Infinity;
+    if (point && route) {
+      if (point.distance <= route.distance + POINT_HIT_PRIORITY_BIAS_PX) {
+        expected = point;
+        margin = route.distance + POINT_HIT_PRIORITY_BIAS_PX - point.distance;
+      } else {
+        expected = route;
+        margin = point.distance - route.distance - POINT_HIT_PRIORITY_BIAS_PX;
+      }
+    }
+    const sameKindRunnerUp = expected?.kind === 'point' ? points[1] : routes[1];
+    if (expected && sameKindRunnerUp) margin = Math.min(margin, sameKindRunnerUp.distance - expected.distance);
+    return { expected, margin, ambiguous: Boolean(expected && margin < 0.05) };
+  };
+
+  const expectedMapTarget = (geometry, x, y, radius = 22) => mapClickProbe(geometry, x, y, radius).expected;
+
+  const mapRouteFractionPoint = (route, fraction) => {
+    const lengths = route.points.slice(0, -1).map((point, index) => {
+      const next = route.points[index + 1];
+      return Math.hypot(next.x - point.x, next.y - point.y);
+    });
+    const total = lengths.reduce((sum, length) => sum + length, 0);
+    let remaining = total * fraction;
+    for (let index = 0; index < lengths.length; index += 1) {
+      if (remaining <= lengths[index] || index === lengths.length - 1) {
+        const a = route.points[index];
+        const b = route.points[index + 1];
+        const t = lengths[index] === 0 ? 0 : Math.max(0, Math.min(1, remaining / lengths[index]));
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+      }
+      remaining -= lengths[index];
+    }
+    return null;
+  };
+
+  const clickMapExpectationOn = async (p, geometry, x, y, view = 'inline', close = true) => {
+    const quantizedX = Math.fround(x);
+    const quantizedY = Math.fround(y);
+    const { expected, margin, ambiguous } = mapClickProbe(geometry, quantizedX, quantizedY);
+    if (!expected) throw new Error('proof click has no expected map target: ' + JSON.stringify({ x: quantizedX, y: quantizedY, view }));
+    if (ambiguous) {
+      throw new Error('ambiguous theatre proof click: ' + JSON.stringify({ x: quantizedX, y: quantizedY, view, expected, margin }));
+    }
+    const clip = geometry.visibleRect;
+    if (clip && (quantizedX < clip.left || quantizedX > clip.right || quantizedY < clip.top || quantizedY > clip.bottom)) {
+      throw new Error('proof click outside visible map clip: ' + JSON.stringify({ x: quantizedX, y: quantizedY, view, clip }));
+    }
+    x = quantizedX;
+    y = quantizedY;
+    const mapTestId = view === 'expanded' ? 'theatre-map-expanded' : 'theatre-map';
+    const before = await p.evaluate((testId) =>
+      document.querySelector(`[data-testid="${testId}"] .theatre-map-content`)?.getAttribute('viewBox') ?? '', mapTestId);
+    await p.mouse.click(x, y);
+    await p.waitForSelector(`[data-testid="theatre-map-selection-${view}"]`);
+    const actual = await p.evaluate(({ viewName, testId }) => {
+      const inspector = document.querySelector(`[data-testid="theatre-map-inspector-${viewName}"]`);
+      const pressed = inspector?.querySelector('[aria-pressed="true"]');
+      return {
+        kind: pressed?.hasAttribute('data-map-inspect-point') ? 'point' : pressed?.hasAttribute('data-map-inspect-route') ? 'route' : '',
+        id: pressed?.getAttribute('data-map-inspect-point') ?? pressed?.getAttribute('data-map-inspect-route') ?? '',
+        camera: document.querySelector(`[data-testid="${testId}"] .theatre-map-content`)?.getAttribute('viewBox') ?? '',
+      };
+    }, { viewName: view, testId: mapTestId });
+    if (actual.kind !== expected.kind || actual.id !== expected.id || actual.camera !== before) {
+      throw new Error('theatre geometric click mismatch: ' + JSON.stringify({ expected, actual, before, x, y, view }));
+    }
+    if (close) {
+      await p.keyboard.press('Escape');
+      await p.waitForSelector(`[data-testid="theatre-map-selection-${view}"]`, { state: 'detached' });
+    }
+    return expected;
+  };
+
   const exerciseMobileTheatreMaps = async () => {
     if (theatrePacing.mobileMaps) return;
     await page.waitForSelector('.theatre-screen');
@@ -2127,6 +2374,7 @@ async function main() {
         viewport: { width: 390, height: 844 },
         locale: 'pt-PT',
         deviceScaleFactor: 1,
+        hasTouch: true,
         storageState,
       });
       await mobileContext.addInitScript(({ fontScale }) => {
@@ -2169,6 +2417,11 @@ async function main() {
             viewport: { width: innerWidth, height: innerHeight },
             legendOverflowY: legend ? getComputedStyle(legend).overflowY : '',
             legendTabIndex: legend?.getAttribute('tabindex') ?? '',
+            inspectorButton: (() => {
+              const button = dialog?.querySelector('[data-map-inspect-point]');
+              const rect = button?.getBoundingClientRect();
+              return rect ? { width: rect.width, height: rect.height } : null;
+            })(),
             rootInset: Boolean(root?.querySelector(':scope > .theatre-inset')),
             nestedInset: Boolean(nested?.querySelector('.theatre-inset')),
           };
@@ -2182,18 +2435,85 @@ async function main() {
           r.height < 44 || h.scrollWidth > h.clientWidth + 1 ||
           metrics.dialogScrollWidth > metrics.dialogClientWidth + 1 ||
           metrics.legendOverflowY !== 'auto' || metrics.legendTabIndex !== '0' ||
+          !metrics.inspectorButton || metrics.inspectorButton.height < 44 ||
           !metrics.rootInset || metrics.nestedInset
         ) {
           throw new Error(`mobile theatre map ${test.label} failed: ` + JSON.stringify({ metrics, brokenWords }));
         }
+        const mobileInspectorButton = mobilePage.locator('[data-testid="theatre-map-dialog"] [data-map-inspect-point]').first();
+        await mobileInspectorButton.focus();
+        await mobilePage.keyboard.press('Enter');
+        await mobilePage.waitForSelector('[data-testid="theatre-map-selection-expanded"]');
+        const mobileInspectionOverflow = await mobilePage.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+        if (mobileInspectionOverflow) throw new Error(`mobile theatre inspection overflowed at ${test.label}`);
         await shotOn(mobilePage, `71a-theatre-map-mobile-${test.label}`);
-        results.push({ fontScale: test.fontScale, metrics, brokenWords });
+        await mobilePage.keyboard.press('Escape');
+        await mobilePage.waitForSelector('[data-testid="theatre-map-selection-expanded"]', { state: 'detached' });
+        if ((await mobilePage.locator('[data-testid="theatre-map-dialog"]').count()) !== 1) {
+          throw new Error(`mobile theatre Escape closed the dialog before details at ${test.label}`);
+        }
+        await mobilePage.keyboard.press('Escape');
+        await mobilePage.waitForSelector('[data-testid="theatre-map-dialog"]', { state: 'detached' });
+        await mobilePage.locator('.theatre-map-inspector-links summary').click();
+        await mobilePage.locator('[data-testid="theatre-map-scroll"]').scrollIntoViewIfNeeded();
+        const inlineMobile = await mobilePage.evaluate(() => {
+          const inspector = document.querySelector('[data-testid="theatre-map-inspector-inline"]');
+          const button = inspector?.querySelector('[data-map-inspect-point]');
+          const rect = button?.getBoundingClientRect();
+          const region = document.querySelector('[data-testid="theatre-map-scroll"]');
+          return {
+            documentOverflow: document.documentElement.scrollWidth > innerWidth + 1,
+            inspectorOverflow: inspector ? inspector.scrollWidth > inspector.clientWidth + 1 : true,
+            buttonHeight: rect?.height ?? 0,
+            touchAction: region ? getComputedStyle(region).touchAction : '',
+          };
+        });
+        const mobileGeometry = await readMapGeometryOn(mobilePage);
+        if (!mobileGeometry || mobileGeometry.points.length === 0) {
+          throw new Error(`mobile drawn geometry missing at ${test.label}`);
+        }
+        const bounds = mobileGeometry.svgRect;
+        const inside = (x, y) => x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom;
+        for (const point of mobileGeometry.points) {
+          if (!inside(point.x, point.y)) throw new Error(`mobile drawn point outside SVG at ${test.label}: ` + point.id);
+        }
+        const positions = mobileGeometry.points.flatMap((point) => [
+          { x: point.x, y: point.y },
+          { x: point.x - 20, y: point.y },
+          { x: point.x + 20, y: point.y },
+          { x: point.x, y: point.y - 20 },
+          { x: point.x, y: point.y + 20 },
+        ]).filter((position) => inside(position.x, position.y)).filter((position) => {
+          const probe = mapClickProbe(mobileGeometry, Math.fround(position.x), Math.fround(position.y));
+          return probe.expected && !probe.ambiguous;
+        });
+        const ambiguousCenters = mobileGeometry.points.filter((point) => {
+          if (!inside(point.x, point.y)) return false;
+          const probe = mapClickProbe(mobileGeometry, Math.fround(point.x), Math.fround(point.y));
+          return !probe.expected || probe.ambiguous;
+        });
+        if (ambiguousCenters.length > 0) {
+          throw new Error(`mobile ambiguous point centre at ${test.label}: ` + JSON.stringify(ambiguousCenters.map((point) => point.id)));
+        }
+        let checkedClicks = 0;
+        for (const position of positions) {
+          await clickMapExpectationOn(mobilePage, mobileGeometry, position.x, position.y);
+          checkedClicks += 1;
+        }
+        const finalOverflow = await mobilePage.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+        if (
+          inlineMobile.documentOverflow || inlineMobile.inspectorOverflow || inlineMobile.buttonHeight < 44 ||
+          inlineMobile.touchAction !== 'pan-y' || finalOverflow || checkedClicks !== positions.length || checkedClicks === 0
+        ) {
+          throw new Error(`mobile inline theatre inspector failed at ${test.label}: ` + JSON.stringify({ inlineMobile, finalOverflow, checkedClicks, positionCount: positions.length }));
+        }
+        results.push({ fontScale: test.fontScale, metrics, brokenWords, inspection: true, inlineMobile: { ...inlineMobile, checkedClicks, positionCount: positions.length, finalOverflow } });
       } finally {
         await mobileContext.close();
       }
     }
     theatrePacing.mobileMaps = results;
-    log.push('mobile theatre maps ok at 132%/200%: close visible and hit-testable, no overflow or split words, root inset and scrollable legend preserved');
+    log.push('mobile theatre maps ok at 132%/200%: close visible and hit-testable, inspector buttons >=44px, drawn-geometry clicks at every point centre and unambiguous +/-20px offsets match independent nearest-target calculations, coarse pan-y, no overflow or split words, root inset and scrollable legend preserved');
   };
 
   const THEATRE_CAPTURE_BY_TITLE = {
@@ -2251,6 +2571,7 @@ async function main() {
       }
       const zoomAtCue = (await page.locator('[data-testid="theatre-zoom-readout"]').innerText()).trim();
       if (zoomAtCue !== '100%') throw new Error('theatre zoom did not start/reset at 100% on cue: ' + zoomAtCue);
+      await page.waitForFunction(() => !document.querySelector('[data-testid="theatre-map-selection-inline"]'));
       const theatreCue = await page.evaluate(() => {
         const screen = document.querySelector('.theatre-screen');
         const map = screen?.querySelector('[data-testid="theatre-map"]');
@@ -2273,6 +2594,21 @@ async function main() {
       }
       if (/research\/|\.md\b/.test(theatreCue.sourceRef)) {
         throw new Error('theatre callout exposes internal dossier path on ' + title + ': ' + theatreCue.sourceRef);
+      }
+      if (title === 'Patrulhas — as bolanhas e o Cacheu') {
+        await checkMapPlacementOn(page, '[data-testid="theatre-map"]', 'Cacheu', 'guine_bolanhas');
+        await page.locator('[data-testid="theatre-map-scroll"]').scrollIntoViewIfNeeded();
+        const cacheuGeometry = await readMapGeometryOn(page);
+        const cacheuPoint = cacheuGeometry?.points.find((point) => point.id === 'cacheu');
+        if (!cacheuGeometry || !cacheuPoint) throw new Error('theatre Cacheu drawn point missing');
+        const cacheuExpected = await clickMapExpectationOn(page, cacheuGeometry, cacheuPoint.x, cacheuPoint.y);
+        if (cacheuExpected.kind !== 'point' || cacheuExpected.id !== 'cacheu') {
+          throw new Error('theatre Cacheu cartouche regression: ' + JSON.stringify(cacheuExpected));
+        }
+        log.push('theatre Cacheu/cartouche regression ok: decorative layers do not swallow the drawn-point click and camera stays fixed');
+      }
+      if (captureName === '71m-scene-tete-frente') {
+        await checkMapPlacementOn(page, '[data-testid="theatre-map"]', 'MALAWI', 'tete_frente');
       }
       if (captureName) await shot(captureName);
       if (captureName === '71a-scene-tridente-teatro' || captureName === '71b-scene-tridente-retirada') {
@@ -2341,6 +2677,10 @@ async function main() {
             rootAnnotations: Boolean(root?.querySelector(':scope > .theatre-annotations')),
             rootPoints: Boolean(root?.querySelector(':scope > .theatre-points')),
             rootCallouts: Boolean(root?.querySelector(':scope > .theatre-callout-layer')),
+            decorativePointerEvents: ['.theatre-inset', '.theatre-callout-layer', '.theatre-cartouche', '.theatre-stamp'].every((selector) => {
+              const element = root?.querySelector(selector);
+              return !element || getComputedStyle(element).pointerEvents === 'none';
+            }),
           };
         });
         if (
@@ -2352,7 +2692,8 @@ async function main() {
           !rootStructure.rootInset ||
           !rootStructure.rootAnnotations ||
           !rootStructure.rootPoints ||
-          !rootStructure.rootCallouts
+          !rootStructure.rootCallouts ||
+          !rootStructure.decorativePointerEvents
         ) {
           throw new Error('theatre map root-space annotation structure failed: ' + JSON.stringify(rootStructure));
         }
@@ -2393,9 +2734,10 @@ async function main() {
             tabIndex: region?.getAttribute('tabindex') ?? '',
             description: describedBy ? document.getElementById(describedBy)?.textContent?.trim() ?? '' : '',
             hint: document.querySelector('[data-testid="theatre-map-scroll-hint"]')?.textContent?.trim() ?? '',
+            liveRegion: Boolean(document.querySelector('[data-testid="theatre-map-inspector-inline"] [role="status"][aria-live="polite"]')),
           };
         });
-        if (regionA11y.tabIndex !== '0' || !regionA11y.description || !regionA11y.hint) {
+        if (regionA11y.tabIndex !== '0' || !regionA11y.description || !regionA11y.hint || !regionA11y.liveRegion) {
           throw new Error('theatre map region accessibility failed: ' + JSON.stringify(regionA11y));
         }
         const pins = await page.evaluate(() => {
@@ -2426,6 +2768,96 @@ async function main() {
         if (!initialInsetLabel.text || initialInsetLabel.width <= 0 || initialInsetLabel.height <= 0) {
           throw new Error('theatre inset label missing at default camera: ' + JSON.stringify(initialInsetLabel));
         }
+        const inspectionGeometry = await readMapGeometryOn(page);
+        if (!inspectionGeometry || inspectionGeometry.points.length === 0) {
+          throw new Error('theatre drawn geometry missing for direct inspection');
+        }
+        const inspectionPoint = inspectionGeometry.points[0];
+        await clickMapExpectationOn(page, inspectionGeometry, inspectionPoint.x, inspectionPoint.y, 'inline', false);
+        if ((await page.locator('[data-testid="theatre-map"] .theatre-point-selection').count()) !== 1) {
+          throw new Error('theatre point selection ring missing after geometric click');
+        }
+        await shot('71f-theatre-map-point-inspection', { target: '[data-testid="theatre-map-inspector-inline"]' });
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('[data-testid="theatre-map-selection-inline"]', { state: 'detached' });
+        const routeCandidate = inspectionGeometry.routes.flatMap((route) =>
+          route.points.slice(0, -1).map((a, index) => {
+            const b = route.points[index + 1];
+            return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+          }),
+        ).find((candidate) => {
+          const probe = mapClickProbe(inspectionGeometry, Math.fround(candidate.x), Math.fround(candidate.y));
+          return probe.expected?.kind === 'route' && !probe.ambiguous;
+        });
+        if (!routeCandidate) throw new Error('theatre drawn route segment target missing');
+        await clickMapExpectationOn(page, inspectionGeometry, routeCandidate.x, routeCandidate.y, 'inline', false);
+        if ((await page.locator('[data-testid="theatre-map"] .theatre-route-selection').count()) !== 1) {
+          throw new Error('theatre route selection ring missing after geometric click');
+        }
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('[data-testid="theatre-map-selection-inline"]', { state: 'detached' });
+        const dragInspectionPoint = inspectionPoint;
+        await page.mouse.move(dragInspectionPoint.x, dragInspectionPoint.y);
+        await page.mouse.down();
+        await page.mouse.move(dragInspectionPoint.x + 46, dragInspectionPoint.y + 28, { steps: 6 });
+        await page.mouse.up();
+        await waitForCameraChange(initialCamera);
+        if ((await page.locator('[data-testid="theatre-map-selection-inline"]').count()) !== 0) {
+          throw new Error('theatre drag from a point incorrectly opened selection details');
+        }
+        await zoomResetBtn.click();
+        await waitForCameraReset(initialCamera);
+        const emptyGeometry = await readMapGeometryOn(page);
+        const emptyClip = emptyGeometry?.visibleRect ?? emptyGeometry?.svgRect;
+        let emptySpot = null;
+        if (emptyGeometry && emptyClip) {
+          for (let gy = emptyClip.top + 24; gy <= emptyClip.bottom - 24 && !emptySpot; gy += 24) {
+            for (let gx = emptyClip.left + 24; gx <= emptyClip.right - 24; gx += 24) {
+              if (expectedMapTarget(emptyGeometry, gx, gy)) continue;
+              const insideMap = await page.evaluate(({ x, y }) => {
+                const el = document.elementFromPoint(x, y);
+                return Boolean(el?.closest('[data-testid="theatre-map"]'));
+              }, { x: gx, y: gy });
+              if (insideMap) {
+                emptySpot = { x: gx, y: gy };
+                break;
+              }
+            }
+          }
+        }
+        if (!emptySpot) throw new Error('theatre empty-space click probe missing');
+        await page.mouse.click(emptySpot.x, emptySpot.y);
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))));
+        if ((await page.locator('[data-testid="theatre-map-selection-inline"]').count()) !== 0) {
+          throw new Error('theatre empty-space click incorrectly opened selection details: ' + JSON.stringify(emptySpot));
+        }
+        const inspectorSummary = page.locator('.theatre-map-inspector-links summary');
+        await inspectorSummary.click();
+        const inspectorButton = page.locator('[data-testid="theatre-map-inspector-inline"] [data-map-inspect-point]').first();
+        const inspectorButtonId = await inspectorButton.getAttribute('data-map-inspect-point');
+        await inspectorButton.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForSelector('[data-testid="theatre-map-selection-inline"]');
+        if ((await inspectorButton.getAttribute('aria-pressed')) !== 'true' || (await cameraViewBox()) !== initialCamera) {
+          throw new Error('theatre keyboard point inspection failed for ' + inspectorButtonId);
+        }
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('[data-testid="theatre-map-selection-inline"]', { state: 'detached' });
+        const inspectorFocus = await page.evaluate(() => document.activeElement?.getAttribute('data-map-inspect-point') ?? '');
+        if (inspectorFocus !== inspectorButtonId) {
+          throw new Error('theatre inspection Escape did not restore the invoking button: ' + JSON.stringify({ inspectorFocus, inspectorButtonId }));
+        }
+        await page.keyboard.press('Enter');
+        await page.waitForSelector('[data-testid="theatre-map-selection-inline"]');
+        await inspectorSummary.click();
+        await page.waitForFunction(() => document.querySelector('.theatre-map-inspector-links')?.open === false);
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('[data-testid="theatre-map-selection-inline"]', { state: 'detached' });
+        const hiddenTriggerFocus = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
+        if (hiddenTriggerFocus !== 'theatre-map-scroll') {
+          throw new Error('theatre hidden inspection trigger did not fall back to the map region: ' + hiddenTriggerFocus);
+        }
+        log.push('theatre direct inspection ok: point/route clicks preserve camera, drag does not select, keyboard Enter/Escape, visible/hidden trigger focus restore work');
         await zoomInBtn.click();
         await zoomInBtn.click();
         await page.waitForFunction(
@@ -2544,6 +2976,19 @@ async function main() {
         await page.waitForFunction(
           () => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '175%',
         );
+        const visibleRouteGeometry = await readMapGeometryOn(page);
+        const visibleRoute = visibleRouteGeometry?.routes.find((route) => route.id === 'r_v96_quitexe_nambuangongo');
+        if (!visibleRouteGeometry || !visibleRoute) throw new Error('theatre 175% visible route geometry missing');
+        const routeBounds = visibleRouteGeometry.svgRect;
+        const routePosition = [0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95]
+          .map((fraction) => mapRouteFractionPoint(visibleRoute, fraction))
+          .filter((point) => point && point.x >= routeBounds.left && point.x <= routeBounds.right && point.y >= routeBounds.top && point.y <= routeBounds.bottom)
+          .find((point) => {
+            const probe = mapClickProbe(visibleRouteGeometry, Math.fround(point.x), Math.fround(point.y));
+            return probe.expected?.kind === 'route' && probe.expected.id === visibleRoute.id && !probe.ambiguous;
+          });
+        if (!routePosition) throw new Error('theatre visible route fraction has no clickable segment at 175%');
+        await clickMapExpectationOn(page, visibleRouteGeometry, routePosition.x, routePosition.y);
         await zoomResetBtn.click();
         await waitForCameraReset(initialCamera);
         await zoomInBtn.click();
@@ -2556,6 +3001,18 @@ async function main() {
         if ((await zoomReadout.innerText()).trim() !== '125%') {
           throw new Error('theatre ctrl+wheel changed the map zoom');
         }
+        const zoomInspectionGeometry = await readMapGeometryOn(page);
+        if (!zoomInspectionGeometry || zoomInspectionGeometry.points.length === 0) {
+          throw new Error('theatre 125% drawn geometry missing');
+        }
+        const zoomInspectionPoint = zoomInspectionGeometry.points[0];
+        await clickMapExpectationOn(page, zoomInspectionGeometry, zoomInspectionPoint.x, zoomInspectionPoint.y);
+        const zoomOffset = [[20, 0], [-20, 0], [0, 20], [0, -20]].find(([dx, dy]) => {
+          const probe = mapClickProbe(zoomInspectionGeometry, Math.fround(zoomInspectionPoint.x + dx), Math.fround(zoomInspectionPoint.y + dy));
+          return probe.expected && !probe.ambiguous;
+        });
+        if (!zoomOffset) throw new Error('theatre 125% unambiguous offset click missing');
+        await clickMapExpectationOn(page, zoomInspectionGeometry, zoomInspectionPoint.x + zoomOffset[0], zoomInspectionPoint.y + zoomOffset[1]);
         await zoomResetBtn.click();
         await waitForCameraReset(initialCamera);
         await expandBtn.focus();
@@ -2758,8 +3215,37 @@ async function main() {
           return current === initial && readout === '100%';
         }, inlineCameraAtExpand);
         await shot('71a-theatre-map-short');
+        const clickExpandedDrawnPoint = async (label) => {
+          const geometry = await readMapGeometryOn(page, 'theatre-map-expanded');
+          if (!geometry) throw new Error('theatre expanded drawn geometry missing at ' + label);
+          const bounds = geometry.visibleRect ?? geometry.svgRect;
+          const inside = (x, y) => x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom;
+          const probe = (x, y) => inside(x, y) && mapClickProbe(geometry, Math.fround(x), Math.fround(y));
+          const point = geometry.points.find((candidate) => {
+            const result = probe(candidate.x, candidate.y);
+            return result && result.expected && !result.ambiguous;
+          });
+          if (!point) throw new Error('theatre expanded drawn point missing at ' + label);
+          await clickMapExpectationOn(page, geometry, point.x, point.y, 'expanded');
+          const offset = [[20, 0], [-20, 0], [0, 20], [0, -20]].find(([dx, dy]) => {
+            const result = probe(point.x + dx, point.y + dy);
+            return result && result.expected && !result.ambiguous;
+          });
+          if (!offset) throw new Error('theatre expanded unambiguous offset click missing at ' + label);
+          await clickMapExpectationOn(page, geometry, point.x + offset[0], point.y + offset[1], 'expanded');
+        };
+        await clickExpandedDrawnPoint('1440x600');
+        await page.setViewportSize({ width: 844, height: 390 });
+        await page.waitForFunction(() => {
+          const svg = document.querySelector('[data-testid="theatre-map-expanded"] svg.theatre-map-svg');
+          const rect = svg?.getBoundingClientRect();
+          const cap = innerWidth <= 760 ? 0.5 : 0.62;
+          return rect && rect.height > 0 && rect.height <= innerHeight * cap + 0.5;
+        });
+        await clickExpandedDrawnPoint('844x390');
         await page.setViewportSize({ width: 1440, height: 900 });
         await shot('71a-theatre-map-expanded');
+        await clickExpandedDrawnPoint('1440x900');
         await checkGreyscaleMapOn(page, {
           filterSelector: '[data-testid="theatre-map-dialog"] .theatre-map-modal-body',
           mapSelector: '[data-testid="theatre-map-expanded"]',
@@ -2767,6 +3253,37 @@ async function main() {
           captureName: '71f-viriato-theatre-map-greyscale',
           kind: 'theatre',
         });
+        const expandedInspectorButton = page.locator('[data-testid="theatre-map-dialog"] [data-map-inspect-point]').first();
+        const expandedInspectorId = await expandedInspectorButton.getAttribute('data-map-inspect-point');
+        const expandedInspectionCamera = await page.evaluate(
+          () => document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')?.getAttribute('viewBox') ?? '',
+        );
+        await expandedInspectorButton.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForSelector('[data-testid="theatre-map-selection-expanded"]');
+        const expandedInspection = await page.evaluate(() => ({
+          camera: document.querySelector('[data-testid="theatre-map-expanded"] .theatre-map-content')?.getAttribute('viewBox') ?? '',
+          details: document.querySelector('[data-testid="theatre-map-selection-expanded"]')?.textContent?.trim() ?? '',
+          inlineRings: document.querySelectorAll('[data-testid="theatre-map"] .theatre-point-selection, [data-testid="theatre-map"] .theatre-route-selection').length,
+          expandedRings: document.querySelectorAll('[data-testid="theatre-map-expanded"] .theatre-point-selection, [data-testid="theatre-map-expanded"] .theatre-route-selection').length,
+        }));
+        if (!expandedInspection.details || expandedInspection.camera !== expandedInspectionCamera || expandedInspection.inlineRings !== 0 || expandedInspection.expandedRings !== 1) {
+          throw new Error('theatre expanded keyboard inspection failed: ' + JSON.stringify({ expandedInspectorId, expandedInspection }));
+        }
+        await shot('71f-theatre-map-expanded-inspection', { target: '[data-testid="theatre-map-selection-expanded"]' });
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('[data-testid="theatre-map-selection-expanded"]', { state: 'detached' });
+        if ((await page.locator('[data-testid="theatre-map-dialog"]').count()) !== 1) {
+          throw new Error('theatre first Escape closed the expanded dialog instead of only its details');
+        }
+        const expandedInspectorFocus = await page.evaluate(() => document.activeElement?.getAttribute('data-map-inspect-point') ?? '');
+        if (expandedInspectorFocus !== expandedInspectorId) {
+          throw new Error('theatre expanded Escape did not restore the invoking button: ' + JSON.stringify({ expandedInspectorFocus, expandedInspectorId }));
+        }
+        await page.keyboard.press('Enter');
+        await page.waitForSelector('[data-testid="theatre-map-selection-expanded"]');
+        await page.keyboard.press('Escape');
+        await page.waitForSelector('[data-testid="theatre-map-selection-expanded"]', { state: 'detached' });
         await page.keyboard.press('Escape');
         await page.waitForSelector('[data-testid="theatre-map-dialog"]', { state: 'detached' });
         await page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'theatre-map-expand');
@@ -2782,8 +3299,14 @@ async function main() {
         await page.waitForFunction(
           () => document.querySelector('[data-testid="theatre-zoom-readout"]')?.textContent?.trim() === '125%',
         );
+        const cueResetInspectionGeometry = await readMapGeometryOn(page);
+        if (!cueResetInspectionGeometry || cueResetInspectionGeometry.points.length === 0) {
+          throw new Error('theatre cue-reset drawn geometry missing');
+        }
+        const cueResetInspectionPoint = cueResetInspectionGeometry.points[0];
+        await clickMapExpectationOn(page, cueResetInspectionGeometry, cueResetInspectionPoint.x, cueResetInspectionPoint.y, 'inline', false);
         log.push(
-          'theatre map camera ok: stable root viewBox with root-space annotations/points/callouts around the nested geographic camera, label golden counts at 100%/150%, buttons/wheel/drag/arrows/+/-/0, wheel unprevented at min/max and ctrl+wheel ignored, reset to initial frame, no offscreen points or phantom pins and pin/legend parity at zoom, expanded dialog distinct aria label and keyboard/wheel/drag driving both cameras, measured letterboxed drag delta within tolerance, keyboard-focused independent legend scroll, Escape restores focus, mobile pins keep full-map numbering; 125% left to verify cue-change reset',
+          'theatre map camera ok: stable root viewBox with root-space annotations/points/callouts around the nested geographic camera, label golden counts at 100%/150%, buttons/wheel/drag/arrows/+/-/0, wheel unprevented at min/max and ctrl+wheel ignored, reset to initial frame, no offscreen points or phantom pins and pin/legend parity at zoom, expanded dialog distinct aria label and keyboard/wheel/drag driving both cameras, measured letterboxed drag delta within tolerance, keyboard-focused independent legend scroll, direct point/route inspection at 100%/125%, expanded Escape ordering and focus restore, mobile pins keep full-map numbering; 125% selection left to verify cue-change reset',
         );
       }
       const calloutDetails = page.locator('[data-testid="theatre-callout-details"]');

@@ -13,6 +13,7 @@ import {
   SAFE,
   WORLD_ASPECT,
   WORLD_RECT,
+  annotationObstacleRect,
   cameraSafeArea,
   clampRectToWorld,
   cornerRect,
@@ -22,6 +23,8 @@ import {
   labelRect,
   labelRectFor,
   layoutCallouts,
+  layoutFurnitureAndLabels,
+  mapTargetAtPosition,
   overlapArea,
   panViewBox,
   placeLabels,
@@ -1050,5 +1053,225 @@ describe('rectContainsPoint', () => {
     expect(rectContainsPoint(WORLD_RECT, { x: 1000 + 5e-7, y: 640 + 5e-7 })).toBe(true);
     expect(rectContainsPoint(WORLD_RECT, { x: 1000 + 2e-6, y: 640 })).toBe(false);
     expect(rectContainsPoint(WORLD_RECT, { x: 1001, y: 641 })).toBe(false);
+  });
+});
+
+describe('mapTargetAtPosition', () => {
+  it('selects the nearest point inside the inclusive radius and rejects targets outside it', () => {
+    const points = [{ id: 'near', x: 10, y: 10 }, { id: 'far', x: 40, y: 10 }];
+    expect(mapTargetAtPosition(points, [], 12, 10, 22)).toMatchObject({ kind: 'point', id: 'near', distance: 2 });
+    expect(mapTargetAtPosition(points, [], 40, 32, 22)).toMatchObject({ kind: 'point', id: 'far', distance: 22 });
+    expect(mapTargetAtPosition(points, [], 40, 32.01, 22)).toBeNull();
+  });
+
+  it('measures distance to the whole route segment rather than only endpoints or midpoint', () => {
+    const routes = [{ id: 'route', points: [{ x: 0, y: 0 }, { x: 100, y: 0 }] }];
+    expect(mapTargetAtPosition([], routes, 50, 10, 22)).toMatchObject({ kind: 'route', id: 'route', distance: 10 });
+    expect(mapTargetAtPosition([], routes, 50, 22, 22)).toMatchObject({ kind: 'route', id: 'route', distance: 22 });
+    expect(mapTargetAtPosition([], routes, 50, 22.01, 22)).toBeNull();
+    expect(mapTargetAtPosition([], routes, 50, -10, 22)).toMatchObject({ kind: 'route', id: 'route' });
+  });
+
+  it('uses the closest target across kinds and keeps points on exact ties', () => {
+    const points = [{ id: 'point', x: 0, y: 0 }];
+    const routes = [{ id: 'route', points: [{ x: -10, y: 0 }, { x: 10, y: 0 }] }];
+    expect(mapTargetAtPosition(points, routes, 0, 5, 22)).toMatchObject({ kind: 'point', id: 'point', distance: 5 });
+    expect(mapTargetAtPosition(points, routes, 20, 0, 22)).toMatchObject({ kind: 'route', id: 'route', distance: 10 });
+  });
+
+  it('keeps endpoint points clickable when the click leans toward their route', () => {
+    const points = [{ id: 'point', x: 0, y: 0 }];
+    const routes = [{ id: 'route', points: [{ x: 0, y: 0 }, { x: 100, y: 0 }] }];
+    expect(mapTargetAtPosition(points, routes, 2, 0, 22)).toMatchObject({ kind: 'point', id: 'point', distance: 2 });
+    expect(mapTargetAtPosition(points, routes, 4, 0, 22)).toMatchObject({ kind: 'point', id: 'point', distance: 4 });
+    expect(mapTargetAtPosition(points, routes, 6, 0, 22)).toMatchObject({ kind: 'route', id: 'route', distance: 0 });
+  });
+
+  it('keeps short routes selectable at their midpoint between close points', () => {
+    const points = [{ id: 'a', x: 0, y: 0 }, { id: 'b', x: 16, y: 0 }];
+    const routes = [{ id: 'route', points: [{ x: 0, y: 0 }, { x: 16, y: 0 }] }];
+    expect(mapTargetAtPosition(points, routes, 8, 0, 22)).toMatchObject({ kind: 'route', id: 'route', distance: 0 });
+    expect(mapTargetAtPosition(points, routes, 1, 0, 22)).toMatchObject({ kind: 'point', id: 'a', distance: 1 });
+    expect(mapTargetAtPosition(points, routes, 15, 0, 22)).toMatchObject({ kind: 'point', id: 'b', distance: 1 });
+  });
+
+  it('scales the point priority bias through the optional parameter for non-screen coordinate spaces', () => {
+    const points = [{ id: 'point', x: 0, y: 0 }];
+    const routes = [{ id: 'route', points: [{ x: 0, y: 0 }, { x: 100, y: 0 }] }];
+    expect(mapTargetAtPosition(points, routes, 2, 0, 22, 0)).toMatchObject({ kind: 'route', id: 'route', distance: 0 });
+    expect(mapTargetAtPosition(points, routes, 2, 0, 22, 4)).toMatchObject({ kind: 'point', id: 'point', distance: 2 });
+    expect(mapTargetAtPosition(points, routes, 2, 0, 22, 1)).toMatchObject({ kind: 'route', id: 'route', distance: 0 });
+  });
+
+  it('handles degenerate segments and preserves input order for equal distances', () => {
+    const routes = [
+      { id: 'first', points: [{ x: 5, y: 5 }, { x: 5, y: 5 }] },
+      { id: 'second', points: [{ x: 5, y: 5 }, { x: 5, y: 5 }] },
+    ];
+    expect(mapTargetAtPosition([], routes, 5, 5, 22)).toMatchObject({ kind: 'route', id: 'first', distance: 0 });
+  });
+});
+
+describe('furniture and label placement', () => {
+  const layoutCase = (profile: OperationProfile, phaseIndex: number, zoom: number) => {
+    const phase = profile.phases[phaseIndex];
+    const scene = profile.scenes[phase.sceneId];
+    const map = THEATRE_MAPS[profile.mapId];
+    const callouts = calloutsFor(profile, scene, false, 'historico');
+    const visible = visibleMapSet({ map, activePoints: phase.points, activeRoutes: phase.routes, callouts });
+    const focus = focusViewBox(map, visible, callouts);
+    const projected = projectMapToRoot(map, zoomedViewBox(focus, zoom));
+    const projectedById = new Map(projected.points.map((point) => [point.id, point]));
+    const points = visible.points.flatMap((point) => {
+      const projectedPoint = projectedById.get(point.id);
+      return projectedPoint && rectContainsPoint(WORLD_RECT, projectedPoint) ? [projectedPoint] : [];
+    });
+    const labeledPoints = points.filter((point) => visible.labelPointIds.has(point.id));
+    const preferredCartoucheCorner = map.layout?.cartouche ?? 'tl';
+    const preferredStampCorner = map.layout?.stamp ?? (preferredCartoucheCorner === 'tr' ? 'tl' : 'br');
+    const rawStamp = scene.dateLabel.trim().toUpperCase();
+    const stampSplit = rawStamp.length > 22 ? rawStamp.split(/\s+[—–-]\s+/) : [rawStamp];
+    const stampLines = stampSplit.length === 2 ? stampSplit : [rawStamp];
+    const stampLongest = Math.max(...stampLines.map((line) => line.length));
+    const layout = layoutFurnitureAndLabels({
+      preferredCartoucheCorner,
+      preferredStampCorner,
+      cartoucheWidth: 320,
+      cartoucheHeight: 188,
+      stampWidth: Math.min(290, Math.max(148, stampLongest * 8.2 + 40)),
+      stampHeight: stampLines.length > 1 ? 56 : 38,
+      hasStamp: Boolean(rawStamp),
+      inset: projected.inset ?? undefined,
+      points,
+      labeledPoints,
+      annotations: projected.annotations ?? [],
+    });
+    const placedCallouts = layoutCallouts(projected, callouts, layout.reservedRoot, 'pt', {
+      targetBounds: WORLD_RECT,
+      labelPlacements: layout.placements,
+    });
+    const expectedCallouts = layoutCallouts(projected, callouts, [], 'pt', { targetBounds: WORLD_RECT }).length;
+    return {
+      where: `${profile.opId}/${phase.id}@${zoom}`,
+      projected,
+      points,
+      labeledPoints,
+      layout,
+      placedCallouts,
+      expectedCallouts,
+    };
+  };
+
+  it('preserves all labels/callouts and clears furniture occlusion in all 140 phase/zoom cases', () => {
+    const collisions: { where: string; kind: string; id: string; other: string; area: number }[] = [];
+    let cases = 0;
+    let labels = 0;
+    let calloutCount = 0;
+    for (const profile of Object.values(THEATRE_PROFILES)) {
+      profile.phases.forEach((_, phaseIndex) => {
+        for (const zoom of [100, 125, 150, 175, 200]) {
+          const result = layoutCase(profile, phaseIndex, zoom);
+          const { where, projected, points, labeledPoints, layout, placedCallouts, expectedCallouts } = result;
+          cases += 1;
+          labels += layout.placements.length;
+          calloutCount += placedCallouts.length;
+          expect(layout.placements.length, `${where} labels`).toBe(labeledPoints.length);
+          expect(placedCallouts.length, `${where} callouts`).toBe(expectedCallouts);
+          const annotations = (projected.annotations ?? []).map((annotation) => ({
+            ...annotationObstacleRect(annotation),
+            text: annotation.text,
+          }));
+          const collide = (kind: string, id: string, a: Rect, b: Rect, other: string) => {
+            const area = overlapArea(a, b);
+            if (area > 0.01) collisions.push({ where, kind, id, other, area });
+          };
+          layout.placements.forEach((placement) => {
+            layout.furnitureRoot.forEach((furniture, furnitureIndex) => {
+              collide('label-furniture', placement.pointId, placement.rect, furniture, String(furnitureIndex));
+            });
+          });
+          placedCallouts.forEach((placed) => {
+            const id = placed.callout.pointId ?? placed.callout.routeId ?? String(placed.index);
+            layout.furnitureRoot.forEach((furniture, furnitureIndex) => {
+              collide('callout-furniture', id, placed.rect, furniture, String(furnitureIndex));
+            });
+            annotations.forEach((annotation) => collide('callout-annotation', id, placed.rect, annotation, annotation.text ?? ''));
+          });
+          annotations.forEach((annotation, annotationIndex) => {
+            layout.furnitureRoot.forEach((furniture, furnitureIndex) => {
+              collide('annotation-furniture', String(annotationIndex), annotation, furniture, String(furnitureIndex));
+            });
+          });
+          points.forEach((point) => {
+            layout.furnitureRoot.forEach((furniture, furnitureIndex) => {
+              collide('symbol-furniture', point.id, pointSymbolRect(point), furniture, String(furnitureIndex));
+            });
+          });
+        }
+      });
+    }
+    expect({ cases, labels, calloutCount }).toEqual({ cases: 140, labels: 521, calloutCount: 236 });
+    expect(collisions).toEqual([]);
+  }, 30000);
+
+  it('keeps preferred furniture corners when they are conflict-free', () => {
+    const result = layoutFurnitureAndLabels({
+      preferredCartoucheCorner: 'tr',
+      preferredStampCorner: 'bl',
+      cartoucheWidth: 320,
+      cartoucheHeight: 188,
+      stampWidth: 180,
+      stampHeight: 38,
+      hasStamp: true,
+      points: [],
+      labeledPoints: [],
+      annotations: [],
+    });
+    expect(result).toMatchObject({ cartoucheCorner: 'tr', stampCorner: 'bl', score: 0 });
+  });
+
+  it('avoids a hard obstacle when possible and retains the least-bad label when no clear candidate exists', () => {
+    const point: TheatreMapPoint = { id: 'p', x: 500, y: 320, label: 'Ponto', kind: 'ponto' };
+    const preferred = labelRectFor(point, 12, 4, 'start');
+    const avoided = placeLabels([point], { bounds: SAFE, hardObstacles: [preferred] });
+    expect(avoided).toHaveLength(1);
+    expect(overlapArea(avoided[0].rect, preferred)).toBe(0);
+    const fallback = placeLabels([point], { bounds: SAFE, hardObstacles: [WORLD_RECT] });
+    expect(fallback).toHaveLength(1);
+    expect(fallback[0].pointId).toBe('p');
+  });
+
+  it('uses clear callout candidates when available and retains a fallback when none exists', () => {
+    const map = syntheticMap([{ id: 'p', x: 100, y: 100, label: 'P', kind: 'ponto' }]);
+    const callout: OperationCallout = {
+      pointId: 'p',
+      kind: 'fonte',
+      textPt: 'Fonte',
+      textEn: 'Source',
+      sourceRef: 'source',
+    };
+    const reserved = { ...cornerRect('tl', 320, 188), weight: 0.000001 };
+    const cleared = layoutCallouts(map, [callout], [reserved], 'pt', { labelPlacements: [] });
+    expect(cleared).toHaveLength(1);
+    expect(overlapArea(cleared[0].rect, reserved)).toBe(0);
+    const fallback = layoutCallouts(map, [callout], [{ ...WORLD_RECT, weight: 1 }], 'pt', { labelPlacements: [] });
+    expect(fallback).toHaveLength(1);
+  });
+
+  it('computes the exact bounding box of a rotated annotation', () => {
+    const rect = annotationObstacleRect({
+      x: 100,
+      y: 100,
+      text: 'AB',
+      kind: 'rio',
+      size: 'sm',
+      rotate: 90,
+      anchor: 'start',
+    });
+    expect(rect.x).toBeCloseTo(100, 8);
+    expect(rect.y).toBeCloseTo(100, 8);
+    expect(rect.w).toBeCloseTo(24.5, 8);
+    expect(rect.h).toBeCloseTo(21.7, 8);
+    expect(rect.weight).toBe(1.4);
   });
 });

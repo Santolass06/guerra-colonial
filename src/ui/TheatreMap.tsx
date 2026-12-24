@@ -8,19 +8,15 @@ import type {
   TheatreMapRoute,
 } from '../sim/theatre';
 import {
-  SAFE,
   WORLD_RECT,
-  cornerRect,
   layoutCallouts,
-  placeLabels,
-  pointSymbolRect,
+  layoutFurnitureAndLabels,
   projectMapToRoot,
   rectContainsPoint,
   rectToViewBox,
   type Rect,
   type TheatreMapLang,
   type VisibleMapSet,
-  type WeightedRect,
 } from './theatreMapGeometry';
 import { theatreMapInLang } from '../content/era1961/enTheatre';
 import './theatreMap.css';
@@ -85,6 +81,8 @@ interface TheatreMapProps {
   lang?: TheatreMapLang;
   variant?: 'inline' | 'expanded';
   testId?: string;
+  selectedPointId?: string;
+  selectedRouteId?: string;
 }
 
 const CARTOUCHE_W = 320;
@@ -155,6 +153,8 @@ export function TheatreMap({
   lang = 'pt',
   variant = 'inline',
   testId,
+  selectedPointId,
+  selectedRouteId,
 }: TheatreMapProps) {
   const copy = THEATRE_MAP_COPY[lang];
   const { map } = theatreMapInLang(rawMap, lang);
@@ -172,51 +172,45 @@ export function TheatreMap({
   const hatchId = `theatre-hatch-${uid}`;
   const stippleId = `theatre-stipple-${uid}`;
 
-  const cartoucheCorner: TheatreMapCorner = map.layout?.cartouche ?? 'tl';
-  const stampCorner: TheatreMapCorner = map.layout?.stamp ?? (cartoucheCorner === 'tr' ? 'tl' : 'br');
-  const cartoucheRect = cornerRect(cartoucheCorner, CARTOUCHE_W, CARTOUCHE_H);
-
-  const rawStamp = (dateLabel ?? '').trim().toUpperCase();
-  const stampSplit = rawStamp.length > 22 ? rawStamp.split(/\s+[—–-]\s+/) : [rawStamp];
-  const stampLines = stampSplit.length === 2 ? stampSplit : [rawStamp];
-  const stampLongest = Math.max(...stampLines.map((l) => l.length));
-  const stampW = Math.min(290, Math.max(148, stampLongest * 8.2 + 40));
-  const stampH = stampLines.length > 1 ? 56 : 38;
-  const baseStamp = cornerRect(stampCorner, stampW, stampH);
-  const stampX = baseStamp.x;
-  const stampY = baseStamp.y;
-  const stampCx = stampX + stampW / 2;
-  const stampCy = stampY + stampH / 2;
-
-  const reservedRoot: WeightedRect[] = [{ ...cartoucheRect, weight: 1 }];
-  if (rawStamp) {
-    reservedRoot.push({ x: stampX - 12, y: stampY - 20, w: stampW + 24, h: stampH + 40, weight: 1 });
-  }
-  if (inset) {
-    reservedRoot.push({
-      x: inset.x,
-      y: inset.y,
-      w: inset.w,
-      h: inset.h,
-      weight: 1,
-    });
-  }
-
   const visibleProjected = visible.points.flatMap((p) => {
     const pp = projectedById.get(p.id);
     return pp ? [pp] : [];
   });
   const onscreenProjected = visibleProjected.filter((pt) => rectContainsPoint(WORLD_RECT, pt));
   const labeledProjected = onscreenProjected.filter((p) => visible.labelPointIds.has(p.id));
-  const labelObstacles: Rect[] = [
-    ...onscreenProjected.filter((p) => !visible.labelPointIds.has(p.id)).map(pointSymbolRect),
-    ...reservedRoot,
-  ];
-  const placementsList = placeLabels(labeledProjected, {
-    bounds: SAFE,
-    pointBounds: WORLD_RECT,
-    obstacles: labelObstacles,
+
+  const preferredCartoucheCorner: TheatreMapCorner = map.layout?.cartouche ?? 'tl';
+  const preferredStampCorner: TheatreMapCorner = map.layout?.stamp ?? (preferredCartoucheCorner === 'tr' ? 'tl' : 'br');
+  const rawStamp = (dateLabel ?? '').trim().toUpperCase();
+  const stampSplit = rawStamp.length > 22 ? rawStamp.split(/\s+[—–-]\s+/) : [rawStamp];
+  const stampLines = stampSplit.length === 2 ? stampSplit : [rawStamp];
+  const stampLongest = Math.max(...stampLines.map((l) => l.length));
+  const stampW = Math.min(290, Math.max(148, stampLongest * 8.2 + 40));
+  const stampH = stampLines.length > 1 ? 56 : 38;
+  const {
+    cartoucheCorner,
+    stampCorner,
+    cartoucheRect,
+    stampRect,
+    reservedRoot,
+    placements: placementsList,
+  } = layoutFurnitureAndLabels({
+    preferredCartoucheCorner,
+    preferredStampCorner,
+    cartoucheWidth: CARTOUCHE_W,
+    cartoucheHeight: CARTOUCHE_H,
+    stampWidth: stampW,
+    stampHeight: stampH,
+    hasStamp: Boolean(rawStamp),
+    inset: inset ?? undefined,
+    points: onscreenProjected,
+    labeledPoints: labeledProjected,
+    annotations: projected.annotations ?? [],
   });
+  const stampX = stampRect.x;
+  const stampY = stampRect.y;
+  const stampCx = stampX + stampW / 2;
+  const stampCy = stampY + stampH / 2;
   const placements = new Map(placementsList.map((placement) => [placement.pointId, placement]));
 
   const placedCallouts = layoutCallouts(projected, callouts, reservedRoot, lang, {
@@ -298,15 +292,18 @@ export function TheatreMap({
               if (!a || !b) return null;
               const active = visible.activeRouteIds.has(rt.id);
               const context = visible.contextRouteIds.has(rt.id);
+              const selected = selectedRouteId === rt.id;
               const pts = [`${a.x},${a.y}`, ...(rt.via ?? []).map((v) => `${v.x},${v.y}`), `${b.x},${b.y}`].join(' ');
               return (
-                <polyline
-                  key={rt.id}
-                  points={pts}
-                  data-map-route={rt.id}
-                  className={`theatre-route theatre-route-${rt.kind}${active ? ' is-active' : ''}${context ? ' is-context' : ''}`}
-                  markerEnd={active ? `url(#${markerId})` : undefined}
-                />
+                <g key={rt.id}>
+                  {selected && <polyline points={pts} className="theatre-route-selection" pointerEvents="none" />}
+                  <polyline
+                    points={pts}
+                    data-map-route={rt.id}
+                    className={`theatre-route theatre-route-${rt.kind}${active ? ' is-active' : ''}${context ? ' is-context' : ''}${selected ? ' is-selected' : ''}`}
+                    markerEnd={active ? `url(#${markerId})` : undefined}
+                  />
+                </g>
               );
             })}
           </g>
@@ -344,14 +341,18 @@ export function TheatreMap({
           {onscreenProjected.map((pt) => {
             const active = visible.activePointIds.has(pt.id);
             const context = visible.contextPointIds.has(pt.id);
+            const selected = selectedPointId === pt.id;
             const placement = placements.get(pt.id);
             const pinNumber = (pointOrder.get(pt.id) ?? 0) + 1;
             return (
               <g
                 key={pt.id}
-                className={`theatre-point theatre-point-${pt.kind}${active ? ' is-active' : ''}${context ? ' is-context' : ''}`}
+                className={`theatre-point theatre-point-${pt.kind}${active ? ' is-active' : ''}${context ? ' is-context' : ''}${selected ? ' is-selected' : ''}`}
                 data-map-point={pt.id}
+                data-map-x={pt.x}
+                data-map-y={pt.y}
               >
+                {selected && <circle cx={pt.x} cy={pt.y} r={14} className="theatre-point-selection" pointerEvents="none" />}
                 {active && <circle cx={pt.x} cy={pt.y} r={17} className="theatre-point-halo" />}
                 <PtSymbol pt={pt} active={active} />
                 {active && (

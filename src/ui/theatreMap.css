@@ -36,6 +36,13 @@ figure.theatre-map .theatre-map-content {
   overflow: hidden;
 }
 
+.theatre-map .theatre-inset,
+.theatre-map .theatre-callout-layer,
+.theatre-map .theatre-cartouche,
+.theatre-map .theatre-stamp {
+  pointer-events: none;
+}
+
 figure.theatre-map figcaption {
   padding: 0.45rem 0.7rem;
   background: #e9dcc2;
@@ -220,6 +227,26 @@ figure.theatre-map figcaption {
 }
 .theatre-map .theatre-arrow-head {
   fill: #7c2d23;
+}
+
+.theatre-map .theatre-route-selection {
+  fill: none;
+  stroke: #b08a44;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.78;
+}
+
+.theatre-map .theatre-route,
+.theatre-map .theatre-point {
+  cursor: pointer;
+}
+
+.theatre-map .theatre-point-selection {
+  fill: none;
+  stroke: #b08a44;
+  stroke-width: 2.6;
 }
 @keyframes theatreMapDash {
   to {
@@ -591,6 +618,215 @@ figure.theatre-map figcaption {
   margin-top: 0.1rem;
 }
 
+.theatre-map-inspector {
+  min-width: 0;
+  color: #2b241c;
+  font-family: var(--serif);
+}
+
+.theatre-map-inspector-inline {
+  margin-top: 0.55rem;
+}
+
+.theatre-map-inspector-links {
+  background: #f8eed7;
+  border: 1px solid #c9b999;
+  border-radius: 2px;
+  padding: 0 0.6rem;
+}
+
+.theatre-map-inspector-links summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c2d23;
+}
+
+.theatre-map-inspector-links summary:focus-visible,
+.theatre-map-inspector-button:focus-visible,
+.theatre-map-selection-close:focus-visible {
+  outline: 2px solid #7c2d23;
+  outline-offset: 2px;
+}
+
+.theatre-map-inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+  padding: 0.15rem 0 0.65rem;
+}
+
+.theatre-map-inspector-group-label {
+  margin: 0 0 0.3rem;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6a5d4c;
+}
+
+.theatre-map-inspector-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.theatre-map-inspector-button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 36px;
+  padding: 0.3rem 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theatre-map-inspector-button:hover {
+  background: rgba(124, 45, 35, 0.08);
+}
+
+.theatre-map-inspector-button[aria-pressed="true"] {
+  border-color: rgba(124, 45, 35, 0.65);
+  background: rgba(124, 45, 35, 0.12);
+}
+
+.theatre-map-inspector-button .theatre-legend-text {
+  flex: 1 1 auto;
+}
+
+.theatre-map-inspector-inline .theatre-legend-text small {
+  color: #6a5d4c;
+  font-size: 0.8rem;
+}
+
+.theatre-map-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem;
+  margin-bottom: 0.55rem;
+  padding: 0.6rem 0.65rem;
+  background: #f8eed7;
+  border: 1px solid #c9b999;
+  border-radius: 2px;
+}
+
+.theatre-map-selection-copy {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+
+.theatre-map-selection-title {
+  display: block;
+  font-family: var(--display);
+  font-size: 1rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.theatre-map-selection-meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6a5d4c;
+}
+
+.theatre-map-selection-callouts {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.theatre-map-selection-callouts li {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.theatre-map-selection-close {
+  flex: 0 0 auto;
+  min-height: 44px;
+}
+
+.theatre-map-inspector-expanded {
+  color: #d9cdb4;
+}
+
+.theatre-map-inspector-expanded .theatre-map-inspector-group-label {
+  color: #cbbd9e;
+}
+
+.theatre-map-inspector-expanded .theatre-map-inspector-button:hover,
+.theatre-map-inspector-expanded .theatre-map-inspector-button[aria-pressed="true"] {
+  background: rgba(217, 192, 138, 0.12);
+}
+
+.theatre-map-inspector-expanded .theatre-map-inspector-button[aria-pressed="true"] {
+  border-color: rgba(217, 192, 138, 0.65);
+}
+
+.theatre-map-inspector-expanded .theatre-map-inspector-button:focus-visible,
+.theatre-map-inspector-expanded .theatre-map-selection-close:focus-visible {
+  outline-color: var(--gold-soft);
+}
+
+.theatre-map-inspector-expanded .theatre-map-selection {
+  background: #101c17;
+  border-color: rgba(217, 192, 138, 0.45);
+  color: #f3e8d0;
+}
+
+.theatre-map-inspector-expanded .theatre-map-selection-meta,
+.theatre-map-inspector-expanded .theatre-callout-source {
+  color: #b7ad98;
+}
+
+.theatre-map-inspector-expanded .theatre-map-selection-close {
+  color: #f3e8d0;
+  border-color: rgba(217, 192, 138, 0.45);
+}
+
+.theatre-map-inspector .theatre-map-selection.is-empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+}
+
 /* ---------- reduced motion: static final frame ---------- */
 
 body.reduce-motion .theatre-map .theatre-route.is-active,
@@ -636,5 +872,11 @@ body.reduce-motion .theatre-map .theatre-point.is-active .theatre-point-symbol {
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #7c2d23;
+  }
+  .theatre-map-inspector-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .theatre-map-inspector-button {
+    min-height: 44px;
   }
 }

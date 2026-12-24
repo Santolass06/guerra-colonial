@@ -750,6 +750,7 @@ html.topbar-unpinned .topbar {
   line-height: 1.1;
   margin: 0 0 0.35rem;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .section-sub {
@@ -5913,24 +5914,46 @@ body.reduce-motion .theatre-point.is-active circle {
 }
 
 .theatre-map-modal-body {
+  flex: 1 1 auto;
   min-height: 0;
   min-width: 0;
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  grid-template-rows: minmax(0, 1fr);
   gap: 0.75rem;
   padding: 0.75rem 1rem 1rem;
 }
 
 .theatre-map-modal-canvas {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   overflow: hidden;
   max-height: 62vh;
   background: #12211b;
   border: 1px solid rgba(217, 192, 138, 0.3);
 }
 
+.theatre-map-modal-canvas .theatre-map-scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.theatre-map-modal-canvas figure.theatre-map {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
 .theatre-map-modal-canvas .theatre-map-svg {
-  max-height: 62vh;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
 }
 
 .theatre-map-expanded {
@@ -6066,6 +6089,7 @@ body.reduce-motion .theatre-point.is-active circle {
 @media (max-width: 1100px) {
   .theatre-map-modal-body {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
   }
 }
 
@@ -6098,10 +6122,6 @@ body.reduce-motion .theatre-point.is-active circle {
   }
 
   .theatre-map-modal-canvas {
-    max-height: 50vh;
-  }
-
-  .theatre-map-modal-canvas .theatre-map-svg {
     max-height: 50vh;
   }
 

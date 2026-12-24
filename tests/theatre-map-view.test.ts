@@ -426,3 +426,33 @@ describe('theatre map onscreen filtering and pin/legend parity (SSR)', () => {
     }
   });
 });
+
+describe('theatre map selection markers (SSR)', () => {
+  it('renders selected rings without making the hidden SVG focusable', () => {
+    const profile = THEATRE_PROFILES.op_norte;
+    const map = THEATRE_MAPS[profile.mapId];
+    const phase = profile.phases[0];
+    const visible = visibleMapSet({
+      map,
+      activePoints: phase.points,
+      activeRoutes: phase.routes,
+    });
+    const pointId = visible.points[0].id;
+    const routeId = visible.routes[0].id;
+    const html = renderToStaticMarkup(
+      createElement(TheatreMap, {
+        map,
+        visible,
+        selectedPointId: pointId,
+        selectedRouteId: routeId,
+      }),
+    );
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain('theatre-route-selection');
+    expect(pointWindow(html, pointId)).toContain('is-selected');
+    expect(pointWindow(html, pointId)).toContain('theatre-point-selection');
+    expect(html).not.toMatch(/<svg[^>]*tabindex/i);
+    expect(html).not.toMatch(/<g[^>]*tabindex/i);
+    expect(html).not.toMatch(/<polyline[^>]*tabindex/i);
+  });
+});

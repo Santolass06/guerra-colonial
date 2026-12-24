@@ -21,11 +21,12 @@ import {
   sceneTitleFor,
 } from '../sim/theatre';
 import { SPEAKER_PORTRAITS } from '../content/era1961/portraits';
-import { useI18n, type I18nKey } from '../i18n';
+import { useI18n } from '../i18n';
 import { Portrait } from './Portrait';
 import { RichText } from './RichText';
 import { followElement } from './scrollFollow';
 import { THEATRE_MAP_COPY, TheatreMap } from './TheatreMap';
+import { TheatreMapInspector, type TheatreMapSelection } from './TheatreMapInspector';
 import { Modal } from './Modal';
 import { publicSourceRef } from './sourceRef';
 import {
@@ -35,13 +36,19 @@ import {
   stepTheatreZoom,
 } from './theatreZoom';
 import {
+  POINT_HIT_PRIORITY_BIAS_PX,
   WORLD_RECT,
   focusViewBox,
+  mapTargetAtPosition,
+  projectMapToRoot,
   projectPointToRoot,
   rectContainsPoint,
+  theatreCalloutTextInLang,
   visibleMapSet,
   zoomedViewBox,
 } from './theatreMapGeometry';
+
+const MAP_TARGET_RADIUS_PX = 22;
 
 interface TheatreViewProps {
   state: GameState;
@@ -119,6 +126,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
   const [dragging, setDragging] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [showFull, setShowFull] = useState(false);
+  const [selection, setSelection] = useState<TheatreMapSelection | null>(null);
   const zoomRef = useRef(THEATRE_ZOOM_DEFAULT);
   const topRef = useRef<HTMLDivElement>(null);
   const h1Ref = useRef<HTMLHeadingElement>(null);
@@ -132,7 +140,11 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
     panX: number;
     panY: number;
     worldPerPixel: number;
+    moved: boolean;
+    view: 'inline' | 'expanded';
+    target: { kind: 'point' | 'route'; id: string } | null;
   } | null>(null);
+  const selectionTriggerRef = useRef<HTMLElement | null>(null);
   const expandTriggerRef = useRef<HTMLButtonElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
 
@@ -147,9 +159,16 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
     dragRef.current = null;
     setExpanded(false);
     setShowFull(false);
+    setSelection(null);
+    selectionTriggerRef.current = null;
     window.scrollTo({ top: 0, behavior: 'auto' });
     h1Ref.current?.focus({ preventScroll: true });
   }, [cueKey, state.guided]);
+
+  useEffect(() => {
+    setSelection(null);
+    selectionTriggerRef.current = null;
+  }, [summaryDefault, showFull]);
 
   useEffect(() => {
     const regions = [mapScrollRef.current, expandedRegionRef.current].filter(
@@ -205,7 +224,10 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
   if (!scene || !phase || !rawMap) return null;
   const mapLoc = theatreMapInLang(rawMap, lang);
   const map = mapLoc.map;
-  const theatreFallback = lang === 'en' && (!profileLoc.translated || !mapLoc.translated);
+  const sceneCallouts = calloutsFor(profile, scene, progress.exposed, progress.grade);
+  const theatreFallback = lang === 'en' && (
+    !profileLoc.translated || !mapLoc.translated || sceneCallouts.some((callout) => !hasText(callout.textEn))
+  );
 
   const outcomeText = outcomeTextFor(profile, progress.grade, progress.exposed);
   const outcomeTitle = outcomeTitleFor(profile, progress.grade, progress.exposed);
@@ -250,9 +272,6 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
     setZoom(THEATRE_ZOOM_DEFAULT);
     setPan({ x: 0, y: 0 });
   };
-  const revealedPoints = map.points.filter((pt) => activePoints.includes(pt.id));
-  const revealedRoutes = map.routes.filter((rt) => activeRoutes.includes(rt.id));
-  const mapPointById = new Map(map.points.map((pt) => [pt.id, pt]));
   const mapCopy = THEATRE_MAP_COPY[lang === 'en' ? 'en' : 'pt'];
   const mapLang = lang === 'en' ? 'en' : 'pt';
   const hidden = profile.secrecy === 'secreta' && !progress.exposed;
@@ -268,7 +287,6 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
     if (hasText(selected)) return selected;
     return hasText(entry.situationPt) ? entry.situationPt : '';
   };
-  const sceneCallouts = calloutsFor(profile, scene, progress.exposed, progress.grade);
   const renderVisible = visibleMapSet({
     map,
     activePoints,
@@ -286,7 +304,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
   const focusFrame = focusViewBox(map, frameVisible, sceneCallouts);
   const camera = zoomedViewBox(focusFrame, zoom, undefined, pan);
   const cameraAtDefault = zoom === THEATRE_ZOOM_DEFAULT && pan.x === 0 && pan.y === 0;
-  const mapEngaged = zoom > THEATRE_ZOOM_DEFAULT || dragging || pan.x !== 0 || pan.y !== 0;
+  const mapEngaged = zoom > THEATRE_ZOOM_DEFAULT || pan.x !== 0 || pan.y !== 0;
   const onscreenActivePointIds = new Set(
     map.points
       .filter(
@@ -301,9 +319,41 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
       y: clamped.y + clamped.h / 2 - (focusFrame.y + focusFrame.h / 2),
     });
   };
+  const closeSelection = () => {
+    const trigger = selectionTriggerRef.current;
+    const fallback = selection?.view === 'expanded' ? expandedRegionRef.current : mapScrollRef.current;
+    const triggerVisible = trigger?.isConnected && !trigger.closest('details:not([open])') && trigger.getClientRects().length > 0;
+    const target = triggerVisible ? trigger : fallback;
+    selectionTriggerRef.current = null;
+    setSelection(null);
+    if (target?.isConnected) target.focus({ preventScroll: true });
+  };
+  const selectMapTarget = (
+    kind: 'point' | 'route',
+    id: string,
+    view: 'inline' | 'expanded',
+    trigger?: HTMLElement,
+  ) => {
+    if (selection?.view === view && selection.kind === kind && selection.id === id) {
+      closeSelection();
+      return;
+    }
+    selectionTriggerRef.current = trigger ?? (view === 'expanded' ? expandedRegionRef.current : mapScrollRef.current);
+    setSelection({ kind, id, view });
+  };
+  const closeExpanded = () => {
+    setExpanded(false);
+    setSelection(null);
+    selectionTriggerRef.current = null;
+  };
   const onMapKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     const step = 48;
-    if (event.key === 'ArrowLeft') {
+    const view = event.currentTarget === expandedRegionRef.current ? 'expanded' : 'inline';
+    if (event.key === 'Escape' && selection?.view === view) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeSelection();
+    } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
       applyPan({ x: pan.x - step, y: pan.y });
     } else if (event.key === 'ArrowRight') {
@@ -326,20 +376,86 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
       resetCamera();
     }
   };
+  const mapRootViewBox = (svg: SVGSVGElement | null) => {
+    const base = svg?.viewBox?.baseVal;
+    return base && base.width > 0 && base.height > 0
+      ? { x: base.x, y: base.y, w: base.width, h: base.height }
+      : WORLD_RECT;
+  };
+  const mapWorldPerPixel = (
+    el: HTMLDivElement,
+    svg: SVGSVGElement | null,
+    ctm: DOMMatrix | null,
+    fallback: number,
+  ) => {
+    const world = mapRootViewBox(svg);
+    if (ctm && ctm.a > 0) return camera.w / (world.w * ctm.a);
+    if (svg) {
+      const drawn = svg.getBoundingClientRect();
+      const scale = Math.min(drawn.width / world.w, drawn.height / world.h);
+      if (scale > 0) return camera.w / (world.w * scale);
+    }
+    const bounds = el.getBoundingClientRect();
+    return bounds.width > 0 ? camera.w / bounds.width : fallback;
+  };
+  const mapTargetForPointer = (
+    event: ReactPointerEvent<HTMLDivElement>,
+    svg: SVGSVGElement | null,
+    ctm: DOMMatrix | null,
+  ) => {
+    const projected = projectMapToRoot(map, camera);
+    const pointById = new Map(projected.points.map((point) => [point.id, point]));
+    const routeById = new Map(projected.routes.map((route) => [route.id, route]));
+    const points = renderVisible.points.flatMap((point) => {
+      const projectedPoint = pointById.get(point.id);
+      return projectedPoint && rectContainsPoint(WORLD_RECT, projectedPoint)
+        ? [{ id: point.id, x: projectedPoint.x, y: projectedPoint.y }]
+        : [];
+    });
+    const routes = renderVisible.routes.flatMap((route) => {
+      const from = pointById.get(route.from);
+      const to = pointById.get(route.to);
+      const projectedRoute = routeById.get(route.id);
+      if (!from || !to || !projectedRoute) return [];
+      return [{ id: route.id, points: [from, ...(projectedRoute.via ?? []), to] }];
+    });
+    if (ctm) {
+      const screen = (point: { x: number; y: number }) => {
+        const projectedPoint = new DOMPoint(point.x, point.y).matrixTransform(ctm);
+        return { x: projectedPoint.x, y: projectedPoint.y };
+      };
+      return mapTargetAtPosition(
+        points.map((point) => ({ id: point.id, ...screen(point) })),
+        routes.map((route) => ({ id: route.id, points: route.points.map((point) => screen(point)) })),
+        event.clientX,
+        event.clientY,
+        MAP_TARGET_RADIUS_PX,
+      );
+    }
+    if (!svg) return null;
+    const world = mapRootViewBox(svg);
+    const drawn = svg.getBoundingClientRect();
+    const scale = Math.min(drawn.width / world.w, drawn.height / world.h);
+    if (scale <= 0) return null;
+    const offsetX = drawn.left + (drawn.width - world.w * scale) / 2 - world.x * scale;
+    const offsetY = drawn.top + (drawn.height - world.h * scale) / 2 - world.y * scale;
+    return mapTargetAtPosition(
+      points,
+      routes,
+      (event.clientX - offsetX) / scale,
+      (event.clientY - offsetY) / scale,
+      MAP_TARGET_RADIUS_PX / scale,
+      POINT_HIT_PRIORITY_BIAS_PX / scale,
+    );
+  };
   const onMapPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
     const el = event.currentTarget;
     el.focus({ preventScroll: true });
-    const bounds = el.getBoundingClientRect();
     const svg = el.querySelector<SVGSVGElement>('svg.theatre-map-svg');
     const ctm = svg?.getScreenCTM() ?? null;
-    let worldPerPixel = bounds.width > 0 ? camera.w / bounds.width : 1;
-    if (ctm && ctm.a > 0) {
-      worldPerPixel = camera.w / (WORLD_RECT.w * ctm.a);
-    } else if (svg) {
-      const drawn = svg.getBoundingClientRect();
-      const scale = Math.min(drawn.width / WORLD_RECT.w, drawn.height / WORLD_RECT.h);
-      if (scale > 0) worldPerPixel = camera.w / (WORLD_RECT.w * scale);
-    }
+    const worldPerPixel = mapWorldPerPixel(el, svg, ctm, 1);
+    const target = mapTargetForPointer(event, svg, ctm);
     dragRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -347,6 +463,9 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
       panX: pan.x,
       panY: pan.y,
       worldPerPixel,
+      moved: false,
+      view: el === expandedRegionRef.current ? 'expanded' : 'inline',
+      target,
     };
     el.setPointerCapture(event.pointerId);
     setDragging(true);
@@ -354,9 +473,16 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
   const onMapPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    if (!drag.moved && Math.hypot(dx, dy) <= 6) return;
+    drag.moved = true;
+    const el = event.currentTarget;
+    const svg = el.querySelector<SVGSVGElement>('svg.theatre-map-svg');
+    const worldPerPixel = mapWorldPerPixel(el, svg, svg?.getScreenCTM() ?? null, drag.worldPerPixel);
     applyPan({
-      x: drag.panX - (event.clientX - drag.startX) * drag.worldPerPixel,
-      y: drag.panY - (event.clientY - drag.startY) * drag.worldPerPixel,
+      x: drag.panX - dx * worldPerPixel,
+      y: drag.panY - dy * worldPerPixel,
     });
   };
   const endMapDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -366,6 +492,9 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
     setDragging(false);
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    if (event.type === 'pointerup' && !drag.moved && drag.target) {
+      selectMapTarget(drag.target.kind, drag.target.id, drag.view, event.currentTarget);
     }
   };
   const situationText = situationFor(phase, scene);
@@ -498,6 +627,8 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                 className="map-tool-btn map-tool-expand"
                 onClick={() => {
                   expandTriggerRef.current?.focus();
+                  setSelection(null);
+                  selectionTriggerRef.current = null;
                   setExpanded(true);
                 }}
                 aria-haspopup="dialog"
@@ -532,9 +663,20 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                 callouts={sceneCallouts}
                 dateLabel={sceneDateLabel}
                 lang={mapLang}
+                selectedPointId={selection?.view === 'inline' && selection.kind === 'point' ? selection.id : undefined}
+                selectedRouteId={selection?.view === 'inline' && selection.kind === 'route' ? selection.id : undefined}
               />
             </div>
           </div>
+          <TheatreMapInspector
+            map={map}
+            visible={renderVisible}
+            callouts={sceneCallouts}
+            selection={selection}
+            view="inline"
+            onSelect={(kind, id, trigger) => selectMapTarget(kind, id, 'inline', trigger)}
+            onClose={closeSelection}
+          />
           {situationText && (
             <aside className="theatre-situation" data-testid="theatre-situation">
               <p className="theatre-situation-label">{mapCopy.situationLabel}</p>
@@ -592,7 +734,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                       {sceneCallouts.map((c, ci) => (
                         <li key={ci}>
                           <span className={`theatre-callout-kind kind-${c.kind}`}>{mapCopy.kind[c.kind]}</span>{' '}
-                          {mapLang === 'en' ? c.textEn : c.textPt}
+                          {theatreCalloutTextInLang(c, mapLang)}
                           <small className="theatre-callout-source">
                             {mapCopy.sourcePrefix}: {publicSourceRef(c.sourceRef, lang)}
                           </small>
@@ -671,7 +813,12 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
       {expanded && (
         <Modal
           labelledBy="theatre-map-dialog-title"
-          onClose={() => setExpanded(false)}
+          onClose={closeExpanded}
+          shouldCloseOnEscape={() => {
+            if (selection?.view !== 'expanded') return true;
+            closeSelection();
+            return false;
+          }}
           className="theatre-map-modal"
           backdropClassName="theatre-map-backdrop"
           testId="theatre-map-dialog"
@@ -688,7 +835,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
             <button
               type="button"
               className="btn-ghost-dark theatre-map-close"
-              onClick={() => setExpanded(false)}
+              onClick={closeExpanded}
               data-testid="theatre-map-close"
             >
               {t('th.mapClose')}
@@ -720,45 +867,22 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                   lang={mapLang}
                   variant="expanded"
                   testId="theatre-map-expanded"
+                  selectedPointId={selection?.view === 'expanded' && selection.kind === 'point' ? selection.id : undefined}
+                  selectedRouteId={selection?.view === 'expanded' && selection.kind === 'route' ? selection.id : undefined}
                 />
               </div>
             </div>
             <section className="theatre-legend" aria-label={t('th.mapLegend')} role="region" tabIndex={0}>
               <h3>{t('th.mapLegend')}</h3>
-              <div className="theatre-legend-grid">
-                <div>
-                  <h4>{t('th.mapLegendPoints')}</h4>
-                  <ul className="theatre-legend-list">
-                    {revealedPoints.map((pt) => (
-                      <li key={pt.id}>
-                        <span className={`legend-dot legend-point-${pt.kind}`} aria-hidden="true" />
-                        <span className="theatre-legend-text">
-                          {pt.label}
-                          <small> · {t(`th.pointKind.${pt.kind}` as I18nKey)}</small>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h4>{t('th.mapLegendRoutes')}</h4>
-                  <ul className="theatre-legend-list">
-                    {revealedRoutes.map((rt) => {
-                      const from = mapPointById.get(rt.from)?.label ?? rt.from;
-                      const to = mapPointById.get(rt.to)?.label ?? rt.to;
-                      return (
-                        <li key={rt.id}>
-                          <span className={`legend-line legend-route-${rt.kind}`} aria-hidden="true" />
-                          <span className="theatre-legend-text">
-                            {from} → {to}
-                            <small> · {t(`th.routeKind.${rt.kind}` as I18nKey)}</small>
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              </div>
+              <TheatreMapInspector
+                map={map}
+                visible={renderVisible}
+                callouts={sceneCallouts}
+                selection={selection}
+                view="expanded"
+                onSelect={(kind, id, trigger) => selectMapTarget(kind, id, 'expanded', trigger)}
+                onClose={closeSelection}
+              />
               {sceneCallouts.length > 0 && (
                 <div className="theatre-legend-callouts" data-testid="theatre-legend-callouts">
                   <h4>{mapCopy.calloutsHeading}</h4>
@@ -767,7 +891,7 @@ export function TheatreView({ state, onNext, onSkipAll, summaryDefault, onOpenTe
                       <li key={ci}>
                         <span className={`theatre-callout-kind kind-${c.kind}`}>{mapCopy.kind[c.kind]}</span>{' '}
                         <span className="theatre-legend-text">
-                          {mapLang === 'en' ? c.textEn : c.textPt}
+                          {theatreCalloutTextInLang(c, mapLang)}
                           <small className="theatre-callout-source">
                             {mapCopy.sourcePrefix}: {publicSourceRef(c.sourceRef, lang)}
                           </small>

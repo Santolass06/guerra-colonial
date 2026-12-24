@@ -9,6 +9,7 @@ const MODAL_STACK: symbol[] = [];
 interface ModalProps {
   labelledBy: string;
   onClose: () => void;
+  shouldCloseOnEscape?: () => boolean;
   children: ReactNode;
   className?: string;
   backdropClassName?: string;
@@ -21,11 +22,13 @@ interface ModalProps {
  * fixed positioning is never trapped by animated ancestors; only the topmost nested
  * modal reacts to Escape and Tab.
  */
-export function Modal({ labelledBy, onClose, children, className, backdropClassName, testId }: ModalProps) {
+export function Modal({ labelledBy, onClose, shouldCloseOnEscape, children, className, backdropClassName, testId }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const tokenRef = useRef<symbol>(Symbol('modal'));
   const onCloseRef = useRef(onClose);
+  const shouldCloseOnEscapeRef = useRef(shouldCloseOnEscape);
   onCloseRef.current = onClose;
+  shouldCloseOnEscapeRef.current = shouldCloseOnEscape;
 
   useEffect(() => {
     const token = tokenRef.current;
@@ -44,6 +47,7 @@ export function Modal({ labelledBy, onClose, children, className, backdropClassN
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
+        if (shouldCloseOnEscapeRef.current?.() === false) return;
         onCloseRef.current();
         return;
       }

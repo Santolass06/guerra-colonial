@@ -36,10 +36,10 @@ const PROCESS_CLOSURES_CLAUSE = 'OI-08/OI-15/OI-17/OI-18/OI-19 retain their exac
 const EXTERNAL_RIGHTS_OPEN_CLAUSE = 'OI-10, OI-13, OI-21, OI-22 and every external source/rights item remain open';
 const RIGHTS_OI10_DECISION_CLAUSE = 'OI-10 needs a written Lead-scope + CEO delete/preserve decision, with preservation of the nine alternate SVGs outside the distributed game recommended';
 const READINESS_OI10_DECISION_CLAUSE = 'OI-10 still needs a written Lead-scope + CEO delete/preserve decision';
-const APPROVED_RIGHTS_CURRENT_SHA256 = '07a9d526407dd3aab3616b16da01eb6d89a048cabad1fdd93255aeccd3fc0d87';
-const APPROVED_READINESS_CURRENT_SHA256 = '6e299cfb9e924e84ff9ab6ceba543085dbc2456455843eae4fd2ba743b0f16af';
-const APPROVED_RIGHTS_DOCUMENT_SHA256 = '211ed364c3ec545f7cfd2b52b69bfde5855cbf0def1ae75969a4e88f07e0bee9';
-const APPROVED_READINESS_DOCUMENT_SHA256 = '46f09affff65ed06cd5a5ae05fd772099264e92834916038e385f3a61fe56c1e';
+const APPROVED_RIGHTS_CURRENT_SHA256 = '6cb08c78391827dce50dc60df649e2a7bd69b1cc4de7aac29e35058983ef5dbf';
+const APPROVED_READINESS_CURRENT_SHA256 = '436dc81aa1cbc003a4b255278b0b976ab77eaaad50df6167328f443e83cbb930';
+const APPROVED_RIGHTS_DOCUMENT_SHA256 = '0003a0eaac5a300720102049ea59db9a0408dce0ef5c1d018b366c002e264028';
+const APPROVED_READINESS_DOCUMENT_SHA256 = 'a89fcc4704bf2e600e034ea1fa92def04d925d13d6f5e7ad56b81d4222cda081';
 const APPROVED_RIGHTS_HEADINGS = [
   '# Publishing note — visual historical/rights register (revision 6 current)',
   DATED_ADDENDA_HEADING,
@@ -361,10 +361,16 @@ describe('proof CI workflow', () => {
     expect(handoff).toContain('no non-publisher dirty paths');
     expect(context).toContain('no non-publisher dirty paths');
     expect(lessons).toContain('D33 evidence-rule supersession');
-    expect(releaseChecklist).toContain('## Dated cycle-9 and earlier history');
+    expect(releaseChecklist.split('\n')).toContain('## Dated cycle-9 and earlier history (all addenda and tables below are not current state; authoritative current state is the D36 combined-candidate addendum above and register revision 6)');
     expect(productionLog).toContain('## Dated production history');
-    expect(releaseChecklist.split('## Dated cycle-9 and earlier history')[0]).toContain('Proof-hygiene/full-proof-CI current-status addendum');
-    expect(productionLog.split('## Dated production history')[0]).toContain('Register revision 6');
+    const releaseCurrent = releaseChecklist.split('## Dated cycle-9 and earlier history')[0];
+    const productionCurrent = productionLog.split('## Dated production history')[0];
+    expect(releaseCurrent).toContain('D36 combined-candidate status addendum (authoritative;');
+    expect(releaseCurrent).toContain('Clean-worktree legs require that new reviewed HEAD, not `c3c306d`');
+    expect(releaseCurrent).toContain('Pre-checkpoint proof-hygiene/full-proof-CI status addendum (dated pre-proof snapshot; superseded');
+    expect(productionCurrent).toContain('D36 combined-candidate production addendum (authoritative;');
+    expect(productionCurrent).toContain('clean-worktree legs only at that new reviewed HEAD');
+    expect(productionCurrent).toContain('Register revision 6');
     expect(validatePublishingDocuments(publishingRights, publishingReadiness)).toBe(true);
     const duplicateSectionReplay = publishingRights
       .replace(APPROVED_RELEASE_RULE_BODY, 'OI-11 is open')
