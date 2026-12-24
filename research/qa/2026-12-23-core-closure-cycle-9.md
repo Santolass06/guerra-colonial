@@ -1,9 +1,9 @@
-# Core-closure cycle 9 — audio, visual-rights preservation and platform evidence (uncommitted candidate)
+# Core-closure cycle 9 — audio, visual-rights preservation and platform evidence (product commit eb271f4; docs follow-up uncommitted)
 
 **Date:** 2026-12-23/24
 **Branch:** `core-closure-prototype`
 **Baseline:** `2e24da7f3b1834cb56028d4c0b79af7148a47021`
-**State:** all cycle-9 work is uncommitted. **No push and no CC-1/core-closure sign-off.** Independent platform review turn 2 returned NO-SHIP; the reusable-driver/raw-evidence remediation is now technically green, and independent platform turn-3 re-review is SHIP; independent final verification turn-2 re-review is SHIP (`research/qa/2026-12-24-final-verification-review.md`); final governed gate passed; local commit is pending. Create a local commit only after fresh final evidence and independent SHIP; formal OI-10/OI-11, CEO/human and external-rights gates remain separate.
+**State:** product/evidence commit eb271f445a4f02f11ea9064b02555cc4332894a7 is local; this docs follow-up is uncommitted. **No push and no CC-1/core-closure sign-off.** Independent platform and final verification re-reviews are SHIP (`research/qa/2026-12-24-platform-evidence-review.md`; `research/qa/2026-12-24-final-verification-review.md`); the final governed gate passed. Formal OI-10/OI-11, CEO/human and external-rights gates remain separate.
 
 ## 1. Scope
 
@@ -112,15 +112,15 @@ Universal pixel stability is still not claimed for the governing Playwright proo
 - Register revision 5 remains **17 open / 6 resolved / zero rights-cleared**. Current inventory: **50 public files / 59 current rows / 10 notDistributed / 27 shipped wired SVGs**; source **23 checked / 36 open**; rights **53 open / 6 licence-recorded / 0 cleared**.
 - OI-10/OI-11 implementation and independent reviews are complete, but both remain formally open for exact pinned-green-commit closure. No external source or rights clearance is inferred.
 - A stale generated narrative saying OI-10 review was pending was corrected in the source JSON and regenerated. The final gate passes **25 Python tests + 37/37 checks**; structured items and narrative agree.
-- `plan/desktop-packaging.md` records the reusable drivers, current raw evidence, negative controls and exclusions. `HANDOFF.md`, `plan/CONTEXT.md`, `README.md` and `plan/lessons.md` identify cycle 9 as an uncommitted candidate with independent platform turn-3 re-review SHIP and final verification turn-2 re-review SHIP (`research/qa/2026-12-24-final-verification-review.md`) and final governed gate passed; local commit pending. Final review state and any commit hash must be updated after the reviews and local commit actually occur.
+- `plan/desktop-packaging.md` records the reusable drivers, raw evidence, negative controls and exclusions. `HANDOFF.md`, `plan/CONTEXT.md`, `README.md` and `plan/lessons.md` identify product commit eb271f4 as local and this docs follow-up as uncommitted. Independent platform and final verification re-reviews are SHIP; the final governed gate passed. The full hash is recorded here and in the handoff/context.
 
 ## 8. Review state
 
-- **Platform review turn 2: NO-SHIP.** F1 blocked the first Tauri artifact for missing raw persistence evidence/reusable driver; F2 found transitional AT-SPI/document/geometry inconsistencies; F3 found build-unbound telemetry claims; F4 found Firefox captures unbound to dist identity. Firefox now has 19/19 checks and 11/11 gates; Tauri has a reusable declared 30-check driver, raw SQLite/hyprctl/proc evidence, a preserved final green run and actual negative controls. **Independent platform turn-3 re-review is SHIP** (`research/qa/2026-12-24-platform-evidence-review.md`); independent final verification turn-2 re-review is SHIP (`research/qa/2026-12-24-final-verification-review.md`); final governed gate passed; local commit remains pending.
+- **Platform review turn 2: NO-SHIP.** F1 blocked the first Tauri artifact for missing raw persistence evidence/reusable driver; F2 found transitional AT-SPI/document/geometry inconsistencies; F3 found build-unbound telemetry claims; F4 found Firefox captures unbound to dist identity. Firefox now has 19/19 checks and 11/11 gates; Tauri has a reusable declared 30-check driver, raw SQLite/hyprctl/proc evidence, a preserved final green run and actual negative controls. **Independent platform turn-3 re-review is SHIP** (`research/qa/2026-12-24-platform-evidence-review.md`); independent final verification turn-3 re-review is SHIP (`research/qa/2026-12-24-final-verification-review.md`).
 - OI-10 independent review: **SHIP** on turn 2; earlier baseline/process objections were withdrawn and the stale test count fixed. Exact-commit formal closure remains open.
 - OI-11 earlier independent reviews: **SHIP**; exact-commit formal closure remains open.
 - Final audio/proof review: **SHIP** on turns 1–2, including the `effects`→`sfx` harness fix. Two prologue paper sounds and the 400 ms boom limiter were assessed as intentional, not closure defects. Human listening/taste remains separate.
-- **Final independent verification turn-2 re-review is SHIP** (`research/qa/2026-12-24-final-verification-review.md`), with F1 remediated and mutation-tested. Final governed gate/local commit is pending. No review status in this section may be read as CEO acceptance.
+- **Final independent verification turn-3 re-review is SHIP** (`research/qa/2026-12-24-final-verification-review.md`), with F1 remediated and mutation-tested and the repeated timeout fix verified. No review status in this section may be read as CEO acceptance.
 
 ## 9. CC-1 gate audit
 
@@ -136,13 +136,13 @@ Audited against `research/qa/2026-12-19-core-closure-audit.md` §6. All criteria
 | **G6 — visual/historical fidelity** | OI-10/OI-11 implementation reviews SHIP; revision 5 remains 17 open/6 resolved/zero cleared; external source/rights items remain | **Open** |
 | **G7 — audio experience** | Objective render/cue/mute/reduced/simulated-visibility evidence green | **Open — human listening/taste and target compliance** |
 | **G8 — saves, language and docs** | Save floor/tests, raw Tauri restart evidence and EN theatre evidence exist; personal epilogue remains PT-only with notice; explicit CEO-accepted exclusions are not settled | **Open** |
-| **G9 — human and platform checks** | Remediated headless Firefox 19/19/11 and visible Tauri debug 30/30/14 are technically green; local performance is green. Independent platform turn-3 and final verification turn-2 re-reviews are SHIP; CEO playtest, manual screen reader, real mobile/Android, target hardware and explicit exclusions remain | **Open** |
+| **G9 — human and platform checks** | Remediated headless Firefox 19/19/11 and visible Tauri debug 30/30/14 are technically green; local performance is green. Independent platform turn-3 and final verification turn-3 re-reviews are SHIP; CEO playtest, manual screen reader, real mobile/Android, target hardware and explicit exclusions remain | **Open** |
 
 D18/D17 remain paused. No push, formal OI-10/OI-11 register closure or CC-1 sign-off is authorised by this report.
 
 ## 10. Next
 
-1. Independent platform turn-3 and final verification turn-2 re-reviews are SHIP (`research/qa/2026-12-24-platform-evidence-review.md`; `research/qa/2026-12-24-final-verification-review.md`). Rerun the governed final gate/scans after the last edit before the local commit.
-2. After the last edit, rerun the governed final check, appropriate proof/platform gates, syntax/diff/link/foreign-script/invisible/new-comment scans and process/telemetry cleanup. Recompute root/platform inventories and exact dist/artifact hashes.
-3. Finalize review state here and in `HANDOFF.md`, `plan/CONTEXT.md`, `README.md`, `plan/desktop-packaging.md`, lessons and publishing/release rows. Create a local commit only with fresh green evidence and independent SHIP, using the CEO identity and required trailer; record its hash.
-4. Formal OI-10/OI-11 register closures likely require a subsequent revision on the exact pinned green commit. CEO playtest/taste/interaction targets, human audio, external rights/source items and explicit manual/platform exclusions remain open. **No CC-1 closure and no push without formal closure and separate explicit CEO authorisation.**
+1. Product commit eb271f445a4f02f11ea9064b02555cc4332894a7 was created with fresh green evidence and independent SHIP using the CEO identity and required trailer. This docs follow-up records its hash and requires its own green docs gate/review before a local checkpoint. **No push.**
+2. Prepare exact-commit OI-11 closure with per-item evidence and validator/negative controls. OI-10 remains open until its written Lead-scope/CEO delete-preserve decision exists. Any notices change requires fresh build/proof/dist/platform evidence rather than reusing the current bindings silently.
+3. Clean the 19 older root PNGs through a reference/hash inventory, then add run-scoped proof artifact guards and a fresh independent artifact review. Add isolated full-proof CI separately; do not append the current mutating proof blindly to the existing workflow.
+4. Formal OI-10/OI-11 register closures require exact pinned-green-commit evidence. CEO playtest/taste/interaction targets, fiscal tuning, human audio, external rights/source items and explicit manual/platform exclusions remain open. **No CC-1 closure, D18/D17 start or push without formal closure and separate explicit CEO authorisation.**

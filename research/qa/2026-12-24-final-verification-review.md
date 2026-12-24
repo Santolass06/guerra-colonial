@@ -3,13 +3,16 @@
 **Reviewer:** `/root/cc1-cycle9-final-review`
 **Date:** 2026-12-24
 **Baseline:** `2e24da7f3b1834cb56028d4c0b79af7148a47021`
-**Scope:** local candidate commit only. CC-1 human/external gates remain open; no push is authorised.
+**Scope:** local product commit eb271f445a4f02f11ea9064b02555cc4332894a7 and this uncommitted docs follow-up only. CC-1 human/external gates remain open; no push is authorised.
+
+**Resulting product commit:** `eb271f445a4f02f11ea9064b02555cc4332894a7` (local). The commit contains 179 paths, including all 58 platform files and all four raw logs. Final staged gate: `/tmp/cc1-cycle9-staged-check.log`, exit 0 with 68 suites/687 tests, a11y 0/11, 25 Python tests +37/37 rights checks. This docs follow-up records the hash and is verified separately before its own local checkpoint.
 
 ## Verdict history
 
 - **Turn 1: NO-SHIP as staged.** One blocking packaging finding (F1): the pre-existing `*.log` rule excluded four raw Tauri logs, so an atomic commit would contain 54 of the 58 platform files although the artifact manifest and docs enumerated all 58. Other findings were non-blocking hygiene/observations.
 - **Turn 2: SHIP for the local candidate commit.** F1 was remediated, independently verified and guarded by a regression test with a genuine mutation control. No finding blocks a local commit. This is not CC-1 closure, CEO acceptance or push authorisation.
 - **Turn 3: SHIP for the local candidate commit.** The repeated sentiments-timeout remediation was independently verified as a one-line patience fix with no functional assertion change, followed by a fresh full governed green gate. CC-1 human/external gates remain open and no push is authorised.
+- **Turn 4: SHIP for the local docs follow-up checkpoint.** The reviewer personally verified the product commit identity/trailer, 179 paths, all 58 platform files and cited artifact hashes; inspected the complete 10-file docs diff (33 insertions/30 deletions); and found no stale product-commit wording, hash/count drift or CC-1/push overclaim. The reviewer verified `/tmp/cc1-cycle9-docs-followup-check.log` at exit 0 with 68 suites/687 tests, ESLint clean, build, a11y 0/11 and 25 Python tests +37/37 rights checks, plus clean diff/link/Unicode scans and the unchanged 74-file dist hash `c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d`. One non-blocking `plan/CONTEXT.md` header nit was tightened by the Lead before this checkpoint; the affected gate is rerun after that final edit. CC-1 human/external gates remain open and no push is authorised.
 
 ## F1 remediation verified independently in turn 2
 
