@@ -2,9 +2,9 @@
   "label": "menu",
   "candidates": [
     {
-      "capturedAt": "2026-12-24T00:40:52.237578+00:00",
-      "address": "0x561a2d92e620",
-      "pid": 1887792,
+      "capturedAt": "2026-12-24T02:30:17.967388+00:00",
+      "address": "0x561a2d86f300",
+      "pid": 3207208,
       "class": "guerra-colonial",
       "at": [
         768,
@@ -14,16 +14,16 @@
         752,
         838
       ],
-      "sha256": "a6c4ffdca57507fa2efa4bcf9a2eba80566253cac09990ecadfe030c7fccaad9",
+      "sha256": "a7d311c49bcbaf1710bc61c97bcf2180f2d21c6b11d3f137e885fb1c84c51c21",
       "physicalDimensions": {
         "width": 940,
         "height": 947
       }
     },
     {
-      "capturedAt": "2026-12-24T00:40:52.453902+00:00",
-      "address": "0x561a2d92e620",
-      "pid": 1887792,
+      "capturedAt": "2026-12-24T02:30:18.249114+00:00",
+      "address": "0x561a2d86f300",
+      "pid": 3207208,
       "class": "guerra-colonial",
       "at": [
         768,
@@ -33,16 +33,16 @@
         752,
         838
       ],
-      "sha256": "db5ed2e4cfc24a2afde1c6b898f5cfe3afbe567f092524bbaec2727886be55ba",
+      "sha256": "5f092240eb34ebeeb0ae00ae09a4918f58ab5820e8a767f3e70c7d8e765b843e",
       "physicalDimensions": {
         "width": 940,
         "height": 947
       }
     },
     {
-      "capturedAt": "2026-12-24T00:40:52.673266+00:00",
-      "address": "0x561a2d92e620",
-      "pid": 1887792,
+      "capturedAt": "2026-12-24T02:30:18.456352+00:00",
+      "address": "0x561a2d86f300",
+      "pid": 3207208,
       "class": "guerra-colonial",
       "at": [
         768,
@@ -52,16 +52,16 @@
         752,
         838
       ],
-      "sha256": "b07b71f6c5d7a76695e88068c0601decd317e6830f7713b36a591f45e6f69a15",
+      "sha256": "80f76fc6ecf1d1710a4633408b74a32bd374b444f1716240f441d2e6e96127e3",
       "physicalDimensions": {
         "width": 940,
         "height": 947
       }
     },
     {
-      "capturedAt": "2026-12-24T00:40:52.883165+00:00",
-      "address": "0x561a2d92e620",
-      "pid": 1887792,
+      "capturedAt": "2026-12-24T02:30:18.680504+00:00",
+      "address": "0x561a2d86f300",
+      "pid": 3207208,
       "class": "guerra-colonial",
       "at": [
         768,
@@ -71,16 +71,16 @@
         752,
         838
       ],
-      "sha256": "179a32d5f0f670ebb8bec2ba06ec71fa0b6f2b790d7211ebfaedb921058c896d",
+      "sha256": "87bb460c2d0042b559cdeee37c4fc81b1967f1d5402619600fa9817bff2a77cd",
       "physicalDimensions": {
         "width": 940,
         "height": 947
       }
     },
     {
-      "capturedAt": "2026-12-24T00:40:53.091695+00:00",
-      "address": "0x561a2d92e620",
-      "pid": 1887792,
+      "capturedAt": "2026-12-24T02:30:18.901814+00:00",
+      "address": "0x561a2d86f300",
+      "pid": 3207208,
       "class": "guerra-colonial",
       "at": [
         768,
@@ -90,16 +90,16 @@
         752,
         838
       ],
-      "sha256": "179a32d5f0f670ebb8bec2ba06ec71fa0b6f2b790d7211ebfaedb921058c896d",
+      "sha256": "87bb460c2d0042b559cdeee37c4fc81b1967f1d5402619600fa9817bff2a77cd",
       "physicalDimensions": {
         "width": 940,
         "height": 947
       }
     },
     {
-      "capturedAt": "2026-12-24T00:40:53.300800+00:00",
-      "address": "0x561a2d92e620",
-      "pid": 1887792,
+      "capturedAt": "2026-12-24T02:30:19.110963+00:00",
+      "address": "0x561a2d86f300",
+      "pid": 3207208,
       "class": "guerra-colonial",
       "at": [
         768,
@@ -109,7 +109,7 @@
         752,
         838
       ],
-      "sha256": "179a32d5f0f670ebb8bec2ba06ec71fa0b6f2b790d7211ebfaedb921058c896d",
+      "sha256": "87bb460c2d0042b559cdeee37c4fc81b1967f1d5402619600fa9817bff2a77cd",
       "physicalDimensions": {
         "width": 940,
         "height": 947
@@ -117,5 +117,5 @@
     }
   ],
   "stableReads": 3,
-  "previousPhaseHashRejected": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9"
+  "previousPhaseHashRejected": "1ec1f52ebbc983cc3171a61193c779b0aa8675a00ad945a6b078a71b5a9fb21b"
 }

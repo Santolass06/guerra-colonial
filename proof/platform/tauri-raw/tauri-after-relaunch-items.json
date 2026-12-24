@@ -5,11 +5,11 @@
     {
       "key": "guerra-colonial-save-v1",
       "bytes": 2194,
-      "rawValueSha256": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
+      "rawValueSha256": "6e863a2be2e0da80ef817a75e0f76fbe8864f5d7344a0f1b5f5e45b88460879a",
       "decoded": {
         "envelopeVersion": 1,
         "appVersion": "0.1.0",
-        "savedAt": "2026-12-24T00:40:51.856Z",
+        "savedAt": "2026-12-24T02:30:17.343Z",
         "state": {
           "version": 4,
           "phase": "scene",
@@ -94,11 +94,11 @@
     {
       "key": "guerra-colonial-save-v1-backup",
       "bytes": 2194,
-      "rawValueSha256": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa",
+      "rawValueSha256": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f",
       "decoded": {
         "envelopeVersion": 1,
         "appVersion": "0.1.0",
-        "savedAt": "2026-12-24T00:40:51.487Z",
+        "savedAt": "2026-12-24T02:30:16.758Z",
         "state": {
           "version": 4,
           "phase": "scene",

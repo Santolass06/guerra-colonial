@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T00:30:04.407Z",
+  "generatedAt": "2026-12-24T02:29:55.838Z",
   "kind": "headless-firefox-webdriver-bidi-smoke",
   "ok": true,
   "evidenceClass": "automated-qa",
@@ -77,7 +77,7 @@
     "dist": {
       "algorithm": "SHA-256 over sorted relative path NUL byte length NUL file SHA-256 hex newline for every dist file",
       "fileCount": 74,
-      "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "sha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "files": [
         {
           "path": "assets/barlow-condensed-latin-500-normal-BgYH2mbd.woff2",
@@ -446,23 +446,23 @@
         },
         {
           "path": "third-party-notices.txt",
-          "bytes": 48083,
-          "sha256": "1aafadb4c8cc62bdcc9d2976c60bb24a69d5479afd63fafad324483751dca68a"
+          "bytes": 48381,
+          "sha256": "e9a25f83c5cb7d641b33dcea1597d009b51f809d8f29d271840bcfb7fc473602"
         }
       ],
       "afterFileCount": 74,
-      "afterSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "afterSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "unchangedAfterRun": true
     }
   },
   "server": {
-    "baseUrl": "http://127.0.0.1:34865/",
-    "boundPort": 34865,
+    "baseUrl": "http://127.0.0.1:42637/",
+    "boundPort": 42637,
     "bindRequested": "127.0.0.1 port 0 (ephemeral)",
     "telemetryLogIsolation": "TELEMETRY_LOG points into the owned run directory; runtime VITE_* values are not used as build evidence"
   },
   "bidi": {
-    "url": "ws://127.0.0.1:40761/session",
+    "url": "ws://127.0.0.1:41555/session",
     "sessionPath": "/session"
   },
   "method": {
@@ -485,7 +485,7 @@
       "values": {
         "algorithm": "SHA-256 over sorted relative path NUL byte length NUL file SHA-256 hex newline for every dist file",
         "fileCount": 74,
-        "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+        "sha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0"
       }
     },
     {
@@ -555,8 +555,8 @@
       "ok": true,
       "values": {
         "path": "proof/platform/firefox-start.png",
-        "bytes": 351981,
-        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+        "bytes": 352134,
+        "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
         "phaseBinding": {
           "phase": "start",
           "startScreen": true,
@@ -580,7 +580,7 @@
       "values": {
         "path": "proof/platform/firefox-prologue.png",
         "bytes": 196528,
-        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+        "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
         "phaseBinding": {
           "phase": "prologue",
           "prologue": true,
@@ -698,8 +698,8 @@
       "ok": true,
       "values": {
         "path": "proof/platform/firefox-scene-restored.png",
-        "bytes": 213929,
-        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+        "bytes": 214010,
+        "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
         "phaseBinding": {
           "phase": "scene-restored",
           "scene": true,
@@ -725,11 +725,11 @@
       "values": {
         "before": {
           "fileCount": 74,
-          "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+          "sha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0"
         },
         "after": {
           "fileCount": 74,
-          "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+          "sha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0"
         }
       }
     }
@@ -743,7 +743,7 @@
     "consoleErrorCount": 0,
     "screenshotCount": 3,
     "screenshotsBoundToDistAndPhase": true,
-    "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+    "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
     "distUnchangedAfterRun": true,
     "telemetryBuildDisabled": true,
     "capabilitiesProveFirefoxHeadless": true,
@@ -756,10 +756,10 @@
   "screenshots": [
     {
       "path": "proof/platform/firefox-start.png",
-      "sha256": "b3952c8eddcaf36762a5afcfddf3073bff9eacef6564d812b1fd6cad90108ac8",
-      "bytes": 351981,
-      "capturedAt": "2026-12-24T00:30:03.054Z",
-      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "sha256": "af24e09ea758e108ea3695ba4952717fb59afe54ee44d3fe4cfeac06fb003d31",
+      "bytes": 352134,
+      "capturedAt": "2026-12-24T02:29:54.519Z",
+      "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "phaseBinding": {
         "phase": "start",
         "startScreen": true,
@@ -771,8 +771,8 @@
       "path": "proof/platform/firefox-prologue.png",
       "sha256": "ff0fd458c021db36637b8ff874c6ef4fb4540d317b0edf0f2d0987993ba4fcd6",
       "bytes": 196528,
-      "capturedAt": "2026-12-24T00:30:03.638Z",
-      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "capturedAt": "2026-12-24T02:29:55.093Z",
+      "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "phaseBinding": {
         "phase": "prologue",
         "prologue": true,
@@ -783,10 +783,10 @@
     },
     {
       "path": "proof/platform/firefox-scene-restored.png",
-      "sha256": "0eedda345dda57203399bcbaa697b34100ff415e4bb6a703dd3f17f399e94432",
-      "bytes": 213929,
-      "capturedAt": "2026-12-24T00:30:04.336Z",
-      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "sha256": "e50b72f0590c4c33d598d0e30b44d136d756d86cad2276ef24f4b9a1b158feb7",
+      "bytes": 214010,
+      "capturedAt": "2026-12-24T02:29:55.780Z",
+      "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "phaseBinding": {
         "phase": "scene-restored",
         "scene": true,
@@ -797,7 +797,7 @@
     }
   ],
   "telemetry": {
-    "path": "/tmp/guerra-firefox-smoke-5ZlxvE/telemetry.jsonl",
+    "path": "/tmp/guerra-firefox-smoke-qNiWbM/telemetry.jsonl",
     "capturedBeforeRunDirRemoval": true,
     "present": false,
     "bytes": 0,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T00:40:58.330434+00:00",
+  "generatedAt": "2026-12-24T02:30:25.030501+00:00",
   "kind": "visible-tauri-webkitgtk-atspi-smoke-reusable-driver",
   "ok": true,
   "evidenceClass": "automated-qa",
@@ -58,12 +58,12 @@
   },
   "environment": {
     "binary": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
-    "binaryBytes": 199023112,
-    "binarySha256": "ce2086cdd6aadbcf9e0941936eebf9ddf26b40d88b9906bfe1ffe0d7be4198bd",
+    "binaryBytes": 199023176,
+    "binarySha256": "26bee52cc0d5134259930f178e8bfe6fea2f714c7e71fac26a0d94f0e6a47624",
     "dist": {
       "algorithm": "SHA-256 over sorted relative path NUL byte length NUL file SHA-256 hex newline for every dist file",
       "fileCount": 74,
-      "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "sha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "files": [
         {
           "path": "assets/barlow-condensed-latin-500-normal-BgYH2mbd.woff2",
@@ -432,29 +432,29 @@
         },
         {
           "path": "third-party-notices.txt",
-          "bytes": 48083,
-          "sha256": "1aafadb4c8cc62bdcc9d2976c60bb24a69d5479afd63fafad324483751dca68a"
+          "bytes": 48381,
+          "sha256": "e9a25f83c5cb7d641b33dcea1597d009b51f809d8f29d271840bcfb7fc473602"
         }
       ]
     },
-    "distAfterSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+    "distAfterSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
     "processRuns": [
       {
         "event": "launch",
         "phase": "a",
-        "pid": 1887792,
-        "pgid": 1887792,
-        "launchedAt": "2026-12-24T00:40:44.421036+00:00",
+        "pid": 3207208,
+        "pgid": 3207208,
+        "launchedAt": "2026-12-24T02:30:08.874562+00:00",
         "identity": {
-          "pid": 1887792,
+          "pid": 3207208,
           "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
           "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
-          "procStartTimeTicks": "7797048",
+          "procStartTimeTicks": "8453493",
           "selectedEnvironment": {
-            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
-            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
-            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
-            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-8luakc37/data",
+            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-8luakc37/config",
+            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-8luakc37/cache",
+            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-8luakc37/telemetry.jsonl"
           }
         },
         "stdoutPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-stdout.log",
@@ -463,22 +463,22 @@
       {
         "event": "stop",
         "phase": "a",
-        "pid": 1887792,
-        "pgid": 1887792,
-        "launchedAt": "2026-12-24T00:40:44.421036+00:00",
-        "stoppedAt": "2026-12-24T00:40:54.950993+00:00",
+        "pid": 3207208,
+        "pgid": 3207208,
+        "launchedAt": "2026-12-24T02:30:08.874562+00:00",
+        "stoppedAt": "2026-12-24T02:30:20.858719+00:00",
         "exitCode": -15,
         "terminationBackstop": "none",
         "identity": {
-          "pid": 1887792,
+          "pid": 3207208,
           "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
           "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
-          "procStartTimeTicks": "7797048",
+          "procStartTimeTicks": "8453493",
           "selectedEnvironment": {
-            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
-            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
-            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
-            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-8luakc37/data",
+            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-8luakc37/config",
+            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-8luakc37/cache",
+            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-8luakc37/telemetry.jsonl"
           }
         },
         "ownedProcessesRemaining": [],
@@ -487,19 +487,19 @@
       {
         "event": "launch",
         "phase": "b",
-        "pid": 1888279,
-        "pgid": 1888279,
-        "launchedAt": "2026-12-24T00:40:54.956342+00:00",
+        "pid": 3208357,
+        "pgid": 3208357,
+        "launchedAt": "2026-12-24T02:30:20.865033+00:00",
         "identity": {
-          "pid": 1888279,
+          "pid": 3208357,
           "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
           "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
-          "procStartTimeTicks": "7798102",
+          "procStartTimeTicks": "8454692",
           "selectedEnvironment": {
-            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
-            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
-            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
-            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-8luakc37/data",
+            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-8luakc37/config",
+            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-8luakc37/cache",
+            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-8luakc37/telemetry.jsonl"
           }
         },
         "stdoutPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-stdout.log",
@@ -508,22 +508,22 @@
       {
         "event": "stop",
         "phase": "b",
-        "pid": 1888279,
-        "pgid": 1888279,
-        "launchedAt": "2026-12-24T00:40:54.956342+00:00",
-        "stoppedAt": "2026-12-24T00:40:58.312068+00:00",
+        "pid": 3208357,
+        "pgid": 3208357,
+        "launchedAt": "2026-12-24T02:30:20.865033+00:00",
+        "stoppedAt": "2026-12-24T02:30:24.973296+00:00",
         "exitCode": -15,
         "terminationBackstop": "none",
         "identity": {
-          "pid": 1888279,
+          "pid": 3208357,
           "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
           "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
-          "procStartTimeTicks": "7798102",
+          "procStartTimeTicks": "8454692",
           "selectedEnvironment": {
-            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
-            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
-            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
-            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-8luakc37/data",
+            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-8luakc37/config",
+            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-8luakc37/cache",
+            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-8luakc37/telemetry.jsonl"
           }
         },
         "ownedProcessesRemaining": [],
@@ -532,10 +532,10 @@
     ]
   },
   "isolation": {
-    "runDir": "/tmp/guerra-tauri-smoke-a0w44c8u",
-    "dataHome": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
-    "cacheHome": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
-    "configHome": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
+    "runDir": "/tmp/guerra-tauri-smoke-8luakc37",
+    "dataHome": "/tmp/guerra-tauri-smoke-8luakc37/data",
+    "cacheHome": "/tmp/guerra-tauri-smoke-8luakc37/cache",
+    "configHome": "/tmp/guerra-tauri-smoke-8luakc37/config",
     "runtimeViteTelemetryRemoved": true,
     "note": "all functional evidence uses this isolated profile; no default-profile save action is performed by the driver"
   },
@@ -556,7 +556,7 @@
       "ok": true,
       "values": {
         "fileCount": 74,
-        "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+        "sha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
         "algorithm": "SHA-256 over sorted relative path NUL byte length NUL file SHA-256 hex newline for every dist file"
       }
     },
@@ -641,14 +641,14 @@
       "ok": true,
       "values": {
         "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-initial.png",
-        "bytes": 215062,
-        "sha256": "b36c6fc454bd15515e65f80c4c538e4cc261098cd1ac188a5c7125c186d31b2f",
+        "bytes": 222919,
+        "sha256": "8187d5e461db7e8d1161cb3ee22d382bc5a6b36a1197263db36298f33bd1e3ad",
         "physicalPngDimensions": {
           "width": 940,
           "height": 947
         },
         "postCaptureSemanticSignatureMatch": true,
-        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+        "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0"
       }
     },
     {
@@ -684,14 +684,14 @@
       "ok": true,
       "values": {
         "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-prologue.png",
-        "bytes": 254641,
-        "sha256": "2c1c99b71ae8c1373d06c6f25069fb95c1e49f62ffd70621e91812787c308e2b",
+        "bytes": 269472,
+        "sha256": "f3ebb3c27e17ea9ac5adad7b17d1bd37673e9488e0b530c357786db1361e4b36",
         "physicalPngDimensions": {
           "width": 940,
           "height": 947
         },
         "postCaptureSemanticSignatureMatch": true,
-        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+        "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0"
       }
     },
     {
@@ -728,14 +728,14 @@
       "ok": true,
       "values": {
         "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-scene.png",
-        "bytes": 187312,
-        "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9",
+        "bytes": 201308,
+        "sha256": "1ec1f52ebbc983cc3171a61193c779b0aa8675a00ad945a6b078a71b5a9fb21b",
         "physicalPngDimensions": {
           "width": 940,
           "height": 947
         },
         "postCaptureSemanticSignatureMatch": true,
-        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+        "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0"
       }
     },
     {
@@ -757,20 +757,20 @@
       "ok": true,
       "values": {
         "label": "after-manual-save",
-        "capturedAt": "2026-12-24T00:40:51.846473+00:00",
-        "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+        "capturedAt": "2026-12-24T02:30:17.320601+00:00",
+        "sourcePath": "/tmp/guerra-tauri-smoke-8luakc37/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
         "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-localstorage.sqlite",
         "databaseBytes": 20480,
-        "databaseSha256": "de3527d6063f44261b7cb6dc51673b865e8243b315fabfa7c18fc9b843815faf",
+        "databaseSha256": "ccd455d95e3f2227393eb2847873800be7335b45c97c7f41bffc639c4ec032cf",
         "integrityCheck": "ok",
         "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-items.json",
-        "itemsSha256": "077e19a2aa319589a84d66082a3f6c21ddb4af6a3b3921d7c39a9dc702acf725",
+        "itemsSha256": "6e61d196dbd1df418eb79e7ac47fdda7d38fdfa39de45b3a4b59900db9a89240",
         "rowCount": 3,
         "summaries": {
           "guerra-colonial-save-v1": {
             "envelopeVersion": 1,
             "appVersion": "0.1.0",
-            "savedAt": "2026-12-24T00:40:50.123Z",
+            "savedAt": "2026-12-24T02:30:16.758Z",
             "phase": "scene",
             "turn": -1,
             "sceneIndex": 0,
@@ -779,19 +779,21 @@
             ],
             "guidedPresent": false,
             "guided": null,
-            "rawValueSha256": "afd17be35f72122f19fbfb6a559a011f35911884556369dec604edec8e34b1ca"
+            "rawValueSha256": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
           },
           "guerra-colonial-save-v1-backup": {
             "envelopeVersion": 1,
             "appVersion": "0.1.0",
-            "savedAt": "2026-12-24T00:40:46.585Z",
-            "phase": "prologue",
+            "savedAt": "2026-12-24T02:30:14.839Z",
+            "phase": "scene",
             "turn": -1,
             "sceneIndex": 0,
-            "sceneQueue": [],
+            "sceneQueue": [
+              "p_santa_maria"
+            ],
             "guidedPresent": false,
             "guided": null,
-            "rawValueSha256": "f66c17d83923e937f1030c83fbbde78f7b485f85ed36da44e0bcdb4b0554c9dd"
+            "rawValueSha256": "1c1e845aebf97e5bd1fe924fed1d896cf60cd7a8a679d2b4067792260bf9410c"
           }
         }
       }
@@ -800,8 +802,8 @@
       "name": "save.rawEvidencePreserved",
       "ok": true,
       "values": {
-        "databaseSha256": "de3527d6063f44261b7cb6dc51673b865e8243b315fabfa7c18fc9b843815faf",
-        "itemsSha256": "077e19a2aa319589a84d66082a3f6c21ddb4af6a3b3921d7c39a9dc702acf725",
+        "databaseSha256": "ccd455d95e3f2227393eb2847873800be7335b45c97c7f41bffc639c4ec032cf",
+        "itemsSha256": "6e61d196dbd1df418eb79e7ac47fdda7d38fdfa39de45b3a4b59900db9a89240",
         "integrityCheck": "ok"
       }
     },
@@ -837,14 +839,14 @@
       "ok": true,
       "values": {
         "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-menu.png",
-        "bytes": 215347,
-        "sha256": "179a32d5f0f670ebb8bec2ba06ec71fa0b6f2b790d7211ebfaedb921058c896d",
+        "bytes": 223111,
+        "sha256": "87bb460c2d0042b559cdeee37c4fc81b1967f1d5402619600fa9817bff2a77cd",
         "physicalPngDimensions": {
           "width": 940,
           "height": 947
         },
         "postCaptureSemanticSignatureMatch": true,
-        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+        "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0"
       }
     },
     {
@@ -898,11 +900,6 @@
               "role": "status bar",
               "name": "",
               "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
-            },
-            {
-              "role": "status bar",
-              "name": "",
-              "text": "PROGRESSO GUARDADO"
             }
           ]
         }
@@ -913,14 +910,14 @@
       "ok": true,
       "values": {
         "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restored.png",
-        "bytes": 187455,
-        "sha256": "d9078a33cfa3374c0abc5d624989b0beb2d8d3c610ba66e95fb4c1d615d63080",
+        "bytes": 201366,
+        "sha256": "f940f7c5097e9ce23c6a38bf06228f63a0d9d1c23077e2674c9ae8d018cba906",
         "physicalPngDimensions": {
           "width": 940,
           "height": 947
         },
         "postCaptureSemanticSignatureMatch": true,
-        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+        "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0"
       }
     },
     {
@@ -928,22 +925,22 @@
       "ok": true,
       "values": {
         "phase": "a",
-        "pid": 1887792,
-        "pgid": 1887792,
-        "launchedAt": "2026-12-24T00:40:44.421036+00:00",
-        "stoppedAt": "2026-12-24T00:40:54.950993+00:00",
+        "pid": 3207208,
+        "pgid": 3207208,
+        "launchedAt": "2026-12-24T02:30:08.874562+00:00",
+        "stoppedAt": "2026-12-24T02:30:20.858719+00:00",
         "exitCode": -15,
         "terminationBackstop": "none",
         "identity": {
-          "pid": 1887792,
+          "pid": 3207208,
           "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
           "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
-          "procStartTimeTicks": "7797048",
+          "procStartTimeTicks": "8453493",
           "selectedEnvironment": {
-            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
-            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
-            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
-            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-8luakc37/data",
+            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-8luakc37/config",
+            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-8luakc37/cache",
+            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-8luakc37/telemetry.jsonl"
           }
         },
         "ownedProcessesRemaining": [],
@@ -955,12 +952,12 @@
       "ok": true,
       "values": {
         "beforeRestart": {
-          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
-          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+          "guerra-colonial-save-v1": "6e863a2be2e0da80ef817a75e0f76fbe8864f5d7344a0f1b5f5e45b88460879a",
+          "guerra-colonial-save-v1-backup": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
         },
         "afterStop": {
-          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
-          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+          "guerra-colonial-save-v1": "6e863a2be2e0da80ef817a75e0f76fbe8864f5d7344a0f1b5f5e45b88460879a",
+          "guerra-colonial-save-v1-backup": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
         }
       }
     },
@@ -993,10 +990,10 @@
             }
           ]
         },
-        "previousPid": 1887792,
-        "restartPid": 1888279,
-        "previousProcStartTimeTicks": "7797048",
-        "restartProcStartTimeTicks": "7798102",
+        "previousPid": 3207208,
+        "restartPid": 3208357,
+        "previousProcStartTimeTicks": "8453493",
+        "restartProcStartTimeTicks": "8454692",
         "menuOverlayVsBootDocumentReconciliation": "atMenu renders StartScreen while state.phase remains scene; the scene document title is expected. Actual process restart boots phase=start and therefore has the Ecrã de título document instead."
       }
     },
@@ -1005,14 +1002,14 @@
       "ok": true,
       "values": {
         "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-start.png",
-        "bytes": 215352,
-        "sha256": "a2e5e5355b9dfaa87e8b2f4a44f03e2962b4b1e995c0cc8c3b3e9b05d6319595",
+        "bytes": 223113,
+        "sha256": "5ade581a262b025440e4d362a5daf57cee7d46f2fdf3f01764c29082a8432074",
         "physicalPngDimensions": {
           "width": 940,
           "height": 947
         },
         "postCaptureSemanticSignatureMatch": true,
-        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+        "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0"
       }
     },
     {
@@ -1076,14 +1073,14 @@
       "ok": true,
       "values": {
         "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-scene.png",
-        "bytes": 187312,
-        "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9",
+        "bytes": 201366,
+        "sha256": "f940f7c5097e9ce23c6a38bf06228f63a0d9d1c23077e2674c9ae8d018cba906",
         "physicalPngDimensions": {
           "width": 940,
           "height": 947
         },
         "postCaptureSemanticSignatureMatch": true,
-        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+        "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0"
       }
     },
     {
@@ -1091,20 +1088,20 @@
       "ok": true,
       "values": {
         "before-restart": {
-          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
-          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+          "guerra-colonial-save-v1": "6e863a2be2e0da80ef817a75e0f76fbe8864f5d7344a0f1b5f5e45b88460879a",
+          "guerra-colonial-save-v1-backup": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
         },
         "after-stop": {
-          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
-          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+          "guerra-colonial-save-v1": "6e863a2be2e0da80ef817a75e0f76fbe8864f5d7344a0f1b5f5e45b88460879a",
+          "guerra-colonial-save-v1-backup": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
         },
         "after-relaunch": {
-          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
-          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+          "guerra-colonial-save-v1": "6e863a2be2e0da80ef817a75e0f76fbe8864f5d7344a0f1b5f5e45b88460879a",
+          "guerra-colonial-save-v1-backup": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
         },
         "after-continue": {
-          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
-          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+          "guerra-colonial-save-v1": "6e863a2be2e0da80ef817a75e0f76fbe8864f5d7344a0f1b5f5e45b88460879a",
+          "guerra-colonial-save-v1-backup": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
         }
       }
     },
@@ -1113,20 +1110,20 @@
       "ok": true,
       "values": {
         "before-restart": {
-          "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
-          "itemsSha256": "6ac3c7bb991b210f40c90f02ec6571d50f0dfaf2d35a927067943bd40216ecf0"
+          "databaseSha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a",
+          "itemsSha256": "0c82d3df1177ce0fa1e0b15de892e1bcb56aad896409c42e3a55741c2ff34048"
         },
         "after-stop": {
-          "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
-          "itemsSha256": "39fba6f2ca10d8e701129e6f1ccb63176c957bf3a88c4b67972ee5689a0fac69"
+          "databaseSha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a",
+          "itemsSha256": "441b639b0a34110b6d180cc5b8a32c2c7c95460d0d77823de5c65edc622f2267"
         },
         "after-relaunch": {
-          "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
-          "itemsSha256": "7dcce268abf85b50b85992951a3b5dd3b3a4a98bad3b4eb51ecb8d65de69c915"
+          "databaseSha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a",
+          "itemsSha256": "5b64f46ad0f422e4fc5b770577582cf54a631e875669b3a7dac4d709c32978af"
         },
         "after-continue": {
-          "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
-          "itemsSha256": "fba9e5ea74c277ad4fa10dc2b72715b81bfc3903e415722efba6655cc2386a45"
+          "databaseSha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a",
+          "itemsSha256": "44bd63ca72514127f0461063c43c58c639a1453bceed966213c143158c084aa9"
         }
       }
     },
@@ -1143,8 +1140,8 @@
       "name": "dist.unchangedAfterRun",
       "ok": true,
       "values": {
-        "before": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
-        "after": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+        "before": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
+        "after": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0"
       }
     },
     {
@@ -1183,7 +1180,7 @@
       "name": "cleanup.runDirRemoved",
       "ok": true,
       "values": {
-        "runDir": "/tmp/guerra-tauri-smoke-a0w44c8u",
+        "runDir": "/tmp/guerra-tauri-smoke-8luakc37",
         "removed": true
       }
     }
@@ -1201,8 +1198,8 @@
   },
   "actions": [
     {
-      "at": "2026-12-24T00:40:46.598680+00:00",
-      "pid": 1887792,
+      "at": "2026-12-24T02:30:11.623836+00:00",
+      "pid": 3207208,
       "label": "Novo Governo",
       "path": "0.0.0.0.0.0.0.1.4",
       "action": "press",
@@ -1217,8 +1214,8 @@
       "frameUsedForInput": false
     },
     {
-      "at": "2026-12-24T00:40:50.129280+00:00",
-      "pid": 1887792,
+      "at": "2026-12-24T02:30:14.851909+00:00",
+      "pid": 3207208,
       "label": "Abrir o gabinete",
       "path": "0.0.0.0.0.0.0.3.0.6.0",
       "action": "press",
@@ -1233,8 +1230,8 @@
       "frameUsedForInput": false
     },
     {
-      "at": "2026-12-24T00:40:51.488254+00:00",
-      "pid": 1887792,
+      "at": "2026-12-24T02:30:16.760926+00:00",
+      "pid": 3207208,
       "label": "Guardar",
       "path": "0.0.0.0.0.0.0.2.4",
       "action": "press",
@@ -1249,8 +1246,8 @@
       "frameUsedForInput": false
     },
     {
-      "at": "2026-12-24T00:40:51.858222+00:00",
-      "pid": 1887792,
+      "at": "2026-12-24T02:30:17.347935+00:00",
+      "pid": 3207208,
       "label": "Menu",
       "path": "0.0.0.0.0.0.0.2.5",
       "action": "press",
@@ -1265,8 +1262,8 @@
       "frameUsedForInput": false
     },
     {
-      "at": "2026-12-24T00:40:53.595471+00:00",
-      "pid": 1887792,
+      "at": "2026-12-24T02:30:19.419072+00:00",
+      "pid": 3207208,
       "label": "Continuar",
       "path": "0.0.0.0.0.0.0.1.5",
       "action": "press",
@@ -1281,8 +1278,8 @@
       "frameUsedForInput": false
     },
     {
-      "at": "2026-12-24T00:40:56.920949+00:00",
-      "pid": 1888279,
+      "at": "2026-12-24T02:30:23.152213+00:00",
+      "pid": 3208357,
       "label": "Continuar",
       "path": "0.0.0.0.0.0.0.1.5",
       "action": "press",
@@ -1300,9 +1297,9 @@
   "captures": [
     {
       "label": "initial",
-      "pid": 1887792,
-      "capturedAt": "2026-12-24T00:40:46.407234+00:00",
-      "address": "0x561a2d92e620",
+      "pid": 3207208,
+      "capturedAt": "2026-12-24T02:30:11.278765+00:00",
+      "address": "0x561a2d86f300",
       "class": "guerra-colonial",
       "windowAt": [
         768,
@@ -1370,8 +1367,7 @@
         "tearingBlockedBy": [
           "NOT_TORN",
           "USER",
-          "CANDIDATE",
-          "HW_CURSOR"
+          "CANDIDATE"
         ],
         "directScanoutTo": "0",
         "directScanoutBlockedBy": [
@@ -1403,7 +1399,7 @@
       "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
       "notificationLayer": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
-        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "sha256": "4f3a3ec6d58a07d357be0b68a49934f141e6260c43bf17a8d5a3bea59507370d",
         "layerCount": 1
       },
       "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
@@ -1478,14 +1474,14 @@
           }
         ]
       },
-      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "ax": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-initial-ax.json",
-        "sha256": "dc3238816d4e9ed4c800eab5bd900770de91fc848ecf63acfe5a3cd18a76d0e4"
+        "sha256": "0e41612b985eb9d037ea398c1517ba13f62523a94cdc816a916ac45650805144"
       },
       "rawBefore": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -1510,7 +1506,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1887792,
+          "pid": 3207208,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -1529,7 +1525,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011d"
+          "stableId": "18000121"
         },
         "monitor": {
           "id": 0,
@@ -1576,8 +1572,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -1606,11 +1601,11 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-before-client.json",
-        "sha256": "9d0bb56b232564ca63df78f76128247fc658076be2bb6ef7ce1574a4f88576cd"
+        "sha256": "cfa49795a6c169b5b4e7b63778d91f9855f9b795ed6f3eae72e9e4f6c78da491"
       },
       "rawAfter": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -1635,7 +1630,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1887792,
+          "pid": 3207208,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -1654,7 +1649,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011d"
+          "stableId": "18000121"
         },
         "monitor": {
           "id": 0,
@@ -1701,8 +1696,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -1731,19 +1725,19 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-after-client.json",
-        "sha256": "8a9fa5ddf5b55ce246f3d7880223102cd4a038668a10359f01ac1d0a68d743f1"
+        "sha256": "8578fe4bc23cbb9781eee49fee8ef5b732fb1b7a13d333fb8f55fd8ab8f2e5d8"
       },
       "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-capture-candidates.json",
-      "candidatesSha256": "4baa450694caf10528b717a3a6c40f594d19386055b735adf5504a7aed164683",
+      "candidatesSha256": "74f2ee48969ea1744e28fa0dde301b5f7a9855d001cc4a20a895bd073a7da0d9",
       "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-initial.png",
-      "bytes": 215062,
-      "sha256": "b36c6fc454bd15515e65f80c4c538e4cc261098cd1ac188a5c7125c186d31b2f"
+      "bytes": 222919,
+      "sha256": "8187d5e461db7e8d1161cb3ee22d382bc5a6b36a1197263db36298f33bd1e3ad"
     },
     {
       "label": "prologue",
-      "pid": 1887792,
-      "capturedAt": "2026-12-24T00:40:50.113535+00:00",
-      "address": "0x561a2d92e620",
+      "pid": 3207208,
+      "capturedAt": "2026-12-24T02:30:14.822299+00:00",
+      "address": "0x561a2d86f300",
       "class": "guerra-colonial",
       "windowAt": [
         768,
@@ -1811,8 +1805,7 @@
         "tearingBlockedBy": [
           "NOT_TORN",
           "USER",
-          "CANDIDATE",
-          "HW_CURSOR"
+          "CANDIDATE"
         ],
         "directScanoutTo": "0",
         "directScanoutBlockedBy": [
@@ -1844,15 +1837,15 @@
       "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
       "notificationLayer": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
-        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "sha256": "4f3a3ec6d58a07d357be0b68a49934f141e6260c43bf17a8d5a3bea59507370d",
         "layerCount": 1
       },
       "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
       "geometryReconciliation": "AT-SPI frame and Hyprland client sizes are both preserved with monitor scale; no uniform-scale explanation is asserted",
       "identityAndGeometryStableBeforeAfter": true,
       "pixelStableReads": 3,
-      "pixelPollCount": 14,
-      "previousPhaseHashRejected": "b36c6fc454bd15515e65f80c4c538e4cc261098cd1ac188a5c7125c186d31b2f",
+      "pixelPollCount": 12,
+      "previousPhaseHashRejected": "8187d5e461db7e8d1161cb3ee22d382bc5a6b36a1197263db36298f33bd1e3ad",
       "postCaptureSemanticSignatureMatch": true,
       "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
       "postCaptureSignature": {
@@ -1919,14 +1912,14 @@
           }
         ]
       },
-      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "ax": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-prologue-ax.json",
-        "sha256": "b0a9ab79d006507fe3c8c644f9625250d94b2973dbb9795e6c2748dceb5ec375"
+        "sha256": "b850b473aa8f2d01f0364144a22f17b92933bb791f16ddbcc507014bd470393d"
       },
       "rawBefore": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -1951,7 +1944,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1887792,
+          "pid": 3207208,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -1970,7 +1963,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011d"
+          "stableId": "18000121"
         },
         "monitor": {
           "id": 0,
@@ -2017,8 +2010,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -2047,11 +2039,11 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-before-client.json",
-        "sha256": "43cfc38559d047702ce5a272b92b64dd832cb6ee79736a0d75bc15b9255481c9"
+        "sha256": "1b2a1000b9337a51986ea33e182c91342bbe3d547398e67066807dab3cebe57f"
       },
       "rawAfter": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -2076,7 +2068,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1887792,
+          "pid": 3207208,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -2095,7 +2087,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011d"
+          "stableId": "18000121"
         },
         "monitor": {
           "id": 0,
@@ -2142,8 +2134,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -2172,19 +2163,19 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-after-client.json",
-        "sha256": "77956b17892cdaccd6b35fe407bf09152c7b655cac051517553dfdd061ca8549"
+        "sha256": "21228ea2da6cb78aa1047c792a6ab6f1e6165cbf17cceb6a93a1ebe5e2d69273"
       },
       "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-capture-candidates.json",
-      "candidatesSha256": "9a44f5281316bfaa1a442b1e029ec23afc713afc8b1f9f3428753f645446bcf5",
+      "candidatesSha256": "47a6b39322801c9ec1fab58ce84b24a2bfa7f9175401b5a818fdd52e54c8b96c",
       "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-prologue.png",
-      "bytes": 254641,
-      "sha256": "2c1c99b71ae8c1373d06c6f25069fb95c1e49f62ffd70621e91812787c308e2b"
+      "bytes": 269472,
+      "sha256": "f3ebb3c27e17ea9ac5adad7b17d1bd37673e9488e0b530c357786db1361e4b36"
     },
     {
       "label": "scene",
-      "pid": 1887792,
-      "capturedAt": "2026-12-24T00:40:51.479268+00:00",
-      "address": "0x561a2d92e620",
+      "pid": 3207208,
+      "capturedAt": "2026-12-24T02:30:16.731719+00:00",
+      "address": "0x561a2d86f300",
       "class": "guerra-colonial",
       "windowAt": [
         768,
@@ -2252,8 +2243,7 @@
         "tearingBlockedBy": [
           "NOT_TORN",
           "USER",
-          "CANDIDATE",
-          "HW_CURSOR"
+          "CANDIDATE"
         ],
         "directScanoutTo": "0",
         "directScanoutBlockedBy": [
@@ -2285,7 +2275,7 @@
       "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
       "notificationLayer": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
-        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "sha256": "4f3a3ec6d58a07d357be0b68a49934f141e6260c43bf17a8d5a3bea59507370d",
         "layerCount": 1
       },
       "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
@@ -2293,7 +2283,7 @@
       "identityAndGeometryStableBeforeAfter": true,
       "pixelStableReads": 3,
       "pixelPollCount": 4,
-      "previousPhaseHashRejected": "2c1c99b71ae8c1373d06c6f25069fb95c1e49f62ffd70621e91812787c308e2b",
+      "previousPhaseHashRejected": "f3ebb3c27e17ea9ac5adad7b17d1bd37673e9488e0b530c357786db1361e4b36",
       "postCaptureSemanticSignatureMatch": true,
       "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
       "postCaptureSignature": {
@@ -2362,14 +2352,14 @@
           }
         ]
       },
-      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "ax": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-scene-ax.json",
-        "sha256": "b144a5df413263d253d1c962a712a461f060b82d03e652ef739e258f58b24fde"
+        "sha256": "d2cef8f09b0cc4040ec71753026951bcd161b694664a206ff882b108bf34b287"
       },
       "rawBefore": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -2394,7 +2384,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1887792,
+          "pid": 3207208,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -2413,7 +2403,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011d"
+          "stableId": "18000121"
         },
         "monitor": {
           "id": 0,
@@ -2460,8 +2450,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -2490,11 +2479,11 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-before-client.json",
-        "sha256": "df8c8e39a29483a03fdd95c28860593fd4641ed4f45c1d2bb929a411e9d27385"
+        "sha256": "4e1c4840530ed553579db2d14863e0e0302adafeb31ed88ff919749dac013fd5"
       },
       "rawAfter": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -2519,7 +2508,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1887792,
+          "pid": 3207208,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -2538,7 +2527,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011d"
+          "stableId": "18000121"
         },
         "monitor": {
           "id": 0,
@@ -2585,8 +2574,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -2615,19 +2603,19 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-after-client.json",
-        "sha256": "09fd4534038fe2561871a011852295639ef0f4bb00c8061bd5314adbf55ec957"
+        "sha256": "1262d2a56a6c5627648345898b8b386f80e957d53c8c9b518f879a4bf675dbbc"
       },
       "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-capture-candidates.json",
-      "candidatesSha256": "458d644422e814f246c2040bfecdd0198c1efcf96acec338c2ca76f4bc62548e",
+      "candidatesSha256": "11ec0bdd77a76465362d3ac7d242f18686eb35539cfdf592a16cc00d307ca8e6",
       "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-scene.png",
-      "bytes": 187312,
-      "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9"
+      "bytes": 201308,
+      "sha256": "1ec1f52ebbc983cc3171a61193c779b0aa8675a00ad945a6b078a71b5a9fb21b"
     },
     {
       "label": "menu",
-      "pid": 1887792,
-      "capturedAt": "2026-12-24T00:40:53.584400+00:00",
-      "address": "0x561a2d92e620",
+      "pid": 3207208,
+      "capturedAt": "2026-12-24T02:30:19.405189+00:00",
+      "address": "0x561a2d86f300",
       "class": "guerra-colonial",
       "windowAt": [
         768,
@@ -2695,8 +2683,7 @@
         "tearingBlockedBy": [
           "NOT_TORN",
           "USER",
-          "CANDIDATE",
-          "HW_CURSOR"
+          "CANDIDATE"
         ],
         "directScanoutTo": "0",
         "directScanoutBlockedBy": [
@@ -2728,7 +2715,7 @@
       "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
       "notificationLayer": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
-        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "sha256": "4f3a3ec6d58a07d357be0b68a49934f141e6260c43bf17a8d5a3bea59507370d",
         "layerCount": 1
       },
       "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
@@ -2736,7 +2723,7 @@
       "identityAndGeometryStableBeforeAfter": true,
       "pixelStableReads": 3,
       "pixelPollCount": 6,
-      "previousPhaseHashRejected": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9",
+      "previousPhaseHashRejected": "1ec1f52ebbc983cc3171a61193c779b0aa8675a00ad945a6b078a71b5a9fb21b",
       "postCaptureSemanticSignatureMatch": true,
       "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
       "postCaptureSignature": {
@@ -2781,14 +2768,14 @@
         ],
         "statuses": []
       },
-      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "ax": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-menu-ax.json",
-        "sha256": "2a4d0cac7241db3fa3ab869c219d6ce7f9d0fa227f653716f6e8444a7c9238e2"
+        "sha256": "80be743e4f59b597951efcc2650f16c05b2f2b37066c7461de558e19105f5302"
       },
       "rawBefore": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -2813,7 +2800,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1887792,
+          "pid": 3207208,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -2832,7 +2819,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011d"
+          "stableId": "18000121"
         },
         "monitor": {
           "id": 0,
@@ -2879,8 +2866,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -2909,11 +2895,11 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-before-client.json",
-        "sha256": "7c702accb634a5362b87ad1ed3c85265d98b32861e6ebabc3153444930bb95c0"
+        "sha256": "4a57f5384486ea9984f7bc96a0e01dc0974fe2d62876eb7500f71882692e40a2"
       },
       "rawAfter": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -2938,7 +2924,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1887792,
+          "pid": 3207208,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -2957,7 +2943,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011d"
+          "stableId": "18000121"
         },
         "monitor": {
           "id": 0,
@@ -3004,8 +2990,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -3034,19 +3019,19 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-after-client.json",
-        "sha256": "0a74a5ca4ccb9e4f9a6471a83d2b62b761f92d5a0b9b109114fccaf61428c39c"
+        "sha256": "213f6f6b98167cd9156be76300537a7f0aec0701872f7d251f2124ddfdf1a300"
       },
       "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-capture-candidates.json",
-      "candidatesSha256": "4cef6f7935af5693d33898c5c0926a5656f3d992d03338a97b0fbe5325dcc0ef",
+      "candidatesSha256": "e6a5d2b5a1dec833b5d00b472dfbfe5a7e2c2dbfc777ead9d1162580719c1366",
       "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-menu.png",
-      "bytes": 215347,
-      "sha256": "179a32d5f0f670ebb8bec2ba06ec71fa0b6f2b790d7211ebfaedb921058c896d"
+      "bytes": 223111,
+      "sha256": "87bb460c2d0042b559cdeee37c4fc81b1967f1d5402619600fa9817bff2a77cd"
     },
     {
       "label": "restored",
-      "pid": 1887792,
-      "capturedAt": "2026-12-24T00:40:54.924780+00:00",
-      "address": "0x561a2d92e620",
+      "pid": 3207208,
+      "capturedAt": "2026-12-24T02:30:20.819468+00:00",
+      "address": "0x561a2d86f300",
       "class": "guerra-colonial",
       "windowAt": [
         768,
@@ -3114,8 +3099,7 @@
         "tearingBlockedBy": [
           "NOT_TORN",
           "USER",
-          "CANDIDATE",
-          "HW_CURSOR"
+          "CANDIDATE"
         ],
         "directScanoutTo": "0",
         "directScanoutBlockedBy": [
@@ -3147,7 +3131,7 @@
       "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
       "notificationLayer": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
-        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "sha256": "4f3a3ec6d58a07d357be0b68a49934f141e6260c43bf17a8d5a3bea59507370d",
         "layerCount": 1
       },
       "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
@@ -3155,7 +3139,7 @@
       "identityAndGeometryStableBeforeAfter": true,
       "pixelStableReads": 3,
       "pixelPollCount": 4,
-      "previousPhaseHashRejected": "179a32d5f0f670ebb8bec2ba06ec71fa0b6f2b790d7211ebfaedb921058c896d",
+      "previousPhaseHashRejected": "87bb460c2d0042b559cdeee37c4fc81b1967f1d5402619600fa9817bff2a77cd",
       "postCaptureSemanticSignatureMatch": true,
       "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
       "postCaptureSignature": {
@@ -3189,11 +3173,6 @@
             "role": "status bar",
             "name": "",
             "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
-          },
-          {
-            "role": "status bar",
-            "name": "",
-            "text": "PROGRESSO GUARDADO"
           }
         ],
         "after": [
@@ -3226,22 +3205,17 @@
             "role": "status bar",
             "name": "",
             "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
-          },
-          {
-            "role": "status bar",
-            "name": "",
-            "text": "PROGRESSO GUARDADO"
           }
         ]
       },
-      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "ax": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restored-ax.json",
-        "sha256": "9a29fc10cd14aed19b2860c7cb4ef94a853fa2f8ae71c6a8e1628ca91964835d"
+        "sha256": "343374565bf7c7fd912b9791faa9bc78253fce9c359b08d4999d5acd0df3c298"
       },
       "rawBefore": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -3266,7 +3240,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1887792,
+          "pid": 3207208,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -3285,7 +3259,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011d"
+          "stableId": "18000121"
         },
         "monitor": {
           "id": 0,
@@ -3332,8 +3306,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -3362,11 +3335,11 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-before-client.json",
-        "sha256": "9d8de219f2726591d880da744ada762b87533ed70358b5b437f8ddfc7e118848"
+        "sha256": "a94fe7fe5b24da27630d25c234434f2550e91bb8a62943ab59e7c04f906aff7a"
       },
       "rawAfter": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -3391,7 +3364,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1887792,
+          "pid": 3207208,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -3410,7 +3383,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011d"
+          "stableId": "18000121"
         },
         "monitor": {
           "id": 0,
@@ -3457,8 +3430,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -3487,19 +3459,19 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-after-client.json",
-        "sha256": "8cb91438586edeabd9830b7084aad5c4bfefb3235b67ce0e3211a3b44eb9ec2a"
+        "sha256": "df8ed917fa894fe18ea667528386d8933cf38cb50da544421985177198b9e9f1"
       },
       "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-capture-candidates.json",
-      "candidatesSha256": "52a3a309f32b204c4609c4394706f422922b123af23d5401786addb550d8886a",
+      "candidatesSha256": "d7668a92f2b637e13a4775033e94d9bf82879461c9adca0c2fb832bb85cf582e",
       "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restored.png",
-      "bytes": 187455,
-      "sha256": "d9078a33cfa3374c0abc5d624989b0beb2d8d3c610ba66e95fb4c1d615d63080"
+      "bytes": 201366,
+      "sha256": "f940f7c5097e9ce23c6a38bf06228f63a0d9d1c23077e2674c9ae8d018cba906"
     },
     {
       "label": "restart-start",
-      "pid": 1888279,
-      "capturedAt": "2026-12-24T00:40:56.879139+00:00",
-      "address": "0x561a2d92e620",
+      "pid": 3208357,
+      "capturedAt": "2026-12-24T02:30:23.076443+00:00",
+      "address": "0x561a2d86f300",
       "class": "guerra-colonial",
       "windowAt": [
         768,
@@ -3567,8 +3539,7 @@
         "tearingBlockedBy": [
           "NOT_TORN",
           "USER",
-          "CANDIDATE",
-          "HW_CURSOR"
+          "CANDIDATE"
         ],
         "directScanoutTo": "0",
         "directScanoutBlockedBy": [
@@ -3600,7 +3571,7 @@
       "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
       "notificationLayer": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
-        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "sha256": "4f3a3ec6d58a07d357be0b68a49934f141e6260c43bf17a8d5a3bea59507370d",
         "layerCount": 1
       },
       "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
@@ -3608,7 +3579,7 @@
       "identityAndGeometryStableBeforeAfter": true,
       "pixelStableReads": 3,
       "pixelPollCount": 5,
-      "previousPhaseHashRejected": "d9078a33cfa3374c0abc5d624989b0beb2d8d3c610ba66e95fb4c1d615d63080",
+      "previousPhaseHashRejected": "f940f7c5097e9ce23c6a38bf06228f63a0d9d1c23077e2674c9ae8d018cba906",
       "postCaptureSemanticSignatureMatch": true,
       "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
       "postCaptureSignature": {
@@ -3677,14 +3648,14 @@
           }
         ]
       },
-      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "ax": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-start-ax.json",
-        "sha256": "04a8c1c79b2eabf9fe67503a30dda3b1347d4157b77bd4c00ef0c69deda6e0b7"
+        "sha256": "3c430eed400fef017736431ddc7f7caeb65fe27fe5c396b291b7d18a093cdcae"
       },
       "rawBefore": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -3709,7 +3680,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1888279,
+          "pid": 3208357,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -3728,7 +3699,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011e"
+          "stableId": "18000122"
         },
         "monitor": {
           "id": 0,
@@ -3775,8 +3746,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -3805,11 +3775,11 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-before-client.json",
-        "sha256": "d51652da320b8bdc133681fd3bfaaf06414d1928f1b5e9f4fc679758bcb0bedd"
+        "sha256": "a4317c6c2a378fb5439380732dd01b2e52c736298ef204ce2858a11418c52dcd"
       },
       "rawAfter": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -3834,7 +3804,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1888279,
+          "pid": 3208357,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -3853,7 +3823,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011e"
+          "stableId": "18000122"
         },
         "monitor": {
           "id": 0,
@@ -3900,8 +3870,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -3930,19 +3899,19 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-after-client.json",
-        "sha256": "cbfb8833f2cde14e1daaabc9f5222bf8892b6deedf6e119ed9a8bd72e41cfe6c"
+        "sha256": "7200885e5367ddbfd23cf36242428b382a9bd898efd6b4d3c9c0abea9428aa10"
       },
       "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-capture-candidates.json",
-      "candidatesSha256": "23fb7a31e85b9292fd229f7839cb5a8ffb171f5005ee06532bec6bd92404e2f4",
+      "candidatesSha256": "01393fa9c4c210219fcd08adae43e455ebf3125db2b82c743272e02395a684e8",
       "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-start.png",
-      "bytes": 215352,
-      "sha256": "a2e5e5355b9dfaa87e8b2f4a44f03e2962b4b1e995c0cc8c3b3e9b05d6319595"
+      "bytes": 223113,
+      "sha256": "5ade581a262b025440e4d362a5daf57cee7d46f2fdf3f01764c29082a8432074"
     },
     {
       "label": "restart-scene",
-      "pid": 1888279,
-      "capturedAt": "2026-12-24T00:40:58.279729+00:00",
-      "address": "0x561a2d92e620",
+      "pid": 3208357,
+      "capturedAt": "2026-12-24T02:30:24.876977+00:00",
+      "address": "0x561a2d86f300",
       "class": "guerra-colonial",
       "windowAt": [
         768,
@@ -4010,8 +3979,7 @@
         "tearingBlockedBy": [
           "NOT_TORN",
           "USER",
-          "CANDIDATE",
-          "HW_CURSOR"
+          "CANDIDATE"
         ],
         "directScanoutTo": "0",
         "directScanoutBlockedBy": [
@@ -4043,7 +4011,7 @@
       "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
       "notificationLayer": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
-        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "sha256": "4f3a3ec6d58a07d357be0b68a49934f141e6260c43bf17a8d5a3bea59507370d",
         "layerCount": 1
       },
       "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
@@ -4051,7 +4019,7 @@
       "identityAndGeometryStableBeforeAfter": true,
       "pixelStableReads": 3,
       "pixelPollCount": 4,
-      "previousPhaseHashRejected": "a2e5e5355b9dfaa87e8b2f4a44f03e2962b4b1e995c0cc8c3b3e9b05d6319595",
+      "previousPhaseHashRejected": "5ade581a262b025440e4d362a5daf57cee7d46f2fdf3f01764c29082a8432074",
       "postCaptureSemanticSignatureMatch": true,
       "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
       "postCaptureSignature": {
@@ -4120,14 +4088,14 @@
           }
         ]
       },
-      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "distFileListSha256": "48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0",
       "ax": {
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-scene-ax.json",
-        "sha256": "79375559eef44c1ee8ab4829c734ac28814d3e73df5a918ea6d9087c6a08901a"
+        "sha256": "eae622f2d45c8decfeadeb5920a0284a337825a317a6cfea0f410a6e77a7a33c"
       },
       "rawBefore": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -4152,7 +4120,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1888279,
+          "pid": 3208357,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -4171,7 +4139,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011e"
+          "stableId": "18000122"
         },
         "monitor": {
           "id": 0,
@@ -4218,8 +4186,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -4248,11 +4215,11 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-before-client.json",
-        "sha256": "2042510da70a5ad3445d9f178e7b7b386c3ff20627d2fbce6553ab3954d48818"
+        "sha256": "869c1b81e227b0fffe14cf7c9b644f8bc67a102f9566d6a0f1c6916c14fbffbe"
       },
       "rawAfter": {
         "client": {
-          "address": "0x561a2d92e620",
+          "address": "0x561a2d86f300",
           "mapped": true,
           "hidden": false,
           "visible": true,
@@ -4277,7 +4244,7 @@
           "title": "Quinto Império — História de Semi-Ficção Portuguesa",
           "initialClass": "guerra-colonial",
           "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-          "pid": 1888279,
+          "pid": 3208357,
           "xwayland": false,
           "pinned": false,
           "pinFullscreened": false,
@@ -4296,7 +4263,7 @@
           "xdgDescription": "",
           "contentType": "none",
           "tearingHint": false,
-          "stableId": "1800011e"
+          "stableId": "18000122"
         },
         "monitor": {
           "id": 0,
@@ -4343,8 +4310,7 @@
           "tearingBlockedBy": [
             "NOT_TORN",
             "USER",
-            "CANDIDATE",
-            "HW_CURSOR"
+            "CANDIDATE"
           ],
           "directScanoutTo": "0",
           "directScanoutBlockedBy": [
@@ -4373,32 +4339,32 @@
           }
         },
         "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-after-client.json",
-        "sha256": "da889438e4dad1eec054688b8eafd09910ea08a03cece3ff097b5052eea73732"
+        "sha256": "42328dbbf12058bef2109389af087b2f0beb2f497dfb7f8199dd2bb1050a9aa6"
       },
       "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-capture-candidates.json",
-      "candidatesSha256": "64b49c350517ee6937b4456d452a186c04a6d865c681ae3d033b96c39ce6bbdf",
+      "candidatesSha256": "0eca377444426f086a34ce93f54723ad9a2c40279a06289b555ae82c6d0fc525",
       "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-scene.png",
-      "bytes": 187312,
-      "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9"
+      "bytes": 201366,
+      "sha256": "f940f7c5097e9ce23c6a38bf06228f63a0d9d1c23077e2674c9ae8d018cba906"
     }
   ],
   "sqlSnapshots": {
     "after-manual-save": {
       "label": "after-manual-save",
-      "capturedAt": "2026-12-24T00:40:51.846473+00:00",
-      "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+      "capturedAt": "2026-12-24T02:30:17.320601+00:00",
+      "sourcePath": "/tmp/guerra-tauri-smoke-8luakc37/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
       "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-localstorage.sqlite",
       "databaseBytes": 20480,
-      "databaseSha256": "de3527d6063f44261b7cb6dc51673b865e8243b315fabfa7c18fc9b843815faf",
+      "databaseSha256": "ccd455d95e3f2227393eb2847873800be7335b45c97c7f41bffc639c4ec032cf",
       "integrityCheck": "ok",
       "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-items.json",
-      "itemsSha256": "077e19a2aa319589a84d66082a3f6c21ddb4af6a3b3921d7c39a9dc702acf725",
+      "itemsSha256": "6e61d196dbd1df418eb79e7ac47fdda7d38fdfa39de45b3a4b59900db9a89240",
       "rowCount": 3,
       "summaries": {
         "guerra-colonial-save-v1": {
           "envelopeVersion": 1,
           "appVersion": "0.1.0",
-          "savedAt": "2026-12-24T00:40:50.123Z",
+          "savedAt": "2026-12-24T02:30:16.758Z",
           "phase": "scene",
           "turn": -1,
           "sceneIndex": 0,
@@ -4407,38 +4373,40 @@
           ],
           "guidedPresent": false,
           "guided": null,
-          "rawValueSha256": "afd17be35f72122f19fbfb6a559a011f35911884556369dec604edec8e34b1ca"
+          "rawValueSha256": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
         },
         "guerra-colonial-save-v1-backup": {
           "envelopeVersion": 1,
           "appVersion": "0.1.0",
-          "savedAt": "2026-12-24T00:40:46.585Z",
-          "phase": "prologue",
+          "savedAt": "2026-12-24T02:30:14.839Z",
+          "phase": "scene",
           "turn": -1,
           "sceneIndex": 0,
-          "sceneQueue": [],
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
           "guidedPresent": false,
           "guided": null,
-          "rawValueSha256": "f66c17d83923e937f1030c83fbbde78f7b485f85ed36da44e0bcdb4b0554c9dd"
+          "rawValueSha256": "1c1e845aebf97e5bd1fe924fed1d896cf60cd7a8a679d2b4067792260bf9410c"
         }
       }
     },
     "before-restart": {
       "label": "before-restart",
-      "capturedAt": "2026-12-24T00:40:54.934529+00:00",
-      "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+      "capturedAt": "2026-12-24T02:30:20.829160+00:00",
+      "sourcePath": "/tmp/guerra-tauri-smoke-8luakc37/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
       "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-before-restart-localstorage.sqlite",
       "databaseBytes": 20480,
-      "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+      "databaseSha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a",
       "integrityCheck": "ok",
       "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-before-restart-items.json",
-      "itemsSha256": "6ac3c7bb991b210f40c90f02ec6571d50f0dfaf2d35a927067943bd40216ecf0",
+      "itemsSha256": "0c82d3df1177ce0fa1e0b15de892e1bcb56aad896409c42e3a55741c2ff34048",
       "rowCount": 3,
       "summaries": {
         "guerra-colonial-save-v1": {
           "envelopeVersion": 1,
           "appVersion": "0.1.0",
-          "savedAt": "2026-12-24T00:40:51.856Z",
+          "savedAt": "2026-12-24T02:30:17.343Z",
           "phase": "scene",
           "turn": -1,
           "sceneIndex": 0,
@@ -4447,12 +4415,12 @@
           ],
           "guidedPresent": false,
           "guided": null,
-          "rawValueSha256": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045"
+          "rawValueSha256": "6e863a2be2e0da80ef817a75e0f76fbe8864f5d7344a0f1b5f5e45b88460879a"
         },
         "guerra-colonial-save-v1-backup": {
           "envelopeVersion": 1,
           "appVersion": "0.1.0",
-          "savedAt": "2026-12-24T00:40:51.487Z",
+          "savedAt": "2026-12-24T02:30:16.758Z",
           "phase": "scene",
           "turn": -1,
           "sceneIndex": 0,
@@ -4461,26 +4429,26 @@
           ],
           "guidedPresent": false,
           "guided": null,
-          "rawValueSha256": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+          "rawValueSha256": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
         }
       }
     },
     "after-stop": {
       "label": "after-stop",
-      "capturedAt": "2026-12-24T00:40:54.955152+00:00",
-      "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+      "capturedAt": "2026-12-24T02:30:20.863578+00:00",
+      "sourcePath": "/tmp/guerra-tauri-smoke-8luakc37/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
       "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-stop-localstorage.sqlite",
       "databaseBytes": 20480,
-      "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+      "databaseSha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a",
       "integrityCheck": "ok",
       "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-stop-items.json",
-      "itemsSha256": "39fba6f2ca10d8e701129e6f1ccb63176c957bf3a88c4b67972ee5689a0fac69",
+      "itemsSha256": "441b639b0a34110b6d180cc5b8a32c2c7c95460d0d77823de5c65edc622f2267",
       "rowCount": 3,
       "summaries": {
         "guerra-colonial-save-v1": {
           "envelopeVersion": 1,
           "appVersion": "0.1.0",
-          "savedAt": "2026-12-24T00:40:51.856Z",
+          "savedAt": "2026-12-24T02:30:17.343Z",
           "phase": "scene",
           "turn": -1,
           "sceneIndex": 0,
@@ -4489,12 +4457,12 @@
           ],
           "guidedPresent": false,
           "guided": null,
-          "rawValueSha256": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045"
+          "rawValueSha256": "6e863a2be2e0da80ef817a75e0f76fbe8864f5d7344a0f1b5f5e45b88460879a"
         },
         "guerra-colonial-save-v1-backup": {
           "envelopeVersion": 1,
           "appVersion": "0.1.0",
-          "savedAt": "2026-12-24T00:40:51.487Z",
+          "savedAt": "2026-12-24T02:30:16.758Z",
           "phase": "scene",
           "turn": -1,
           "sceneIndex": 0,
@@ -4503,26 +4471,26 @@
           ],
           "guidedPresent": false,
           "guided": null,
-          "rawValueSha256": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+          "rawValueSha256": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
         }
       }
     },
     "after-relaunch": {
       "label": "after-relaunch",
-      "capturedAt": "2026-12-24T00:40:54.960488+00:00",
-      "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+      "capturedAt": "2026-12-24T02:30:20.872108+00:00",
+      "sourcePath": "/tmp/guerra-tauri-smoke-8luakc37/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
       "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-relaunch-localstorage.sqlite",
       "databaseBytes": 20480,
-      "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+      "databaseSha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a",
       "integrityCheck": "ok",
       "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-relaunch-items.json",
-      "itemsSha256": "7dcce268abf85b50b85992951a3b5dd3b3a4a98bad3b4eb51ecb8d65de69c915",
+      "itemsSha256": "5b64f46ad0f422e4fc5b770577582cf54a631e875669b3a7dac4d709c32978af",
       "rowCount": 3,
       "summaries": {
         "guerra-colonial-save-v1": {
           "envelopeVersion": 1,
           "appVersion": "0.1.0",
-          "savedAt": "2026-12-24T00:40:51.856Z",
+          "savedAt": "2026-12-24T02:30:17.343Z",
           "phase": "scene",
           "turn": -1,
           "sceneIndex": 0,
@@ -4531,12 +4499,12 @@
           ],
           "guidedPresent": false,
           "guided": null,
-          "rawValueSha256": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045"
+          "rawValueSha256": "6e863a2be2e0da80ef817a75e0f76fbe8864f5d7344a0f1b5f5e45b88460879a"
         },
         "guerra-colonial-save-v1-backup": {
           "envelopeVersion": 1,
           "appVersion": "0.1.0",
-          "savedAt": "2026-12-24T00:40:51.487Z",
+          "savedAt": "2026-12-24T02:30:16.758Z",
           "phase": "scene",
           "turn": -1,
           "sceneIndex": 0,
@@ -4545,26 +4513,26 @@
           ],
           "guidedPresent": false,
           "guided": null,
-          "rawValueSha256": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+          "rawValueSha256": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
         }
       }
     },
     "after-continue": {
       "label": "after-continue",
-      "capturedAt": "2026-12-24T00:40:58.290999+00:00",
-      "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+      "capturedAt": "2026-12-24T02:30:24.889035+00:00",
+      "sourcePath": "/tmp/guerra-tauri-smoke-8luakc37/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
       "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-continue-localstorage.sqlite",
       "databaseBytes": 20480,
-      "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+      "databaseSha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a",
       "integrityCheck": "ok",
       "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-continue-items.json",
-      "itemsSha256": "fba9e5ea74c277ad4fa10dc2b72715b81bfc3903e415722efba6655cc2386a45",
+      "itemsSha256": "44bd63ca72514127f0461063c43c58c639a1453bceed966213c143158c084aa9",
       "rowCount": 3,
       "summaries": {
         "guerra-colonial-save-v1": {
           "envelopeVersion": 1,
           "appVersion": "0.1.0",
-          "savedAt": "2026-12-24T00:40:51.856Z",
+          "savedAt": "2026-12-24T02:30:17.343Z",
           "phase": "scene",
           "turn": -1,
           "sceneIndex": 0,
@@ -4573,12 +4541,12 @@
           ],
           "guidedPresent": false,
           "guided": null,
-          "rawValueSha256": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045"
+          "rawValueSha256": "6e863a2be2e0da80ef817a75e0f76fbe8864f5d7344a0f1b5f5e45b88460879a"
         },
         "guerra-colonial-save-v1-backup": {
           "envelopeVersion": 1,
           "appVersion": "0.1.0",
-          "savedAt": "2026-12-24T00:40:51.487Z",
+          "savedAt": "2026-12-24T02:30:16.758Z",
           "phase": "scene",
           "turn": -1,
           "sceneIndex": 0,
@@ -4587,7 +4555,7 @@
           ],
           "guidedPresent": false,
           "guided": null,
-          "rawValueSha256": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+          "rawValueSha256": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f"
         }
       }
     }
@@ -4596,15 +4564,15 @@
     {
       "label": "initial",
       "stableReads": 3,
-      "pollCount": 6,
-      "elapsedMs": 752.41,
-      "sha256": "dc3238816d4e9ed4c800eab5bd900770de91fc848ecf63acfe5a3cd18a76d0e4"
+      "pollCount": 8,
+      "elapsedMs": 1122.623,
+      "sha256": "0e41612b985eb9d037ea398c1517ba13f62523a94cdc816a916ac45650805144"
     },
     {
       "label": "initial-post",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 263.869,
+      "elapsedMs": 282.804,
       "signatureMatch": true,
       "transientStatuses": {
         "before": [
@@ -4627,14 +4595,14 @@
       "label": "prologue",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 340.287,
-      "sha256": "b0a9ab79d006507fe3c8c644f9625250d94b2973dbb9795e6c2748dceb5ec375"
+      "elapsedMs": 342.937,
+      "sha256": "b850b473aa8f2d01f0364144a22f17b92933bb791f16ddbcc507014bd470393d"
     },
     {
       "label": "prologue-post",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 291.329,
+      "elapsedMs": 336.31,
       "signatureMatch": true,
       "transientStatuses": {
         "before": [
@@ -4657,14 +4625,14 @@
       "label": "scene",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 322.997,
-      "sha256": "b144a5df413263d253d1c962a712a461f060b82d03e652ef739e258f58b24fde"
+      "elapsedMs": 402.883,
+      "sha256": "d2cef8f09b0cc4040ec71753026951bcd161b694664a206ff882b108bf34b287"
     },
     {
       "label": "scene-post",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 298.098,
+      "elapsedMs": 629.369,
       "signatureMatch": true,
       "transientStatuses": {
         "before": [
@@ -4687,21 +4655,21 @@
       "label": "saved",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 314.529,
-      "sha256": "13be5865d59076be5e435d7e76248edc5d12a5839f8fe9bd04a78d39410a225a"
+      "elapsedMs": 534.823,
+      "sha256": "8ab522b18ebc18427d6fc75590ffe41809fb1699cd56267e53bbe9edd3d5fbdd"
     },
     {
       "label": "menu",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 294.906,
-      "sha256": "2a4d0cac7241db3fa3ab869c219d6ce7f9d0fa227f653716f6e8444a7c9238e2"
+      "elapsedMs": 498.727,
+      "sha256": "80be743e4f59b597951efcc2650f16c05b2f2b37066c7461de558e19105f5302"
     },
     {
       "label": "menu-post",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 274.375,
+      "elapsedMs": 284.699,
       "signatureMatch": true,
       "transientStatuses": {
         "before": [],
@@ -4712,14 +4680,14 @@
       "label": "restored",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 299.421,
-      "sha256": "9a29fc10cd14aed19b2860c7cb4ef94a853fa2f8ae71c6a8e1628ca91964835d"
+      "elapsedMs": 345.427,
+      "sha256": "343374565bf7c7fd912b9791faa9bc78253fce9c359b08d4999d5acd0df3c298"
     },
     {
       "label": "restored-post",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 298.555,
+      "elapsedMs": 314.456,
       "signatureMatch": true,
       "transientStatuses": {
         "before": [
@@ -4727,11 +4695,6 @@
             "role": "status bar",
             "name": "",
             "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
-          },
-          {
-            "role": "status bar",
-            "name": "",
-            "text": "PROGRESSO GUARDADO"
           }
         ],
         "after": [
@@ -4746,15 +4709,15 @@
     {
       "label": "restart-start",
       "stableReads": 3,
-      "pollCount": 5,
-      "elapsedMs": 704.143,
-      "sha256": "04a8c1c79b2eabf9fe67503a30dda3b1347d4157b77bd4c00ef0c69deda6e0b7"
+      "pollCount": 6,
+      "elapsedMs": 796.087,
+      "sha256": "3c430eed400fef017736431ddc7f7caeb65fe27fe5c396b291b7d18a093cdcae"
     },
     {
       "label": "restart-start-post",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 261.146,
+      "elapsedMs": 311.348,
       "signatureMatch": true,
       "transientStatuses": {
         "before": [
@@ -4777,14 +4740,14 @@
       "label": "restart-scene",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 327.559,
-      "sha256": "79375559eef44c1ee8ab4829c734ac28814d3e73df5a918ea6d9087c6a08901a"
+      "elapsedMs": 350.741,
+      "sha256": "eae622f2d45c8decfeadeb5920a0284a337825a317a6cfea0f410a6e77a7a33c"
     },
     {
       "label": "restart-scene-post",
       "stableReads": 3,
       "pollCount": 3,
-      "elapsedMs": 296.188,
+      "elapsedMs": 565.165,
       "signatureMatch": true,
       "transientStatuses": {
         "before": [
@@ -4807,48 +4770,48 @@
   "artifacts": [
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-initial-ax.json",
-      "bytes": 9443,
-      "sha256": "dc3238816d4e9ed4c800eab5bd900770de91fc848ecf63acfe5a3cd18a76d0e4"
+      "bytes": 9445,
+      "sha256": "0e41612b985eb9d037ea398c1517ba13f62523a94cdc816a916ac45650805144"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-initial.png",
-      "bytes": 215062,
-      "sha256": "b36c6fc454bd15515e65f80c4c538e4cc261098cd1ac188a5c7125c186d31b2f"
+      "bytes": 222919,
+      "sha256": "8187d5e461db7e8d1161cb3ee22d382bc5a6b36a1197263db36298f33bd1e3ad"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-menu-ax.json",
       "bytes": 9996,
-      "sha256": "2a4d0cac7241db3fa3ab869c219d6ce7f9d0fa227f653716f6e8444a7c9238e2"
+      "sha256": "80be743e4f59b597951efcc2650f16c05b2f2b37066c7461de558e19105f5302"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-menu.png",
-      "bytes": 215347,
-      "sha256": "179a32d5f0f670ebb8bec2ba06ec71fa0b6f2b790d7211ebfaedb921058c896d"
+      "bytes": 223111,
+      "sha256": "87bb460c2d0042b559cdeee37c4fc81b1967f1d5402619600fa9817bff2a77cd"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-prologue-ax.json",
       "bytes": 13837,
-      "sha256": "b0a9ab79d006507fe3c8c644f9625250d94b2973dbb9795e6c2748dceb5ec375"
+      "sha256": "b850b473aa8f2d01f0364144a22f17b92933bb791f16ddbcc507014bd470393d"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-prologue.png",
-      "bytes": 254641,
-      "sha256": "2c1c99b71ae8c1373d06c6f25069fb95c1e49f62ffd70621e91812787c308e2b"
+      "bytes": 269472,
+      "sha256": "f3ebb3c27e17ea9ac5adad7b17d1bd37673e9488e0b530c357786db1361e4b36"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-process-launch.json",
       "bytes": 885,
-      "sha256": "e136cc6698b96bdd78647e7e668d23a57df8b72c089d34dbea7ad2fd1a95ae68"
+      "sha256": "9bd9546d5589498dde787f56a97477aaabe966c5cf969ae62fe248149d566b60"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-process-stop.json",
       "bytes": 849,
-      "sha256": "5fc4e2616c284472e922e593ccaa376fba02d3222d1fb2643451608931a3223b"
+      "sha256": "41eec5674a591fac06870df8cb1a210b085e203be66114da9c22a9b5e80e9ac5"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-stderr.log",
-      "bytes": 35026,
-      "sha256": "104d83a3e43df9bd36c111d40543184ab53268b4f3082e76e2ec3c2759394c25"
+      "bytes": 36018,
+      "sha256": "62137fe4eede31515a99d1f2db0242b9ecc7d1f2930559f23d019853914043da"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-stdout.log",
@@ -4858,57 +4821,57 @@
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-continue-items.json",
       "bytes": 5321,
-      "sha256": "fba9e5ea74c277ad4fa10dc2b72715b81bfc3903e415722efba6655cc2386a45"
+      "sha256": "44bd63ca72514127f0461063c43c58c639a1453bceed966213c143158c084aa9"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-continue-localstorage.sqlite",
       "bytes": 20480,
-      "sha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539"
+      "sha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-items.json",
-      "bytes": 5288,
-      "sha256": "077e19a2aa319589a84d66082a3f6c21ddb4af6a3b3921d7c39a9dc702acf725"
+      "bytes": 5324,
+      "sha256": "6e61d196dbd1df418eb79e7ac47fdda7d38fdfa39de45b3a4b59900db9a89240"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-localstorage.sqlite",
       "bytes": 20480,
-      "sha256": "de3527d6063f44261b7cb6dc51673b865e8243b315fabfa7c18fc9b843815faf"
+      "sha256": "ccd455d95e3f2227393eb2847873800be7335b45c97c7f41bffc639c4ec032cf"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-relaunch-items.json",
       "bytes": 5321,
-      "sha256": "7dcce268abf85b50b85992951a3b5dd3b3a4a98bad3b4eb51ecb8d65de69c915"
+      "sha256": "5b64f46ad0f422e4fc5b770577582cf54a631e875669b3a7dac4d709c32978af"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-relaunch-localstorage.sqlite",
       "bytes": 20480,
-      "sha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539"
+      "sha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-stop-items.json",
       "bytes": 5317,
-      "sha256": "39fba6f2ca10d8e701129e6f1ccb63176c957bf3a88c4b67972ee5689a0fac69"
+      "sha256": "441b639b0a34110b6d180cc5b8a32c2c7c95460d0d77823de5c65edc622f2267"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-stop-localstorage.sqlite",
       "bytes": 20480,
-      "sha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539"
+      "sha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-process-launch.json",
       "bytes": 885,
-      "sha256": "631868b527be0e4c965eaf32fe671746611278e0c11623281383d1aa038a3878"
+      "sha256": "d4a3d6f3b9ea4eabf386f663334067289a8bc095d4b0dc5a5352c9da72bb06dc"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-process-stop.json",
       "bytes": 849,
-      "sha256": "61c674b7164a686ae19350967e2909fb9bcda87090ed6bdc86926028b6e5bb39"
+      "sha256": "e603ab62cac00555c924ca8fc451d350c7d681fa533c731f25837e07594a2e4b"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-stderr.log",
-      "bytes": 13202,
-      "sha256": "2bff6a69f27f827d243e262c7d07f54ef45f8a43aeb13dd5a8efe80c4babd214"
+      "bytes": 14194,
+      "sha256": "2ea3b531accfda1c92b56dd73f59805b6714c30925e039b08217073ae9f6aa77"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-stdout.log",
@@ -4918,167 +4881,167 @@
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-before-restart-items.json",
       "bytes": 5321,
-      "sha256": "6ac3c7bb991b210f40c90f02ec6571d50f0dfaf2d35a927067943bd40216ecf0"
+      "sha256": "0c82d3df1177ce0fa1e0b15de892e1bcb56aad896409c42e3a55741c2ff34048"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-before-restart-localstorage.sqlite",
       "bytes": 20480,
-      "sha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539"
+      "sha256": "c8e57c5f05e34dd30819bf89769b2142c9aa79a65a44479b9b4a3c761125795a"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-after-client.json",
-      "bytes": 2745,
-      "sha256": "8a9fa5ddf5b55ce246f3d7880223102cd4a038668a10359f01ac1d0a68d743f1"
+      "bytes": 2726,
+      "sha256": "8578fe4bc23cbb9781eee49fee8ef5b732fb1b7a13d333fb8f55fd8ab8f2e5d8"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-before-client.json",
-      "bytes": 2745,
-      "sha256": "9d0bb56b232564ca63df78f76128247fc658076be2bb6ef7ce1574a4f88576cd"
+      "bytes": 2726,
+      "sha256": "cfa49795a6c169b5b4e7b63778d91f9855f9b795ed6f3eae72e9e4f6c78da491"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-capture-candidates.json",
       "bytes": 2229,
-      "sha256": "4baa450694caf10528b717a3a6c40f594d19386055b735adf5504a7aed164683"
+      "sha256": "74f2ee48969ea1744e28fa0dde301b5f7a9855d001cc4a20a895bd073a7da0d9"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-after-client.json",
-      "bytes": 2745,
-      "sha256": "0a74a5ca4ccb9e4f9a6471a83d2b62b761f92d5a0b9b109114fccaf61428c39c"
+      "bytes": 2726,
+      "sha256": "213f6f6b98167cd9156be76300537a7f0aec0701872f7d251f2124ddfdf1a300"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-before-client.json",
-      "bytes": 2745,
-      "sha256": "7c702accb634a5362b87ad1ed3c85265d98b32861e6ebabc3153444930bb95c0"
+      "bytes": 2726,
+      "sha256": "4a57f5384486ea9984f7bc96a0e01dc0974fe2d62876eb7500f71882692e40a2"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-capture-candidates.json",
       "bytes": 2713,
-      "sha256": "4cef6f7935af5693d33898c5c0926a5656f3d992d03338a97b0fbe5325dcc0ef"
+      "sha256": "e6a5d2b5a1dec833b5d00b472dfbfe5a7e2c2dbfc777ead9d1162580719c1366"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
       "bytes": 459,
-      "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f"
+      "sha256": "4f3a3ec6d58a07d357be0b68a49934f141e6260c43bf17a8d5a3bea59507370d"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-after-client.json",
-      "bytes": 2745,
-      "sha256": "77956b17892cdaccd6b35fe407bf09152c7b655cac051517553dfdd061ca8549"
+      "bytes": 2726,
+      "sha256": "21228ea2da6cb78aa1047c792a6ab6f1e6165cbf17cceb6a93a1ebe5e2d69273"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-before-client.json",
-      "bytes": 2745,
-      "sha256": "43cfc38559d047702ce5a272b92b64dd832cb6ee79736a0d75bc15b9255481c9"
+      "bytes": 2726,
+      "sha256": "1b2a1000b9337a51986ea33e182c91342bbe3d547398e67066807dab3cebe57f"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-capture-candidates.json",
-      "bytes": 6117,
-      "sha256": "9a44f5281316bfaa1a442b1e029ec23afc713afc8b1f9f3428753f645446bcf5"
+      "bytes": 5267,
+      "sha256": "47a6b39322801c9ec1fab58ce84b24a2bfa7f9175401b5a818fdd52e54c8b96c"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-after-client.json",
-      "bytes": 2745,
-      "sha256": "da889438e4dad1eec054688b8eafd09910ea08a03cece3ff097b5052eea73732"
+      "bytes": 2726,
+      "sha256": "42328dbbf12058bef2109389af087b2f0beb2f497dfb7f8199dd2bb1050a9aa6"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-before-client.json",
-      "bytes": 2745,
-      "sha256": "2042510da70a5ad3445d9f178e7b7b386c3ff20627d2fbce6553ab3954d48818"
+      "bytes": 2726,
+      "sha256": "869c1b81e227b0fffe14cf7c9b644f8bc67a102f9566d6a0f1c6916c14fbffbe"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-capture-candidates.json",
       "bytes": 1872,
-      "sha256": "64b49c350517ee6937b4456d452a186c04a6d865c681ae3d033b96c39ce6bbdf"
+      "sha256": "0eca377444426f086a34ce93f54723ad9a2c40279a06289b555ae82c6d0fc525"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-after-client.json",
-      "bytes": 2745,
-      "sha256": "cbfb8833f2cde14e1daaabc9f5222bf8892b6deedf6e119ed9a8bd72e41cfe6c"
+      "bytes": 2726,
+      "sha256": "7200885e5367ddbfd23cf36242428b382a9bd898efd6b4d3c9c0abea9428aa10"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-before-client.json",
-      "bytes": 2745,
-      "sha256": "d51652da320b8bdc133681fd3bfaaf06414d1928f1b5e9f4fc679758bcb0bedd"
+      "bytes": 2726,
+      "sha256": "a4317c6c2a378fb5439380732dd01b2e52c736298ef204ce2858a11418c52dcd"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-capture-candidates.json",
       "bytes": 2297,
-      "sha256": "23fb7a31e85b9292fd229f7839cb5a8ffb171f5005ee06532bec6bd92404e2f4"
+      "sha256": "01393fa9c4c210219fcd08adae43e455ebf3125db2b82c743272e02395a684e8"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-after-client.json",
-      "bytes": 2745,
-      "sha256": "8cb91438586edeabd9830b7084aad5c4bfefb3235b67ce0e3211a3b44eb9ec2a"
+      "bytes": 2726,
+      "sha256": "df8ed917fa894fe18ea667528386d8933cf38cb50da544421985177198b9e9f1"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-before-client.json",
-      "bytes": 2745,
-      "sha256": "9d8de219f2726591d880da744ada762b87533ed70358b5b437f8ddfc7e118848"
+      "bytes": 2726,
+      "sha256": "a94fe7fe5b24da27630d25c234434f2550e91bb8a62943ab59e7c04f906aff7a"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-capture-candidates.json",
       "bytes": 1867,
-      "sha256": "52a3a309f32b204c4609c4394706f422922b123af23d5401786addb550d8886a"
+      "sha256": "d7668a92f2b637e13a4775033e94d9bf82879461c9adca0c2fb832bb85cf582e"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-after-client.json",
-      "bytes": 2745,
-      "sha256": "09fd4534038fe2561871a011852295639ef0f4bb00c8061bd5314adbf55ec957"
+      "bytes": 2726,
+      "sha256": "1262d2a56a6c5627648345898b8b386f80e957d53c8c9b518f879a4bf675dbbc"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-before-client.json",
-      "bytes": 2745,
-      "sha256": "df8c8e39a29483a03fdd95c28860593fd4641ed4f45c1d2bb929a411e9d27385"
+      "bytes": 2726,
+      "sha256": "4e1c4840530ed553579db2d14863e0e0302adafeb31ed88ff919749dac013fd5"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-capture-candidates.json",
       "bytes": 1864,
-      "sha256": "458d644422e814f246c2040bfecdd0198c1efcf96acec338c2ca76f4bc62548e"
+      "sha256": "11ec0bdd77a76465362d3ac7d242f18686eb35539cfdf592a16cc00d307ca8e6"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-scene-ax.json",
       "bytes": 13406,
-      "sha256": "79375559eef44c1ee8ab4829c734ac28814d3e73df5a918ea6d9087c6a08901a"
+      "sha256": "eae622f2d45c8decfeadeb5920a0284a337825a317a6cfea0f410a6e77a7a33c"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-scene.png",
-      "bytes": 187312,
-      "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9"
+      "bytes": 201366,
+      "sha256": "f940f7c5097e9ce23c6a38bf06228f63a0d9d1c23077e2674c9ae8d018cba906"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-start-ax.json",
       "bytes": 9865,
-      "sha256": "04a8c1c79b2eabf9fe67503a30dda3b1347d4157b77bd4c00ef0c69deda6e0b7"
+      "sha256": "3c430eed400fef017736431ddc7f7caeb65fe27fe5c396b291b7d18a093cdcae"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-start.png",
-      "bytes": 215352,
-      "sha256": "a2e5e5355b9dfaa87e8b2f4a44f03e2962b4b1e995c0cc8c3b3e9b05d6319595"
+      "bytes": 223113,
+      "sha256": "5ade581a262b025440e4d362a5daf57cee7d46f2fdf3f01764c29082a8432074"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restored-ax.json",
-      "bytes": 13919,
-      "sha256": "9a29fc10cd14aed19b2860c7cb4ef94a853fa2f8ae71c6a8e1628ca91964835d"
+      "bytes": 13406,
+      "sha256": "343374565bf7c7fd912b9791faa9bc78253fce9c359b08d4999d5acd0df3c298"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restored.png",
-      "bytes": 187455,
-      "sha256": "d9078a33cfa3374c0abc5d624989b0beb2d8d3c610ba66e95fb4c1d615d63080"
+      "bytes": 201366,
+      "sha256": "f940f7c5097e9ce23c6a38bf06228f63a0d9d1c23077e2674c9ae8d018cba906"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-saved-ax.json",
       "bytes": 13919,
-      "sha256": "13be5865d59076be5e435d7e76248edc5d12a5839f8fe9bd04a78d39410a225a"
+      "sha256": "8ab522b18ebc18427d6fc75590ffe41809fb1699cd56267e53bbe9edd3d5fbdd"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-scene-ax.json",
       "bytes": 13406,
-      "sha256": "b144a5df413263d253d1c962a712a461f060b82d03e652ef739e258f58b24fde"
+      "sha256": "d2cef8f09b0cc4040ec71753026951bcd161b694664a206ff882b108bf34b287"
     },
     {
       "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-scene.png",
-      "bytes": 187312,
-      "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9"
+      "bytes": 201308,
+      "sha256": "1ec1f52ebbc983cc3171a61193c779b0aa8675a00ad945a6b078a71b5a9fb21b"
     }
   ],
   "telemetryBuild": {
@@ -5110,7 +5073,7 @@
     ]
   },
   "telemetry": {
-    "path": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl",
+    "path": "/tmp/guerra-tauri-smoke-8luakc37/telemetry.jsonl",
     "capturedBeforeRunDirRemoval": true,
     "present": false,
     "bytes": 0,

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-24T00:40:45.187486+00:00",
+  "capturedAt": "2026-12-24T02:30:10.011733+00:00",
   "command": "hyprctl layers -j",
   "filter": "namespace omarchy-notifications only",
   "layers": [

@@ -1,7 +1,7 @@
 {
-  "pid": 1887792,
+  "pid": 3207208,
   "application": "guerra-colonial",
-  "capturedAt": "2026-12-24T00:40:53.861416+00:00",
+  "capturedAt": "2026-12-24T02:30:19.713740+00:00",
   "rows": [
     {
       "path": "0",
@@ -473,7 +473,7 @@
         "x": 59,
         "y": 93,
         "w": 842,
-        "h": 394
+        "h": 393
       }
     },
     {
@@ -494,7 +494,7 @@
       ],
       "frame": {
         "x": 102,
-        "y": 131,
+        "y": 130,
         "w": 756,
         "h": 109
       }
@@ -517,7 +517,7 @@
       ],
       "frame": {
         "x": 102,
-        "y": 131,
+        "y": 130,
         "w": 756,
         "h": 15
       }
@@ -540,7 +540,7 @@
       ],
       "frame": {
         "x": 102,
-        "y": 149,
+        "y": 148,
         "w": 756,
         "h": 21
       }
@@ -589,7 +589,7 @@
         "x": 102,
         "y": 261,
         "w": 756,
-        "h": 99
+        "h": 98
       }
     },
     {
@@ -612,7 +612,7 @@
         "x": 102,
         "y": 261,
         "w": 756,
-        "h": 98
+        "h": 97
       }
     },
     {
@@ -660,29 +660,6 @@
         "w": 144,
         "h": 45
       }
-    },
-    {
-      "path": "0.0.0.0.0.0.0.4",
-      "depth": 7,
-      "role": "status bar",
-      "name": "",
-      "text": "PROGRESSO GUARDADO",
-      "description": "",
-      "states": [
-        "enabled",
-        "sensitive",
-        "visible",
-        "showing"
-      ],
-      "actions": [
-        ""
-      ],
-      "frame": {
-        "x": 767,
-        "y": 778,
-        "w": 174,
-        "h": 41
-      }
     }
   ],
   "semanticSignature": {
@@ -707,16 +684,11 @@
         "role": "status bar",
         "name": "",
         "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
-      },
-      {
-        "role": "status bar",
-        "name": "",
-        "text": "PROGRESSO GUARDADO"
       }
     ]
   },
   "stableReads": 3,
   "pollCount": 3,
-  "elapsedMs": 299.421,
+  "elapsedMs": 345.427,
   "coordinateSpaceLimit": "AT-SPI component frames are window-relative/semantic-only on this Wayland WebKit surface; they are not used for input or capture geometry"
 }

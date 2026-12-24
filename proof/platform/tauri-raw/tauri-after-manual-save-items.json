@@ -5,11 +5,11 @@
     {
       "key": "guerra-colonial-save-v1",
       "bytes": 2194,
-      "rawValueSha256": "afd17be35f72122f19fbfb6a559a011f35911884556369dec604edec8e34b1ca",
+      "rawValueSha256": "b8a05996209a3686ed3dbce08c151ab3c2282fae4fa3de15cfb0bf37b0b1ae0f",
       "decoded": {
         "envelopeVersion": 1,
         "appVersion": "0.1.0",
-        "savedAt": "2026-12-24T00:40:50.123Z",
+        "savedAt": "2026-12-24T02:30:16.758Z",
         "state": {
           "version": 4,
           "phase": "scene",
@@ -93,17 +93,19 @@
     },
     {
       "key": "guerra-colonial-save-v1-backup",
-      "bytes": 2170,
-      "rawValueSha256": "f66c17d83923e937f1030c83fbbde78f7b485f85ed36da44e0bcdb4b0554c9dd",
+      "bytes": 2194,
+      "rawValueSha256": "1c1e845aebf97e5bd1fe924fed1d896cf60cd7a8a679d2b4067792260bf9410c",
       "decoded": {
         "envelopeVersion": 1,
         "appVersion": "0.1.0",
-        "savedAt": "2026-12-24T00:40:46.585Z",
+        "savedAt": "2026-12-24T02:30:14.839Z",
         "state": {
           "version": 4,
-          "phase": "prologue",
+          "phase": "scene",
           "turn": -1,
-          "sceneQueue": [],
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
           "sceneIndex": 0,
           "chosenChoiceId": null,
           "playedScenes": [],

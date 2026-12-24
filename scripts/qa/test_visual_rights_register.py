@@ -1,3 +1,4 @@
+import copy
 import hashlib
 import json
 import tempfile
@@ -230,6 +231,181 @@ class PreservationGuardTest(unittest.TestCase):
             root=self.root,
         )
         self.assertTrue(any('file missing' in error[1] for error in errors), errors)
+
+
+class RevisionSixClosureTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.register = json.loads((ROOT / 'research/sources/visual-rights-register.json').read_text(encoding='utf-8'))
+        cls.manifest = json.loads((ROOT / 'research/sources/portraits-manifest.json').read_text(encoding='utf-8'))
+        cls.notices = (ROOT / 'THIRD-PARTY-NOTICES.md').read_text(encoding='utf-8')
+
+    def setUp(self):
+        self.data = copy.deepcopy(self.register)
+        self.portraits = copy.deepcopy(self.manifest)
+
+    def resolved(self, identifier, data=None):
+        data = self.data if data is None else data
+        return next(item for item in data['resolvedItems'] if item['id'] == identifier)
+
+    def assertCode(self, errors, code, subject=None):
+        matches = [error for error in errors if error[1] == code and (subject is None or error[0] == subject)]
+        self.assertTrue(matches, errors)
+        return matches
+
+    def test_revision_six_valid_control(self):
+        self.assertEqual([], rights.revision_baseline_errors(self.data))
+        self.assertEqual([], rights.item_id_errors(self.data))
+        self.assertEqual([], rights.process_commit_errors(self.data))
+        self.assertEqual([], rights.oi11_asset_ref_errors(self.data, self.portraits))
+        self.assertEqual([], rights.notices_consistency_errors(self.data, self.notices))
+        self.assertEqual([], rights.notices_consistency_errors(self.data, self.notices + '\nOI-11 is resolved and OI-10 remain open.\n'))
+        self.assertEqual(16, len(self.data['openItems']))
+        self.assertEqual(7, len(self.data['resolvedItems']))
+        open_ids = {item['id'] for item in self.data['openItems']}
+        self.assertIn('OI-10', open_ids)
+        self.assertNotIn('OI-11', open_ids)
+
+    def test_revision_baseline_rejects_wrong_revision_and_commit(self):
+        for field, value in (('revision', 5), ('baseline.committedHead', rights.LEGACY_PRODUCT_COMMIT)):
+            with self.subTest(field=field):
+                data = copy.deepcopy(self.data)
+                if field == 'revision':
+                    data[field] = value
+                else:
+                    data['baseline']['committedHead'] = value
+                self.assertCode(rights.revision_baseline_errors(data), 'value', field)
+
+    def test_oi11_rejects_wrong_ref(self):
+        self.resolved('OI-11')['assetRefs'][0] = 'portrait-photo:spinola'
+        errors = rights.oi11_asset_ref_errors(self.data, self.portraits)
+        matches = self.assertCode(errors, 'assetRefs.set', 'OI-11')
+        self.assertIn('portrait-photo:spinola', matches[0][2]['extra'])
+
+    def test_oi11_rejects_missing_ref(self):
+        self.resolved('OI-11')['assetRefs'].pop()
+        errors = rights.oi11_asset_ref_errors(self.data, self.portraits)
+        self.assertCode(errors, 'assetRefs.count', 'OI-11')
+        matches = self.assertCode(errors, 'assetRefs.set', 'OI-11')
+        self.assertIn('portrait-illustration:spinola', matches[0][2]['missing'])
+
+    def test_oi11_rejects_extra_ref(self):
+        self.resolved('OI-11')['assetRefs'].append('portrait-illustration-alt:caetano')
+        errors = rights.oi11_asset_ref_errors(self.data, self.portraits)
+        self.assertCode(errors, 'assetRefs.count', 'OI-11')
+        matches = self.assertCode(errors, 'assetRefs.set', 'OI-11')
+        self.assertIn('portrait-illustration-alt:caetano', matches[0][2]['extra'])
+
+    def test_oi11_rejects_duplicate_ref(self):
+        refs = self.resolved('OI-11')['assetRefs']
+        refs[-1] = refs[0]
+        errors = rights.oi11_asset_ref_errors(self.data, self.portraits)
+        matches = self.assertCode(errors, 'assetRefs.duplicate', 'OI-11')
+        self.assertIn(refs[0], matches[0][2])
+
+    def test_oi11_rejects_empty_refs(self):
+        self.resolved('OI-11')['assetRefs'] = []
+        errors = rights.oi11_asset_ref_errors(self.data, self.portraits)
+        matches = self.assertCode(errors, 'assetRefs.count', 'OI-11')
+        self.assertEqual(0, matches[0][2]['actual'])
+        self.assertCode(errors, 'assetRefs.set', 'OI-11')
+
+    def test_oi11_rejects_missing_manifest_coverage(self):
+        del self.portraits['salazar']
+        errors = rights.oi11_asset_ref_errors(self.data, self.portraits)
+        self.assertCode(errors, 'manifestCoverage', 'OI-11')
+
+    def test_oi11_rejects_wrong_commit(self):
+        self.resolved('OI-11')['commitEvidence']['productCommit'] = '0' * 40
+        errors = rights.process_commit_errors(self.data)
+        matches = self.assertCode(errors, 'commitEvidence.productCommit', 'OI-11')
+        self.assertEqual(rights.CYCLE9_PRODUCT_COMMIT, matches[0][2]['expected'])
+
+    def test_oi11_rejects_missing_commit(self):
+        for mutation in ('field', 'value'):
+            with self.subTest(mutation=mutation):
+                data = copy.deepcopy(self.data)
+                item = self.resolved('OI-11', data)
+                if mutation == 'field':
+                    del item['commitEvidence']
+                else:
+                    del item['commitEvidence']['productCommit']
+                errors = rights.process_commit_errors(data)
+                matches = self.assertCode(errors, 'commitEvidence.productCommit', 'OI-11')
+                self.assertIsNone(matches[0][2]['actual'])
+
+    def test_oi11_rejects_legacy_commit(self):
+        self.resolved('OI-11')['commitEvidence']['productCommit'] = rights.LEGACY_PRODUCT_COMMIT
+        errors = rights.process_commit_errors(self.data)
+        matches = self.assertCode(errors, 'commitEvidence.productCommit', 'OI-11')
+        self.assertEqual(rights.LEGACY_PRODUCT_COMMIT, matches[0][2]['actual'])
+
+    def test_oi11_requires_full_hash_in_narrative_fields(self):
+        for field in ('state', 'resolution', 'evidence'):
+            with self.subTest(field=field):
+                data = copy.deepcopy(self.data)
+                item = self.resolved('OI-11', data)
+                if field == 'evidence':
+                    item[field] = [value.replace(rights.CYCLE9_PRODUCT_COMMIT, 'eb271f4') for value in item[field]]
+                else:
+                    item[field] = item[field].replace(rights.CYCLE9_PRODUCT_COMMIT, 'eb271f4')
+                self.assertCode(rights.process_commit_errors(data), field, 'OI-11')
+
+    def test_five_legacy_anchors_are_preserved(self):
+        for identifier in sorted(rights.LEGACY_PROCESS_ITEMS):
+            with self.subTest(identifier=identifier):
+                self.assertEqual(
+                    rights.LEGACY_PRODUCT_COMMIT,
+                    self.resolved(identifier)['commitEvidence']['productCommit'],
+                )
+                self.assertIn(rights.LEGACY_PRODUCT_COMMIT, rights.item_narrative_text(self.resolved(identifier)))
+                data = copy.deepcopy(self.data)
+                self.resolved(identifier, data)['commitEvidence']['productCommit'] = rights.CYCLE9_PRODUCT_COMMIT
+                self.assertCode(rights.process_commit_errors(data), 'commitEvidence.productCommit', identifier)
+
+    def test_mandated_ids_reject_oi10_closure(self):
+        item = next(item for item in self.data['openItems'] if item['id'] == 'OI-10')
+        self.data['openItems'].remove(item)
+        self.data['resolvedItems'].append(item)
+        errors = rights.item_id_errors(self.data)
+        self.assertCode(errors, 'ids', 'openItems')
+        self.assertCode(errors, 'ids', 'resolvedItems')
+
+    def test_mandated_ids_reject_oi11_reopening(self):
+        item = self.resolved('OI-11')
+        self.data['resolvedItems'].remove(item)
+        self.data['openItems'].append(item)
+        errors = rights.item_id_errors(self.data)
+        self.assertCode(errors, 'ids', 'openItems')
+        self.assertCode(errors, 'ids', 'resolvedItems')
+
+    def test_oi11_reverse_process_refs_are_rejected(self):
+        data = copy.deepcopy(self.data)
+        data['assets'][0]['processRefs'] = ['OI-11']
+        self.assertCode(rights.oi11_asset_ref_errors(data, self.portraits), 'processRefs')
+        self.portraits['salazar']['processRefs'] = ['OI-11']
+        self.assertCode(rights.oi11_asset_ref_errors(self.data, self.portraits), 'processRefs')
+
+    def test_coverage_null_derives_and_renders_em_dash(self):
+        self.assertIsNone(rights.portraits_manifest_coverage_open_item(self.data))
+        inventory = rights.derive_inventory(ROOT)
+        places = rights.read_json(rights.PLACES_MANIFEST_PATH)
+        summary = rights.derive_summary(self.data, inventory, places, self.portraits)
+        self.assertIsNone(summary['inventory']['portraitsManifestCoverageOpenItem'])
+        markdown = rights.render_markdown(self.data)
+        self.assertIn('| `portraitsManifestCoverageOpenItem` | — |', markdown)
+        self.assertNotIn('| `portraitsManifestCoverageOpenItem` | None |', markdown)
+
+    def test_notices_reject_stale_revision_count_and_oi11_open(self):
+        mutations = {
+            'revision': self.notices.replace('revision 6; mixed per-item product commits', 'revision 5; mixed per-item product commits'),
+            'counts': self.notices.replace('16 items remain open and 7 are resolved', '17 items remain open and 6 are resolved'),
+            'staleOI11Open': self.notices + '\nOI-11 remains open.\n',
+        }
+        for code, text in mutations.items():
+            with self.subTest(code=code):
+                self.assertCode(rights.notices_consistency_errors(self.data, text), code)
+        self.assertCode(rights.notices_consistency_errors(self.data, self.notices + '\nOI-11 is open.\n'), 'staleOI11Open')
 
 
 if __name__ == '__main__':

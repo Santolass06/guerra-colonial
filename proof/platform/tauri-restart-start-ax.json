@@ -1,7 +1,7 @@
 {
-  "pid": 1888279,
+  "pid": 3208357,
   "application": "guerra-colonial",
-  "capturedAt": "2026-12-24T00:40:55.635546+00:00",
+  "capturedAt": "2026-12-24T02:30:21.627277+00:00",
   "rows": [
     {
       "path": "0",
@@ -196,9 +196,9 @@
       ],
       "frame": {
         "x": 154,
-        "y": 75,
+        "y": 76,
         "w": 652,
-        "h": 21
+        "h": 20
       }
     },
     {
@@ -312,9 +312,9 @@
       ],
       "frame": {
         "x": 285,
-        "y": 459,
+        "y": 460,
         "w": 390,
-        "h": 44
+        "h": 43
       }
     },
     {
@@ -335,9 +335,9 @@
       ],
       "frame": {
         "x": 285,
-        "y": 512,
+        "y": 513,
         "w": 390,
-        "h": 44
+        "h": 43
       }
     },
     {
@@ -358,9 +358,9 @@
       ],
       "frame": {
         "x": 285,
-        "y": 565,
+        "y": 566,
         "w": 390,
-        "h": 63
+        "h": 62
       }
     },
     {
@@ -505,7 +505,7 @@
     ]
   },
   "stableReads": 3,
-  "pollCount": 5,
-  "elapsedMs": 704.143,
+  "pollCount": 6,
+  "elapsedMs": 796.087,
   "coordinateSpaceLimit": "AT-SPI component frames are window-relative/semantic-only on this Wayland WebKit surface; they are not used for input or capture geometry"
 }

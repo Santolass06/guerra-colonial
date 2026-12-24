@@ -1,9 +1,9 @@
 {
-  "capturedAt": "2026-12-24T00:40:49.821634+00:00",
+  "capturedAt": "2026-12-24T02:30:14.485312+00:00",
   "command": "hyprctl clients -j + hyprctl monitors -j",
   "filter": "exact PID and class guerra-colonial; exact monitor id only",
   "client": {
-    "address": "0x561a2d92e620",
+    "address": "0x561a2d86f300",
     "mapped": true,
     "hidden": false,
     "visible": true,
@@ -28,7 +28,7 @@
     "title": "Quinto Império — História de Semi-Ficção Portuguesa",
     "initialClass": "guerra-colonial",
     "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
-    "pid": 1887792,
+    "pid": 3207208,
     "xwayland": false,
     "pinned": false,
     "pinFullscreened": false,
@@ -47,7 +47,7 @@
     "xdgDescription": "",
     "contentType": "none",
     "tearingHint": false,
-    "stableId": "1800011d"
+    "stableId": "18000121"
   },
   "monitor": {
     "id": 0,
@@ -94,8 +94,7 @@
     "tearingBlockedBy": [
       "NOT_TORN",
       "USER",
-      "CANDIDATE",
-      "HW_CURSOR"
+      "CANDIDATE"
     ],
     "directScanoutTo": "0",
     "directScanoutBlockedBy": [

@@ -1,18 +1,18 @@
 {
   "phase": "a",
-  "pid": 1887792,
-  "pgid": 1887792,
-  "launchedAt": "2026-12-24T00:40:44.421036+00:00",
+  "pid": 3207208,
+  "pgid": 3207208,
+  "launchedAt": "2026-12-24T02:30:08.874562+00:00",
   "identity": {
-    "pid": 1887792,
+    "pid": 3207208,
     "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
     "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
-    "procStartTimeTicks": "7797048",
+    "procStartTimeTicks": "8453493",
     "selectedEnvironment": {
-      "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
-      "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
-      "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
-      "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+      "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-8luakc37/data",
+      "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-8luakc37/config",
+      "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-8luakc37/cache",
+      "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-8luakc37/telemetry.jsonl"
     }
   },
   "stdoutPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-stdout.log",

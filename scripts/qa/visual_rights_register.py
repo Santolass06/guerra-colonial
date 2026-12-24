@@ -51,10 +51,19 @@ ITEM_CATEGORIES = {
     'OI-21': ('register-wide', 'rights'),
     'OI-22': ('register-wide', 'rights'),
 }
-PRODUCT_COMMIT = '8fad925b8e69eec1c53e4073f623544910e3a308'
-GATE_BACKED_PROCESS_ITEMS = {'OI-08', 'OI-15', 'OI-17', 'OI-18', 'OI-19'}
+LEGACY_PRODUCT_COMMIT = '8fad925b8e69eec1c53e4073f623544910e3a308'
+CYCLE9_PRODUCT_COMMIT = 'eb271f445a4f02f11ea9064b02555cc4332894a7'
+PRODUCT_COMMIT = CYCLE9_PRODUCT_COMMIT
+REGISTER_REVISION = 6
+LEGACY_PROCESS_ITEMS = {'OI-08', 'OI-15', 'OI-17', 'OI-18', 'OI-19'}
+PROCESS_COMMIT_ANCHORS = {identifier: LEGACY_PRODUCT_COMMIT for identifier in LEGACY_PROCESS_ITEMS}
+PROCESS_COMMIT_ANCHORS['OI-11'] = CYCLE9_PRODUCT_COMMIT
+GATE_BACKED_PROCESS_ITEMS = set(PROCESS_COMMIT_ANCHORS)
 EXPECTED_OPEN_ITEMS = set(ITEM_CATEGORIES) - GATE_BACKED_PROCESS_ITEMS
 EXPECTED_RESOLVED_ITEMS = {'OI-23'} | GATE_BACKED_PROCESS_ITEMS
+EXPECTED_OPEN_COUNT = 16
+EXPECTED_RESOLVED_COUNT = 7
+OI11_REF_COUNT = 18
 REQUIRED_RIGHTS_LINKS = {
     'OI-01': {'portrait-photo:salazar'},
     'OI-02': {'portrait-photo:tomas'},
@@ -89,6 +98,153 @@ def public_path(value):
 
 def source_path(value):
     return str(value or '').split(' (', 1)[0]
+
+
+def revision_baseline_errors(data):
+    errors = []
+    if data.get('revision') != REGISTER_REVISION:
+        errors.append(('revision', 'value', {'expected': REGISTER_REVISION, 'actual': data.get('revision')}))
+    actual = data.get('baseline', {}).get('committedHead')
+    if actual != PRODUCT_COMMIT:
+        errors.append(('baseline.committedHead', 'value', {'expected': PRODUCT_COMMIT, 'actual': actual}))
+    return errors
+
+
+def item_id_errors(data):
+    errors = []
+    for field, expected, count in (
+        ('openItems', EXPECTED_OPEN_ITEMS, EXPECTED_OPEN_COUNT),
+        ('resolvedItems', EXPECTED_RESOLVED_ITEMS, EXPECTED_RESOLVED_COUNT),
+    ):
+        items = data.get(field, [])
+        ids = [item.get('id') for item in items]
+        duplicates = sorted((key for key, value in Counter(ids).items() if value > 1), key=str)
+        if len(items) != count or set(ids) != expected or duplicates:
+            errors.append((field, 'ids', {
+                'expectedCount': count,
+                'actualCount': len(items),
+                'missing': sorted(expected - set(ids)),
+                'extra': sorted(set(ids) - expected, key=str),
+                'duplicates': duplicates,
+            }))
+    return errors
+
+
+def item_evidence_text(item):
+    evidence = item.get('evidence') or []
+    if not isinstance(evidence, list):
+        return str(evidence)
+    return ' '.join(str(value) for value in evidence)
+
+
+def item_narrative_text(item):
+    return ' '.join((str(item.get('state', '')), str(item.get('resolution', '')), item_evidence_text(item)))
+
+
+def process_commit_errors(data):
+    errors = []
+    resolved = {item.get('id'): item for item in data.get('resolvedItems', [])}
+    for identifier, anchor in sorted(PROCESS_COMMIT_ANCHORS.items()):
+        item = resolved.get(identifier)
+        if not item:
+            errors.append((identifier, 'item', 'missing resolved item'))
+            continue
+        if item.get('status') != 'resolved' or item.get('scope') != 'process' or item.get('domain') != 'process':
+            errors.append((identifier, 'processStatus', 'expected resolved process/process'))
+        commit_evidence = item.get('commitEvidence')
+        actual = commit_evidence.get('productCommit') if isinstance(commit_evidence, dict) else None
+        if actual != anchor:
+            errors.append((identifier, 'commitEvidence.productCommit', {'expected': anchor, 'actual': actual}))
+        for field in ('state', 'resolution'):
+            if anchor not in str(item.get(field) or ''):
+                errors.append((identifier, field, 'missing full product commit'))
+        if anchor not in item_evidence_text(item):
+            errors.append((identifier, 'evidence', 'missing full product commit'))
+        if not item.get('assetRefs'):
+            errors.append((identifier, 'assetRefs', 'missing one-way traceability refs'))
+    historical = resolved.get('OI-23')
+    if not historical or LEGACY_PRODUCT_COMMIT not in item_narrative_text(historical):
+        errors.append(('OI-23', 'narrative', 'missing legacy product commit'))
+    return errors
+
+
+def expected_oi11_asset_refs(data):
+    distributed = {'distributed-referenced', 'distributed-unwired'}
+    assets = data.get('assets', [])
+    refs = {
+        asset.get('id') for asset in assets
+        if asset.get('kind') == 'portrait-photo'
+        and asset.get('inventoryClass') in distributed
+        and str(asset.get('id') or '').startswith('portrait-photo:')
+    }
+    if any(
+        asset.get('id') == 'portrait-illustration:spinola'
+        and asset.get('kind') == 'portrait-illustration'
+        and asset.get('inventoryClass') in distributed
+        for asset in assets
+    ):
+        refs.add('portrait-illustration:spinola')
+    return refs
+
+
+def oi11_asset_ref_errors(data, portraits_manifest):
+    errors = []
+    expected = expected_oi11_asset_refs(data)
+    if len(expected) != OI11_REF_COUNT:
+        errors.append(('OI-11', 'expectedRefs', {'expected': OI11_REF_COUNT, 'actual': len(expected)}))
+    for identifier in sorted(expected):
+        if identifier.split(':', 1)[1] not in portraits_manifest:
+            errors.append(('OI-11', 'manifestCoverage', identifier))
+    item = next((item for item in data.get('resolvedItems', []) if item.get('id') == 'OI-11'), None)
+    if not item:
+        errors.append(('OI-11', 'item', 'missing resolved item'))
+    else:
+        refs = item.get('assetRefs')
+        if not isinstance(refs, list):
+            errors.append(('OI-11', 'assetRefs.type', 'expected a list'))
+        else:
+            if len(refs) != OI11_REF_COUNT:
+                errors.append(('OI-11', 'assetRefs.count', {'expected': OI11_REF_COUNT, 'actual': len(refs)}))
+            if not all(isinstance(ref, str) for ref in refs):
+                errors.append(('OI-11', 'assetRefs.type', 'expected string refs'))
+            else:
+                duplicates = sorted(ref for ref, count in Counter(refs).items() if count > 1)
+                if duplicates:
+                    errors.append(('OI-11', 'assetRefs.duplicate', duplicates))
+                actual = set(refs)
+                if actual != expected:
+                    errors.append(('OI-11', 'assetRefs.set', {
+                        'missing': sorted(expected - actual),
+                        'extra': sorted(actual - expected),
+                    }))
+    for asset in data.get('assets', []) + data.get('notDistributed', []):
+        for field in REF_FIELDS:
+            if 'OI-11' in (asset.get(field) or []):
+                errors.append((asset.get('id'), field, 'resolved OI-11 refs must be one-way'))
+    for key, entry in portraits_manifest.items():
+        if isinstance(entry, dict) and 'OI-11' in (entry.get('processRefs') or []):
+            errors.append(('portraits-manifest:' + key, 'processRefs', 'resolved OI-11 refs must be one-way'))
+    return errors
+
+
+def notices_consistency_errors(data, notices_text):
+    errors = []
+    status = next((line for line in notices_text.splitlines() if line.startswith('> **Status / licence notice')), '')
+    revision = data.get('revision')
+    open_count = len(data.get('openItems', []))
+    resolved_count = len(data.get('resolvedItems', []))
+    required = {
+        'revision': f'> **Status / licence notice (revision {revision}; mixed per-item product commits).**',
+        'counts': f'{open_count} items remain open and {resolved_count} are resolved',
+        'OI-11': 'OI-11, which is resolved for process/gate scope only at cycle-9 product commit `' + CYCLE9_PRODUCT_COMMIT + '`',
+        'legacyAnchor': 'OI-08/OI-15/OI-17/OI-18/OI-19 remain resolved for process/gate scope only at legacy product commit `' + LEGACY_PRODUCT_COMMIT + '`',
+    }
+    for code, fragment in required.items():
+        if fragment not in status:
+            errors.append(('notices', code, 'missing current status fragment'))
+    if re.search(r'\bOI-11\s+(?:is|are|remains?|stays?)\s+(?:formally\s+)?open\b', notices_text, re.I):
+        errors.append(('notices', 'staleOI11Open', 'OI-11 is described as open'))
+    return errors
 
 
 def media_files(directory, root):
@@ -505,6 +661,13 @@ def derive_item_categories(data):
     return expected, mixed, found
 
 
+def portraits_manifest_coverage_open_item(data):
+    return next((
+        item.get('id') for item in data.get('openItems', [])
+        if item.get('scope') == 'process' and 'portraits-manifest' in str(item.get('item', ''))
+    ), None)
+
+
 def derive_summary(data, inventory, places_manifest, portraits_manifest):
     assets = data.get('assets', [])
     not_distributed = data.get('notDistributed', [])
@@ -530,7 +693,7 @@ def derive_summary(data, inventory, places_manifest, portraits_manifest):
             manifest_kinds[identifier.split(':', 1)[1]] = asset['kind']
     manifest_photo_count = sum(manifest_kinds.get(key) == 'portrait-photo' for key in portraits_manifest)
     manifest_illustration_count = sum(manifest_kinds.get(key) == 'portrait-illustration' for key in portraits_manifest)
-    coverage_item = next((item['id'] for item in data.get('openItems', []) if item.get('scope') == 'process' and 'portraits-manifest' in item.get('item', '')), None)
+    coverage_item = portraits_manifest_coverage_open_item(data)
     inventory_summary = {
         'registerRows': len(expected_assets),
         'distributedReferencedAssets': public_referenced + map_count,
@@ -667,7 +830,7 @@ def render_markdown(data):
     write('| Measure | Value |')
     write('|---|---:|')
     for key, value in summary['inventory'].items():
-        write('| `' + key + '` | ' + str(value) + ' |')
+        write('| `' + key + '` | ' + ('—' if value is None else str(value)) + ' |')
     write('')
     write('| Kind | Rows |')
     write('|---|---:|')
@@ -847,7 +1010,8 @@ def validate():
     asset_by_id = {asset.get('id'): asset for asset in all_rows}
     item_by_id = {item.get('id'): item for item in open_items}
     expected_assets = inventory['expected_assets']
-    check('revision 5 records the exact product baseline', data.get('revision') == 5 and data.get('baseline', {}).get('committedHead') == PRODUCT_COMMIT, {'revision': data.get('revision'), 'committedHead': data.get('baseline', {}).get('committedHead')})
+    baseline_errors = revision_baseline_errors(data)
+    check('revision 6 records the exact cycle-9 product baseline', not baseline_errors, baseline_errors)
     check('no legacy ambiguous summary fields', not ({'totals', 'byStatus', 'byDistribution', 'openItems'} & set(data.get('summary', {}))))
     legacy_asset_fields = {'status', 'statusNote', 'distribution', 'openItemRefs', 'registerWideRefs', 'licence', 'licenceUrl'}
     check('no legacy ambiguous asset fields', not any(legacy_asset_fields & set(asset) for asset in all_rows))
@@ -890,17 +1054,16 @@ def validate():
             category_mismatches.append((item.get('id'), actual, expected))
     check('item scope/domain match ref-derived categories', not category_mismatches, category_mismatches[:12])
     open_ids = {item.get('id') for item in open_items}
-    resolved_ids = {item.get('id') for item in data.get('resolvedItems', [])}
-    check('mandated open item IDs remain open', open_ids == EXPECTED_OPEN_ITEMS, {'missing': sorted(EXPECTED_OPEN_ITEMS - open_ids), 'extra': sorted(open_ids - EXPECTED_OPEN_ITEMS)})
-    resolved_by_id = {item.get('id'): item for item in data.get('resolvedItems', [])}
-    gate_evidence_errors = []
-    for identifier in sorted(GATE_BACKED_PROCESS_ITEMS):
-        item = resolved_by_id.get(identifier, {})
-        evidence_text = ' '.join([str(item.get('state', '')), str(item.get('resolution', ''))] + [str(value) for value in item.get('evidence', [])])
-        if item.get('status') != 'resolved' or item.get('scope') != 'process' or item.get('domain') != 'process' or PRODUCT_COMMIT not in evidence_text or not item.get('assetRefs'):
-            gate_evidence_errors.append(identifier)
-    check('only exact-commit process items and OI-23 are resolved', resolved_ids == EXPECTED_RESOLVED_ITEMS and not gate_evidence_errors, {'resolved': sorted(resolved_ids), 'gateEvidenceErrors': gate_evidence_errors})
-    missing_item_links = [item.get('id') for item in open_items if item.get('id') != 'OI-11' and not (item.get('assetRefs') or [])]
+    id_errors = item_id_errors(data)
+    open_id_errors = [error for error in id_errors if error[0] == 'openItems']
+    resolved_id_errors = [error for error in id_errors if error[0] == 'resolvedItems']
+    check('mandated open item IDs remain open', not open_id_errors, open_id_errors)
+    check('mandated resolved item IDs remain resolved', not resolved_id_errors, resolved_id_errors)
+    gate_evidence_errors = process_commit_errors(data)
+    check('resolved process items use exact structured commit anchors and narrative hashes', not gate_evidence_errors, gate_evidence_errors)
+    oi11_ref_errors = oi11_asset_ref_errors(data, portraits_manifest)
+    check('OI-11 retains exactly 18 unique completed-manifest one-way refs', not oi11_ref_errors, oi11_ref_errors)
+    missing_item_links = [item.get('id') for item in open_items if not (item.get('assetRefs') or [])]
     check('open items retain their required asset traceability links', not missing_item_links, missing_item_links)
     rights_link_errors = []
     for identifier, expected_refs in REQUIRED_RIGHTS_LINKS.items():
@@ -1067,6 +1230,8 @@ def validate():
     notices_lower = inventory['notices_text'].lower()
     check('notices state Spínola removal not clearance and no photographer credit', 'resolved by removal, not clearance' in notices_lower and 'no photographer credit' in notices_lower and 'illus_spinola.svg' in inventory['notices_text'])
     check('notices record current JPEG format/count', '700×817' in inventory['notices_text'] or '700x817' in inventory['notices_text'])
+    notices_errors = notices_consistency_errors(data, inventory['notices_text'])
+    check('notices match register revision/counts/OI-11 closure', not notices_errors, notices_errors)
 
     try:
         expected_markdown = render_markdown(data).encode('utf-8')

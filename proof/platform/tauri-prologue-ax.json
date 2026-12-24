@@ -1,7 +1,7 @@
 {
-  "pid": 1887792,
+  "pid": 3207208,
   "application": "guerra-colonial",
-  "capturedAt": "2026-12-24T00:40:46.891077+00:00",
+  "capturedAt": "2026-12-24T02:30:11.925647+00:00",
   "rows": [
     {
       "path": "0",
@@ -709,6 +709,6 @@
   },
   "stableReads": 3,
   "pollCount": 3,
-  "elapsedMs": 340.287,
+  "elapsedMs": 342.937,
   "coordinateSpaceLimit": "AT-SPI component frames are window-relative/semantic-only on this Wayland WebKit surface; they are not used for input or capture geometry"
 }

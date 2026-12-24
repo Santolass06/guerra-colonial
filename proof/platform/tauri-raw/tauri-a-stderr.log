@@ -1,565 +1,581 @@
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.562: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.225: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.563: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.227: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.564: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.227: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.564: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.228: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.565: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.228: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.565: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.229: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.566: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.229: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.566: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.229: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.668: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.331: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.668: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.332: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.669: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.332: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.669: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.332: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.670: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.333: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.670: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.333: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.671: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.333: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.672: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.334: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.817: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.435: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.818: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.435: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.818: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.436: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.818: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.436: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.819: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.437: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.819: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.437: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.819: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.437: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:44.821: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.439: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.010: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.568: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.011: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.569: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.011: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.569: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.011: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.570: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.012: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.570: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.012: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.570: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.012: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.571: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.013: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.572: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.143: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.832: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.143: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.832: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.144: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.833: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.145: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.833: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.145: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.833: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.145: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.833: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.146: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.834: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:45.146: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.834: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.144: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.964: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.144: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.964: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.145: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.965: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.145: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.965: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.145: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.966: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.145: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.966: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.146: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.966: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.146: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:09.967: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.265: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:10.997: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.266: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:10.997: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.266: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:10.997: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.266: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:10.997: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.266: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:10.998: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.266: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:10.999: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.266: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:10.999: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.267: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.000: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.387: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.128: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.387: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.129: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.388: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.129: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.388: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.129: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.388: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.130: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.388: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.130: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.389: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.130: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.389: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.131: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.257: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.257: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.257: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.258: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.258: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.258: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.259: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.259: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 GStreamer element autoaudiosink not found. Please install it
 
-(WebKitWebProcess:1887821): GLib-GObject-CRITICAL **: 00:40:46.579: invalid (NULL) pointer instance
+(WebKitWebProcess:3207262): GLib-GObject-CRITICAL **: 02:30:11.604: invalid (NULL) pointer instance
 
-(WebKitWebProcess:1887821): GLib-GObject-CRITICAL **: 00:40:46.579: g_signal_connect_data: assertion 'G_TYPE_CHECK_INSTANCE (instance)' failed
+(WebKitWebProcess:3207262): GLib-GObject-CRITICAL **: 02:30:11.604: g_signal_connect_data: assertion 'G_TYPE_CHECK_INSTANCE (instance)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.600: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.625: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.600: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.626: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.601: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.626: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.601: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.626: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.602: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.627: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.602: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.627: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.603: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.627: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.604: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.629: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.751: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.779: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.752: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.779: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.752: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.780: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.753: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.780: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.753: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.780: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.753: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.781: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.754: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.781: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.755: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.782: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.891: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.925: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.891: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.926: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.891: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.927: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.892: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.927: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.894: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.928: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.895: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.928: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.895: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.928: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:46.896: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:11.929: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.823: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.487: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.823: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.487: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.824: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.488: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.824: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.488: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.824: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.488: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.824: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.489: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.825: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.489: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.825: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.490: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.952: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.626: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.953: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.627: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.953: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.628: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.953: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.628: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.953: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.629: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.953: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.629: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.953: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.629: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:49.954: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.630: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.083: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.776: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.084: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.777: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.084: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.778: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.085: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.778: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.085: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.778: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.085: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.779: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.086: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.779: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.086: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.779: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.130: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.852: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.130: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.853: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.130: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.853: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.131: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.854: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.131: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.854: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.132: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.854: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.132: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.855: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.134: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:14.857: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.277: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.016: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.277: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.019: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.278: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.020: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.278: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.021: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.278: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.022: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.279: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.022: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.279: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.023: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.279: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.028: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.415: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.199: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.416: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.199: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.417: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.200: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.417: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.200: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.417: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.200: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.417: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.201: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.418: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.201: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:50.418: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:15.202: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.182: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.103: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.182: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.104: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.182: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.104: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.182: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.105: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.183: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.106: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.183: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.106: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.183: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.107: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.184: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.107: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.313: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.359: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.313: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.360: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.313: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.360: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.313: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.361: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.314: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.361: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.314: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.362: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.314: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.363: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.315: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.363: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.448: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.610: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.448: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.611: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.449: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.611: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.449: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.612: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.449: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.612: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.450: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.613: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.450: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.614: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.450: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.616: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.489: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.765: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.489: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.767: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.489: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.768: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.489: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.768: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.490: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.771: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.490: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.771: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.490: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.774: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.491: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:16.783: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.629: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.027: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.629: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.029: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.630: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.030: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.630: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.031: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.631: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.032: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.631: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.033: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.632: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.034: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.632: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.035: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.769: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.226: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.769: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.227: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.769: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.227: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.769: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.228: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.770: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.228: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.770: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.228: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.770: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.229: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.770: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.229: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.859: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.350: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.859: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.351: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.860: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.351: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.860: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.352: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.860: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.352: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.861: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.353: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.861: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.354: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.861: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.355: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.988: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.516: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.988: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.516: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.989: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.517: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.989: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.517: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.989: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.518: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.990: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.518: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.990: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.518: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:51.990: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.519: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:52.121: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.721: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:52.121: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.721: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:52.121: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.721: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:52.122: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.722: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:52.123: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.722: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:52.123: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.723: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:52.123: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.726: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:52.124: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:17.729: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.311: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.121: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.311: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.122: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.311: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.122: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.312: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.122: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.312: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.123: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.312: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.123: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.312: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.123: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.313: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.124: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.437: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.249: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.437: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.249: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.437: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.250: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.438: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.250: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.438: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.250: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.438: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.250: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.438: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.251: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.438: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.251: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.562: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.379: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.562: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.379: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.563: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.380: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.563: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.380: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.563: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.380: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.563: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.381: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.563: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.381: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.563: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.381: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.596: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.420: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.596: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.420: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.597: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.420: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.597: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.420: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.597: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.421: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.598: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.421: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.598: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.421: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.599: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.422: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.732: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.566: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.732: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.567: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.732: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.567: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.732: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.567: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.732: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.568: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.732: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.568: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.733: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.568: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.733: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.569: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.861: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.713: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.861: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.714: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.862: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.714: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.862: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.714: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.863: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.715: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.864: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.715: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.864: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.715: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:53.864: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:19.716: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.627: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.505: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.627: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.506: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.628: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.506: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.628: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.506: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.628: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.507: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.628: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.507: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.629: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.508: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.629: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.508: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.763: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.643: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.763: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.643: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.763: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.644: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.763: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.644: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.764: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.644: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.764: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.645: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.764: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.645: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.765: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.646: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.897: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.781: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.897: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.781: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.898: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.781: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.898: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.782: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.898: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.782: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.898: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.782: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.899: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.783: impl_get_CharacterCount: assertion 'ATK_IS_TEXT (user_data)' failed
 
-** (guerra-colonial:1887792): CRITICAL **: 00:40:54.899: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
+** (guerra-colonial:3207208): CRITICAL **: 02:30:20.783: impl_get_NActions: assertion 'ATK_IS_ACTION (user_data)' failed
