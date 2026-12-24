@@ -17,3 +17,87 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run check
+  proof:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Require a clean worktree before the proof
+        run: |
+          git diff --exit-code
+          git diff --cached --exit-code
+          status="$(git status --porcelain=v1 --untracked-files=all)"
+          if [ -n "$status" ]; then
+            printf '%s\n' "$status"
+            exit 1
+          fi
+      - name: Build and run the full proof
+        run: |
+          export VITE_BASE=/
+          export VITE_TELEMETRY=0
+          : "${RUNNER_TEMP:?RUNNER_TEMP must be set}"
+          TELEMETRY_LOG="$(mktemp "$RUNNER_TEMP/proof-telemetry.XXXXXX")"
+          export TELEMETRY_LOG
+          npm run build
+          npm run proof
+      - name: Validate the staged proof and its provenance
+        id: evidence
+        run: |
+          node --input-type=module <<'EOF'
+          import { appendFileSync, readdirSync } from 'node:fs';
+          import { dirname, join, relative, resolve } from 'node:path';
+          import { assertRealDirectory, readProofEvidence } from './scripts/proof-artifacts.mjs';
+          import { assertPublicationProvenance, readCurrentProvenance } from './scripts/proof-provenance.mjs';
+
+          const root = assertRealDirectory(resolve(process.env.GITHUB_WORKSPACE || process.cwd()), 'repository root');
+          const proofRoot = assertRealDirectory(join(root, 'proof'), 'proof root');
+          const stagingRoot = assertRealDirectory(join(proofRoot, 'tmp'), 'proof staging root');
+          if (dirname(proofRoot) !== root || dirname(stagingRoot) !== proofRoot) {
+            throw new Error('proof/tmp must be a direct real child of the repository proof root');
+          }
+          const runs = readdirSync(stagingRoot, { withFileTypes: true })
+            .filter((entry) => entry.name.startsWith('run-'));
+          if (runs.length !== 1) {
+            throw new Error(`expected exactly one direct proof/tmp/run-* directory; found ${runs.length}`);
+          }
+          if (!runs[0].isDirectory()) throw new Error('proof/tmp/run-* entry is not a real directory');
+          const runDir = assertRealDirectory(join(stagingRoot, runs[0].name), 'proof run directory');
+          if (dirname(runDir) !== stagingRoot) throw new Error('proof run is not a direct child of proof/tmp');
+          const evidence = readProofEvidence(runDir);
+          const current = readCurrentProvenance(root, { distRoot: runDir });
+          assertPublicationProvenance(evidence.summary.provenance, current, { requirePinned: true });
+          const captureCounts = {
+            captureEvents: evidence.manifest.summary.captureEvents,
+            uniqueCaptureNames: evidence.manifest.summary.uniqueCaptureNames,
+            rootPngFiles: evidence.manifest.summary.rootPngFiles,
+            shots: evidence.summary.shots,
+          };
+          console.log(`proof run ${evidence.runId}; capture counts ${JSON.stringify(captureCounts)}`);
+          if (!process.env.GITHUB_OUTPUT) throw new Error('GITHUB_OUTPUT is required for the proof artifact path');
+          appendFileSync(process.env.GITHUB_OUTPUT, `run_id=${evidence.runId}\nrun_dir=${relative(root, runDir)}\n`);
+          EOF
+      - name: Require a clean worktree after the proof
+        if: always()
+        run: |
+          git diff --exit-code
+          git diff --cached --exit-code
+          status="$(git status --porcelain=v1 --untracked-files=all)"
+          if [ -n "$status" ]; then
+            printf '%s\n' "$status"
+            exit 1
+          fi
+      - name: Upload the run-scoped proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-${{ steps.evidence.outputs.run_id }}
+          path: ${{ steps.evidence.outputs.run_dir }}
+          if-no-files-found: error
+          retention-days: 7

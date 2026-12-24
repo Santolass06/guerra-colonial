@@ -4,6 +4,25 @@ All notable changes to **Quinto Império — História de Semi-Ficção Portugue
 
 > **Version label note.** `0.2.0` below is a **release-candidate working name** for the Lisbon core web demo/feedback build dated 2026-12-17. It is **not a tagged release**; `package.json` and `src-tauri/tauri.conf.json` remain at `0.1.0` unless the Lead updates them. Dates are 2026-12-17.
 
+## [Unreleased] — Proof artifact hygiene + isolated full-proof CI candidate (2026-12-24, HEAD `015cc27` + uncommitted; not tagged or pushed)
+
+### Fixed / Changed
+
+- **Run-scoped evidence:** proof now uses port 0, an immutable run-local dist snapshot and ignored `proof/tmp/run-*` staging, with deep PNG validation, exact capture inventories and manifest/summary/status hashes. Dirty diagnostic runs cannot be published.
+- **Gated publication:** a new atomic publisher requires clean pinned provenance, exact approved scope, preserved platform files, backup rehashing and independent before/after inventories. External verification derives its dirty-path allowlist only from validated publisher outputs and always requires pinned provenance, rejecting later README/plan/research edits. The transition-specific 17-PNG removal policy has not run. D33 records the engineering decision.
+- **Full-proof CI:** `.github/workflows/ci.yml` adds a dependent proof job with clean-tree gates, isolated telemetry, staged-evidence/pinned-provenance validation and run-scoped upload; it never publishes or deletes. Six static guards cover the wiring.
+
+### Evidence
+
+- Earlier candidate-tree `npm run check` before final documentation edits, process `process-2ce53bb555be-54ba8d47e6f0a1d21fa0a8d5`: **exit 0** — typecheck, ESLint zero warnings, **77 suites / 834 tests**, build, a11y **0/11**, **43 Python tests** and visual-rights validation with zero failures. The first lint-only attempt and its `{2}` regex correction are retained in the QA report.
+- Diagnostic `run-jMhDv8`: **exit 0**, **377 unique captures / 82 scenes / 35 turns / 1 alternative / 0 errors / 0 overflow**. Both independent staged-artifact reviews are **SHIP for diagnostic integrity only**. A viewer-based Tridente concern was withdrawn after crop/RGBA inspection found no pixels in the reported region.
+- Published evidence remains byte-identical at **388 root PNGs + 58 platform files**. No deletion, publication, hosted Actions run or push is claimed. Full evidence: `research/qa/2026-12-24-proof-artifact-hygiene.md`.
+- Review rounds through plan turn 26 and technical turn 21: focused `proof-ci` + `proof-publish` + `proof-provenance` passed **38/38**. Active AGENTS/playbook instructions carry the D33 HEAD-freeze exception; scoped code/freeze/document-guard **SHIP** verdicts were followed by duplicate and Markdown-equivalent heading findings. Both entire publishing documents are now SHA-256-pinned before analysis, with current-segment/release-body/heading/register checks secondary and named negative mutations for every reported variant. The real-Git test verifies legitimate publisher outputs and rejects post-publication `README.md`, `plan/note.md` and `research/note.md` edits by exact unexpected path. Technical turn 21 and plan turn 26 returned **SHIP for starting only the exact-final-tree gate**; that check and fresh explicit-ID proof remain pending.
+
+### Still open
+
+Exact-final-tree check + pre-commit proof by explicit run ID, reviewed local commit, separate fresh-clean-worktree check/proof legs, independent staged review and separate publication review/authorisation; hosted Actions evidence; the written OI-10 delete/preserve decision and external rights; CEO playtest/taste/interaction/fiscal tuning; human audio/target compliance; manual/target-platform checks or written accepted exclusions; and formal CC-1 acceptance. D18/D17 remain paused and no push is authorised.
+
 ## [Unreleased] — Core-closure cycle 6 verified proof capture (2026-12-23, `core-closure-prototype`; baseline `ddd1d86`; not tagged or pushed)
 
 ### Fixed / Changed

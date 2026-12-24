@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { assertRealDirectory, assertRealFile, readRegularBytes } from './proof-artifacts.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT_JSON = `${ROOT}research/qa/2026-12-23-performance-smoke.json`;
@@ -99,18 +100,23 @@ async function settleStartScreen(page) {
 }
 
 function listDistFiles(dir, prefix = 'dist') {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const absolute = resolve(dir, entry.name);
+  const directory = assertRealDirectory(dir, 'dist directory');
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const absolute = resolve(directory, entry.name);
     const relative = `${prefix}/${entry.name}`;
-    return entry.isDirectory() ? listDistFiles(absolute, relative) : [relative];
+    if (entry.isDirectory()) return listDistFiles(absolute, relative);
+    assertRealFile(absolute, 'dist file');
+    return [relative];
   });
 }
 
 export function readDistAssets(root = ROOT) {
-  const dir = resolve(root, 'dist');
+  const rootDirectory = assertRealDirectory(root, 'dist asset root');
+  const dir = assertRealDirectory(resolve(rootDirectory, 'dist'), 'production dist directory');
   if (!existsSync(resolve(dir, 'index.html'))) throw new Error('production dist/index.html not found; build first, this script serves the existing dist only');
+  assertRealFile(resolve(dir, 'index.html'), 'dist index.html');
   const files = listDistFiles(dir).sort().map((file) => {
-    const raw = readFileSync(resolve(root, file));
+    const raw = readRegularBytes(resolve(rootDirectory, file), 'dist file');
     return {
       file,
       rawBytes: raw.length,

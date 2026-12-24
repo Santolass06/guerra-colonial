@@ -2,6 +2,37 @@ export function measureText(text) {
   return { units: text.length, bytes: new TextEncoder().encode(text).length };
 }
 
+export function assertSafeCaptureName(name) {
+  if (typeof name !== 'string' || !/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/.test(name)) {
+    throw new Error(`unsafe proof capture name: ${String(name)}`);
+  }
+  return name;
+}
+
+export function scenePhaseCaptureName(photoName, phase) {
+  assertSafeCaptureName(photoName);
+  if (phase !== 'interlude' && phase !== 'outcome') {
+    throw new Error(`unknown scene capture phase: ${String(phase)}`);
+  }
+  const match = photoName.match(/^(\d+)([A-Za-z]*)-(.+)$/);
+  if (!match) throw new Error(`scene capture name needs a numeric prefix: ${photoName}`);
+  const [, prefix, suffix, slug] = match;
+  if (suffix.length > 1 || (suffix && !/^[a-z]$/.test(suffix))) {
+    throw new Error(`scene capture suffix must be one lowercase letter: ${photoName}`);
+  }
+  if (!suffix) {
+    return phase === 'interlude' ? `${prefix}a-interlude-${slug}` : `${prefix}b-${slug}`;
+  }
+  const nextCode = suffix.charCodeAt(0) + (phase === 'interlude' ? 1 : 2);
+  if (nextCode > 'z'.charCodeAt(0)) {
+    throw new Error(`scene capture suffix overflow for ${photoName} (${phase})`);
+  }
+  const nextSuffix = String.fromCharCode(nextCode);
+  return phase === 'interlude'
+    ? `${prefix}${nextSuffix}-interlude-${slug}`
+    : `${prefix}${nextSuffix}-${slug}`;
+}
+
 const readCoordinates = (p) => p.evaluate(() => ({ sx: window.scrollX, sy: window.scrollY }));
 const formatCoordinates = ({ sx, sy }) => `(${sx}, ${sy})`;
 

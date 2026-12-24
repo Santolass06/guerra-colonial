@@ -1,14 +1,17 @@
-import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { setTimeout as delay } from 'node:timers/promises';
+import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
-import { captureWithScrollRestore, measureText, verifyCapture, visibleImagesReady } from './proof-capture.mjs';
+import { preview } from 'vite';
+import { assertSafeCaptureName, captureWithScrollRestore, measureText, scenePhaseCaptureName, verifyCapture, visibleImagesReady } from './proof-capture.mjs';
+import { auditProofArtifacts, writeProofRunEvidence, writeProofRunFailure } from './proof-artifacts.mjs';
+import { runProofLifecycle } from './proof-lifecycle.mjs';
+import { readCurrentProvenance } from './proof-provenance.mjs';
+import { createDistMiddleware, createDistSnapshot, finishDistSnapshot, normalizeProofBase } from './proof-dist-snapshot.mjs';
+import { createProofStaging } from './proof-staging.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const OUT = `${ROOT}proof`;
-const PORT = 4173;
-const BASE_URL = `http://127.0.0.1:${PORT}/`;
+const { out: OUT, runId: RUN_ID } = createProofStaging(ROOT);
+const STARTED_AT = new Date().toISOString();
 const CAPTURE_CONDITION_TIMEOUT = 10000;
 
 const CHROME_CANDIDATES = [
@@ -19,32 +22,97 @@ const CHROME_CANDIDATES = [
 ].filter(Boolean);
 const executablePath = CHROME_CANDIDATES.find((p) => existsSync(p));
 
-mkdirSync(OUT, { recursive: true });
-
-const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], {
-  cwd: ROOT,
-  stdio: ['ignore', 'pipe', 'pipe'],
-});
-
-async function waitForServer() {
-  for (let i = 0; i < 80; i++) {
-    try {
-      const res = await fetch(BASE_URL);
-      if (res.ok) return;
-    } catch {
-      /* retry */
-    }
-    await delay(250);
-  }
-  throw new Error('preview server did not start');
-}
-
 const shots = [];
 const log = [];
+let browser = null;
+let server = null;
+let PREVIEW_PORT = 0;
+let BASE_URL = '';
+let distSnapshot = null;
+let initialProvenance = null;
+let finalDistIntegrity = null;
+
+async function startPreview() {
+  distSnapshot = createDistSnapshot({ sourceRoot: ROOT, snapshotRoot: OUT });
+  initialProvenance = readCurrentProvenance(ROOT, { distRoot: OUT });
+  const proofBase = normalizeProofBase(process.env.VITE_BASE ?? '/');
+  const memoryDistMiddleware = createDistMiddleware(distSnapshot, proofBase);
+  server = await preview({
+    configFile: false,
+    root: OUT,
+    base: proofBase,
+    plugins: [{
+      name: 'proof-immutable-dist',
+      configurePreviewServer: (previewServer) => {
+        previewServer.middlewares.use(memoryDistMiddleware);
+      },
+    }],
+    logLevel: 'silent',
+    preview: { host: '127.0.0.1', port: 0, strictPort: true },
+  });
+  const address = server.httpServer.address();
+  if (!address || typeof address === 'string') throw new Error('preview server did not bind a TCP port');
+  PREVIEW_PORT = address.port;
+  BASE_URL = `http://127.0.0.1:${PREVIEW_PORT}${proofBase}`;
+  console.log(`proof run ${RUN_ID}; staging ${OUT}; preview ${BASE_URL}`);
+}
+
+async function cleanupProof() {
+  const errors = [];
+  if (browser) {
+    const current = browser;
+    browser = null;
+    try {
+      await current.close();
+    } catch (error) {
+      errors.push(error);
+    }
+  }
+  if (server) {
+    const current = server;
+    server = null;
+    try {
+      await current.close();
+    } catch (error) {
+      errors.push(error);
+    }
+  }
+  if (distSnapshot) {
+    const current = distSnapshot;
+    distSnapshot = null;
+    try {
+      finalDistIntegrity = finishDistSnapshot(current);
+    } catch (error) {
+      errors.push(error);
+    }
+  }
+  if (errors.length === 1) throw errors[0];
+  if (errors.length > 1) throw new AggregateError(errors, 'browser and preview cleanup failed');
+}
+
+function finalizeProofStatus(outcome) {
+  const currentProvenance = readCurrentProvenance(ROOT, { distRoot: OUT });
+  const currentProvenanceMatches = JSON.stringify(currentProvenance) === JSON.stringify(initialProvenance);
+  const integrity = {
+    snapshotRunId: RUN_ID,
+    snapshotUnchanged: Boolean(finalDistIntegrity?.snapshotUnchanged),
+    mutationEvents: finalDistIntegrity?.mutationEvents ?? [],
+    initialDistManifestSha256: initialProvenance?.distManifestSha256 ?? null,
+    finalDistManifestSha256: finalDistIntegrity?.finalDistManifestSha256 ?? null,
+    filesystemUnchanged: Boolean(finalDistIntegrity?.filesystemUnchanged),
+    filesystemManifestSha256: finalDistIntegrity?.filesystemManifestSha256 ?? null,
+    currentProvenanceMatches,
+    auditError: finalDistIntegrity?.auditError ?? null,
+  };
+  outcome.summary.distIntegrity = integrity;
+  if (!integrity.snapshotUnchanged || !integrity.filesystemUnchanged || integrity.mutationEvents.length > 0 || !currentProvenanceMatches || integrity.auditError) {
+    throw new Error(`proof dist/source integrity failed: ${JSON.stringify(integrity)}`);
+  }
+  return outcome.summary.consoleErrors.length === 0 && outcome.summary.overflow.length === 0 ? 'complete' : 'failed';
+}
 
 async function main() {
-  await waitForServer();
-  const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'pt-PT', deviceScaleFactor: 1 });
   const page = await context.newPage();
   const consoleErrors = [];
@@ -294,6 +362,7 @@ async function main() {
   };
 
   const shotOn = async (p, name, opts = {}) => {
+    assertSafeCaptureName(name);
     const file = `${OUT}/${name}.png`;
     const settleTarget = async () => {
       if (!opts.target) return;
@@ -958,6 +1027,21 @@ async function main() {
   }
   log.push('start modal focus restore ok: Settings, Help, Credits; Help reachable from start');
 
+  const newGovernment = page.getByRole('button', { name: 'Novo Governo', exact: true });
+  if ((await newGovernment.count()) !== 1) throw new Error('campaign New Government button missing for prologue capture');
+  await newGovernment.click();
+  await page.waitForSelector('.letter-sheet');
+  await page.waitForTimeout(300);
+  const prologuePt = await page.locator('.letter-title').innerText();
+  if (!prologuePt.includes('Ao Senhor Presidente do Conselho')) {
+    throw new Error('campaign prologue capture is not the PT letter: ' + prologuePt);
+  }
+  await shot('02-prologue');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('.start-screen');
+  log.push('campaign prologue capture ok: fresh PT letter; isolated save cleared before guided mode');
+
   // Guided mode ("A História Original"): separate button, no choices, historical decision badge,
   // guided briefing note, read-only GuidedCouncil, report, and resumption from its own save key.
   const guidedBtn = page.locator('[data-testid="start-guided"]');
@@ -1332,7 +1416,7 @@ async function main() {
     }
     if (photoName) {
       await page.waitForTimeout(300);
-      await shot(photoName.replace(/^(\d+)-/, '$1a-interlude-'));
+      await shot(scenePhaseCaptureName(photoName, 'interlude'));
     }
     const days = await page.locator('.interlude-days').innerText();
     await page.locator('[data-action="interlude-continue"]').click();
@@ -1346,7 +1430,7 @@ async function main() {
     if (!outcomeStatus.includes('Consequência')) throw new Error('outcome live announcement missing: ' + outcomeStatus);
     if (photoName) {
       await page.waitForTimeout(300);
-      await shot(photoName.replace(/^(\d+)-/, '$1b-'));
+      await shot(scenePhaseCaptureName(photoName, 'outcome'));
     }
     await page.locator('[data-action="continue"]').click();
     sceneCount++;
@@ -3343,6 +3427,14 @@ async function main() {
     await page.waitForSelector('.warroom-screen');
     await waitForAudioCue(page, turn >= 30 ? 'prec' : 'warroom', `council-turn-${turn}`);
     await page.waitForTimeout(350);
+    if (turn === 30) {
+      if ((await page.locator('.prec-room').count()) !== 1) throw new Error('PREC council missing for decisions capture');
+      const answered = (await page.locator('[data-testid="requests-answered"]').innerText()).trim();
+      if (!/^0\/\d+$/.test(answered)) throw new Error('PREC decisions capture must precede all answers: ' + answered);
+      await page.evaluate(() => window.scrollTo({ left: 0, top: 0, behavior: 'instant' }));
+      await shot('prec-preview-03-decisions', { fullPage: true });
+      log.push('PREC decisions capture ok: fresh full-page council before any answer');
+    }
     if (turn === 0) {
       const wrLayout = await page.evaluate(() => {
         const budget = document.querySelector('.budget-panel')?.getBoundingClientRect();
@@ -5743,29 +5835,67 @@ async function main() {
     }));
   }
 
-  await browser.close();
-
   if (consoleErrors.length > 0) {
     console.error('CONSOLE ERRORS:', consoleErrors);
   }
-  writeFileSync(
-    `${OUT}/summary.json`,
-    JSON.stringify({ shots: shots.length, scenes: sceneCount, altEvents: altFired, theatrePacing, audio: audioEvidence, log, consoleErrors, overflow }, null, 2),
-  );
-  console.log(log.join('\n'));
-  console.log(
-    `shots: ${shots.length}; scenes: ${sceneCount}; alt events: ${altFired.length}; console errors: ${consoleErrors.length}; overflow: ${overflow.length}`,
-  );
-  if (overflow.length) console.log('OVERFLOW:', JSON.stringify(overflow));
-  if (consoleErrors.length > 0 || overflow.length > 0) process.exitCode = 1;
+  const artifactManifest = auditProofArtifacts({ proofDir: OUT, logLines: log, runId: RUN_ID, startedAt: STARTED_AT });
+  if (artifactManifest.summary.captureEvents !== shots.length) {
+    throw new Error(`proof capture count mismatch: log=${artifactManifest.summary.captureEvents}; shots=${shots.length}`);
+  }
+  return {
+    manifest: artifactManifest,
+    summary: {
+      shots: shots.length,
+      scenes: sceneCount,
+      altEvents: altFired,
+      theatrePacing,
+      audio: audioEvidence,
+      artifacts: artifactManifest.summary,
+      provenance: initialProvenance,
+      preview: { host: '127.0.0.1', requestedPort: 0, boundPort: PREVIEW_PORT },
+      log,
+      consoleErrors,
+      overflow,
+    },
+  };
 }
 
-main()
-  .catch((err) => {
-    console.error('PROOF FAILED:', err);
+runProofLifecycle({
+  start: startPreview,
+  run: main,
+  cleanup: cleanupProof,
+  statusFor: finalizeProofStatus,
+  writeEvidence: (outcome, status) => writeProofRunEvidence({
+    runDir: OUT,
+    runId: RUN_ID,
+    startedAt: STARTED_AT,
+    status,
+    manifest: outcome.manifest,
+    summary: outcome.summary,
+  }),
+  writeFailure: (error) => writeProofRunFailure({ runDir: OUT, runId: RUN_ID, startedAt: STARTED_AT, error }),
+  onEvidence: (outcome, status) => {
+    console.log(log.join('\n'));
+    console.log(
+      `shots: ${outcome.summary.shots}; scenes: ${outcome.summary.scenes}; alt events: ${outcome.summary.altEvents.length}; console errors: ${outcome.summary.consoleErrors.length}; overflow: ${outcome.summary.overflow.length}`,
+    );
+    console.log(`proof run ${RUN_ID}; status ${status}; staging ${OUT}`);
+    if (outcome.summary.overflow.length) console.log('OVERFLOW:', JSON.stringify(outcome.summary.overflow));
+  },
+  onFailure: (error) => console.error('PROOF FAILED:', error),
+})
+  .then((result) => {
+    if (result.status === 'failed') process.exitCode = 1;
+  })
+  .catch((error) => {
+    try {
+      writeProofRunFailure({ runDir: OUT, runId: RUN_ID, startedAt: STARTED_AT, error });
+    } catch (statusError) {
+      console.error('PROOF STATUS WRITE FAILED:', statusError);
+    }
+    console.error('PROOF LIFECYCLE FAILED:', error);
     process.exitCode = 1;
   })
   .finally(() => {
-    server.kill('SIGKILL');
     process.exit(process.exitCode ?? 0);
   });

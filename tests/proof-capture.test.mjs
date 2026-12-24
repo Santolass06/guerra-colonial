@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { captureWithScrollRestore, measureText, scrollStable, verifyCapture, visibleImagesReady } from '../scripts/proof-capture.mjs';
+import { assertSafeCaptureName, captureWithScrollRestore, measureText, scenePhaseCaptureName, scrollStable, verifyCapture, visibleImagesReady } from '../scripts/proof-capture.mjs';
 
 const proofSource = readFileSync(new URL('../scripts/proof.mjs', import.meta.url), 'utf8');
 const helperSource = readFileSync(new URL('../scripts/proof-capture.mjs', import.meta.url), 'utf8');
@@ -66,6 +66,106 @@ describe('measureText', () => {
 
   it('counts ASCII equally in both units', () => {
     expect(measureText('MIT License')).toEqual({ units: 11, bytes: 11 });
+  });
+});
+
+describe('proof capture workflow wiring', () => {
+  it('captures the PT prologue and clears its save before guided mode', () => {
+    const title = proofSource.indexOf("const prologuePt = await page.locator('.letter-title').innerText();");
+    const shot = proofSource.indexOf("await shot('02-prologue');", title);
+    const clear = proofSource.indexOf('await page.evaluate(() => localStorage.clear());', shot);
+    const reload = proofSource.indexOf('await page.reload({ waitUntil: \'networkidle\' });', clear);
+    const guided = proofSource.indexOf('const guidedBtn =', reload);
+    expect(title).toBeGreaterThan(-1);
+    expect(shot).toBeGreaterThan(title);
+    expect(clear).toBeGreaterThan(shot);
+    expect(reload).toBeGreaterThan(clear);
+    expect(guided).toBeGreaterThan(reload);
+  });
+
+  it('captures the PREC council full-page before any request answer', () => {
+    const turn = proofSource.indexOf('if (turn === 30) {');
+    const answered = proofSource.indexOf('PREC decisions capture must precede all answers', turn);
+    const shot = proofSource.indexOf("await shot('prec-preview-03-decisions', { fullPage: true });", answered);
+    const answers = proofSource.indexOf("const cards = page.locator('[data-request-card]');", shot);
+    expect(turn).toBeGreaterThan(-1);
+    expect(answered).toBeGreaterThan(turn);
+    expect(shot).toBeGreaterThan(answered);
+    expect(answers).toBeGreaterThan(shot);
+  });
+});
+
+describe('assertSafeCaptureName', () => {
+  it('accepts portable capture IDs and rejects paths before shotOn constructs a file', () => {
+    expect(assertSafeCaptureName('05-briefing-1961-I')).toBe('05-briefing-1961-I');
+    for (const name of ['../04-scene', '04/scene', '04--scene', '', null]) {
+      expect(() => assertSafeCaptureName(name)).toThrow('unsafe proof capture name');
+    }
+    const validation = shotOnSource.indexOf('assertSafeCaptureName(name);');
+    const file = shotOnSource.indexOf('const file =', validation);
+    expect(validation).toBeGreaterThan(-1);
+    expect(file).toBeGreaterThan(validation);
+  });
+});
+
+describe('scenePhaseCaptureName', () => {
+  it('preserves unsuffixed scene and alternative-event names', () => {
+    expect(scenePhaseCaptureName('04-scene-santa-maria', 'interlude')).toBe('04a-interlude-scene-santa-maria');
+    expect(scenePhaseCaptureName('04-scene-santa-maria', 'outcome')).toBe('04b-scene-santa-maria');
+    expect(scenePhaseCaptureName('73-alt-1-os-colonos-levantados', 'interlude')).toBe('73a-interlude-alt-1-os-colonos-levantados');
+    expect(scenePhaseCaptureName('73-alt-1-os-colonos-levantados', 'outcome')).toBe('73b-alt-1-os-colonos-levantados');
+  });
+
+  it('increments existing scene suffixes instead of overwriting the initial capture', () => {
+    expect(scenePhaseCaptureName('11b-scene-gente-que-vem-de-longe', 'interlude')).toBe('11c-interlude-scene-gente-que-vem-de-longe');
+    expect(scenePhaseCaptureName('11b-scene-gente-que-vem-de-longe', 'outcome')).toBe('11d-scene-gente-que-vem-de-longe');
+    expect(scenePhaseCaptureName('14c-scene-recepcao', 'interlude')).toBe('14d-interlude-scene-recepcao');
+    expect(scenePhaseCaptureName('14c-scene-recepcao', 'outcome')).toBe('14e-scene-recepcao');
+    expect(scenePhaseCaptureName('86b-scene-constituinte', 'interlude')).toBe('86c-interlude-scene-constituinte');
+    expect(scenePhaseCaptureName('86b-scene-constituinte', 'outcome')).toBe('86d-scene-constituinte');
+  });
+
+  it('keeps every literal scene and dynamic alternative phase name unique', () => {
+    const sceneNames = [...proofSource.matchAll(/resolveScene\('([^']+)'\)/g)].map((match) => match[1]);
+    expect(sceneNames.length).toBeGreaterThan(30);
+    const alternatives = Array.from({ length: 6 }, (_, index) => `73-alt-${index + 1}-event`);
+    const captures = [...sceneNames, ...alternatives].flatMap((name) => [
+      name,
+      scenePhaseCaptureName(name, 'interlude'),
+      scenePhaseCaptureName(name, 'outcome'),
+    ]);
+    const duplicates = captures.filter((name, index) => captures.indexOf(name) !== index);
+    expect(duplicates).toEqual([]);
+    expect(captures).toHaveLength((sceneNames.length + alternatives.length) * 3);
+    for (const name of [
+      '11c-interlude-scene-gente-que-vem-de-longe',
+      '11d-scene-gente-que-vem-de-longe',
+      '14d-interlude-scene-recepcao',
+      '14e-scene-recepcao',
+      '86c-interlude-scene-constituinte',
+      '86d-scene-constituinte',
+    ]) {
+      expect(captures).toContain(name);
+    }
+  });
+
+  it('wires both proof phases through the collision-safe helper', () => {
+    expect(proofSource).toContain("await shot(scenePhaseCaptureName(photoName, 'interlude'))");
+    expect(proofSource).toContain("await shot(scenePhaseCaptureName(photoName, 'outcome'))");
+    expect(proofSource).not.toContain("photoName.replace(/^(\\d+)-/");
+  });
+
+  it('rejects unsafe, malformed and overflowing names and unknown phases', () => {
+    for (const name of ['../04-scene', '04/scene', '04--scene', 'scene-santa-maria', '']) {
+      expect(() => scenePhaseCaptureName(name, 'interlude')).toThrow();
+    }
+    expect(() => scenePhaseCaptureName('04-scene', 'initial')).toThrow('unknown scene capture phase');
+    expect(() => scenePhaseCaptureName('11bb-scene', 'interlude')).toThrow('one lowercase letter');
+    expect(() => scenePhaseCaptureName('11B-scene', 'interlude')).toThrow('one lowercase letter');
+    expect(() => scenePhaseCaptureName('04z-scene', 'interlude')).toThrow('suffix overflow');
+    expect(() => scenePhaseCaptureName('04y-scene', 'outcome')).toThrow('suffix overflow');
+    expect(scenePhaseCaptureName('04y-scene', 'interlude')).toBe('04z-interlude-scene');
+    expect(scenePhaseCaptureName('04x-scene', 'outcome')).toBe('04z-scene');
   });
 });
 

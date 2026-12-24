@@ -1,5 +1,11 @@
 # Publishing readiness — privacy, legal, ratings, store copy, IP, accessibility
 
+> **Current candidate scope (2026-12-24; HEAD `015cc27b99471015736be08cdd44fe0e827211b5` + uncommitted proof-hygiene/CI candidate):** register revision 6 is authoritative: **16 open / 7 resolved / zero rights-cleared**. OI-11 is closed for process/gate scope at `eb271f445a4f02f11ea9064b02555cc4332894a7`; OI-10, OI-13, OI-21, OI-22 and every external source/rights item remain open. OI-10 still needs a written Lead-scope + CEO delete/preserve decision; the recommendation is to preserve the nine alternate SVGs outside the distributed game without inferring rights clearance. The earlier 77-suite/834-test candidate gate predates final edits; the exact-final-tree gate, clean-pin proof, hosted CI and separate publication review remain pending. Manual screen-reader/keyboard/disabled-player testing, outbound-link behaviour, human audio, target hardware and CEO playtest/taste/fiscal acceptance remain open unless explicitly excluded in writing. **No push, release sign-off, G6 closure or CC-1 sign-off is claimed.**
+>
+> **Reading rule:** the addenda and technical/status tables below are dated history, including every older status/count statement. Legal/CEO/counsel questions remain active decision prompts unless revision 6 or a later written decision closes them; use the current segment above and the structured revision-6 register for status, not the dated rows.
+
+## Dated exact-commit addenda (not current state)
+
 > **R6 local-checkpoint addendum (2026-12-24; product commit `f8ba618fabc4f0554c03134e01b342f3ab5014d5`; docs follow-up uncommitted over `f8ba618fabc4f0554c03134e01b342f3ab5014d5`).** This supersedes older current-state gate/platform/accessibility statements below, but not dated legal questions or historical audit rows. The candidate passes **68 suites / 687 tests**, a11y **0/11**, **43 Python tests +40/40 visual-rights checks**, and proof **375 events / 82 scenes / 35 turns / 1 alternative / 0 errors / 0 overflow**. `proof/summary.json` is 350,986 bytes at `62e4b2ff8fc8e7a12f35a595bd3d0c6486cdaf730cfaa15701b9ba9d5ee47e24`. Headless Firefox is green at **19/19 checks / 11 gates** and visible Linux Tauri debug at **30/30 / 14 gates**; all 58 artifact paths/hashes verify and both bind the actual 74-file dist at `48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0`. Register revision 6 is **16 open / 7 resolved / zero rights-cleared**: only OI-11 is process/gate-closed at `eb271f445a4f02f11ea9064b02555cc4332894a7`; OI-10 and external source/rights evidence remain open. Independent technical/complete reviews through turn 3 and staged-commit review turn 4 are SHIP; the post-verdict final gate passed and this docs follow-up awaits its own gate/review. These automated checks do not close manual screen-reader/keyboard/disabled-player testing, outbound-link behaviour, human audio, target hardware or CEO acceptance. Older balance/performance/objective-audio artifacts were not rerun for this notices/register-only delta and are not presented as new R6 dist measurements. **No push, release sign-off, G6 closure or CC-1 sign-off is claimed.** See `research/qa/2026-12-24-core-closure-r6-oi11.md`.
 
 > **Core-closure cycle-9 current-evidence addendum (2026-12-24; local product commit eb271f4 with docs follow-up uncommitted over `2e24da7f3b1834cb56028d4c0b79af7148a47021`).** This supersedes older current-state gate, performance, platform-smoke and accessibility-smoke statements below, but not dated legal questions or historical audit rows. The governed candidate has **68 suites / 687 tests**, a11y **0/11**, **25 Python tests + 37/37 visual-rights checks**, and proof **375 capture events / 82 scenes / 35 turns / 1 alternative / 0 errors / 0 overflow** (`proof/summary.json` SHA-256 `9a4835e1683bff0ad26883083db8a1b7be6da61362443ad45d3dea9c1751c36e`). Current balance JSON is `2f7c27e79d47ce27686d3ab5ebdcd2b184f7b1281c7f32e9ee24610d173fb05b`; local performance JSON is `8a7dfe9dfa59874b45ad5205a87b9e0be33575e67921c65dcd9d22d0524540f4`. Headless Firefox is technically green at 19/19 checks/11 gates and visible Linux Tauri debug at 30/30/14 gates with raw SQLite restart evidence; independent platform turn-3 re-review is SHIP and independent final verification turn-3 re-review is SHIP (`research/qa/2026-12-24-final-verification-review.md`) and final governed gate passed. These automated checks do not close manual screen-reader/keyboard/disabled-player testing, outbound-link behaviour, human audio, target hardware or CEO acceptance. Register revision 5 remains **17 open / 6 resolved / zero rights-cleared**; current generated register MD is 235,806 bytes at `45877676f0c5dad84fa079f8021b1b15db3885133d37d44bdaf25ec7ccb7ad6a`. OI-10/OI-11 implementation reviews are SHIP but exact-commit formal closure and external rights/source evidence remain open. **No push, release sign-off, G6 closure or CC-1 sign-off is claimed.** See `research/qa/2026-12-23-core-closure-cycle-9.md`.
@@ -9,9 +15,11 @@
 
 > **Core-closure cycle-5 addendum (2026-12-23, visual-rights revision 5; product commit `8fad925b8e69eec1c53e4073f623544910e3a308`).** The exact product commit and green gate are recorded. Revision 5 resolves only OI-08/OI-15/OI-17/OI-18/OI-19 for process/gate scope; OI-11 and all external rights/source items remain open. The RTP-described JPEG was removed and `illus_spinola.svg` is wired with illustration labels and no photographer credit—removal, not RTP clearance. Actual inventory: 58 distributed-referenced assets (49 referenced public files + 9 map layers), 1 distributed-unwired neto, 9 alternate-unreferenced SVGs and 1 removed traceability row; 17 current JPEGs (16 render-referenced), 27 wired illustration-backed definitions and 23 credit rows. Source and rights are separate: 23 source-checked/45 source-open; 62 rights-open/6 licence-recorded/0 rights-cleared. Current items: **17 open = 14 asset-specific + 2 register-wide rights + 1 process (OI-11); 6 resolved** (five exact-commit process items plus OI-23). See `research/sources/visual-rights-register.json` (revision 5) and `THIRD-PARTY-NOTICES.md`. Current rows below are corrected directly; unrelated 2026-12-17 material remains dated history. Lead gate: `npm run check && npm run proof` exit 0 — 57 suites/529 tests, a11y 0/11, visual-rights 32/32; proof 360 capture events/82 scenes/0 errors/0 overflow. The fresh revision-5 final-tree gate also exited 0 with the same counts; its atomic **186-PNG + summary** set, summary/app-manifest hashes, capture limits and **19 enumerated older PNGs** are in cycle-5 report §9, with independent register/docs, final-disclosure and artifact reviews **SHIP** with the corrected notices units. No push, external clearance, G6 closure or CC-1 sign-off is claimed; see `research/qa/2026-12-23-core-closure-cycle-5.md`.
 
+## Dated publishing reference and active legal decision prompts (technical/status wording is not current)
+
 **Date:** 2026-12-17. **Owner:** Legal, Publishing & Licensing cell (review-only). **Status:** pre-release preparation for the CEO; **informational only, not legal advice** — items marked **[counsel]** need a qualified lawyer, items marked **[CEO]** are the CEO's decision/completion. **Audit snapshot:** HEAD `7e97838` + working-tree changes observed 00:45–00:56 WET (portrait photos/illustrations still being added; see `research/sources/2026-12-17-rights-credits-register.md` and `research/sources/2026-12-17-credits-draft.md`). Product is currently the complete Lisbon seat, working title **1961 · O Ano Horrível**, Books I–VI (1961–1976).
 
-## 1. Privacy & no-telemetry statement (verified in code)
+### 1. Privacy & no-telemetry statement (verified in code)
 
 **Public statement (draft, PT/EN):**
 > **PT:** Este jogo não recolhe, transmite nem partilha dados pessoais. Não tem contas, publicidade, análises, telemetria, relatórios de erros nem ligações de rede automáticas. O progresso e as definições são guardados apenas localmente no seu dispositivo. As únicas ligações externas são referências creditadas à RTP no Arquivo, abertas apenas quando o jogador clica; esses sites externos regem-se pelas suas próprias políticas.
@@ -32,7 +40,7 @@
 
 **Limits of this statement:** covers the game build only. Hosting logs (if a web build is hosted), Steam/OS/launcher data, store-page newsletters or a future website are outside app code and need their own privacy notice **[counsel/CEO]**. Proof scripts use local Playwright and are not shipped. Re-verify if recorded audio, online features or crash reporting are ever added.
 
-## 2. EULA / legal position — questions for CEO & counsel
+### 2. EULA / legal position — questions for CEO & counsel
 
 1. **Publisher identity & copyright line [CEO, counsel]:** is the licensor **André Santos** as an individual or a company? Current metadata disagrees: `src-tauri/Cargo.toml` `authors = ["Studio Director"]` (should not be an author identity), Tauri identifier `pt.estudio.anon-horrivel` and ASCII productName `1961 O Ano Horrivel` are placeholders; `package.json` name `guerra-colonial`, description still says "Livro I (1961–1962) Vertical slice" (outdated); Q16 final game name is open — needs trademark/name clearance before a store page.
 2. **No root `LICENSE` or EULA; third-party notices exist but are not a licence [counsel/CEO]:** the GitHub repo is public (`github.com/Santolass06/guerra-colonial`) with no root licence file — default all-rights-reserved for original content. `THIRD-PARTY-NOTICES.md` exists and records third-party evidence/obligations, but it does not grant rights in original content or mark assets rights-cleared. Decide: proprietary EULA + public source visibility, or an open-source licence for code vs reserved IP for story/art/audio. EULA checklist: licence grant (personal, non-exclusive), restrictions (redistribution, commercial use, reverse engineering within mandatory law limits), ownership split (project vs third-party components), updates, no online services, privacy reference, termination, warranty disclaimer, limitation of liability, governing law/forum, **mandatory EU/Portuguese consumer rights**, language versions (PT authoritative or both), refunds handled by storefront.
@@ -48,7 +56,7 @@
 7. **Content provenance [History Desk/Writing Room + Legal]:** confirm no long copied passages from copyrighted histories/Wikipedia/archives in scenes/codex; historical quotations are short and attributed; sources are listed in dossiers. Add a check before release.
 8. **Future recorded audio / external contributors [CEO/Legal]:** any composer, musicians, translator or external playtester needs a written agreement (IP assignment/licence, credit, confidentiality where needed), and audio needs the licensing register in `plan/sound-brief.md` §6.2 before shipping cues.
 
-## 3. IARC / PEGI age-rating pre-questionnaire (publisher pre-answers; **not a rating**)
+### 3. IARC / PEGI age-rating pre-questionnaire (publisher pre-answers; **not a rating**)
 
 The IARC questionnaire is completed by the publisher (CEO) in each platform portal; questions vary by territory. Pre-answers below are evidence-based for the current build (PT content files scanned, 27 files / ~751k chars; visuals = portraits, modern place photos, SVG maps/UI; no recorded audio/voice/video). Estimated descriptors are internal pre-read only, not a rating decision.
 
@@ -66,7 +74,7 @@ The IARC questionnaire is completed by the publisher (CEO) in each platform port
 | In-app purchases / ads | **No** | None |
 | Age pre-read | Likely **teen/adolescent** audience: PEGI **12–16** (Violence descriptor) / ESRB **T–M**; do not publish an estimated rating as fact — official IARC outcome governs; complete per platform/territory (e.g. USK/GRAC/Brazil ClassInd via IARC). | Confirm with IARC |
 
-## 4. Store-page copy guardrails
+### 4. Store-page copy guardrails
 
 - **Never mention other games:** no "Suzerain", "Hearts of Iron", "HOI4", "Suzerain meets HOI4" or other game names in store copy, tags, trailer, screenshots or press text (product rule; playbook §6). Note: public repo `README.md` and internal `plan/` docs still contain these names — do not paste them into store copy; Lead may decide whether to sanitise public README before store launch.
 - **PT pre-AO90 orthography:** all PT store copy must use pre-1990 spelling (e.g. `objectivo`, `acção`, `actual`, `projecto`, `excepção`, `contacto`, `perspectiva`, `colectivo`, `direcção`, `selecção`, `facto`). `tests/orthography.test.ts` scans `src/` only, so store text needs its own read/proof pass. PT-PT, not PT-BR; EN parallel copy.
@@ -77,7 +85,7 @@ The IARC questionnaire is completed by the publisher (CEO) in each platform port
 - **Pricing/status:** price, release date, Early Access/DLC/OST and wishlist messaging are CEO decisions; no "official history"/"educational" claims without review.
 - **Copy checklist before publishing:** no other-game names · PT pre-AO90 · title/entity final · disclaimers present · credits accurate · no media represented as rights-cleared without evidence · a11y claims match §6 · content warning · links verified.
 
-## 5. Copyright / IP ownership note
+### 5. Copyright / IP ownership note
 
 | Category | Items | Ownership / status |
 |---|---|---|
@@ -89,7 +97,7 @@ The IARC questionnaire is completed by the publisher (CEO) in each platform port
 | Historical quotes / names | Speeches/documents quoted briefly; real people and institutions named | Short quotations with attribution; personality/trademark questions flagged for counsel |
 | External contributors | None engaged yet (no human composer/translator/playtester credited) | Future contributors need written agreements/credits before contributing |
 
-## 6. Accessibility features for the store page
+### 6. Accessibility features for the store page
 
 **Verified in code + automated audit** (`plan/a11y-audit.md`, `scripts/a11y-audit.mjs`; `npm run a11y` 0 failures across 11 checks per `plan/CONTEXT.md`; design details in `src/ui/` and `src/i18n.tsx`):
 
@@ -105,7 +113,7 @@ The IARC questionnaire is completed by the publisher (CEO) in each platform port
 
 **Not yet claimable / pending:** manual screen-reader playthrough (NVDA/VoiceOver) and keyboard-only pass by a human; testing with disabled players (heuristic/AI review is not a substitute); colour-blindness/non-colour-only audit beyond contrast; chart alternative beyond text labels (meters expose values via text/`aria-label`, decorative bars `aria-hidden`); captions/transcripts if recorded audio/voice is added later; manual/release-target desktop validation. Automated visible Linux debug/WebKitGTK smoke is technically green at 30/30 checks/14 gates with independent turn-3 re-review SHIP and final verification turn-3 re-review SHIP (`research/qa/2026-12-24-final-verification-review.md`) and final governed gate passed, but it is not a human or release-target acceptance test. Store copy must reflect only the verified list above until these close.
 
-## 7. Gap list with owners
+### 7. Gap list with owners (dated technical/status rows; legal decisions still follow the reading rule above)
 
 | # | Gap | Owner | Priority | Next step / evidence |
 |---|---|---|---|---|
