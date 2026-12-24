@@ -4,7 +4,7 @@
 
 **Base:** `e52753795c3abb2bba35dad1826ed2cd5952d8ce`
 
-**State:** uncommitted candidate on `core-closure-prototype`. Independent technical reviews turns 1–2 and the complete-diff/docs/artifact review turn 3 are **SHIP**; the post-verdict final gate and local commit are still pending. **No push, G6 closure, CC-1 sign-off or CEO acceptance is claimed.**
+**State:** product/evidence commit `f8ba618fabc4f0554c03134e01b342f3ab5014d5` is local on `core-closure-prototype`; this docs follow-up is uncommitted. Independent technical/complete reviews through turn 3 and staged-commit review turn 4 are **SHIP**; the post-verdict final gate passed. This docs follow-up requires its own gate/review. **No push, G6 closure, CC-1 sign-off or CEO acceptance is claimed.**
 
 ## 1. Scope and trust anchors
 
@@ -38,6 +38,8 @@ Process `process-2ce53bb555be-22afa473e04d0a437ecd0797` ran `VITE_TELEMETRY=0 TE
 The resulting dist has **74 files**, manifest SHA-256 `48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0`. Bundled `third-party-notices.txt` is **48,381 bytes**, SHA-256 `e9a25f83c5cb7d641b33dcea1597d009b51f809d8f29d271840bcfb7fc473602`.
 
 After the handoff/context/README/publishing/platform docs edits, process `process-2ce53bb555be-296e72d6eb56db22f81ff5d6` reran the same governed check; **exit 0**, log `/tmp/cc1-r6-final-candidate-check.log`, with the same **68/687**, a11y **0/11**, **43 Python +40/40** results and absent telemetry. The rebuilt dist remained byte-identical at **74 files / `48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0`**, and both platform manifests still match it.
+
+The final product-tree gate after the staged-review wording and report-header cleanup was process `process-2ce53bb555be-c69daf847ae084ad911ea296`, log `/tmp/cc1-r6-commit-check.log`, **exit 0** with the same **68/687**, a11y **0/11**, **43 Python +40/40** results and absent telemetry. It postdates every product-commit file; dist remained **74 files / `48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0`**, matching both platform manifests. Product/evidence commit `f8ba618fabc4f0554c03134e01b342f3ab5014d5` contains 213 paths and was created with the CEO identity and required trailer.
 
 Process `process-2ce53bb555be-9e0127e879a3eba269aee0d7` ran the governed `npm run build && cargo tauri build --debug --no-bundle`; **exit 0**, log `/tmp/cc1-r6-tauri-build.log`. Debug binary: **199,023,176 bytes**, SHA-256 `26bee52cc0d5134259930f178e8bfe6fea2f714c7e71fac26a0d94f0e6a47624`. Dist remained at the same 74-file hash; build telemetry was absent. An unrelated user Cargo test in another project was identified by `/proc` cwd and left untouched.
 
@@ -79,6 +81,7 @@ Scope remains headless Firefox and visible Linux x86_64 debug/WebKitGTK/Hyprland
 - **Turn 1: SHIP for the five-file technical candidate.** The reviewer verified target IDs, exact refs, legacy anchors, unchanged inventory/rights, generated mirror, notices and mutation controls. Low findings asked for a counting-convention clarification, a narrower stale-OI-11 regex and additional trust-boundary review.
 - **Turn 2: SHIP after remediation.** The reviewer reproduced the clarified note, narrowed regex and correct-sentence control, wrong revision/baseline and missing-manifest mutations, fresh-copy reverse-ref test, **43 Python tests**, **40/40 validator checks**, deterministic render/summary and unchanged manifests. No blocking finding remained.
 - **Turn 3: SHIP for the complete local candidate.** The reviewer inspected the actual 213-path diff and current docs, independently recomputed the register/notices/proof/platform/dist hashes and inventories, verified the latest gate postdates every candidate file, and found no blocking finding or overclaim. All 58 platform paths are unique, existing, hash-valid and commit-eligible; both platform manifests match the actual 74-file dist. Older current-status wording is confined to explicitly superseded history. Local-commit SHIP is not CEO acceptance, CC-1 closure or push authorisation.
+- **Turn 4: SHIP for the actual staged commit.** The reviewer inspected the index rather than the working tree, recomputed all staged evidence hashes and register semantics, verified 213 staged paths (1 added +212 modified), zero unstaged/untracked paths, all 58 platform files and all four raw logs tracked, and confirmed the post-fix gate postdates the final report edit. Two stderr logs changed in the delta; two stdout logs were byte-identical reruns already in HEAD. No blocking finding remained. Resulting local product/evidence commit: `f8ba618fabc4f0554c03134e01b342f3ab5014d5`.
 
 Reviewer: `/root/cc1-r6-review`. No review status constitutes CEO acceptance.
 
@@ -89,6 +92,6 @@ G1/G2 have fresh candidate evidence. G3/G4 retain deterministic/reproducible sui
 ## 8. Next
 
 1. Current handoff/context/README/publishing/platform docs and this report are updated. The post-docs gate recorded above passed and reconfirmed dist `48dd3565dc70a422475ff64dea845019c5a03ab5614c62433c8a22d46ddce3f0` plus both platform bindings; after any further edit, rerun the affected gate and reconfirm those bindings before commit.
-2. Independent complete-diff/docs/artifact review turn 3 is SHIP. Rerun the affected final gate after this verdict and the current-doc updates, reconfirm dist/platform bindings, then create the local R6 checkpoint with the CEO identity and required trailer and record its hash in a docs follow-up. **No push.**
+2. Independent complete review turn 3 and staged-commit review turn 4 are SHIP. Product/evidence commit `f8ba618fabc4f0554c03134e01b342f3ab5014d5` is local after the final gate recorded above. This docs follow-up records that hash and requires its own green gate/review before a local docs checkpoint. **No push.**
 3. OI-10 still needs its written Lead-scope/CEO delete-preserve decision. Next technical order after R6: reconcile the 19 older root PNGs by reference/hash, add run-scoped proof artifact guards, then add isolated full-proof CI. Do not append the current mutating/fixed-port proof blindly to CI.
 4. Formal CC-1 still requires one pinned commit and the human/external gates above. No D18/D17 start or push without formal closure and separate explicit CEO authorisation.
