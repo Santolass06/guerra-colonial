@@ -1,60 +1,94 @@
-# Playtest kit — vertical slice "O Ano Horrível" (1961–62)
+# Playtest kit — Lisbon core, Books I–VI (1961–1976)
 
-Date: 2026-12-16. Owner: QA & Playtest. Purpose: run the CEO's first hands-on and collect evidence against `plan/quality-bar.md` (experience layer, PXI scorecard, accessibility, historical rigour).
+Updated: 2026-12-23. Owner: QA & Playtest. Purpose: collect the human evidence required by CC-1 G5/G8/G9 and `plan/quality-bar.md`. Automated Vitest/Playwright/audio runs are separate evidence and must not be entered as human observations.
 
-## How to run
+## Build and telemetry
+
+Record the exact commit and working-tree state before starting. Do not play an unlabelled or changing build.
+
 ```bash
-cd guerra-colonial
-npm run build && npm run preview     # http://127.0.0.1:4173
-# or during development: npm run dev  # http://127.0.0.1:5173
+cd /home/andresantos/Work/guerra-colonal
+git rev-parse HEAD
+git status --short
+TELEMETRY_LOG="/tmp/guerra-ceo-playtest-$(date +%s%N).jsonl" VITE_TELEMETRY=1 \
+  npm run dev -- --host 127.0.0.1 --port 4194 --strictPort
 ```
-Approx. duration: 20–35 minutes for the six turns + epilogue. Autosave is automatic ("Continuar" on the title screen).
 
-## What to try (15 minutes, checklist)
-1. Start → "Novo Governo": read the letter, open the cabinet; in the Santa Maria scene choose the option closest to you in 1961.
-2. New turn: read the newspaper, the reserved memo, the agenda and Angola situation; open the Council.
-3. In the Cassange, 15 March and Aprilada scenes, decide as Salazar might (or differently) and notice the outcome text.
-4. War room: distribute the 800 thousand contos across the five areas; add a contingent (step 5 = 5,000 men); pick a doctrine; check the live reserve estimate before confirming.
-5. Read the quarterly report: narrative, Angola numbers, human cost, indicators, press echoes.
-6. Repeat to December 1962; reach an epilogue; open the Archive (tabs: Pessoas / Instituições e termos / Cronologia e lugares).
-7. Settings: text size A+/A−, reduce motion, mute (M), music/effects sliders, reduced sound.
-8. Reload mid-game: title screen → "Continuar" resumes exactly where you were.
-9. Keyboard-only once: Tab/Shift+Tab, Enter/Space, Escape closes Archive/Settings/confirm; focus returns to the button that opened the modal.
-10. Mobile/narrow: 390 px wide with 132% text — no horizontal scroll; top bar scrolls away.
+Open `http://127.0.0.1:4194`. Save the printed telemetry path with the results. Use a fresh log for every session; never reuse a QA/automation log. Export any save you want to keep before changing browser profile or site data. Production, Pages and Android builds are not sources of dev telemetry unless explicitly built with telemetry enabled.
 
-## PXI scorecard (after one full playthrough)
-Rate each statement 1 (strongly disagree) to 7 (strongly agree). This is the adapted Player Experience Inventory (Abeele et al., 2020) from `plan/quality-bar.md`:
+## Session A — directed interaction pass
 
-| # | Construct | Statement |
-|---|---|---|
-| 1 | Ease of control | It was clear how to make decisions and use the levers of government. |
-| 2 | Goals and rules | I understood what the Head of Government can and cannot do, and what was at stake. |
-| 3 | Challenge | The decisions were hard because of the trade-offs, not because the game was confusing. |
-| 4 | Progress feedback | The report, newspapers and theatre numbers showed me the consequences of my choices. |
-| 5 | Audiovisual appeal | I liked the look, sound and feel of the game. |
-| 6 | Meaning | My choices felt relevant and connected to something real. |
-| 7 | Curiosity | I wanted to see what would happen next. |
-| 8 | Immersion | The 1961–62 world held together: no anachronism, no broken voice. |
-| 9 | Mastery | Learning the system changed my results; I would play differently next time. |
-| 10 | Autonomy | Several approaches felt viable; I could govern as I saw fit. |
+Play turns 0–2, then stop; a full campaign is not required for this pass. The facilitator should not explain the interface unless the player asks. Record asks, hesitations, misclicks and recovery separately.
+
+| ID | Task | Proposed target — CEO confirmation required | Observed result / time / misclicks |
+|---|---|---|---|
+| A1 | Start «Novo Governo», read the prologue and reach the first briefing. | Reach it unaided; record any unclear label. | |
+| A2 | After 15 minutes, explain the current decision, what you control and two possible consequences. | All three explained in your own words (`plan/quality-bar.md` §2). | |
+| A3 | In the War Room, open a request letter, answer it and use the reserve bridge to explain the cost. | Correct cost and timing explained without facilitator help. | |
+| A4 | Find «Política fiscal», compare Aliviar/Manter/Aumentar for Empresas and Populações, and explain when the revenue arrives. | Next-quarter timing and Economy dependence explained correctly. | |
+| A5 | Choose a forces preset, inspect fine-tuning, set a contingent and plan an available operation. | No invalid plan submitted; forecast and requirements understood. | |
+| A6 | In the Theatre of Operations, identify the current phase, one callout, the legend and the outcome; pan/zoom with drag, wheel, arrows, +/−/0 and the enlarged map. | Every requested element found; no keyboard trap or unreadable control. | |
+| A7 | Open the report, Journal and strategic map; find one earlier choice and its consequence, then switch all four map layers and read the text alternative. | Choice, consequence and layer meaning found unaided. | |
+| A8 | Reload and use «Continuar»; repeat with an unfinished War Room draft. | Same slot, turn, phase and draft restored; no silent loss. | |
+| A9 | In Settings, try text size, reduced motion, mute (M), music/effects sliders and reduced sound; then restore your preferred settings. | Every control operable and its effect perceived; record audio comments separately. | |
+| A10 | Repeat one critical path keyboard-only and, if available, at 390 px with 132% text. | Complete path, visible focus, no horizontal page scroll or lost control. | |
+
+The numeric/behavioural targets above are proposals, not agreed CC-1 thresholds. The CEO must accept or change them before the final G9 sign-off; blank observed cells are intentional.
+
+## Session B — full campaign and ending
+
+Play from a new campaign to one ending, across turns 0–34: 24 quarterly turns (1961–68), six annual turns (1969–74), then either a 1974 ending or the five PREC periods (1974–76). Also try «A História Original» separately if guided-mode comprehension is being evaluated; it uses a separate save.
+
+Record:
+
+- ending and arrival path, successor, final reserves and the choices that most shaped the result;
+- any repeated operation, unclear cost, unexpected delay, contradictory letter/report, dead control or soft-lock;
+- theatre-map readability and navigation at each operation, especially dense callout clusters;
+- fiscal choices and whether Economy/revenue/indicator effects felt understandable and consequential;
+- PREC decisions: whether the absence of war orders and frozen Treasury is understood;
+- active playing time, pauses, facilitator interventions, browser/OS, viewport, text scale and input method;
+- console errors and screenshots of defects, with reproduction steps.
+
+## Short PXI scorecard
+
+Rate each statement from 1 (strongly disagree) to 7 (strongly agree), after Session B. This covers the ten constructs in `plan/quality-bar.md` §5; it is an adapted short form, not a claim of a validated full PXI administration.
+
+| Construct | Statements — record one rating for each of a/b/c |
+|---|---|
+| Ease of control | a) I could find the government levers. b) Controls responded as expected. c) I could recover from mistakes. |
+| Goals and rules | a) I knew what the Head of Government could do. b) I understood each decision's stakes. c) Reports explained the rules' effects. |
+| Challenge | a) Decisions involved real trade-offs. b) Difficulty came from consequences, not confusion. c) Failure taught me something useful. |
+| Progress feedback | a) Reports showed consequences. b) Letters connected later events to earlier choices. c) Maps/indicators helped me understand the situation. |
+| Audiovisual appeal | a) The visual presentation held together. b) Motion supported reading. c) Music and effects suited the game. |
+| Meaning | a) Choices felt connected to real people. b) Costs felt significant. c) Both sides of the conflict were treated seriously. |
+| Curiosity | a) I wanted to see the next consequence. b) Characters made me want to continue. c) I wanted to try another path. |
+| Immersion | a) The period world held together. b) Language and documents felt coherent. c) Interface or audio never broke the world for me. |
+| Mastery | a) I learned how the systems interacted. b) My later decisions used that learning. c) I would play differently next time. |
+| Autonomy | a) Several approaches felt viable. b) I could express a political/doctrinal preference. c) The game respected my chosen path. |
 
 Open questions:
-- Which decision felt hardest, and why?
-- Which consequence surprised you most (or failed to arrive)?
-- What pulled you out of the world (language, fact, number, UI, sound)?
-- What did you want to do that the game did not let you do?
-- One scene or line you would cut; one you would expand.
-- Would you play the next book (1963–65)? With which seat/role?
 
-## Evidence to attach
-- Ending reached (A Semente / A Guerra Instalada / O Punho Fechado / A Cadeira Treme) and main flags you remember.
-- Any console error (F12 → Console), screenshot of any visual defect.
-- Time played and whether you used keyboard-only / mobile / text-scale settings.
+1. Which decision was hardest, and was the difficulty fair?
+2. Which consequence arrived late, surprised you, or failed to arrive?
+3. Where did you misclick or not know what to do next?
+4. What pulled you out of the world: language, history, numbers, UI or sound?
+5. What did you try to do that the game did not allow?
+6. Which map or screen was hardest to interpret, and why?
+7. One scene/line to cut and one to expand.
 
-## Known gaps (not bugs, by design for v0.1)
-- No recorded music/sound yet: score and effects are synthesised live by the game (v0); listening pass pending.
-- No portraits/illustrations yet (typographic identity only).
-- Relationships/private-life layer not yet authored (first scenes planned after History Desk phase 2 dossiers).
-- Only Angola is active; Guiné (1963) and Moçambique (1964) open in Book II.
-- Other seats (Governor, Officer, Liberation movements) and eras (1933, 1936, 1974) are final-product scope, not in this slice.
-- English localisation not yet.
+## Audio listening sheet
+
+Use the actual output device you would normally play on. Record device, volume range and any hearing/accessibility constraints you choose to disclose. For title, briefing, scene, War Room, theatre, report, PREC and ending: note cue audibility, transitions, repetition/fatigue, speech-independent information, SFX clarity, mute/reduced-sound behaviour and overall taste. Objective LUFS/true-peak/scheduler results do not answer these questions.
+
+## Evidence package
+
+Attach: exact commit/dirty-state list; session start/end and active time; environment; A1–A10 observations; ending/path; 30 PXI ratings; audio sheet; defect screenshots/reproduction steps; optional exported save; telemetry JSONL path and SHA-256. Classify the log as human, automation or mixed before using it. Never edit a log to make it look human; preserve contaminated/mixed logs and exclude them from human-evidence totals.
+
+## Current limits to evaluate, not pre-judge
+
+- Audio is procedural Web Audio, not a recorded final score; human listening and musical-taste approval remain open.
+- Maps are deliberately schematic and theatre-wide, not province-level tactical simulations.
+- English has per-item Portuguese fallback with notices; the personal epilogue remains PT-only with an explicit notice.
+- External rights/source clearance, manual screen-reader testing, visible Tauri/device checks and non-Chromium/real-mobile validation remain separate open gates.
+- The earlier crash was not reproduced and its root cause is undetermined; report any recurrence with the exact build and steps.
+- Other seats and eras are outside this core playtest. This kit does not mark CC-1 closed.

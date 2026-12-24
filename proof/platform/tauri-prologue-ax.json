@@ -1,0 +1,714 @@
+{
+  "pid": 1887792,
+  "application": "guerra-colonial",
+  "capturedAt": "2026-12-24T00:40:46.891077+00:00",
+  "rows": [
+    {
+      "path": "0",
+      "depth": 0,
+      "role": "application",
+      "name": "guerra-colonial",
+      "text": "",
+      "description": "",
+      "states": [],
+      "actions": []
+    },
+    {
+      "path": "0.0",
+      "depth": 1,
+      "role": "frame",
+      "name": "Quinto Império — História de Semi-Ficção Portuguesa",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0",
+      "depth": 2,
+      "role": "filler",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0",
+      "depth": 3,
+      "role": "filler",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0",
+      "depth": 4,
+      "role": "filler",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0",
+      "depth": 5,
+      "role": "scroll pane",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "focused"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0",
+      "depth": 6,
+      "role": "document web",
+      "name": "Quinto Império — Prólogo. Carta de abertura do gabinete.",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing",
+        "focused"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 894
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.0",
+      "depth": 7,
+      "role": "link",
+      "name": "SALTAR PARA O CONTEÚDO PRINCIPAL",
+      "text": "SALTAR PARA O CONTEÚDO PRINCIPAL",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible"
+      ],
+      "actions": [
+        "jump"
+      ],
+      "frame": {
+        "x": -9999,
+        "y": 0,
+        "w": 259,
+        "h": 43
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1",
+      "depth": 7,
+      "role": "status bar",
+      "name": "",
+      "text": "Prólogo. Carta de abertura do gabinete.",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": -1,
+        "y": -1,
+        "w": 1,
+        "h": 1
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2",
+      "depth": 7,
+      "role": "landmark",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 67
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.0",
+      "depth": 8,
+      "role": "section",
+      "name": "",
+      "text": "PRESIDÊNCIA DO CONSELHO",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 63,
+        "y": 9,
+        "w": 178,
+        "h": 14
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.1",
+      "depth": 8,
+      "role": "section",
+      "name": "",
+      "text": "Prólogo · janeiro de 1961",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 63,
+        "y": 20,
+        "w": 178,
+        "h": 22
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.2",
+      "depth": 8,
+      "role": "section",
+      "name": "",
+      "text": "Lisboa · Chefe do Governo",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 63,
+        "y": 40,
+        "w": 178,
+        "h": 14
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.3",
+      "depth": 8,
+      "role": "button",
+      "name": "Diário de decisões",
+      "text": "",
+      "description": "Diário de decisões",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 486,
+        "y": 9,
+        "w": 64,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.4",
+      "depth": 8,
+      "role": "button",
+      "name": "GUARDAR",
+      "text": "",
+      "description": "Guardar progresso",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 556,
+        "y": 9,
+        "w": 77,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.5",
+      "depth": 8,
+      "role": "button",
+      "name": "MENU",
+      "text": "",
+      "description": "Voltar ao menu principal",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 638,
+        "y": 9,
+        "w": 58,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.6",
+      "depth": 8,
+      "role": "button",
+      "name": "ARQUIVO",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 701,
+        "y": 9,
+        "w": 75,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.7",
+      "depth": 8,
+      "role": "button",
+      "name": "Ajuda: como ler os indicadores",
+      "text": "",
+      "description": "Como ler os indicadores",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 781,
+        "y": 9,
+        "w": 63,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.8",
+      "depth": 8,
+      "role": "button",
+      "name": "Definições",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 849,
+        "y": 9,
+        "w": 93,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3",
+      "depth": 7,
+      "role": "landmark",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 0,
+        "y": 67,
+        "w": 960,
+        "h": 828
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.0",
+      "depth": 8,
+      "role": "article",
+      "name": "Ao Senhor Presidente do Conselho",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 110,
+        "y": 105,
+        "w": 740,
+        "h": 726
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.0.0",
+      "depth": 9,
+      "role": "header",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 159,
+        "y": 147,
+        "w": 642,
+        "h": 25
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.0.1",
+      "depth": 9,
+      "role": "heading",
+      "name": "Ao Senhor Presidente do Conselho",
+      "text": "Ao Senhor Presidente do Conselho",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing",
+        "focused"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 159,
+        "y": 226,
+        "w": 642,
+        "h": 48
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.0.2",
+      "depth": 9,
+      "role": "paragraph",
+      "name": "",
+      "text": "O ano começa com o País a mudar debaixo dos pés. Em Angola, a ordem é frágil; em Nova Iorque, a ONU prepara-se para dizer que o Ultramar não é Portugal; em Lisboa, os estudantes cantam, os generais murmuram e as famílias veem partir os filhos para França à procura de trabalho.",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 159,
+        "y": 291,
+        "w": 642,
+        "h": 129
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.0.2.0",
+      "depth": 10,
+      "role": "section",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 159,
+        "y": 279,
+        "w": 54,
+        "h": 76
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.0.3",
+      "depth": 9,
+      "role": "paragraph",
+      "name": "",
+      "text": "O Presidente da República confirma-o na chefia do Estado. O Governo é seu: cada despacho que assinar, cada homem que enviar para África, cada palavra que disser ao País será pesada — por amigos e por inimigos, em Lisboa e no Ultramar.",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 159,
+        "y": 435,
+        "w": 642,
+        "h": 96
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.0.4",
+      "depth": 9,
+      "role": "paragraph",
+      "name": "",
+      "text": "Este caderno acompanha quinze anos de governo, de guerra e de revolução: de janeiro de 1961 até 1976. Até 1968, cada trimestre; depois, cada ano; depois do 25 de Abril de 1974, o PREC em cinco períodos. As decisões são suas. As consequências também.",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 159,
+        "y": 547,
+        "w": 642,
+        "h": 96
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.0.5",
+      "depth": 9,
+      "role": "section",
+      "name": "",
+      "text": "— documento de trabalho · reservado —",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 159,
+        "y": 688,
+        "w": 642,
+        "h": 19
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.0.6",
+      "depth": 9,
+      "role": "section",
+      "name": "",
+      "text": "￼",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 159,
+        "y": 737,
+        "w": 642,
+        "h": 51
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.0.6.0",
+      "depth": 10,
+      "role": "button",
+      "name": "ABRIR O GABINETE",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 379,
+        "y": 737,
+        "w": 202,
+        "h": 51
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.1",
+      "depth": 6,
+      "role": "scroll bar",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 939,
+        "y": 0,
+        "w": 21,
+        "h": 838
+      }
+    }
+  ],
+  "semanticSignature": {
+    "documents": [
+      "Quinto Império — Prólogo. Carta de abertura do gabinete."
+    ],
+    "headings": [
+      "Ao Senhor Presidente do Conselho"
+    ],
+    "buttons": [
+      "Diário de decisões",
+      "GUARDAR",
+      "MENU",
+      "ARQUIVO",
+      "Ajuda: como ler os indicadores",
+      "Definições",
+      "ABRIR O GABINETE"
+    ],
+    "statuses": [
+      {
+        "role": "status bar",
+        "name": "",
+        "text": "Prólogo. Carta de abertura do gabinete."
+      }
+    ]
+  },
+  "stableReads": 3,
+  "pollCount": 3,
+  "elapsedMs": 340.287,
+  "coordinateSpaceLimit": "AT-SPI component frames are window-relative/semantic-only on this Wayland WebKit surface; they are not used for input or capture geometry"
+}

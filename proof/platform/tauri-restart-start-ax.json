@@ -1,0 +1,511 @@
+{
+  "pid": 1888279,
+  "application": "guerra-colonial",
+  "capturedAt": "2026-12-24T00:40:55.635546+00:00",
+  "rows": [
+    {
+      "path": "0",
+      "depth": 0,
+      "role": "application",
+      "name": "guerra-colonial",
+      "text": "",
+      "description": "",
+      "states": [],
+      "actions": []
+    },
+    {
+      "path": "0.0",
+      "depth": 1,
+      "role": "frame",
+      "name": "Quinto Império — História de Semi-Ficção Portuguesa",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0",
+      "depth": 2,
+      "role": "filler",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0",
+      "depth": 3,
+      "role": "filler",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0",
+      "depth": 4,
+      "role": "filler",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0",
+      "depth": 5,
+      "role": "scroll pane",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "focused"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0",
+      "depth": 6,
+      "role": "document web",
+      "name": "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa.",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing",
+        "focused"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.0",
+      "depth": 7,
+      "role": "status bar",
+      "name": "",
+      "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa.",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": -1,
+        "y": -1,
+        "w": 1,
+        "h": 1
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1",
+      "depth": 7,
+      "role": "landmark",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.0",
+      "depth": 8,
+      "role": "paragraph",
+      "name": "",
+      "text": "LIVROS I–VI · 1961–1976",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 154,
+        "y": 75,
+        "w": 652,
+        "h": 21
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.1",
+      "depth": 8,
+      "role": "heading",
+      "name": "Quinto Império",
+      "text": "Quinto Império",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing",
+        "focused"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 154,
+        "y": 92,
+        "w": 652,
+        "h": 123
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.2",
+      "depth": 8,
+      "role": "paragraph",
+      "name": "",
+      "text": "História de Semi-Ficção Portuguesa",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 154,
+        "y": 243,
+        "w": 652,
+        "h": 30
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.3",
+      "depth": 8,
+      "role": "paragraph",
+      "name": "",
+      "text": "A Guerra Colonial e o PREC. Cada decisão deixa marca.\nLisboa, 1961. O Governo é seu — e o Ultramar está em chamas.",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 185,
+        "y": 290,
+        "w": 590,
+        "h": 62
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.4",
+      "depth": 8,
+      "role": "button",
+      "name": "NOVO GOVERNO",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 285,
+        "y": 398,
+        "w": 390,
+        "h": 52
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.5",
+      "depth": 8,
+      "role": "button",
+      "name": "CONTINUAR",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 285,
+        "y": 459,
+        "w": 390,
+        "h": 44
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.6",
+      "depth": 8,
+      "role": "button",
+      "name": "JOGOS GUARDADOS",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 285,
+        "y": 512,
+        "w": 390,
+        "h": 44
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.7",
+      "depth": 8,
+      "role": "button",
+      "name": "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 285,
+        "y": 565,
+        "w": 390,
+        "h": 63
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.8",
+      "depth": 8,
+      "role": "button",
+      "name": "ARQUIVO HISTÓRICO",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 305,
+        "y": 657,
+        "w": 121,
+        "h": 41
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.9",
+      "depth": 8,
+      "role": "button",
+      "name": "DEFINIÇÕES",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 441,
+        "y": 657,
+        "w": 76,
+        "h": 41
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.10",
+      "depth": 8,
+      "role": "button",
+      "name": "AJUDA",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 531,
+        "y": 657,
+        "w": 45,
+        "h": 41
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.11",
+      "depth": 8,
+      "role": "button",
+      "name": "CRÉDITOS",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 592,
+        "y": 657,
+        "w": 64,
+        "h": 41
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1.12",
+      "depth": 8,
+      "role": "paragraph",
+      "name": "",
+      "text": "Prólogo + trinta e cinco turnos (1961–1974 e PREC 1974–1976: 24 trimestres, 6 anos e 5 períodos) · História de semi-ficção baseada em factos documentados · Livros I–VI.",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 200,
+        "y": 727,
+        "w": 560,
+        "h": 40
+      }
+    }
+  ],
+  "semanticSignature": {
+    "documents": [
+      "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+    ],
+    "headings": [
+      "Quinto Império"
+    ],
+    "buttons": [
+      "NOVO GOVERNO",
+      "CONTINUAR",
+      "JOGOS GUARDADOS",
+      "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+      "ARQUIVO HISTÓRICO",
+      "DEFINIÇÕES",
+      "AJUDA",
+      "CRÉDITOS"
+    ],
+    "statuses": [
+      {
+        "role": "status bar",
+        "name": "",
+        "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+      }
+    ]
+  },
+  "stableReads": 3,
+  "pollCount": 5,
+  "elapsedMs": 704.143,
+  "coordinateSpaceLimit": "AT-SPI component frames are window-relative/semantic-only on this Wayland WebKit surface; they are not used for input or capture geometry"
+}

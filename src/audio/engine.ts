@@ -1003,6 +1003,25 @@ export async function renderStingOffline(tone: OutcomeTone, options: OfflineRend
 
 type Ctx = AudioContext;
 
+export interface AudioDirectorSnapshot {
+  cue: CueId;
+  activeCue: CueId | null;
+  cueAnchor: string | null;
+  activeCueAnchor: string | null;
+  cueStarts: number;
+  lastSfx: SfxId | null;
+  sfxStarts: number;
+  sfxStartsById: Partial<Record<SfxId, number>>;
+  contextState: AudioContextState | 'uninitialised';
+  settings: AudioSettings;
+  documentHidden: boolean;
+  visibilitySuspended: boolean;
+}
+
+export interface AudioDiagnosticWindow extends Window {
+  __gcAudio?: () => AudioDirectorSnapshot;
+}
+
 export class AudioDirector {
   private ctx: Ctx | null = null;
   private master: GainNode | null = null;
@@ -1018,13 +1037,21 @@ export class AudioDirector {
   private cueAnchor: string | null = null;
   private lastSfxAt: Partial<Record<SfxId, number>> = {};
   private sfxTriggers: Partial<Record<SfxId, number>> = {};
+  private lastSfx: SfxId | null = null;
+  private sfxStarts = 0;
+  private sfxStartsById: Partial<Record<SfxId, number>> = {};
   private activeCue: CueId | null = null;
+  private activeCueAnchor: string | null = null;
   private cueGain: GainNode | null = null;
   private stingGains = new Set<GainNode>();
   private timer: ReturnType<typeof setInterval> | null = null;
   private nextBarTime = 0;
   private bar = 0;
+  private cueStarts = 0;
   private failing = false;
+  private documentHidden = false;
+  private visibilitySuspended = false;
+  private suspendTimer: number | null = null;
 
   isRunning(): boolean {
     return this.ctx?.state === 'running';
@@ -1032,6 +1059,31 @@ export class AudioDirector {
 
   currentCue(): CueId {
     return this.activeCue ?? this.cue;
+  }
+
+  snapshot(): AudioDirectorSnapshot {
+    return {
+      cue: this.cue,
+      activeCue: this.activeCue,
+      cueAnchor: this.cueAnchor,
+      activeCueAnchor: this.activeCueAnchor,
+      cueStarts: this.cueStarts,
+      lastSfx: this.lastSfx,
+      sfxStarts: this.sfxStarts,
+      sfxStartsById: { ...this.sfxStartsById },
+      contextState: this.ctx?.state ?? 'uninitialised',
+      settings: { ...this.settings },
+      documentHidden: this.documentHidden,
+      visibilitySuspended: this.visibilitySuspended,
+    };
+  }
+
+  attachDiagnostics(win: AudioDiagnosticWindow): () => void {
+    const read = () => this.snapshot();
+    win.__gcAudio = read;
+    return () => {
+      if (win.__gcAudio === read) delete win.__gcAudio;
+    };
   }
 
   private ensure(): Ctx | null {
@@ -1067,14 +1119,93 @@ export class AudioDirector {
     const ctx = this.ensure();
     if (!ctx) return;
     const start = () => {
-      if (this.settings.mute || this.ctx !== ctx) return;
-      if (!this.activeCue || this.activeCue !== this.cue) this.startCue(this.cue);
+      if (this.ctx !== ctx) return;
+      if (this.documentHidden) {
+        this.suspendForVisibility();
+        return;
+      }
+      if (this.settings.mute) return;
+      if (this.visibilitySuspended) {
+        this.visibilitySuspended = false;
+        this.applySettings(false);
+      }
+      if (this.cueNeedsRestart(this.cue)) this.startCue(this.cue);
     };
     if (ctx.state === 'suspended') {
       void ctx.resume().then(start).catch(() => undefined);
     } else {
       start();
     }
+  }
+
+  attachVisibility(doc: Document): () => void {
+    const onChange = (): void => this.setDocumentHidden(doc.hidden);
+    this.setDocumentHidden(doc.hidden);
+    doc.addEventListener('visibilitychange', onChange);
+    return () => {
+      doc.removeEventListener('visibilitychange', onChange);
+      if (this.suspendTimer !== null) {
+        window.clearTimeout(this.suspendTimer);
+        this.suspendTimer = null;
+        this.visibilitySuspended = false;
+        this.documentHidden = false;
+        this.applySettings(false);
+      }
+    };
+  }
+
+  private setDocumentHidden(hidden: boolean): void {
+    if (hidden === this.documentHidden) return;
+    this.documentHidden = hidden;
+    if (hidden) this.suspendForVisibility();
+    else this.resumeFromVisibility();
+  }
+
+  private suspendForVisibility(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.master || ctx.state !== 'running') return;
+    const t = ctx.currentTime;
+    this.master.gain.cancelScheduledValues(t);
+    this.master.gain.setTargetAtTime(0, t, 0.05);
+    this.visibilitySuspended = true;
+    if (this.suspendTimer !== null) window.clearTimeout(this.suspendTimer);
+    this.suspendTimer = window.setTimeout(() => {
+      this.suspendTimer = null;
+      if (!this.documentHidden || this.ctx !== ctx || ctx.state !== 'running') return;
+      void ctx.suspend().catch(() => undefined);
+    }, 150);
+  }
+
+  private resumeFromVisibility(): void {
+    if (this.suspendTimer !== null) {
+      window.clearTimeout(this.suspendTimer);
+      this.suspendTimer = null;
+    }
+    if (!this.visibilitySuspended) return;
+    const ctx = this.ctx;
+    if (!ctx) {
+      this.visibilitySuspended = false;
+      return;
+    }
+    if (this.settings.mute) return;
+    this.resumeIfVisible(ctx);
+  }
+
+  private resumeIfVisible(ctx: Ctx): void {
+    this.visibilitySuspended = false;
+    if (ctx.state === 'suspended') {
+      void ctx
+        .resume()
+        .then(() => {
+          if (this.ctx === ctx && this.documentHidden) this.suspendForVisibility();
+        })
+        .catch(() => {
+          this.visibilitySuspended = true;
+        });
+    }
+    if (this.documentHidden || this.settings.mute) return;
+    this.applySettings(false);
+    if (this.cueNeedsRestart(this.cue)) this.startCue(this.cue);
   }
 
   setSettings(input: AudioSettings): void {
@@ -1086,11 +1217,11 @@ export class AudioDirector {
       this.stopStings();
       return;
     }
+    if (this.documentHidden) return;
     if (this.activeCue) {
       this.applyMix();
-    } else if (wasMuted && this.ctx?.state === 'running') {
-      // The context was already unlocked; unmute starts the current cue afresh.
-      this.startCue(this.cue);
+    } else if (wasMuted && this.ctx && (this.ctx.state === 'running' || this.visibilitySuspended)) {
+      this.resumeIfVisible(this.ctx);
     }
   }
 
@@ -1099,26 +1230,31 @@ export class AudioDirector {
     if (!ctx || !this.master || !this.musicBus || !this.sfxBus) return;
     applyBusSettings(
       { master: this.master, musicBus: this.musicBus, sfxBus: this.sfxBus },
-      this.settings,
+      this.documentHidden ? { ...this.settings, master: 0 } : this.settings,
       ctx.currentTime,
       immediate,
     );
   }
 
   setCue(cue: CueId, tension: TensionTier, ducked: boolean, restartKey?: string): void {
-    const anchorChanged =
-      restartKey !== undefined && this.cueAnchor !== null && restartKey !== this.cueAnchor;
     if (restartKey !== undefined) this.cueAnchor = restartKey;
     this.cue = cue;
     this.tension = tensionAppliesToCue(cue) ? tension : 0;
     this.ducked = ducked;
     const ctx = this.ctx;
-    if (!ctx || this.settings.mute || !this.activeCue) return;
-    if (this.activeCue !== cue || anchorChanged) {
+    if (!ctx || this.settings.mute || this.documentHidden || !this.activeCue) return;
+    if (this.cueNeedsRestart(cue)) {
       this.startCue(cue);
     } else {
       this.applyMix();
     }
+  }
+
+  private cueNeedsRestart(cue: CueId): boolean {
+    if (!this.activeCue || this.activeCue !== cue) return true;
+    return (
+      this.activeCueAnchor !== null && this.cueAnchor !== null && this.activeCueAnchor !== this.cueAnchor
+    );
   }
 
   private applyMix(): void {
@@ -1144,6 +1280,7 @@ export class AudioDirector {
     const oldGain = this.cueGain;
     this.cueGain = null;
     this.activeCue = null;
+    this.activeCueAnchor = null;
     if (!oldGain) return;
     try {
       if (this.ctx) {
@@ -1170,7 +1307,8 @@ export class AudioDirector {
 
   private startCue(cue: CueId): void {
     const ctx = this.ctx;
-    if (!ctx || !this.musicBus || this.settings.mute) return;
+    if (!ctx || !this.musicBus || this.settings.mute || this.documentHidden) return;
+    this.cueStarts += 1;
     this.stopStings();
     const oldGain = this.cueGain;
     this.stopTimer();
@@ -1192,6 +1330,7 @@ export class AudioDirector {
     gain.connect(this.musicBus);
     this.cueGain = gain;
     this.activeCue = cue;
+    this.activeCueAnchor = this.cueAnchor;
     this.bar = 0;
     this.nextBarTime = ctx.currentTime + 0.08;
     const spec = CUE_SPECS[cue];
@@ -1207,7 +1346,7 @@ export class AudioDirector {
 
     const tick = () => {
       const c = this.ctx;
-      if (!c || this.settings.mute || this.activeCue !== cue) return;
+      if (!c || this.settings.mute || this.documentHidden || this.activeCue !== cue) return;
       const plan = planCueBars(this.bar, this.nextBarTime, c.currentTime, {
         barDurationSeconds: barDur,
         onceBars: spec.onceBars,
@@ -1228,7 +1367,7 @@ export class AudioDirector {
   /** Short procedural response to a choice outcome, routed through the music bus. */
   sting(tone: OutcomeTone): void {
     const ctx = this.ctx;
-    if (!ctx || !this.musicBus || this.settings.mute || ctx.state === 'closed') return;
+    if (!ctx || !this.musicBus || this.settings.mute || this.documentHidden || ctx.state === 'closed') return;
     try {
       const out = scheduleStingVoices(ctx, this.musicBus, tone, ctx.currentTime + 0.01, this.settings.reduced);
       this.stingGains.add(out);
@@ -1248,7 +1387,7 @@ export class AudioDirector {
   // ---------------- SFX ----------------
   sfx(id: SfxId): void {
     const ctx = this.ctx;
-    if (!ctx || !this.sfxBus || this.settings.mute) return;
+    if (!ctx || !this.sfxBus || this.settings.mute || this.documentHidden) return;
     if (this.settings.reduced && sfxSuppressedInReducedMode(id)) return;
     const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
     if (!sfxAllowed(this.lastSfxAt[id], now, id)) return;
@@ -1258,6 +1397,9 @@ export class AudioDirector {
     try {
       const t = ctx.currentTime + 0.005;
       scheduleSfxVoices(ctx, this.sfxBus, this.noise, id, t, sfxVariation(id, triggerIndex));
+      this.lastSfx = id;
+      this.sfxStarts += 1;
+      this.sfxStartsById[id] = (this.sfxStartsById[id] ?? 0) + 1;
     } catch {
       /* never break the game for audio */
     }

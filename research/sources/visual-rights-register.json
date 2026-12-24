@@ -6,8 +6,8 @@
   "purpose": "G6 visual historical/rights register: actual referenced/distributed inventory with separate source/provenance status, rights status, rights evidence and obligations for every asset. Process and register-wide items are reported as item categories, never added to asset totals. No G6 closure or external rights clearance is claimed.",
   "baseline": {
     "committedHead": "8fad925b8e69eec1c53e4073f623544910e3a308",
-    "workingTreeNote": "Revision 5 records exact product commit `8fad925b8e69eec1c53e4073f623544910e3a308` and its green gate. OI-08/OI-15/OI-17/OI-18/OI-19 are resolved for process/gate scope only; OI-11 and every asset-specific/register-wide source/rights item remain open. Current totals: 17 open items and 6 resolved items (including OI-23). No external rights clearance, G6 closure or CC-1 sign-off is claimed. The removed Spínola JPEG is traceability-only and its RTP-origin issue is resolved by removal, not clearance.",
-    "distributedCounts": "Actual product references and disk: 58 distributed-referenced assets = 49 referenced public files (43 portrait files + 6 place/document files) + 9 referenced map layers; 1 distributed-unwired asset (neto); 9 alternate-unreferenced SVG files. public/ contains 59 files (53 portraits + 6 places), comprising 49 referenced + 1 unwired + 9 alternates. There are 44 PORTRAITS definitions (43 render-referenced), 17 current JPEGs (16 render-referenced), 27 wired illustration-backed definitions, and 23 credit rows (17 portrait + 6 place/document). One removed spinola.jpg row is separate."
+    "workingTreeNote": "Revision 5 records exact product commit `8fad925b8e69eec1c53e4073f623544910e3a308` and its green gate. OI-08/OI-15/OI-17/OI-18/OI-19 are resolved for process/gate scope only; OI-11 and every asset-specific/register-wide source/rights item remain open. Current totals: 17 open items and 6 resolved items (including OI-23). No external rights clearance, G6 closure or CC-1 sign-off is claimed. The removed Spínola JPEG is traceability-only and its RTP-origin issue is resolved by removal, not clearance. Cycle-9 working tree (uncommitted): OI-10 preservation and OI-11 manifest coverage are implemented and independent delta reviews are SHIP; both remain formally OPEN for closure on an exact pinned green commit. Preservation and coverage are not source/provenance closure, external verification or rights clearance.",
+    "distributedCounts": "Actual product references and disk: 58 distributed-referenced assets = 49 referenced public files (43 portrait files + 6 place/document files) + 9 referenced map layers; 1 distributed-unwired asset (neto); 0 alternate-unreferenced public files. public/ contains 50 files (44 portraits + 6 places), comprising 49 referenced + 1 unwired. There are 44 PORTRAITS definitions (43 render-referenced), 17 current JPEGs (16 render-referenced), 27 wired illustration-backed definitions, and 23 credit rows (17 portrait + 6 place/document). Ten not-distributed traceability rows are separate: the removed spinola.jpg plus nine alternate illus_*.svg preserved byte-for-byte under research/assets/portraits-alternates/ (OI-10/OI-11 implementation and independent review complete; formal pinned-commit closure open)."
   },
   "provenanceStatusLegend": {
     "source-checked": "Asset-specific source/date/label checks are recorded as closed. This says nothing about licence permission, likeness rights, obligations or rights clearance.",
@@ -50,7 +50,7 @@
     "recordedLicenceUrl": "Recorded licence/template URL when present; absence or [to verify] is not rights clearance."
   },
   "methodAndLimits": [
-    "Read-only register derived from current product references and repo evidence: src/content/era1961/portraits.ts, places.ts, credits.ts, theatre/maps.ts, mapMarkers.ts, strategicMapGeo.generated.ts, theatre/geo.generated.ts, src/ui/StrategicMap.tsx, src/sim/strategicMap.ts, research/sources manifests, THIRD-PARTY-NOTICES.md and public/ listings.",
+    "Register derived from current product references and repo evidence: src/content/era1961/portraits.ts, places.ts, credits.ts, theatre/maps.ts, mapMarkers.ts, strategicMapGeo.generated.ts, theatre/geo.generated.ts, src/ui/StrategicMap.tsx, src/sim/strategicMap.ts, research/sources manifests, THIRD-PARTY-NOTICES.md and public/ listings. generate adds only missing distributed portrait-photo entries, synchronises manifest semantics/file fields and rebuilds the derived summary; existing core credit fields and notes are preserved. validate remains read-only.",
     "No network verification or external page re-fetch was performed for revision 4. Repo-recorded Commons checks (2026-12-17 and the pide-carimbo check of 2026-12-22) are evidence of what repo docs record, not fresh external clearance; no historical fact was asserted from memory.",
     "Informational only, not legal advice. G6 and external rights clearance remain open; this register does not claim G6 closure, external rights clearance or release sign-off. Exact product commit `8fad925b8e69eec1c53e4073f623544910e3a308` is recorded only for the five process/gate closures, with evidence in research/qa/2026-12-23-core-closure-cycle-5.md.",
     "provenanceStatus is source/provenance only. rightsStatus, rightsEvidence and obligations are separate: source-checked can be rights-open, and licence-recorded is not rights-cleared. Every current clearanceReference is null, clearanceVerified is false and clearanceReview is null, so no asset is marked rights-cleared.",
@@ -71,59 +71,58 @@
   ],
   "summary": {
     "inventory": {
-      "registerRows": 68,
+      "registerRows": 59,
       "distributedReferencedAssets": 58,
       "distributedUnwiredAssets": 1,
-      "alternateUnreferencedFiles": 9,
-      "notDistributedRows": 1,
-      "publicFilesOnDisk": 59,
+      "alternateUnreferencedFiles": 0,
+      "notDistributedRows": 10,
+      "publicFilesOnDisk": 50,
       "referencedPublicFiles": 49,
       "unwiredPublicFiles": 1,
-      "alternatePublicFiles": 9,
+      "alternatePublicFiles": 0,
       "referencedMapLayers": 9,
       "referencedAssetsTotal": 58,
       "creditRows": 23,
       "currentJpegFiles": 17,
       "currentJpegRenderReferenced": 16,
       "spinolaSvgIllustrations": 1,
-      "portraitsManifestEntries": 9,
-      "portraitsManifestPhotoEntries": 8,
+      "portraitsManifestEntries": 18,
+      "portraitsManifestPhotoEntries": 17,
       "portraitsManifestIllustrationEntries": 1,
-      "portraitsManifestCoverageComplete": false,
+      "portraitsManifestCoverageComplete": true,
       "portraitsManifestCoverageOpenItem": "OI-11"
     },
     "byKind": {
       "portrait-photo": 17,
-      "portrait-illustration": 36,
+      "portrait-illustration": 27,
       "place-photo": 5,
       "place-document": 1,
       "map-layer": 9
     },
     "byInventoryClass": {
       "distributed-referenced": 58,
-      "distributed-unwired": 1,
-      "alternate-unreferenced": 9
+      "distributed-unwired": 1
     },
     "byProvenanceStatus": {
-      "source-open": 45,
+      "source-open": 36,
       "source-checked": 23
     },
     "byRightsStatus": {
-      "rights-open": 62,
+      "rights-open": 53,
       "licence-recorded": 6
     },
     "provenance": {
       "sourceCheckedAssets": 23,
-      "sourceOpenAssets": 45,
-      "removedRows": 1
+      "sourceOpenAssets": 36,
+      "removedRows": 10
     },
     "rights": {
-      "rightsOpenAssets": 62,
+      "rightsOpenAssets": 53,
       "licenceRecordedAssets": 6,
       "rightsClearedAssets": 0,
       "assetSpecificRightsOpenAssets": 10,
-      "registerWideRightsCaveatAssets": 60,
-      "obligationsOpenAssets": 62
+      "registerWideRightsCaveatAssets": 51,
+      "obligationsOpenAssets": 53
     },
     "items": {
       "totalOpen": 17,
@@ -133,7 +132,7 @@
       "registerWide": 2,
       "process": 1,
       "resolved": 6,
-      "assetSpecificOpenAssets": 46,
+      "assetSpecificOpenAssets": 37,
       "processLinkedAssets": 0,
       "note": "Item categories are not asset counts. assetSpecificOpenAssets, sourceOpenAssets, rightsOpenAssets, registerWideRightsCaveatAssets and processLinkedAssets overlap and must never be added together."
     },
@@ -147,7 +146,7 @@
       "soleUnwiredDefinition": [
         "neto"
       ],
-      "unreferencedAlternateSvgFiles": 9,
+      "unreferencedAlternateSvgFiles": 0,
       "placeEntries": 6,
       "theatreMaps": 6,
       "strategicMarkers": 25,
@@ -157,6 +156,15 @@
       "missingFromRegister": [],
       "notOnDisk": [],
       "expectedNotOnDiskNotDistributed": [
+        "public/portraits/illus_caetano.svg",
+        "public/portraits/illus_calvao.svg",
+        "public/portraits/illus_deslandes.svg",
+        "public/portraits/illus_kaulza.svg",
+        "public/portraits/illus_moniz.svg",
+        "public/portraits/illus_nogueira.svg",
+        "public/portraits/illus_otelo.svg",
+        "public/portraits/illus_soares.svg",
+        "public/portraits/illus_vassalo.svg",
         "public/portraits/spinola.jpg"
       ],
       "dupIds": [],
@@ -2281,456 +2289,6 @@
       ]
     },
     {
-      "kind": "portrait-illustration",
-      "subjectType": "real-person",
-      "factVsInterpretation": "interpretation",
-      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
-      "modernReference": false,
-      "modernReferenceNote": "Not applicable.",
-      "inventoryClass": "alternate-unreferenced",
-      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
-      "id": "portrait-illustration-alt:caetano",
-      "file": "public/portraits/illus_caetano.svg",
-      "subject": "Marcelo Caetano — alternate illustration (unwired)",
-      "imageDate": null,
-      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
-      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
-      "sourceUrl": null,
-      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
-      "recordedLicenceUrl": null,
-      "provenanceStatus": "source-open",
-      "provenanceNote": "Open source/provenance refs: OI-10, OI-13. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21, OI-22) are excluded from this status. Recorded source: public/portraits/illus_caetano.svg.",
-      "rightsStatus": "rights-open",
-      "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
-      "rightsEvidence": {
-        "status": "original-pending",
-        "reference": "THIRD-PARTY-NOTICES.md §9; public/portraits/illus_caetano.svg",
-        "clearanceReference": null,
-        "clearanceVerified": false,
-        "externalRecheck": false,
-        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched.",
-        "clearanceReview": null
-      },
-      "obligations": {
-        "attribution": "not-applicable",
-        "shareAlike": "not-applicable",
-        "changeNotice": "not-applicable",
-        "permission": "open",
-        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; no rights clearance is claimed."
-      },
-      "sourceOpenItemRefs": [
-        "OI-10",
-        "OI-13"
-      ],
-      "rightsOpenItemRefs": [],
-      "processRefs": [],
-      "registerWideSourceRefs": [],
-      "registerWideRightsRefs": [
-        "OI-21",
-        "OI-22"
-      ]
-    },
-    {
-      "kind": "portrait-illustration",
-      "subjectType": "real-person",
-      "factVsInterpretation": "interpretation",
-      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
-      "modernReference": false,
-      "modernReferenceNote": "Not applicable.",
-      "inventoryClass": "alternate-unreferenced",
-      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
-      "id": "portrait-illustration-alt:calvao",
-      "file": "public/portraits/illus_calvao.svg",
-      "subject": "Alpoim Calvão — alternate illustration (unwired)",
-      "imageDate": null,
-      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
-      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
-      "sourceUrl": null,
-      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
-      "recordedLicenceUrl": null,
-      "provenanceStatus": "source-open",
-      "provenanceNote": "Open source/provenance refs: OI-10, OI-13. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21, OI-22) are excluded from this status. Recorded source: public/portraits/illus_calvao.svg.",
-      "rightsStatus": "rights-open",
-      "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
-      "rightsEvidence": {
-        "status": "original-pending",
-        "reference": "THIRD-PARTY-NOTICES.md §9; public/portraits/illus_calvao.svg",
-        "clearanceReference": null,
-        "clearanceVerified": false,
-        "externalRecheck": false,
-        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched.",
-        "clearanceReview": null
-      },
-      "obligations": {
-        "attribution": "not-applicable",
-        "shareAlike": "not-applicable",
-        "changeNotice": "not-applicable",
-        "permission": "open",
-        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; no rights clearance is claimed."
-      },
-      "sourceOpenItemRefs": [
-        "OI-10",
-        "OI-13"
-      ],
-      "rightsOpenItemRefs": [],
-      "processRefs": [],
-      "registerWideSourceRefs": [],
-      "registerWideRightsRefs": [
-        "OI-21",
-        "OI-22"
-      ]
-    },
-    {
-      "kind": "portrait-illustration",
-      "subjectType": "real-person",
-      "factVsInterpretation": "interpretation",
-      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
-      "modernReference": false,
-      "modernReferenceNote": "Not applicable.",
-      "inventoryClass": "alternate-unreferenced",
-      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
-      "id": "portrait-illustration-alt:deslandes",
-      "file": "public/portraits/illus_deslandes.svg",
-      "subject": "Venâncio Deslandes — alternate illustration (unwired)",
-      "imageDate": null,
-      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
-      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
-      "sourceUrl": null,
-      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
-      "recordedLicenceUrl": null,
-      "provenanceStatus": "source-open",
-      "provenanceNote": "Open source/provenance refs: OI-10, OI-13. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21, OI-22) are excluded from this status. Recorded source: public/portraits/illus_deslandes.svg.",
-      "rightsStatus": "rights-open",
-      "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
-      "rightsEvidence": {
-        "status": "original-pending",
-        "reference": "THIRD-PARTY-NOTICES.md §9; public/portraits/illus_deslandes.svg",
-        "clearanceReference": null,
-        "clearanceVerified": false,
-        "externalRecheck": false,
-        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched.",
-        "clearanceReview": null
-      },
-      "obligations": {
-        "attribution": "not-applicable",
-        "shareAlike": "not-applicable",
-        "changeNotice": "not-applicable",
-        "permission": "open",
-        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; no rights clearance is claimed."
-      },
-      "sourceOpenItemRefs": [
-        "OI-10",
-        "OI-13"
-      ],
-      "rightsOpenItemRefs": [],
-      "processRefs": [],
-      "registerWideSourceRefs": [],
-      "registerWideRightsRefs": [
-        "OI-21",
-        "OI-22"
-      ]
-    },
-    {
-      "kind": "portrait-illustration",
-      "subjectType": "real-person",
-      "factVsInterpretation": "interpretation",
-      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
-      "modernReference": false,
-      "modernReferenceNote": "Not applicable.",
-      "inventoryClass": "alternate-unreferenced",
-      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
-      "id": "portrait-illustration-alt:kaulza",
-      "file": "public/portraits/illus_kaulza.svg",
-      "subject": "Kaúlza de Arriaga — alternate illustration (unwired)",
-      "imageDate": null,
-      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
-      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
-      "sourceUrl": null,
-      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
-      "recordedLicenceUrl": null,
-      "provenanceStatus": "source-open",
-      "provenanceNote": "Open source/provenance refs: OI-10, OI-13. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21, OI-22) are excluded from this status. Recorded source: public/portraits/illus_kaulza.svg.",
-      "rightsStatus": "rights-open",
-      "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
-      "rightsEvidence": {
-        "status": "original-pending",
-        "reference": "THIRD-PARTY-NOTICES.md §9; public/portraits/illus_kaulza.svg",
-        "clearanceReference": null,
-        "clearanceVerified": false,
-        "externalRecheck": false,
-        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched.",
-        "clearanceReview": null
-      },
-      "obligations": {
-        "attribution": "not-applicable",
-        "shareAlike": "not-applicable",
-        "changeNotice": "not-applicable",
-        "permission": "open",
-        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; no rights clearance is claimed."
-      },
-      "sourceOpenItemRefs": [
-        "OI-10",
-        "OI-13"
-      ],
-      "rightsOpenItemRefs": [],
-      "processRefs": [],
-      "registerWideSourceRefs": [],
-      "registerWideRightsRefs": [
-        "OI-21",
-        "OI-22"
-      ]
-    },
-    {
-      "kind": "portrait-illustration",
-      "subjectType": "real-person",
-      "factVsInterpretation": "interpretation",
-      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
-      "modernReference": false,
-      "modernReferenceNote": "Not applicable.",
-      "inventoryClass": "alternate-unreferenced",
-      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
-      "id": "portrait-illustration-alt:moniz",
-      "file": "public/portraits/illus_moniz.svg",
-      "subject": "Júlio Botelho Moniz — alternate illustration (unwired)",
-      "imageDate": null,
-      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
-      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
-      "sourceUrl": null,
-      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
-      "recordedLicenceUrl": null,
-      "provenanceStatus": "source-open",
-      "provenanceNote": "Open source/provenance refs: OI-10, OI-13. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21, OI-22) are excluded from this status. Recorded source: public/portraits/illus_moniz.svg.",
-      "rightsStatus": "rights-open",
-      "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
-      "rightsEvidence": {
-        "status": "original-pending",
-        "reference": "THIRD-PARTY-NOTICES.md §9; public/portraits/illus_moniz.svg",
-        "clearanceReference": null,
-        "clearanceVerified": false,
-        "externalRecheck": false,
-        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched.",
-        "clearanceReview": null
-      },
-      "obligations": {
-        "attribution": "not-applicable",
-        "shareAlike": "not-applicable",
-        "changeNotice": "not-applicable",
-        "permission": "open",
-        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; no rights clearance is claimed."
-      },
-      "sourceOpenItemRefs": [
-        "OI-10",
-        "OI-13"
-      ],
-      "rightsOpenItemRefs": [],
-      "processRefs": [],
-      "registerWideSourceRefs": [],
-      "registerWideRightsRefs": [
-        "OI-21",
-        "OI-22"
-      ]
-    },
-    {
-      "kind": "portrait-illustration",
-      "subjectType": "real-person",
-      "factVsInterpretation": "interpretation",
-      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
-      "modernReference": false,
-      "modernReferenceNote": "Not applicable.",
-      "inventoryClass": "alternate-unreferenced",
-      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
-      "id": "portrait-illustration-alt:nogueira",
-      "file": "public/portraits/illus_nogueira.svg",
-      "subject": "Alberto Franco Nogueira — alternate illustration (unwired)",
-      "imageDate": null,
-      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
-      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
-      "sourceUrl": null,
-      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
-      "recordedLicenceUrl": null,
-      "provenanceStatus": "source-open",
-      "provenanceNote": "Open source/provenance refs: OI-10, OI-13. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21, OI-22) are excluded from this status. Recorded source: public/portraits/illus_nogueira.svg.",
-      "rightsStatus": "rights-open",
-      "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
-      "rightsEvidence": {
-        "status": "original-pending",
-        "reference": "THIRD-PARTY-NOTICES.md §9; public/portraits/illus_nogueira.svg",
-        "clearanceReference": null,
-        "clearanceVerified": false,
-        "externalRecheck": false,
-        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched.",
-        "clearanceReview": null
-      },
-      "obligations": {
-        "attribution": "not-applicable",
-        "shareAlike": "not-applicable",
-        "changeNotice": "not-applicable",
-        "permission": "open",
-        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; no rights clearance is claimed."
-      },
-      "sourceOpenItemRefs": [
-        "OI-10",
-        "OI-13"
-      ],
-      "rightsOpenItemRefs": [],
-      "processRefs": [],
-      "registerWideSourceRefs": [],
-      "registerWideRightsRefs": [
-        "OI-21",
-        "OI-22"
-      ]
-    },
-    {
-      "kind": "portrait-illustration",
-      "subjectType": "real-person",
-      "factVsInterpretation": "interpretation",
-      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
-      "modernReference": false,
-      "modernReferenceNote": "Not applicable.",
-      "inventoryClass": "alternate-unreferenced",
-      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
-      "id": "portrait-illustration-alt:otelo",
-      "file": "public/portraits/illus_otelo.svg",
-      "subject": "Otelo Saraiva de Carvalho — alternate illustration (unwired)",
-      "imageDate": null,
-      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
-      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
-      "sourceUrl": null,
-      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
-      "recordedLicenceUrl": null,
-      "provenanceStatus": "source-open",
-      "provenanceNote": "Open source/provenance refs: OI-10, OI-13. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21, OI-22) are excluded from this status. Recorded source: public/portraits/illus_otelo.svg.",
-      "rightsStatus": "rights-open",
-      "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
-      "rightsEvidence": {
-        "status": "original-pending",
-        "reference": "THIRD-PARTY-NOTICES.md §9; public/portraits/illus_otelo.svg",
-        "clearanceReference": null,
-        "clearanceVerified": false,
-        "externalRecheck": false,
-        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched.",
-        "clearanceReview": null
-      },
-      "obligations": {
-        "attribution": "not-applicable",
-        "shareAlike": "not-applicable",
-        "changeNotice": "not-applicable",
-        "permission": "open",
-        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; no rights clearance is claimed."
-      },
-      "sourceOpenItemRefs": [
-        "OI-10",
-        "OI-13"
-      ],
-      "rightsOpenItemRefs": [],
-      "processRefs": [],
-      "registerWideSourceRefs": [],
-      "registerWideRightsRefs": [
-        "OI-21",
-        "OI-22"
-      ]
-    },
-    {
-      "kind": "portrait-illustration",
-      "subjectType": "real-person",
-      "factVsInterpretation": "interpretation",
-      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
-      "modernReference": false,
-      "modernReferenceNote": "Not applicable.",
-      "inventoryClass": "alternate-unreferenced",
-      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
-      "id": "portrait-illustration-alt:soares",
-      "file": "public/portraits/illus_soares.svg",
-      "subject": "Mário Soares — alternate illustration (unwired)",
-      "imageDate": null,
-      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
-      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
-      "sourceUrl": null,
-      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
-      "recordedLicenceUrl": null,
-      "provenanceStatus": "source-open",
-      "provenanceNote": "Open source/provenance refs: OI-10, OI-13. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21, OI-22) are excluded from this status. Recorded source: public/portraits/illus_soares.svg.",
-      "rightsStatus": "rights-open",
-      "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
-      "rightsEvidence": {
-        "status": "original-pending",
-        "reference": "THIRD-PARTY-NOTICES.md §9; public/portraits/illus_soares.svg",
-        "clearanceReference": null,
-        "clearanceVerified": false,
-        "externalRecheck": false,
-        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched.",
-        "clearanceReview": null
-      },
-      "obligations": {
-        "attribution": "not-applicable",
-        "shareAlike": "not-applicable",
-        "changeNotice": "not-applicable",
-        "permission": "open",
-        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; no rights clearance is claimed."
-      },
-      "sourceOpenItemRefs": [
-        "OI-10",
-        "OI-13"
-      ],
-      "rightsOpenItemRefs": [],
-      "processRefs": [],
-      "registerWideSourceRefs": [],
-      "registerWideRightsRefs": [
-        "OI-21",
-        "OI-22"
-      ]
-    },
-    {
-      "kind": "portrait-illustration",
-      "subjectType": "real-person",
-      "factVsInterpretation": "interpretation",
-      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
-      "modernReference": false,
-      "modernReferenceNote": "Not applicable.",
-      "inventoryClass": "alternate-unreferenced",
-      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
-      "id": "portrait-illustration-alt:vassalo",
-      "file": "public/portraits/illus_vassalo.svg",
-      "subject": "Manuel Vassalo e Silva — alternate illustration (unwired)",
-      "imageDate": null,
-      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
-      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
-      "sourceUrl": null,
-      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
-      "recordedLicenceUrl": null,
-      "provenanceStatus": "source-open",
-      "provenanceNote": "Open source/provenance refs: OI-10, OI-13. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21, OI-22) are excluded from this status. Recorded source: public/portraits/illus_vassalo.svg.",
-      "rightsStatus": "rights-open",
-      "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
-      "rightsEvidence": {
-        "status": "original-pending",
-        "reference": "THIRD-PARTY-NOTICES.md §9; public/portraits/illus_vassalo.svg",
-        "clearanceReference": null,
-        "clearanceVerified": false,
-        "externalRecheck": false,
-        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched.",
-        "clearanceReview": null
-      },
-      "obligations": {
-        "attribution": "not-applicable",
-        "shareAlike": "not-applicable",
-        "changeNotice": "not-applicable",
-        "permission": "open",
-        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; no rights clearance is claimed."
-      },
-      "sourceOpenItemRefs": [
-        "OI-10",
-        "OI-13"
-      ],
-      "rightsOpenItemRefs": [],
-      "processRefs": [],
-      "registerWideSourceRefs": [],
-      "registerWideRightsRefs": [
-        "OI-21",
-        "OI-22"
-      ]
-    },
-    {
       "kind": "place-photo",
       "subjectType": "place",
       "factVsInterpretation": "fact",
@@ -3530,7 +3088,7 @@
       "id": "OI-10",
       "owner": "Lead",
       "source": "visual audit F4/P4; credits-final §3.2",
-      "item": "Asset-specific source/provenance category; rights status is tracked separately. Nine alternate illus_*.svg (caetano, calvao, deslandes, kaulza, moniz, nogueira, otelo, soares, vassalo) ship in public/ but are not render-referenced; they remain alternate-unreferenced files and build weight. Delete or preserve under research/assets/ as documented alternates, and add an unused-asset guard test. Inventory classification does not close source or rights items.",
+      "item": "Asset-specific source/provenance category; rights status is tracked separately. Nine alternate illus_*.svg (caetano, calvao, deslandes, kaulza, moniz, nogueira, otelo, soares, vassalo) were unreferenced by any product path and previously shipped in public/ as build weight. Preservation implemented in the cycle-9 working tree 2026-12-23: the nine files moved byte-for-byte to research/assets/portraits-alternates/ (README records original paths and SHA-256), their rows moved to notDistributed with removal.preservedAt/sha256, and validator guards now reject any alternate-unreferenced public media file and verify each preserved path/hash. OI-10 preservation implementation and independent delta review are complete (SHIP); OI-10 remains formally OPEN for closure on an exact pinned green commit; preservation is not source/provenance closure and not rights clearance (OI-13/OI-21/OI-22 remain open). Inventory classification does not close source or rights items.",
       "assetRefs": [
         "portrait-illustration-alt:caetano",
         "portrait-illustration-alt:calvao",
@@ -3547,9 +3105,9 @@
     },
     {
       "id": "OI-11",
-      "owner": "Research/Assets + Lead (manifest completion); revision 4 migrated only the existing entries' semantics",
+      "owner": "Research/Assets + Lead (coverage implemented; independent review SHIP)",
       "source": "visual audit F7/R4; rights-credits-register §3 gap (b)",
-      "item": "Process/gate category; not counted as an asset-specific source or rights item. portraits-manifest.json machine-readable coverage remains incomplete: revision 4 retains 9 entries (8 photo + 1 Spínola illustration) and separates their provenance/rights fields, but nine current photo-backed definitions have no portrait-manifest entry. Credits, notices and the visual-rights register independently cover all 17 current JPEGs; that does not complete the portrait manifest. Extend the manifest to all distributed photo-backed definitions with machine-readable source/rights status fields; OI-11 remains open pending that coverage and Lead review.",
+      "item": "Process/gate category; not counted as an asset-specific source or rights item. portraits-manifest.json coverage was extended on 2026-12-23 to all 17 distributed photo-backed definitions plus the wired Spínola illustration (18 entries), with generator synchronisation and coverage/core-field guards. Credits, notices and the visual-rights register independently cover all 17 current JPEGs. Implementation and independent review are complete (SHIP); OI-11 remains formally open for closure on an exact pinned green commit; this coverage completion is not external source verification or rights clearance.",
       "assetRefs": [],
       "scope": "process",
       "domain": "process"
@@ -3810,6 +3368,573 @@
           "focused tests baseline reproduced independently at 14/14 (tests/portraits.test.ts, tests/credits.test.ts, tests/credit-text.test.ts) before the new notices guard; 15/15 after",
           "revision 4 focused core run → 15/15 passed; relevant places/theatre-maps/strategic-map run → 30/30 passed; no full check/proof run",
           "revision 4 independent file(1) recheck: all 17 current portrait JPEGs are baseline JPEG 700×817; spinola.jpg absent and illus_spinola.svg present"
+        ]
+      }
+    },
+    {
+      "kind": "portrait-illustration",
+      "subjectType": "real-person",
+      "factVsInterpretation": "interpretation",
+      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
+      "modernReference": false,
+      "modernReferenceNote": "Not applicable.",
+      "inventoryClass": "not-distributed",
+      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
+      "id": "portrait-illustration-alt:caetano",
+      "file": "public/portraits/illus_caetano.svg",
+      "subject": "Marcelo Caetano — alternate illustration (preserved alternate; not distributed)",
+      "imageDate": null,
+      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
+      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
+      "sourceUrl": null,
+      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
+      "recordedLicenceUrl": null,
+      "provenanceStatus": "removed",
+      "provenanceNote": "Removed from the distributed inventory under OI-10 and preserved byte-for-byte at research/assets/portraits-alternates/illus_caetano.svg; not distributed and not rights cleared. Preservation is not source/provenance closure: open source refs OI-10/OI-13 and register-wide rights refs OI-21/OI-22 remain on the cited item rows. Recorded original source path: public/portraits/illus_caetano.svg (now absent from public/).",
+      "rightsStatus": "rights-open",
+      "rightsNote": "Rights clearance is not claimed; OI-10 preservation is not rights clearance. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
+      "rightsEvidence": {
+        "status": "original-pending",
+        "reference": "THIRD-PARTY-NOTICES.md §9; research/assets/portraits-alternates/illus_caetano.svg",
+        "clearanceReference": null,
+        "clearanceVerified": false,
+        "externalRecheck": false,
+        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched. Preserved under OI-10 outside distributed assets; preservation is not clearance.",
+        "clearanceReview": null
+      },
+      "obligations": {
+        "attribution": "not-applicable",
+        "shareAlike": "not-applicable",
+        "changeNotice": "not-applicable",
+        "permission": "open",
+        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; preserved under OI-10 and no rights clearance is claimed."
+      },
+      "sourceOpenItemRefs": [
+        "OI-10",
+        "OI-13"
+      ],
+      "rightsOpenItemRefs": [],
+      "processRefs": [],
+      "registerWideSourceRefs": [],
+      "registerWideRightsRefs": [
+        "OI-21",
+        "OI-22"
+      ],
+      "removal": {
+        "decision": "OI-10 (open): preserve-as-documented-alternates option implemented in the cycle-9 shared working tree 2026-12-23; no CEO delete/preserve decision is recorded — pending Lead/independent review",
+        "integratedBy": "Research/Assets + Engineering cell, shared working tree 2026-12-23 (uncommitted at register revision time)",
+        "preservedAt": "research/assets/portraits-alternates/illus_caetano.svg",
+        "sha256": "c7e5252567e5c06d683cae0ce3acfc304b29e1468c0bfa77492c85130821e631",
+        "evidence": [
+          "public/portraits/illus_caetano.svg absent from disk (moved byte-for-byte to research/assets/portraits-alternates/illus_caetano.svg)",
+          "SHA-256 c7e5252567e5c06d683cae0ce3acfc304b29e1468c0bfa77492c85130821e631 matches the original public/portraits/illus_caetano.svg bytes (byte-preserving move)",
+          "no product reference: the illus_caetano stem appears nowhere under src/; the caetano PORTRAITS definition wires /portraits/caetano.jpg",
+          "research/assets/portraits-alternates/README.md records the original path, preservation path and SHA-256",
+          "validator guards: no alternate-unreferenced public media file remains in public/; preservedAt is repo-local inside research/assets with matching sha256"
+        ]
+      }
+    },
+    {
+      "kind": "portrait-illustration",
+      "subjectType": "real-person",
+      "factVsInterpretation": "interpretation",
+      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
+      "modernReference": false,
+      "modernReferenceNote": "Not applicable.",
+      "inventoryClass": "not-distributed",
+      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
+      "id": "portrait-illustration-alt:calvao",
+      "file": "public/portraits/illus_calvao.svg",
+      "subject": "Alpoim Calvão — alternate illustration (preserved alternate; not distributed)",
+      "imageDate": null,
+      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
+      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
+      "sourceUrl": null,
+      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
+      "recordedLicenceUrl": null,
+      "provenanceStatus": "removed",
+      "provenanceNote": "Removed from the distributed inventory under OI-10 and preserved byte-for-byte at research/assets/portraits-alternates/illus_calvao.svg; not distributed and not rights cleared. Preservation is not source/provenance closure: open source refs OI-10/OI-13 and register-wide rights refs OI-21/OI-22 remain on the cited item rows. Recorded original source path: public/portraits/illus_calvao.svg (now absent from public/).",
+      "rightsStatus": "rights-open",
+      "rightsNote": "Rights clearance is not claimed; OI-10 preservation is not rights clearance. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
+      "rightsEvidence": {
+        "status": "original-pending",
+        "reference": "THIRD-PARTY-NOTICES.md §9; research/assets/portraits-alternates/illus_calvao.svg",
+        "clearanceReference": null,
+        "clearanceVerified": false,
+        "externalRecheck": false,
+        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched. Preserved under OI-10 outside distributed assets; preservation is not clearance.",
+        "clearanceReview": null
+      },
+      "obligations": {
+        "attribution": "not-applicable",
+        "shareAlike": "not-applicable",
+        "changeNotice": "not-applicable",
+        "permission": "open",
+        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; preserved under OI-10 and no rights clearance is claimed."
+      },
+      "sourceOpenItemRefs": [
+        "OI-10",
+        "OI-13"
+      ],
+      "rightsOpenItemRefs": [],
+      "processRefs": [],
+      "registerWideSourceRefs": [],
+      "registerWideRightsRefs": [
+        "OI-21",
+        "OI-22"
+      ],
+      "removal": {
+        "decision": "OI-10 (open): preserve-as-documented-alternates option implemented in the cycle-9 shared working tree 2026-12-23; no CEO delete/preserve decision is recorded — pending Lead/independent review",
+        "integratedBy": "Research/Assets + Engineering cell, shared working tree 2026-12-23 (uncommitted at register revision time)",
+        "preservedAt": "research/assets/portraits-alternates/illus_calvao.svg",
+        "sha256": "e756873fbf481784c6df637b75b49634aaf2177069b752928cdcf26e2167a35d",
+        "evidence": [
+          "public/portraits/illus_calvao.svg absent from disk (moved byte-for-byte to research/assets/portraits-alternates/illus_calvao.svg)",
+          "SHA-256 e756873fbf481784c6df637b75b49634aaf2177069b752928cdcf26e2167a35d matches the original public/portraits/illus_calvao.svg bytes (byte-preserving move)",
+          "no product reference: the illus_calvao stem appears nowhere under src/; the calvao PORTRAITS definition wires /portraits/calvao.jpg",
+          "research/assets/portraits-alternates/README.md records the original path, preservation path and SHA-256",
+          "validator guards: no alternate-unreferenced public media file remains in public/; preservedAt is repo-local inside research/assets with matching sha256"
+        ]
+      }
+    },
+    {
+      "kind": "portrait-illustration",
+      "subjectType": "real-person",
+      "factVsInterpretation": "interpretation",
+      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
+      "modernReference": false,
+      "modernReferenceNote": "Not applicable.",
+      "inventoryClass": "not-distributed",
+      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
+      "id": "portrait-illustration-alt:deslandes",
+      "file": "public/portraits/illus_deslandes.svg",
+      "subject": "Venâncio Deslandes — alternate illustration (preserved alternate; not distributed)",
+      "imageDate": null,
+      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
+      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
+      "sourceUrl": null,
+      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
+      "recordedLicenceUrl": null,
+      "provenanceStatus": "removed",
+      "provenanceNote": "Removed from the distributed inventory under OI-10 and preserved byte-for-byte at research/assets/portraits-alternates/illus_deslandes.svg; not distributed and not rights cleared. Preservation is not source/provenance closure: open source refs OI-10/OI-13 and register-wide rights refs OI-21/OI-22 remain on the cited item rows. Recorded original source path: public/portraits/illus_deslandes.svg (now absent from public/).",
+      "rightsStatus": "rights-open",
+      "rightsNote": "Rights clearance is not claimed; OI-10 preservation is not rights clearance. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
+      "rightsEvidence": {
+        "status": "original-pending",
+        "reference": "THIRD-PARTY-NOTICES.md §9; research/assets/portraits-alternates/illus_deslandes.svg",
+        "clearanceReference": null,
+        "clearanceVerified": false,
+        "externalRecheck": false,
+        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched. Preserved under OI-10 outside distributed assets; preservation is not clearance.",
+        "clearanceReview": null
+      },
+      "obligations": {
+        "attribution": "not-applicable",
+        "shareAlike": "not-applicable",
+        "changeNotice": "not-applicable",
+        "permission": "open",
+        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; preserved under OI-10 and no rights clearance is claimed."
+      },
+      "sourceOpenItemRefs": [
+        "OI-10",
+        "OI-13"
+      ],
+      "rightsOpenItemRefs": [],
+      "processRefs": [],
+      "registerWideSourceRefs": [],
+      "registerWideRightsRefs": [
+        "OI-21",
+        "OI-22"
+      ],
+      "removal": {
+        "decision": "OI-10 (open): preserve-as-documented-alternates option implemented in the cycle-9 shared working tree 2026-12-23; no CEO delete/preserve decision is recorded — pending Lead/independent review",
+        "integratedBy": "Research/Assets + Engineering cell, shared working tree 2026-12-23 (uncommitted at register revision time)",
+        "preservedAt": "research/assets/portraits-alternates/illus_deslandes.svg",
+        "sha256": "ad5a9b4e02706c52e65709e512332bbe185f72889310703e8f897aefd91050a4",
+        "evidence": [
+          "public/portraits/illus_deslandes.svg absent from disk (moved byte-for-byte to research/assets/portraits-alternates/illus_deslandes.svg)",
+          "SHA-256 ad5a9b4e02706c52e65709e512332bbe185f72889310703e8f897aefd91050a4 matches the original public/portraits/illus_deslandes.svg bytes (byte-preserving move)",
+          "no product reference: the illus_deslandes stem appears nowhere under src/; the deslandes PORTRAITS definition wires /portraits/deslandes.jpg",
+          "research/assets/portraits-alternates/README.md records the original path, preservation path and SHA-256",
+          "validator guards: no alternate-unreferenced public media file remains in public/; preservedAt is repo-local inside research/assets with matching sha256"
+        ]
+      }
+    },
+    {
+      "kind": "portrait-illustration",
+      "subjectType": "real-person",
+      "factVsInterpretation": "interpretation",
+      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
+      "modernReference": false,
+      "modernReferenceNote": "Not applicable.",
+      "inventoryClass": "not-distributed",
+      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
+      "id": "portrait-illustration-alt:kaulza",
+      "file": "public/portraits/illus_kaulza.svg",
+      "subject": "Kaúlza de Arriaga — alternate illustration (preserved alternate; not distributed)",
+      "imageDate": null,
+      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
+      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
+      "sourceUrl": null,
+      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
+      "recordedLicenceUrl": null,
+      "provenanceStatus": "removed",
+      "provenanceNote": "Removed from the distributed inventory under OI-10 and preserved byte-for-byte at research/assets/portraits-alternates/illus_kaulza.svg; not distributed and not rights cleared. Preservation is not source/provenance closure: open source refs OI-10/OI-13 and register-wide rights refs OI-21/OI-22 remain on the cited item rows. Recorded original source path: public/portraits/illus_kaulza.svg (now absent from public/).",
+      "rightsStatus": "rights-open",
+      "rightsNote": "Rights clearance is not claimed; OI-10 preservation is not rights clearance. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
+      "rightsEvidence": {
+        "status": "original-pending",
+        "reference": "THIRD-PARTY-NOTICES.md §9; research/assets/portraits-alternates/illus_kaulza.svg",
+        "clearanceReference": null,
+        "clearanceVerified": false,
+        "externalRecheck": false,
+        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched. Preserved under OI-10 outside distributed assets; preservation is not clearance.",
+        "clearanceReview": null
+      },
+      "obligations": {
+        "attribution": "not-applicable",
+        "shareAlike": "not-applicable",
+        "changeNotice": "not-applicable",
+        "permission": "open",
+        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; preserved under OI-10 and no rights clearance is claimed."
+      },
+      "sourceOpenItemRefs": [
+        "OI-10",
+        "OI-13"
+      ],
+      "rightsOpenItemRefs": [],
+      "processRefs": [],
+      "registerWideSourceRefs": [],
+      "registerWideRightsRefs": [
+        "OI-21",
+        "OI-22"
+      ],
+      "removal": {
+        "decision": "OI-10 (open): preserve-as-documented-alternates option implemented in the cycle-9 shared working tree 2026-12-23; no CEO delete/preserve decision is recorded — pending Lead/independent review",
+        "integratedBy": "Research/Assets + Engineering cell, shared working tree 2026-12-23 (uncommitted at register revision time)",
+        "preservedAt": "research/assets/portraits-alternates/illus_kaulza.svg",
+        "sha256": "681b627dfcca2e75cdc366d602bb6bac1151b8b4fdb894ad79dbbbe71c082cb2",
+        "evidence": [
+          "public/portraits/illus_kaulza.svg absent from disk (moved byte-for-byte to research/assets/portraits-alternates/illus_kaulza.svg)",
+          "SHA-256 681b627dfcca2e75cdc366d602bb6bac1151b8b4fdb894ad79dbbbe71c082cb2 matches the original public/portraits/illus_kaulza.svg bytes (byte-preserving move)",
+          "no product reference: the illus_kaulza stem appears nowhere under src/; the kaulza PORTRAITS definition wires /portraits/kaulza.jpg",
+          "research/assets/portraits-alternates/README.md records the original path, preservation path and SHA-256",
+          "validator guards: no alternate-unreferenced public media file remains in public/; preservedAt is repo-local inside research/assets with matching sha256"
+        ]
+      }
+    },
+    {
+      "kind": "portrait-illustration",
+      "subjectType": "real-person",
+      "factVsInterpretation": "interpretation",
+      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
+      "modernReference": false,
+      "modernReferenceNote": "Not applicable.",
+      "inventoryClass": "not-distributed",
+      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
+      "id": "portrait-illustration-alt:moniz",
+      "file": "public/portraits/illus_moniz.svg",
+      "subject": "Júlio Botelho Moniz — alternate illustration (preserved alternate; not distributed)",
+      "imageDate": null,
+      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
+      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
+      "sourceUrl": null,
+      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
+      "recordedLicenceUrl": null,
+      "provenanceStatus": "removed",
+      "provenanceNote": "Removed from the distributed inventory under OI-10 and preserved byte-for-byte at research/assets/portraits-alternates/illus_moniz.svg; not distributed and not rights cleared. Preservation is not source/provenance closure: open source refs OI-10/OI-13 and register-wide rights refs OI-21/OI-22 remain on the cited item rows. Recorded original source path: public/portraits/illus_moniz.svg (now absent from public/).",
+      "rightsStatus": "rights-open",
+      "rightsNote": "Rights clearance is not claimed; OI-10 preservation is not rights clearance. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
+      "rightsEvidence": {
+        "status": "original-pending",
+        "reference": "THIRD-PARTY-NOTICES.md §9; research/assets/portraits-alternates/illus_moniz.svg",
+        "clearanceReference": null,
+        "clearanceVerified": false,
+        "externalRecheck": false,
+        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched. Preserved under OI-10 outside distributed assets; preservation is not clearance.",
+        "clearanceReview": null
+      },
+      "obligations": {
+        "attribution": "not-applicable",
+        "shareAlike": "not-applicable",
+        "changeNotice": "not-applicable",
+        "permission": "open",
+        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; preserved under OI-10 and no rights clearance is claimed."
+      },
+      "sourceOpenItemRefs": [
+        "OI-10",
+        "OI-13"
+      ],
+      "rightsOpenItemRefs": [],
+      "processRefs": [],
+      "registerWideSourceRefs": [],
+      "registerWideRightsRefs": [
+        "OI-21",
+        "OI-22"
+      ],
+      "removal": {
+        "decision": "OI-10 (open): preserve-as-documented-alternates option implemented in the cycle-9 shared working tree 2026-12-23; no CEO delete/preserve decision is recorded — pending Lead/independent review",
+        "integratedBy": "Research/Assets + Engineering cell, shared working tree 2026-12-23 (uncommitted at register revision time)",
+        "preservedAt": "research/assets/portraits-alternates/illus_moniz.svg",
+        "sha256": "10857fe0e6022bd279155dc0b344cda512b2aad58a7ab32cb59fa8a0dbbc0128",
+        "evidence": [
+          "public/portraits/illus_moniz.svg absent from disk (moved byte-for-byte to research/assets/portraits-alternates/illus_moniz.svg)",
+          "SHA-256 10857fe0e6022bd279155dc0b344cda512b2aad58a7ab32cb59fa8a0dbbc0128 matches the original public/portraits/illus_moniz.svg bytes (byte-preserving move)",
+          "no product reference: the illus_moniz stem appears nowhere under src/; the moniz PORTRAITS definition wires /portraits/moniz.jpg",
+          "research/assets/portraits-alternates/README.md records the original path, preservation path and SHA-256",
+          "validator guards: no alternate-unreferenced public media file remains in public/; preservedAt is repo-local inside research/assets with matching sha256"
+        ]
+      }
+    },
+    {
+      "kind": "portrait-illustration",
+      "subjectType": "real-person",
+      "factVsInterpretation": "interpretation",
+      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
+      "modernReference": false,
+      "modernReferenceNote": "Not applicable.",
+      "inventoryClass": "not-distributed",
+      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
+      "id": "portrait-illustration-alt:nogueira",
+      "file": "public/portraits/illus_nogueira.svg",
+      "subject": "Alberto Franco Nogueira — alternate illustration (preserved alternate; not distributed)",
+      "imageDate": null,
+      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
+      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
+      "sourceUrl": null,
+      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
+      "recordedLicenceUrl": null,
+      "provenanceStatus": "removed",
+      "provenanceNote": "Removed from the distributed inventory under OI-10 and preserved byte-for-byte at research/assets/portraits-alternates/illus_nogueira.svg; not distributed and not rights cleared. Preservation is not source/provenance closure: open source refs OI-10/OI-13 and register-wide rights refs OI-21/OI-22 remain on the cited item rows. Recorded original source path: public/portraits/illus_nogueira.svg (now absent from public/).",
+      "rightsStatus": "rights-open",
+      "rightsNote": "Rights clearance is not claimed; OI-10 preservation is not rights clearance. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
+      "rightsEvidence": {
+        "status": "original-pending",
+        "reference": "THIRD-PARTY-NOTICES.md §9; research/assets/portraits-alternates/illus_nogueira.svg",
+        "clearanceReference": null,
+        "clearanceVerified": false,
+        "externalRecheck": false,
+        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched. Preserved under OI-10 outside distributed assets; preservation is not clearance.",
+        "clearanceReview": null
+      },
+      "obligations": {
+        "attribution": "not-applicable",
+        "shareAlike": "not-applicable",
+        "changeNotice": "not-applicable",
+        "permission": "open",
+        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; preserved under OI-10 and no rights clearance is claimed."
+      },
+      "sourceOpenItemRefs": [
+        "OI-10",
+        "OI-13"
+      ],
+      "rightsOpenItemRefs": [],
+      "processRefs": [],
+      "registerWideSourceRefs": [],
+      "registerWideRightsRefs": [
+        "OI-21",
+        "OI-22"
+      ],
+      "removal": {
+        "decision": "OI-10 (open): preserve-as-documented-alternates option implemented in the cycle-9 shared working tree 2026-12-23; no CEO delete/preserve decision is recorded — pending Lead/independent review",
+        "integratedBy": "Research/Assets + Engineering cell, shared working tree 2026-12-23 (uncommitted at register revision time)",
+        "preservedAt": "research/assets/portraits-alternates/illus_nogueira.svg",
+        "sha256": "7e4ca4f727813b3c32c2b4766ba4b6ba69d0582d89e65db67b8d5a077b28c273",
+        "evidence": [
+          "public/portraits/illus_nogueira.svg absent from disk (moved byte-for-byte to research/assets/portraits-alternates/illus_nogueira.svg)",
+          "SHA-256 7e4ca4f727813b3c32c2b4766ba4b6ba69d0582d89e65db67b8d5a077b28c273 matches the original public/portraits/illus_nogueira.svg bytes (byte-preserving move)",
+          "no product reference: the illus_nogueira stem appears nowhere under src/; the nogueira PORTRAITS definition wires /portraits/nogueira.jpg",
+          "research/assets/portraits-alternates/README.md records the original path, preservation path and SHA-256",
+          "validator guards: no alternate-unreferenced public media file remains in public/; preservedAt is repo-local inside research/assets with matching sha256"
+        ]
+      }
+    },
+    {
+      "kind": "portrait-illustration",
+      "subjectType": "real-person",
+      "factVsInterpretation": "interpretation",
+      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
+      "modernReference": false,
+      "modernReferenceNote": "Not applicable.",
+      "inventoryClass": "not-distributed",
+      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
+      "id": "portrait-illustration-alt:otelo",
+      "file": "public/portraits/illus_otelo.svg",
+      "subject": "Otelo Saraiva de Carvalho — alternate illustration (preserved alternate; not distributed)",
+      "imageDate": null,
+      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
+      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
+      "sourceUrl": null,
+      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
+      "recordedLicenceUrl": null,
+      "provenanceStatus": "removed",
+      "provenanceNote": "Removed from the distributed inventory under OI-10 and preserved byte-for-byte at research/assets/portraits-alternates/illus_otelo.svg; not distributed and not rights cleared. Preservation is not source/provenance closure: open source refs OI-10/OI-13 and register-wide rights refs OI-21/OI-22 remain on the cited item rows. Recorded original source path: public/portraits/illus_otelo.svg (now absent from public/).",
+      "rightsStatus": "rights-open",
+      "rightsNote": "Rights clearance is not claimed; OI-10 preservation is not rights clearance. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
+      "rightsEvidence": {
+        "status": "original-pending",
+        "reference": "THIRD-PARTY-NOTICES.md §9; research/assets/portraits-alternates/illus_otelo.svg",
+        "clearanceReference": null,
+        "clearanceVerified": false,
+        "externalRecheck": false,
+        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched. Preserved under OI-10 outside distributed assets; preservation is not clearance.",
+        "clearanceReview": null
+      },
+      "obligations": {
+        "attribution": "not-applicable",
+        "shareAlike": "not-applicable",
+        "changeNotice": "not-applicable",
+        "permission": "open",
+        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; preserved under OI-10 and no rights clearance is claimed."
+      },
+      "sourceOpenItemRefs": [
+        "OI-10",
+        "OI-13"
+      ],
+      "rightsOpenItemRefs": [],
+      "processRefs": [],
+      "registerWideSourceRefs": [],
+      "registerWideRightsRefs": [
+        "OI-21",
+        "OI-22"
+      ],
+      "removal": {
+        "decision": "OI-10 (open): preserve-as-documented-alternates option implemented in the cycle-9 shared working tree 2026-12-23; no CEO delete/preserve decision is recorded — pending Lead/independent review",
+        "integratedBy": "Research/Assets + Engineering cell, shared working tree 2026-12-23 (uncommitted at register revision time)",
+        "preservedAt": "research/assets/portraits-alternates/illus_otelo.svg",
+        "sha256": "2eddfb9dfa296e12cce00093868a818d2a8d193c227f68f278b608020f5623d9",
+        "evidence": [
+          "public/portraits/illus_otelo.svg absent from disk (moved byte-for-byte to research/assets/portraits-alternates/illus_otelo.svg)",
+          "SHA-256 2eddfb9dfa296e12cce00093868a818d2a8d193c227f68f278b608020f5623d9 matches the original public/portraits/illus_otelo.svg bytes (byte-preserving move)",
+          "no product reference: the illus_otelo stem appears nowhere under src/; the otelo PORTRAITS definition wires /portraits/otelo.jpg",
+          "research/assets/portraits-alternates/README.md records the original path, preservation path and SHA-256",
+          "validator guards: no alternate-unreferenced public media file remains in public/; preservedAt is repo-local inside research/assets with matching sha256"
+        ]
+      }
+    },
+    {
+      "kind": "portrait-illustration",
+      "subjectType": "real-person",
+      "factVsInterpretation": "interpretation",
+      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
+      "modernReference": false,
+      "modernReferenceNote": "Not applicable.",
+      "inventoryClass": "not-distributed",
+      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
+      "id": "portrait-illustration-alt:soares",
+      "file": "public/portraits/illus_soares.svg",
+      "subject": "Mário Soares — alternate illustration (preserved alternate; not distributed)",
+      "imageDate": null,
+      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
+      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
+      "sourceUrl": null,
+      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
+      "recordedLicenceUrl": null,
+      "provenanceStatus": "removed",
+      "provenanceNote": "Removed from the distributed inventory under OI-10 and preserved byte-for-byte at research/assets/portraits-alternates/illus_soares.svg; not distributed and not rights cleared. Preservation is not source/provenance closure: open source refs OI-10/OI-13 and register-wide rights refs OI-21/OI-22 remain on the cited item rows. Recorded original source path: public/portraits/illus_soares.svg (now absent from public/).",
+      "rightsStatus": "rights-open",
+      "rightsNote": "Rights clearance is not claimed; OI-10 preservation is not rights clearance. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
+      "rightsEvidence": {
+        "status": "original-pending",
+        "reference": "THIRD-PARTY-NOTICES.md §9; research/assets/portraits-alternates/illus_soares.svg",
+        "clearanceReference": null,
+        "clearanceVerified": false,
+        "externalRecheck": false,
+        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched. Preserved under OI-10 outside distributed assets; preservation is not clearance.",
+        "clearanceReview": null
+      },
+      "obligations": {
+        "attribution": "not-applicable",
+        "shareAlike": "not-applicable",
+        "changeNotice": "not-applicable",
+        "permission": "open",
+        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; preserved under OI-10 and no rights clearance is claimed."
+      },
+      "sourceOpenItemRefs": [
+        "OI-10",
+        "OI-13"
+      ],
+      "rightsOpenItemRefs": [],
+      "processRefs": [],
+      "registerWideSourceRefs": [],
+      "registerWideRightsRefs": [
+        "OI-21",
+        "OI-22"
+      ],
+      "removal": {
+        "decision": "OI-10 (open): preserve-as-documented-alternates option implemented in the cycle-9 shared working tree 2026-12-23; no CEO delete/preserve decision is recorded — pending Lead/independent review",
+        "integratedBy": "Research/Assets + Engineering cell, shared working tree 2026-12-23 (uncommitted at register revision time)",
+        "preservedAt": "research/assets/portraits-alternates/illus_soares.svg",
+        "sha256": "7a2bedf93e621f2a5a40026408e1b91c8ec59e124566817aa64fa52fe045b348",
+        "evidence": [
+          "public/portraits/illus_soares.svg absent from disk (moved byte-for-byte to research/assets/portraits-alternates/illus_soares.svg)",
+          "SHA-256 7a2bedf93e621f2a5a40026408e1b91c8ec59e124566817aa64fa52fe045b348 matches the original public/portraits/illus_soares.svg bytes (byte-preserving move)",
+          "no product reference: the illus_soares stem appears nowhere under src/; the soares PORTRAITS definition wires /portraits/soares.jpg",
+          "research/assets/portraits-alternates/README.md records the original path, preservation path and SHA-256",
+          "validator guards: no alternate-unreferenced public media file remains in public/; preservedAt is repo-local inside research/assets with matching sha256"
+        ]
+      }
+    },
+    {
+      "kind": "portrait-illustration",
+      "subjectType": "real-person",
+      "factVsInterpretation": "interpretation",
+      "factVsInterpretationNote": "Stylised editorial interpretation, not a forensic likeness; uniforms/decorations indicative (Art & Interface research docs 2026-12-17).",
+      "modernReference": false,
+      "modernReferenceNote": "Not applicable.",
+      "inventoryClass": "not-distributed",
+      "reviewer": "Art & Interface (original artwork 2026-12-17) + Research/Assets (register 2026-12-23); History Desk likeness review pending",
+      "id": "portrait-illustration-alt:vassalo",
+      "file": "public/portraits/illus_vassalo.svg",
+      "subject": "Manuel Vassalo e Silva — alternate illustration (preserved alternate; not distributed)",
+      "imageDate": null,
+      "imageDateNote": "Not applicable — original vector artwork authored 2026-12-17; no source image.",
+      "periodRepresented": "Alternate art for a photographed figure; not referenced by any portrait entry.",
+      "sourceUrl": null,
+      "recordedLicence": "Original project artwork (SVG/code) — all rights reserved pending root LICENSE/EULA (THIRD-PARTY-NOTICES.md §9)",
+      "recordedLicenceUrl": null,
+      "provenanceStatus": "removed",
+      "provenanceNote": "Removed from the distributed inventory under OI-10 and preserved byte-for-byte at research/assets/portraits-alternates/illus_vassalo.svg; not distributed and not rights cleared. Preservation is not source/provenance closure: open source refs OI-10/OI-13 and register-wide rights refs OI-21/OI-22 remain on the cited item rows. Recorded original source path: public/portraits/illus_vassalo.svg (now absent from public/).",
+      "rightsStatus": "rights-open",
+      "rightsNote": "Rights clearance is not claimed; OI-10 preservation is not rights clearance. Asset-specific rights refs: none; register-wide rights refs: OI-21, OI-22; evidence status: original-pending. Open obligations and process refs are tracked separately.",
+      "rightsEvidence": {
+        "status": "original-pending",
+        "reference": "THIRD-PARTY-NOTICES.md §9; research/assets/portraits-alternates/illus_vassalo.svg",
+        "clearanceReference": null,
+        "clearanceVerified": false,
+        "externalRecheck": false,
+        "note": "Original project artwork/data is recorded, but no root LICENSE/EULA or ownership/permission clearance exists; external pages were not re-fetched. Preserved under OI-10 outside distributed assets; preservation is not clearance.",
+        "clearanceReview": null
+      },
+      "obligations": {
+        "attribution": "not-applicable",
+        "shareAlike": "not-applicable",
+        "changeNotice": "not-applicable",
+        "permission": "open",
+        "notes": "Original project artwork/data; no third-party licence grant is inferred. Root LICENSE/EULA, ownership and any referenced likeness review remain open; preserved under OI-10 and no rights clearance is claimed."
+      },
+      "sourceOpenItemRefs": [
+        "OI-10",
+        "OI-13"
+      ],
+      "rightsOpenItemRefs": [],
+      "processRefs": [],
+      "registerWideSourceRefs": [],
+      "registerWideRightsRefs": [
+        "OI-21",
+        "OI-22"
+      ],
+      "removal": {
+        "decision": "OI-10 (open): preserve-as-documented-alternates option implemented in the cycle-9 shared working tree 2026-12-23; no CEO delete/preserve decision is recorded — pending Lead/independent review",
+        "integratedBy": "Research/Assets + Engineering cell, shared working tree 2026-12-23 (uncommitted at register revision time)",
+        "preservedAt": "research/assets/portraits-alternates/illus_vassalo.svg",
+        "sha256": "1cf56582ce31c0fc6a66e6ec61f8d577a6d333bc88a414f91b16c6c3b705db5b",
+        "evidence": [
+          "public/portraits/illus_vassalo.svg absent from disk (moved byte-for-byte to research/assets/portraits-alternates/illus_vassalo.svg)",
+          "SHA-256 1cf56582ce31c0fc6a66e6ec61f8d577a6d333bc88a414f91b16c6c3b705db5b matches the original public/portraits/illus_vassalo.svg bytes (byte-preserving move)",
+          "no product reference: the illus_vassalo stem appears nowhere under src/; the vassalo PORTRAITS definition wires /portraits/vassalo.jpg",
+          "research/assets/portraits-alternates/README.md records the original path, preservation path and SHA-256",
+          "validator guards: no alternate-unreferenced public media file remains in public/; preservedAt is repo-local inside research/assets with matching sha256"
         ]
       }
     }

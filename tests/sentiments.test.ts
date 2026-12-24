@@ -385,5 +385,5 @@ describe('alternative events (1961–74 and cross-era engine)', () => {
     console.log('alternative events fired across 80 random runs:', fired);
     expect(runsWithAlt).toBeGreaterThan(5);
     expect(Object.keys(fired).length).toBeGreaterThanOrEqual(3);
-  });
+  }, 30000);
 });

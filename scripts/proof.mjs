@@ -53,8 +53,25 @@ async function main() {
   });
   page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`));
 
+  const audioEvidence = { initial: null, cueChecks: [], reportEntry: [], reportExit: [], endingCues: [], settingsPersistence: null, visibility: null };
+  const readAudioOn = (p) => p.evaluate(() => window.__gcAudio?.() ?? null);
+  const waitForAudioCue = async (p, expected, label) => {
+    try {
+      await p.waitForFunction((cue) => {
+        const snapshot = window.__gcAudio?.();
+        return snapshot?.cue === cue && snapshot.activeCue === cue && snapshot.contextState === 'running' && !snapshot.settings.mute;
+      }, expected, { timeout: CAPTURE_CONDITION_TIMEOUT });
+    } catch (error) {
+      const actual = await readAudioOn(p);
+      throw new Error(`audio cue mismatch for ${label}: expected ${expected}; ${JSON.stringify(actual)}`, { cause: error });
+    }
+    const snapshot = await readAudioOn(p);
+    audioEvidence.cueChecks.push({ label, expected, snapshot });
+    return snapshot;
+  };
+
   const overflow = [];
-  const theatrePacing = { summaries: 0, skipAll: null, sameOperation: null, guidedMapFocus: null, advanceGuard: null, mobileMaps: null };
+  const theatrePacing = { summaries: 0, skipAll: null, renewalTurn: null, sameOperation: null, guidedMapFocus: null, advanceGuard: null, mobileMaps: null };
   const waitForFollowedOn = async (p, selector, full = true, timeout) => {
     await p.waitForFunction(({ target, entire }) => {
       const element = document.querySelector(target);
@@ -68,6 +85,214 @@ async function main() {
     }, { target: selector, entire: full }, timeout === undefined ? undefined : { timeout });
   };
   const waitForFollowed = (selector, full = true) => waitForFollowedOn(page, selector, full);
+  const exerciseAudioSettingsPersistence = async () => {
+    await page.getByRole('button', { name: 'Definições' }).click();
+    await page.waitForSelector('[data-testid="settings-modal"]');
+    const before = await waitForAudioCue(page, 'epilogue-abertura', 'settings-before');
+    const sliders = {
+      master: page.locator('[data-testid="audio-master"]'),
+      music: page.getByRole('slider', { name: 'Volume da música' }),
+      sfx: page.getByRole('slider', { name: 'Volume dos efeitos' }),
+    };
+    const readSliderState = async () => {
+      const result = {};
+      for (const [id, locator] of Object.entries(sliders)) {
+        result[id] = {
+          value: Number(await locator.inputValue()),
+          disabled: await locator.isDisabled(),
+          valueText: await locator.getAttribute('aria-valuetext'),
+        };
+      }
+      return result;
+    };
+    const initialSliders = await readSliderState();
+    for (const id of Object.keys(sliders)) {
+      const expected = Math.round(before.settings[id] * 100);
+      if (initialSliders[id].value !== expected || initialSliders[id].valueText !== `${expected}%` || initialSliders[id].disabled) {
+        throw new Error(`audio slider ${id} initial state mismatch: ` + JSON.stringify(initialSliders[id]));
+      }
+    }
+    await sliders.master.focus();
+    await page.keyboard.press('Home');
+    await page.waitForFunction(() => window.__gcAudio?.().settings.master === 0);
+    await page.keyboard.press('End');
+    await page.waitForFunction(() => window.__gcAudio?.().settings.master === 1);
+    const keyboardSliders = await readSliderState();
+    await sliders.master.evaluate((element, value) => {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+      if (!setter) throw new Error('native input value setter unavailable');
+      setter.call(element, String(value));
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+      element.dispatchEvent(new Event('change', { bubbles: true }));
+    }, initialSliders.master.value);
+    await page.waitForFunction((value) => Math.round(window.__gcAudio?.().settings.master * 100) === value, initialSliders.master.value);
+    const restoredSliders = await readSliderState();
+    if (restoredSliders.master.value !== initialSliders.master.value) {
+      throw new Error('master slider did not restore its initial value');
+    }
+    const masterProbe = { initial: initialSliders, keyboard: keyboardSliders, restored: restoredSliders };
+    await page.locator('[data-testid="audio-mute"]').click();
+    await page.waitForFunction(() => {
+      const snapshot = window.__gcAudio?.();
+      return snapshot?.settings.mute === true && snapshot.activeCue === null;
+    });
+    await page.waitForFunction(() => {
+      const inputs = [...document.querySelectorAll('.setting-slider input')];
+      return inputs.length === 3 && inputs.every((input) => input.disabled);
+    });
+    const muted = await readAudioOn(page);
+    const mutedSliders = await readSliderState();
+    for (const id of Object.keys(sliders)) {
+      if (!mutedSliders[id].disabled || mutedSliders[id].value !== initialSliders[id].value) {
+        throw new Error(`muted slider ${id} did not preserve its value while disabled: ` + JSON.stringify(mutedSliders[id]));
+      }
+    }
+    await page.locator('[data-testid="audio-reduced"]').click();
+    await page.waitForFunction(() => window.__gcAudio?.().settings.reduced === true);
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForSelector('.start-screen');
+    const reloaded = await readAudioOn(page);
+    if (!reloaded?.settings.mute || !reloaded.settings.reduced || reloaded.contextState !== 'uninitialised') {
+      throw new Error('audio settings did not persist muted/reduced across reload: ' + JSON.stringify(reloaded));
+    }
+    await page.getByRole('button', { name: 'Continuar', exact: true }).click();
+    await page.waitForSelector('.epilogue-screen');
+    const mutedResume = await readAudioOn(page);
+    if (mutedResume?.contextState !== 'uninitialised' || mutedResume.activeCue !== null) {
+      throw new Error('muted resume created or started audio: ' + JSON.stringify(mutedResume));
+    }
+    await page.getByRole('button', { name: 'Definições' }).click();
+    await page.waitForSelector('[data-testid="settings-modal"]');
+    await page.waitForFunction(() => {
+      const inputs = [...document.querySelectorAll('.setting-slider input')];
+      return inputs.length === 3 && inputs.every((input) => input.disabled);
+    });
+    const mutedResumeSliders = await readSliderState();
+    for (const id of Object.keys(sliders)) {
+      if (!mutedResumeSliders[id].disabled || mutedResumeSliders[id].value !== initialSliders[id].value) {
+        throw new Error(`reloaded muted slider ${id} lost its value: ` + JSON.stringify(mutedResumeSliders[id]));
+      }
+    }
+    await page.locator('[data-testid="audio-mute"]').click();
+    const restored = await waitForAudioCue(page, 'epilogue-abertura', 'settings-unmuted');
+    if (!restored.settings.reduced) throw new Error('reduced sound was lost on unmute');
+    await page.waitForFunction(() => {
+      const inputs = [...document.querySelectorAll('.setting-slider input')];
+      return inputs.length === 3 && inputs.every((input) => !input.disabled);
+    });
+    await page.locator('[data-testid="audio-reduced"]').click();
+    await page.waitForFunction(() => window.__gcAudio?.().settings.reduced === false);
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('[data-testid="settings-modal"]', { state: 'detached' });
+    audioEvidence.settingsPersistence = {
+      before,
+      masterProbe,
+      muted,
+      mutedSliders,
+      reloaded,
+      mutedResume,
+      mutedResumeSliders,
+      restored,
+      reducedRestored: await readAudioOn(page),
+    };
+    log.push('audio settings ok: master keyboard/value restoration; sliders disable under mute without value loss; mute + reduced persist across reload; muted resume stays uninitialised; unmute restores the epilogue cue');
+  };
+  const exerciseAudioVisibility = async () => {
+    const before = await waitForAudioCue(page, 'epilogue-abertura', 'visibility-before');
+    try {
+      await page.evaluate(() => {
+        window.__audioHidden = true;
+        Object.defineProperty(document, 'hidden', { configurable: true, get: () => window.__audioHidden === true });
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      await page.waitForFunction(() => {
+        const snapshot = window.__gcAudio?.();
+        return snapshot?.documentHidden === true && snapshot.contextState === 'suspended';
+      }, null, { timeout: CAPTURE_CONDITION_TIMEOUT });
+      const hidden = await readAudioOn(page);
+      if (hidden.cueStarts !== before.cueStarts) throw new Error('hiding restarted the audio cue');
+      await page.evaluate(() => {
+        window.__audioHidden = false;
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      await page.waitForFunction(() => {
+        const snapshot = window.__gcAudio?.();
+        return snapshot?.documentHidden === false && snapshot.contextState === 'running' && !snapshot.visibilitySuspended;
+      }, null, { timeout: CAPTURE_CONDITION_TIMEOUT });
+      const visible = await readAudioOn(page);
+      if (
+        visible.cueStarts !== before.cueStarts ||
+        visible.activeCue !== before.activeCue ||
+        visible.activeCueAnchor !== before.activeCueAnchor
+      ) {
+        throw new Error('visibility resume restarted or changed the cue: ' + JSON.stringify({ before, visible }));
+      }
+      audioEvidence.visibility = { simulatedDocumentVisibility: true, before, hidden, visible };
+      log.push('audio visibility ok: simulated hidden event suspends; visible event resumes the same cue and anchor without a new cue start');
+    } finally {
+      await page.evaluate(() => {
+        Reflect.deleteProperty(document, 'hidden');
+        delete window.__audioHidden;
+        document.dispatchEvent(new Event('visibilitychange'));
+      }).catch(() => undefined);
+    }
+  };
+  const exerciseEndingAudioCues = async () => {
+    const save = await page.evaluate(() => {
+      const slot = localStorage.getItem('guerra-colonial-active-slot') ?? 'slot1';
+      const key = slot === 'slot2'
+        ? 'guerra-colonial-save-slot-2'
+        : slot === 'slot3'
+          ? 'guerra-colonial-save-slot-3'
+          : 'guerra-colonial-save-v1';
+      const raw = localStorage.getItem(key);
+      if (!raw) throw new Error('ending-audio source save is missing');
+      return { slot, key, raw };
+    });
+    const cases = [
+      { endingId: 'abril', cue: 'epilogue-abertura', title: 'O 25 de Abril' },
+      { endingId: 'republica-popular', cue: 'epilogue-guerra', title: 'A República Popular' },
+      { endingId: 'ordem-conservadora', cue: 'epilogue-punho', title: 'A Ordem Restaurada' },
+      { endingId: 'presidencialismo-spinolista', cue: 'epilogue-golpe', title: 'O Presidente-Soldado' },
+    ];
+    for (const testCase of cases) {
+      const endingContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'pt-PT', deviceScaleFactor: 1 });
+      await endingContext.addInitScript(({ source, endingId }) => {
+        localStorage.clear();
+        const parsed = JSON.parse(source.raw);
+        const current = parsed?.state ?? parsed;
+        const next = { ...current, phase: 'epilogue', endingId, theatreQueue: [] };
+        localStorage.setItem('guerra-colonial-active-slot', source.slot);
+        localStorage.setItem(source.key, JSON.stringify(parsed?.state ? { ...parsed, state: next } : next));
+      }, { source: save, endingId: testCase.endingId });
+      const endingPage = await endingContext.newPage();
+      endingPage.on('console', (m) => {
+        if (m.type() === 'error') consoleErrors.push(`ending-audio-${testCase.endingId}: ${m.text()}`);
+      });
+      endingPage.on('pageerror', (e) => consoleErrors.push(`ending-audio-${testCase.endingId} pageerror: ${e.message}`));
+      try {
+        await endingPage.goto(BASE_URL, { waitUntil: 'networkidle' });
+        await endingPage.getByRole('button', { name: 'Continuar', exact: true }).click();
+        await endingPage.waitForSelector('.epilogue-screen');
+        const title = (await endingPage.locator('.epilogue-title').innerText()).trim();
+        if (title !== testCase.title) {
+          throw new Error(`ending-audio ${testCase.endingId} rendered the wrong ending: ${title}`);
+        }
+        await waitForAudioCue(endingPage, testCase.cue, `ending:${testCase.endingId}`);
+        const snapshot = await readAudioOn(endingPage);
+        if (snapshot.lastSfx !== 'paper' || snapshot.sfxStartsById.boom !== 1 || snapshot.sfxStartsById.paper !== 1) {
+          throw new Error(`ending-audio ${testCase.endingId} mount SFX mismatch: ` + JSON.stringify(snapshot));
+        }
+        audioEvidence.endingCues.push({ ...testCase, renderedTitle: title, snapshot });
+      } finally {
+        await endingContext.close();
+      }
+    }
+    log.push('ending audio ok: four seeded real-save endings render their own titles/cues and exactly one boom+paper mount sequence');
+  };
+
   const shotOn = async (p, name, opts = {}) => {
     const file = `${OUT}/${name}.png`;
     const settleTarget = async () => {
@@ -643,6 +868,10 @@ async function main() {
   if (startBrand.h1 !== 'Quinto Império') throw new Error('start hero title mismatch: ' + startBrand.h1);
   if (startBrand.subtitle !== 'História de Semi-Ficção Portuguesa') throw new Error('start subtitle mismatch: ' + startBrand.subtitle);
   if (startBrand.kicker !== 'Livros I–VI · 1961–1976') throw new Error('start campaign line mismatch: ' + startBrand.kicker);
+  audioEvidence.initial = await readAudioOn(page);
+  if (audioEvidence.initial?.contextState !== 'uninitialised') {
+    throw new Error('audio context existed before the first user gesture: ' + JSON.stringify(audioEvidence.initial));
+  }
 
   // Credits modal from the start screen: bilingual sections, 23 photo/place rows, links, scroll,
   // bundled third-party notices file reachable, focus trap, Escape close and focus restored.
@@ -651,6 +880,7 @@ async function main() {
   await creditsBtn.focus();
   await creditsBtn.click();
   await page.waitForSelector('[data-testid="credits-modal"]');
+  await waitForAudioCue(page, 'title', 'start');
   const creditsInfo = await page.evaluate(() => {
     const d = document.querySelector('[data-testid="credits-modal"]');
     if (!d) return null;
@@ -743,6 +973,7 @@ async function main() {
   await shot('01c-start-guided');
   await guidedBtn.click();
   await page.waitForSelector('.letter-sheet');
+  await waitForAudioCue(page, 'prologue', 'prologue');
   if ((await page.locator('[data-testid="guided-pill"]').innerText()).trim().toLowerCase() !== 'modo guiado') {
     throw new Error('guided topbar pill missing on prologue');
   }
@@ -757,6 +988,7 @@ async function main() {
   if (guidedState.guided !== true) throw new Error('guided save missing guided flag');
   await page.getByRole('button', { name: 'Abrir o gabinete' }).click();
   await page.waitForSelector('.scene-card');
+  await waitForAudioCue(page, 'scene', 'guided-scene');
   await page.waitForTimeout(300);
   while ((await page.locator('[data-action="next-beat"]').count()) > 0) {
     await page.locator('[data-action="next-beat"]').first().click();
@@ -783,6 +1015,7 @@ async function main() {
   if (!guidedBadgeOutcome.includes('decisão histórica')) throw new Error('guided outcome badge missing');
   await page.locator('[data-action="continue"]').click();
   await page.waitForSelector('.briefing-screen');
+  await waitForAudioCue(page, 'briefing', 'guided-briefing');
   const guidedBriefNote = (await page.locator('.briefing-screen [data-testid="guided-note"]').innerText()).toLowerCase();
   if (!guidedBriefNote.includes('modo guiado') || !guidedBriefNote.includes('sem escolhas nem desvios')) {
     throw new Error('guided briefing note missing: ' + guidedBriefNote);
@@ -813,6 +1046,7 @@ async function main() {
     if ((await page.locator('[data-testid="guided-council"]').count()) > 0) break;
   }
   await page.waitForSelector('[data-testid="guided-council"]');
+  await waitForAudioCue(page, 'warroom', 'guided-council');
   await page.waitForTimeout(350);
   const guidedCouncil = page.locator('[data-testid="guided-council"]');
   if ((await guidedCouncil.locator('.request-option').count()) !== 0) throw new Error('guided council shows request options');
@@ -833,6 +1067,7 @@ async function main() {
   await shot('09g-guided-council');
   await page.locator('[data-action="guided-resolve"]').click();
   await page.waitForSelector('.report-screen');
+  await waitForAudioCue(page, 'report', 'guided-report');
   await page.waitForTimeout(300);
   const guidedResolveFocus = await page.evaluate(() => ({ tag: document.activeElement?.tagName, cls: String(document.activeElement?.className ?? '') }));
   if (guidedResolveFocus.tag !== 'H1' || !guidedResolveFocus.cls.includes('section-title')) {
@@ -902,6 +1137,7 @@ async function main() {
   log.push('credits modal EN ok: no placeholders or PT credit tokens; repository/contact links present');
   await newGovEn.click();
   await page.waitForSelector('.letter-sheet');
+  await waitForAudioCue(page, 'prologue', 'prologue');
   const prologueEn = await page.locator('.letter-title').innerText();
   if (!prologueEn.includes('President of the Council')) throw new Error('prologue did not switch to English: ' + prologueEn);
   await page.getByRole('button', { name: 'Open the office' }).click();
@@ -959,6 +1195,7 @@ async function main() {
   const altTitles = new Set(Object.keys(altPicks));
   const altFired = [];
   const finishCurrentScene = async (title, pick, photoName) => {
+    await waitForAudioCue(page, 'scene', `scene:${title}`);
     if (photoName) await shot(photoName);
     const beatsBefore = await page.locator('.beat').count();
     if ((await page.locator('.scene-blocks[aria-live="polite"]').count()) !== 1) throw new Error('scene beat live region missing in ' + title);
@@ -1229,6 +1466,7 @@ async function main() {
 
   // Now turn 0 briefing
   await page.waitForSelector('.briefing-screen');
+  await waitForAudioCue(page, 'briefing', 'briefing-turn-0');
   await page.waitForTimeout(500);
   await shot('05-briefing-1961-I');
   const briefEditionPt = (await page.locator('.newspaper-edition').innerText()).trim();
@@ -1405,6 +1643,169 @@ async function main() {
     } finally {
       await skipContext.close();
     }
+  };
+
+  const exerciseRenewalTurn = async () => {
+    if (theatrePacing.renewalTurn) return;
+    const storageState = await context.storageState();
+    const readRenewalState = (p) => p.evaluate(() => {
+      const slot = localStorage.getItem('guerra-colonial-active-slot') ?? 'slot1';
+      const key = slot === 'slot2'
+        ? 'guerra-colonial-save-slot-2'
+        : slot === 'slot3'
+          ? 'guerra-colonial-save-slot-3'
+          : 'guerra-colonial-save-v1';
+      const parsed = JSON.parse(localStorage.getItem(key) ?? 'null');
+      return { key, state: parsed?.state ?? parsed };
+    });
+    const waitForCueAdvance = (p, key, previousQueue) => p.waitForFunction(({ saveKey, queueLength }) => {
+      const parsed = JSON.parse(localStorage.getItem(saveKey) ?? 'null');
+      const state = parsed?.state ?? parsed;
+      if (state?.phase === 'briefing') return Boolean(document.querySelector('.briefing-screen'));
+      if (state?.phase !== 'theatre') return false;
+      return state.theatreQueue?.length !== queueLength && Boolean(document.querySelector('.theatre-screen .section-title'));
+    }, { saveKey: key, queueLength: previousQueue });
+    const recordRenewalScreen = async (p) => {
+      await p.waitForFunction(() => {
+        const screen = document.querySelector('.theatre-screen');
+        const title = screen?.querySelector('.section-title')?.textContent?.trim() ?? '';
+        return Boolean(title && screen?.querySelector('[data-testid="theatre-map"], [data-testid="theatre-op-summary"], [data-testid="theatre-verification"]'));
+      });
+      return p.evaluate(() => {
+        const screen = document.querySelector('.theatre-screen');
+        return {
+          title: screen?.querySelector('.section-title')?.textContent?.trim() ?? '',
+          mode: screen?.querySelector('[data-testid="theatre-verification"]')
+            ? 'verification'
+            : screen?.querySelector('[data-testid="theatre-op-summary"]') ? 'summary' : 'full',
+        };
+      });
+    };
+    const runRenewal = async (mode) => {
+      const renewalContext = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+        locale: 'pt-PT',
+        deviceScaleFactor: 1,
+        storageState,
+      });
+      const p = await renewalContext.newPage();
+      p.on('console', (m) => {
+        if (m.type() === 'error') consoleErrors.push(`renewal-${mode}: ${m.text()}`);
+      });
+      p.on('pageerror', (e) => consoleErrors.push(`renewal-${mode} pageerror: ${e.message}`));
+      try {
+        await p.goto(BASE_URL, { waitUntil: 'networkidle' });
+        await p.getByRole('button', { name: 'Continuar', exact: true }).click();
+        await p.waitForSelector('.warroom-screen');
+        await wrStepOn(p, 2);
+        const op = p.locator('[data-op="op_guine_patrulhas"]');
+        if (!(await op.isEnabled())) throw new Error(`renewal-${mode}: concluded operation is not renewable`);
+        const before = await readRenewalState(p);
+        const previous = before.state?.operationProgress?.op_guine_patrulhas;
+        if (before.state?.turn !== 8 || previous?.status !== 'concluida') {
+          throw new Error(`renewal-${mode} precondition failed: ` + JSON.stringify({ turn: before.state?.turn, previous }));
+        }
+        const warroomSurface = await measureSurfaceOn(p, `theatre-renewal-${mode}-warroom`);
+        let councilClicks = 0;
+        let theatreClicks = 0;
+        await op.click();
+        councilClicks += 1;
+        await p.locator('[data-action="resolve"]').click();
+        councilClicks += 1;
+        await p.waitForSelector('.report-screen');
+        const reportSurface = await measureSurfaceOn(p, `theatre-renewal-${mode}-report`);
+        const report = await readRenewalState(p);
+        const launched = report.state?.operationProgress?.op_guine_patrulhas;
+        if (launched?.startedTurn !== 8 || !report.state?.lastOrders?.operacoes?.includes('op_guine_patrulhas')) {
+          throw new Error(`renewal-${mode} did not authorise a new paid lifecycle: ` + JSON.stringify(launched));
+        }
+        await p.locator('[data-action="next-turn"]').click();
+        councilClicks += 1;
+        await p.waitForSelector('.theatre-screen');
+        const initial = await readRenewalState(p);
+        const queueAtStart = initial.state?.theatreQueue?.length ?? 0;
+        if (queueAtStart < 2) throw new Error(`renewal-${mode} expected a shared queue, got ${queueAtStart}`);
+        const theatreScreens = [];
+        let firstSurface = null;
+        if (mode === 'skip') {
+          theatreScreens.push(await recordRenewalScreen(p));
+          firstSurface = await measureSurfaceOn(p, 'theatre-renewal-skip-first');
+          await shotOn(p, 'theatre-renewal-skip-first');
+          await p.locator('[data-testid="skip-all-theatres"]').click();
+          theatreClicks += 1;
+          await p.waitForSelector('.briefing-screen');
+        } else {
+          let guard = 0;
+          while ((await p.locator('.theatre-screen').count()) > 0) {
+            guard += 1;
+            if (guard > 10) throw new Error('renewal-manual theatre drain did not terminate');
+            theatreScreens.push(await recordRenewalScreen(p));
+            if (theatreScreens.length === 1) {
+              firstSurface = await measureSurfaceOn(p, 'theatre-renewal-manual-first');
+              await shotOn(p, 'theatre-renewal-manual-first');
+            }
+            const beforeCue = await readRenewalState(p);
+            const previousQueue = beforeCue.state?.theatreQueue?.length ?? 0;
+            const reveal = p.locator('[data-action="skip-theatre"]');
+            if ((await reveal.count()) === 1) {
+              await reveal.click();
+              theatreClicks += 1;
+              await p.waitForSelector('[data-testid="theatre-verification"]');
+              theatreScreens.push(await recordRenewalScreen(p));
+            }
+            const next = p.locator('[data-action="next-theatre"]');
+            if ((await next.count()) !== 1) throw new Error('renewal-manual Continue action missing');
+            await next.click();
+            theatreClicks += 1;
+            await waitForCueAdvance(p, beforeCue.key, previousQueue);
+          }
+          await p.waitForSelector('.briefing-screen');
+        }
+        const after = await readRenewalState(p);
+        if (after.state?.phase !== 'briefing' || after.state?.turn !== 9 || after.state?.theatreQueue?.length !== 0) {
+          throw new Error(`renewal-${mode} destination mismatch: ` + JSON.stringify({ phase: after.state?.phase, turn: after.state?.turn, queue: after.state?.theatreQueue }));
+        }
+        const destinationSurface = await measureSurfaceOn(p, `theatre-renewal-${mode}-destination`);
+        await shotOn(p, `theatre-renewal-${mode}-destination`);
+        return {
+          mode,
+          previousStartedTurn: previous.startedTurn,
+          renewedStartedTurn: launched.startedTurn,
+          queueAtStart,
+          councilClicks,
+          theatreClicks,
+          clicks: councilClicks + theatreClicks,
+          reportScreens: 1,
+          theatreScreens,
+          screens: 1 + theatreScreens.length,
+          warroomSurface,
+          reportSurface,
+          firstSurface,
+          destinationSurface,
+          finalState: after.state,
+        };
+      } finally {
+        await renewalContext.close();
+      }
+    };
+    const manual = await runRenewal('manual');
+    const skip = await runRenewal('skip');
+    if (JSON.stringify(manual.finalState) !== JSON.stringify(skip.finalState)) {
+      throw new Error('renewal manual and skip-all paths produced different game states');
+    }
+    const manualEvidence = { ...manual };
+    const skipEvidence = { ...skip };
+    delete manualEvidence.finalState;
+    delete skipEvidence.finalState;
+    theatrePacing.renewalTurn = {
+      opId: 'op_guine_patrulhas',
+      turn: 8,
+      metricScope: 'Renewal authorisation in the turn-8 War Room to the turn-9 briefing. Screens count the fresh report plus theatre cue/verification screens, excluding War Room and destination. Clicks count renewal, resolve, report-next and theatre actions, excluding the initial start-menu Continue. Scripted counts are not human task-time or misclick rates.',
+      manual: manualEvidence,
+      skipAll: skipEvidence,
+      finalStatesMatch: true,
+    };
+    log.push(`theatre renewal ok: manual ${manualEvidence.screens} screens/${manualEvidence.clicks} clicks; skip-all ${skipEvidence.screens} screens/${skipEvidence.clicks} clicks; identical final state`);
   };
 
   const exerciseGuidedMapFocus = async (guidedSave) => {
@@ -1744,6 +2145,7 @@ async function main() {
         await exerciseSkipAllTheatres(photoName || 'theatre');
       }
       const title = await page.locator('.theatre-screen .section-title').innerText();
+      await waitForAudioCue(page, 'theatre', `theatre:${title}`);
       const captureName = THEATRE_CAPTURE_BY_TITLE[title] ?? (title === expectations[0] ? photoName ?? '' : '');
       if (photoName && captureName === photoName) expectedCaptureSeen = true;
       const summaryCard = page.locator('[data-testid="theatre-op-summary"]');
@@ -2939,6 +3341,7 @@ async function main() {
 
   const ordersForTurn = async (turn) => {
     await page.waitForSelector('.warroom-screen');
+    await waitForAudioCue(page, turn >= 30 ? 'prec' : 'warroom', `council-turn-${turn}`);
     await page.waitForTimeout(350);
     if (turn === 0) {
       const wrLayout = await page.evaluate(() => {
@@ -3404,6 +3807,7 @@ async function main() {
       }
       await shot('08g-guine-patrols-renewal');
       log.push('renewable operation gate ok: concluded Guiné patrols offer explicit renewal with new authorisation and cost');
+      await exerciseRenewalTurn();
     }
     if (turn === 9) {
       const op = page.locator('[data-op="op_tridente"]');
@@ -3569,12 +3973,33 @@ async function main() {
     }
     await page.waitForTimeout(300);
     await shot(`09-warroom-filled-t${turn}`);
+    const beforeResolveAudio = await readAudioOn(page);
     await page.locator('[data-action="resolve"]').click();
     await page.waitForSelector('.report-screen');
+    await waitForAudioCue(page, 'report', `report-turn-${turn}`);
+    const reportAudio = await readAudioOn(page);
+    for (const id of ['boom', 'paper']) {
+      const before = beforeResolveAudio.sfxStartsById[id] ?? 0;
+      const after = reportAudio.sfxStartsById[id] ?? 0;
+      if (after !== before + 1) {
+        throw new Error(`report-turn-${turn} ${id} entry count mismatch: ${before} -> ${after}`);
+      }
+    }
+    audioEvidence.reportEntry.push({ turn, before: beforeResolveAudio, after: reportAudio });
     await page.waitForTimeout(450);
     await shot(`10-report-t${turn}`);
     log.push(`turn ${turn} resolved (requests answered: ${n})`);
     await page.locator('[data-action="next-turn"]').click();
+    if (turn < 29) {
+      await page.waitForSelector('.report-screen', { state: 'detached' });
+      const afterExitAudio = await readAudioOn(page);
+      const beforeBoom = reportAudio.sfxStartsById.boom ?? 0;
+      const afterBoom = afterExitAudio.sfxStartsById.boom ?? 0;
+      if (afterBoom !== beforeBoom) {
+        throw new Error(`report-turn-${turn} exit emitted boom: ${beforeBoom} -> ${afterBoom}`);
+      }
+      audioEvidence.reportExit.push({ turn, beforeBoom, afterBoom, snapshot: afterExitAudio });
+    }
   };
 
   // Turn 0
@@ -4517,6 +4942,7 @@ async function main() {
   // ---------------- Livro VI · PREC (1974–1976, turns 30–34) ----------------
   // Turn 30 (Apr–Sep 1974 — A Junta e a maioria silenciosa)
   await page.waitForSelector('.briefing-screen');
+  await waitForAudioCue(page, 'briefing', 'briefing-prec-turn-30');
   await page.waitForTimeout(500);
   const chapter30 = await page.locator('.topbar-chapter').innerText();
   if (!chapter30.includes('Livro VI')) throw new Error('expected Livro VI chapter on 1974 briefing, got: ' + chapter30);
@@ -4622,6 +5048,10 @@ async function main() {
   if (endingTitle.trim() !== 'A República dos Cravos') throw new Error('expected PREC ending «A República dos Cravos», got: ' + endingTitle);
   log.push('final ending: ' + endingTitle.trim());
   log.push('epilogue ok');
+  await waitForAudioCue(page, 'epilogue-abertura', 'epilogue');
+  await exerciseEndingAudioCues();
+  await exerciseAudioSettingsPersistence();
+  await exerciseAudioVisibility();
 
   // Settings modal proof (focus trap + accessible switch names)
   await page.getByRole('button', { name: 'Definições' }).click();
@@ -5278,6 +5708,41 @@ async function main() {
   if (mobileOverflow.length) overflow.push(...mobileOverflow);
   await mobile.close();
 
+  const heardCues = new Set(audioEvidence.cueChecks.map((check) => check.expected));
+  const missingAudioCues = [
+    'title',
+    'prologue',
+    'scene',
+    'briefing',
+    'warroom',
+    'theatre',
+    'prec',
+    'report',
+    'epilogue-abertura',
+    'epilogue-guerra',
+    'epilogue-punho',
+    'epilogue-golpe',
+  ].filter((cue) => !heardCues.has(cue));
+  if (
+    !audioEvidence.initial ||
+    missingAudioCues.length > 0 ||
+    audioEvidence.reportEntry.length !== 35 ||
+    audioEvidence.reportExit.length !== 29 ||
+    audioEvidence.endingCues.length !== 4 ||
+    !audioEvidence.settingsPersistence?.masterProbe ||
+    !audioEvidence.visibility
+  ) {
+    throw new Error('incomplete live audio evidence: ' + JSON.stringify({
+      missingAudioCues,
+      initial: audioEvidence.initial,
+      reportEntries: audioEvidence.reportEntry.length,
+      reportExits: audioEvidence.reportExit.length,
+      endingCues: audioEvidence.endingCues.length,
+      settings: Boolean(audioEvidence.settingsPersistence),
+      visibility: Boolean(audioEvidence.visibility),
+    }));
+  }
+
   await browser.close();
 
   if (consoleErrors.length > 0) {
@@ -5285,7 +5750,7 @@ async function main() {
   }
   writeFileSync(
     `${OUT}/summary.json`,
-    JSON.stringify({ shots: shots.length, scenes: sceneCount, altEvents: altFired, theatrePacing, log, consoleErrors, overflow }, null, 2),
+    JSON.stringify({ shots: shots.length, scenes: sceneCount, altEvents: altFired, theatrePacing, audio: audioEvidence, log, consoleErrors, overflow }, null, 2),
   );
   console.log(log.join('\n'));
   console.log(

@@ -1,0 +1,722 @@
+{
+  "pid": 1887792,
+  "application": "guerra-colonial",
+  "capturedAt": "2026-12-24T00:40:51.769025+00:00",
+  "rows": [
+    {
+      "path": "0",
+      "depth": 0,
+      "role": "application",
+      "name": "guerra-colonial",
+      "text": "",
+      "description": "",
+      "states": [],
+      "actions": []
+    },
+    {
+      "path": "0.0",
+      "depth": 1,
+      "role": "frame",
+      "name": "Quinto Império — História de Semi-Ficção Portuguesa",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0",
+      "depth": 2,
+      "role": "filler",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0",
+      "depth": 3,
+      "role": "filler",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0",
+      "depth": 4,
+      "role": "filler",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [],
+      "actions": [],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0",
+      "depth": 5,
+      "role": "scroll pane",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "focused"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0",
+      "depth": 6,
+      "role": "document web",
+      "name": "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961.",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing",
+        "focused"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 838
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.0",
+      "depth": 7,
+      "role": "link",
+      "name": "SALTAR PARA O CONTEÚDO PRINCIPAL",
+      "text": "SALTAR PARA O CONTEÚDO PRINCIPAL",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible"
+      ],
+      "actions": [
+        "jump"
+      ],
+      "frame": {
+        "x": -9999,
+        "y": 0,
+        "w": 259,
+        "h": 43
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.1",
+      "depth": 7,
+      "role": "status bar",
+      "name": "",
+      "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961.",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": -1,
+        "y": -1,
+        "w": 1,
+        "h": 1
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2",
+      "depth": 7,
+      "role": "landmark",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 67
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.0",
+      "depth": 8,
+      "role": "section",
+      "name": "",
+      "text": "PRESIDÊNCIA DO CONSELHO",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 63,
+        "y": 9,
+        "w": 178,
+        "h": 14
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.1",
+      "depth": 8,
+      "role": "section",
+      "name": "",
+      "text": "Prólogo · janeiro de 1961",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 63,
+        "y": 20,
+        "w": 178,
+        "h": 22
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.2",
+      "depth": 8,
+      "role": "section",
+      "name": "",
+      "text": "Lisboa · Chefe do Governo",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 63,
+        "y": 40,
+        "w": 178,
+        "h": 14
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.3",
+      "depth": 8,
+      "role": "button",
+      "name": "Diário de decisões",
+      "text": "",
+      "description": "Diário de decisões",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 486,
+        "y": 9,
+        "w": 64,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.4",
+      "depth": 8,
+      "role": "button",
+      "name": "GUARDAR",
+      "text": "",
+      "description": "Guardar progresso",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing",
+        "focused"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 556,
+        "y": 9,
+        "w": 77,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.5",
+      "depth": 8,
+      "role": "button",
+      "name": "MENU",
+      "text": "",
+      "description": "Voltar ao menu principal",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 638,
+        "y": 9,
+        "w": 58,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.6",
+      "depth": 8,
+      "role": "button",
+      "name": "ARQUIVO",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 701,
+        "y": 9,
+        "w": 75,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.7",
+      "depth": 8,
+      "role": "button",
+      "name": "Ajuda: como ler os indicadores",
+      "text": "",
+      "description": "Como ler os indicadores",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 781,
+        "y": 9,
+        "w": 63,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.2.8",
+      "depth": 8,
+      "role": "button",
+      "name": "Definições",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 849,
+        "y": 9,
+        "w": 93,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3",
+      "depth": 7,
+      "role": "landmark",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 40,
+        "y": 67,
+        "w": 880,
+        "h": 476
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.0",
+      "depth": 8,
+      "role": "status bar",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 58,
+        "y": 91,
+        "w": 2,
+        "h": 2
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.1",
+      "depth": 8,
+      "role": "article",
+      "name": "O paquete desaparecido",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 59,
+        "y": 92,
+        "w": 842,
+        "h": 394
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.1.0",
+      "depth": 9,
+      "role": "header",
+      "name": "",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 102,
+        "y": 130,
+        "w": 756,
+        "h": 109
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.1.0.0",
+      "depth": 10,
+      "role": "paragraph",
+      "name": "",
+      "text": "PALÁCIO DE SÃO BENTO · GABINETE DO PRESIDENTE DO CONSELHO",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 102,
+        "y": 130,
+        "w": 756,
+        "h": 15
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.1.0.1",
+      "depth": 10,
+      "role": "paragraph",
+      "name": "",
+      "text": "24 de janeiro de 1961",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 102,
+        "y": 148,
+        "w": 756,
+        "h": 21
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.1.0.2",
+      "depth": 10,
+      "role": "heading",
+      "name": "O paquete desaparecido",
+      "text": "O paquete desaparecido",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 102,
+        "y": 172,
+        "w": 756,
+        "h": 48
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.1.1",
+      "depth": 9,
+      "role": "section",
+      "name": "",
+      "text": "O telefone toca antes das sete da manhã. Do outro lado, a voz contida de um oficial da Marinha: o paquete ￼, o maior navio da Companhia Colonial, não chegou a Miami. Partiu de Lisboa a 9 de janeiro, fez escala em La Guaira e em Curaçau, e a partir daí — silêncio.\n\n",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 102,
+        "y": 260,
+        "w": 756,
+        "h": 98
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.1.1.0",
+      "depth": 10,
+      "role": "paragraph",
+      "name": "",
+      "text": "O telefone toca antes das sete da manhã. Do outro lado, a voz contida de um oficial da Marinha: o paquete ￼, o maior navio da Companhia Colonial, não chegou a Miami. Partiu de Lisboa a 9 de janeiro, fez escala em La Guaira e em Curaçau, e a partir daí — silêncio.",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 102,
+        "y": 260,
+        "w": 756,
+        "h": 98
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.1.1.0.0",
+      "depth": 11,
+      "role": "button",
+      "name": "Santa Maria: Arquivo — O assalto ao Santa Maria",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 164,
+        "y": 292,
+        "w": 89,
+        "h": 33
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.3.1.2",
+      "depth": 9,
+      "role": "button",
+      "name": "CONTINUAR ▸",
+      "text": "",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        "press"
+      ],
+      "frame": {
+        "x": 408,
+        "y": 379,
+        "w": 144,
+        "h": 45
+      }
+    },
+    {
+      "path": "0.0.0.0.0.0.0.4",
+      "depth": 7,
+      "role": "status bar",
+      "name": "",
+      "text": "PROGRESSO GUARDADO",
+      "description": "",
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "actions": [
+        ""
+      ],
+      "frame": {
+        "x": 767,
+        "y": 778,
+        "w": 174,
+        "h": 41
+      }
+    }
+  ],
+  "semanticSignature": {
+    "documents": [
+      "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+    ],
+    "headings": [
+      "O paquete desaparecido"
+    ],
+    "buttons": [
+      "Diário de decisões",
+      "GUARDAR",
+      "MENU",
+      "ARQUIVO",
+      "Ajuda: como ler os indicadores",
+      "Definições",
+      "Santa Maria: Arquivo — O assalto ao Santa Maria",
+      "CONTINUAR ▸"
+    ],
+    "statuses": [
+      {
+        "role": "status bar",
+        "name": "",
+        "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+      },
+      {
+        "role": "status bar",
+        "name": "",
+        "text": "PROGRESSO GUARDADO"
+      }
+    ]
+  },
+  "stableReads": 3,
+  "pollCount": 3,
+  "elapsedMs": 314.529,
+  "coordinateSpaceLimit": "AT-SPI component frames are window-relative/semantic-only on this Wayland WebKit surface; they are not used for input or capture geometry"
+}

@@ -35,6 +35,7 @@ import {
   audioDirector,
   cueAnchorForState,
   cueForState,
+  decideMountSfx,
   DEFAULT_AUDIO_SETTINGS,
   duckForState,
   normalizeAudioSettings,
@@ -157,6 +158,7 @@ export default function App() {
   const audioSettingsRef = useRef(settings.audio);
   audioSettingsRef.current = settings.audio;
   const outcomeKeyRef = useRef<string | null>(null);
+  const mountSfxIdentityRef = useRef<string | null>(null);
   const lastAdvanceRef = useRef(-Infinity);
   const lastTheatreAdvanceRef = useRef<string | null>(null);
   const theatreSeenRef = useRef<Set<string>>(new Set());
@@ -249,6 +251,15 @@ export default function App() {
       window.removeEventListener('pointerdown', unlock, { capture: true });
       window.removeEventListener('keydown', unlock, { capture: true });
       window.removeEventListener('touchend', unlock, { capture: true });
+    };
+  }, []);
+
+  useEffect(() => {
+    const detachVisibility = audioDirector.attachVisibility(document);
+    const detachDiagnostics = audioDirector.attachDiagnostics(window);
+    return () => {
+      detachDiagnostics();
+      detachVisibility();
     };
   }, []);
 
@@ -495,6 +506,12 @@ export default function App() {
       cueAnchorForState(state),
     );
   }, [state, overlayOpen]);
+
+  useEffect(() => {
+    const decision = decideMountSfx(mountSfxIdentityRef.current, atMenu, state);
+    mountSfxIdentityRef.current = decision.identity;
+    for (const id of decision.fire) sfx(id);
+  }, [state, atMenu]);
 
   useEffect(() => {
     const choice = currentChoice(state);
@@ -815,6 +832,11 @@ export default function App() {
     });
   }, [persist]);
 
+  const onOpenPrologue = useCallback(() => {
+    sfx('paper');
+    update(enterScenes(state, -1));
+  }, [state, update]);
+
   const onConfirmOrders = useCallback(
     (orders: Orders) => {
       sfx('resolve');
@@ -835,7 +857,6 @@ export default function App() {
     lastAdvanceRef.current = now;
     sfx('page');
     setState((prev) => {
-      if (prev.phase === 'report' && prev.turn >= 5) sfx('boom');
       const next = afterReport(prev);
       persist(next);
       return next;
@@ -1018,6 +1039,23 @@ export default function App() {
             </button>
           </div>
           <label className="setting-row setting-slider">
+            <span>{tr('set.master')}</span>
+            <span className="setting-controls">
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={Math.round(settings.audio.master * 100)}
+                onChange={(e) => updateAudio({ master: Number(e.target.value) / 100 })}
+                aria-label={tr('set.master')}
+                aria-valuetext={`${Math.round(settings.audio.master * 100)}%`}
+                disabled={settings.audio.mute}
+                data-testid="audio-master"
+              />
+              <span className="setting-value">{Math.round(settings.audio.master * 100)}%</span>
+            </span>
+          </label>
+          <label className="setting-row setting-slider">
             <span>{tr('set.music')}</span>
             <span className="setting-controls">
               <input
@@ -1027,6 +1065,8 @@ export default function App() {
                 value={Math.round(settings.audio.music * 100)}
                 onChange={(e) => updateAudio({ music: Number(e.target.value) / 100 })}
                 aria-label={tr('set.musicVol')}
+                aria-valuetext={`${Math.round(settings.audio.music * 100)}%`}
+                disabled={settings.audio.mute}
               />
               <span className="setting-value">{Math.round(settings.audio.music * 100)}%</span>
             </span>
@@ -1041,6 +1081,8 @@ export default function App() {
                 value={Math.round(settings.audio.sfx * 100)}
                 onChange={(e) => updateAudio({ sfx: Number(e.target.value) / 100 })}
                 aria-label={tr('set.effectsVol')}
+                aria-valuetext={`${Math.round(settings.audio.sfx * 100)}%`}
+                disabled={settings.audio.mute}
               />
               <span className="setting-value">{Math.round(settings.audio.sfx * 100)}%</span>
             </span>
@@ -1056,6 +1098,7 @@ export default function App() {
               aria-checked={settings.audio.reduced}
               aria-label={tr('set.reduced')}
               onClick={() => updateAudio({ reduced: !settings.audio.reduced })}
+              data-testid="audio-reduced"
             >
               {settings.audio.reduced ? tr('set.on') : tr('set.off')}
             </button>
@@ -1238,7 +1281,7 @@ export default function App() {
         onSave={saveNow}
         onMenu={goMenu}
       />
-      {state.phase === 'prologue' && <PrologueIntro onOpen={() => update(enterScenes(state, -1))} />}
+      {state.phase === 'prologue' && <PrologueIntro onOpen={onOpenPrologue} />}
       {state.phase === 'scene' && (
         <SceneView
           key={`${state.sceneQueue[state.sceneIndex] ?? 'scene'}-${state.sceneIndex}`}

@@ -1,8 +1,10 @@
+import hashlib
 import json
 import re
 import sys
 from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTER_PATH = ROOT / 'research/sources/visual-rights-register.json'
@@ -196,6 +198,74 @@ def parse_credits(root):
     return portrait_rows, place_rows, text
 
 
+def portrait_credit_authors(text):
+    block = text.split('export const PORTRAIT_CREDITS', 1)[1].split('export const PLACE_CREDITS', 1)[0]
+    rows = re.findall(r"portraitCreditRow\(\s*'([^']+)',\s*'([^']+)'", block, re.S)
+    authors = {}
+    for identifier, credit in rows:
+        prefix = 'Photograph: '
+        if not credit.startswith(prefix) or ' · ' not in credit:
+            raise ValueError('invalid portrait credit for ' + identifier)
+        authors[identifier] = credit[len(prefix):].rsplit(' · ', 1)[0]
+    return authors
+
+
+def manifest_public_path(value):
+    text = str(value or '')
+    return text[len('public'):] if text.startswith('public/') else text
+
+
+def extend_portraits_manifest(data, existing, authors):
+    manifest = dict(existing)
+    distributed = {'distributed-referenced', 'distributed-unwired'}
+    assets = [
+        asset for asset in data.get('assets', [])
+        if asset.get('inventoryClass') in distributed
+        and str(asset.get('id') or '').startswith(('portrait-photo:', 'portrait-illustration:'))
+    ]
+    photo_ids = {
+        asset['id'].split(':', 1)[1]
+        for asset in assets
+        if asset.get('kind') == 'portrait-photo'
+    }
+    missing_authors = sorted(photo_ids - set(authors))
+    if missing_authors:
+        raise ValueError('missing portrait credit authors: ' + ', '.join(missing_authors))
+    for asset in assets:
+        identifier = asset['id']
+        key = identifier.split(':', 1)[1]
+        if asset.get('kind') != 'portrait-photo' and key not in manifest:
+            continue
+        source_page = str(asset.get('sourceUrl') or '')
+        defaults = {
+            'id': key,
+            'person': str(asset.get('subject') or ''),
+            'file': manifest_public_path(asset.get('file')),
+            'sourcePage': source_page or None,
+            'sourceFile': unquote(source_page.rsplit('/', 1)[-1]).removeprefix('File:') if source_page else None,
+            'license': str(asset.get('recordedLicence') or ''),
+            'author': authors.get(key) or str(asset.get('subject') or '') + ' (original project artwork)',
+        }
+        entry = dict(manifest.get(key) or {})
+        for field, value in defaults.items():
+            entry.setdefault(field, value)
+        entry['id'] = key
+        entry['file'] = defaults['file']
+        for field in MANIFEST_FIELDS:
+            entry[field] = asset.get(field)
+        manifest[key] = entry
+    return manifest
+
+
+def write_json_if_changed(path, data):
+    output = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+    if path.is_file() and read_text(path) == output:
+        return False
+    with path.open('w', encoding='utf-8', newline='') as handle:
+        handle.write(output)
+    return True
+
+
 def parse_notices(root):
     text = read_text(root / 'THIRD-PARTY-NOTICES.md')
     section = text.split('## 5.', 1)[1].split('## 6.', 1)[0]
@@ -365,6 +435,48 @@ def expected_rights(asset):
     if evidence.get('clearanceReference') or evidence.get('clearanceVerified') or evidence.get('clearanceReview'):
         return 'rights-cleared' if clearance_review_valid(asset) else 'rights-open'
     return 'licence-recorded'
+
+
+def sha256_file(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def alternate_unreferenced_public_files(inventory):
+    return sorted(
+        file for file, value in inventory.get('actual_file_classes', {}).items()
+        if value == 'alternate-unreferenced'
+    )
+
+
+def preservation_errors(not_distributed, root=ROOT):
+    errors = []
+    root = Path(root).resolve()
+    research_assets = (root / 'research/assets').resolve()
+    for asset in not_distributed:
+        removal = asset.get('removal') or {}
+        preserved_at = removal.get('preservedAt')
+        if not preserved_at:
+            continue
+        identifier = asset.get('id')
+        text = str(preserved_at)
+        if Path(text).is_absolute():
+            errors.append((identifier, 'preservedAt not a repo-local relative path', text))
+            continue
+        candidate = (root / text).resolve()
+        if research_assets != candidate and research_assets not in candidate.parents:
+            errors.append((identifier, 'preservedAt outside research/assets', text))
+            continue
+        if not candidate.is_file():
+            errors.append((identifier, 'preservedAt file missing', text))
+            continue
+        recorded = str(removal.get('sha256') or '').strip().lower()
+        if not recorded:
+            errors.append((identifier, 'removal.sha256 missing', text))
+            continue
+        actual = sha256_file(candidate)
+        if recorded != actual:
+            errors.append((identifier, 'removal.sha256 mismatch', recorded, actual))
+    return errors
 
 
 def derive_item_categories(data):
@@ -649,7 +761,13 @@ def render_markdown(data):
         if asset.get('notes'):
             write('- **Notes:** ' + str(asset['notes']))
         if asset.get('removal'):
-            write('- **Removal:** ' + str(asset['removal'].get('decision', '')) + ' · integrated by ' + str(asset['removal'].get('integratedBy', '')) + ' · replaced by ' + str(asset['removal'].get('replacedBy', '')))
+            removal = asset['removal']
+            removal_line = '- **Removal:** ' + str(removal.get('decision', '')) + ' · integrated by ' + str(removal.get('integratedBy', ''))
+            if removal.get('replacedBy'):
+                removal_line += ' · replaced by ' + str(removal['replacedBy'])
+            if removal.get('preservedAt'):
+                removal_line += ' · preserved at `' + str(removal['preservedAt']) + '` (sha256 `' + str(removal.get('sha256', '')) + '`)'
+            write(removal_line)
         write('')
 
     for inventory_class in ['distributed-referenced', 'distributed-unwired', 'alternate-unreferenced']:
@@ -682,7 +800,7 @@ def render_markdown(data):
     write('')
     write('## Reproduction')
     write('')
-    write('`npm run visual-rights:generate` runs `python3 scripts/qa/visual_rights_register.py generate`; `npm run visual-rights:check` runs the read-only validator. The validator derives inventory and semantic expectations from current product references, credits, notices, manifests and disk, and compares this mirror with an in-memory render.')
+    write('`npm run visual-rights:generate` runs `python3 scripts/qa/visual_rights_register.py generate`, synchronising missing portrait-manifest entries and the derived summary before rebuilding this mirror. `npm run visual-rights:check` runs the Python regression tests and the read-only validator. The validator derives inventory and semantic expectations from current product references, credits, notices, manifests and disk, and compares this mirror with an in-memory render.')
     return '\n'.join(lines) + '\n'
 
 
@@ -755,8 +873,12 @@ def validate():
         if asset.get('inventoryClass') != expected['inventoryClass']:
             inventory_mismatches.append((identifier, 'inventoryClass', asset.get('inventoryClass'), expected['inventoryClass']))
     check('inventory file/kind/class values match actual references', not inventory_mismatches, inventory_mismatches[:12])
+    alternate_public = alternate_unreferenced_public_files(inventory)
+    check('no alternate-unreferenced public media files remain in public/ (OI-10)', not alternate_public, {'count': len(alternate_public), 'files': alternate_public})
     check('notDistributed IDs do not overlap distributed inventory', not (register_ids & {asset.get('id') for asset in not_distributed}))
     check('removed public files are absent from disk', all(not (ROOT / source_path(asset.get('file'))).exists() for asset in not_distributed if str(asset.get('file') or '').startswith('public/')))
+    preserved_errors = preservation_errors(not_distributed)
+    check('preserved notDistributed rows keep a repo-local research/assets file with matching sha256', not preserved_errors, preserved_errors[:8])
 
     item_categories, mixed_categories, found_refs = derive_item_categories(data)
     check('open items have one unambiguous category', not mixed_categories, mixed_categories)
@@ -900,6 +1022,31 @@ def validate():
         if public_path(entry.get('file')) != asset.get('file'):
             manifest_errors.append((key, 'file', entry.get('file'), asset.get('file')))
     check('manifests agree with register semantics and files', not manifest_errors, manifest_errors[:12])
+    missing_portrait_entries = sorted(inventory['photo_ids'] - set(portraits_manifest))
+    check('portrait manifest covers every photo-backed definition', not missing_portrait_entries, missing_portrait_entries)
+    portrait_core_errors = []
+    for key in sorted(inventory['photo_ids'] & set(portraits_manifest)):
+        entry = portraits_manifest[key]
+        if not isinstance(entry, dict):
+            portrait_core_errors.append((key, 'entry is not an object'))
+            continue
+        if entry.get('id') != key:
+            portrait_core_errors.append((key, 'id', entry.get('id')))
+        for field in ('person', 'file', 'sourcePage', 'sourceFile', 'license', 'author'):
+            if not str(entry.get(field) or '').strip():
+                portrait_core_errors.append((key, field, 'missing'))
+    check('portrait manifest photo entries have core source and credit fields', not portrait_core_errors, portrait_core_errors[:12])
+    spinola_entry = portraits_manifest.get('spinola')
+    spinola_asset = asset_by_id.get('portrait-illustration:spinola')
+    spinola_manifest_ok = bool(
+        isinstance(spinola_entry, dict)
+        and spinola_asset
+        and spinola_entry.get('id') == 'spinola'
+        and public_path(spinola_entry.get('file')) == spinola_asset.get('file') == 'public/portraits/illus_spinola.svg'
+        and all(str(spinola_entry.get(field) or '').strip() for field in ('person', 'license', 'author'))
+        and all(spinola_entry.get(field) == spinola_asset.get(field) for field in MANIFEST_FIELDS)
+    )
+    check('D25 Spínola illustration retains its manifest entry and semantics', spinola_manifest_ok)
 
     credit_errors = []
     jpeg_ids = {Path(file).stem for file in inventory['actual_public_files'] if file.startswith('public/portraits/') and file.lower().endswith(('.jpg', '.jpeg'))}
@@ -936,12 +1083,21 @@ def validate():
 def generate():
     try:
         data = read_json(REGISTER_PATH)
+        inventory = derive_inventory(ROOT)
+        existing_portraits = read_json(PORTRAITS_MANIFEST_PATH)
+        portraits_manifest = extend_portraits_manifest(data, existing_portraits, portrait_credit_authors(inventory['credits_text']))
+        places_manifest = read_json(PLACES_MANIFEST_PATH)
+        data['summary'] = derive_summary(data, inventory, places_manifest, portraits_manifest)
         output = render_markdown(data)
-    except (OSError, ValueError, TypeError, KeyError) as error:
+        write_json_if_changed(PORTRAITS_MANIFEST_PATH, portraits_manifest)
+        write_json_if_changed(REGISTER_PATH, data)
+    except (OSError, ValueError, TypeError, KeyError, IndexError) as error:
         print('FAIL generate :: ' + str(error))
         return 1
     with MARKDOWN_PATH.open('w', encoding='utf-8', newline='') as handle:
         handle.write(output)
+    print('generated ' + str(PORTRAITS_MANIFEST_PATH))
+    print('generated ' + str(REGISTER_PATH))
     print('generated ' + str(MARKDOWN_PATH))
     print('lines: ' + str(len(output.splitlines())))
     return 0

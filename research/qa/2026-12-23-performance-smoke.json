@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-23T22:01:45.721Z",
+  "generatedAt": "2026-12-23T23:57:18.411Z",
   "provenance": {
-    "baselineGitHead": "eca2927957f263786293b36af80ffa75f33191c5",
+    "baselineGitHead": "2e24da7f3b1834cb56028d4c0b79af7148a47021",
     "workingTreeDirty": true,
     "measuredCode": "existing production dist/ served as-is by vite preview; dist not rebuilt by this script",
-    "telemetryLog": "/tmp/guerra-performance-smoke/telemetry-1337559.jsonl"
+    "telemetryLog": "/tmp/guerra-performance-smoke/telemetry-1773257.jsonl"
   },
   "method": {
     "server": "vite preview of the existing production dist/ bound to 127.0.0.1 port 0 (ephemeral), logLevel silent; browser and server always closed in finally",
@@ -106,16 +106,16 @@
         "sha256": "c5cbbf64513025bc0e3c86edb0aa1b8f999c4a86f1690d0ea0ac475855626247"
       },
       {
+        "file": "dist/assets/index-B6evGxBt.js",
+        "rawBytes": 2186004,
+        "gzipBytes": 638507,
+        "sha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7"
+      },
+      {
         "file": "dist/assets/index-BNj6Ys5i.css",
         "rawBytes": 135342,
         "gzipBytes": 23981,
         "sha256": "c4c6e01407314ef68b9ca1a7981c5bf941e8b43aca3d0279142e5d952a132120"
-      },
-      {
-        "file": "dist/assets/index-D6WdpU2P.js",
-        "rawBytes": 2181870,
-        "gzipBytes": 637539,
-        "sha256": "6c954f23da24625cc8bcf19363416a60e952efa41e95a893936f39c8a4564759"
       },
       {
         "file": "dist/assets/playfair-display-latin-700-normal-Bc_1Q1cG.woff",
@@ -168,8 +168,8 @@
       {
         "file": "dist/index.html",
         "rawBytes": 1102,
-        "gzipBytes": 516,
-        "sha256": "d3dc812c003e5c56f2390e4d0258b54c7f9647a2cc10a85297fd6c149841d802"
+        "gzipBytes": 514,
+        "sha256": "b6e834e4bd1e1f400b68fecc9bd355722e6af27e650bfd38244bf302e281c2cc"
       },
       {
         "file": "dist/places/bissau.jpg",
@@ -274,18 +274,6 @@
         "sha256": "78ced73dfea8969863703c398a324587ef96b8b8489f9996b81617f8f67d9a04"
       },
       {
-        "file": "dist/portraits/illus_caetano.svg",
-        "rawBytes": 28741,
-        "gzipBytes": 5678,
-        "sha256": "c7e5252567e5c06d683cae0ce3acfc304b29e1468c0bfa77492c85130821e631"
-      },
-      {
-        "file": "dist/portraits/illus_calvao.svg",
-        "rawBytes": 23671,
-        "gzipBytes": 5303,
-        "sha256": "e756873fbf481784c6df637b75b49634aaf2177069b752928cdcf26e2167a35d"
-      },
-      {
         "file": "dist/portraits/illus_cavaleiro.svg",
         "rawBytes": 29368,
         "gzipBytes": 6353,
@@ -302,12 +290,6 @@
         "rawBytes": 30526,
         "gzipBytes": 6556,
         "sha256": "4b31c43d7993ae3f99428fc4817a3d80372ded4a3e829c1abc2e20183cf9f45c"
-      },
-      {
-        "file": "dist/portraits/illus_deslandes.svg",
-        "rawBytes": 35661,
-        "gzipBytes": 6783,
-        "sha256": "ad5a9b4e02706c52e65709e512332bbe185f72889310703e8f897aefd91050a4"
       },
       {
         "file": "dist/portraits/illus_eanes.svg",
@@ -332,12 +314,6 @@
         "rawBytes": 28647,
         "gzipBytes": 5747,
         "sha256": "b039aa3aa96f014ec93d0f3b7e4ce8854e03503984d94d4b9567b9b06f19f547"
-      },
-      {
-        "file": "dist/portraits/illus_kaulza.svg",
-        "rawBytes": 30905,
-        "gzipBytes": 6625,
-        "sha256": "681b627dfcca2e75cdc366d602bb6bac1151b8b4fdb894ad79dbbbe71c082cb2"
       },
       {
         "file": "dist/portraits/illus_liborio.svg",
@@ -368,24 +344,6 @@
         "rawBytes": 26026,
         "gzipBytes": 5663,
         "sha256": "3ee8b591dc1f637a004003cd2af7c9cd3a339a89b3e2ee5ec33f65294aa1272e"
-      },
-      {
-        "file": "dist/portraits/illus_moniz.svg",
-        "rawBytes": 31913,
-        "gzipBytes": 6473,
-        "sha256": "10857fe0e6022bd279155dc0b344cda512b2aad58a7ab32cb59fa8a0dbbc0128"
-      },
-      {
-        "file": "dist/portraits/illus_nogueira.svg",
-        "rawBytes": 24259,
-        "gzipBytes": 5373,
-        "sha256": "7e4ca4f727813b3c32c2b4766ba4b6ba69d0582d89e65db67b8d5a077b28c273"
-      },
-      {
-        "file": "dist/portraits/illus_otelo.svg",
-        "rawBytes": 32565,
-        "gzipBytes": 6753,
-        "sha256": "2eddfb9dfa296e12cce00093868a818d2a8d193c227f68f278b608020f5623d9"
       },
       {
         "file": "dist/portraits/illus_padre.svg",
@@ -430,12 +388,6 @@
         "sha256": "0bd26f9e42e8ba63441d08e3720a5e1350b45508417634678e904426689778de"
       },
       {
-        "file": "dist/portraits/illus_soares.svg",
-        "rawBytes": 30000,
-        "gzipBytes": 6194,
-        "sha256": "7a2bedf93e621f2a5a40026408e1b91c8ec59e124566817aa64fa52fe045b348"
-      },
-      {
         "file": "dist/portraits/illus_spinola.svg",
         "rawBytes": 36121,
         "gzipBytes": 7174,
@@ -452,12 +404,6 @@
         "rawBytes": 28771,
         "gzipBytes": 5848,
         "sha256": "6ef480554ffe12c42dc95284f9703248d2a44403764aa93a65990fac5719389c"
-      },
-      {
-        "file": "dist/portraits/illus_vassalo.svg",
-        "rawBytes": 30583,
-        "gzipBytes": 6467,
-        "sha256": "1cf56582ce31c0fc6a66e6ec61f8d577a6d333bc88a414f91b16c6c3b705db5b"
       },
       {
         "file": "dist/portraits/kaulza.jpg",
@@ -527,69 +473,69 @@
       },
       {
         "file": "dist/third-party-notices.txt",
-        "rawBytes": 48035,
-        "gzipBytes": 16554,
-        "sha256": "476e0129931b9d23e026f9eff9746f799f3b867b2e381e501537f80f2edbf9bf"
+        "rawBytes": 48083,
+        "gzipBytes": 16567,
+        "sha256": "1aafadb4c8cc62bdcc9d2976c60bb24a69d5479afd63fafad324483751dca68a"
       }
     ],
     "bundleFiles": [
+      {
+        "file": "dist/assets/index-B6evGxBt.js",
+        "rawBytes": 2186004,
+        "gzipBytes": 638507,
+        "sha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7"
+      },
       {
         "file": "dist/assets/index-BNj6Ys5i.css",
         "rawBytes": 135342,
         "gzipBytes": 23981,
         "sha256": "c4c6e01407314ef68b9ca1a7981c5bf941e8b43aca3d0279142e5d952a132120"
-      },
-      {
-        "file": "dist/assets/index-D6WdpU2P.js",
-        "rawBytes": 2181870,
-        "gzipBytes": 637539,
-        "sha256": "6c954f23da24625cc8bcf19363416a60e952efa41e95a893936f39c8a4564759"
       }
     ],
-    "totalRawBytes": 2317212,
-    "totalGzipBytes": 661520,
-    "servedTotalRawBytes": 7452206,
-    "servedTotalGzipBytes": 4880675,
-    "manifestSha256": "027d7a56f03918791494c444fd6918ca87e7dad7add6825a4706365c1d5ee61c"
+    "totalRawBytes": 2321346,
+    "totalGzipBytes": 662488,
+    "servedTotalRawBytes": 7188090,
+    "servedTotalGzipBytes": 4826005,
+    "manifestSha256": "946c8c3002cef458b4194cf4ba29da01028bfa5e5a32c12c49dfa7fa1c0d6e87"
   },
   "coldStarts": [
     {
       "context": 1,
-      "ms": 255.43
+      "ms": 251.27
     },
     {
       "context": 2,
-      "ms": 234.78
+      "ms": 235.43
     },
     {
       "context": 3,
-      "ms": 239.38
+      "ms": 252.86
     }
   ],
   "actions": {
     "settingsOpen": [
       {
         "sample": 1,
-        "ms": 81.38
+        "ms": 65.29
       },
       {
         "sample": 2,
-        "ms": 7.97
+        "ms": 8.78
       },
       {
         "sample": 3,
-        "ms": 6.44
+        "ms": 10.32
       },
       {
         "sample": 4,
-        "ms": 12.22
+        "ms": 6.43
       },
       {
         "sample": 5,
-        "ms": 8.08
+        "ms": 7.49
       }
     ],
-    "startToPrologueMs": 16.66
+    "startToPrologueMs": 14.19
   },
   "consoleErrors": [],
   "limitations": [
@@ -611,15 +557,15 @@
     },
     "coldStart": {
       "count": 3,
-      "minMs": 234.78,
-      "maxMs": 255.43,
-      "meanMs": 243.1966666666667
+      "minMs": 235.43,
+      "maxMs": 252.86,
+      "meanMs": 246.52
     },
     "actionResponse": {
       "count": 6,
-      "minMs": 6.44,
-      "maxMs": 81.38,
-      "meanMs": 22.125
+      "minMs": 6.43,
+      "maxMs": 65.29,
+      "meanMs": 18.750000000000004
     },
     "consoleErrorCount": 0,
     "violations": []

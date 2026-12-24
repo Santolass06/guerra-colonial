@@ -1,5 +1,5 @@
 import type { Effect, GameState, Phase } from '../sim/types';
-import { coupRisk } from '../content/era1961/endings';
+import { coupRisk, type EndingId, type InterimId } from '../content/era1961/endings';
 
 export type CueId =
   | 'title'
@@ -153,6 +153,32 @@ export function cueAnchorForState(state: GameState): string {
   }
 }
 
+export function mountSfxForPhase(phase: Phase): readonly SfxId[] {
+  switch (phase) {
+    case 'prologue':
+    case 'briefing':
+      return ['paper'];
+    case 'report':
+    case 'epilogue':
+      return ['boom', 'paper'];
+    default:
+      return [];
+  }
+}
+
+export interface MountSfxDecision {
+  identity: string | null;
+  fire: readonly SfxId[];
+}
+
+export function decideMountSfx(previousIdentity: string | null, atMenu: boolean, state: GameState): MountSfxDecision {
+  const fire = mountSfxForPhase(state.phase);
+  if (atMenu || fire.length === 0) return { identity: null, fire: [] };
+  const identity = cueAnchorForState(state);
+  if (previousIdentity === identity) return { identity, fire: [] };
+  return { identity, fire };
+}
+
 export const SFX_MIN_INTERVAL_MS: Record<SfxId, number> = {
   click: 40,
   paper: 100,
@@ -205,6 +231,26 @@ export function sfxVariation(id: SfxId, triggerIndex: number): SfxVariation {
   return { ...SFX_VARIATION_STEPS[index] };
 }
 
+export const EPILOGUE_CUE_BY_ENDING = {
+  abril: 'epilogue-abertura',
+  acordo: 'epilogue-abertura',
+  democracia: 'epilogue-abertura',
+  punho: 'epilogue-punho',
+  junta: 'epilogue-golpe',
+  democracia1976: 'epilogue-abertura',
+  'republica-popular': 'epilogue-guerra',
+  'ordem-conservadora': 'epilogue-punho',
+  'guerra-civil': 'epilogue-guerra',
+  'presidencialismo-spinolista': 'epilogue-golpe',
+} satisfies Record<EndingId, CueId>;
+
+const INTERIM_EPILOGUE_CUE_ALIASES = {
+  golpe: 'epilogue-golpe',
+  abertura: 'epilogue-abertura',
+  punho: 'epilogue-punho',
+  guerra: 'epilogue-guerra',
+} satisfies Record<InterimId, CueId>;
+
 export function cueForPhase(phase: Phase, endingId: string | null): CueId {
   switch (phase) {
     case 'start':
@@ -222,22 +268,10 @@ export function cueForPhase(phase: Phase, endingId: string | null): CueId {
     case 'theatre':
       return 'theatre';
     case 'epilogue': {
-      const map: Record<string, CueId> = {
-        abril: 'epilogue-abertura',
-        acordo: 'epilogue-abertura',
-        democracia: 'epilogue-abertura',
-        punho: 'epilogue-punho',
-        junta: 'epilogue-golpe',
-        democracia1976: 'epilogue-abertura',
-        'republica-popular': 'epilogue-guerra',
-        'ordem-conservadora': 'epilogue-punho',
-        'guerra-civil': 'epilogue-guerra',
-        'presidencialismo-spinolista': 'epilogue-golpe',
-        abertura: 'epilogue-abertura',
-        golpe: 'epilogue-golpe',
-        guerra: 'epilogue-guerra',
-      };
-      return map[endingId ?? 'guerra'] ?? 'epilogue-guerra';
+      const id = endingId ?? 'guerra';
+      const byEnding: Record<string, CueId | undefined> = EPILOGUE_CUE_BY_ENDING;
+      const byInterim: Record<string, CueId | undefined> = INTERIM_EPILOGUE_CUE_ALIASES;
+      return byEnding[id] ?? byInterim[id] ?? 'epilogue-guerra';
     }
   }
 }

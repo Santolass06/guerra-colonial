@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_AUDIO_SETTINGS,
+  EPILOGUE_CUE_BY_ENDING,
   MASTER_LIMITER_SETTINGS,
   MUSIC_MAKEUP_GAIN,
   SFX_MIN_INTERVAL_MS,
@@ -16,8 +17,11 @@ import {
   sfxSuppressedInReducedMode,
   tensionAppliesToCue,
   tensionTier,
+  type CueId,
 } from '../src/audio/policy';
 import { createInitialState } from '../src/sim/engine';
+import type { EndingId, LegacyEndingId } from '../src/content/era1961/endings';
+import { PREC_ENDING_IDS } from '../src/content/era1974/endings';
 
 describe('audio policy', () => {
   it('maps every phase to a cue, including each epilogue', () => {
@@ -202,5 +206,50 @@ describe('audio policy', () => {
     const partial = normalizeAudioSettings({ music: 0.3 });
     expect(partial.music).toBe(0.3);
     expect(partial.master).toBe(DEFAULT_AUDIO_SETTINGS.master);
+  });
+
+  it('maps every real ending id to its intended epilogue cue, with aliases and fallbacks intact', () => {
+    const EXPECTED: Record<EndingId, CueId> = {
+      abril: 'epilogue-abertura',
+      acordo: 'epilogue-abertura',
+      democracia: 'epilogue-abertura',
+      punho: 'epilogue-punho',
+      junta: 'epilogue-golpe',
+      democracia1976: 'epilogue-abertura',
+      'republica-popular': 'epilogue-guerra',
+      'ordem-conservadora': 'epilogue-punho',
+      'guerra-civil': 'epilogue-guerra',
+      'presidencialismo-spinolista': 'epilogue-golpe',
+    };
+    const LEGACY_ENDING_IDS = ['abril', 'acordo', 'democracia', 'punho', 'junta'] as const;
+    type LegacyMissing = Exclude<LegacyEndingId, (typeof LEGACY_ENDING_IDS)[number]>;
+    const legacyListExhaustive: LegacyMissing extends never ? true : never = true;
+    expect(legacyListExhaustive).toBe(true);
+
+    const EPILOGUE_CUES: readonly CueId[] = [
+      'epilogue-abertura',
+      'epilogue-guerra',
+      'epilogue-punho',
+      'epilogue-golpe',
+    ];
+    const allReal: EndingId[] = [...LEGACY_ENDING_IDS, ...PREC_ENDING_IDS];
+    expect(LEGACY_ENDING_IDS).toHaveLength(5);
+    expect(PREC_ENDING_IDS).toHaveLength(5);
+    expect(new Set(allReal).size).toBe(10);
+
+    expect(Object.keys(EPILOGUE_CUE_BY_ENDING).sort()).toEqual([...allReal].sort());
+    for (const id of allReal) {
+      expect(EPILOGUE_CUES).toContain(EXPECTED[id]);
+      expect(EPILOGUE_CUE_BY_ENDING[id]).toBe(EXPECTED[id]);
+      expect(cueForPhase('epilogue', id), `cueForPhase epilogue ${id}`).toBe(EXPECTED[id]);
+      const state = { ...createInitialState(), phase: 'epilogue' as const, endingId: id };
+      expect(cueForState(state), `cueForState epilogue ${id}`).toBe(EXPECTED[id]);
+    }
+
+    expect(cueForPhase('epilogue', 'abertura')).toBe('epilogue-abertura');
+    expect(cueForPhase('epilogue', 'guerra')).toBe('epilogue-guerra');
+    expect(cueForPhase('epilogue', 'golpe')).toBe('epilogue-golpe');
+    expect(cueForPhase('epilogue', null)).toBe('epilogue-guerra');
+    expect(cueForPhase('epilogue', 'unknown-legacy-id')).toBe('epilogue-guerra');
   });
 });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { relative, resolve } from 'node:path';
 
 const root = process.cwd();
 const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
@@ -41,12 +42,28 @@ describe('desktop packaging (Tauri v2)', () => {
     expect(pkg.scripts['desktop:build']).toBe('cargo tauri build');
   });
 
-  it('keeps the document metadata aligned with the full 1961–1976 arc', () => {
+  it('keeps document metadata and platform evidence eligible for an atomic commit', () => {
     const html = read('index.html');
     expect(html).toContain('lang="pt-PT"');
     expect(html).toContain('1961–1976');
     expect(html).toContain('Quinto Império');
     expect(html).toContain('theme-color');
     expect(read('.gitignore')).toContain('src-tauri/target');
+    const tauri = JSON.parse(read('research/qa/2026-12-24-tauri-smoke.json'));
+    const firefox = JSON.parse(read('research/qa/2026-12-23-firefox-smoke.json'));
+    const evidence = [
+      ...tauri.artifacts.map((entry: { path: string }) => relative(root, entry.path)),
+      ...firefox.screenshots.map((shot: { path: string }) => shot.path),
+    ];
+    expect(evidence).toHaveLength(58);
+    expect(new Set(evidence).size).toBe(58);
+    for (const path of evidence) expect(existsSync(resolve(root, path)), `missing evidence ${path}`).toBe(true);
+    const ignored = spawnSync('git', ['check-ignore', '--stdin'], {
+      cwd: root,
+      input: evidence.join('\n') + '\n',
+      encoding: 'utf8',
+    });
+    expect(ignored.status, ignored.stdout || ignored.stderr).toBe(1);
+    expect(ignored.stdout).toBe('');
   });
 });

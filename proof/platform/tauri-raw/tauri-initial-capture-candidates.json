@@ -1,0 +1,102 @@
+{
+  "label": "initial",
+  "candidates": [
+    {
+      "capturedAt": "2026-12-24T00:40:45.275172+00:00",
+      "address": "0x561a2d92e620",
+      "pid": 1887792,
+      "class": "guerra-colonial",
+      "at": [
+        768,
+        1178
+      ],
+      "size": [
+        752,
+        838
+      ],
+      "sha256": "01bfea5edcf9af14bf77308bf22577226e0ac6d37cbbb28cc7da1bcc936a2fac",
+      "physicalDimensions": {
+        "width": 940,
+        "height": 947
+      }
+    },
+    {
+      "capturedAt": "2026-12-24T00:40:45.497595+00:00",
+      "address": "0x561a2d92e620",
+      "pid": 1887792,
+      "class": "guerra-colonial",
+      "at": [
+        768,
+        1178
+      ],
+      "size": [
+        752,
+        838
+      ],
+      "sha256": "b1e9b03d76d66badadeb2d68da219d4e0d8eacc5e115d17eb5c34ec29b1a0022",
+      "physicalDimensions": {
+        "width": 940,
+        "height": 947
+      }
+    },
+    {
+      "capturedAt": "2026-12-24T00:40:45.706470+00:00",
+      "address": "0x561a2d92e620",
+      "pid": 1887792,
+      "class": "guerra-colonial",
+      "at": [
+        768,
+        1178
+      ],
+      "size": [
+        752,
+        838
+      ],
+      "sha256": "b36c6fc454bd15515e65f80c4c538e4cc261098cd1ac188a5c7125c186d31b2f",
+      "physicalDimensions": {
+        "width": 940,
+        "height": 947
+      }
+    },
+    {
+      "capturedAt": "2026-12-24T00:40:45.915464+00:00",
+      "address": "0x561a2d92e620",
+      "pid": 1887792,
+      "class": "guerra-colonial",
+      "at": [
+        768,
+        1178
+      ],
+      "size": [
+        752,
+        838
+      ],
+      "sha256": "b36c6fc454bd15515e65f80c4c538e4cc261098cd1ac188a5c7125c186d31b2f",
+      "physicalDimensions": {
+        "width": 940,
+        "height": 947
+      }
+    },
+    {
+      "capturedAt": "2026-12-24T00:40:46.134140+00:00",
+      "address": "0x561a2d92e620",
+      "pid": 1887792,
+      "class": "guerra-colonial",
+      "at": [
+        768,
+        1178
+      ],
+      "size": [
+        752,
+        838
+      ],
+      "sha256": "b36c6fc454bd15515e65f80c4c538e4cc261098cd1ac188a5c7125c186d31b2f",
+      "physicalDimensions": {
+        "width": 940,
+        "height": 947
+      }
+    }
+  ],
+  "stableReads": 3,
+  "previousPhaseHashRejected": null
+}

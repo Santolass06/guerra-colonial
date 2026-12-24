@@ -1,0 +1,20 @@
+{
+  "phase": "b",
+  "pid": 1888279,
+  "pgid": 1888279,
+  "launchedAt": "2026-12-24T00:40:54.956342+00:00",
+  "identity": {
+    "pid": 1888279,
+    "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+    "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+    "procStartTimeTicks": "7798102",
+    "selectedEnvironment": {
+      "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
+      "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
+      "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
+      "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+    }
+  },
+  "stdoutPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-stdout.log",
+  "stderrPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-stderr.log"
+}

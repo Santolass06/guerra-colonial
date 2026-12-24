@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-12-24T00:40:45.187486+00:00",
+  "command": "hyprctl layers -j",
+  "filter": "namespace omarchy-notifications only",
+  "layers": [
+    {
+      "address": "0x561a2db509e0",
+      "x": 962,
+      "y": 1152,
+      "w": 574,
+      "h": 864,
+      "alpha": 1,
+      "namespace": "omarchy-notifications",
+      "pid": 1736
+    }
+  ],
+  "purpose": "documents the unrelated external overlay; no top-strip capture or interaction is performed"
+}

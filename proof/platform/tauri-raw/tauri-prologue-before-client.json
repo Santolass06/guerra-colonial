@@ -1,0 +1,126 @@
+{
+  "capturedAt": "2026-12-24T00:40:46.949300+00:00",
+  "command": "hyprctl clients -j + hyprctl monitors -j",
+  "filter": "exact PID and class guerra-colonial; exact monitor id only",
+  "client": {
+    "address": "0x561a2d92e620",
+    "mapped": true,
+    "hidden": false,
+    "visible": true,
+    "acceptsInput": true,
+    "at": [
+      768,
+      1178
+    ],
+    "size": [
+      752,
+      838
+    ],
+    "workspace": {
+      "address": "1",
+      "id": 1,
+      "type": "normal",
+      "name": "1"
+    },
+    "floating": false,
+    "monitor": 0,
+    "class": "guerra-colonial",
+    "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+    "initialClass": "guerra-colonial",
+    "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+    "pid": 1887792,
+    "xwayland": false,
+    "pinned": false,
+    "pinFullscreened": false,
+    "fullscreen": 0,
+    "fullscreenClient": 0,
+    "fullscreenHandler": "scrolling",
+    "allowedOverFullscreen": true,
+    "grouped": [],
+    "tags": [
+      "omarchy-titlebar*"
+    ],
+    "swallowing": "0x0",
+    "focusHistoryID": 0,
+    "inhibitingIdle": false,
+    "xdgTag": "",
+    "xdgDescription": "",
+    "contentType": "none",
+    "tearingHint": false,
+    "stableId": "1800011d"
+  },
+  "monitor": {
+    "id": 0,
+    "name": "eDP-1",
+    "description": "AU Optronics 0x5799",
+    "make": "AU Optronics",
+    "model": "0x5799",
+    "serial": "",
+    "width": 1920,
+    "height": 1080,
+    "physicalWidth": 340,
+    "physicalHeight": 190,
+    "refreshRate": 60.056,
+    "x": 0,
+    "y": 1152,
+    "activeWorkspace": {
+      "address": "1",
+      "id": 1,
+      "type": "normal",
+      "name": "1"
+    },
+    "specialWorkspace": {
+      "address": "",
+      "type": "",
+      "name": ""
+    },
+    "reserved": [
+      0,
+      26,
+      0,
+      0
+    ],
+    "scale": 1.25,
+    "transform": 0,
+    "focused": true,
+    "dpmsStatus": true,
+    "vrr": false,
+    "solitary": "0",
+    "solitaryBlockedBy": [
+      "WINDOWED",
+      "CANDIDATE"
+    ],
+    "activelyTearing": false,
+    "tearingBlockedBy": [
+      "NOT_TORN",
+      "USER",
+      "CANDIDATE",
+      "HW_CURSOR"
+    ],
+    "directScanoutTo": "0",
+    "directScanoutBlockedBy": [
+      "USER",
+      "CANDIDATE"
+    ],
+    "disabled": false,
+    "currentFormat": "XRGB8888",
+    "mirrorOf": "none",
+    "availableModes": [
+      "1920x1080@60.06Hz",
+      "1920x1080@40.04Hz"
+    ],
+    "colorManagementPreset": "srgb",
+    "sdrBrightness": 1,
+    "sdrSaturation": 1,
+    "sdrMinLuminance": 0.2,
+    "sdrMaxLuminance": 80,
+    "hardwareCursorsInUse": true,
+    "hardwareDetails": {
+      "backend": "drm",
+      "hdr": false,
+      "chroma": true,
+      "bt2020": false,
+      "vrrCapable": false
+    }
+  }
+}

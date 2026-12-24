@@ -1,0 +1,827 @@
+{
+  "generatedAt": "2026-12-24T00:30:04.407Z",
+  "kind": "headless-firefox-webdriver-bidi-smoke",
+  "ok": true,
+  "evidenceClass": "automated-qa",
+  "humanPlaytestEvidence": false,
+  "gates": {
+    "noFatal": true,
+    "exactCheckCoverage": true,
+    "noConsoleErrors": true,
+    "screenshotsOk": true,
+    "screenshotsBoundToDistAndPhase": true,
+    "capabilitiesProveFirefoxHeadless": true,
+    "telemetryBuildDisabled": true,
+    "distIdentityStable": true,
+    "processesStopped": true,
+    "runDirRemoved": true,
+    "cleanupComplete": true
+  },
+  "telemetryBuild": {
+    "method": "static production-bundle evidence: compiled VITE_TELEMETRY value and enable comparison; runtime VITE_* environment is not build evidence",
+    "compiledValue": "0",
+    "bundleDisabled": true,
+    "productionDevTrue": false,
+    "match": {
+      "bundlePath": "assets/index-B6evGxBt.js",
+      "bundleSha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7",
+      "compiledZero": true,
+      "compiledOne": false,
+      "enableComparisonPresent": true,
+      "productionDevTrue": false,
+      "snippet": "\",className:\"btn-primary btn-large\",onClick:n,\"data-action\":\"next-turn\",children:w})})]})}const K9={VITE_TELEMETRY:\"0\"},M1=\"quinto-imperio-dev-telemetry-session\";function eC(o,s){return!s||!o?!1:o.VITE_TELEMETRY===\"1\"}const aC=K9,vc=eC(aC,typeof window<\"u\"&&typeof fetch==\"function\");let jr=\"\",k0=0,Xt=[],_r=null,Nh=!1;function k1(){try{if(typeof crypto<\"u\"&&typeof crypto.randomUUID==\"function\")return crypto.randomUUID()}catch{}return`s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`}function yc",
+      "snippetSha256": "cc8bd58595fce3479cdd4e89c7fb8551ef20646fe5c14295a44b45b8b26db6a0"
+    },
+    "candidates": [
+      {
+        "bundlePath": "assets/index-B6evGxBt.js",
+        "bundleSha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7",
+        "compiledZero": true,
+        "compiledOne": false,
+        "enableComparisonPresent": true,
+        "productionDevTrue": false,
+        "snippet": "\",className:\"btn-primary btn-large\",onClick:n,\"data-action\":\"next-turn\",children:w})})]})}const K9={VITE_TELEMETRY:\"0\"},M1=\"quinto-imperio-dev-telemetry-session\";function eC(o,s){return!s||!o?!1:o.VITE_TELEMETRY===\"1\"}const aC=K9,vc=eC(aC,typeof window<\"u\"&&typeof fetch==\"function\");let jr=\"\",k0=0,Xt=[],_r=null,Nh=!1;function k1(){try{if(typeof crypto<\"u\"&&typeof crypto.randomUUID==\"function\")return crypto.randomUUID()}catch{}return`s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`}function yc",
+        "snippetSha256": "cc8bd58595fce3479cdd4e89c7fb8551ef20646fe5c14295a44b45b8b26db6a0"
+      }
+    ]
+  },
+  "scope": "QA-only smoke of the existing production dist in headless Firefox driven over WebDriver BiDi; no product code changed, dist not rebuilt",
+  "environment": {
+    "firefoxBinary": "/usr/bin/firefox",
+    "firefoxVersion": "Mozilla Firefox 162.0.2",
+    "browserName": "firefox",
+    "browserVersion": "162.0.2",
+    "headless": true,
+    "capabilities": {
+      "acceptInsecureCerts": false,
+      "browserName": "firefox",
+      "browserVersion": "162.0.2",
+      "platformName": "linux",
+      "setWindowRect": true,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0",
+      "moz:buildID": "20261218144139",
+      "moz:headless": true,
+      "moz:platformVersion": "7.3.10-5-omarchy",
+      "moz:shutdownTimeout": 73000
+    },
+    "node": "v26.14.0",
+    "platform": "linux x64",
+    "viewportRequested": {
+      "width": 1440,
+      "height": 900
+    },
+    "viewportActual": {
+      "innerWidth": 1440,
+      "innerHeight": 814
+    },
+    "dist": {
+      "algorithm": "SHA-256 over sorted relative path NUL byte length NUL file SHA-256 hex newline for every dist file",
+      "fileCount": 74,
+      "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "files": [
+        {
+          "path": "assets/barlow-condensed-latin-500-normal-BgYH2mbd.woff2",
+          "bytes": 21424,
+          "sha256": "460f141ec8f6c9a1516bfd2bd9fe71656246d7a9d04a0955faf53158d8970c4c"
+        },
+        {
+          "path": "assets/barlow-condensed-latin-500-normal-HIEiP5Ov.woff",
+          "bytes": 18600,
+          "sha256": "a5c197a36d650b8bd6b153976aeb31f1ddd9e75f75e4165a6f3eb1e25f50ada6"
+        },
+        {
+          "path": "assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff",
+          "bytes": 18892,
+          "sha256": "02e9d2ca2e9af5d8dbdfd30c4a5aa59632205901e9045140b559a44d361d8a46"
+        },
+        {
+          "path": "assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2",
+          "bytes": 22308,
+          "sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66"
+        },
+        {
+          "path": "assets/eb-garamond-latin-400-italic-CDFyLPXJ.woff",
+          "bytes": 30864,
+          "sha256": "ee21466cc9fc9b46c76ccd9dc92eb23cfe91c39f1d625a60a894c8037ca657fb"
+        },
+        {
+          "path": "assets/eb-garamond-latin-400-italic-DSEbMgZu.woff2",
+          "bytes": 25388,
+          "sha256": "fc5851c4466e73bec048bb62d65f8abadf70d602816687e6d364214e35fa8abb"
+        },
+        {
+          "path": "assets/eb-garamond-latin-400-normal-BCNrxLz_.woff2",
+          "bytes": 23820,
+          "sha256": "912929dba0faab5e151849ea5e988adba3080ad6d2bcc4dbff27aa427896498d"
+        },
+        {
+          "path": "assets/eb-garamond-latin-400-normal-maQnHeKB.woff",
+          "bytes": 28608,
+          "sha256": "4667d9135a659b8fae5b5d74eac679150d12dd0e72196fc120f94c0d676568c5"
+        },
+        {
+          "path": "assets/eb-garamond-latin-600-normal-DHwxsLHv.woff2",
+          "bytes": 25348,
+          "sha256": "6a195b7e4f518d53813581f415d7956e02049dd2762b4b9a3af80d56b4257e28"
+        },
+        {
+          "path": "assets/eb-garamond-latin-600-normal-xCe6GkOx.woff",
+          "bytes": 30400,
+          "sha256": "f13dee5df7bc1212dd8d9229d0cceb6ba93ff4d51f9d52d8d791c02bfa9d3aba"
+        },
+        {
+          "path": "assets/eb-garamond-latin-700-normal-D7LhwqnD.woff2",
+          "bytes": 25292,
+          "sha256": "ae7cef029eea959654a474fbcaa2c202f205abfca29caaef62e9a0019c3c8370"
+        },
+        {
+          "path": "assets/eb-garamond-latin-700-normal-DcHu0PDI.woff",
+          "bytes": 30100,
+          "sha256": "c5cbbf64513025bc0e3c86edb0aa1b8f999c4a86f1690d0ea0ac475855626247"
+        },
+        {
+          "path": "assets/index-B6evGxBt.js",
+          "bytes": 2186004,
+          "sha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7"
+        },
+        {
+          "path": "assets/index-BNj6Ys5i.css",
+          "bytes": 135342,
+          "sha256": "c4c6e01407314ef68b9ca1a7981c5bf941e8b43aca3d0279142e5d952a132120"
+        },
+        {
+          "path": "assets/playfair-display-latin-700-normal-Bc_1Q1cG.woff",
+          "bytes": 28296,
+          "sha256": "648a046ddf99139a09b0ef25eb21890ea95c6323eead5285fdb4c9797a0bfc18"
+        },
+        {
+          "path": "assets/playfair-display-latin-700-normal-CuDiGg7c.woff2",
+          "bytes": 23224,
+          "sha256": "28453852ea165c47b5a941be00e418402e1407002ed87507f062a1e316328fe6"
+        },
+        {
+          "path": "assets/playfair-display-latin-900-normal-DypQvTWf.woff",
+          "bytes": 27396,
+          "sha256": "edf03b449abed72765d03468112a7e4f742fa407ee058226b21acf9d2c588f60"
+        },
+        {
+          "path": "assets/playfair-display-latin-900-normal-oSb7_CWx.woff2",
+          "bytes": 22372,
+          "sha256": "2772c56b28bec10f310634732b0554dd6cced8ad0f723bbdf73f6abc53829ad0"
+        },
+        {
+          "path": "assets/social-preview-CQK4HlfA.png",
+          "bytes": 439320,
+          "sha256": "dca54665d8f9096435fa3e8f511fbd06f07cc5ccbd31fe55fbff22714ff91500"
+        },
+        {
+          "path": "assets/special-elite-latin-400-normal-BtSRmyJ6.woff",
+          "bytes": 63412,
+          "sha256": "7df45f6160a8637988d6a8d436cce60d8a88c821a8a33b728c6f8eb468949cef"
+        },
+        {
+          "path": "assets/special-elite-latin-400-normal-YjDd9tmf.woff2",
+          "bytes": 53296,
+          "sha256": "770493d84cbb753cd0573d0f014550583138f40469d137e310d239593a1949d8"
+        },
+        {
+          "path": "favicon.svg",
+          "bytes": 437,
+          "sha256": "2ae5db07d6f6a8d40e1d0487ca17970f799ca68d4a44859675dbceb8ef03d296"
+        },
+        {
+          "path": "index.html",
+          "bytes": 1102,
+          "sha256": "b6e834e4bd1e1f400b68fecc9bd355722e6af27e650bfd38244bf302e281c2cc"
+        },
+        {
+          "path": "places/bissau.jpg",
+          "bytes": 138493,
+          "sha256": "e28c343846c26fff8c773ce369676b8fa14a7491f45ce2def906493cd00c972b"
+        },
+        {
+          "path": "places/goa.jpg",
+          "bytes": 161353,
+          "sha256": "7afffd30e52ac50ed1325e909d03e0f6278be087efe936c1c4721fdef5442b40"
+        },
+        {
+          "path": "places/lisboa.jpg",
+          "bytes": 255970,
+          "sha256": "78e8b8540054259cacf80237977debcfca425b75324441d738170ebe08b3f157"
+        },
+        {
+          "path": "places/luanda.jpg",
+          "bytes": 178323,
+          "sha256": "8a6ce049381cbfe26385beb90a177d7ab5b26c2af467b1b4b8690e5040a98773"
+        },
+        {
+          "path": "places/maputo.jpg",
+          "bytes": 148344,
+          "sha256": "0425399e88c9296200b9f998978266e3ed3c62f81f886aaee0670ab5173f2bc1"
+        },
+        {
+          "path": "places/pide-carimbo.png",
+          "bytes": 320155,
+          "sha256": "f29182d767a2f792be611536cb159696c437dee4f311ff8b337d26ca951188e3"
+        },
+        {
+          "path": "portraits/cabral.jpg",
+          "bytes": 98926,
+          "sha256": "6572866d5a244430bcb63a6589262c3c0ef97140509e2b196e39960998f02c27"
+        },
+        {
+          "path": "portraits/caetano.jpg",
+          "bytes": 93545,
+          "sha256": "69d86c69863673bae50c3625746c4771bb8c1464b14384e1b9c7a53114c48e48"
+        },
+        {
+          "path": "portraits/calvao.jpg",
+          "bytes": 59597,
+          "sha256": "9a44764c72df1e64c2924aa3ab88b38e16e31eacb4f2582ba81814b3569b0051"
+        },
+        {
+          "path": "portraits/delgado.jpg",
+          "bytes": 67699,
+          "sha256": "fbe68b1fe12b868806e126461be182e7b8d0867c5410151bc99f752830b2ab6d"
+        },
+        {
+          "path": "portraits/deslandes.jpg",
+          "bytes": 94655,
+          "sha256": "e14c6de28852ffecdeda5aea34b1f6199b0408e38f04bb3d25595117a6542430"
+        },
+        {
+          "path": "portraits/galvao.jpg",
+          "bytes": 166504,
+          "sha256": "afefd93a28013c810b3894d622a53a335cf762356dbd5cc125ec3d102b00ff90"
+        },
+        {
+          "path": "portraits/illus_aida.svg",
+          "bytes": 24461,
+          "sha256": "0e147a74ce1c649cc5106d5bba66b28e984e045c77c574faab4ca201cd1d8af4"
+        },
+        {
+          "path": "portraits/illus_aide.svg",
+          "bytes": 23943,
+          "sha256": "576e442b8782178cf41e4ab2ab74f8d1aa6cf3317afbd11639823b481f3ab52c"
+        },
+        {
+          "path": "portraits/illus_almeida.svg",
+          "bytes": 25628,
+          "sha256": "9354ca9c6197558de5430b9ab2e5a0303d8353c0d95a679127d552ab8d17f85d"
+        },
+        {
+          "path": "portraits/illus_amelia.svg",
+          "bytes": 26310,
+          "sha256": "695db2bdbef9dd19e29ec0e38378cac15afd82e9e09b797270056d5bb3815f80"
+        },
+        {
+          "path": "portraits/illus_anacleto.svg",
+          "bytes": 28873,
+          "sha256": "78ced73dfea8969863703c398a324587ef96b8b8489f9996b81617f8f67d9a04"
+        },
+        {
+          "path": "portraits/illus_cavaleiro.svg",
+          "bytes": 29368,
+          "sha256": "ce5d137dff70379c5ce28951213bd013726c9b7aa9bf6899662e13818962c854"
+        },
+        {
+          "path": "portraits/illus_colonos.svg",
+          "bytes": 58154,
+          "sha256": "0bca4f25ce1ce42acc7f39856382572b20292b89fb5d85d5e1240b00f3ce0a62"
+        },
+        {
+          "path": "portraits/illus_costagomes.svg",
+          "bytes": 30526,
+          "sha256": "4b31c43d7993ae3f99428fc4817a3d80372ded4a3e829c1abc2e20183cf9f45c"
+        },
+        {
+          "path": "portraits/illus_eanes.svg",
+          "bytes": 29365,
+          "sha256": "1e7a1fb85e9622e2432f7a84bf6060fd2775449db98491a4d6a4b8c4afa4b4b1"
+        },
+        {
+          "path": "portraits/illus_emilia.svg",
+          "bytes": 32889,
+          "sha256": "2ab94e9044808a565d114faacd8be37487992de0db44c5ebad6832c78ea474e6"
+        },
+        {
+          "path": "portraits/illus_goncalves.svg",
+          "bytes": 31303,
+          "sha256": "cda3d1e517a0d0058d4e75337d8cb1a19d52fec48b601be825aa3e7d1cecac2a"
+        },
+        {
+          "path": "portraits/illus_guedes.svg",
+          "bytes": 28647,
+          "sha256": "b039aa3aa96f014ec93d0f3b7e4ce8854e03503984d94d4b9567b9b06f19f547"
+        },
+        {
+          "path": "portraits/illus_liborio.svg",
+          "bytes": 31888,
+          "sha256": "4a16d7acb2cc2242ece1d8e4fc58be71c8cddd89f72790e75e60b32bb2d6ec9d"
+        },
+        {
+          "path": "portraits/illus_lobo.svg",
+          "bytes": 24295,
+          "sha256": "4cb095c4cc95f5e2d8417e2f818925cc394b29d284fa87d2b7f4ea507aa051da"
+        },
+        {
+          "path": "portraits/illus_lopesalves.svg",
+          "bytes": 31705,
+          "sha256": "1517e6b65492218f1d494f3c70b82ca0b5e52e663f232d5d962c2c3e4f8abba8"
+        },
+        {
+          "path": "portraits/illus_mbala.svg",
+          "bytes": 24675,
+          "sha256": "0b4178d9d735affde36b986ff56a753ebcd62b7c817bd9939c1d7c97febfcb54"
+        },
+        {
+          "path": "portraits/illus_mendes.svg",
+          "bytes": 26026,
+          "sha256": "3ee8b591dc1f637a004003cd2af7c9cd3a339a89b3e2ee5ec33f65294aa1272e"
+        },
+        {
+          "path": "portraits/illus_padre.svg",
+          "bytes": 23366,
+          "sha256": "c0f50e61d5c8c5b6b50f564ce3d1153472fc5a8785be2f4a2a0ce5d7729e7f2a"
+        },
+        {
+          "path": "portraits/illus_rebelo.svg",
+          "bytes": 39359,
+          "sha256": "72bf803831d1412ab1a112ec38aeb171c0f03491e7bff2e97ccd90a2855d9005"
+        },
+        {
+          "path": "portraits/illus_rebocho.svg",
+          "bytes": 31726,
+          "sha256": "f6b01cbe62b59e64fbd3b299772bb86cec53ced12bfa60de51a1a6fe08dd3017"
+        },
+        {
+          "path": "portraits/illus_retornados.svg",
+          "bytes": 53702,
+          "sha256": "5ef48d29cdfd29916f9c34e1a13e7ae88a06f5c486ea6302f987627fde6a010c"
+        },
+        {
+          "path": "portraits/illus_schulz.svg",
+          "bytes": 32205,
+          "sha256": "97dde35c6193eb469160c86fea46185b6899dde0f8bd79327fe1dc8102ea203d"
+        },
+        {
+          "path": "portraits/illus_secretary.svg",
+          "bytes": 28507,
+          "sha256": "09a545412d7cd4661f0a659f4008c5496cba3d1394cfcd7c34c259fe4d2a4248"
+        },
+        {
+          "path": "portraits/illus_silvino.svg",
+          "bytes": 31443,
+          "sha256": "0bd26f9e42e8ba63441d08e3720a5e1350b45508417634678e904426689778de"
+        },
+        {
+          "path": "portraits/illus_spinola.svg",
+          "bytes": 36121,
+          "sha256": "9326389a274aa3e68121f6ce36d98cf2191bbdf493229928bdbee6350a8e9667"
+        },
+        {
+          "path": "portraits/illus_tavares.svg",
+          "bytes": 24346,
+          "sha256": "5f87a6177dbc0504a30e8e88bdc293d5ec2ad89625d5828a0ee2519972adf383"
+        },
+        {
+          "path": "portraits/illus_vasco.svg",
+          "bytes": 28771,
+          "sha256": "6ef480554ffe12c42dc95284f9703248d2a44403764aa93a65990fac5719389c"
+        },
+        {
+          "path": "portraits/kaulza.jpg",
+          "bytes": 75518,
+          "sha256": "926c116940e4fbbc6d1a07dcdb9eb5aa6adfeeead8660fd975be0b5b4554befb"
+        },
+        {
+          "path": "portraits/moniz.jpg",
+          "bytes": 134116,
+          "sha256": "a8f292ad23c4e535e8d6f65a3ec25001a79d06bfd6be13c6cd1d85c9cbd7daa7"
+        },
+        {
+          "path": "portraits/moreira.jpg",
+          "bytes": 100363,
+          "sha256": "2bba3355a46294d6fb5a01b9a3ee9dd9c7d33254fdfa8d30abc4ec8cb1c11030"
+        },
+        {
+          "path": "portraits/neto.jpg",
+          "bytes": 168521,
+          "sha256": "1ec1560682787a373d14948bed8497e4acf6f109c3fb539131af22395c0478ff"
+        },
+        {
+          "path": "portraits/nogueira.jpg",
+          "bytes": 92300,
+          "sha256": "fa70d39a5c88eea1cba5091cdc51ee41bbb7e25e76de7561e9ff048317fa3855"
+        },
+        {
+          "path": "portraits/otelo.jpg",
+          "bytes": 74295,
+          "sha256": "b13c4a468e3b2ba3adece417a2466b48939b8cea32055ea9c4251f4a54904f70"
+        },
+        {
+          "path": "portraits/roberto.jpg",
+          "bytes": 122248,
+          "sha256": "f6af65d2b18cced66cb7a1106aac26f9869b9e8243c8d6f7cf234dab7577e6ba"
+        },
+        {
+          "path": "portraits/salazar.jpg",
+          "bytes": 56421,
+          "sha256": "638d9338ed36bbfdfd8c5ff3a99cecbefad449c58f22906148453f58891685ce"
+        },
+        {
+          "path": "portraits/soares.jpg",
+          "bytes": 79517,
+          "sha256": "5a0d9f5bfee76c1b4e1c13a28a9bf3a9183dd8d7c8dc7143e027a5f2169777f6"
+        },
+        {
+          "path": "portraits/tomas.jpg",
+          "bytes": 95818,
+          "sha256": "0f64762c0308b8c2095d86558c6810a35757104eccbbab8f88c2ead013504923"
+        },
+        {
+          "path": "portraits/vassalo.jpg",
+          "bytes": 238479,
+          "sha256": "fff08f3cc12543cab7716cbe143315b40461b367bf2e32abd7174a22fac011c3"
+        },
+        {
+          "path": "third-party-notices.txt",
+          "bytes": 48083,
+          "sha256": "1aafadb4c8cc62bdcc9d2976c60bb24a69d5479afd63fafad324483751dca68a"
+        }
+      ],
+      "afterFileCount": 74,
+      "afterSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "unchangedAfterRun": true
+    }
+  },
+  "server": {
+    "baseUrl": "http://127.0.0.1:34865/",
+    "boundPort": 34865,
+    "bindRequested": "127.0.0.1 port 0 (ephemeral)",
+    "telemetryLogIsolation": "TELEMETRY_LOG points into the owned run directory; runtime VITE_* values are not used as build evidence"
+  },
+  "bidi": {
+    "url": "ws://127.0.0.1:40761/session",
+    "sessionPath": "/session"
+  },
+  "method": {
+    "patience": "one shared patience of 120000 ms across startup and all condition polling, with 100 ms between condition reads; bounded process-termination backstops (8 s SIGTERM grace, then 5 s SIGKILL wait) apply only to stopping owned processes; no fixed-delay assertions — every assertion follows a fresh condition read",
+    "startup": "event-driven parsing of vite preview output for the bound http://127.0.0.1:<port>/ URL and of firefox output for the WebDriver BiDi listening ws:// URL; both bind port 0, never a fixed port",
+    "driving": "all interactions are real page DOM reads and clicks via script.evaluate in the browsing context; a fresh semantic read is taken immediately before each assertion and actual values are recorded",
+    "dist": "every dist file is hashed before the run with sorted relative path/byte length/file SHA-256 manifest coverage; the complete manifest is recomputed after owned processes stop and must be byte-identical",
+    "captures": "each PNG records capture time, the before-run dist manifest SHA-256 and a fresh semantic phase binding read immediately before capture; nonempty bytes alone never pass the capture check",
+    "beats": "on the restored scene the next-beat button ([data-action=\"next-beat\"]) is clicked through real DOM until the choices render, so the scene portrait is visible for the image check",
+    "images": "visible means non-empty getClientRects and computed visibility/display not hidden; visible images are condition-polled until complete with naturalWidth > 0 under a bounded sub-deadline (max 15000 ms) inside the shared patience, then a fresh read is asserted; every visible img must be complete with naturalWidth > 0 and at least one visible image is required",
+    "overflow": "no horizontal overflow means document.documentElement.scrollWidth <= clientWidth + 1",
+    "console": "log.entryAdded is subscribed before navigation; any error-level entry fails the run; a console.warn probe proves the subscription is live",
+    "cleanup": "only the owned firefox/vite process groups are signalled (SIGTERM, then SIGKILL after a bounded grace) and awaited; the WebSocket/session is closed; structured cleanup status, not the human-readable strings, gates the exit code; a still-running child has its stdio destroyed and is unreferenced so the process still exits nonzero, and the exit backstop SIGKILLs any lingering owned group; only the owned mkdtemp run directory is removed",
+    "telemetry": "the actual gate is static production-bundle evidence: compiled VITE_TELEMETRY=\"0\", the enable comparison and no compiled DEV=true; runtime VITE_* environment is not treated as build evidence. Telemetry file existence, byte length, row count and SHA-256 are captured after owned processes stop and BEFORE run-directory removal as sink corroboration, never as post-delete or build-time proof"
+  },
+  "checks": [
+    {
+      "name": "dist.manifestRecorded",
+      "ok": true,
+      "values": {
+        "algorithm": "SHA-256 over sorted relative path NUL byte length NUL file SHA-256 hex newline for every dist file",
+        "fileCount": 74,
+        "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+      }
+    },
+    {
+      "name": "telemetry.buildDisabled",
+      "ok": true,
+      "values": {
+        "method": "static production-bundle evidence: compiled VITE_TELEMETRY value and enable comparison; runtime VITE_* environment is not build evidence",
+        "compiledValue": "0",
+        "bundleDisabled": true,
+        "productionDevTrue": false,
+        "match": {
+          "bundlePath": "assets/index-B6evGxBt.js",
+          "bundleSha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7",
+          "compiledZero": true,
+          "compiledOne": false,
+          "enableComparisonPresent": true,
+          "productionDevTrue": false,
+          "snippet": "\",className:\"btn-primary btn-large\",onClick:n,\"data-action\":\"next-turn\",children:w})})]})}const K9={VITE_TELEMETRY:\"0\"},M1=\"quinto-imperio-dev-telemetry-session\";function eC(o,s){return!s||!o?!1:o.VITE_TELEMETRY===\"1\"}const aC=K9,vc=eC(aC,typeof window<\"u\"&&typeof fetch==\"function\");let jr=\"\",k0=0,Xt=[],_r=null,Nh=!1;function k1(){try{if(typeof crypto<\"u\"&&typeof crypto.randomUUID==\"function\")return crypto.randomUUID()}catch{}return`s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`}function yc",
+          "snippetSha256": "cc8bd58595fce3479cdd4e89c7fb8551ef20646fe5c14295a44b45b8b26db6a0"
+        },
+        "candidates": [
+          {
+            "bundlePath": "assets/index-B6evGxBt.js",
+            "bundleSha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7",
+            "compiledZero": true,
+            "compiledOne": false,
+            "enableComparisonPresent": true,
+            "productionDevTrue": false,
+            "snippet": "\",className:\"btn-primary btn-large\",onClick:n,\"data-action\":\"next-turn\",children:w})})]})}const K9={VITE_TELEMETRY:\"0\"},M1=\"quinto-imperio-dev-telemetry-session\";function eC(o,s){return!s||!o?!1:o.VITE_TELEMETRY===\"1\"}const aC=K9,vc=eC(aC,typeof window<\"u\"&&typeof fetch==\"function\");let jr=\"\",k0=0,Xt=[],_r=null,Nh=!1;function k1(){try{if(typeof crypto<\"u\"&&typeof crypto.randomUUID==\"function\")return crypto.randomUUID()}catch{}return`s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`}function yc",
+            "snippetSha256": "cc8bd58595fce3479cdd4e89c7fb8551ef20646fe5c14295a44b45b8b26db6a0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "protocol.logSubscriptionActive",
+      "ok": true,
+      "values": {
+        "probeText": "firefox-smoke-log-subscription-probe",
+        "observed": true
+      }
+    },
+    {
+      "name": "start.brandAndTitle",
+      "ok": true,
+      "values": {
+        "brandTitle": "Quinto Império",
+        "kicker": "Livros I–VI · 1961–1976",
+        "subtitle": "História de Semi-Ficção Portuguesa",
+        "documentTitle": "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa.",
+        "documentLang": "pt-PT",
+        "novoGovernoButton": true,
+        "continuarButton": false
+      }
+    },
+    {
+      "name": "start.noHorizontalOverflow",
+      "ok": true,
+      "values": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "innerWidth": 1440
+      }
+    },
+    {
+      "name": "start.screenshotCaptured",
+      "ok": true,
+      "values": {
+        "path": "proof/platform/firefox-start.png",
+        "bytes": 351981,
+        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+        "phaseBinding": {
+          "phase": "start",
+          "startScreen": true,
+          "brandTitle": "Quinto Império",
+          "documentTitle": "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+        }
+      }
+    },
+    {
+      "name": "prologue.reached",
+      "ok": true,
+      "values": {
+        "letterTitle": "Ao Senhor Presidente do Conselho",
+        "documentTitle": "Quinto Império — Prólogo. Carta de abertura do gabinete.",
+        "abrirGabineteButton": true
+      }
+    },
+    {
+      "name": "prologue.screenshotCaptured",
+      "ok": true,
+      "values": {
+        "path": "proof/platform/firefox-prologue.png",
+        "bytes": 196528,
+        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+        "phaseBinding": {
+          "phase": "prologue",
+          "prologue": true,
+          "letterTitle": "Ao Senhor Presidente do Conselho",
+          "abrirGabinete": true,
+          "documentTitle": "Quinto Império — Prólogo. Carta de abertura do gabinete."
+        }
+      }
+    },
+    {
+      "name": "scene.reached",
+      "ok": true,
+      "values": {
+        "sceneTitle": "O paquete desaparecido",
+        "documentTitle": "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961.",
+        "appClass": "app app-scene"
+      }
+    },
+    {
+      "name": "scene.campaignSaveExists",
+      "ok": true,
+      "values": {
+        "key": "guerra-colonial-save-v1",
+        "present": true,
+        "backupPresent": true,
+        "envelopeVersion": 1,
+        "appVersion": "0.1.0",
+        "phase": "scene",
+        "turn": -1,
+        "sceneIndex": 0,
+        "sceneQueueLength": 1,
+        "guided": false
+      }
+    },
+    {
+      "name": "reload.startScreenWithContinue",
+      "ok": true,
+      "values": {
+        "startScreen": true,
+        "continuarButton": true,
+        "buttons": [
+          "Novo Governo",
+          "Continuar",
+          "Jogos guardados",
+          "A História OriginalModo guiado · sem escolhas nem desvios"
+        ],
+        "documentTitle": "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+      }
+    },
+    {
+      "name": "restore.sameScenePhase",
+      "ok": true,
+      "values": {
+        "before": {
+          "phase": "scene",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneTitle": "O paquete desaparecido",
+          "documentTitle": "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+        },
+        "after": {
+          "phase": "scene",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneTitle": "O paquete desaparecido",
+          "documentTitle": "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961.",
+          "appClass": "app app-scene"
+        }
+      }
+    },
+    {
+      "name": "restore.documentLangTitle",
+      "ok": true,
+      "values": {
+        "documentLang": "pt-PT",
+        "documentTitle": "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+      }
+    },
+    {
+      "name": "restore.noHorizontalOverflow",
+      "ok": true,
+      "values": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "innerWidth": 1440
+      }
+    },
+    {
+      "name": "restore.beatsRevealed",
+      "ok": true,
+      "values": {
+        "beats": 4,
+        "choicesVisible": true
+      }
+    },
+    {
+      "name": "restore.visibleImagesComplete",
+      "ok": true,
+      "values": {
+        "visibleCount": 1,
+        "allComplete": true,
+        "allNaturalWidthPositive": true,
+        "images": [
+          {
+            "src": "/portraits/moniz.jpg",
+            "complete": true,
+            "naturalWidth": 700,
+            "naturalHeight": 817
+          }
+        ]
+      }
+    },
+    {
+      "name": "restore.screenshotCaptured",
+      "ok": true,
+      "values": {
+        "path": "proof/platform/firefox-scene-restored.png",
+        "bytes": 213929,
+        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+        "phaseBinding": {
+          "phase": "scene-restored",
+          "scene": true,
+          "sceneTitle": "O paquete desaparecido",
+          "documentTitle": "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961.",
+          "savePhase": "scene"
+        }
+      }
+    },
+    {
+      "name": "console.noErrors",
+      "ok": true,
+      "values": {
+        "errorCount": 0,
+        "logCounts": {
+          "warn": 1
+        }
+      }
+    },
+    {
+      "name": "dist.unchangedAfterRun",
+      "ok": true,
+      "values": {
+        "before": {
+          "fileCount": 74,
+          "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+        },
+        "after": {
+          "fileCount": 74,
+          "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "checksTotal": 19,
+    "checksExpected": 19,
+    "checksPassed": 19,
+    "checksFailed": 0,
+    "exactCheckCoverage": true,
+    "consoleErrorCount": 0,
+    "screenshotCount": 3,
+    "screenshotsBoundToDistAndPhase": true,
+    "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+    "distUnchangedAfterRun": true,
+    "telemetryBuildDisabled": true,
+    "capabilitiesProveFirefoxHeadless": true,
+    "cleanupComplete": true
+  },
+  "consoleErrors": [],
+  "logCounts": {
+    "warn": 1
+  },
+  "screenshots": [
+    {
+      "path": "proof/platform/firefox-start.png",
+      "sha256": "b3952c8eddcaf36762a5afcfddf3073bff9eacef6564d812b1fd6cad90108ac8",
+      "bytes": 351981,
+      "capturedAt": "2026-12-24T00:30:03.054Z",
+      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "phaseBinding": {
+        "phase": "start",
+        "startScreen": true,
+        "brandTitle": "Quinto Império",
+        "documentTitle": "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+      }
+    },
+    {
+      "path": "proof/platform/firefox-prologue.png",
+      "sha256": "ff0fd458c021db36637b8ff874c6ef4fb4540d317b0edf0f2d0987993ba4fcd6",
+      "bytes": 196528,
+      "capturedAt": "2026-12-24T00:30:03.638Z",
+      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "phaseBinding": {
+        "phase": "prologue",
+        "prologue": true,
+        "letterTitle": "Ao Senhor Presidente do Conselho",
+        "abrirGabinete": true,
+        "documentTitle": "Quinto Império — Prólogo. Carta de abertura do gabinete."
+      }
+    },
+    {
+      "path": "proof/platform/firefox-scene-restored.png",
+      "sha256": "0eedda345dda57203399bcbaa697b34100ff415e4bb6a703dd3f17f399e94432",
+      "bytes": 213929,
+      "capturedAt": "2026-12-24T00:30:04.336Z",
+      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "phaseBinding": {
+        "phase": "scene-restored",
+        "scene": true,
+        "sceneTitle": "O paquete desaparecido",
+        "documentTitle": "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961.",
+        "savePhase": "scene"
+      }
+    }
+  ],
+  "telemetry": {
+    "path": "/tmp/guerra-firefox-smoke-5ZlxvE/telemetry.jsonl",
+    "capturedBeforeRunDirRemoval": true,
+    "present": false,
+    "bytes": 0,
+    "rows": 0,
+    "sha256": null,
+    "removedWithRunDir": true
+  },
+  "cleanup": [
+    "firefox: terminated",
+    "vite: terminated",
+    "runDir: removed"
+  ],
+  "cleanupState": {
+    "firefox": "terminated",
+    "vite": "terminated",
+    "runDir": "removed"
+  },
+  "fatal": null,
+  "scopeLimits": [
+    "Headless Firefox engine smoke only (WebDriver BiDi, --headless, isolated temporary profile) against the existing production dist on loopback; not a visible-browser run.",
+    "Not audio autoplay evidence: no audible playback, autoplay-policy or audio-device validation is performed or claimed.",
+    "Not a manual screen reader assessment; no assistive-technology run is performed or claimed.",
+    "Not visible Tauri/desktop WebView evidence; the Tauri shell is not launched.",
+    "Not real mobile/Android or target-hardware approval; no device, emulated mobile viewport or hardware performance claim is made.",
+    "Not a replacement for the governing full E2E proof (npm run proof); this delta touches no src/public/index/vite/main-proof files and does not rebuild dist."
+  ]
+}

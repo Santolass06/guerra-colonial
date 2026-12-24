@@ -1,5 +1,18 @@
 # Objective audio foundation — 2026-12-23
 
+## Cycle-9 current refresh (2026-12-23T23:57Z)
+
+- **Current baseline:** `2e24da7f3b1834cb56028d4c0b79af7148a47021`, working tree uncommitted; no push. The governing full gate exited 0 with **68 suites / 687 tests**, a11y **0/11**, visual rights **15 tests + 37 checks**, and proof **375 capture events / 82 scenes / 0 console errors / 0 overflow**.
+- **Fresh command:** `AUDIO_QA_WAV_DIR=/tmp/guerra-cycle9-audio-objective-1798070226454 npm run audio:objective` exited 0: **12 cues / 9 SFX / 3 stings**, `allDeterministic=true`, `finiteMeasurements=true`, `variationCycleOk=true`, **0 console errors**. Current JSON: **11,297 bytes**, SHA-256 **`4c3da6c53d10ceabb23d2cabec908c81ee2a81cb0ba26d7975fb942e2b1b2a4c`**. Rounded LUFS/true-peak values are unchanged from cycle 5; only timestamps, paths, provenance and documented float-ULP render deltas changed.
+- **Fresh independent FFmpeg check:** all six new WAV exports were re-measured with `ffmpeg -af ebur128=peak=true`. Agreement remains within **≤ 0.05 LU / ≤ 0.05 dBTP**: title −18.3/−5.4, warroom −17.6/−5.7, tick −62.4/−39.1, paper −48.8/−34.1, boom −34.4/−21.4, heavy sting −20.6/−10.1 (FFmpeg LUFS/dBTP, rounded by the meter).
+- **Current live evidence:** visibility suspend/resume is now implemented and covered by 17 visibility tests plus simulated-document proof (same cue/anchor, no new cue start). Phase-mount SFX, real SFX diagnostics, all four live epilogue cue families and master/mute settings are covered by the green full proof. These additions do not establish musical taste or loudness-target compliance.
+- **Telemetry:** `/tmp/guerra-cycle9-audio-objective-1798070226454/telemetry.jsonl` contains **1 HeadlessChrome session_start row**, classified `automated-qa` with `humanPlaytestEvidence:false`; SHA-256 **`7dbc028cd794682058ae63f23c4f805b6a506ad81787c4f2c45890123c2c81bc`**. It is isolated from the CEO log.
+- **Non-claims unchanged:** no human listening, no taste/sign-off, no §2.5 target-compliance claim, no recorded-score/ambience approval and no target-hardware approval. SFX-versus-music balance still requires human judgement.
+
+The remainder is the **cycle-5 historical method and evidence**. Its baseline, timestamps, artifact hashes, run ordering and residual item 3 (visibility then unimplemented) are historical and are superseded only by this addendum; the JSON above is the current measurement artifact.
+
+## Cycle-5 historical report
+
 - **Branch:** `core-closure-prototype` · baseline HEAD `4a6e4d942863b9f44609fcfe3c189d1be9ff101d` (cycle-4 docs) · product checkpoint `f547a8f` untouched · **no commit/push**
 - **Role:** Sound & Atmosphere + Engineering. **Scope:** the three open objective items from `research/qa/2026-12-22-core-closure-cycle-3.md` (gate 2): scheduler catch-up, deterministic variation, reproducible offline loudness/true-peak evidence.
 - **Explicit non-claims:** no human listening was performed; nothing here is a taste/quality approval or a listening sign-off; no LUFS/true-peak **target compliance** is claimed (the `plan/sound-brief.md` §2.5 targets apply to future recorded assets, not to this procedural v0); no musical taste, instrumentation, cue composition or score direction was changed; mute/reduced behaviour and all existing arrangements are preserved (regression-tested).

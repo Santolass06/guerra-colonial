@@ -1,0 +1,5135 @@
+{
+  "generatedAt": "2026-12-24T00:40:58.330434+00:00",
+  "kind": "visible-tauri-webkitgtk-atspi-smoke-reusable-driver",
+  "ok": true,
+  "evidenceClass": "automated-qa",
+  "humanPlaytestEvidence": false,
+  "driver": {
+    "path": "/home/andresantos/Work/guerra-colonial/scripts/qa/tauri_smoke.py",
+    "sha256": "9b9782879ebdb0a419609d829cb93e617f4c75c8abf5658f11721df0e7959729",
+    "expectedChecks": [
+      "dist.manifestRecorded",
+      "telemetry.buildDisabled",
+      "start.reached",
+      "start.brandAndControls",
+      "start.screenshotCaptured",
+      "prologue.reached",
+      "prologue.screenshotCaptured",
+      "scene.reached",
+      "scene.screenshotCaptured",
+      "save.statusText",
+      "save.persistedState",
+      "save.rawEvidencePreserved",
+      "menu.startWithContinue",
+      "menu.screenshotCaptured",
+      "restore.sameScene",
+      "restore.screenshotCaptured",
+      "restart.ownedProcessStopped",
+      "restart.stopPersistedState",
+      "restart.persistedState",
+      "restart.rawEvidencePreserved",
+      "restart.startWithContinue",
+      "restart.startScreenshotCaptured",
+      "restart.sameScene",
+      "restart.sceneScreenshotCaptured",
+      "capture.coordinateSpacesRecorded",
+      "dist.unchangedAfterRun",
+      "telemetry.logMeasuredBeforeCleanup",
+      "cleanup.ownedProcessesStopped",
+      "cleanup.runDirRemoved",
+      "artifacts.hashesVerified"
+    ]
+  },
+  "gates": {
+    "noFatal": true,
+    "exactCheckCoverage": true,
+    "allChecksPass": true,
+    "distIdentityStable": true,
+    "telemetryBuildDisabled": true,
+    "sevenCaptures": true,
+    "eightAxTrees": true,
+    "rawPersistenceEvidence": true,
+    "rawClientEvidence": true,
+    "semanticStability": true,
+    "telemetryLogMeasuredBeforeCleanup": true,
+    "ownedProcessesStopped": true,
+    "runDirRemoved": true,
+    "driverRecorded": true
+  },
+  "environment": {
+    "binary": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+    "binaryBytes": 199023112,
+    "binarySha256": "ce2086cdd6aadbcf9e0941936eebf9ddf26b40d88b9906bfe1ffe0d7be4198bd",
+    "dist": {
+      "algorithm": "SHA-256 over sorted relative path NUL byte length NUL file SHA-256 hex newline for every dist file",
+      "fileCount": 74,
+      "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "files": [
+        {
+          "path": "assets/barlow-condensed-latin-500-normal-BgYH2mbd.woff2",
+          "bytes": 21424,
+          "sha256": "460f141ec8f6c9a1516bfd2bd9fe71656246d7a9d04a0955faf53158d8970c4c"
+        },
+        {
+          "path": "assets/barlow-condensed-latin-500-normal-HIEiP5Ov.woff",
+          "bytes": 18600,
+          "sha256": "a5c197a36d650b8bd6b153976aeb31f1ddd9e75f75e4165a6f3eb1e25f50ada6"
+        },
+        {
+          "path": "assets/barlow-condensed-latin-600-normal-BFJEwTuo.woff",
+          "bytes": 18892,
+          "sha256": "02e9d2ca2e9af5d8dbdfd30c4a5aa59632205901e9045140b559a44d361d8a46"
+        },
+        {
+          "path": "assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2",
+          "bytes": 22308,
+          "sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66"
+        },
+        {
+          "path": "assets/eb-garamond-latin-400-italic-CDFyLPXJ.woff",
+          "bytes": 30864,
+          "sha256": "ee21466cc9fc9b46c76ccd9dc92eb23cfe91c39f1d625a60a894c8037ca657fb"
+        },
+        {
+          "path": "assets/eb-garamond-latin-400-italic-DSEbMgZu.woff2",
+          "bytes": 25388,
+          "sha256": "fc5851c4466e73bec048bb62d65f8abadf70d602816687e6d364214e35fa8abb"
+        },
+        {
+          "path": "assets/eb-garamond-latin-400-normal-BCNrxLz_.woff2",
+          "bytes": 23820,
+          "sha256": "912929dba0faab5e151849ea5e988adba3080ad6d2bcc4dbff27aa427896498d"
+        },
+        {
+          "path": "assets/eb-garamond-latin-400-normal-maQnHeKB.woff",
+          "bytes": 28608,
+          "sha256": "4667d9135a659b8fae5b5d74eac679150d12dd0e72196fc120f94c0d676568c5"
+        },
+        {
+          "path": "assets/eb-garamond-latin-600-normal-DHwxsLHv.woff2",
+          "bytes": 25348,
+          "sha256": "6a195b7e4f518d53813581f415d7956e02049dd2762b4b9a3af80d56b4257e28"
+        },
+        {
+          "path": "assets/eb-garamond-latin-600-normal-xCe6GkOx.woff",
+          "bytes": 30400,
+          "sha256": "f13dee5df7bc1212dd8d9229d0cceb6ba93ff4d51f9d52d8d791c02bfa9d3aba"
+        },
+        {
+          "path": "assets/eb-garamond-latin-700-normal-D7LhwqnD.woff2",
+          "bytes": 25292,
+          "sha256": "ae7cef029eea959654a474fbcaa2c202f205abfca29caaef62e9a0019c3c8370"
+        },
+        {
+          "path": "assets/eb-garamond-latin-700-normal-DcHu0PDI.woff",
+          "bytes": 30100,
+          "sha256": "c5cbbf64513025bc0e3c86edb0aa1b8f999c4a86f1690d0ea0ac475855626247"
+        },
+        {
+          "path": "assets/index-B6evGxBt.js",
+          "bytes": 2186004,
+          "sha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7"
+        },
+        {
+          "path": "assets/index-BNj6Ys5i.css",
+          "bytes": 135342,
+          "sha256": "c4c6e01407314ef68b9ca1a7981c5bf941e8b43aca3d0279142e5d952a132120"
+        },
+        {
+          "path": "assets/playfair-display-latin-700-normal-Bc_1Q1cG.woff",
+          "bytes": 28296,
+          "sha256": "648a046ddf99139a09b0ef25eb21890ea95c6323eead5285fdb4c9797a0bfc18"
+        },
+        {
+          "path": "assets/playfair-display-latin-700-normal-CuDiGg7c.woff2",
+          "bytes": 23224,
+          "sha256": "28453852ea165c47b5a941be00e418402e1407002ed87507f062a1e316328fe6"
+        },
+        {
+          "path": "assets/playfair-display-latin-900-normal-DypQvTWf.woff",
+          "bytes": 27396,
+          "sha256": "edf03b449abed72765d03468112a7e4f742fa407ee058226b21acf9d2c588f60"
+        },
+        {
+          "path": "assets/playfair-display-latin-900-normal-oSb7_CWx.woff2",
+          "bytes": 22372,
+          "sha256": "2772c56b28bec10f310634732b0554dd6cced8ad0f723bbdf73f6abc53829ad0"
+        },
+        {
+          "path": "assets/social-preview-CQK4HlfA.png",
+          "bytes": 439320,
+          "sha256": "dca54665d8f9096435fa3e8f511fbd06f07cc5ccbd31fe55fbff22714ff91500"
+        },
+        {
+          "path": "assets/special-elite-latin-400-normal-BtSRmyJ6.woff",
+          "bytes": 63412,
+          "sha256": "7df45f6160a8637988d6a8d436cce60d8a88c821a8a33b728c6f8eb468949cef"
+        },
+        {
+          "path": "assets/special-elite-latin-400-normal-YjDd9tmf.woff2",
+          "bytes": 53296,
+          "sha256": "770493d84cbb753cd0573d0f014550583138f40469d137e310d239593a1949d8"
+        },
+        {
+          "path": "favicon.svg",
+          "bytes": 437,
+          "sha256": "2ae5db07d6f6a8d40e1d0487ca17970f799ca68d4a44859675dbceb8ef03d296"
+        },
+        {
+          "path": "index.html",
+          "bytes": 1102,
+          "sha256": "b6e834e4bd1e1f400b68fecc9bd355722e6af27e650bfd38244bf302e281c2cc"
+        },
+        {
+          "path": "places/bissau.jpg",
+          "bytes": 138493,
+          "sha256": "e28c343846c26fff8c773ce369676b8fa14a7491f45ce2def906493cd00c972b"
+        },
+        {
+          "path": "places/goa.jpg",
+          "bytes": 161353,
+          "sha256": "7afffd30e52ac50ed1325e909d03e0f6278be087efe936c1c4721fdef5442b40"
+        },
+        {
+          "path": "places/lisboa.jpg",
+          "bytes": 255970,
+          "sha256": "78e8b8540054259cacf80237977debcfca425b75324441d738170ebe08b3f157"
+        },
+        {
+          "path": "places/luanda.jpg",
+          "bytes": 178323,
+          "sha256": "8a6ce049381cbfe26385beb90a177d7ab5b26c2af467b1b4b8690e5040a98773"
+        },
+        {
+          "path": "places/maputo.jpg",
+          "bytes": 148344,
+          "sha256": "0425399e88c9296200b9f998978266e3ed3c62f81f886aaee0670ab5173f2bc1"
+        },
+        {
+          "path": "places/pide-carimbo.png",
+          "bytes": 320155,
+          "sha256": "f29182d767a2f792be611536cb159696c437dee4f311ff8b337d26ca951188e3"
+        },
+        {
+          "path": "portraits/cabral.jpg",
+          "bytes": 98926,
+          "sha256": "6572866d5a244430bcb63a6589262c3c0ef97140509e2b196e39960998f02c27"
+        },
+        {
+          "path": "portraits/caetano.jpg",
+          "bytes": 93545,
+          "sha256": "69d86c69863673bae50c3625746c4771bb8c1464b14384e1b9c7a53114c48e48"
+        },
+        {
+          "path": "portraits/calvao.jpg",
+          "bytes": 59597,
+          "sha256": "9a44764c72df1e64c2924aa3ab88b38e16e31eacb4f2582ba81814b3569b0051"
+        },
+        {
+          "path": "portraits/delgado.jpg",
+          "bytes": 67699,
+          "sha256": "fbe68b1fe12b868806e126461be182e7b8d0867c5410151bc99f752830b2ab6d"
+        },
+        {
+          "path": "portraits/deslandes.jpg",
+          "bytes": 94655,
+          "sha256": "e14c6de28852ffecdeda5aea34b1f6199b0408e38f04bb3d25595117a6542430"
+        },
+        {
+          "path": "portraits/galvao.jpg",
+          "bytes": 166504,
+          "sha256": "afefd93a28013c810b3894d622a53a335cf762356dbd5cc125ec3d102b00ff90"
+        },
+        {
+          "path": "portraits/illus_aida.svg",
+          "bytes": 24461,
+          "sha256": "0e147a74ce1c649cc5106d5bba66b28e984e045c77c574faab4ca201cd1d8af4"
+        },
+        {
+          "path": "portraits/illus_aide.svg",
+          "bytes": 23943,
+          "sha256": "576e442b8782178cf41e4ab2ab74f8d1aa6cf3317afbd11639823b481f3ab52c"
+        },
+        {
+          "path": "portraits/illus_almeida.svg",
+          "bytes": 25628,
+          "sha256": "9354ca9c6197558de5430b9ab2e5a0303d8353c0d95a679127d552ab8d17f85d"
+        },
+        {
+          "path": "portraits/illus_amelia.svg",
+          "bytes": 26310,
+          "sha256": "695db2bdbef9dd19e29ec0e38378cac15afd82e9e09b797270056d5bb3815f80"
+        },
+        {
+          "path": "portraits/illus_anacleto.svg",
+          "bytes": 28873,
+          "sha256": "78ced73dfea8969863703c398a324587ef96b8b8489f9996b81617f8f67d9a04"
+        },
+        {
+          "path": "portraits/illus_cavaleiro.svg",
+          "bytes": 29368,
+          "sha256": "ce5d137dff70379c5ce28951213bd013726c9b7aa9bf6899662e13818962c854"
+        },
+        {
+          "path": "portraits/illus_colonos.svg",
+          "bytes": 58154,
+          "sha256": "0bca4f25ce1ce42acc7f39856382572b20292b89fb5d85d5e1240b00f3ce0a62"
+        },
+        {
+          "path": "portraits/illus_costagomes.svg",
+          "bytes": 30526,
+          "sha256": "4b31c43d7993ae3f99428fc4817a3d80372ded4a3e829c1abc2e20183cf9f45c"
+        },
+        {
+          "path": "portraits/illus_eanes.svg",
+          "bytes": 29365,
+          "sha256": "1e7a1fb85e9622e2432f7a84bf6060fd2775449db98491a4d6a4b8c4afa4b4b1"
+        },
+        {
+          "path": "portraits/illus_emilia.svg",
+          "bytes": 32889,
+          "sha256": "2ab94e9044808a565d114faacd8be37487992de0db44c5ebad6832c78ea474e6"
+        },
+        {
+          "path": "portraits/illus_goncalves.svg",
+          "bytes": 31303,
+          "sha256": "cda3d1e517a0d0058d4e75337d8cb1a19d52fec48b601be825aa3e7d1cecac2a"
+        },
+        {
+          "path": "portraits/illus_guedes.svg",
+          "bytes": 28647,
+          "sha256": "b039aa3aa96f014ec93d0f3b7e4ce8854e03503984d94d4b9567b9b06f19f547"
+        },
+        {
+          "path": "portraits/illus_liborio.svg",
+          "bytes": 31888,
+          "sha256": "4a16d7acb2cc2242ece1d8e4fc58be71c8cddd89f72790e75e60b32bb2d6ec9d"
+        },
+        {
+          "path": "portraits/illus_lobo.svg",
+          "bytes": 24295,
+          "sha256": "4cb095c4cc95f5e2d8417e2f818925cc394b29d284fa87d2b7f4ea507aa051da"
+        },
+        {
+          "path": "portraits/illus_lopesalves.svg",
+          "bytes": 31705,
+          "sha256": "1517e6b65492218f1d494f3c70b82ca0b5e52e663f232d5d962c2c3e4f8abba8"
+        },
+        {
+          "path": "portraits/illus_mbala.svg",
+          "bytes": 24675,
+          "sha256": "0b4178d9d735affde36b986ff56a753ebcd62b7c817bd9939c1d7c97febfcb54"
+        },
+        {
+          "path": "portraits/illus_mendes.svg",
+          "bytes": 26026,
+          "sha256": "3ee8b591dc1f637a004003cd2af7c9cd3a339a89b3e2ee5ec33f65294aa1272e"
+        },
+        {
+          "path": "portraits/illus_padre.svg",
+          "bytes": 23366,
+          "sha256": "c0f50e61d5c8c5b6b50f564ce3d1153472fc5a8785be2f4a2a0ce5d7729e7f2a"
+        },
+        {
+          "path": "portraits/illus_rebelo.svg",
+          "bytes": 39359,
+          "sha256": "72bf803831d1412ab1a112ec38aeb171c0f03491e7bff2e97ccd90a2855d9005"
+        },
+        {
+          "path": "portraits/illus_rebocho.svg",
+          "bytes": 31726,
+          "sha256": "f6b01cbe62b59e64fbd3b299772bb86cec53ced12bfa60de51a1a6fe08dd3017"
+        },
+        {
+          "path": "portraits/illus_retornados.svg",
+          "bytes": 53702,
+          "sha256": "5ef48d29cdfd29916f9c34e1a13e7ae88a06f5c486ea6302f987627fde6a010c"
+        },
+        {
+          "path": "portraits/illus_schulz.svg",
+          "bytes": 32205,
+          "sha256": "97dde35c6193eb469160c86fea46185b6899dde0f8bd79327fe1dc8102ea203d"
+        },
+        {
+          "path": "portraits/illus_secretary.svg",
+          "bytes": 28507,
+          "sha256": "09a545412d7cd4661f0a659f4008c5496cba3d1394cfcd7c34c259fe4d2a4248"
+        },
+        {
+          "path": "portraits/illus_silvino.svg",
+          "bytes": 31443,
+          "sha256": "0bd26f9e42e8ba63441d08e3720a5e1350b45508417634678e904426689778de"
+        },
+        {
+          "path": "portraits/illus_spinola.svg",
+          "bytes": 36121,
+          "sha256": "9326389a274aa3e68121f6ce36d98cf2191bbdf493229928bdbee6350a8e9667"
+        },
+        {
+          "path": "portraits/illus_tavares.svg",
+          "bytes": 24346,
+          "sha256": "5f87a6177dbc0504a30e8e88bdc293d5ec2ad89625d5828a0ee2519972adf383"
+        },
+        {
+          "path": "portraits/illus_vasco.svg",
+          "bytes": 28771,
+          "sha256": "6ef480554ffe12c42dc95284f9703248d2a44403764aa93a65990fac5719389c"
+        },
+        {
+          "path": "portraits/kaulza.jpg",
+          "bytes": 75518,
+          "sha256": "926c116940e4fbbc6d1a07dcdb9eb5aa6adfeeead8660fd975be0b5b4554befb"
+        },
+        {
+          "path": "portraits/moniz.jpg",
+          "bytes": 134116,
+          "sha256": "a8f292ad23c4e535e8d6f65a3ec25001a79d06bfd6be13c6cd1d85c9cbd7daa7"
+        },
+        {
+          "path": "portraits/moreira.jpg",
+          "bytes": 100363,
+          "sha256": "2bba3355a46294d6fb5a01b9a3ee9dd9c7d33254fdfa8d30abc4ec8cb1c11030"
+        },
+        {
+          "path": "portraits/neto.jpg",
+          "bytes": 168521,
+          "sha256": "1ec1560682787a373d14948bed8497e4acf6f109c3fb539131af22395c0478ff"
+        },
+        {
+          "path": "portraits/nogueira.jpg",
+          "bytes": 92300,
+          "sha256": "fa70d39a5c88eea1cba5091cdc51ee41bbb7e25e76de7561e9ff048317fa3855"
+        },
+        {
+          "path": "portraits/otelo.jpg",
+          "bytes": 74295,
+          "sha256": "b13c4a468e3b2ba3adece417a2466b48939b8cea32055ea9c4251f4a54904f70"
+        },
+        {
+          "path": "portraits/roberto.jpg",
+          "bytes": 122248,
+          "sha256": "f6af65d2b18cced66cb7a1106aac26f9869b9e8243c8d6f7cf234dab7577e6ba"
+        },
+        {
+          "path": "portraits/salazar.jpg",
+          "bytes": 56421,
+          "sha256": "638d9338ed36bbfdfd8c5ff3a99cecbefad449c58f22906148453f58891685ce"
+        },
+        {
+          "path": "portraits/soares.jpg",
+          "bytes": 79517,
+          "sha256": "5a0d9f5bfee76c1b4e1c13a28a9bf3a9183dd8d7c8dc7143e027a5f2169777f6"
+        },
+        {
+          "path": "portraits/tomas.jpg",
+          "bytes": 95818,
+          "sha256": "0f64762c0308b8c2095d86558c6810a35757104eccbbab8f88c2ead013504923"
+        },
+        {
+          "path": "portraits/vassalo.jpg",
+          "bytes": 238479,
+          "sha256": "fff08f3cc12543cab7716cbe143315b40461b367bf2e32abd7174a22fac011c3"
+        },
+        {
+          "path": "third-party-notices.txt",
+          "bytes": 48083,
+          "sha256": "1aafadb4c8cc62bdcc9d2976c60bb24a69d5479afd63fafad324483751dca68a"
+        }
+      ]
+    },
+    "distAfterSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+    "processRuns": [
+      {
+        "event": "launch",
+        "phase": "a",
+        "pid": 1887792,
+        "pgid": 1887792,
+        "launchedAt": "2026-12-24T00:40:44.421036+00:00",
+        "identity": {
+          "pid": 1887792,
+          "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+          "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+          "procStartTimeTicks": "7797048",
+          "selectedEnvironment": {
+            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
+            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
+            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
+            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+          }
+        },
+        "stdoutPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-stdout.log",
+        "stderrPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-stderr.log"
+      },
+      {
+        "event": "stop",
+        "phase": "a",
+        "pid": 1887792,
+        "pgid": 1887792,
+        "launchedAt": "2026-12-24T00:40:44.421036+00:00",
+        "stoppedAt": "2026-12-24T00:40:54.950993+00:00",
+        "exitCode": -15,
+        "terminationBackstop": "none",
+        "identity": {
+          "pid": 1887792,
+          "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+          "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+          "procStartTimeTicks": "7797048",
+          "selectedEnvironment": {
+            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
+            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
+            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
+            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+          }
+        },
+        "ownedProcessesRemaining": [],
+        "procExistsAfterStop": false
+      },
+      {
+        "event": "launch",
+        "phase": "b",
+        "pid": 1888279,
+        "pgid": 1888279,
+        "launchedAt": "2026-12-24T00:40:54.956342+00:00",
+        "identity": {
+          "pid": 1888279,
+          "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+          "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+          "procStartTimeTicks": "7798102",
+          "selectedEnvironment": {
+            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
+            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
+            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
+            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+          }
+        },
+        "stdoutPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-stdout.log",
+        "stderrPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-stderr.log"
+      },
+      {
+        "event": "stop",
+        "phase": "b",
+        "pid": 1888279,
+        "pgid": 1888279,
+        "launchedAt": "2026-12-24T00:40:54.956342+00:00",
+        "stoppedAt": "2026-12-24T00:40:58.312068+00:00",
+        "exitCode": -15,
+        "terminationBackstop": "none",
+        "identity": {
+          "pid": 1888279,
+          "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+          "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+          "procStartTimeTicks": "7798102",
+          "selectedEnvironment": {
+            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
+            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
+            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
+            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+          }
+        },
+        "ownedProcessesRemaining": [],
+        "procExistsAfterStop": false
+      }
+    ]
+  },
+  "isolation": {
+    "runDir": "/tmp/guerra-tauri-smoke-a0w44c8u",
+    "dataHome": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
+    "cacheHome": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
+    "configHome": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
+    "runtimeViteTelemetryRemoved": true,
+    "note": "all functional evidence uses this isolated profile; no default-profile save action is performed by the driver"
+  },
+  "method": {
+    "patience": "one shared 180000 ms deadline across launch and all semantic/pixel condition polling; 100 ms semantic and 150 ms pixel poll intervals; bounded backstops only for owned-process termination",
+    "semantic": "every accepted AT-SPI snapshot requires the expected predicate and three identical semantic signatures; every capture repeats the predicate afterward and requires identical documents/headings/buttons, with transient status changes preserved separately",
+    "text": "AT-SPI Text methods are called unbound (Atspi.Text.get_character_count/get_text), preserving exact transient status text including CSS uppercase",
+    "menuRestart": "Menu is an atMenu overlay while state.phase remains scene; actual restart boots phase=start. Different document titles with identical pixels are reconciled explicitly, not treated as stale by assertion.",
+    "capture": "exact PID+class Hyprland client and monitor scale are preserved before/after; three identical pixel hashes plus a new-phase hash are required; logical and physical PNG dimensions are recorded",
+    "geometry": "AT-SPI frames are window-relative semantic-only. No uniform mapping to Hyprland logical coordinates is claimed; both raw coordinate spaces and scale are preserved.",
+    "persistence": "SQLite read-only backup API creates consistent standalone snapshots; immutable reads and ItemTable UTF-16LE JSON dumps are preserved with hashes before cleanup",
+    "telemetry": "compiled bundle value/enable predicate/DEV scan is the actual gate; TELEMETRY_LOG belongs to Vite middleware, not Tauri, so native log absence is informational only",
+    "cleanup": "only owned process groups are signalled; telemetry and artifact hashes are captured before owned run-directory removal"
+  },
+  "checks": [
+    {
+      "name": "dist.manifestRecorded",
+      "ok": true,
+      "values": {
+        "fileCount": 74,
+        "sha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+        "algorithm": "SHA-256 over sorted relative path NUL byte length NUL file SHA-256 hex newline for every dist file"
+      }
+    },
+    {
+      "name": "telemetry.buildDisabled",
+      "ok": true,
+      "values": {
+        "method": "static production-bundle evidence; runtime VITE_* environment and native log absence are not build proof",
+        "compiledValue": "0",
+        "bundleDisabled": true,
+        "productionDevTrue": false,
+        "match": {
+          "bundlePath": "assets/index-B6evGxBt.js",
+          "bundleSha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7",
+          "compiledZero": true,
+          "compiledOne": false,
+          "enableComparisonPresent": true,
+          "productionDevTrue": false,
+          "snippet": "\",className:\"btn-primary btn-large\",onClick:n,\"data-action\":\"next-turn\",children:w})})]})}const K9={VITE_TELEMETRY:\"0\"},M1=\"quinto-imperio-dev-telemetry-session\";function eC(o,s){return!s||!o?!1:o.VITE_TELEMETRY===\"1\"}const aC=K9,vc=eC(aC,typeof window<\"u\"&&typeof fetch==\"function\");let jr=\"\",k0=0,Xt=[],_r=null,Nh=!1;function k1(){try{if(typeof crypto<\"u\"&&typeof crypto.randomUUID==\"function\")return crypto.randomUUID()}catch{}return`s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`}function yc",
+          "snippetSha256": "cc8bd58595fce3479cdd4e89c7fb8551ef20646fe5c14295a44b45b8b26db6a0"
+        },
+        "candidates": [
+          {
+            "bundlePath": "assets/index-B6evGxBt.js",
+            "bundleSha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7",
+            "compiledZero": true,
+            "compiledOne": false,
+            "enableComparisonPresent": true,
+            "productionDevTrue": false,
+            "snippet": "\",className:\"btn-primary btn-large\",onClick:n,\"data-action\":\"next-turn\",children:w})})]})}const K9={VITE_TELEMETRY:\"0\"},M1=\"quinto-imperio-dev-telemetry-session\";function eC(o,s){return!s||!o?!1:o.VITE_TELEMETRY===\"1\"}const aC=K9,vc=eC(aC,typeof window<\"u\"&&typeof fetch==\"function\");let jr=\"\",k0=0,Xt=[],_r=null,Nh=!1;function k1(){try{if(typeof crypto<\"u\"&&typeof crypto.randomUUID==\"function\")return crypto.randomUUID()}catch{}return`s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`}function yc",
+            "snippetSha256": "cc8bd58595fce3479cdd4e89c7fb8551ef20646fe5c14295a44b45b8b26db6a0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "start.reached",
+      "ok": true,
+      "values": {
+        "documents": [
+          "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+        ],
+        "headings": [
+          "Quinto Império"
+        ],
+        "buttons": [
+          "NOVO GOVERNO",
+          "JOGOS GUARDADOS",
+          "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+          "ARQUIVO HISTÓRICO",
+          "DEFINIÇÕES",
+          "AJUDA",
+          "CRÉDITOS"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ]
+      }
+    },
+    {
+      "name": "start.brandAndControls",
+      "ok": true,
+      "values": {
+        "buttons": [
+          "NOVO GOVERNO",
+          "JOGOS GUARDADOS",
+          "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+          "ARQUIVO HISTÓRICO",
+          "DEFINIÇÕES",
+          "AJUDA",
+          "CRÉDITOS"
+        ],
+        "freshIsolatedProfile": true
+      }
+    },
+    {
+      "name": "start.screenshotCaptured",
+      "ok": true,
+      "values": {
+        "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-initial.png",
+        "bytes": 215062,
+        "sha256": "b36c6fc454bd15515e65f80c4c538e4cc261098cd1ac188a5c7125c186d31b2f",
+        "physicalPngDimensions": {
+          "width": 940,
+          "height": 947
+        },
+        "postCaptureSemanticSignatureMatch": true,
+        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+      }
+    },
+    {
+      "name": "prologue.reached",
+      "ok": true,
+      "values": {
+        "documents": [
+          "Quinto Império — Prólogo. Carta de abertura do gabinete."
+        ],
+        "headings": [
+          "Ao Senhor Presidente do Conselho"
+        ],
+        "buttons": [
+          "Diário de decisões",
+          "GUARDAR",
+          "MENU",
+          "ARQUIVO",
+          "Ajuda: como ler os indicadores",
+          "Definições",
+          "ABRIR O GABINETE"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Prólogo. Carta de abertura do gabinete."
+          }
+        ]
+      }
+    },
+    {
+      "name": "prologue.screenshotCaptured",
+      "ok": true,
+      "values": {
+        "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-prologue.png",
+        "bytes": 254641,
+        "sha256": "2c1c99b71ae8c1373d06c6f25069fb95c1e49f62ffd70621e91812787c308e2b",
+        "physicalPngDimensions": {
+          "width": 940,
+          "height": 947
+        },
+        "postCaptureSemanticSignatureMatch": true,
+        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+      }
+    },
+    {
+      "name": "scene.reached",
+      "ok": true,
+      "values": {
+        "documents": [
+          "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+        ],
+        "headings": [
+          "O paquete desaparecido"
+        ],
+        "buttons": [
+          "Diário de decisões",
+          "GUARDAR",
+          "MENU",
+          "ARQUIVO",
+          "Ajuda: como ler os indicadores",
+          "Definições",
+          "Santa Maria: Arquivo — O assalto ao Santa Maria",
+          "CONTINUAR ▸"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      }
+    },
+    {
+      "name": "scene.screenshotCaptured",
+      "ok": true,
+      "values": {
+        "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-scene.png",
+        "bytes": 187312,
+        "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9",
+        "physicalPngDimensions": {
+          "width": 940,
+          "height": 947
+        },
+        "postCaptureSemanticSignatureMatch": true,
+        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+      }
+    },
+    {
+      "name": "save.statusText",
+      "ok": true,
+      "values": {
+        "observed": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "PROGRESSO GUARDADO"
+          }
+        ],
+        "matching": "case-insensitive; CSS uppercase is preserved verbatim"
+      }
+    },
+    {
+      "name": "save.persistedState",
+      "ok": true,
+      "values": {
+        "label": "after-manual-save",
+        "capturedAt": "2026-12-24T00:40:51.846473+00:00",
+        "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+        "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-localstorage.sqlite",
+        "databaseBytes": 20480,
+        "databaseSha256": "de3527d6063f44261b7cb6dc51673b865e8243b315fabfa7c18fc9b843815faf",
+        "integrityCheck": "ok",
+        "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-items.json",
+        "itemsSha256": "077e19a2aa319589a84d66082a3f6c21ddb4af6a3b3921d7c39a9dc702acf725",
+        "rowCount": 3,
+        "summaries": {
+          "guerra-colonial-save-v1": {
+            "envelopeVersion": 1,
+            "appVersion": "0.1.0",
+            "savedAt": "2026-12-24T00:40:50.123Z",
+            "phase": "scene",
+            "turn": -1,
+            "sceneIndex": 0,
+            "sceneQueue": [
+              "p_santa_maria"
+            ],
+            "guidedPresent": false,
+            "guided": null,
+            "rawValueSha256": "afd17be35f72122f19fbfb6a559a011f35911884556369dec604edec8e34b1ca"
+          },
+          "guerra-colonial-save-v1-backup": {
+            "envelopeVersion": 1,
+            "appVersion": "0.1.0",
+            "savedAt": "2026-12-24T00:40:46.585Z",
+            "phase": "prologue",
+            "turn": -1,
+            "sceneIndex": 0,
+            "sceneQueue": [],
+            "guidedPresent": false,
+            "guided": null,
+            "rawValueSha256": "f66c17d83923e937f1030c83fbbde78f7b485f85ed36da44e0bcdb4b0554c9dd"
+          }
+        }
+      }
+    },
+    {
+      "name": "save.rawEvidencePreserved",
+      "ok": true,
+      "values": {
+        "databaseSha256": "de3527d6063f44261b7cb6dc51673b865e8243b315fabfa7c18fc9b843815faf",
+        "itemsSha256": "077e19a2aa319589a84d66082a3f6c21ddb4af6a3b3921d7c39a9dc702acf725",
+        "integrityCheck": "ok"
+      }
+    },
+    {
+      "name": "menu.startWithContinue",
+      "ok": true,
+      "values": {
+        "signature": {
+          "documents": [
+            "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          ],
+          "headings": [
+            "Quinto Império"
+          ],
+          "buttons": [
+            "NOVO GOVERNO",
+            "CONTINUAR",
+            "JOGOS GUARDADOS",
+            "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+            "ARQUIVO HISTÓRICO",
+            "DEFINIÇÕES",
+            "AJUDA",
+            "CRÉDITOS"
+          ],
+          "statuses": []
+        },
+        "reconciliation": "atMenu renders StartScreen while state.phase remains scene; the scene document title is expected. Actual process restart boots phase=start and therefore has the Ecrã de título document instead.",
+        "source": "src/App.tsx StartScreen condition and liveMessage/document.title derive from state.phase"
+      }
+    },
+    {
+      "name": "menu.screenshotCaptured",
+      "ok": true,
+      "values": {
+        "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-menu.png",
+        "bytes": 215347,
+        "sha256": "179a32d5f0f670ebb8bec2ba06ec71fa0b6f2b790d7211ebfaedb921058c896d",
+        "physicalPngDimensions": {
+          "width": 940,
+          "height": 947
+        },
+        "postCaptureSemanticSignatureMatch": true,
+        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+      }
+    },
+    {
+      "name": "restore.sameScene",
+      "ok": true,
+      "values": {
+        "before": {
+          "documents": [
+            "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          ],
+          "headings": [
+            "O paquete desaparecido"
+          ],
+          "buttons": [
+            "Diário de decisões",
+            "GUARDAR",
+            "MENU",
+            "ARQUIVO",
+            "Ajuda: como ler os indicadores",
+            "Definições",
+            "Santa Maria: Arquivo — O assalto ao Santa Maria",
+            "CONTINUAR ▸"
+          ],
+          "statuses": [
+            {
+              "role": "status bar",
+              "name": "",
+              "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+            }
+          ]
+        },
+        "after": {
+          "documents": [
+            "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          ],
+          "headings": [
+            "O paquete desaparecido"
+          ],
+          "buttons": [
+            "Diário de decisões",
+            "GUARDAR",
+            "MENU",
+            "ARQUIVO",
+            "Ajuda: como ler os indicadores",
+            "Definições",
+            "Santa Maria: Arquivo — O assalto ao Santa Maria",
+            "CONTINUAR ▸"
+          ],
+          "statuses": [
+            {
+              "role": "status bar",
+              "name": "",
+              "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+            },
+            {
+              "role": "status bar",
+              "name": "",
+              "text": "PROGRESSO GUARDADO"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "restore.screenshotCaptured",
+      "ok": true,
+      "values": {
+        "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restored.png",
+        "bytes": 187455,
+        "sha256": "d9078a33cfa3374c0abc5d624989b0beb2d8d3c610ba66e95fb4c1d615d63080",
+        "physicalPngDimensions": {
+          "width": 940,
+          "height": 947
+        },
+        "postCaptureSemanticSignatureMatch": true,
+        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+      }
+    },
+    {
+      "name": "restart.ownedProcessStopped",
+      "ok": true,
+      "values": {
+        "phase": "a",
+        "pid": 1887792,
+        "pgid": 1887792,
+        "launchedAt": "2026-12-24T00:40:44.421036+00:00",
+        "stoppedAt": "2026-12-24T00:40:54.950993+00:00",
+        "exitCode": -15,
+        "terminationBackstop": "none",
+        "identity": {
+          "pid": 1887792,
+          "cmdline": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+          "exe": "/home/andresantos/Work/guerra-colonial/src-tauri/target/debug/guerra-colonial",
+          "procStartTimeTicks": "7797048",
+          "selectedEnvironment": {
+            "XDG_DATA_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/data",
+            "XDG_CONFIG_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/config",
+            "XDG_CACHE_HOME": "/tmp/guerra-tauri-smoke-a0w44c8u/cache",
+            "TELEMETRY_LOG": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl"
+          }
+        },
+        "ownedProcessesRemaining": [],
+        "procExistsAfterStop": false
+      }
+    },
+    {
+      "name": "restart.stopPersistedState",
+      "ok": true,
+      "values": {
+        "beforeRestart": {
+          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
+          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+        },
+        "afterStop": {
+          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
+          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+        }
+      }
+    },
+    {
+      "name": "restart.startWithContinue",
+      "ok": true,
+      "values": {
+        "signature": {
+          "documents": [
+            "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          ],
+          "headings": [
+            "Quinto Império"
+          ],
+          "buttons": [
+            "NOVO GOVERNO",
+            "CONTINUAR",
+            "JOGOS GUARDADOS",
+            "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+            "ARQUIVO HISTÓRICO",
+            "DEFINIÇÕES",
+            "AJUDA",
+            "CRÉDITOS"
+          ],
+          "statuses": [
+            {
+              "role": "status bar",
+              "name": "",
+              "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+            }
+          ]
+        },
+        "previousPid": 1887792,
+        "restartPid": 1888279,
+        "previousProcStartTimeTicks": "7797048",
+        "restartProcStartTimeTicks": "7798102",
+        "menuOverlayVsBootDocumentReconciliation": "atMenu renders StartScreen while state.phase remains scene; the scene document title is expected. Actual process restart boots phase=start and therefore has the Ecrã de título document instead."
+      }
+    },
+    {
+      "name": "restart.startScreenshotCaptured",
+      "ok": true,
+      "values": {
+        "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-start.png",
+        "bytes": 215352,
+        "sha256": "a2e5e5355b9dfaa87e8b2f4a44f03e2962b4b1e995c0cc8c3b3e9b05d6319595",
+        "physicalPngDimensions": {
+          "width": 940,
+          "height": 947
+        },
+        "postCaptureSemanticSignatureMatch": true,
+        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+      }
+    },
+    {
+      "name": "restart.sameScene",
+      "ok": true,
+      "values": {
+        "expected": {
+          "documents": [
+            "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          ],
+          "headings": [
+            "O paquete desaparecido"
+          ],
+          "buttons": [
+            "Diário de decisões",
+            "GUARDAR",
+            "MENU",
+            "ARQUIVO",
+            "Ajuda: como ler os indicadores",
+            "Definições",
+            "Santa Maria: Arquivo — O assalto ao Santa Maria",
+            "CONTINUAR ▸"
+          ],
+          "statuses": [
+            {
+              "role": "status bar",
+              "name": "",
+              "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+            }
+          ]
+        },
+        "actual": {
+          "documents": [
+            "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          ],
+          "headings": [
+            "O paquete desaparecido"
+          ],
+          "buttons": [
+            "Diário de decisões",
+            "GUARDAR",
+            "MENU",
+            "ARQUIVO",
+            "Ajuda: como ler os indicadores",
+            "Definições",
+            "Santa Maria: Arquivo — O assalto ao Santa Maria",
+            "CONTINUAR ▸"
+          ],
+          "statuses": [
+            {
+              "role": "status bar",
+              "name": "",
+              "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "restart.sceneScreenshotCaptured",
+      "ok": true,
+      "values": {
+        "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-scene.png",
+        "bytes": 187312,
+        "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9",
+        "physicalPngDimensions": {
+          "width": 940,
+          "height": 947
+        },
+        "postCaptureSemanticSignatureMatch": true,
+        "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+      }
+    },
+    {
+      "name": "restart.persistedState",
+      "ok": true,
+      "values": {
+        "before-restart": {
+          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
+          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+        },
+        "after-stop": {
+          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
+          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+        },
+        "after-relaunch": {
+          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
+          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+        },
+        "after-continue": {
+          "guerra-colonial-save-v1": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045",
+          "guerra-colonial-save-v1-backup": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+        }
+      }
+    },
+    {
+      "name": "restart.rawEvidencePreserved",
+      "ok": true,
+      "values": {
+        "before-restart": {
+          "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+          "itemsSha256": "6ac3c7bb991b210f40c90f02ec6571d50f0dfaf2d35a927067943bd40216ecf0"
+        },
+        "after-stop": {
+          "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+          "itemsSha256": "39fba6f2ca10d8e701129e6f1ccb63176c957bf3a88c4b67972ee5689a0fac69"
+        },
+        "after-relaunch": {
+          "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+          "itemsSha256": "7dcce268abf85b50b85992951a3b5dd3b3a4a98bad3b4eb51ecb8d65de69c915"
+        },
+        "after-continue": {
+          "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+          "itemsSha256": "fba9e5ea74c277ad4fa10dc2b72715b81bfc3903e415722efba6655cc2386a45"
+        }
+      }
+    },
+    {
+      "name": "capture.coordinateSpacesRecorded",
+      "ok": true,
+      "values": {
+        "captureCount": 7,
+        "monitorScale": 1.25,
+        "mappingClaim": "no uniform AT-SPI/Hyprland mapping claimed; raw coordinate spaces and physical PNG dimensions preserved"
+      }
+    },
+    {
+      "name": "dist.unchangedAfterRun",
+      "ok": true,
+      "values": {
+        "before": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+        "after": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d"
+      }
+    },
+    {
+      "name": "telemetry.logMeasuredBeforeCleanup",
+      "ok": true,
+      "values": {
+        "measurement": {
+          "present": false,
+          "bytes": 0,
+          "rows": 0,
+          "sha256": null
+        },
+        "informationalOnly": true,
+        "buildDisabledGateSeparate": true
+      }
+    },
+    {
+      "name": "cleanup.ownedProcessesStopped",
+      "ok": true,
+      "values": {
+        "ownedProcessesRemaining": []
+      }
+    },
+    {
+      "name": "artifacts.hashesVerified",
+      "ok": true,
+      "values": {
+        "artifactFiles": 55,
+        "capturesOk": true,
+        "axOk": true,
+        "sqlOk": true,
+        "sqlSnapshotCount": 5
+      }
+    },
+    {
+      "name": "cleanup.runDirRemoved",
+      "ok": true,
+      "values": {
+        "runDir": "/tmp/guerra-tauri-smoke-a0w44c8u",
+        "removed": true
+      }
+    }
+  ],
+  "summary": {
+    "checksTotal": 30,
+    "checksExpected": 30,
+    "checksPassed": 30,
+    "checksFailed": 0,
+    "exactCheckCoverage": true,
+    "screenshotCount": 7,
+    "axTreeCount": 8,
+    "actionCount": 6,
+    "sqlSnapshotCount": 5
+  },
+  "actions": [
+    {
+      "at": "2026-12-24T00:40:46.598680+00:00",
+      "pid": 1887792,
+      "label": "Novo Governo",
+      "path": "0.0.0.0.0.0.0.1.4",
+      "action": "press",
+      "actionIndex": 0,
+      "result": true,
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "frameUsedForInput": false
+    },
+    {
+      "at": "2026-12-24T00:40:50.129280+00:00",
+      "pid": 1887792,
+      "label": "Abrir o gabinete",
+      "path": "0.0.0.0.0.0.0.3.0.6.0",
+      "action": "press",
+      "actionIndex": 0,
+      "result": true,
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "frameUsedForInput": false
+    },
+    {
+      "at": "2026-12-24T00:40:51.488254+00:00",
+      "pid": 1887792,
+      "label": "Guardar",
+      "path": "0.0.0.0.0.0.0.2.4",
+      "action": "press",
+      "actionIndex": 0,
+      "result": true,
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "frameUsedForInput": false
+    },
+    {
+      "at": "2026-12-24T00:40:51.858222+00:00",
+      "pid": 1887792,
+      "label": "Menu",
+      "path": "0.0.0.0.0.0.0.2.5",
+      "action": "press",
+      "actionIndex": 0,
+      "result": true,
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "frameUsedForInput": false
+    },
+    {
+      "at": "2026-12-24T00:40:53.595471+00:00",
+      "pid": 1887792,
+      "label": "Continuar",
+      "path": "0.0.0.0.0.0.0.1.5",
+      "action": "press",
+      "actionIndex": 0,
+      "result": true,
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "frameUsedForInput": false
+    },
+    {
+      "at": "2026-12-24T00:40:56.920949+00:00",
+      "pid": 1888279,
+      "label": "Continuar",
+      "path": "0.0.0.0.0.0.0.1.5",
+      "action": "press",
+      "actionIndex": 0,
+      "result": true,
+      "states": [
+        "enabled",
+        "sensitive",
+        "visible",
+        "showing"
+      ],
+      "frameUsedForInput": false
+    }
+  ],
+  "captures": [
+    {
+      "label": "initial",
+      "pid": 1887792,
+      "capturedAt": "2026-12-24T00:40:46.407234+00:00",
+      "address": "0x561a2d92e620",
+      "class": "guerra-colonial",
+      "windowAt": [
+        768,
+        1178
+      ],
+      "windowSize": [
+        752,
+        838
+      ],
+      "captureAt": [
+        768,
+        1258
+      ],
+      "captureLogicalSize": [
+        752,
+        758
+      ],
+      "physicalPngDimensions": {
+        "width": 940,
+        "height": 947
+      },
+      "monitorScale": 1.25,
+      "monitor": {
+        "id": 0,
+        "name": "eDP-1",
+        "description": "AU Optronics 0x5799",
+        "make": "AU Optronics",
+        "model": "0x5799",
+        "serial": "",
+        "width": 1920,
+        "height": 1080,
+        "physicalWidth": 340,
+        "physicalHeight": 190,
+        "refreshRate": 60.056,
+        "x": 0,
+        "y": 1152,
+        "activeWorkspace": {
+          "address": "1",
+          "id": 1,
+          "type": "normal",
+          "name": "1"
+        },
+        "specialWorkspace": {
+          "address": "",
+          "type": "",
+          "name": ""
+        },
+        "reserved": [
+          0,
+          26,
+          0,
+          0
+        ],
+        "scale": 1.25,
+        "transform": 0,
+        "focused": true,
+        "dpmsStatus": true,
+        "vrr": false,
+        "solitary": "0",
+        "solitaryBlockedBy": [
+          "WINDOWED",
+          "CANDIDATE"
+        ],
+        "activelyTearing": false,
+        "tearingBlockedBy": [
+          "NOT_TORN",
+          "USER",
+          "CANDIDATE",
+          "HW_CURSOR"
+        ],
+        "directScanoutTo": "0",
+        "directScanoutBlockedBy": [
+          "USER",
+          "CANDIDATE"
+        ],
+        "disabled": false,
+        "currentFormat": "XRGB8888",
+        "mirrorOf": "none",
+        "availableModes": [
+          "1920x1080@60.06Hz",
+          "1920x1080@40.04Hz"
+        ],
+        "colorManagementPreset": "srgb",
+        "sdrBrightness": 1,
+        "sdrSaturation": 1,
+        "sdrMinLuminance": 0.2,
+        "sdrMaxLuminance": 80,
+        "hardwareCursorsInUse": true,
+        "hardwareDetails": {
+          "backend": "drm",
+          "hdr": false,
+          "chroma": true,
+          "bt2020": false,
+          "vrrCapable": false
+        }
+      },
+      "excludedTopLogicalPixels": 80,
+      "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
+      "notificationLayer": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
+        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "layerCount": 1
+      },
+      "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
+      "geometryReconciliation": "AT-SPI frame and Hyprland client sizes are both preserved with monitor scale; no uniform-scale explanation is asserted",
+      "identityAndGeometryStableBeforeAfter": true,
+      "pixelStableReads": 3,
+      "pixelPollCount": 5,
+      "previousPhaseHashRejected": null,
+      "postCaptureSemanticSignatureMatch": true,
+      "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
+      "postCaptureSignature": {
+        "documents": [
+          "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+        ],
+        "headings": [
+          "Quinto Império"
+        ],
+        "buttons": [
+          "NOVO GOVERNO",
+          "JOGOS GUARDADOS",
+          "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+          "ARQUIVO HISTÓRICO",
+          "DEFINIÇÕES",
+          "AJUDA",
+          "CRÉDITOS"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ]
+      },
+      "postCaptureTransientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ]
+      },
+      "phaseBinding": {
+        "documents": [
+          "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+        ],
+        "headings": [
+          "Quinto Império"
+        ],
+        "buttons": [
+          "NOVO GOVERNO",
+          "JOGOS GUARDADOS",
+          "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+          "ARQUIVO HISTÓRICO",
+          "DEFINIÇÕES",
+          "AJUDA",
+          "CRÉDITOS"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ]
+      },
+      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "ax": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-initial-ax.json",
+        "sha256": "dc3238816d4e9ed4c800eab5bd900770de91fc848ecf63acfe5a3cd18a76d0e4"
+      },
+      "rawBefore": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1887792,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011d"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-before-client.json",
+        "sha256": "9d0bb56b232564ca63df78f76128247fc658076be2bb6ef7ce1574a4f88576cd"
+      },
+      "rawAfter": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1887792,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011d"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-after-client.json",
+        "sha256": "8a9fa5ddf5b55ce246f3d7880223102cd4a038668a10359f01ac1d0a68d743f1"
+      },
+      "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-capture-candidates.json",
+      "candidatesSha256": "4baa450694caf10528b717a3a6c40f594d19386055b735adf5504a7aed164683",
+      "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-initial.png",
+      "bytes": 215062,
+      "sha256": "b36c6fc454bd15515e65f80c4c538e4cc261098cd1ac188a5c7125c186d31b2f"
+    },
+    {
+      "label": "prologue",
+      "pid": 1887792,
+      "capturedAt": "2026-12-24T00:40:50.113535+00:00",
+      "address": "0x561a2d92e620",
+      "class": "guerra-colonial",
+      "windowAt": [
+        768,
+        1178
+      ],
+      "windowSize": [
+        752,
+        838
+      ],
+      "captureAt": [
+        768,
+        1258
+      ],
+      "captureLogicalSize": [
+        752,
+        758
+      ],
+      "physicalPngDimensions": {
+        "width": 940,
+        "height": 947
+      },
+      "monitorScale": 1.25,
+      "monitor": {
+        "id": 0,
+        "name": "eDP-1",
+        "description": "AU Optronics 0x5799",
+        "make": "AU Optronics",
+        "model": "0x5799",
+        "serial": "",
+        "width": 1920,
+        "height": 1080,
+        "physicalWidth": 340,
+        "physicalHeight": 190,
+        "refreshRate": 60.056,
+        "x": 0,
+        "y": 1152,
+        "activeWorkspace": {
+          "address": "1",
+          "id": 1,
+          "type": "normal",
+          "name": "1"
+        },
+        "specialWorkspace": {
+          "address": "",
+          "type": "",
+          "name": ""
+        },
+        "reserved": [
+          0,
+          26,
+          0,
+          0
+        ],
+        "scale": 1.25,
+        "transform": 0,
+        "focused": true,
+        "dpmsStatus": true,
+        "vrr": false,
+        "solitary": "0",
+        "solitaryBlockedBy": [
+          "WINDOWED",
+          "CANDIDATE"
+        ],
+        "activelyTearing": false,
+        "tearingBlockedBy": [
+          "NOT_TORN",
+          "USER",
+          "CANDIDATE",
+          "HW_CURSOR"
+        ],
+        "directScanoutTo": "0",
+        "directScanoutBlockedBy": [
+          "USER",
+          "CANDIDATE"
+        ],
+        "disabled": false,
+        "currentFormat": "XRGB8888",
+        "mirrorOf": "none",
+        "availableModes": [
+          "1920x1080@60.06Hz",
+          "1920x1080@40.04Hz"
+        ],
+        "colorManagementPreset": "srgb",
+        "sdrBrightness": 1,
+        "sdrSaturation": 1,
+        "sdrMinLuminance": 0.2,
+        "sdrMaxLuminance": 80,
+        "hardwareCursorsInUse": true,
+        "hardwareDetails": {
+          "backend": "drm",
+          "hdr": false,
+          "chroma": true,
+          "bt2020": false,
+          "vrrCapable": false
+        }
+      },
+      "excludedTopLogicalPixels": 80,
+      "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
+      "notificationLayer": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
+        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "layerCount": 1
+      },
+      "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
+      "geometryReconciliation": "AT-SPI frame and Hyprland client sizes are both preserved with monitor scale; no uniform-scale explanation is asserted",
+      "identityAndGeometryStableBeforeAfter": true,
+      "pixelStableReads": 3,
+      "pixelPollCount": 14,
+      "previousPhaseHashRejected": "b36c6fc454bd15515e65f80c4c538e4cc261098cd1ac188a5c7125c186d31b2f",
+      "postCaptureSemanticSignatureMatch": true,
+      "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
+      "postCaptureSignature": {
+        "documents": [
+          "Quinto Império — Prólogo. Carta de abertura do gabinete."
+        ],
+        "headings": [
+          "Ao Senhor Presidente do Conselho"
+        ],
+        "buttons": [
+          "Diário de decisões",
+          "GUARDAR",
+          "MENU",
+          "ARQUIVO",
+          "Ajuda: como ler os indicadores",
+          "Definições",
+          "ABRIR O GABINETE"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Prólogo. Carta de abertura do gabinete."
+          }
+        ]
+      },
+      "postCaptureTransientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Prólogo. Carta de abertura do gabinete."
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Prólogo. Carta de abertura do gabinete."
+          }
+        ]
+      },
+      "phaseBinding": {
+        "documents": [
+          "Quinto Império — Prólogo. Carta de abertura do gabinete."
+        ],
+        "headings": [
+          "Ao Senhor Presidente do Conselho"
+        ],
+        "buttons": [
+          "Diário de decisões",
+          "GUARDAR",
+          "MENU",
+          "ARQUIVO",
+          "Ajuda: como ler os indicadores",
+          "Definições",
+          "ABRIR O GABINETE"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Prólogo. Carta de abertura do gabinete."
+          }
+        ]
+      },
+      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "ax": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-prologue-ax.json",
+        "sha256": "b0a9ab79d006507fe3c8c644f9625250d94b2973dbb9795e6c2748dceb5ec375"
+      },
+      "rawBefore": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1887792,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011d"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-before-client.json",
+        "sha256": "43cfc38559d047702ce5a272b92b64dd832cb6ee79736a0d75bc15b9255481c9"
+      },
+      "rawAfter": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1887792,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011d"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-after-client.json",
+        "sha256": "77956b17892cdaccd6b35fe407bf09152c7b655cac051517553dfdd061ca8549"
+      },
+      "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-capture-candidates.json",
+      "candidatesSha256": "9a44f5281316bfaa1a442b1e029ec23afc713afc8b1f9f3428753f645446bcf5",
+      "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-prologue.png",
+      "bytes": 254641,
+      "sha256": "2c1c99b71ae8c1373d06c6f25069fb95c1e49f62ffd70621e91812787c308e2b"
+    },
+    {
+      "label": "scene",
+      "pid": 1887792,
+      "capturedAt": "2026-12-24T00:40:51.479268+00:00",
+      "address": "0x561a2d92e620",
+      "class": "guerra-colonial",
+      "windowAt": [
+        768,
+        1178
+      ],
+      "windowSize": [
+        752,
+        838
+      ],
+      "captureAt": [
+        768,
+        1258
+      ],
+      "captureLogicalSize": [
+        752,
+        758
+      ],
+      "physicalPngDimensions": {
+        "width": 940,
+        "height": 947
+      },
+      "monitorScale": 1.25,
+      "monitor": {
+        "id": 0,
+        "name": "eDP-1",
+        "description": "AU Optronics 0x5799",
+        "make": "AU Optronics",
+        "model": "0x5799",
+        "serial": "",
+        "width": 1920,
+        "height": 1080,
+        "physicalWidth": 340,
+        "physicalHeight": 190,
+        "refreshRate": 60.056,
+        "x": 0,
+        "y": 1152,
+        "activeWorkspace": {
+          "address": "1",
+          "id": 1,
+          "type": "normal",
+          "name": "1"
+        },
+        "specialWorkspace": {
+          "address": "",
+          "type": "",
+          "name": ""
+        },
+        "reserved": [
+          0,
+          26,
+          0,
+          0
+        ],
+        "scale": 1.25,
+        "transform": 0,
+        "focused": true,
+        "dpmsStatus": true,
+        "vrr": false,
+        "solitary": "0",
+        "solitaryBlockedBy": [
+          "WINDOWED",
+          "CANDIDATE"
+        ],
+        "activelyTearing": false,
+        "tearingBlockedBy": [
+          "NOT_TORN",
+          "USER",
+          "CANDIDATE",
+          "HW_CURSOR"
+        ],
+        "directScanoutTo": "0",
+        "directScanoutBlockedBy": [
+          "USER",
+          "CANDIDATE"
+        ],
+        "disabled": false,
+        "currentFormat": "XRGB8888",
+        "mirrorOf": "none",
+        "availableModes": [
+          "1920x1080@60.06Hz",
+          "1920x1080@40.04Hz"
+        ],
+        "colorManagementPreset": "srgb",
+        "sdrBrightness": 1,
+        "sdrSaturation": 1,
+        "sdrMinLuminance": 0.2,
+        "sdrMaxLuminance": 80,
+        "hardwareCursorsInUse": true,
+        "hardwareDetails": {
+          "backend": "drm",
+          "hdr": false,
+          "chroma": true,
+          "bt2020": false,
+          "vrrCapable": false
+        }
+      },
+      "excludedTopLogicalPixels": 80,
+      "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
+      "notificationLayer": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
+        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "layerCount": 1
+      },
+      "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
+      "geometryReconciliation": "AT-SPI frame and Hyprland client sizes are both preserved with monitor scale; no uniform-scale explanation is asserted",
+      "identityAndGeometryStableBeforeAfter": true,
+      "pixelStableReads": 3,
+      "pixelPollCount": 4,
+      "previousPhaseHashRejected": "2c1c99b71ae8c1373d06c6f25069fb95c1e49f62ffd70621e91812787c308e2b",
+      "postCaptureSemanticSignatureMatch": true,
+      "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
+      "postCaptureSignature": {
+        "documents": [
+          "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+        ],
+        "headings": [
+          "O paquete desaparecido"
+        ],
+        "buttons": [
+          "Diário de decisões",
+          "GUARDAR",
+          "MENU",
+          "ARQUIVO",
+          "Ajuda: como ler os indicadores",
+          "Definições",
+          "Santa Maria: Arquivo — O assalto ao Santa Maria",
+          "CONTINUAR ▸"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      },
+      "postCaptureTransientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      },
+      "phaseBinding": {
+        "documents": [
+          "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+        ],
+        "headings": [
+          "O paquete desaparecido"
+        ],
+        "buttons": [
+          "Diário de decisões",
+          "GUARDAR",
+          "MENU",
+          "ARQUIVO",
+          "Ajuda: como ler os indicadores",
+          "Definições",
+          "Santa Maria: Arquivo — O assalto ao Santa Maria",
+          "CONTINUAR ▸"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      },
+      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "ax": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-scene-ax.json",
+        "sha256": "b144a5df413263d253d1c962a712a461f060b82d03e652ef739e258f58b24fde"
+      },
+      "rawBefore": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1887792,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011d"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-before-client.json",
+        "sha256": "df8c8e39a29483a03fdd95c28860593fd4641ed4f45c1d2bb929a411e9d27385"
+      },
+      "rawAfter": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1887792,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011d"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-after-client.json",
+        "sha256": "09fd4534038fe2561871a011852295639ef0f4bb00c8061bd5314adbf55ec957"
+      },
+      "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-capture-candidates.json",
+      "candidatesSha256": "458d644422e814f246c2040bfecdd0198c1efcf96acec338c2ca76f4bc62548e",
+      "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-scene.png",
+      "bytes": 187312,
+      "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9"
+    },
+    {
+      "label": "menu",
+      "pid": 1887792,
+      "capturedAt": "2026-12-24T00:40:53.584400+00:00",
+      "address": "0x561a2d92e620",
+      "class": "guerra-colonial",
+      "windowAt": [
+        768,
+        1178
+      ],
+      "windowSize": [
+        752,
+        838
+      ],
+      "captureAt": [
+        768,
+        1258
+      ],
+      "captureLogicalSize": [
+        752,
+        758
+      ],
+      "physicalPngDimensions": {
+        "width": 940,
+        "height": 947
+      },
+      "monitorScale": 1.25,
+      "monitor": {
+        "id": 0,
+        "name": "eDP-1",
+        "description": "AU Optronics 0x5799",
+        "make": "AU Optronics",
+        "model": "0x5799",
+        "serial": "",
+        "width": 1920,
+        "height": 1080,
+        "physicalWidth": 340,
+        "physicalHeight": 190,
+        "refreshRate": 60.056,
+        "x": 0,
+        "y": 1152,
+        "activeWorkspace": {
+          "address": "1",
+          "id": 1,
+          "type": "normal",
+          "name": "1"
+        },
+        "specialWorkspace": {
+          "address": "",
+          "type": "",
+          "name": ""
+        },
+        "reserved": [
+          0,
+          26,
+          0,
+          0
+        ],
+        "scale": 1.25,
+        "transform": 0,
+        "focused": true,
+        "dpmsStatus": true,
+        "vrr": false,
+        "solitary": "0",
+        "solitaryBlockedBy": [
+          "WINDOWED",
+          "CANDIDATE"
+        ],
+        "activelyTearing": false,
+        "tearingBlockedBy": [
+          "NOT_TORN",
+          "USER",
+          "CANDIDATE",
+          "HW_CURSOR"
+        ],
+        "directScanoutTo": "0",
+        "directScanoutBlockedBy": [
+          "USER",
+          "CANDIDATE"
+        ],
+        "disabled": false,
+        "currentFormat": "XRGB8888",
+        "mirrorOf": "none",
+        "availableModes": [
+          "1920x1080@60.06Hz",
+          "1920x1080@40.04Hz"
+        ],
+        "colorManagementPreset": "srgb",
+        "sdrBrightness": 1,
+        "sdrSaturation": 1,
+        "sdrMinLuminance": 0.2,
+        "sdrMaxLuminance": 80,
+        "hardwareCursorsInUse": true,
+        "hardwareDetails": {
+          "backend": "drm",
+          "hdr": false,
+          "chroma": true,
+          "bt2020": false,
+          "vrrCapable": false
+        }
+      },
+      "excludedTopLogicalPixels": 80,
+      "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
+      "notificationLayer": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
+        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "layerCount": 1
+      },
+      "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
+      "geometryReconciliation": "AT-SPI frame and Hyprland client sizes are both preserved with monitor scale; no uniform-scale explanation is asserted",
+      "identityAndGeometryStableBeforeAfter": true,
+      "pixelStableReads": 3,
+      "pixelPollCount": 6,
+      "previousPhaseHashRejected": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9",
+      "postCaptureSemanticSignatureMatch": true,
+      "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
+      "postCaptureSignature": {
+        "documents": [
+          "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+        ],
+        "headings": [
+          "Quinto Império"
+        ],
+        "buttons": [
+          "NOVO GOVERNO",
+          "CONTINUAR",
+          "JOGOS GUARDADOS",
+          "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+          "ARQUIVO HISTÓRICO",
+          "DEFINIÇÕES",
+          "AJUDA",
+          "CRÉDITOS"
+        ],
+        "statuses": []
+      },
+      "postCaptureTransientStatuses": {
+        "before": [],
+        "after": []
+      },
+      "phaseBinding": {
+        "documents": [
+          "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+        ],
+        "headings": [
+          "Quinto Império"
+        ],
+        "buttons": [
+          "NOVO GOVERNO",
+          "CONTINUAR",
+          "JOGOS GUARDADOS",
+          "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+          "ARQUIVO HISTÓRICO",
+          "DEFINIÇÕES",
+          "AJUDA",
+          "CRÉDITOS"
+        ],
+        "statuses": []
+      },
+      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "ax": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-menu-ax.json",
+        "sha256": "2a4d0cac7241db3fa3ab869c219d6ce7f9d0fa227f653716f6e8444a7c9238e2"
+      },
+      "rawBefore": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1887792,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011d"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-before-client.json",
+        "sha256": "7c702accb634a5362b87ad1ed3c85265d98b32861e6ebabc3153444930bb95c0"
+      },
+      "rawAfter": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1887792,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011d"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-after-client.json",
+        "sha256": "0a74a5ca4ccb9e4f9a6471a83d2b62b761f92d5a0b9b109114fccaf61428c39c"
+      },
+      "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-capture-candidates.json",
+      "candidatesSha256": "4cef6f7935af5693d33898c5c0926a5656f3d992d03338a97b0fbe5325dcc0ef",
+      "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-menu.png",
+      "bytes": 215347,
+      "sha256": "179a32d5f0f670ebb8bec2ba06ec71fa0b6f2b790d7211ebfaedb921058c896d"
+    },
+    {
+      "label": "restored",
+      "pid": 1887792,
+      "capturedAt": "2026-12-24T00:40:54.924780+00:00",
+      "address": "0x561a2d92e620",
+      "class": "guerra-colonial",
+      "windowAt": [
+        768,
+        1178
+      ],
+      "windowSize": [
+        752,
+        838
+      ],
+      "captureAt": [
+        768,
+        1258
+      ],
+      "captureLogicalSize": [
+        752,
+        758
+      ],
+      "physicalPngDimensions": {
+        "width": 940,
+        "height": 947
+      },
+      "monitorScale": 1.25,
+      "monitor": {
+        "id": 0,
+        "name": "eDP-1",
+        "description": "AU Optronics 0x5799",
+        "make": "AU Optronics",
+        "model": "0x5799",
+        "serial": "",
+        "width": 1920,
+        "height": 1080,
+        "physicalWidth": 340,
+        "physicalHeight": 190,
+        "refreshRate": 60.056,
+        "x": 0,
+        "y": 1152,
+        "activeWorkspace": {
+          "address": "1",
+          "id": 1,
+          "type": "normal",
+          "name": "1"
+        },
+        "specialWorkspace": {
+          "address": "",
+          "type": "",
+          "name": ""
+        },
+        "reserved": [
+          0,
+          26,
+          0,
+          0
+        ],
+        "scale": 1.25,
+        "transform": 0,
+        "focused": true,
+        "dpmsStatus": true,
+        "vrr": false,
+        "solitary": "0",
+        "solitaryBlockedBy": [
+          "WINDOWED",
+          "CANDIDATE"
+        ],
+        "activelyTearing": false,
+        "tearingBlockedBy": [
+          "NOT_TORN",
+          "USER",
+          "CANDIDATE",
+          "HW_CURSOR"
+        ],
+        "directScanoutTo": "0",
+        "directScanoutBlockedBy": [
+          "USER",
+          "CANDIDATE"
+        ],
+        "disabled": false,
+        "currentFormat": "XRGB8888",
+        "mirrorOf": "none",
+        "availableModes": [
+          "1920x1080@60.06Hz",
+          "1920x1080@40.04Hz"
+        ],
+        "colorManagementPreset": "srgb",
+        "sdrBrightness": 1,
+        "sdrSaturation": 1,
+        "sdrMinLuminance": 0.2,
+        "sdrMaxLuminance": 80,
+        "hardwareCursorsInUse": true,
+        "hardwareDetails": {
+          "backend": "drm",
+          "hdr": false,
+          "chroma": true,
+          "bt2020": false,
+          "vrrCapable": false
+        }
+      },
+      "excludedTopLogicalPixels": 80,
+      "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
+      "notificationLayer": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
+        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "layerCount": 1
+      },
+      "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
+      "geometryReconciliation": "AT-SPI frame and Hyprland client sizes are both preserved with monitor scale; no uniform-scale explanation is asserted",
+      "identityAndGeometryStableBeforeAfter": true,
+      "pixelStableReads": 3,
+      "pixelPollCount": 4,
+      "previousPhaseHashRejected": "179a32d5f0f670ebb8bec2ba06ec71fa0b6f2b790d7211ebfaedb921058c896d",
+      "postCaptureSemanticSignatureMatch": true,
+      "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
+      "postCaptureSignature": {
+        "documents": [
+          "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+        ],
+        "headings": [
+          "O paquete desaparecido"
+        ],
+        "buttons": [
+          "Diário de decisões",
+          "GUARDAR",
+          "MENU",
+          "ARQUIVO",
+          "Ajuda: como ler os indicadores",
+          "Definições",
+          "Santa Maria: Arquivo — O assalto ao Santa Maria",
+          "CONTINUAR ▸"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      },
+      "postCaptureTransientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          },
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "PROGRESSO GUARDADO"
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      },
+      "phaseBinding": {
+        "documents": [
+          "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+        ],
+        "headings": [
+          "O paquete desaparecido"
+        ],
+        "buttons": [
+          "Diário de decisões",
+          "GUARDAR",
+          "MENU",
+          "ARQUIVO",
+          "Ajuda: como ler os indicadores",
+          "Definições",
+          "Santa Maria: Arquivo — O assalto ao Santa Maria",
+          "CONTINUAR ▸"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          },
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "PROGRESSO GUARDADO"
+          }
+        ]
+      },
+      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "ax": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restored-ax.json",
+        "sha256": "9a29fc10cd14aed19b2860c7cb4ef94a853fa2f8ae71c6a8e1628ca91964835d"
+      },
+      "rawBefore": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1887792,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011d"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-before-client.json",
+        "sha256": "9d8de219f2726591d880da744ada762b87533ed70358b5b437f8ddfc7e118848"
+      },
+      "rawAfter": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1887792,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011d"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-after-client.json",
+        "sha256": "8cb91438586edeabd9830b7084aad5c4bfefb3235b67ce0e3211a3b44eb9ec2a"
+      },
+      "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-capture-candidates.json",
+      "candidatesSha256": "52a3a309f32b204c4609c4394706f422922b123af23d5401786addb550d8886a",
+      "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restored.png",
+      "bytes": 187455,
+      "sha256": "d9078a33cfa3374c0abc5d624989b0beb2d8d3c610ba66e95fb4c1d615d63080"
+    },
+    {
+      "label": "restart-start",
+      "pid": 1888279,
+      "capturedAt": "2026-12-24T00:40:56.879139+00:00",
+      "address": "0x561a2d92e620",
+      "class": "guerra-colonial",
+      "windowAt": [
+        768,
+        1178
+      ],
+      "windowSize": [
+        752,
+        838
+      ],
+      "captureAt": [
+        768,
+        1258
+      ],
+      "captureLogicalSize": [
+        752,
+        758
+      ],
+      "physicalPngDimensions": {
+        "width": 940,
+        "height": 947
+      },
+      "monitorScale": 1.25,
+      "monitor": {
+        "id": 0,
+        "name": "eDP-1",
+        "description": "AU Optronics 0x5799",
+        "make": "AU Optronics",
+        "model": "0x5799",
+        "serial": "",
+        "width": 1920,
+        "height": 1080,
+        "physicalWidth": 340,
+        "physicalHeight": 190,
+        "refreshRate": 60.056,
+        "x": 0,
+        "y": 1152,
+        "activeWorkspace": {
+          "address": "1",
+          "id": 1,
+          "type": "normal",
+          "name": "1"
+        },
+        "specialWorkspace": {
+          "address": "",
+          "type": "",
+          "name": ""
+        },
+        "reserved": [
+          0,
+          26,
+          0,
+          0
+        ],
+        "scale": 1.25,
+        "transform": 0,
+        "focused": true,
+        "dpmsStatus": true,
+        "vrr": false,
+        "solitary": "0",
+        "solitaryBlockedBy": [
+          "WINDOWED",
+          "CANDIDATE"
+        ],
+        "activelyTearing": false,
+        "tearingBlockedBy": [
+          "NOT_TORN",
+          "USER",
+          "CANDIDATE",
+          "HW_CURSOR"
+        ],
+        "directScanoutTo": "0",
+        "directScanoutBlockedBy": [
+          "USER",
+          "CANDIDATE"
+        ],
+        "disabled": false,
+        "currentFormat": "XRGB8888",
+        "mirrorOf": "none",
+        "availableModes": [
+          "1920x1080@60.06Hz",
+          "1920x1080@40.04Hz"
+        ],
+        "colorManagementPreset": "srgb",
+        "sdrBrightness": 1,
+        "sdrSaturation": 1,
+        "sdrMinLuminance": 0.2,
+        "sdrMaxLuminance": 80,
+        "hardwareCursorsInUse": true,
+        "hardwareDetails": {
+          "backend": "drm",
+          "hdr": false,
+          "chroma": true,
+          "bt2020": false,
+          "vrrCapable": false
+        }
+      },
+      "excludedTopLogicalPixels": 80,
+      "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
+      "notificationLayer": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
+        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "layerCount": 1
+      },
+      "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
+      "geometryReconciliation": "AT-SPI frame and Hyprland client sizes are both preserved with monitor scale; no uniform-scale explanation is asserted",
+      "identityAndGeometryStableBeforeAfter": true,
+      "pixelStableReads": 3,
+      "pixelPollCount": 5,
+      "previousPhaseHashRejected": "d9078a33cfa3374c0abc5d624989b0beb2d8d3c610ba66e95fb4c1d615d63080",
+      "postCaptureSemanticSignatureMatch": true,
+      "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
+      "postCaptureSignature": {
+        "documents": [
+          "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+        ],
+        "headings": [
+          "Quinto Império"
+        ],
+        "buttons": [
+          "NOVO GOVERNO",
+          "CONTINUAR",
+          "JOGOS GUARDADOS",
+          "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+          "ARQUIVO HISTÓRICO",
+          "DEFINIÇÕES",
+          "AJUDA",
+          "CRÉDITOS"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ]
+      },
+      "postCaptureTransientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ]
+      },
+      "phaseBinding": {
+        "documents": [
+          "Quinto Império — Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+        ],
+        "headings": [
+          "Quinto Império"
+        ],
+        "buttons": [
+          "NOVO GOVERNO",
+          "CONTINUAR",
+          "JOGOS GUARDADOS",
+          "A HISTÓRIA ORIGINAL Modo guiado · sem escolhas nem desvios",
+          "ARQUIVO HISTÓRICO",
+          "DEFINIÇÕES",
+          "AJUDA",
+          "CRÉDITOS"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ]
+      },
+      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "ax": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-start-ax.json",
+        "sha256": "04a8c1c79b2eabf9fe67503a30dda3b1347d4157b77bd4c00ef0c69deda6e0b7"
+      },
+      "rawBefore": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1888279,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011e"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-before-client.json",
+        "sha256": "d51652da320b8bdc133681fd3bfaaf06414d1928f1b5e9f4fc679758bcb0bedd"
+      },
+      "rawAfter": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1888279,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011e"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-after-client.json",
+        "sha256": "cbfb8833f2cde14e1daaabc9f5222bf8892b6deedf6e119ed9a8bd72e41cfe6c"
+      },
+      "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-capture-candidates.json",
+      "candidatesSha256": "23fb7a31e85b9292fd229f7839cb5a8ffb171f5005ee06532bec6bd92404e2f4",
+      "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-start.png",
+      "bytes": 215352,
+      "sha256": "a2e5e5355b9dfaa87e8b2f4a44f03e2962b4b1e995c0cc8c3b3e9b05d6319595"
+    },
+    {
+      "label": "restart-scene",
+      "pid": 1888279,
+      "capturedAt": "2026-12-24T00:40:58.279729+00:00",
+      "address": "0x561a2d92e620",
+      "class": "guerra-colonial",
+      "windowAt": [
+        768,
+        1178
+      ],
+      "windowSize": [
+        752,
+        838
+      ],
+      "captureAt": [
+        768,
+        1258
+      ],
+      "captureLogicalSize": [
+        752,
+        758
+      ],
+      "physicalPngDimensions": {
+        "width": 940,
+        "height": 947
+      },
+      "monitorScale": 1.25,
+      "monitor": {
+        "id": 0,
+        "name": "eDP-1",
+        "description": "AU Optronics 0x5799",
+        "make": "AU Optronics",
+        "model": "0x5799",
+        "serial": "",
+        "width": 1920,
+        "height": 1080,
+        "physicalWidth": 340,
+        "physicalHeight": 190,
+        "refreshRate": 60.056,
+        "x": 0,
+        "y": 1152,
+        "activeWorkspace": {
+          "address": "1",
+          "id": 1,
+          "type": "normal",
+          "name": "1"
+        },
+        "specialWorkspace": {
+          "address": "",
+          "type": "",
+          "name": ""
+        },
+        "reserved": [
+          0,
+          26,
+          0,
+          0
+        ],
+        "scale": 1.25,
+        "transform": 0,
+        "focused": true,
+        "dpmsStatus": true,
+        "vrr": false,
+        "solitary": "0",
+        "solitaryBlockedBy": [
+          "WINDOWED",
+          "CANDIDATE"
+        ],
+        "activelyTearing": false,
+        "tearingBlockedBy": [
+          "NOT_TORN",
+          "USER",
+          "CANDIDATE",
+          "HW_CURSOR"
+        ],
+        "directScanoutTo": "0",
+        "directScanoutBlockedBy": [
+          "USER",
+          "CANDIDATE"
+        ],
+        "disabled": false,
+        "currentFormat": "XRGB8888",
+        "mirrorOf": "none",
+        "availableModes": [
+          "1920x1080@60.06Hz",
+          "1920x1080@40.04Hz"
+        ],
+        "colorManagementPreset": "srgb",
+        "sdrBrightness": 1,
+        "sdrSaturation": 1,
+        "sdrMinLuminance": 0.2,
+        "sdrMaxLuminance": 80,
+        "hardwareCursorsInUse": true,
+        "hardwareDetails": {
+          "backend": "drm",
+          "hdr": false,
+          "chroma": true,
+          "bt2020": false,
+          "vrrCapable": false
+        }
+      },
+      "excludedTopLogicalPixels": 80,
+      "exclusionReason": "unrelated persistent external notification; filtered layer evidence preserved; no full-window/top-bar pixel claim",
+      "notificationLayer": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
+        "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f",
+        "layerCount": 1
+      },
+      "atspiCoordinateSpace": "window-relative semantic-only; no uniform mapping to Hyprland logical coordinates is claimed",
+      "geometryReconciliation": "AT-SPI frame and Hyprland client sizes are both preserved with monitor scale; no uniform-scale explanation is asserted",
+      "identityAndGeometryStableBeforeAfter": true,
+      "pixelStableReads": 3,
+      "pixelPollCount": 4,
+      "previousPhaseHashRejected": "a2e5e5355b9dfaa87e8b2f4a44f03e2962b4b1e995c0cc8c3b3e9b05d6319595",
+      "postCaptureSemanticSignatureMatch": true,
+      "postCapturePhaseComparison": "documents/headings/buttons only; transient status text is recorded separately",
+      "postCaptureSignature": {
+        "documents": [
+          "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+        ],
+        "headings": [
+          "O paquete desaparecido"
+        ],
+        "buttons": [
+          "Diário de decisões",
+          "GUARDAR",
+          "MENU",
+          "ARQUIVO",
+          "Ajuda: como ler os indicadores",
+          "Definições",
+          "Santa Maria: Arquivo — O assalto ao Santa Maria",
+          "CONTINUAR ▸"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      },
+      "postCaptureTransientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      },
+      "phaseBinding": {
+        "documents": [
+          "Quinto Império — Cena: O paquete desaparecido. 24 de janeiro de 1961."
+        ],
+        "headings": [
+          "O paquete desaparecido"
+        ],
+        "buttons": [
+          "Diário de decisões",
+          "GUARDAR",
+          "MENU",
+          "ARQUIVO",
+          "Ajuda: como ler os indicadores",
+          "Definições",
+          "Santa Maria: Arquivo — O assalto ao Santa Maria",
+          "CONTINUAR ▸"
+        ],
+        "statuses": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      },
+      "distFileListSha256": "c7bbc975a966921d8a8a403874ebe43ef78078c08f6ba4738425a318615f545d",
+      "ax": {
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-scene-ax.json",
+        "sha256": "79375559eef44c1ee8ab4829c734ac28814d3e73df5a918ea6d9087c6a08901a"
+      },
+      "rawBefore": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1888279,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011e"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-before-client.json",
+        "sha256": "2042510da70a5ad3445d9f178e7b7b386c3ff20627d2fbce6553ab3954d48818"
+      },
+      "rawAfter": {
+        "client": {
+          "address": "0x561a2d92e620",
+          "mapped": true,
+          "hidden": false,
+          "visible": true,
+          "acceptsInput": true,
+          "at": [
+            768,
+            1178
+          ],
+          "size": [
+            752,
+            838
+          ],
+          "workspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "floating": false,
+          "monitor": 0,
+          "class": "guerra-colonial",
+          "title": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "initialClass": "guerra-colonial",
+          "initialTitle": "Quinto Império — História de Semi-Ficção Portuguesa",
+          "pid": 1888279,
+          "xwayland": false,
+          "pinned": false,
+          "pinFullscreened": false,
+          "fullscreen": 0,
+          "fullscreenClient": 0,
+          "fullscreenHandler": "scrolling",
+          "allowedOverFullscreen": true,
+          "grouped": [],
+          "tags": [
+            "omarchy-titlebar*"
+          ],
+          "swallowing": "0x0",
+          "focusHistoryID": 0,
+          "inhibitingIdle": false,
+          "xdgTag": "",
+          "xdgDescription": "",
+          "contentType": "none",
+          "tearingHint": false,
+          "stableId": "1800011e"
+        },
+        "monitor": {
+          "id": 0,
+          "name": "eDP-1",
+          "description": "AU Optronics 0x5799",
+          "make": "AU Optronics",
+          "model": "0x5799",
+          "serial": "",
+          "width": 1920,
+          "height": 1080,
+          "physicalWidth": 340,
+          "physicalHeight": 190,
+          "refreshRate": 60.056,
+          "x": 0,
+          "y": 1152,
+          "activeWorkspace": {
+            "address": "1",
+            "id": 1,
+            "type": "normal",
+            "name": "1"
+          },
+          "specialWorkspace": {
+            "address": "",
+            "type": "",
+            "name": ""
+          },
+          "reserved": [
+            0,
+            26,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "transform": 0,
+          "focused": true,
+          "dpmsStatus": true,
+          "vrr": false,
+          "solitary": "0",
+          "solitaryBlockedBy": [
+            "WINDOWED",
+            "CANDIDATE"
+          ],
+          "activelyTearing": false,
+          "tearingBlockedBy": [
+            "NOT_TORN",
+            "USER",
+            "CANDIDATE",
+            "HW_CURSOR"
+          ],
+          "directScanoutTo": "0",
+          "directScanoutBlockedBy": [
+            "USER",
+            "CANDIDATE"
+          ],
+          "disabled": false,
+          "currentFormat": "XRGB8888",
+          "mirrorOf": "none",
+          "availableModes": [
+            "1920x1080@60.06Hz",
+            "1920x1080@40.04Hz"
+          ],
+          "colorManagementPreset": "srgb",
+          "sdrBrightness": 1,
+          "sdrSaturation": 1,
+          "sdrMinLuminance": 0.2,
+          "sdrMaxLuminance": 80,
+          "hardwareCursorsInUse": true,
+          "hardwareDetails": {
+            "backend": "drm",
+            "hdr": false,
+            "chroma": true,
+            "bt2020": false,
+            "vrrCapable": false
+          }
+        },
+        "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-after-client.json",
+        "sha256": "da889438e4dad1eec054688b8eafd09910ea08a03cece3ff097b5052eea73732"
+      },
+      "candidatesPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-capture-candidates.json",
+      "candidatesSha256": "64b49c350517ee6937b4456d452a186c04a6d865c681ae3d033b96c39ce6bbdf",
+      "file": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-scene.png",
+      "bytes": 187312,
+      "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9"
+    }
+  ],
+  "sqlSnapshots": {
+    "after-manual-save": {
+      "label": "after-manual-save",
+      "capturedAt": "2026-12-24T00:40:51.846473+00:00",
+      "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+      "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-localstorage.sqlite",
+      "databaseBytes": 20480,
+      "databaseSha256": "de3527d6063f44261b7cb6dc51673b865e8243b315fabfa7c18fc9b843815faf",
+      "integrityCheck": "ok",
+      "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-items.json",
+      "itemsSha256": "077e19a2aa319589a84d66082a3f6c21ddb4af6a3b3921d7c39a9dc702acf725",
+      "rowCount": 3,
+      "summaries": {
+        "guerra-colonial-save-v1": {
+          "envelopeVersion": 1,
+          "appVersion": "0.1.0",
+          "savedAt": "2026-12-24T00:40:50.123Z",
+          "phase": "scene",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
+          "guidedPresent": false,
+          "guided": null,
+          "rawValueSha256": "afd17be35f72122f19fbfb6a559a011f35911884556369dec604edec8e34b1ca"
+        },
+        "guerra-colonial-save-v1-backup": {
+          "envelopeVersion": 1,
+          "appVersion": "0.1.0",
+          "savedAt": "2026-12-24T00:40:46.585Z",
+          "phase": "prologue",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneQueue": [],
+          "guidedPresent": false,
+          "guided": null,
+          "rawValueSha256": "f66c17d83923e937f1030c83fbbde78f7b485f85ed36da44e0bcdb4b0554c9dd"
+        }
+      }
+    },
+    "before-restart": {
+      "label": "before-restart",
+      "capturedAt": "2026-12-24T00:40:54.934529+00:00",
+      "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+      "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-before-restart-localstorage.sqlite",
+      "databaseBytes": 20480,
+      "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+      "integrityCheck": "ok",
+      "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-before-restart-items.json",
+      "itemsSha256": "6ac3c7bb991b210f40c90f02ec6571d50f0dfaf2d35a927067943bd40216ecf0",
+      "rowCount": 3,
+      "summaries": {
+        "guerra-colonial-save-v1": {
+          "envelopeVersion": 1,
+          "appVersion": "0.1.0",
+          "savedAt": "2026-12-24T00:40:51.856Z",
+          "phase": "scene",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
+          "guidedPresent": false,
+          "guided": null,
+          "rawValueSha256": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045"
+        },
+        "guerra-colonial-save-v1-backup": {
+          "envelopeVersion": 1,
+          "appVersion": "0.1.0",
+          "savedAt": "2026-12-24T00:40:51.487Z",
+          "phase": "scene",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
+          "guidedPresent": false,
+          "guided": null,
+          "rawValueSha256": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+        }
+      }
+    },
+    "after-stop": {
+      "label": "after-stop",
+      "capturedAt": "2026-12-24T00:40:54.955152+00:00",
+      "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+      "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-stop-localstorage.sqlite",
+      "databaseBytes": 20480,
+      "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+      "integrityCheck": "ok",
+      "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-stop-items.json",
+      "itemsSha256": "39fba6f2ca10d8e701129e6f1ccb63176c957bf3a88c4b67972ee5689a0fac69",
+      "rowCount": 3,
+      "summaries": {
+        "guerra-colonial-save-v1": {
+          "envelopeVersion": 1,
+          "appVersion": "0.1.0",
+          "savedAt": "2026-12-24T00:40:51.856Z",
+          "phase": "scene",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
+          "guidedPresent": false,
+          "guided": null,
+          "rawValueSha256": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045"
+        },
+        "guerra-colonial-save-v1-backup": {
+          "envelopeVersion": 1,
+          "appVersion": "0.1.0",
+          "savedAt": "2026-12-24T00:40:51.487Z",
+          "phase": "scene",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
+          "guidedPresent": false,
+          "guided": null,
+          "rawValueSha256": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+        }
+      }
+    },
+    "after-relaunch": {
+      "label": "after-relaunch",
+      "capturedAt": "2026-12-24T00:40:54.960488+00:00",
+      "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+      "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-relaunch-localstorage.sqlite",
+      "databaseBytes": 20480,
+      "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+      "integrityCheck": "ok",
+      "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-relaunch-items.json",
+      "itemsSha256": "7dcce268abf85b50b85992951a3b5dd3b3a4a98bad3b4eb51ecb8d65de69c915",
+      "rowCount": 3,
+      "summaries": {
+        "guerra-colonial-save-v1": {
+          "envelopeVersion": 1,
+          "appVersion": "0.1.0",
+          "savedAt": "2026-12-24T00:40:51.856Z",
+          "phase": "scene",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
+          "guidedPresent": false,
+          "guided": null,
+          "rawValueSha256": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045"
+        },
+        "guerra-colonial-save-v1-backup": {
+          "envelopeVersion": 1,
+          "appVersion": "0.1.0",
+          "savedAt": "2026-12-24T00:40:51.487Z",
+          "phase": "scene",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
+          "guidedPresent": false,
+          "guided": null,
+          "rawValueSha256": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+        }
+      }
+    },
+    "after-continue": {
+      "label": "after-continue",
+      "capturedAt": "2026-12-24T00:40:58.290999+00:00",
+      "sourcePath": "/tmp/guerra-tauri-smoke-a0w44c8u/data/pt.quintoimperio.jogo/localstorage/tauri_localhost_0.localstorage",
+      "databasePath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-continue-localstorage.sqlite",
+      "databaseBytes": 20480,
+      "databaseSha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539",
+      "integrityCheck": "ok",
+      "itemsPath": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-continue-items.json",
+      "itemsSha256": "fba9e5ea74c277ad4fa10dc2b72715b81bfc3903e415722efba6655cc2386a45",
+      "rowCount": 3,
+      "summaries": {
+        "guerra-colonial-save-v1": {
+          "envelopeVersion": 1,
+          "appVersion": "0.1.0",
+          "savedAt": "2026-12-24T00:40:51.856Z",
+          "phase": "scene",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
+          "guidedPresent": false,
+          "guided": null,
+          "rawValueSha256": "55a87d0b192b6a06514190db89fdf4059a0ebd8dbe0ac0b48dbad35180203045"
+        },
+        "guerra-colonial-save-v1-backup": {
+          "envelopeVersion": 1,
+          "appVersion": "0.1.0",
+          "savedAt": "2026-12-24T00:40:51.487Z",
+          "phase": "scene",
+          "turn": -1,
+          "sceneIndex": 0,
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
+          "guidedPresent": false,
+          "guided": null,
+          "rawValueSha256": "61b930e671361b250060cfd763cc25153e5d6ccc6e03855aea46b995e87543fa"
+        }
+      }
+    }
+  },
+  "semanticReads": [
+    {
+      "label": "initial",
+      "stableReads": 3,
+      "pollCount": 6,
+      "elapsedMs": 752.41,
+      "sha256": "dc3238816d4e9ed4c800eab5bd900770de91fc848ecf63acfe5a3cd18a76d0e4"
+    },
+    {
+      "label": "initial-post",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 263.869,
+      "signatureMatch": true,
+      "transientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ]
+      }
+    },
+    {
+      "label": "prologue",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 340.287,
+      "sha256": "b0a9ab79d006507fe3c8c644f9625250d94b2973dbb9795e6c2748dceb5ec375"
+    },
+    {
+      "label": "prologue-post",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 291.329,
+      "signatureMatch": true,
+      "transientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Prólogo. Carta de abertura do gabinete."
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Prólogo. Carta de abertura do gabinete."
+          }
+        ]
+      }
+    },
+    {
+      "label": "scene",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 322.997,
+      "sha256": "b144a5df413263d253d1c962a712a461f060b82d03e652ef739e258f58b24fde"
+    },
+    {
+      "label": "scene-post",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 298.098,
+      "signatureMatch": true,
+      "transientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      }
+    },
+    {
+      "label": "saved",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 314.529,
+      "sha256": "13be5865d59076be5e435d7e76248edc5d12a5839f8fe9bd04a78d39410a225a"
+    },
+    {
+      "label": "menu",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 294.906,
+      "sha256": "2a4d0cac7241db3fa3ab869c219d6ce7f9d0fa227f653716f6e8444a7c9238e2"
+    },
+    {
+      "label": "menu-post",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 274.375,
+      "signatureMatch": true,
+      "transientStatuses": {
+        "before": [],
+        "after": []
+      }
+    },
+    {
+      "label": "restored",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 299.421,
+      "sha256": "9a29fc10cd14aed19b2860c7cb4ef94a853fa2f8ae71c6a8e1628ca91964835d"
+    },
+    {
+      "label": "restored-post",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 298.555,
+      "signatureMatch": true,
+      "transientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          },
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "PROGRESSO GUARDADO"
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      }
+    },
+    {
+      "label": "restart-start",
+      "stableReads": 3,
+      "pollCount": 5,
+      "elapsedMs": 704.143,
+      "sha256": "04a8c1c79b2eabf9fe67503a30dda3b1347d4157b77bd4c00ef0c69deda6e0b7"
+    },
+    {
+      "label": "restart-start-post",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 261.146,
+      "signatureMatch": true,
+      "transientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Ecrã de título: Quinto Império — História de Semi-Ficção Portuguesa."
+          }
+        ]
+      }
+    },
+    {
+      "label": "restart-scene",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 327.559,
+      "sha256": "79375559eef44c1ee8ab4829c734ac28814d3e73df5a918ea6d9087c6a08901a"
+    },
+    {
+      "label": "restart-scene-post",
+      "stableReads": 3,
+      "pollCount": 3,
+      "elapsedMs": 296.188,
+      "signatureMatch": true,
+      "transientStatuses": {
+        "before": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ],
+        "after": [
+          {
+            "role": "status bar",
+            "name": "",
+            "text": "Cena: O paquete desaparecido. 24 de janeiro de 1961."
+          }
+        ]
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-initial-ax.json",
+      "bytes": 9443,
+      "sha256": "dc3238816d4e9ed4c800eab5bd900770de91fc848ecf63acfe5a3cd18a76d0e4"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-initial.png",
+      "bytes": 215062,
+      "sha256": "b36c6fc454bd15515e65f80c4c538e4cc261098cd1ac188a5c7125c186d31b2f"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-menu-ax.json",
+      "bytes": 9996,
+      "sha256": "2a4d0cac7241db3fa3ab869c219d6ce7f9d0fa227f653716f6e8444a7c9238e2"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-menu.png",
+      "bytes": 215347,
+      "sha256": "179a32d5f0f670ebb8bec2ba06ec71fa0b6f2b790d7211ebfaedb921058c896d"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-prologue-ax.json",
+      "bytes": 13837,
+      "sha256": "b0a9ab79d006507fe3c8c644f9625250d94b2973dbb9795e6c2748dceb5ec375"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-prologue.png",
+      "bytes": 254641,
+      "sha256": "2c1c99b71ae8c1373d06c6f25069fb95c1e49f62ffd70621e91812787c308e2b"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-process-launch.json",
+      "bytes": 885,
+      "sha256": "e136cc6698b96bdd78647e7e668d23a57df8b72c089d34dbea7ad2fd1a95ae68"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-process-stop.json",
+      "bytes": 849,
+      "sha256": "5fc4e2616c284472e922e593ccaa376fba02d3222d1fb2643451608931a3223b"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-stderr.log",
+      "bytes": 35026,
+      "sha256": "104d83a3e43df9bd36c111d40543184ab53268b4f3082e76e2ec3c2759394c25"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-a-stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-continue-items.json",
+      "bytes": 5321,
+      "sha256": "fba9e5ea74c277ad4fa10dc2b72715b81bfc3903e415722efba6655cc2386a45"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-continue-localstorage.sqlite",
+      "bytes": 20480,
+      "sha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-items.json",
+      "bytes": 5288,
+      "sha256": "077e19a2aa319589a84d66082a3f6c21ddb4af6a3b3921d7c39a9dc702acf725"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-manual-save-localstorage.sqlite",
+      "bytes": 20480,
+      "sha256": "de3527d6063f44261b7cb6dc51673b865e8243b315fabfa7c18fc9b843815faf"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-relaunch-items.json",
+      "bytes": 5321,
+      "sha256": "7dcce268abf85b50b85992951a3b5dd3b3a4a98bad3b4eb51ecb8d65de69c915"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-relaunch-localstorage.sqlite",
+      "bytes": 20480,
+      "sha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-stop-items.json",
+      "bytes": 5317,
+      "sha256": "39fba6f2ca10d8e701129e6f1ccb63176c957bf3a88c4b67972ee5689a0fac69"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-after-stop-localstorage.sqlite",
+      "bytes": 20480,
+      "sha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-process-launch.json",
+      "bytes": 885,
+      "sha256": "631868b527be0e4c965eaf32fe671746611278e0c11623281383d1aa038a3878"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-process-stop.json",
+      "bytes": 849,
+      "sha256": "61c674b7164a686ae19350967e2909fb9bcda87090ed6bdc86926028b6e5bb39"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-stderr.log",
+      "bytes": 13202,
+      "sha256": "2bff6a69f27f827d243e262c7d07f54ef45f8a43aeb13dd5a8efe80c4babd214"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-b-stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-before-restart-items.json",
+      "bytes": 5321,
+      "sha256": "6ac3c7bb991b210f40c90f02ec6571d50f0dfaf2d35a927067943bd40216ecf0"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-before-restart-localstorage.sqlite",
+      "bytes": 20480,
+      "sha256": "35c3e25a86f659117825e2f1a55c8d7514052106d50756db512b3c10297b8539"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-after-client.json",
+      "bytes": 2745,
+      "sha256": "8a9fa5ddf5b55ce246f3d7880223102cd4a038668a10359f01ac1d0a68d743f1"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-before-client.json",
+      "bytes": 2745,
+      "sha256": "9d0bb56b232564ca63df78f76128247fc658076be2bb6ef7ce1574a4f88576cd"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-initial-capture-candidates.json",
+      "bytes": 2229,
+      "sha256": "4baa450694caf10528b717a3a6c40f594d19386055b735adf5504a7aed164683"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-after-client.json",
+      "bytes": 2745,
+      "sha256": "0a74a5ca4ccb9e4f9a6471a83d2b62b761f92d5a0b9b109114fccaf61428c39c"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-before-client.json",
+      "bytes": 2745,
+      "sha256": "7c702accb634a5362b87ad1ed3c85265d98b32861e6ebabc3153444930bb95c0"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-menu-capture-candidates.json",
+      "bytes": 2713,
+      "sha256": "4cef6f7935af5693d33898c5c0926a5656f3d992d03338a97b0fbe5325dcc0ef"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-notification-layer.json",
+      "bytes": 459,
+      "sha256": "852299084cf46ffde3a6b323fc097fe41de54763c3199871c7c879b8c6492c9f"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-after-client.json",
+      "bytes": 2745,
+      "sha256": "77956b17892cdaccd6b35fe407bf09152c7b655cac051517553dfdd061ca8549"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-before-client.json",
+      "bytes": 2745,
+      "sha256": "43cfc38559d047702ce5a272b92b64dd832cb6ee79736a0d75bc15b9255481c9"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-prologue-capture-candidates.json",
+      "bytes": 6117,
+      "sha256": "9a44f5281316bfaa1a442b1e029ec23afc713afc8b1f9f3428753f645446bcf5"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-after-client.json",
+      "bytes": 2745,
+      "sha256": "da889438e4dad1eec054688b8eafd09910ea08a03cece3ff097b5052eea73732"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-before-client.json",
+      "bytes": 2745,
+      "sha256": "2042510da70a5ad3445d9f178e7b7b386c3ff20627d2fbce6553ab3954d48818"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-scene-capture-candidates.json",
+      "bytes": 1872,
+      "sha256": "64b49c350517ee6937b4456d452a186c04a6d865c681ae3d033b96c39ce6bbdf"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-after-client.json",
+      "bytes": 2745,
+      "sha256": "cbfb8833f2cde14e1daaabc9f5222bf8892b6deedf6e119ed9a8bd72e41cfe6c"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-before-client.json",
+      "bytes": 2745,
+      "sha256": "d51652da320b8bdc133681fd3bfaaf06414d1928f1b5e9f4fc679758bcb0bedd"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restart-start-capture-candidates.json",
+      "bytes": 2297,
+      "sha256": "23fb7a31e85b9292fd229f7839cb5a8ffb171f5005ee06532bec6bd92404e2f4"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-after-client.json",
+      "bytes": 2745,
+      "sha256": "8cb91438586edeabd9830b7084aad5c4bfefb3235b67ce0e3211a3b44eb9ec2a"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-before-client.json",
+      "bytes": 2745,
+      "sha256": "9d8de219f2726591d880da744ada762b87533ed70358b5b437f8ddfc7e118848"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-restored-capture-candidates.json",
+      "bytes": 1867,
+      "sha256": "52a3a309f32b204c4609c4394706f422922b123af23d5401786addb550d8886a"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-after-client.json",
+      "bytes": 2745,
+      "sha256": "09fd4534038fe2561871a011852295639ef0f4bb00c8061bd5314adbf55ec957"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-before-client.json",
+      "bytes": 2745,
+      "sha256": "df8c8e39a29483a03fdd95c28860593fd4641ed4f45c1d2bb929a411e9d27385"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-raw/tauri-scene-capture-candidates.json",
+      "bytes": 1864,
+      "sha256": "458d644422e814f246c2040bfecdd0198c1efcf96acec338c2ca76f4bc62548e"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-scene-ax.json",
+      "bytes": 13406,
+      "sha256": "79375559eef44c1ee8ab4829c734ac28814d3e73df5a918ea6d9087c6a08901a"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-scene.png",
+      "bytes": 187312,
+      "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-start-ax.json",
+      "bytes": 9865,
+      "sha256": "04a8c1c79b2eabf9fe67503a30dda3b1347d4157b77bd4c00ef0c69deda6e0b7"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restart-start.png",
+      "bytes": 215352,
+      "sha256": "a2e5e5355b9dfaa87e8b2f4a44f03e2962b4b1e995c0cc8c3b3e9b05d6319595"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restored-ax.json",
+      "bytes": 13919,
+      "sha256": "9a29fc10cd14aed19b2860c7cb4ef94a853fa2f8ae71c6a8e1628ca91964835d"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-restored.png",
+      "bytes": 187455,
+      "sha256": "d9078a33cfa3374c0abc5d624989b0beb2d8d3c610ba66e95fb4c1d615d63080"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-saved-ax.json",
+      "bytes": 13919,
+      "sha256": "13be5865d59076be5e435d7e76248edc5d12a5839f8fe9bd04a78d39410a225a"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-scene-ax.json",
+      "bytes": 13406,
+      "sha256": "b144a5df413263d253d1c962a712a461f060b82d03e652ef739e258f58b24fde"
+    },
+    {
+      "path": "/home/andresantos/Work/guerra-colonial/proof/platform/tauri-scene.png",
+      "bytes": 187312,
+      "sha256": "6cc5e6026124210154efe35835c2dffefb92b4cfb9391388e492a2bf7528e2c9"
+    }
+  ],
+  "telemetryBuild": {
+    "method": "static production-bundle evidence; runtime VITE_* environment and native log absence are not build proof",
+    "compiledValue": "0",
+    "bundleDisabled": true,
+    "productionDevTrue": false,
+    "match": {
+      "bundlePath": "assets/index-B6evGxBt.js",
+      "bundleSha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7",
+      "compiledZero": true,
+      "compiledOne": false,
+      "enableComparisonPresent": true,
+      "productionDevTrue": false,
+      "snippet": "\",className:\"btn-primary btn-large\",onClick:n,\"data-action\":\"next-turn\",children:w})})]})}const K9={VITE_TELEMETRY:\"0\"},M1=\"quinto-imperio-dev-telemetry-session\";function eC(o,s){return!s||!o?!1:o.VITE_TELEMETRY===\"1\"}const aC=K9,vc=eC(aC,typeof window<\"u\"&&typeof fetch==\"function\");let jr=\"\",k0=0,Xt=[],_r=null,Nh=!1;function k1(){try{if(typeof crypto<\"u\"&&typeof crypto.randomUUID==\"function\")return crypto.randomUUID()}catch{}return`s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`}function yc",
+      "snippetSha256": "cc8bd58595fce3479cdd4e89c7fb8551ef20646fe5c14295a44b45b8b26db6a0"
+    },
+    "candidates": [
+      {
+        "bundlePath": "assets/index-B6evGxBt.js",
+        "bundleSha256": "0fe48d70c938a603535423281a1c271a195567f6c83e81474ab3bb099a1c43c7",
+        "compiledZero": true,
+        "compiledOne": false,
+        "enableComparisonPresent": true,
+        "productionDevTrue": false,
+        "snippet": "\",className:\"btn-primary btn-large\",onClick:n,\"data-action\":\"next-turn\",children:w})})]})}const K9={VITE_TELEMETRY:\"0\"},M1=\"quinto-imperio-dev-telemetry-session\";function eC(o,s){return!s||!o?!1:o.VITE_TELEMETRY===\"1\"}const aC=K9,vc=eC(aC,typeof window<\"u\"&&typeof fetch==\"function\");let jr=\"\",k0=0,Xt=[],_r=null,Nh=!1;function k1(){try{if(typeof crypto<\"u\"&&typeof crypto.randomUUID==\"function\")return crypto.randomUUID()}catch{}return`s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`}function yc",
+        "snippetSha256": "cc8bd58595fce3479cdd4e89c7fb8551ef20646fe5c14295a44b45b8b26db6a0"
+      }
+    ]
+  },
+  "telemetry": {
+    "path": "/tmp/guerra-tauri-smoke-a0w44c8u/telemetry.jsonl",
+    "capturedBeforeRunDirRemoval": true,
+    "present": false,
+    "bytes": 0,
+    "rows": 0,
+    "sha256": null,
+    "removedWithRunDir": true,
+    "absenceClaim": "informational only; no native Vite middleware sink exists"
+  },
+  "cleanup": {
+    "ownedProcessesRemaining": [],
+    "runDirRemoved": true
+  },
+  "fatal": null,
+  "scopeLimits": [
+    "Visible Linux x86_64 Tauri debug binary on Hyprland/Wayland WebKitGTK only; not release/installers/other OS/target hardware.",
+    "Automated background AT-SPI QA, not human playtest, task-time/misclick/comprehension, manual screen-reader, audible audio or performance evidence.",
+    "PNGs exclude the top 80 logical pixels because of a documented unrelated external notification; no full-window/top-bar pixel claim or full-desktop capture.",
+    "AT-SPI frames are semantic-only; no uniform coordinate mapping to Hyprland is claimed. Raw frames, client geometry, monitor scale and physical PNG dimensions are preserved.",
+    "No Android emulator/real-device, code-signing, installer, auto-update or store-readiness claim.",
+    "This QA-only driver does not replace the governing npm run check and npm run proof evidence."
+  ]
+}

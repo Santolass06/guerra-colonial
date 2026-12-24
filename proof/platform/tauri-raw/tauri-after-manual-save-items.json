@@ -1,0 +1,199 @@
+{
+  "label": "after-manual-save",
+  "integrityCheck": "ok",
+  "items": [
+    {
+      "key": "guerra-colonial-save-v1",
+      "bytes": 2194,
+      "rawValueSha256": "afd17be35f72122f19fbfb6a559a011f35911884556369dec604edec8e34b1ca",
+      "decoded": {
+        "envelopeVersion": 1,
+        "appVersion": "0.1.0",
+        "savedAt": "2026-12-24T00:40:50.123Z",
+        "state": {
+          "version": 4,
+          "phase": "scene",
+          "turn": -1,
+          "sceneQueue": [
+            "p_santa_maria"
+          ],
+          "sceneIndex": 0,
+          "chosenChoiceId": null,
+          "playedScenes": [],
+          "meters": {
+            "economia": 56,
+            "autoridade": 62,
+            "exercito": 58,
+            "opiniao": 55,
+            "internacional": 42,
+            "ordem": 62
+          },
+          "reservas": 2600,
+          "theatres": {
+            "angola": {
+              "id": "angola",
+              "name": "Angola",
+              "active": true,
+              "controlo": 80,
+              "guerrilha": 10,
+              "apoio": 52,
+              "tropas": 5,
+              "equipamento": 26,
+              "comando": 55
+            },
+            "guine": {
+              "id": "guine",
+              "name": "Guiné",
+              "active": true,
+              "controlo": 86,
+              "guerrilha": 6,
+              "apoio": 55,
+              "tropas": 2,
+              "equipamento": 15,
+              "comando": 52
+            },
+            "mocambique": {
+              "id": "mocambique",
+              "name": "Moçambique",
+              "active": true,
+              "controlo": 88,
+              "guerrilha": 4,
+              "apoio": 58,
+              "tropas": 3,
+              "equipamento": 15,
+              "comando": 52
+            }
+          },
+          "flags": {},
+          "sentiments": {
+            "nacionalistas": 58,
+            "catolicos": 52,
+            "africanistas": 48,
+            "republicanos": 30,
+            "socialistas": 24,
+            "monarquicos": 26
+          },
+          "casualties": {
+            "militares": 0,
+            "civis": 0,
+            "guerrilha": 0
+          },
+          "history": [],
+          "reports": [],
+          "rngSeed": 1961,
+          "lastOrders": null,
+          "endingId": null,
+          "requests": {},
+          "inbox": [],
+          "operationProgress": {},
+          "secretFunds": 180,
+          "theatreQueue": []
+        }
+      }
+    },
+    {
+      "key": "guerra-colonial-save-v1-backup",
+      "bytes": 2170,
+      "rawValueSha256": "f66c17d83923e937f1030c83fbbde78f7b485f85ed36da44e0bcdb4b0554c9dd",
+      "decoded": {
+        "envelopeVersion": 1,
+        "appVersion": "0.1.0",
+        "savedAt": "2026-12-24T00:40:46.585Z",
+        "state": {
+          "version": 4,
+          "phase": "prologue",
+          "turn": -1,
+          "sceneQueue": [],
+          "sceneIndex": 0,
+          "chosenChoiceId": null,
+          "playedScenes": [],
+          "meters": {
+            "economia": 56,
+            "autoridade": 62,
+            "exercito": 58,
+            "opiniao": 55,
+            "internacional": 42,
+            "ordem": 62
+          },
+          "reservas": 2600,
+          "theatres": {
+            "angola": {
+              "id": "angola",
+              "name": "Angola",
+              "active": true,
+              "controlo": 80,
+              "guerrilha": 10,
+              "apoio": 52,
+              "tropas": 5,
+              "equipamento": 26,
+              "comando": 55
+            },
+            "guine": {
+              "id": "guine",
+              "name": "Guiné",
+              "active": true,
+              "controlo": 86,
+              "guerrilha": 6,
+              "apoio": 55,
+              "tropas": 2,
+              "equipamento": 15,
+              "comando": 52
+            },
+            "mocambique": {
+              "id": "mocambique",
+              "name": "Moçambique",
+              "active": true,
+              "controlo": 88,
+              "guerrilha": 4,
+              "apoio": 58,
+              "tropas": 3,
+              "equipamento": 15,
+              "comando": 52
+            }
+          },
+          "flags": {},
+          "sentiments": {
+            "nacionalistas": 58,
+            "catolicos": 52,
+            "africanistas": 48,
+            "republicanos": 30,
+            "socialistas": 24,
+            "monarquicos": 26
+          },
+          "casualties": {
+            "militares": 0,
+            "civis": 0,
+            "guerrilha": 0
+          },
+          "history": [],
+          "reports": [],
+          "rngSeed": 1961,
+          "lastOrders": null,
+          "endingId": null,
+          "requests": {},
+          "inbox": [],
+          "operationProgress": {},
+          "secretFunds": 180,
+          "theatreQueue": []
+        }
+      }
+    },
+    {
+      "key": "guerra-colonial-settings-v1",
+      "bytes": 248,
+      "rawValueSha256": "716f021f329192aaa69936ce5155f3c3da3153ce673379316cfc8a282d78d0ab",
+      "decoded": {
+        "fontScale": 1,
+        "reduceMotion": false,
+        "audio": {
+          "master": 0.7,
+          "music": 0.42,
+          "sfx": 0.65,
+          "mute": false,
+          "reduced": false
+        },
+        "lang": "pt"
+      }
+    }
+  ]
+}

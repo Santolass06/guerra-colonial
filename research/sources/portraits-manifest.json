@@ -366,5 +366,348 @@
       "OI-21",
       "OI-22"
     ]
+  },
+  "moniz": {
+    "id": "moniz",
+    "person": "Júlio Botelho Moniz",
+    "file": "/portraits/moniz.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_General_J%C3%BAlio_Carlos_Alves_Dias_Botelho_Moniz.jpg",
+    "sourceFile": "Official_portrait_of_General_Júlio_Carlos_Alves_Dias_Botelho_Moniz.jpg",
+    "license": "Public domain (PD-Portugal-URAA)",
+    "author": "unknown author",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-checked",
+    "provenanceNote": "No asset-specific source/provenance refs are open. Source/date/label evidence is recorded in this row and the cited repo documents; this is not rights clearance. Process refs (none) and register-wide rights refs (OI-21) are separate.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://commons.wikimedia.org/wiki/Template:PD-Portugal-URAA",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: Public domain (PD-Portugal-URAA). Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
+  },
+  "nogueira": {
+    "id": "nogueira",
+    "person": "Alberto Franco Nogueira",
+    "file": "/portraits/nogueira.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Opening_NATO_conferentie_te_Den_Haag_,_Coure_de_Murville_(links)_in_gesprek_met_,_Bestanddeelnr_916-4273.jpg",
+    "sourceFile": "Opening_NATO_conferentie_te_Den_Haag_,_Coure_de_Murville_(links)_in_gesprek_met_,_Bestanddeelnr_916-4273.jpg",
+    "license": "CC0 1.0",
+    "author": "Harry Pot / Anefo",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-checked",
+    "provenanceNote": "No asset-specific source/provenance refs are open. Source/date/label evidence is recorded in this row and the cited repo documents; this is not rights clearance. Process refs (none) and register-wide rights refs (OI-21) are separate.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: CC0 1.0. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
+  },
+  "caetano": {
+    "id": "caetano",
+    "person": "Marcelo Caetano",
+    "file": "/portraits/caetano.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Prof._Marcello_Caetano,_minister-president_van_Portugal,_Bestanddeelnr_921-7402_(cropped).jpg",
+    "sourceFile": "Prof._Marcello_Caetano,_minister-president_van_Portugal,_Bestanddeelnr_921-7402_(cropped).jpg",
+    "license": "CC0 1.0",
+    "author": "Anefo / Nationaal Archief",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-checked",
+    "provenanceNote": "No asset-specific source/provenance refs are open. Source/date/label evidence is recorded in this row and the cited repo documents; this is not rights clearance. Process refs (none) and register-wide rights refs (OI-21) are separate.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: CC0 1.0. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
+  },
+  "vassalo": {
+    "id": "vassalo",
+    "person": "Manuel Vassalo e Silva",
+    "file": "/portraits/vassalo.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:General_Manuel_Ant%C3%B3nio_Vassalo_e_Silva_-_O_S%C3%A9culo_(9Dez1960).png",
+    "sourceFile": "General_Manuel_António_Vassalo_e_Silva_-_O_Século_(9Dez1960).png",
+    "license": "Public domain (PD-Portugal-URAA)",
+    "author": "unknown author",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-checked",
+    "provenanceNote": "No asset-specific source/provenance refs are open. Source/date/label evidence is recorded in this row and the cited repo documents; this is not rights clearance. Process refs (none) and register-wide rights refs (OI-21) are separate.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://commons.wikimedia.org/wiki/Template:PD-Portugal-URAA",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: Public domain (PD-Portugal-URAA). Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
+  },
+  "deslandes": {
+    "id": "deslandes",
+    "person": "Venâncio Deslandes",
+    "file": "/portraits/deslandes.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_General_Ven%C3%A2ncio_Augusto_Deslandes.jpg",
+    "sourceFile": "Official_portrait_of_General_Venâncio_Augusto_Deslandes.jpg",
+    "license": "Public domain (PD-Portugal-URAA)",
+    "author": "unknown author",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-checked",
+    "provenanceNote": "No asset-specific source/provenance refs are open. Source/date/label evidence is recorded in this row and the cited repo documents; this is not rights clearance. Process refs (none) and register-wide rights refs (OI-21) are separate.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://commons.wikimedia.org/wiki/Template:PD-Portugal-URAA",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: Public domain (PD-Portugal-URAA). Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
+  },
+  "soares": {
+    "id": "soares",
+    "person": "Mário Soares",
+    "file": "/portraits/soares.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:M%C3%A1rio_Soares_-_Claude_Truong-Ngoc_1978_(cropped).jpg",
+    "sourceFile": "Mário_Soares_-_Claude_Truong-Ngoc_1978_(cropped).jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Claude Truong-Ngoc",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-12. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:M%C3%A1rio_Soares_-_Claude_Truong-Ngoc_1978_(cropped).jpg.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: OI-07; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "open",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: CC BY-SA 3.0. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed. Share-alike/publication obligations are open under OI-07."
+    },
+    "sourceOpenItemRefs": [
+      "OI-12"
+    ],
+    "rightsOpenItemRefs": [
+      "OI-07"
+    ],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
+  },
+  "otelo": {
+    "id": "otelo",
+    "person": "Otelo Saraiva de Carvalho",
+    "file": "/portraits/otelo.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Otelo_Saraiva_de_Carvalho_1976_b.tif",
+    "sourceFile": "Otelo_Saraiva_de_Carvalho_1976_b.tif",
+    "license": "CC BY-SA 4.0",
+    "author": "Manuelvbotelho",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-12. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:Otelo_Saraiva_de_Carvalho_1976_b.tif.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: OI-07; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "open",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: CC BY-SA 4.0. Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed. Share-alike/publication obligations are open under OI-07."
+    },
+    "sourceOpenItemRefs": [
+      "OI-12"
+    ],
+    "rightsOpenItemRefs": [
+      "OI-07"
+    ],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
+  },
+  "calvao": {
+    "id": "calvao",
+    "person": "Alpoim Calvão",
+    "file": "/portraits/calvao.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Primeiro_tenente_Alpoim_Calv%C3%A3o.jpg",
+    "sourceFile": "Primeiro_tenente_Alpoim_Calvão.jpg",
+    "license": "Public domain (PD-Portugal-photo)",
+    "author": "unknown author",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-open",
+    "provenanceNote": "Open source/provenance refs: OI-12. See the cited item rows for the exact source/date/label/historical questions. Process refs (none) and register-wide rights refs (OI-21) are excluded from this status. Recorded source: https://commons.wikimedia.org/wiki/File:Primeiro_tenente_Alpoim_Calv%C3%A3o.jpg.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://commons.wikimedia.org/wiki/Template:PD-Portugal-photo",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: Public domain (PD-Portugal-photo). Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [
+      "OI-12"
+    ],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
+  },
+  "kaulza": {
+    "id": "kaulza",
+    "person": "Kaúlza de Arriaga",
+    "file": "/portraits/kaulza.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ka%C3%BAlza_de_Arriaga.jpg",
+    "sourceFile": "Kaúlza_de_Arriaga.jpg",
+    "license": "Public domain (PD-Portugal-URAA)",
+    "author": "unknown author",
+    "inventoryClass": "distributed-referenced",
+    "provenanceStatus": "source-checked",
+    "provenanceNote": "No asset-specific source/provenance refs are open. Source/date/label evidence is recorded in this row and the cited repo documents; this is not rights clearance. Process refs (none) and register-wide rights refs (OI-21) are separate.",
+    "rightsStatus": "rights-open",
+    "rightsNote": "Rights clearance is not claimed. Asset-specific rights refs: none; register-wide rights refs: OI-21; evidence status: recorded. Open obligations and process refs are tracked separately.",
+    "rightsEvidence": {
+      "status": "recorded",
+      "reference": "https://commons.wikimedia.org/wiki/Template:PD-Portugal-URAA",
+      "clearanceReference": null,
+      "clearanceVerified": false,
+      "externalRecheck": false,
+      "note": "Repo-recorded licence/source evidence only; external pages were not re-fetched for revision 4.",
+      "clearanceReview": null
+    },
+    "obligations": {
+      "attribution": "recorded",
+      "shareAlike": "not-applicable",
+      "changeNotice": "recorded",
+      "permission": "open",
+      "notes": "Recorded licence: Public domain (PD-Portugal-URAA). Attribution and change notices are tracked in product credits/notices; no external re-fetch or rights clearance is claimed."
+    },
+    "sourceOpenItemRefs": [],
+    "rightsOpenItemRefs": [],
+    "processRefs": [],
+    "registerWideSourceRefs": [],
+    "registerWideRightsRefs": [
+      "OI-21"
+    ]
   }
 }
